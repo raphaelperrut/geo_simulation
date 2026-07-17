@@ -7,7 +7,7 @@
     "validate_phase_a.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_a.py",
-      "script_sha256": "08447ff3722372e867624ad371d5bb722d0b5ca81b65b0024467820b391a9310",
+      "script_sha256": "0525a930a7a92b1fec7c7fe95f50fbfb55f70d3f2a3b5bc4f9fa7d1cc049be58",
       "result": "10-audit/phase-a-validation.json",
       "result_sha256": "de115a6e97dc6bedbc73d243857fe6624a8a559321af52d5f12be724c5cd6159"
     },
