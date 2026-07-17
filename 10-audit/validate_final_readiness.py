@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from repository_scan import iter_repository_files, sha256_portable_text
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / '10-audit'
@@ -27,13 +27,6 @@ def csv_rows(path: Path) -> list[dict[str, str]]:
                 fail(f'CSV width mismatch: {path.relative_to(ROOT)}:{i}')
         return data
 
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for block in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(block)
-    return h.hexdigest()
-
 # Phase validators must all be current PASS documents.
 phase_status: dict[str, str] = {}
 for letter in 'abcdefg':
@@ -51,8 +44,8 @@ for letter in 'abcdefg':
         fail(f'phase {letter.upper()} is not clean PASS')
 
 # Every JSON and CSV in the repository must be structurally readable.
-json_files = sorted(ROOT.rglob('*.json'))
-csv_files = sorted(ROOT.rglob('*.csv'))
+json_files = sorted(iter_repository_files(ROOT, '*.json'))
+csv_files = sorted(iter_repository_files(ROOT, '*.csv'))
 for p in json_files:
     try:
         json.loads(p.read_text(encoding='utf-8-sig'))
@@ -68,7 +61,7 @@ for p in csv_files:
 link_pattern = re.compile(r'(?<!!)\[[^\]]*\]\(([^)]+)\)')
 root_abs = ROOT.resolve()
 markdown_links_checked = 0
-for p in ROOT.rglob('*.md'):
+for p in iter_repository_files(ROOT, '*.md'):
     text = p.read_text(encoding='utf-8', errors='replace')
     for match in link_pattern.finditer(text):
         href = match.group(1).strip().split()[0].strip('<>')
@@ -175,16 +168,16 @@ for script_name, item in attestation.get('validators',{}).items():
     if item.get('status') != 'PASS' or not script_path.is_file() or not result_path.is_file():
         fail(f'invalid legacy attestation entry {script_name}')
         continue
-    if sha256(script_path) != item.get('script_sha256'):
+    if sha256_portable_text(script_path) != item.get('script_sha256'):
         fail(f'attested script changed: {script_name}')
-    if sha256(result_path) != item.get('result_sha256'):
+    if sha256_portable_text(result_path) != item.get('result_sha256'):
         fail(f'attested result changed: {script_name}')
 
 result = {
     'review':'FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4',
     'status':'PASS' if not errors else 'FAIL',
     'phase_status':phase_status,
-    'repository_files':sum(1 for p in ROOT.rglob('*') if p.is_file()),
+    'repository_files':sum(1 for _ in iter_repository_files(ROOT)),
     'json_files_checked':len(json_files),
     'csv_files_checked':len(csv_files),
     'markdown_links_checked':markdown_links_checked,

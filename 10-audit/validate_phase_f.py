@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from repository_scan import sha256_portable_text
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / '10-audit'
@@ -209,13 +209,6 @@ for required in [
 
 # Legacy validators are executed independently before Phase F. Their signed-by-hash
 # attestation prevents stale PASS reuse without recursively nesting subprocesses.
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open('rb') as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b''):
-            h.update(chunk)
-    return h.hexdigest()
-
 attestation_path = AUDIT / 'PHASE_F_LEGACY_VALIDATION_ATTESTATION.json'
 legacy: dict[str, str] = {}
 if not attestation_path.exists():
@@ -236,9 +229,9 @@ else:
         if not script_path.exists() or not result_path.exists():
             fail(f'{script_name} attestation target missing')
             continue
-        if sha256(script_path) != item.get('script_sha256'):
+        if sha256_portable_text(script_path) != item.get('script_sha256'):
             fail(f'{script_name} changed after legacy validation')
-        if sha256(result_path) != item.get('result_sha256'):
+        if sha256_portable_text(result_path) != item.get('result_sha256'):
             fail(f'{script_name} result changed after legacy validation')
         result_payload = json.loads(result_path.read_text(encoding='utf-8'))
         if result_payload.get('status') != 'PASS' or result_payload.get('errors'):

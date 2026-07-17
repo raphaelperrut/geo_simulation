@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib, json, re, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from repository_scan import iter_repository_files
 
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
@@ -32,7 +33,7 @@ if found_ids!=list(range(1,57)): errors.append('FOUND ids not 1..56')
 
 # Relative markdown links
 link_re=re.compile(r'\[[^\]]*\]\(([^)]+)\)')
-for p in ROOT.rglob('*.md'):
+for p in iter_repository_files(ROOT, '*.md'):
     text=p.read_text(encoding='utf-8',errors='ignore')
     for target in link_re.findall(text):
         target=target.split('#',1)[0]
@@ -55,7 +56,7 @@ required={
 'retention':['ephemeral','project','audit','legal_hold','benchmark','model_cache'],
 'capabilities':['supported_operations','supported_modalities','supports_mask','supports_scribble','supports_reference_images','maximum_pixels','required_vram_mb','supported_dtypes','license_status','production_status','quality_profile','timeout_profile'],
 'gates':['import-linter','complexidade ciclomática','secret scanning','dependency scanning','dead code']}
-all_text='\n'.join(p.read_text(encoding='utf-8',errors='ignore') for p in ROOT.rglob('*') if p.is_file() and p.suffix.lower() in {'.md','.json','.csv'}).lower()
+all_text='\n'.join(p.read_text(encoding='utf-8',errors='ignore') for p in iter_repository_files(ROOT) if p.suffix.lower() in {'.md','.json','.csv'}).lower()
 for group,terms in required.items():
     for term in terms:
         if term.lower() not in all_text: errors.append(f'missing AR control {group}: {term}')
