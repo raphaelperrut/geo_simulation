@@ -62,5 +62,6 @@ for group,terms in required.items():
         if term.lower() not in all_text: errors.append(f'missing AR control {group}: {term}')
 
 result={'status':'PASS' if not errors else 'FAIL','checks':{'schemas':len(schemas),'valid_examples':len(list((ROOT/'05-contracts'/'examples'/'valid').glob('*.json'))),'invalid_examples':len(list((ROOT/'05-contracts'/'examples'/'invalid').glob('*.json'))),'adrs':len(adrs),'found_issues':len(found),'broken_or_other_errors':len(errors)},'errors':errors}
+(ROOT/'10-audit'/'phase-a-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False,indent=2))
 sys.exit(0 if not errors else 1)
