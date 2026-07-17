@@ -1,0 +1,57 @@
+name: Foundation issue
+description: Implementar uma issue FOUND-* aprovada
+title: "[FOUND-XXXX] "
+labels: ["type:foundation", "needs-evidence"]
+body:
+  - type: input
+    id: issue_id
+    attributes:
+      label: Issue ID
+      placeholder: FOUND-0001
+    validations:
+      required: true
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+      placeholder: A0.1
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Resultado verificável
+      description: O que deverá ser demonstrado ao final.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: ADRs, contratos e documentos
+      placeholder: ADR-011; MONOREPO_LAYOUT; file plan; test plan
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependências e gates
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Arquivos autorizados
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: Testes e evidências
+    validations:
+      required: true
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Riscos e rollback
+    validations:
+      required: true

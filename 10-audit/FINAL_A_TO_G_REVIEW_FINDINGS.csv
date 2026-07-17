@@ -1,0 +1,17 @@
+finding_id,phases,severity,finding,resolution,status
+FAG-001,A/G,HIGH,Status ativo do roadmap tratava Fases D–G como futuras apesar de concluídas.,ROADMAP atualizado com estados reais das Fases A–G.,RESOLVED_IN_REPOSITORY
+FAG-002,A/G,BLOCKER,Status de implementação confundia fundação A0 com funcionalidades de produto.,Estados separados: A0.1 autorizado com Owner; produto bloqueado até A0 Exit PASS.,RESOLVED_IN_REPOSITORY
+FAG-003,B/F,HIGH,"FOUND-0014 liberava apenas A0.2 e omitia A0.3, divergindo do DAG aprovado.",Gate corrigido para liberar A0.2 e A0.3; sprint e matrizes sincronizados.,RESOLVED_IN_REPOSITORY
+FAG-004,C/F,BLOCKER,"Quinze destinos planejados usavam /contexts/platform, pseudo-contexto proibido pelo DDD.","Destinos movidos para contexts canônicos, apps, infra ou platform; matriz sincronizada.",RESOLVED_IN_REPOSITORY
+FAG-005,F,HIGH,CODEOWNERS tinha escrita concorrente no A0.1 sem dependência explícita.,Dependência FOUND-0011 -> FOUND-0001 adicionada e marcada bloqueante.,RESOLVED_IN_REPOSITORY
+FAG-006,F,HIGH,Colisões em Makefile e pyproject.toml não tinham registro consolidado.,Registro completo de colisões criado; pares no mesmo sprint comprovam serialização.,RESOLVED_IN_REPOSITORY
+FAG-007,A/F,BLOCKER,A0.1 não obrigava pins de runtimes e lockfiles reprodutíveis.,"Planos FOUND-0001/0008 agora incluem versões Node/Python, uv.lock, pnpm-lock e configuração TS/npm.",RESOLVED_IN_REPOSITORY
+FAG-008,D/G,MEDIUM,"Manifesto rotulava 39 ADRs como novos da Fase D, misturando quatro ADRs CTO posteriores.",Contagem corrigida: 35 ADRs da Fase D e 39 desde a baseline 41.,RESOLVED_IN_REPOSITORY
+FAG-009,G,HIGH,Snapshot histórico GO_PILOT podia ser interpretado como decisão vigente.,Changelog histórico marcado como superseded; gates atuais prevalecem.,RESOLVED_IN_REPOSITORY
+FAG-010,F,HIGH,Não existia registro normativo para todos os caminhos DELIVERY duplicados.,PHASE_F_FILE_COLLISION_REGISTER.csv criado com 59 caminhos e resolução.,RESOLVED_IN_REPOSITORY
+FAG-011,A/F/G,BLOCKER,Não havia checklist operacional único para começar A0.1.,"A0_1_IMPLEMENTATION_START_CHECKLIST.md criado com pré-condições, ordem, comandos e evidências.",RESOLVED_IN_REPOSITORY
+FAG-012,A/G,HIGH,Decisões ainda abertas e bloqueadores de gates não estavam consolidados.,"OPEN_DECISIONS_AND_BLOCKERS.md criado com owner, prazo e gate afetado.",RESOLVED_IN_REPOSITORY
+FAG-013,C,BLOCKER,Validador DDD não rejeitava pseudo-contextos em planos de arquivo.,validate_phase_c.py endurecido para validar todos os destinos /contexts/<slug>.,RESOLVED_IN_REPOSITORY
+FAG-014,F,BLOCKER,Validador sprint-by-sprint não detectava colisões de escrita no mesmo sprint.,validate_phase_f.py exige registro completo e dependência direta para pares concorrentes.,RESOLVED_IN_REPOSITORY
+FAG-015,A-G,HIGH,Não havia gate automático transversal de prontidão para início da implementação.,validate_final_readiness.py e relatório consolidado adicionados.,RESOLVED_IN_REPOSITORY
+FAG-016,E/G,BLOCKER,Validador da Fase E exigia o antigo bloqueio global e rejeitava a separação correta entre fundação e produto.,validate_phase_e.py atualizado para validar os estados distintos de foundation_implementation e product_implementation.,RESOLVED_IN_REPOSITORY

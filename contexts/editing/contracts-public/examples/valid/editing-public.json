@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "edit_session_id": "edt-00000001",
+  "project_id": "prj-00000001",
+  "scene_id": "scn-00000001",
+  "operation": "ADD",
+  "aoi_ref": "art-00000001",
+  "mask_ref": null,
+  "guidance_ref": null,
+  "revision_target": "rev-00000001"
+}

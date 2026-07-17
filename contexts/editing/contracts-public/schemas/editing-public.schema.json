@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/editing-public.schema.json",
+  "title": "Editing Public Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "edit_session_id",
+    "project_id",
+    "scene_id",
+    "operation",
+    "aoi_ref",
+    "revision_target"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "edit_session_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "operation": {
+      "enum": [
+        "ADD",
+        "REMOVE",
+        "REPLACE",
+        "RESHAPE",
+        "REFINE"
+      ]
+    },
+    "aoi_ref": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "mask_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "guidance_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "revision_target": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    }
+  }
+}

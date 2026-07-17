@@ -1,0 +1,18 @@
+﻿topic,scope,control,evidence,status
+gargalos,API/database/tiles/GPU/storage/queue,capacity SLIs and saturation triggers,06-quality/CAPACITY_COST_AND_FINOPS.md,PRODUCTION_EVIDENCE_REQUIRED
+locks,transactions/migrations/model-load/publish,timeouts optimistic concurrency CAS contention tests,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,DOCUMENTED
+hidden_dependencies,services/data/licenses/people/secrets,inventory owner contract fallback hash,06-quality/VENDOR_PORTABILITY_AND_EXIT.md,DOCUMENTED
+vendor_lock_in,data/API/runtime/identity/operations,portability matrix and exit rehearsal,ADR-078,PRODUCTION_EVIDENCE_REQUIRED
+scale,control plane/tiles/workers/stateful data,deployment classes headroom scale triggers,ADR-079,PRODUCTION_EVIDENCE_REQUIRED
+cost,TCO and marginal cost,usage ledger calibrated rates unit economics,ADR-077,UNPRICED_UNTIL_BENCHMARK
+gpu,VRAM throughput model cache OOM,device classes benchmark admission fallback,06-quality/CAPACITY_COST_AND_FINOPS.md,UNBENCHMARKED
+latency,API tiles queue runtime publish,SLIs percentiles and provisional objectives,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,PRODUCTION_EVIDENCE_REQUIRED
+queue,fairness backpressure poison retry,isolated queues aging quarantine reconciliation,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,DOCUMENTED
+backup,database objects identity keys audit,integrated restore PITR tombstone replay game day,ADR-079,PRODUCTION_EVIDENCE_REQUIRED
+migration,schema app contract model config,expand-contract compatibility rehearsal,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,PRODUCTION_EVIDENCE_REQUIRED
+audit,append-only sanitized evidence,projector reconciliation hashes restricted access,ADR-049,DOCUMENTED
+observability,logs metrics traces SLI,OpenTelemetry error budget alert owner runbook,ADR-079,PRODUCTION_EVIDENCE_REQUIRED
+security,isolation supply chain threats incidents,threat model scans pentest tabletop,ADR-080,PRODUCTION_EVIDENCE_REQUIRED
+lgpd,inventory roles RIPD DSAR incident transfer,privacy engineering standard and deployment register,ADR-080,DEPLOYMENT_EVIDENCE_REQUIRED
+rollback,app schema model config infrastructure,immutable release forward-compatible DB rollback drill,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,PRODUCTION_EVIDENCE_REQUIRED
+versioning,API events artifacts models templates,SemVer compatibility deprecation inventory,ADR-048,DOCUMENTED

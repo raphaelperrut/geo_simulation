@@ -1,0 +1,111 @@
+schema_version: 2.0.0
+kind: PROMPT_BUNDLE
+prompt_bundle_id: pb_yaml_example_001
+revision: 1
+tenant_id: tenant_demo_001
+organization_id: org_demo_001
+project_id: project_demo_001
+template_ref:
+  template_id: tpl_replace_vegetation_001
+  template_version: 3.2.0
+  template_hash: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  edit_case_id: edit_case_landcover_replace_001
+  edit_case_version: 2.1.0
+prompts:
+  locale: pt-BR
+  user_prompt: Substituir a vegetação selecionada por pavimento.
+  internal_prompt: Replace only the selected vegetation inside the supplied mask.
+  negative_prompt: buildings, vehicles, text, watermark
+  compiled_fragments: []
+slots: []
+inputs: []
+policy_snapshots:
+- policy_snapshot_id: policy_snapshot_provider_001
+  policy_type: PROVIDER
+  policy_version: 1.3.0
+  decision: ALLOW
+  conditions: {}
+  content_hash: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+  evaluated_at: '2026-07-15T18:00:00Z'
+  evaluator: policy_engine_001
+routing_hints:
+  required_capabilities:
+  - IMAGE_INPAINTING
+  preferred_backend_ids: []
+  forbidden_backend_ids: []
+  execution_modes:
+  - LOCAL_SERVICE
+  allow_fallback: false
+  maximum_fallbacks: 0
+  fallback_policy: NONE
+  determinism_required: false
+postprocess_hints: []
+quality_checks: []
+reproducibility:
+  seed: 42
+  seed_source: SYSTEM_GENERATED
+  determinism: BEST_EFFORT
+  parameter_snapshot: {}
+  required_runtime_features: []
+  minimum_backend_contract_version: 2.0.0
+  environment_fingerprint_policy: MODEL_ONLY
+  allow_backend_parameter_translation: true
+inheritance_chain: []
+composition:
+  components: []
+  conflict_policy: ERROR_ON_CONFLICT
+provenance:
+  created_by: principal_user_001
+  compiler_id: template_compiler_001
+  compiler_version: 2.0.0
+  source_request_id: request_compile_001
+  correlation_id: corr_demo_yaml_001
+  sensitivity: NORMAL
+compatibility:
+  minimum_reader_version: 2.0.0
+  minimum_compiler_version: 2.0.0
+  minimum_backend_contract_version: 2.0.0
+  compatible_template_major: 3
+  legacy_source_version: null
+  deprecated_fields_used: []
+  forward_compatibility_mode: EXTENSIONS_ONLY
+integrity:
+  canonicalization: RFC8785-JCS
+  hash_algorithm: SHA-256
+  payload_hash: 8780cdc5878f5215e0e074d51d6ae79537796af1f06b0dbef3c410b9e5f576bd
+  covered_fields:
+  - /schema_version
+  - /kind
+  - /prompt_bundle_id
+  - /revision
+  - /tenant_id
+  - /organization_id
+  - /project_id
+  - /template_ref
+  - /prompts
+  - /slots
+  - /inputs
+  - /policy_snapshots
+  - /routing_hints
+  - /postprocess_hints
+  - /quality_checks
+  - /reproducibility
+  - /inheritance_chain
+  - /composition
+  - /provenance
+  - /compatibility
+  - /created_at
+  - /expires_at
+  - /extensions
+  - /integrity/canonicalization
+  - /integrity/hash_algorithm
+  - /integrity/covered_fields
+  - /integrity/excluded_fields
+  - /integrity/signature_required
+  excluded_fields:
+  - /integrity/payload_hash
+  - /integrity/signature
+  signature_required: false
+extensions: {}
+created_at: '2026-07-15T18:00:00Z'
+expires_at: null

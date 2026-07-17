@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/remote-source.schema.json",
+  "title": "Remote Source Gateway Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "remote_source_id",
+    "tenant_id",
+    "organization_id",
+    "url",
+    "source_type",
+    "policy_snapshot_id",
+    "network_controls"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "remote_source_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "source_type": {
+      "enum": [
+        "WMS",
+        "WMTS",
+        "XYZ",
+        "COG_HTTP"
+      ]
+    },
+    "policy_snapshot_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "network_controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "block_private_ip",
+        "block_loopback",
+        "dns_rebinding_protection",
+        "revalidate_redirects",
+        "maximum_redirects",
+        "timeout_seconds",
+        "maximum_response_bytes",
+        "allowed_schemes",
+        "sanitize_headers"
+      ],
+      "properties": {
+        "block_private_ip": {
+          "const": true
+        },
+        "block_loopback": {
+          "const": true
+        },
+        "dns_rebinding_protection": {
+          "const": true
+        },
+        "revalidate_redirects": {
+          "const": true
+        },
+        "maximum_redirects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "maximum_response_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowed_schemes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "http",
+              "https"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sanitize_headers": {
+          "const": true
+        },
+        "egress_proxy_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "allowlist_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "denylist_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audit_required": {
+      "const": true
+    }
+  }
+}

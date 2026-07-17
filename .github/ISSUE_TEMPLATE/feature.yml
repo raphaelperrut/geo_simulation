@@ -1,0 +1,49 @@
+name: Feature
+description: Implementar requisito funcional aprovado
+title: "[GEO-XXXX] "
+labels: ["type:feature", "needs-evidence"]
+body:
+  - type: input
+    id: issue_id
+    attributes:
+      label: Issue ID
+      placeholder: GEO-0701
+    validations:
+      required: true
+  - type: input
+    id: sprint
+    attributes:
+      label: Sprint
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Bounded Context primário
+      options: [Identity, Projects, Catalog, Raster, Editing, Segmentation, AI, Storage, Processing, Analysis, PLATFORM]
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Resultado e valor
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceite
+    validations:
+      required: true
+  - type: textarea
+    id: architecture
+    attributes:
+      label: ADRs, contratos e dependências
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Testes, evidências e rollback
+    validations:
+      required: true

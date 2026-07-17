@@ -1,0 +1,28 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "RESPONSE",
+  "method": "supports",
+  "request_id": "request_supports_001",
+  "status": "OK",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "model_manifest_id": "model_qwen_image_edit_001",
+  "diagnostics": [],
+  "warnings": [],
+  "started_at": "2026-07-15T21:00:00Z",
+  "completed_at": "2026-07-15T21:00:01Z",
+  "error": null,
+  "supported": true,
+  "reason_codes": [],
+  "matched_capabilities": [
+    "IMAGE_INPAINTING",
+    "MASK_GUIDANCE"
+  ],
+  "required_preprocessing": [
+    {
+      "operation": "NORMALIZE_UINT8"
+    }
+  ],
+  "unsupported_constraints": [],
+  "descriptor_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

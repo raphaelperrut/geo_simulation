@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "raster_dataset_id": "ras-00000001",
+  "method": "BOX",
+  "class_schema_id": null,
+  "result_kind": "MASK"
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.0.0",
+  "template_id": "tpl_replace_vegetation_001",
+  "template_version": "3.2.0",
+  "state": "APPROVED",
+  "state_revision": 4,
+  "owner": "principal_product_owner_001",
+  "approvers": [
+    "principal_ai_lead_001",
+    "principal_policy_001"
+  ],
+  "evidence_artifact_ids": [
+    "artifact_template_benchmark_001",
+    "artifact_approval_record_001"
+  ],
+  "compatibility_review": "PASS",
+  "policy_review": "PASS",
+  "benchmark_review": "PASS",
+  "effective_from": "2026-07-15T18:00:00Z",
+  "deprecation": {
+    "deprecated_at": null,
+    "retire_at": null,
+    "replacement_template_id": null,
+    "replacement_version": null
+  },
+  "rollback": {
+    "previous_approved_version": "3.1.0",
+    "block_on_regression": true,
+    "rehearsal_artifact_id": "artifact_template_rollback_001"
+  },
+  "blocked_reason": null
+}

@@ -1,0 +1,3 @@
+# Prompt — iniciar um sprint no Tech Lead
+
+Antes de planejar, confirme em `09-status/PROJECT_STATUS.md` que o sprint está liberado. Se `IMPLEMENTATION: BLOCKED`, não produza plano de implementação funcional. Leia `AGENTS.md`, `00-governance/START_HERE.md`, `03-architecture/baseline/TECHNOLOGY_BASELINE.md` e o arquivo do sprint indicado. Não implemente ainda. Produza um plano usando `07-templates/IMPLEMENTATION_PLAN.md`, decompondo apenas as issues do sprint em tarefas independentes, com dependências, contratos, ownership de arquivos, testes, gates, branches/worktrees, ordem de integração e rollback. Não invente requisitos.

@@ -1,0 +1,36 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "REQUEST",
+  "method": "execute",
+  "request_id": "request_execute_001",
+  "correlation_id": "correlation_demo_001",
+  "tenant_id": "tenant_demo_001",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "deadline": "2026-07-15T22:00:00Z",
+  "idempotency_key": "operation_fingerprint_attempt_001",
+  "cancellation_token_ref": "cancel_token_demo_001",
+  "trace_context": {
+    "traceparent": "00-demo-trace"
+  },
+  "prompt_bundle_ref": {
+    "artifact_id": "artifact_prompt_bundle_001",
+    "sha256": "661f9f563faf4b19e730cdcfe93420e7ab4aedf15159a3dce6c589bacef34b51",
+    "role": "PROMPT_BUNDLE"
+  },
+  "artifact_refs": [
+    {
+      "artifact_id": "artifact_source_raster_001",
+      "sha256": "bf0e2329be229fb7bce0c7fddb401058ad6aada1f9609debead8f2fc6ad31fb6",
+      "role": "SOURCE_RASTER"
+    },
+    {
+      "artifact_id": "artifact_mask_001",
+      "sha256": "cb4b17eb3f5ecddfe4cf2d68f6f90b96e771981454237112d73f2f2a64e66f89",
+      "role": "EDIT_MASK"
+    }
+  ],
+  "workspace_ref": "workspace_attempt_001",
+  "publisher_port_ref": "publisher_port_001",
+  "attempt_number": 1
+}

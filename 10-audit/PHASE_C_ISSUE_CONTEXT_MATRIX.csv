@@ -1,0 +1,230 @@
+issue,title,primary_context,delivery_scope,is_bounded_context,secondary_contexts,classification,aggregates,rationale,path
+FOUND-0001,Materializar o layout normativo do monorepo,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0001.md
+FOUND-0002,Configurar regras automáticas de dependência,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0002.md
+FOUND-0003,Materializar bounded contexts e owners,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0003.md
+FOUND-0004,Definir convenções de módulos e limite de tamanho,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0004.md
+FOUND-0005,Gerar skeleton de domain e application,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0005.md
+FOUND-0006,Centralizar contratos compartilhados,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0006.md
+FOUND-0007,Definir ownership de migrations,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0007.md
+FOUND-0008,"Configurar lint, typecheck e formatting unificados",,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0008.md
+FOUND-0009,Configurar testes por camada e package,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0009.md
+FOUND-0010,Criar harness mínimo de arquitetura,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0010.md
+FOUND-0011,"Definir política de branches, worktrees e ownership",,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0011.md
+FOUND-0012,Criar templates de handoff e rollback fundacional,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0012.md
+FOUND-0013,Atualizar AGENTS e context packs para A0,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0013.md
+FOUND-0014,Executar review independente da fundação modular,,PLATFORM,NO,,cross_context_foundation,ArchitecturePolicy,Estrutura e gates que governam todos os contextos; não possui dados de negócio.,08-delivery/issues/FOUND-0014.md
+FOUND-0015,Definir schema base multi-tenant,Identity,DOMAIN,YES,Projects,bounded_context,"Organization, Membership, AuthorizationPolicy",Tenancy e autorização pertencem ao contexto Identity.,08-delivery/issues/FOUND-0015.md
+FOUND-0016,Definir autorização contextual server-side,Identity,DOMAIN,YES,Projects,bounded_context,"Organization, Membership, AuthorizationPolicy",Tenancy e autorização pertencem ao contexto Identity.,08-delivery/issues/FOUND-0016.md
+FOUND-0017,Criar abstração de Unit of Work,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0017.md
+FOUND-0018,Definir Transactional Outbox,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0018.md
+FOUND-0019,Modelar WorkflowRun e Operation,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0019.md
+FOUND-0020,Modelar Job e TaskAttempt,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0020.md
+FOUND-0021,Definir idempotência e fingerprints,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0021.md
+FOUND-0022,Definir máquina de estados e cancelamento,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0022.md
+FOUND-0023,Modelar Artifact e lineage,Storage,DOMAIN,YES,Processing;Raster,bounded_context,"Artifact, ArtifactRelation, RetentionState","Metadados, lineage, retenção e objeto persistido.",08-delivery/issues/FOUND-0023.md
+FOUND-0024,Definir política de retenção e garbage collection,Storage,DOMAIN,YES,Processing;Raster,bounded_context,"Artifact, ArtifactRelation, RetentionState","Metadados, lineage, retenção e objeto persistido.",08-delivery/issues/FOUND-0024.md
+FOUND-0025,Definir adapter S3/MinIO e naming seguro,Storage,DOMAIN,YES,Processing;Raster,bounded_context,"Artifact, ArtifactRelation, RetentionState","Metadados, lineage, retenção e objeto persistido.",08-delivery/issues/FOUND-0025.md
+FOUND-0026,Definir envelope de eventos e correlação,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0026.md
+FOUND-0027,Criar testes de contrato de persistência e outbox,Processing,DOMAIN,YES,Storage,bounded_context,"WorkflowRun, Operation, Job, TaskAttempt","Execução assíncrona, transações e eventos de execução.",08-delivery/issues/FOUND-0027.md
+FOUND-0028,Executar review independente de tenancy e execução,,PLATFORM,NO,Identity;Processing;Storage,cross_context_review,ConformanceEvidence,Review transversal sem ownership de dados de negócio.,08-delivery/issues/FOUND-0028.md
+FOUND-0029,Materializar Geospatial Reference Contract,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec, TilePyramid",Semântica geoespacial e raster.,08-delivery/issues/FOUND-0029.md
+FOUND-0030,Definir primitives tela–mapa–raster–pixel,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec, TilePyramid",Semântica geoespacial e raster.,08-delivery/issues/FOUND-0030.md
+FOUND-0031,Definir pipeline de validação COG,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec, TilePyramid",Semântica geoespacial e raster.,08-delivery/issues/FOUND-0031.md
+FOUND-0032,Materializar Provider Policy Contract,Catalog,DOMAIN,YES,Raster;Storage,bounded_context,"DataSource, ProviderPolicy, LicenseAttestation","Cadastro, política e acesso a fontes.",08-delivery/issues/FOUND-0032.md
+FOUND-0033,Materializar Remote Source Gateway Contract,Catalog,DOMAIN,YES,Raster;Storage,bounded_context,"DataSource, ProviderPolicy, LicenseAttestation","Cadastro, política e acesso a fontes.",08-delivery/issues/FOUND-0033.md
+FOUND-0034,Materializar Prompt Bundle Contract,AI,DOMAIN,YES,Catalog;Editing,bounded_context,PromptBundle,Entrada reproduzível para capacidades de IA.,08-delivery/issues/FOUND-0034.md
+FOUND-0035,Materializar Edit Case Registry Contract,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Catálogo e ciclo de vida de casos e templates.,08-delivery/issues/FOUND-0035.md
+FOUND-0036,Materializar Template Lifecycle Contract,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Catálogo e ciclo de vida de casos e templates.,08-delivery/issues/FOUND-0036.md
+FOUND-0037,Materializar AI Backend Contract,AI,DOMAIN,YES,Processing;Catalog,bounded_context,"AIBackend, Capability, RoutingPolicy, ModelManifest","Modelos, capacidades e roteamento de IA.",08-delivery/issues/FOUND-0037.md
+FOUND-0038,Materializar Capability Registry,AI,DOMAIN,YES,Processing;Catalog,bounded_context,"AIBackend, Capability, RoutingPolicy, ModelManifest","Modelos, capacidades e roteamento de IA.",08-delivery/issues/FOUND-0038.md
+FOUND-0039,Materializar Routing Contract,AI,DOMAIN,YES,Processing;Catalog,bounded_context,"AIBackend, Capability, RoutingPolicy, ModelManifest","Modelos, capacidades e roteamento de IA.",08-delivery/issues/FOUND-0039.md
+FOUND-0040,Materializar Execution Plan Contract,AI,DOMAIN,YES,Processing;Catalog,bounded_context,"AIBackend, Capability, RoutingPolicy, ModelManifest","Modelos, capacidades e roteamento de IA.",08-delivery/issues/FOUND-0040.md
+FOUND-0041,Materializar Model Manifest Contract,AI,DOMAIN,YES,Processing;Catalog,bounded_context,"AIBackend, Capability, RoutingPolicy, ModelManifest","Modelos, capacidades e roteamento de IA.",08-delivery/issues/FOUND-0041.md
+FOUND-0042,Executar review independente dos contratos geo/IA,,PLATFORM,NO,Raster;Catalog;AI,cross_context_review,ConformanceEvidence,Review transversal dos contratos geo e IA.,08-delivery/issues/FOUND-0042.md
+FOUND-0043,Materializar Quality Gate Contract,Processing,DOMAIN,YES,AI;Storage,platform_application,"QualityGate, DiagnosticBundle, ExecutionTelemetry",Qualidade e observabilidade da execução.,08-delivery/issues/FOUND-0043.md
+FOUND-0044,Definir taxonomia de erros,Processing,DOMAIN,YES,AI;Storage,platform_application,"QualityGate, DiagnosticBundle, ExecutionTelemetry",Qualidade e observabilidade da execução.,08-delivery/issues/FOUND-0044.md
+FOUND-0045,Definir pacote de diagnóstico por job,Processing,DOMAIN,YES,AI;Storage,platform_application,"QualityGate, DiagnosticBundle, ExecutionTelemetry",Qualidade e observabilidade da execução.,08-delivery/issues/FOUND-0045.md
+FOUND-0046,Definir convenções de logs estruturados,Processing,DOMAIN,YES,AI;Storage,platform_application,"QualityGate, DiagnosticBundle, ExecutionTelemetry",Qualidade e observabilidade da execução.,08-delivery/issues/FOUND-0046.md
+FOUND-0047,Definir métricas e traces ponta a ponta,Processing,DOMAIN,YES,AI;Storage,platform_application,"QualityGate, DiagnosticBundle, ExecutionTelemetry",Qualidade e observabilidade da execução.,08-delivery/issues/FOUND-0047.md
+FOUND-0048,Definir baseline de segurança e segredos,,PLATFORM,NO,,platform_security,SecurityBaseline,Segurança e supply chain são capacidades de plataforma.,08-delivery/issues/FOUND-0048.md
+FOUND-0049,Definir supply-chain gates e SBOM,,PLATFORM,NO,,platform_security,SecurityBaseline,Segurança e supply chain são capacidades de plataforma.,08-delivery/issues/FOUND-0049.md
+FOUND-0050,"Definir backup, restore e consistência",Storage,DOMAIN,YES,Identity;Processing,bounded_context,"BackupSet, RestorePoint",Recuperação de estado persistido e artefatos.,08-delivery/issues/FOUND-0050.md
+FOUND-0051,Definir API-first e geração de clientes,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,integration_architecture,PublicContract,API e clientes são adapters; não formam contexto de domínio.,08-delivery/issues/FOUND-0051.md
+FOUND-0052,Definir fronteira do cliente GIS opcional,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,integration_architecture,PublicContract,API e clientes são adapters; não formam contexto de domínio.,08-delivery/issues/FOUND-0052.md
+FOUND-0053,Criar matriz ADR–contrato–sprint–issue,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,cross_context_governance,ConformanceEvidence,Governança e gate transversal.,08-delivery/issues/FOUND-0053.md
+FOUND-0054,Criar doctor documental da arquitetura,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,cross_context_governance,ConformanceEvidence,Governança e gate transversal.,08-delivery/issues/FOUND-0054.md
+FOUND-0055,Executar Architecture Conformance Review,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,cross_context_governance,ConformanceEvidence,Governança e gate transversal.,08-delivery/issues/FOUND-0055.md
+FOUND-0056,Emitir gate A0 Ready for Implementation Planning,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,cross_context_governance,ConformanceEvidence,Governança e gate transversal.,08-delivery/issues/FOUND-0056.md
+GEO-0001,Criar monorepo modular,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0001.md
+GEO-0002,Documentar DDD e bounded contexts,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0002.md
+GEO-0003,Criar ADRs iniciais,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0003.md
+GEO-0004,Configurar CI,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0004.md
+GEO-0005,ADR API-first e clientes,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0005.md
+GEO-0101,"Modelar Project, Scene e Layer",Projects,DOMAIN,YES,Raster;Storage,bounded_context,"Project, Scene, LayerReference","Modelo de projeto, cena e referências de camada.",08-delivery/issues/GEO-0101.md
+GEO-0102,Modelar DataSource e ProviderPolicy,Catalog,DOMAIN,YES,Identity,bounded_context,"DataSource, ProviderPolicy",Fontes e políticas.,08-delivery/issues/GEO-0102.md
+GEO-0103,Modelar LicenseAttestation,Catalog,DOMAIN,YES,Identity,bounded_context,LicenseAttestation,Aceites e licenças de fontes.,08-delivery/issues/GEO-0103.md
+GEO-0104,Modelar EditJob e EditOperation,Editing,DOMAIN,YES,Processing,cross_context_split,EditOperation; WorkflowRun/Job por referência,"A operação pertence a Editing; lifecycle e job pertencem a Processing, sem aggregate compartilhado.",08-delivery/issues/GEO-0104.md
+GEO-0105,Criar contratos dos backends,AI,DOMAIN,YES,Processing,bounded_context,AIBackend,Contrato de backend de IA.,08-delivery/issues/GEO-0105.md
+GEO-0106,Modelar EditCaseTemplate e CaseRegistry,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Catálogo de casos e templates.,08-delivery/issues/GEO-0106.md
+GEO-0107,Contrato PromptBundle,AI,DOMAIN,YES,Catalog;Editing,bounded_context,PromptBundle,Entrada reproduzível para IA.,08-delivery/issues/GEO-0107.md
+GEO-0201,Configurar FastAPI,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0201.md
+GEO-0202,Configurar PostgreSQL + PostGIS,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0202.md
+GEO-0203,Implementar repositórios,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0203.md
+GEO-0204,Endpoints de projeto,Projects,DOMAIN,YES,,bounded_context,"Project, Scene",API é adapter do contexto Projects.,08-delivery/issues/GEO-0204.md
+GEO-0205,Endpoints de fonte de dados,Catalog,DOMAIN,YES,,bounded_context,DataSource,API é adapter do contexto Catalog.,08-delivery/issues/GEO-0205.md
+GEO-0206,RunRegistry e estrutura de artefatos,Processing,DOMAIN,YES,Storage,cross_context_integration,"WorkflowRun, ArtifactReference",RunRegistry pertence a Processing; artifacts são referenciados pelo contrato de Storage.,08-delivery/issues/GEO-0206.md
+GEO-0207,Contratos HTTP mínimos,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0207.md
+GEO-0208,Persistência do Edit Case Registry,Catalog,DOMAIN,YES,AI,bounded_context,"EditCase, Template",Persistência do catálogo.,08-delivery/issues/GEO-0208.md
+GEO-0209,Endpoint de compilação de template,Catalog,DOMAIN,YES,AI,bounded_context,Template,Compilação do catálogo.,08-delivery/issues/GEO-0209.md
+GEO-0301,Criar app web,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-0301.md
+GEO-0302,Integrar mapa,Projects,DOMAIN,YES,Raster,presentation_adapter,"ProjectView, SceneView",Mapa é adapter de Projects e Raster.,08-delivery/issues/GEO-0302.md
+GEO-0303,Adicionar Google Satellite como camada padrão,Catalog,DOMAIN,YES,Raster,presentation_adapter,DataSource,Seleção de fonte por Catalog.,08-delivery/issues/GEO-0303.md
+GEO-0304,Adicionar WMS/WMTS/XYZ customizado,Catalog,DOMAIN,YES,Raster,presentation_adapter,DataSource,Cadastro de fonte remota por Catalog.,08-delivery/issues/GEO-0304.md
+GEO-0305,Painel de camadas,Projects,DOMAIN,YES,Raster,presentation_adapter,"ProjectView, SceneView",Painel de camadas é projeção de Projects.,08-delivery/issues/GEO-0305.md
+GEO-0306,Swipe antes/depois no mapa,Editing,DOMAIN,YES,Projects,presentation_adapter,EditRevision,Comparação visual de revisões.,08-delivery/issues/GEO-0306.md
+GEO-0401,Modal de responsabilidade,Catalog,DOMAIN,YES,Identity;Processing,bounded_context,"ProviderPolicy, LicenseAttestation, SourceAuditRecord",Política e aceite de fontes.,08-delivery/issues/GEO-0401.md
+GEO-0402,Persistir LicenseAttestation,Catalog,DOMAIN,YES,Identity;Processing,bounded_context,"ProviderPolicy, LicenseAttestation, SourceAuditRecord",Política e aceite de fontes.,08-delivery/issues/GEO-0402.md
+GEO-0403,Bloqueio server-side,Catalog,DOMAIN,YES,Identity;Processing,bounded_context,"ProviderPolicy, LicenseAttestation, SourceAuditRecord",Política e aceite de fontes.,08-delivery/issues/GEO-0403.md
+GEO-0404,Audit log de fonte externa,Catalog,DOMAIN,YES,Identity;Processing,bounded_context,"ProviderPolicy, LicenseAttestation, SourceAuditRecord",Política e aceite de fontes.,08-delivery/issues/GEO-0404.md
+GEO-0501,Leitura de GeoTIFF,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0501.md
+GEO-0502,Leitura de COG por janela,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0502.md
+GEO-0503,Conversão pixel ↔ coordenada,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0503.md
+GEO-0504,Extração de patch com contexto,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0504.md
+GEO-0505,Escrita de GeoTIFF composto,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0505.md
+GEO-0506,CaptureValidator geoespacial,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0506.md
+GEO-0507,Estimativa de resolução nativa,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0507.md
+GEO-0508,Pixel budget e tamanho adaptativo de patch,Raster,DOMAIN,YES,Storage,bounded_context,"RasterDataset, GridSpec, PatchSpec","Leitura, validação e transformação raster.",08-delivery/issues/GEO-0508.md
+GEO-0601,Criar TileAddress e TilePyramid,Raster,DOMAIN,YES,Projects;Storage,bounded_context,"TilePyramid, RasterPatch, OverlayRaster",Tiling e overlays georreferenciados.,08-delivery/issues/GEO-0601.md
+GEO-0602,Extrair patch de fontes tileadas,Raster,DOMAIN,YES,Projects;Storage,bounded_context,"TilePyramid, RasterPatch, OverlayRaster",Tiling e overlays georreferenciados.,08-delivery/issues/GEO-0602.md
+GEO-0603,Gerar overlay com alpha,Raster,DOMAIN,YES,Projects;Storage,bounded_context,"TilePyramid, RasterPatch, OverlayRaster",Tiling e overlays georreferenciados.,08-delivery/issues/GEO-0603.md
+GEO-0604,Cortar overlay em tiles XYZ,Raster,DOMAIN,YES,Projects;Storage,bounded_context,"TilePyramid, RasterPatch, OverlayRaster",Tiling e overlays georreferenciados.,08-delivery/issues/GEO-0604.md
+GEO-0605,Renderizar overlay no mapa,Raster,DOMAIN,YES,Projects;Storage,bounded_context,"TilePyramid, RasterPatch, OverlayRaster",Tiling e overlays georreferenciados.,08-delivery/issues/GEO-0605.md
+GEO-0606,Action badges contextuais,Editing,DOMAIN,YES,Projects,presentation_adapter,EditAction,Ações contextuais de edição.,08-delivery/issues/GEO-0606.md
+GEO-0701,"Brush, polígono e retângulo",Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0701.md
+GEO-0702,Path/scribble edit,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0702.md
+GEO-0703,Editor de máscara,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0703.md
+GEO-0704,Export temporário de máscara/scribble,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0704.md
+GEO-0705,Ferramentas de markup assistido,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0705.md
+GEO-0706,Separação clean base/guidance,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0706.md
+GEO-0707,Reference assets na UI,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0707.md
+GEO-0708,Rasterização segura de marcações,Editing,DOMAIN,YES,Raster;Storage,bounded_context,"EditSession, Mask, Guidance, ReferenceAsset",Ferramentas e invariantes de edição.,08-delivery/issues/GEO-0708.md
+GEO-0801,SegmentationService,Segmentation,DOMAIN,YES,Raster;AI;Storage,bounded_context,"SegmentationRun, SegmentationMask",Seleção inteligente e resultados de segmentação.,08-delivery/issues/GEO-0801.md
+GEO-0802,SAM 3 por ponto/box,Segmentation,DOMAIN,YES,Raster;AI;Storage,bounded_context,"SegmentationRun, SegmentationMask",Seleção inteligente e resultados de segmentação.,08-delivery/issues/GEO-0802.md
+GEO-0803,SAM 3 por texto/conceito,Segmentation,DOMAIN,YES,Raster;AI;Storage,bounded_context,"SegmentationRun, SegmentationMask",Seleção inteligente e resultados de segmentação.,08-delivery/issues/GEO-0803.md
+GEO-0804,SAM 3 por exemplar,Segmentation,DOMAIN,YES,Raster;AI;Storage,bounded_context,"SegmentationRun, SegmentationMask",Seleção inteligente e resultados de segmentação.,08-delivery/issues/GEO-0804.md
+GEO-0805,SAMGeo,Segmentation,DOMAIN,YES,Raster;AI;Storage,bounded_context,"SegmentationRun, SegmentationMask",Seleção inteligente e resultados de segmentação.,08-delivery/issues/GEO-0805.md
+GEO-0901,Configurar Redis + worker,Processing,DOMAIN,YES,,platform_adapter,Job,Fila e worker são adapters de Processing.,08-delivery/issues/GEO-0901.md
+GEO-0902,Lifecycle de EditJob,Processing,DOMAIN,YES,Editing,bounded_context,"WorkflowRun, Job",Lifecycle assíncrono pertence a Processing.,08-delivery/issues/GEO-0902.md
+GEO-0903,Persistir artefatos de job,Storage,DOMAIN,YES,Processing,bounded_context,Artifact,Persistência de artefatos.,08-delivery/issues/GEO-0903.md
+GEO-0904,Progresso em tempo real,Processing,DOMAIN,YES,,bounded_context,"WorkflowRun, JobProgress",Progresso de execução.,08-delivery/issues/GEO-0904.md
+GEO-1001,Implementar EditRouter,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1001.md
+GEO-1002,Matriz operação × backend,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1002.md
+GEO-1004,Router audit,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1004.md
+GEO-1005,Roteamento com hints de template,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1005.md
+GEO-1006,Roteamento dirigido por template,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1006.md
+GEO-1007,Model Manager,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1007.md
+GEO-1101,Adapter LaMa,AI,DOMAIN,YES,Editing,adapter,AIBackend,Adapter de modelo.,08-delivery/issues/GEO-1101.md
+GEO-1102,Remove Feature,Editing,DOMAIN,YES,AI;Processing,bounded_context,EditOperation,Capacidade de edição; IA executa por contrato.,08-delivery/issues/GEO-1102.md
+GEO-1103,Cleanup/Refine,Editing,DOMAIN,YES,AI;Processing,bounded_context,EditOperation,Capacidade de edição; IA executa por contrato.,08-delivery/issues/GEO-1103.md
+GEO-1201,Selecionar versão e licença,AI,DOMAIN,YES,Catalog,governance,ModelRegistration,Versão e licença do modelo.,08-delivery/issues/GEO-1201.md
+GEO-1202,Adapter QwenImageEditBackend,AI,DOMAIN,YES,Editing,adapter,AIBackend,Adapter de modelo.,08-delivery/issues/GEO-1202.md
+GEO-1203,Quick Edit,Editing,DOMAIN,YES,AI;Processing,bounded_context,EditOperation,Quick Edit é caso de uso de Editing.,08-delivery/issues/GEO-1203.md
+GEO-1301,Adapter ComfyUI/SDXL,AI,DOMAIN,YES,Editing,adapter,AIBackend,Adapter SDXL e ControlNet.,08-delivery/issues/GEO-1301.md
+GEO-1302,Path Guided Edit,Editing,DOMAIN,YES,AI;Processing,bounded_context,GuidedEditOperation,Edição guiada por geometria.,08-delivery/issues/GEO-1302.md
+GEO-1303,Presets técnicos,Catalog,DOMAIN,YES,Editing;AI,bounded_context,Template,Presets versionados pertencem ao catálogo.,08-delivery/issues/GEO-1303.md
+GEO-1304,Validação outside-mask,Editing,DOMAIN,YES,AI;Raster,domain_policy,EditQualityPolicy,Validação da área externa à máscara.,08-delivery/issues/GEO-1304.md
+GEO-1401,Adapter PowerPaint,AI,DOMAIN,YES,Editing,adapter,AIBackend,Adapter PowerPaint.,08-delivery/issues/GEO-1401.md
+GEO-1402,Replace Feature,Editing,DOMAIN,YES,AI;Processing,bounded_context,EditOperation,Replace Feature é caso de uso de Editing.,08-delivery/issues/GEO-1402.md
+GEO-1403,Benchmark PowerPaint vs Qwen,AI,DOMAIN,YES,Processing,quality,ModelBenchmark,Benchmark de backends.,08-delivery/issues/GEO-1403.md
+GEO-1501,Execução local real,AI,DOMAIN,YES,Processing;Analysis,experimental,"ModelRegistration, ModelBenchmark",Capacidade experimental de IA.,08-delivery/issues/GEO-1501.md
+GEO-1502,Adapter Text2Earth,AI,DOMAIN,YES,Processing;Analysis,experimental,"ModelRegistration, ModelBenchmark",Capacidade experimental de IA.,08-delivery/issues/GEO-1502.md
+GEO-1503,Harness de land-use change,AI,DOMAIN,YES,Processing;Analysis,experimental,"ModelRegistration, ModelBenchmark",Capacidade experimental de IA.,08-delivery/issues/GEO-1503.md
+GEO-1601,MaskCompositor,Editing,DOMAIN,YES,Raster,bounded_context,"EditRevision, Composition",Composição da revisão editada.,08-delivery/issues/GEO-1601.md
+GEO-1603,Publicar overlay tiles,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,PublicationRequest,Processing coordena; Raster gera tiles; Storage registra artefatos.,08-delivery/issues/GEO-1603.md
+GEO-1604,Preview antes de aceitar,Editing,DOMAIN,YES,Projects,bounded_context,EditRevision,Preview e aceite de revisão.,08-delivery/issues/GEO-1604.md
+GEO-1605,Output image validator,Editing,DOMAIN,YES,Raster;AI,domain_policy,EditQualityPolicy,Validação do resultado de edição.,08-delivery/issues/GEO-1605.md
+GEO-1606,GeoTIFF writer resiliente,Raster,DOMAIN,YES,Storage,bounded_context,RasterExportSpec,Escrita raster resiliente.,08-delivery/issues/GEO-1606.md
+GEO-1607,Quality gates por template,Catalog,DOMAIN,YES,Processing;Editing;AI,bounded_context,TemplateQualityPolicy,Quality gates versionados por template.,08-delivery/issues/GEO-1607.md
+GEO-1701,Pilha de histórico,Editing,DOMAIN,YES,Storage,bounded_context,"EditSession, EditRevision",Histórico e reversibilidade da edição.,08-delivery/issues/GEO-1701.md
+GEO-1702,Undo,Editing,DOMAIN,YES,Storage,bounded_context,"EditSession, EditRevision",Histórico e reversibilidade da edição.,08-delivery/issues/GEO-1702.md
+GEO-1703,Redo,Editing,DOMAIN,YES,Storage,bounded_context,"EditSession, EditRevision",Histórico e reversibilidade da edição.,08-delivery/issues/GEO-1703.md
+GEO-1704,Histórico visual,Editing,DOMAIN,YES,Storage,bounded_context,"EditSession, EditRevision",Histórico e reversibilidade da edição.,08-delivery/issues/GEO-1704.md
+GEO-1801,Modelo semântico inicial,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"ClassificationRun, ClassifiedRaster",Classificação semântica.,08-delivery/issues/GEO-1801.md
+GEO-1802,Raster classificado,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"ClassificationRun, ClassifiedRaster",Classificação semântica.,08-delivery/issues/GEO-1802.md
+GEO-1803,Correção manual da classificação,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"ClassificationRun, ClassifiedRaster",Classificação semântica.,08-delivery/issues/GEO-1803.md
+GEO-1901,Polygonize,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"VectorizationRun, VectorResult",Vetorização derivada.,08-delivery/issues/GEO-1901.md
+GEO-1902,Skeletonize/vetorização linear,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"VectorizationRun, VectorResult",Vetorização derivada.,08-delivery/issues/GEO-1902.md
+GEO-1903,Export vetorial,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"VectorizationRun, VectorResult",Vetorização derivada.,08-delivery/issues/GEO-1903.md
+GEO-1904,Vetorização por cor com eyedropper,Segmentation,DOMAIN,YES,Raster;Storage,bounded_context,"VectorizationRun, VectorResult",Vetorização derivada.,08-delivery/issues/GEO-1904.md
+GEO-2001,Band mapping,Analysis,DOMAIN,YES,Raster;Projects;Segmentation,bounded_context,"AnalysisRun, BandMapping, ZonalStatistics",Índices e estatísticas.,08-delivery/issues/GEO-2001.md
+GEO-2002,Calcular índices,Analysis,DOMAIN,YES,Raster;Projects;Segmentation,bounded_context,"AnalysisRun, BandMapping, ZonalStatistics",Índices e estatísticas.,08-delivery/issues/GEO-2002.md
+GEO-2003,Índices RGB aproximados,Analysis,DOMAIN,YES,Raster;Projects;Segmentation,bounded_context,"AnalysisRun, BandMapping, ZonalStatistics",Índices e estatísticas.,08-delivery/issues/GEO-2003.md
+GEO-2004,Estatísticas zonais,Analysis,DOMAIN,YES,Raster;Projects;Segmentation,bounded_context,"AnalysisRun, BandMapping, ZonalStatistics",Índices e estatísticas.,08-delivery/issues/GEO-2004.md
+GEO-2101,Medidas geométricas,Analysis,DOMAIN,YES,Projects;Storage,bounded_context,"AnalysisRun, AnalysisReport","Medidas, operações e relatórios.",08-delivery/issues/GEO-2101.md
+GEO-2102,Operações espaciais,Analysis,DOMAIN,YES,Projects;Storage,bounded_context,"AnalysisRun, AnalysisReport","Medidas, operações e relatórios.",08-delivery/issues/GEO-2102.md
+GEO-2103,Relatórios analíticos,Analysis,DOMAIN,YES,Projects;Storage,bounded_context,"AnalysisRun, AnalysisReport","Medidas, operações e relatórios.",08-delivery/issues/GEO-2103.md
+GEO-2201,Slider antes/depois,Editing,DOMAIN,YES,Projects,presentation_adapter,EditRevision,Comparação de revisões.,08-delivery/issues/GEO-2201.md
+GEO-2202,Diferença visual e por classe,Analysis,DOMAIN,YES,Editing;Segmentation;Storage,bounded_context,"ChangeAnalysis, ScenarioReport",Diferença e relatório de cenário.,08-delivery/issues/GEO-2202.md
+GEO-2203,Relatório de cenário,Analysis,DOMAIN,YES,Editing;Segmentation;Storage,bounded_context,"ChangeAnalysis, ScenarioReport",Diferença e relatório de cenário.,08-delivery/issues/GEO-2203.md
+GEO-2301,Export PNG composto,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2301.md
+GEO-2302,Export GeoTIFF composto,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2302.md
+GEO-2303,Export COG,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2303.md
+GEO-2304,Pacote de auditoria,Storage,DOMAIN,YES,Processing;Catalog;Identity,bounded_context,AuditPackageArtifact,Pacote imutável de evidências e lineage.,08-delivery/issues/GEO-2304.md
+GEO-2305,Metadados de proveniência em GeoTIFF/COG,Storage,DOMAIN,YES,Raster;Processing,bounded_context,ArtifactMetadata,Proveniência de artifact publicada.,08-delivery/issues/GEO-2305.md
+GEO-2401,Onboarding,Identity,DOMAIN,YES,Projects;Catalog,application_experience,OrganizationMembership,Onboarding cria vínculo e primeiro projeto.,08-delivery/issues/GEO-2401.md
+GEO-2402,Painel simplificado,Projects,DOMAIN,YES,Processing,presentation_adapter,ProjectDashboard,Painel centrado no projeto.,08-delivery/issues/GEO-2402.md
+GEO-2403,Prompt assistant local,AI,DOMAIN,YES,Catalog;Editing,bounded_context,PromptBundle,Assistência local a prompts.,08-delivery/issues/GEO-2403.md
+GEO-2404,Variações e escolha,Editing,DOMAIN,YES,AI;Storage,bounded_context,"EditVariant, EditRevision",Variações candidatas e escolha.,08-delivery/issues/GEO-2404.md
+GEO-2405,Erros amigáveis,,PLATFORM,NO,Processing;AI;Catalog,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-2405.md
+GEO-2406,Biblioteca de prompts,Catalog,DOMAIN,YES,AI;Editing,bounded_context,PromptTemplate,Biblioteca versionada.,08-delivery/issues/GEO-2406.md
+GEO-2407,Painel de referências,Projects,DOMAIN,YES,Storage;Editing,presentation_adapter,ReferenceAssetReference,Referências vinculadas ao projeto.,08-delivery/issues/GEO-2407.md
+GEO-2408,Microinterações de geração,Processing,DOMAIN,YES,Editing;AI,presentation_adapter,WorkflowRunProgress,Estado da geração.,08-delivery/issues/GEO-2408.md
+GEO-2409,Wizard de criação de caso de uso,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Criação de casos de uso.,08-delivery/issues/GEO-2409.md
+GEO-2410,Galeria de casos de uso,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Consulta de casos de uso.,08-delivery/issues/GEO-2410.md
+GEO-2502,Organizações e permissões,Identity,DOMAIN,YES,Projects,bounded_context,"Organization, Membership, RoleAssignment",Organizações e permissões.,08-delivery/issues/GEO-2502.md
+GEO-2503,Quotas,Processing,DOMAIN,YES,Identity,bounded_context,"ComputeBudget, ResourceReservation, UsageLedger",Quotas de execução.,08-delivery/issues/GEO-2503.md
+GEO-2601,Logs estruturados,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2601.md
+GEO-2602,Métricas,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2602.md
+GEO-2603,Tracing,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2603.md
+GEO-2604,Dashboard operacional,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2604.md
+GEO-2605,Pacote de diagnóstico por job,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2605.md
+GEO-2606,Taxonomia de erros,Processing,DOMAIN,YES,Identity;Storage;AI,operations,"ExecutionTelemetry, DiagnosticBundle, ErrorRecord",Operação e diagnóstico da execução.,08-delivery/issues/GEO-2606.md
+GEO-2701,Dataset de regressão,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-2701.md
+GEO-2702,Runner de benchmark,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-2702.md
+GEO-2703,Scorecard,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-2703.md
+GEO-2704,Release gate,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-2704.md
+GEO-2705,Harness de captura/exportação,Raster,DOMAIN,YES,Processing;Storage,quality,RasterRegressionCase,Harness de captura e exportação.,08-delivery/issues/GEO-2705.md
+GEO-2706,Harness de vetorização por cor,Segmentation,DOMAIN,YES,Processing,quality,SegmentationRegressionCase,Harness de vetorização.,08-delivery/issues/GEO-2706.md
+GEO-2707,Harness por template de caso de uso,Catalog,DOMAIN,YES,Processing;AI,quality,TemplateRegressionCase,Harness por template.,08-delivery/issues/GEO-2707.md
+GEO-2801,Revisar políticas por fonte,Catalog,DOMAIN,YES,Identity;Processing;Storage,governance,"ProviderPolicy, LicenseAttestation, TemplatePolicy",Governança de fontes e templates.,08-delivery/issues/GEO-2801.md
+GEO-2802,Bloqueios de exportação,Catalog,DOMAIN,YES,Identity;Processing;Storage,governance,"ProviderPolicy, LicenseAttestation, TemplatePolicy",Governança de fontes e templates.,08-delivery/issues/GEO-2802.md
+GEO-2803,Metadados de simulação,Catalog,DOMAIN,YES,Identity;Processing;Storage,governance,"ProviderPolicy, LicenseAttestation, TemplatePolicy",Governança de fontes e templates.,08-delivery/issues/GEO-2803.md
+GEO-2804,Termos internos,Catalog,DOMAIN,YES,Identity;Processing;Storage,governance,"ProviderPolicy, LicenseAttestation, TemplatePolicy",Governança de fontes e templates.,08-delivery/issues/GEO-2804.md
+GEO-2805,Governança de templates sensíveis,Catalog,DOMAIN,YES,Identity;Processing;Storage,governance,"ProviderPolicy, LicenseAttestation, TemplatePolicy",Governança de fontes e templates.,08-delivery/issues/GEO-2805.md
+GEO-2901,Otimizar extração de patches,Raster,DOMAIN,YES,Processing;Storage,performance,"PatchSpec, TilePyramid",Escala e otimização raster.,08-delivery/issues/GEO-2901.md
+GEO-2902,Otimizar overlay tiling,Raster,DOMAIN,YES,Processing;Storage,performance,"PatchSpec, TilePyramid",Escala e otimização raster.,08-delivery/issues/GEO-2902.md
+GEO-2903,Otimizar fila GPU,Processing,DOMAIN,YES,AI,performance,"ResourceReservation, Job",Fila GPU e scheduling.,08-delivery/issues/GEO-2903.md
+GEO-2904,Limitar ROI grande,Editing,DOMAIN,YES,Raster;Processing,domain_policy,EditAreaPolicy,Limites de ROI.,08-delivery/issues/GEO-2904.md
+GEO-2905,Registro local de arquivo grande,Catalog,DOMAIN,YES,Storage;Raster,bounded_context,DataSource,Registro de fonte local grande.,08-delivery/issues/GEO-2905.md
+GEO-2906,Registro operacional WMS/XYZ,Catalog,DOMAIN,YES,Raster,bounded_context,DataSource,Registro de fonte remota.,08-delivery/issues/GEO-2906.md
+GEO-2907,Tiling com overlap e mosaicagem,Raster,DOMAIN,YES,Processing;Storage,performance,"PatchSpec, TilePyramid",Escala e otimização raster.,08-delivery/issues/GEO-2907.md
+GEO-3001,Ambiente beta,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3001.md
+GEO-3002,Tarefas de validação,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3002.md
+GEO-3003,Feedback UX,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3003.md
+GEO-3004,Correção de blockers,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3004.md
+GEO-3101,Inventariar mocks/stubs/fixtures,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3101.md
+GEO-3102,Substituir por integrações reais,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3102.md
+GEO-3103,Bloquear mocks em produção,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3103.md
+GEO-3104,Revisar modularização,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3104.md
+GEO-3105,Bloqueio de mocks em produção,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3105.md
+GEO-3201,E2E sobre mosaico local,Raster,DOMAIN,YES,Processing;Storage,e2e,RasterDataset,E2E de mosaico local.,08-delivery/issues/GEO-3201.md
+GEO-3202,E2E sobre WMS/WMTS/XYZ custom,Catalog,DOMAIN,YES,Raster;Processing,e2e,"DataSource, ProviderPolicy",E2E de fontes remotas.,08-delivery/issues/GEO-3202.md
+GEO-3203,E2E sobre Google Satellite,Catalog,DOMAIN,YES,Raster;Processing,e2e,"DataSource, ProviderPolicy",E2E de fonte externa regulada.,08-delivery/issues/GEO-3203.md
+GEO-3204,E2E múltiplos backends,AI,DOMAIN,YES,Processing;Editing,e2e,"AIBackend, RoutingPolicy",E2E de backends.,08-delivery/issues/GEO-3204.md
+GEO-3205,E2E análise,Analysis,DOMAIN,YES,Processing;Raster,e2e,AnalysisRun,E2E analítico.,08-delivery/issues/GEO-3205.md
+GEO-3206,E2E exportação e auditoria,Processing,DOMAIN,YES,Storage;Catalog,e2e,"ExportRequest, WorkflowRun",E2E de exportação e auditoria.,08-delivery/issues/GEO-3206.md
+GEO-3301,Deploy produção,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3301.md
+GEO-3302,Backup e disaster recovery,Storage,DOMAIN,YES,Identity;Processing,operations,"BackupSet, RestorePoint",Backup e disaster recovery.,08-delivery/issues/GEO-3302.md
+GEO-3303,Monitoramento produção,Processing,DOMAIN,YES,Storage;AI,operations,ExecutionTelemetry,Monitoramento da operação.,08-delivery/issues/GEO-3303.md
+GEO-3304,Plano de suporte,,PLATFORM,NO,,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3304.md
+GEO-3305,Cliente GIS opcional como consumidor da API,,PLATFORM,NO,Identity;Projects;Catalog;Raster;Editing;Segmentation;AI;Storage;Processing;Analysis,delivery_or_platform,PlatformCapability,"UI, backend, CI, release e infraestrutura são mecanismos de entrega ou plataforma, não Bounded Contexts.",08-delivery/issues/GEO-3305.md

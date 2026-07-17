@@ -1,0 +1,18 @@
+{
+  "context": "Analysis",
+  "slug": "analysis",
+  "subdomain_type": "core",
+  "schema_owner": "analysis",
+  "purpose": "Índices, medidas, operações espaciais, mudanças e relatórios analíticos.",
+  "aggregates": [
+    "AnalysisRun",
+    "ChangeAnalysis"
+  ],
+  "allowed_cross_context_dependency": "published_contract_or_event_only",
+  "forbidden": [
+    "cross_context_domain_import",
+    "cross_schema_write",
+    "cross_context_foreign_key",
+    "shared_business_entity"
+  ]
+}

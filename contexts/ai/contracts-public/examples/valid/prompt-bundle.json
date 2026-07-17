@@ -1,0 +1,278 @@
+{
+  "schema_version": "2.0.0",
+  "kind": "PROMPT_BUNDLE",
+  "prompt_bundle_id": "pb_01JZEXAMPLE000000000000001",
+  "revision": 1,
+  "tenant_id": "tenant_demo_001",
+  "organization_id": "org_demo_001",
+  "project_id": "project_demo_001",
+  "template_ref": {
+    "template_id": "tpl_replace_vegetation_001",
+    "template_version": "3.2.0",
+    "template_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "edit_case_id": "edit_case_landcover_replace_001",
+    "edit_case_version": "2.1.0",
+    "compiler_profile": "default-safe-v2",
+    "catalog_snapshot_id": "catalog_snapshot_001"
+  },
+  "prompts": {
+    "locale": "pt-BR",
+    "user_prompt": "Substituir a vegetação selecionada por pavimento.",
+    "internal_prompt": "Replace only the selected vegetation inside the supplied mask with realistic pavement while preserving all surroundings.",
+    "negative_prompt": "buildings, vehicles, text, watermark, changes outside mask",
+    "compiled_fragments": [
+      {
+        "fragment_id": "fragment_safe_inpaint_001",
+        "fragment_version": "1.2.0",
+        "role": "INSTRUCTION",
+        "position": 10,
+        "content_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "rendered_text": "Replace only the selected vegetation inside the supplied mask.",
+        "redaction_state": "CLEAR"
+      }
+    ]
+  },
+  "slots": [
+    {
+      "name": "target_surface",
+      "slot_type": "ENUM",
+      "required": true,
+      "source": "USER",
+      "value": "pavement",
+      "normalized_value": "PAVEMENT",
+      "constraints": {
+        "allowed": [
+          "PAVEMENT",
+          "BARE_SOIL"
+        ]
+      },
+      "sensitive": false,
+      "include_in_hash": true,
+      "validation_status": "VALID"
+    },
+    {
+      "name": "seed",
+      "slot_type": "SEED",
+      "required": true,
+      "source": "SYSTEM",
+      "value": 42,
+      "normalized_value": 42,
+      "constraints": {
+        "minimum": 0
+      },
+      "sensitive": false,
+      "include_in_hash": true,
+      "validation_status": "VALID"
+    }
+  ],
+  "inputs": [
+    {
+      "artifact_id": "artifact_source_raster_001",
+      "role": "SOURCE_RASTER",
+      "artifact_type": "COG",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "binding": "source_image",
+      "required": true,
+      "expected_media_types": [
+        "image/tiff; application=geotiff; profile=cloud-optimized"
+      ],
+      "grid_relation": "PRIMARY"
+    },
+    {
+      "artifact_id": "artifact_mask_001",
+      "role": "MASK",
+      "artifact_type": "MASK",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "binding": "edit_mask",
+      "required": true,
+      "expected_media_types": [
+        "image/tiff; application=geotiff"
+      ],
+      "grid_relation": "SAME_GRID"
+    }
+  ],
+  "policy_snapshots": [
+    {
+      "policy_snapshot_id": "policy_snapshot_provider_001",
+      "policy_type": "PROVIDER",
+      "policy_version": "1.3.0",
+      "decision": "ALLOW_WITH_CONDITIONS",
+      "conditions": {
+        "required_attribution": "Demo Source",
+        "export_source_pixels": false
+      },
+      "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "evaluated_at": "2026-07-15T18:00:00Z",
+      "evaluator": "policy_engine_001"
+    }
+  ],
+  "routing_hints": {
+    "required_capabilities": [
+      "IMAGE_INPAINTING",
+      "MASK_GUIDANCE"
+    ],
+    "preferred_backend_ids": [
+      "backend_qwen_image_edit_001"
+    ],
+    "forbidden_backend_ids": [],
+    "preferred_model_families": [
+      "QWEN_IMAGE_EDIT"
+    ],
+    "execution_modes": [
+      "LOCAL_SERVICE"
+    ],
+    "maximum_latency_ms": 180000,
+    "maximum_cost_units": 12.5,
+    "minimum_quality_profile": "geo-edit-standard-v1",
+    "allow_fallback": true,
+    "maximum_fallbacks": 1,
+    "fallback_policy": "SAME_CAPABILITY",
+    "data_residency": [
+      "BR"
+    ],
+    "determinism_required": false
+  },
+  "postprocess_hints": [
+    {
+      "operation": "CLIP_TO_MASK",
+      "required": true,
+      "parameters": {
+        "feather_pixels": 2
+      },
+      "output_role": "PRIMARY_EDIT",
+      "failure_policy": "FAIL_RUN"
+    },
+    {
+      "operation": "GENERATE_THUMBNAIL",
+      "required": false,
+      "parameters": {
+        "max_side": 512
+      },
+      "output_role": "THUMBNAIL",
+      "failure_policy": "OMIT_OPTIONAL_OUTPUT"
+    }
+  ],
+  "quality_checks": [
+    {
+      "check_id": "quality_outside_mask_001",
+      "check_version": "1.0.0",
+      "severity": "BLOCKING",
+      "operator": "LTE",
+      "threshold": 0.01,
+      "measurement_unit": "ratio",
+      "on_failure": "REJECT",
+      "profile_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "check_id": "quality_grid_preserved_001",
+      "check_version": "1.0.0",
+      "severity": "BLOCKING",
+      "operator": "EQ",
+      "expected": true,
+      "measurement_unit": "boolean",
+      "on_failure": "REJECT",
+      "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "reproducibility": {
+    "seed": 42,
+    "seed_source": "SYSTEM_GENERATED",
+    "determinism": "BEST_EFFORT",
+    "parameter_snapshot": {
+      "steps": 30,
+      "guidance_scale": 4.5
+    },
+    "required_runtime_features": [
+      "fp16",
+      "mask-guidance"
+    ],
+    "minimum_backend_contract_version": "2.0.0",
+    "environment_fingerprint_policy": "RUNTIME_AND_MODEL",
+    "allow_backend_parameter_translation": true
+  },
+  "inheritance_chain": [
+    {
+      "id": "tpl_base_inpaint_001",
+      "version": "1.4.0",
+      "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "id": "tpl_replace_vegetation_001",
+      "version": "3.2.0",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "composition": {
+    "components": [
+      {
+        "component_id": "component_geo_preservation_001",
+        "component_type": "QUALITY_PROFILE",
+        "version": "1.0.0",
+        "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "position": 20,
+        "merge_strategy": "MOST_RESTRICTIVE"
+      }
+    ],
+    "conflict_policy": "ERROR_ON_CONFLICT"
+  },
+  "provenance": {
+    "created_by": "principal_user_001",
+    "compiler_id": "template_compiler_001",
+    "compiler_version": "2.0.0",
+    "source_request_id": "request_compile_001",
+    "correlation_id": "corr_demo_001",
+    "sensitivity": "NORMAL"
+  },
+  "compatibility": {
+    "minimum_reader_version": "2.0.0",
+    "minimum_compiler_version": "2.0.0",
+    "minimum_backend_contract_version": "2.0.0",
+    "compatible_template_major": 3,
+    "legacy_source_version": null,
+    "deprecated_fields_used": [],
+    "forward_compatibility_mode": "EXTENSIONS_ONLY"
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "payload_hash": "7cb3b4ae4b57493e1afc43d279bc9088ef611537209a12a9aa99a8ea4a11d54a",
+    "covered_fields": [
+      "/schema_version",
+      "/kind",
+      "/prompt_bundle_id",
+      "/revision",
+      "/tenant_id",
+      "/organization_id",
+      "/project_id",
+      "/template_ref",
+      "/prompts",
+      "/slots",
+      "/inputs",
+      "/policy_snapshots",
+      "/routing_hints",
+      "/postprocess_hints",
+      "/quality_checks",
+      "/reproducibility",
+      "/inheritance_chain",
+      "/composition",
+      "/provenance",
+      "/compatibility",
+      "/created_at",
+      "/expires_at",
+      "/extensions",
+      "/integrity/canonicalization",
+      "/integrity/hash_algorithm",
+      "/integrity/covered_fields",
+      "/integrity/excluded_fields",
+      "/integrity/signature_required"
+    ],
+    "excluded_fields": [
+      "/integrity/payload_hash",
+      "/integrity/signature"
+    ],
+    "signature_required": false
+  },
+  "extensions": {},
+  "created_at": "2026-07-15T18:00:00Z",
+  "expires_at": null
+}

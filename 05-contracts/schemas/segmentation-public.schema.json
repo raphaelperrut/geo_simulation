@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/segmentation-public.schema.json",
+  "title": "Segmentation Public Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "segmentation_run_id",
+    "raster_dataset_id",
+    "method",
+    "result_kind"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "segmentation_run_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "raster_dataset_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "method": {
+      "enum": [
+        "POINT",
+        "BOX",
+        "TEXT",
+        "EXEMPLAR",
+        "SEMANTIC_CLASSIFICATION",
+        "VECTORIZATION"
+      ]
+    },
+    "class_schema_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "result_kind": {
+      "enum": [
+        "MASK",
+        "CLASSIFIED_RASTER",
+        "VECTOR"
+      ]
+    }
+  }
+}

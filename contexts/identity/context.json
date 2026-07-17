@@ -1,0 +1,18 @@
+{
+  "context": "Identity",
+  "slug": "identity",
+  "subdomain_type": "generic",
+  "schema_owner": "identity",
+  "purpose": "Autenticação federada, organizações, memberships, papéis e decisões de autorização contextual.",
+  "aggregates": [
+    "Organization",
+    "Membership"
+  ],
+  "allowed_cross_context_dependency": "published_contract_or_event_only",
+  "forbidden": [
+    "cross_context_domain_import",
+    "cross_schema_write",
+    "cross_context_foreign_key",
+    "shared_business_entity"
+  ]
+}

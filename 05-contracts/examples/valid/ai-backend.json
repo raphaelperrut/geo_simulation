@@ -1,0 +1,117 @@
+{
+  "schema_version": "2.0.0",
+  "kind": "AI_BACKEND_DESCRIPTOR",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "provider": "local-open-source",
+  "execution_mode": "LOCAL_SERVICE",
+  "interface_methods": [
+    "supports",
+    "estimate",
+    "execute",
+    "validate",
+    "publish"
+  ],
+  "method_contracts": {
+    "supports": {
+      "request_kind": "SUPPORTS_REQUEST",
+      "response_kind": "SUPPORTS_RESPONSE",
+      "side_effects": "NONE",
+      "idempotency": "NATURAL",
+      "timeout_key": "supports_ms"
+    },
+    "estimate": {
+      "request_kind": "ESTIMATE_REQUEST",
+      "response_kind": "ESTIMATE_RESPONSE",
+      "side_effects": "TELEMETRY_READ_ONLY",
+      "idempotency": "FINGERPRINTED",
+      "timeout_key": "estimate_ms"
+    },
+    "execute": {
+      "request_kind": "EXECUTE_REQUEST",
+      "response_kind": "EXECUTE_RESPONSE",
+      "side_effects": "STAGED_OUTPUTS",
+      "idempotency": "OPERATION_FINGERPRINT_AND_ATTEMPT",
+      "timeout_key": "execute_ms"
+    },
+    "validate": {
+      "request_kind": "VALIDATE_REQUEST",
+      "response_kind": "VALIDATE_RESPONSE",
+      "side_effects": "VALIDATION_REPORT_STAGE",
+      "idempotency": "OUTPUT_HASH_AND_PROFILE",
+      "timeout_key": "validate_ms"
+    },
+    "publish": {
+      "request_kind": "PUBLISH_REQUEST",
+      "response_kind": "PUBLISH_RESPONSE",
+      "side_effects": "OFFICIAL_ARTIFACT_PROMOTION",
+      "idempotency": "PUBLICATION_KEY_COMPARE_AND_SET",
+      "timeout_key": "publish_ms"
+    }
+  },
+  "capability_manifest_ids": [
+    "capability_qwen_inpaint_001"
+  ],
+  "model_manifest_ids": [
+    "model_qwen_image_edit_001"
+  ],
+  "supported_contracts": {
+    "prompt_bundle": ">=2.0.0 <3.0.0",
+    "execution_plan": ">=1.0.0 <2.0.0",
+    "artifact": ">=2.0.0 <3.0.0"
+  },
+  "resource_profile": {
+    "minimum_vram_mb": 12288,
+    "maximum_pixels": 16777216,
+    "supported_dtypes": [
+      "uint8",
+      "float16"
+    ],
+    "gpu_required": true
+  },
+  "timeout_profile": {
+    "supports_ms": 1000,
+    "estimate_ms": 2000,
+    "execute_ms": 300000,
+    "validate_ms": 60000,
+    "publish_ms": 30000
+  },
+  "concurrency_profile": {
+    "max_concurrent_executions": 1,
+    "queue_supported": true,
+    "cancellation_supported": true
+  },
+  "health_contract": {
+    "startup": "startup probe through local adapter port",
+    "readiness": "model and checkpoint loaded or loadable",
+    "diagnostics": "sanitized dependency and device diagnostics"
+  },
+  "error_mapping": [
+    {
+      "backend_code": "CUDA_OOM",
+      "category": "RESOURCE_EXHAUSTED",
+      "retryable": false
+    },
+    {
+      "backend_code": "MODEL_LOAD",
+      "category": "MODEL_LOAD_FAILED",
+      "retryable": true
+    }
+  ],
+  "security_profile": {
+    "data_residency": [
+      "BR",
+      "LOCAL_ONLY"
+    ],
+    "network_egress": "DENY",
+    "remote_code_disabled": true,
+    "secret_handling": "REFERENCE_ONLY"
+  },
+  "production_status": "REVIEW",
+  "feature_flag": "ai.backend.qwen_image_edit",
+  "integrity": {
+    "descriptor_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "signature_required": false,
+    "signature_ref": null
+  }
+}

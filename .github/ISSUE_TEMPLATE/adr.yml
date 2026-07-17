@@ -1,0 +1,35 @@
+name: Proposta de ADR
+description: Solicitar decisão arquitetural material
+title: "adr: "
+labels: ["type:adr", "needs-adr"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema e contexto
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Contextos, contratos e issues afetados
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas reais
+    validations:
+      required: true
+  - type: textarea
+    id: consequences
+    attributes:
+      label: Consequências, riscos e custos
+    validations:
+      required: true
+  - type: textarea
+    id: migration
+    attributes:
+      label: Compatibilidade, migration e rollback
+    validations:
+      required: true

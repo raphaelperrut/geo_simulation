@@ -1,0 +1,35 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "RESPONSE",
+  "method": "estimate",
+  "request_id": "request_estimate_001",
+  "status": "OK",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "model_manifest_id": "model_qwen_image_edit_001",
+  "diagnostics": [],
+  "warnings": [],
+  "started_at": "2026-07-15T21:00:00Z",
+  "completed_at": "2026-07-15T21:00:01Z",
+  "error": null,
+  "eligible": true,
+  "estimated_latency_ms": {
+    "low": 45000,
+    "high": 90000
+  },
+  "estimated_queue_ms": {
+    "low": 0,
+    "high": 10000
+  },
+  "estimated_vram_mb": 11000,
+  "estimated_ram_mb": 4096,
+  "estimated_cpu_seconds": 8.0,
+  "estimated_gpu_seconds": 65.0,
+  "estimated_cost_units": 3.2,
+  "estimated_output_bytes": 4194304,
+  "confidence": 0.82,
+  "estimation_model_version": "1.0.0",
+  "admission_recommendation": "ACCEPT",
+  "expires_at": "2026-07-15T21:05:00Z",
+  "reason_codes": []
+}

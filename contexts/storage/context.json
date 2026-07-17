@@ -1,0 +1,19 @@
+{
+  "context": "Storage",
+  "slug": "storage",
+  "subdomain_type": "generic",
+  "schema_owner": "storage",
+  "purpose": "Artefatos imutáveis, object refs, hashes, lineage e retenção.",
+  "aggregates": [
+    "Artifact",
+    "ArtifactRelation",
+    "RetentionPolicy"
+  ],
+  "allowed_cross_context_dependency": "published_contract_or_event_only",
+  "forbidden": [
+    "cross_context_domain_import",
+    "cross_schema_write",
+    "cross_context_foreign_key",
+    "shared_business_entity"
+  ]
+}

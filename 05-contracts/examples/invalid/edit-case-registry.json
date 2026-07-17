@@ -1,0 +1,245 @@
+{
+  "schema_version": "2.0.0",
+  "kind": "EDIT_CASE_DEFINITION",
+  "edit_case_id": "edit_case_landcover_replace_001",
+  "edit_case_version": "2.1.0",
+  "family_id": "family_landcover_edit_001",
+  "slug": "replace-vegetation-with-pavement",
+  "name": "Substituir vegetação por pavimento",
+  "description": "Caso de edição controlada para substituir somente a vegetação dentro de uma máscara por superfície pavimentada.",
+  "category": "land-cover-editing",
+  "tags": [
+    "vegetation",
+    "pavement",
+    "inpainting"
+  ],
+  "owner": {
+    "principal_id": "principal_product_owner_001",
+    "team": "Catalog Product"
+  },
+  "approvers": [
+    {
+      "principal_id": "principal_ai_lead_001",
+      "team": "AI"
+    },
+    {
+      "principal_id": "principal_policy_001",
+      "team": "Governance"
+    }
+  ],
+  "lifecycle": {
+    "state": "APPROVED",
+    "state_revision": 4,
+    "effective_from": "2026-07-15T18:00:00Z",
+    "effective_until": null,
+    "blocked_reason": null,
+    "deprecation": {
+      "deprecated_at": null,
+      "migration_deadline": null
+    },
+    "replacement": null
+  },
+  "workflow": {
+    "workflow_version": "1.0.0",
+    "transitions": [
+      {
+        "from": "DRAFT",
+        "to": "EXPERIMENTAL",
+        "gate": "schema-and-fixtures",
+        "evidence_required": true
+      },
+      {
+        "from": "EXPERIMENTAL",
+        "to": "REVIEW",
+        "gate": "benchmark-minimum",
+        "evidence_required": true
+      },
+      {
+        "from": "REVIEW",
+        "to": "APPROVED",
+        "gate": "technical-policy-quality-approval",
+        "evidence_required": true
+      },
+      {
+        "from": "APPROVED",
+        "to": "DEPRECATED",
+        "gate": "deprecation-plan",
+        "evidence_required": true
+      }
+    ],
+    "evidence_artifact_ids": [
+      "artifact_benchmark_report_001",
+      "artifact_approval_record_001"
+    ]
+  },
+  "supported_operations": [
+    "EDIT"
+  ],
+  "input_profile": {
+    "roles": [
+      {
+        "role": "SOURCE_RASTER",
+        "required": true,
+        "artifact_types": [
+          "COG",
+          "GEOTIFF"
+        ],
+        "media_types": [
+          "image/tiff; application=geotiff"
+        ],
+        "min_count": 1,
+        "max_count": 1,
+        "grid_requirement": "PRIMARY"
+      },
+      {
+        "role": "MASK",
+        "required": true,
+        "artifact_types": [
+          "MASK"
+        ],
+        "media_types": [
+          "image/tiff; application=geotiff"
+        ],
+        "min_count": 1,
+        "max_count": 1,
+        "grid_requirement": "SAME_GRID"
+      }
+    ],
+    "slots": [
+      {
+        "name": "target_surface",
+        "slot_type": "ENUM",
+        "required": true,
+        "constraints": {
+          "allowed": [
+            "PAVEMENT",
+            "BARE_SOIL"
+          ]
+        }
+      }
+    ],
+    "maximum_pixels": 16777216,
+    "allowed_dtypes": [
+      "uint8",
+      "uint16"
+    ],
+    "source_policy_required": true
+  },
+  "output_profile": {
+    "outputs": [
+      {
+        "role": "PRIMARY_EDIT",
+        "artifact_type": "COG",
+        "required": true,
+        "official": true,
+        "retention_class": "project",
+        "publication_gate": "geo-edit-quality-v1",
+        "synthetic_status": "MIXED"
+      },
+      {
+        "role": "QUALITY_REPORT",
+        "artifact_type": "REPORT",
+        "required": true,
+        "official": false,
+        "retention_class": "audit",
+        "publication_gate": "report-schema-v1",
+        "synthetic_status": "DERIVED_REAL"
+      },
+      {
+        "role": "THUMBNAIL",
+        "artifact_type": "THUMBNAIL",
+        "required": false,
+        "official": false,
+        "retention_class": "ephemeral",
+        "publication_gate": "image-safe-v1",
+        "synthetic_status": "MIXED"
+      }
+    ]
+  },
+  "template_refs": [
+    {
+      "template_id": "tpl_replace_vegetation_001",
+      "version_constraint": ">=3.2.0 <4.0.0",
+      "template_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "minimum_state": "APPROVED",
+      "default": true
+    }
+  ],
+  "validation_profile": {
+    "benchmark_profile_id": "benchmark_geo_edit_001",
+    "quality_gate_ids": [
+      "quality_outside_mask_001",
+      "quality_grid_preserved_001"
+    ],
+    "minimum_samples": 20,
+    "regression_policy": "BLOCK"
+  },
+  "publication_policy": {
+    "sensitivity": "NORMAL",
+    "audiences": [
+      "TENANT_USERS"
+    ],
+    "human_review_required": false,
+    "export_allowed": true,
+    "data_residency": [
+      "BR"
+    ],
+    "license_attestation_id": "license_attestation_demo_001",
+    "conditions": {
+      "synthetic_label_required": true
+    }
+  },
+  "artifact_requirements": [
+    {
+      "purpose": "INPUT_FIXTURE",
+      "artifact_type": "COG",
+      "required": true
+    },
+    {
+      "purpose": "EXPECTED_OUTPUT",
+      "artifact_type": "COG",
+      "required": true
+    },
+    {
+      "purpose": "BENCHMARK_REPORT",
+      "artifact_type": "REPORT",
+      "required": true
+    },
+    {
+      "purpose": "ROLLBACK_REPORT",
+      "artifact_type": "REPORT",
+      "required": true
+    }
+  ],
+  "rollback_policy": {
+    "actions": [
+      "BLOCK_VERSION",
+      "RESTORE_DEFAULT",
+      "PUBLISH_CORRECTIVE_VERSION"
+    ],
+    "target_rto_minutes": 30,
+    "authority": "principal_product_owner_001",
+    "rehearsal_artifact_id": "artifact_rollback_rehearsal_001"
+  },
+  "lineage": {
+    "supersedes": {
+      "edit_case_id": "edit_case_landcover_replace_001",
+      "version": "2.0.0"
+    },
+    "change_summary": "Adiciona output report obrigatório e fixa template major 3."
+  },
+  "compatibility": {
+    "minimum_registry_reader_version": "2.0.0",
+    "prompt_bundle_major": 2,
+    "template_contract_major": 1
+  },
+  "integrity": {
+    "canonicalization": "RFC8785-JCS",
+    "hash_algorithm": "SHA-256",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "signature_required": false,
+    "signature_ref": null
+  },
+  "created_at": "2026-07-15T16:00:00Z",
+  "updated_at": "2026-07-15T18:00:00Z"
+}

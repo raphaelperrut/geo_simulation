@@ -1,0 +1,19 @@
+﻿finding_id,severity,finding,status,resolution,owner
+G-01,BLOCKER,Não existia gate consolidado de CTO/investimento e semântica GO/NO-GO.,RESOLVED_DOCUMENTALLY,06-quality/CTO_REVIEW_STANDARD.md,Owner + CTO
+G-02,BLOCKER,"SLO de produção 99,5% coexistia com topologia single-host sem separação formal de classe.",RESOLVED_DOCUMENTALLY,ADR-079; 06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,CTO + SRE
+G-03,BLOCKER,Custo total e custo unitário não podiam ser respondidos com benchmark/preços calibrados.,RESOLVED_WITH_PRODUCTION_CONDITION,ADR-077; 06-quality/CAPACITY_COST_AND_FINOPS.md,Owner + FinOps
+G-04,HIGH,"Vendor lock-in estava citado apenas como trade-off, sem matriz ou exit rehearsal.",RESOLVED_DOCUMENTALLY,ADR-078; 06-quality/VENDOR_PORTABILITY_AND_EXIT.md,Architecture
+G-05,HIGH,Não havia catálogo consolidado de gargalos e dependências escondidas.,RESOLVED_DOCUMENTALLY,10-audit/PHASE_G_CONTROL_MATRIX.csv,CTO + owners
+G-06,HIGH,"GPU possuía admission control, mas sem classes, headroom e gate econômico integrado.",RESOLVED_DOCUMENTALLY,ADR-077; ADR-079,AI + SRE
+G-07,HIGH,"Fila não possuía idade alvo, quarentena, retry budget e reconciliação explicitados em um padrão operacional.",RESOLVED_DOCUMENTALLY,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,Processing + SRE
+G-08,HIGH,"Backup/DR existia por ADR, mas faltava sequência integrada de restore e game day.",RESOLVED_DOCUMENTALLY,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,Storage + SRE
+G-09,HIGH,"Migração/rollback existia dispersa, sem matriz única para app/schema/model/config.",RESOLVED_DOCUMENTALLY,06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,DevOps + Data
+G-10,BLOCKER,"LGPD estava dispersa e não cobria inventário, papéis, RIPD, titulares, incidente e transferências.",RESOLVED_DOCUMENTALLY,ADR-080; 06-quality/PRIVACY_SECURITY_LGPD_STANDARD.md,Security/Legal
+G-11,HIGH,Observabilidade não fixava error budget e política de freeze por consumo.,RESOLVED_DOCUMENTALLY,ADR-079; 06-quality/OPERATIONAL_RESILIENCE_STANDARD.md,SRE
+G-12,HIGH,"Não havia critério de custo/desperdício para retry, OOM e output rejeitado.",RESOLVED_DOCUMENTALLY,06-quality/CAPACITY_COST_AND_FINOPS.md,FinOps + AI
+G-13,MEDIUM,"Portabilidade de identidade, objetos, modelos e CI não era testada.",RESOLVED_DOCUMENTALLY,06-quality/VENDOR_PORTABILITY_AND_EXIT.md,Architecture + DevOps
+G-14,MEDIUM,Threat model e incident tabletop não estavam consolidados no gate final.,RESOLVED_DOCUMENTALLY,06-quality/PRIVACY_SECURITY_LGPD_STANDARD.md,Security
+G-15,HIGH,Estado documental poderia ser confundido com prontidão de produção.,RESOLVED_DOCUMENTALLY,README.md; PROJECT_STATUS.md; manifest.json,Owner
+G-16,MEDIUM,Checklist de versão/depreciação não estava ligado ao CTO gate.,RESOLVED_DOCUMENTALLY,CTO_REVIEW_STANDARD.md; RELEASE_GATES.md,Architecture
+G-17,HIGH,Não havia matriz de decisão de investimento por piloto versus produção.,RESOLVED_DOCUMENTALLY,10-audit/PHASE_G_INVESTMENT_GATE_MATRIX.csv,Owner + CTO
+G-18,HIGH,Validadores A–F não verificavam os controles econômicos/operacionais da Fase G.,RESOLVED,10-audit/validate_phase_g.py,QA + CTO

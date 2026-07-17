@@ -1,0 +1,40 @@
+{
+  "phase": "E",
+  "review": "SPECIFICATIONS_REVALIDATION_V2",
+  "status": "PASS",
+  "specifications": 6,
+  "schema_count": 22,
+  "valid_fixtures": 22,
+  "invalid_fixtures": 22,
+  "yaml_examples": 1,
+  "hash_golden_vectors": 1,
+  "ai_backend_methods": [
+    "supports",
+    "estimate",
+    "execute",
+    "validate",
+    "publish"
+  ],
+  "ai_backend_wire_messages": 10,
+  "artifact_profiles": [
+    "AUDIT",
+    "COG",
+    "GEOTIFF",
+    "MASK",
+    "PREVIEW",
+    "REPORT",
+    "THUMBNAIL",
+    "VECTOR"
+  ],
+  "artifact_profile_valid_fixtures": 8,
+  "artifact_profile_invalid_fixtures": 8,
+  "semantic_negative_mutations": 8,
+  "matrix_rows": 6,
+  "legacy_validators": {
+    "validate_phase_a.py": "PASS",
+    "validate_phase_b.py": "PASS",
+    "validate_phase_c.py": "PASS",
+    "validate_phase_d.py": "PASS"
+  },
+  "errors": []
+}

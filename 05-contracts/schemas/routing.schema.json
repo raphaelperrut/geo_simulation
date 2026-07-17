@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/routing.schema.json",
+  "title": "Deterministic Routing Decision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "routing_decision_id",
+    "tenant_id",
+    "operation",
+    "candidate_order",
+    "selected_candidate",
+    "rejected_candidates",
+    "allow_fallback",
+    "maximum_fallbacks",
+    "effective_backend_id",
+    "effective_model_manifest_id",
+    "decision_hash",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "routing_decision_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "operation": {
+      "type": "string"
+    },
+    "candidate_order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 128
+      }
+    },
+    "selected_candidate": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "rejected_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "reason_codes"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "allow_fallback": {
+      "type": "boolean"
+    },
+    "maximum_fallbacks": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3
+    },
+    "effective_backend_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "effective_model_manifest_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "backend_changed_by_fallback": {
+      "type": "boolean"
+    },
+    "fallback_history": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 128
+      }
+    },
+    "decision_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

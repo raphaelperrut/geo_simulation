@@ -1,0 +1,33 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "REQUEST",
+  "method": "estimate",
+  "request_id": "request_estimate_001",
+  "correlation_id": "correlation_demo_001",
+  "tenant_id": "tenant_demo_001",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "deadline": "2026-07-15T22:00:00Z",
+  "idempotency_key": null,
+  "cancellation_token_ref": "cancel_token_demo_001",
+  "trace_context": {
+    "traceparent": "00-demo-trace"
+  },
+  "operation": "REPLACE_REGION",
+  "prompt_bundle_ref": {
+    "artifact_id": "artifact_prompt_bundle_001",
+    "sha256": "661f9f563faf4b19e730cdcfe93420e7ab4aedf15159a3dce6c589bacef34b51",
+    "role": "PROMPT_BUNDLE"
+  },
+  "execution_candidate": {
+    "patches": 4,
+    "pixels": 1048576
+  },
+  "priority": "NORMAL",
+  "budget": {
+    "maximum_cost_units": 12.5
+  },
+  "telemetry_snapshot": {
+    "snapshot_id": "telemetry_snapshot_001"
+  }
+}

@@ -1,0 +1,23 @@
+﻿work_package_id,evidence_status,executed_at,valid_until,environment,artifact_path,sha256,result,approvers,notes
+GWP-001,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-001/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-002,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-002/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-003,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-003/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-004,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-004/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-005,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-005/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-006,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-006/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-007,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-007/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-008,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-008/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-009,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-009/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-010,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-010/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-011,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-011/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-012,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-012/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-013,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-013/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-014,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-014/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-015,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-015/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-016,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-016/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-017,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-017/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-018,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-018/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-019,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-019/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-020,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-020/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-021,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-021/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.
+GWP-022,NOT_EXECUTED,,,,10-audit/evidence/phase-g/GWP-022/evidence.json,,,,Planejado; ausência de arquivo executado não é PASS.

@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0.0",
+  "kind": "ARTIFACT",
+  "artifact_id": "artifact_preview_profile_001",
+  "tenant_id": "tenant_demo_001",
+  "organization_id": "org_demo_001",
+  "project_id": "project_demo_001",
+  "workflow_run_id": "workflow_run_demo_001",
+  "job_id": "job_demo_001",
+  "operation_id": "operation_demo_001",
+  "artifact_type": "PREVIEW",
+  "role": "PREVIEW",
+  "media_type": "image/png",
+  "format_profile": "preview-profile-v1",
+  "storage": {
+    "storage_uri": "s3://tenant-demo/artifacts/artifact_preview_profile_001",
+    "object_version": "v1",
+    "size_bytes": 1048576,
+    "encryption_profile": "sse-kms-tenant-v1"
+  },
+  "integrity": {
+    "hash_algorithm": "SHA-256",
+    "sha256": "50a7af5b18102fdfb3f706f256669bafca0770a2c7b9e26880523a5b6e9b4ea6",
+    "metadata_hash": "17d85f7ce8cf3e4cd8ba2b4d79f92576d1a9fa0e850e3bb44f1ddf8605a90a41",
+    "chunk_hashes": [],
+    "signature_required": false,
+    "signature_ref": null
+  },
+  "lifecycle": "AVAILABLE",
+  "retention_class": "project",
+  "synthetic_status": "MIXED",
+  "classification": "INTERNAL",
+  "lineage": [
+    {
+      "relation": "PREVIEW_OF",
+      "artifact_id": "artifact_source_reference_001",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "created_at": "2026-07-15T18:05:00Z",
+  "created_by": "principal_worker_gpu_001",
+  "metadata_schema_version": "2.0.0",
+  "geospatial": null,
+  "type_profile": {
+    "width": 1024,
+    "height": 768,
+    "derivation": "downsampled map preview",
+    "limitations": [
+      "NOT_SOURCE_PIXELS",
+      "NOT_FOR_MEASUREMENT"
+    ],
+    "watermark": true
+  },
+  "validation": {
+    "status": "PASSED",
+    "validator_version": "2.0.0",
+    "checks": [
+      {
+        "check": "preview-profile",
+        "status": "PASS",
+        "details": {}
+      }
+    ],
+    "evidence_artifact_ids": [
+      "artifact_quality_report_001"
+    ]
+  }
+}

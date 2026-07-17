@@ -1,0 +1,37 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "RESPONSE",
+  "method": "execute",
+  "request_id": "request_execute_001",
+  "status": "OK",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "model_manifest_id": "model_qwen_image_edit_001",
+  "diagnostics": [],
+  "warnings": [],
+  "started_at": "2026-07-15T21:00:00Z",
+  "completed_at": "2026-07-15T21:00:01Z",
+  "error": null,
+  "execution_status": "SUCCEEDED",
+  "staged_outputs": [
+    {
+      "artifact_id": "artifact_stage_output_001",
+      "sha256": "a7620a7cad8017867aeff91a8ebf92f75dc63c1904b3265f7a616d589d847357",
+      "role": "PRIMARY_EDIT"
+    }
+  ],
+  "metrics": {
+    "gpu_seconds": 63.2,
+    "peak_vram_mb": 10800
+  },
+  "effective_parameters": {
+    "steps": 30,
+    "guidance_scale": 4.5
+  },
+  "checkpoint_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reproducibility_fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "diagnostic_artifact_ids": [
+    "artifact_diagnostic_001"
+  ],
+  "completion_disposition": "READY_FOR_VALIDATION"
+}

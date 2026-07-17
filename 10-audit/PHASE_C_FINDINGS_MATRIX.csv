@@ -1,0 +1,23 @@
+finding_id,finding,severity,resolution,status
+C-01,Layout horizontal de domínio/aplicação,BLOCKER,Substituído por layout context-first; ADR-041 altera ADR-011/012.,RESOLVED_IN_REPOSITORY
+C-02,Lista de 19 contextos incluía capabilities técnicas e etapas de processo,HIGH,Consolidada em dez Bounded Contexts canônicos.,RESOLVED_IN_REPOSITORY
+C-03,EditJob/EditOperation misturavam Editing e Processing,BLOCKER,EditOperation fica em Editing; WorkflowRun/Job em Processing; integração por snapshot/evento.,RESOLVED_IN_REPOSITORY
+C-04,Raster Asset e Artifact tinham ownership sobreposto,BLOCKER,RasterDataset/GridSpec ficam em Raster; bytes/hash/lineage/retention ficam em Storage.,RESOLVED_IN_REPOSITORY
+C-05,"Source, provider policy, licença, templates e edit cases estavam fragmentados",HIGH,Consolidados em Catalog; capability/model routing permanece em AI.,RESOLVED_IN_REPOSITORY
+C-06,"Publishing, Export e Quotas tratados como contextos autônomos",HIGH,Modelados como processos/aggregates de Processing; outputs registrados em Storage.,RESOLVED_IN_REPOSITORY
+C-07,Audit/Provenance e Operations/Diagnostics eram pseudo-contextos universais,HIGH,"Transformados em eventos, projeções e capacidades de plataforma sem write ownership universal.",RESOLVED_IN_REPOSITORY
+C-08,Ausência de linguagem ubíqua e termos ambíguos,HIGH,Criado glossário normativo e termos banidos sem qualificador.,RESOLVED_IN_REPOSITORY
+C-09,Ausência de catálogo de aggregates e invariantes,HIGH,Criado catálogo tático por contexto.,RESOLVED_IN_REPOSITORY
+C-10,Eventos sem catálogo de producer/consumer/versionamento,HIGH,Criado catálogo de eventos e envelope obrigatório.,RESOLVED_IN_REPOSITORY
+C-11,Issues e sprints sem owner DDD verificável,BLOCKER,229 issues e 35 sprints mapeados e anotados.,RESOLVED_IN_REPOSITORY
+C-12,ADRs sem enquadramento por contexto,MEDIUM,41 ADRs mapeados; ADR-013 superseded; ADR-041 aceito.,RESOLVED_IN_REPOSITORY
+C-13,Integrações externas sem ACL explícita por contexto,HIGH,"ACLs obrigatórias documentadas para IdP, fontes, geo, IA, fila e storage.",RESOLVED_IN_REPOSITORY
+C-14,Shared Kernel sem limite formal,HIGH,Kernel reduzido a IDs/envelope/primitives estáveis; regras de negócio proibidas.,RESOLVED_IN_REPOSITORY
+C-15,Sem gate automatizado de conformance DDD,BLOCKER,Criado `validate_phase_c.py` e matrizes normativas.,RESOLVED_IN_REPOSITORY
+C-16,Destinos ativos de sprint ainda apontavam para pacotes horizontais,BLOCKER,Seções ativas reescritas para contexts/apps/platform; caminhos históricos ficaram apenas no trecho-fonte literal.,RESOLVED_IN_REPOSITORY
+C-17,FOUNDATION era tratado como 11º contexto em issues e sprints,HIGH,Substituído por PLATFORM como escopo não-BC; matriz distingue primary_context de delivery_scope.,RESOLVED_IN_REPOSITORY
+C-18,"Layout context-first estava apenas descrito, não materializado",BLOCKER,"Criados contexts/, apps/, platform/, infra/ e migrations/ com manifests e regras de ownership.",RESOLVED_IN_REPOSITORY
+C-19,Roadmap não possuía visão/backlog navegável por Bounded Context,HIGH,Criado ROADMAP_BY_BOUNDED_CONTEXT.md e dez backlogs de contexto mais backlog de plataforma.,RESOLVED_IN_REPOSITORY
+C-20,"Identity, Projects, Editing, Segmentation e Analysis não possuíam public contracts validáveis",BLOCKER,"Criados schemas Draft 2020-12, fixtures válidas/inválidas e producer-owned contract folders.",RESOLVED_IN_REPOSITORY
+C-21,Contratos centralizados contrariavam ownership do producer,HIGH,Fonte canônica movida/materializada nos contextos; 05-contracts tornou-se registry gerado e sincronizável.,RESOLVED_IN_REPOSITORY
+C-22,"Cross-context issues tinham classificação, mas não slices executáveis",HIGH,"Todas as issues receberam tabela de slices, destinos e integração; GEO-0104/GEO-0206 receberam split obrigatório.",RESOLVED_IN_REPOSITORY

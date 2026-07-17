@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "organization_id": "org-00000001",
+  "subject_id": "sub-00000001",
+  "membership_state": "ACTIVE",
+  "roles": [
+    "EDITOR"
+  ],
+  "decision_version": 1
+}

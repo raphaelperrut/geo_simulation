@@ -1,0 +1,21 @@
+{
+  "phase": "D",
+  "review": "ADR_DEFINITIVE_REVALIDATION_V2",
+  "status": "PASS",
+  "adr_records": 80,
+  "accepted": 79,
+  "superseded": 1,
+  "new_adrs_from_baseline_41": 39,
+  "post_phase_d_cto_adrs": 4,
+  "gap_findings": 35,
+  "revalidation_findings": 9,
+  "template_conformance": 80,
+  "dependency_cycles": 0,
+  "markdown_link_errors": 0,
+  "legacy_validators": {
+    "validate_phase_a.py": "PASS",
+    "validate_phase_b.py": "PASS",
+    "validate_phase_c.py": "PASS"
+  },
+  "errors": []
+}

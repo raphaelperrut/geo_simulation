@@ -1,0 +1,42 @@
+adr,title,scope,is_bounded_context,status,path
+ADR-001,MapLibre GL JS como biblioteca de mapa,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-001-biblioteca-de-mapa.md
+ADR-002,Celery e Redis para jobs assíncronos,Processing,YES,Accepted,03-architecture/adrs/ADR-002-fila-de-jobs.md
+ADR-003,API S3 com MinIO local,Storage,YES,Accepted,03-architecture/adrs/ADR-003-storage-de-objetos.md
+ADR-004,TanStack Query e Zustand,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-004-estado-frontend.md
+ADR-005,Terra Draw e canvas raster próprio,Editing,YES,Accepted,03-architecture/adrs/ADR-005-canvas-de-edicao.md
+ADR-006,Diffusers como runtime SDXL/ControlNet,AI,YES,Accepted,03-architecture/adrs/ADR-006-execucao-sdxl.md
+ADR-007,Keycloak como provedor de identidade,Identity,YES,Accepted,03-architecture/adrs/ADR-007-provedor-de-autenticacao.md
+ADR-008,Docker Compose endurecido como primeira implantação,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-008-deploy-de-producao.md
+ADR-009,Adapter e gate de política por fonte,Catalog,YES,Accepted,03-architecture/adrs/ADR-009-politica-de-fonte-google-satellite.md
+ADR-010,Workers PyTorch/CUDA com adapters por modelo,AI,YES,Accepted,03-architecture/adrs/ADR-010-model-serving.md
+ADR-011,Estrutura do monorepo e ownership modular,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-011-estrutura-do-monorepo-e-ownership-modular.md
+ADR-012,Direção de dependências e arquitetura hexagonal,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-012-direcao-de-dependencias-e-arquitetura-hexagonal.md
+ADR-013,Bounded contexts e ownership de dados,PLATFORM,NO,Superseded by ADR-041,03-architecture/adrs/ADR-013-bounded-contexts-e-ownership-de-dados.md
+ADR-014,Multi-tenancy desde a primeira migration,Identity,YES,Accepted,03-architecture/adrs/ADR-014-multi-tenancy-desde-a-primeira-migration.md
+ADR-015,Autorização contextual e menor privilégio,Identity,YES,Accepted,03-architecture/adrs/ADR-015-autorizacao-contextual-e-menor-privilegio.md
+ADR-016,Unit of Work e Transactional Outbox,Processing,YES,Accepted,03-architecture/adrs/ADR-016-unit-of-work-e-transactional-outbox.md
+ADR-017,Modelo de execução WorkflowRun–Operation–Job–TaskAttempt,Processing,YES,Accepted,03-architecture/adrs/ADR-017-modelo-de-execucao-workflowrun-operation-job-taskattempt.md
+ADR-018,"Idempotência, deduplicação e replay seguro",Processing,YES,Accepted,03-architecture/adrs/ADR-018-idempotencia-deduplicacao-e-replay-seguro.md
+ADR-019,Máquina de estados e cancelamento cooperativo de jobs,Processing,YES,Accepted,03-architecture/adrs/ADR-019-maquina-de-estados-e-cancelamento-cooperativo-de-jobs.md
+ADR-020,"Artifact Contract, imutabilidade e lineage",Storage,YES,Accepted,03-architecture/adrs/ADR-020-artifact-contract-imutabilidade-e-lineage.md
+ADR-021,"Retenção, expiração e coleta de artefatos",Storage,YES,Accepted,03-architecture/adrs/ADR-021-retencao-expiracao-e-coleta-de-artefatos.md
+ADR-022,COG como formato raster canônico de publicação,Raster,YES,Accepted,03-architecture/adrs/ADR-022-cog-como-formato-raster-canonico-de-publicacao.md
+ADR-023,Contrato de referência geoespacial e semântica de grade,Raster,YES,Accepted,03-architecture/adrs/ADR-023-contrato-de-referencia-geoespacial-e-semantica-de-grade.md
+ADR-024,Remote Source Gateway,Catalog,YES,Accepted,03-architecture/adrs/ADR-024-remote-source-gateway.md
+ADR-025,Prompt Bundle como entrada reproduzível,AI,YES,Accepted,03-architecture/adrs/ADR-025-prompt-bundle-como-entrada-reproduzivel.md
+ADR-026,Edit Case Registry,Catalog,YES,Accepted,03-architecture/adrs/ADR-026-edit-case-registry.md
+ADR-027,Ciclo de vida e compilação de templates,Catalog,YES,Accepted,03-architecture/adrs/ADR-027-ciclo-de-vida-e-compilacao-de-templates.md
+ADR-028,AI Backend Contract,AI,YES,Accepted,03-architecture/adrs/ADR-028-ai-backend-contract.md
+ADR-029,Capability Registry,AI,YES,Accepted,03-architecture/adrs/ADR-029-capability-registry.md
+ADR-030,Política de roteamento de IA,AI,YES,Accepted,03-architecture/adrs/ADR-030-politica-de-roteamento-de-ia.md
+ADR-031,Execution Plan imutável,Processing,YES,Accepted,03-architecture/adrs/ADR-031-execution-plan-imutavel.md
+ADR-032,Quality Gate Contract,Processing,YES,Accepted,03-architecture/adrs/ADR-032-quality-gate-contract.md
+ADR-033,Model Manifest e imutabilidade de checkpoints,AI,YES,Accepted,03-architecture/adrs/ADR-033-model-manifest-e-imutabilidade-de-checkpoints.md
+ADR-034,Observabilidade ponta a ponta,Processing,YES,Accepted,03-architecture/adrs/ADR-034-observabilidade-ponta-a-ponta.md
+ADR-035,Taxonomia de erros e pacote de diagnóstico,Processing,YES,Accepted,03-architecture/adrs/ADR-035-taxonomia-de-erros-e-pacote-de-diagnostico.md
+ADR-036,"Segurança, segredos e cadeia de suprimentos",PLATFORM,NO,Accepted,03-architecture/adrs/ADR-036-seguranca-segredos-e-cadeia-de-suprimentos.md
+ADR-037,API-first e independência de clientes,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-037-api-first-e-independencia-de-clientes.md
+ADR-038,Ownership de schema e disciplina de migrations,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-038-ownership-de-schema-e-disciplina-de-migrations.md
+ADR-039,"Backup, disaster recovery e objetivos de recuperação",Storage,YES,Accepted,03-architecture/adrs/ADR-039-backup-disaster-recovery-e-objetivos-de-recuperacao.md
+ADR-040,Cliente GIS opcional e fronteiras de integração,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-040-cliente-gis-opcional-e-fronteiras-de-integracao.md
+ADR-041,Context-first Domain-Driven Design,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-041-context-first-domain-driven-design.md

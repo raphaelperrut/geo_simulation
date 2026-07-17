@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "organization_id": "org-00000001",
+  "scene_id": "scn-00000001",
+  "layer_references": [
+    {
+      "layer_id": "lyr-00000001",
+      "kind": "BASE",
+      "resource_id": "ras-00000001"
+    }
+  ],
+  "version": 1
+}

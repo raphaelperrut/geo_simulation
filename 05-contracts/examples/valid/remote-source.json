@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "remote_source_id": "src_01HXYZ123456",
+  "tenant_id": "ten_01HXYZ123456",
+  "organization_id": "org_01HXYZ123456",
+  "project_id": "prj_01HXYZ123456",
+  "url": "https://maps.example.invalid/wms",
+  "source_type": "WMS",
+  "policy_snapshot_id": "pol_01HXYZ123456",
+  "network_controls": {
+    "block_private_ip": true,
+    "block_loopback": true,
+    "dns_rebinding_protection": true,
+    "revalidate_redirects": true,
+    "maximum_redirects": 3,
+    "timeout_seconds": 30,
+    "maximum_response_bytes": 10485760,
+    "allowed_schemes": [
+      "https"
+    ],
+    "sanitize_headers": true,
+    "egress_proxy_required": false
+  },
+  "allowlist_tags": [],
+  "denylist_tags": [
+    "metadata-service"
+  ],
+  "audit_required": true
+}

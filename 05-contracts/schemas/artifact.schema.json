@@ -1,0 +1,931 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/artifact.schema.json",
+  "title": "Artifact Contract v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "artifact_id",
+    "tenant_id",
+    "organization_id",
+    "project_id",
+    "workflow_run_id",
+    "job_id",
+    "operation_id",
+    "artifact_type",
+    "role",
+    "media_type",
+    "format_profile",
+    "storage",
+    "integrity",
+    "lifecycle",
+    "retention_class",
+    "synthetic_status",
+    "classification",
+    "lineage",
+    "created_at",
+    "created_by",
+    "metadata_schema_version",
+    "geospatial",
+    "type_profile",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "kind": {
+      "const": "ARTIFACT"
+    },
+    "artifact_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "project_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "workflow_run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "job_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "operation_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 160,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "artifact_type": {
+      "enum": [
+        "COG",
+        "GEOTIFF",
+        "MASK",
+        "VECTOR",
+        "AUDIT",
+        "REPORT",
+        "THUMBNAIL",
+        "PREVIEW",
+        "PROMPT_BUNDLE",
+        "EXECUTION_PLAN",
+        "LOG",
+        "TEMPORARY"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+    },
+    "media_type": {
+      "type": "string",
+      "minLength": 3
+    },
+    "format_profile": {
+      "type": "string",
+      "minLength": 2
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storage_uri",
+        "object_version",
+        "size_bytes",
+        "encryption_profile"
+      ],
+      "properties": {
+        "storage_uri": {
+          "type": "string",
+          "pattern": "^(s3|minio|artifact)://.+"
+        },
+        "object_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "encryption_profile": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hash_algorithm",
+        "sha256",
+        "metadata_hash",
+        "signature_required"
+      ],
+      "properties": {
+        "hash_algorithm": {
+          "const": "SHA-256"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "metadata_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "chunk_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "signature_required": {
+          "type": "boolean"
+        },
+        "signature_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "signature_required": {
+                "const": true
+              }
+            },
+            "required": [
+              "signature_required"
+            ]
+          },
+          "then": {
+            "required": [
+              "signature_ref"
+            ],
+            "properties": {
+              "signature_ref": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "lifecycle": {
+      "enum": [
+        "STAGED",
+        "VALIDATING",
+        "AVAILABLE",
+        "SUPERSEDED",
+        "QUARANTINED",
+        "DELETION_PENDING",
+        "DELETED"
+      ]
+    },
+    "retention_class": {
+      "enum": [
+        "ephemeral",
+        "project",
+        "audit",
+        "legal_hold",
+        "benchmark",
+        "model_cache"
+      ]
+    },
+    "synthetic_status": {
+      "enum": [
+        "SOURCE_REAL",
+        "DERIVED_REAL",
+        "SYNTHETIC",
+        "MIXED"
+      ]
+    },
+    "classification": {
+      "enum": [
+        "PUBLIC",
+        "INTERNAL",
+        "SENSITIVE",
+        "RESTRICTED"
+      ]
+    },
+    "lineage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "relation",
+          "artifact_id"
+        ],
+        "properties": {
+          "relation": {
+            "enum": [
+              "DERIVED_FROM",
+              "MASK_FOR",
+              "PREVIEW_OF",
+              "THUMBNAIL_OF",
+              "REPORTS_ON",
+              "VALIDATES",
+              "SUPERSEDES",
+              "COMPOSED_FROM",
+              "EXPORTED_FROM",
+              "GENERATED_BY_PROMPT_BUNDLE",
+              "GENERATED_BY_EXECUTION_PLAN"
+            ]
+          },
+          "artifact_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "metadata_schema_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "geospatial": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/geospatial"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type_profile": {
+      "type": "object"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "validator_version",
+        "checks",
+        "evidence_artifact_ids"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PENDING",
+            "PASSED",
+            "FAILED",
+            "QUARANTINED"
+          ]
+        },
+        "validator_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check",
+              "status"
+            ],
+            "properties": {
+              "check": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "WARN"
+                ]
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "evidence_artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "geospatial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "crs",
+        "axis_order",
+        "bounds"
+      ],
+      "properties": {
+        "crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "axis_order": {
+          "enum": [
+            "xy",
+            "yx"
+          ]
+        },
+        "bounds": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "number"
+          }
+        },
+        "transform": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": {
+            "type": "number"
+          }
+        },
+        "resolution": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bands": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "nodata_policy": {
+          "enum": [
+            "NONE",
+            "PER_BAND",
+            "VALIDITY_MASK",
+            "ALPHA"
+          ]
+        },
+        "grid_alignment": {
+          "type": "string"
+        },
+        "geometry_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "precision_model": {
+          "type": "string"
+        },
+        "topology_policy": {
+          "type": "string"
+        }
+      }
+    },
+    "rasterProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tiled",
+        "compression",
+        "overviews",
+        "cog_validated",
+        "alpha_policy"
+      ],
+      "properties": {
+        "tiled": {
+          "type": "boolean"
+        },
+        "compression": {
+          "type": "string"
+        },
+        "overviews": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 2
+          }
+        },
+        "cog_validated": {
+          "type": "boolean"
+        },
+        "alpha_policy": {
+          "enum": [
+            "NONE",
+            "ALPHA_BAND",
+            "VALIDITY_MASK"
+          ]
+        }
+      }
+    },
+    "maskProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation",
+        "meaning",
+        "grid_relation"
+      ],
+      "properties": {
+        "representation": {
+          "enum": [
+            "RASTER_BINARY",
+            "RASTER_LABEL",
+            "RASTER_ALPHA",
+            "VECTOR_POLYGON"
+          ]
+        },
+        "meaning": {
+          "enum": [
+            "INCLUDE",
+            "EXCLUDE",
+            "EDIT",
+            "PROTECT",
+            "VALIDITY"
+          ]
+        },
+        "grid_relation": {
+          "enum": [
+            "PRIMARY",
+            "SAME_GRID",
+            "REPROJECTABLE",
+            "INDEPENDENT"
+          ]
+        },
+        "foreground_value": {},
+        "background_value": {},
+        "label_map": {
+          "type": "object"
+        }
+      }
+    },
+    "vectorProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "geometry_types",
+        "feature_count",
+        "field_schema",
+        "spatial_index"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "GPKG",
+            "FLATGEOBUF",
+            "GEOJSON",
+            "GEOPARQUET"
+          ]
+        },
+        "geometry_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "feature_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "field_schema": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "spatial_index": {
+          "type": "boolean"
+        }
+      }
+    },
+    "auditProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_version",
+        "redaction_state",
+        "ledger_refs"
+      ],
+      "properties": {
+        "manifest_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "redaction_state": {
+          "enum": [
+            "CLEAR",
+            "REDACTED"
+          ]
+        },
+        "ledger_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          }
+        }
+      }
+    },
+    "reportProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_type",
+        "locale",
+        "generator_version",
+        "authoritative"
+      ],
+      "properties": {
+        "report_type": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "generator_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "authoritative": {
+          "type": "boolean"
+        }
+      }
+    },
+    "imagePreviewProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "derivation",
+        "limitations"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "derivation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "watermark": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "enum": [
+              "COG",
+              "GEOTIFF"
+            ]
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "geospatial": {
+            "$ref": "#/$defs/geospatial"
+          },
+          "type_profile": {
+            "$ref": "#/$defs/rasterProfile"
+          }
+        },
+        "required": [
+          "geospatial"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "COG"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type_profile": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/rasterProfile"
+              },
+              {
+                "properties": {
+                  "tiled": {
+                    "const": true
+                  },
+                  "cog_validated": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "tiled",
+                  "cog_validated"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "MASK"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type_profile": {
+            "$ref": "#/$defs/maskProfile"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "VECTOR"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "geospatial": {
+            "$ref": "#/$defs/geospatial"
+          },
+          "type_profile": {
+            "$ref": "#/$defs/vectorProfile"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "AUDIT"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type_profile": {
+            "$ref": "#/$defs/auditProfile"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "REPORT"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type_profile": {
+            "$ref": "#/$defs/reportProfile"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "enum": [
+              "THUMBNAIL",
+              "PREVIEW"
+            ]
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "type_profile": {
+            "$ref": "#/$defs/imagePreviewProfile"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "lifecycle": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "validation": {
+            "properties": {
+              "status": {
+                "const": "PASSED"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "COG"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "media_type": {
+            "const": "image/tiff; application=geotiff; profile=cloud-optimized"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "artifact_type": {
+            "const": "MASK"
+          }
+        },
+        "required": [
+          "artifact_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "geospatial": {
+            "$ref": "#/$defs/geospatial"
+          }
+        }
+      }
+    }
+  ]
+}

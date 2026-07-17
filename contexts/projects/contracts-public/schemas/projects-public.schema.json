@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/projects-public.schema.json",
+  "title": "Projects Public Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "organization_id",
+    "scene_id",
+    "layer_references",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "layer_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "layer_id",
+          "kind",
+          "resource_id"
+        ],
+        "properties": {
+          "layer_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          },
+          "kind": {
+            "enum": [
+              "BASE",
+              "OVERLAY",
+              "VECTOR",
+              "REFERENCE"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

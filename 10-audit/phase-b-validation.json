@@ -1,0 +1,26 @@
+{
+  "date": "2026-07-15",
+  "review": "PHASE_B_REQUIREMENTS_REVALIDATION_V2",
+  "status": "PASS",
+  "checks": {
+    "issues": 229,
+    "sprints": 35,
+    "adrs": 80,
+    "phase_b_adr_baseline": 40,
+    "functional_requirements": 208,
+    "issue_acceptance_gates": 1201,
+    "sprint_acceptance_gates": 179,
+    "acceptance_matrix_rows": 1588,
+    "issue_dependency_rows": 229,
+    "explicit_issue_dependency_edges": 76,
+    "sprint_dependency_cycles": 0,
+    "issue_dependency_cycles": 0,
+    "normative_truncations": 0,
+    "historical_source_truncations": 23,
+    "workflow_states_canonical": true,
+    "source_hash_preserved": true,
+    "findings_resolved": 19,
+    "errors": 0
+  },
+  "errors": []
+}

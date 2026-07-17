@@ -1,0 +1,14 @@
+{
+  "profile": "RFC8785-JCS-CONSTRAINED-GOLDEN-V1",
+  "notes": "ASCII keys and JSON-safe integer/string values; canonical bytes are unambiguous under RFC 8785.",
+  "payload": {
+    "kind": "PROMPT_BUNDLE",
+    "revision": 1,
+    "schema_version": "2.0.0",
+    "slots": {
+      "operation": "REPLACE_REGION"
+    }
+  },
+  "canonical_utf8": "{\"kind\":\"PROMPT_BUNDLE\",\"revision\":1,\"schema_version\":\"2.0.0\",\"slots\":{\"operation\":\"REPLACE_REGION\"}}",
+  "sha256": "37fea9a00ced76ade84537d87f70c668826d7b1baf113faeedc48f48ed07f32d"
+}

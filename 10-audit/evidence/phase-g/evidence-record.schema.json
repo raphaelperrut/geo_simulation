@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:geo-saas:phase-g-evidence:1.0.0",
+  "title": "Phase G executed evidence record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "work_package_id",
+    "status",
+    "executed_at",
+    "valid_until",
+    "environment",
+    "artifacts",
+    "results",
+    "approvals"
+  ],
+  "properties": {
+    "work_package_id": {
+      "type": "string",
+      "pattern": "^GWP-[0-9]{3}$"
+    },
+    "status": {
+      "const": "PASS"
+    },
+    "executed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "environment": {
+      "type": "object",
+      "required": [
+        "deployment_class",
+        "release_digest"
+      ],
+      "properties": {
+        "deployment_class": {
+          "enum": [
+            "LOCAL",
+            "PILOT_SINGLE_HOST",
+            "PRODUCTION_RESILIENT",
+            "RESTRICTED"
+          ]
+        },
+        "release_digest": {
+          "type": "string",
+          "minLength": 12
+        }
+      },
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "results": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "approvals": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "decision",
+          "at"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "decision": {
+            "const": "APPROVED"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

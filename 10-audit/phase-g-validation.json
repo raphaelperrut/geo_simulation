@@ -1,0 +1,28 @@
+{
+  "phase": "G",
+  "review": "CTO_REVIEW_REVALIDATION_V2",
+  "status": "PASS",
+  "current_adr_records": 80,
+  "phase_g_adrs": 4,
+  "findings": 18,
+  "controls": 17,
+  "work_packages": 22,
+  "evidence_not_executed": 22,
+  "critical_dependencies": 16,
+  "risks": 18,
+  "investment_gates": 17,
+  "decision": "GO_WITH_CONDITIONS",
+  "a0_start": "GO_WITH_OWNER_AUTHORIZATION",
+  "a0_exit": "NOT_EXECUTED",
+  "pilot_launch": "NO_GO_CURRENTLY",
+  "production_readiness": "NO_GO_CURRENTLY",
+  "legacy_validators": {
+    "validate_phase_a.py": "PASS",
+    "validate_phase_b.py": "PASS",
+    "validate_phase_c.py": "PASS",
+    "validate_phase_d.py": "PASS",
+    "validate_phase_e.py": "PASS",
+    "validate_phase_f.py": "PASS"
+  },
+  "errors": []
+}

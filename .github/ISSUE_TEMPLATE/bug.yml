@@ -1,0 +1,42 @@
+name: Bug
+description: Relatar comportamento incorreto reproduzível
+title: "bug: "
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: observed
+    attributes:
+      label: Comportamento observado
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Passos mínimos para reproduzir
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Ambiente, versão e commit
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs e evidências sanitizadas
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severidade proposta
+      options: [P0 - segurança/perda de dados/tenant isolation, P1 - bloqueador, P2 - relevante, P3 - menor]
+    validations:
+      required: true

@@ -1,0 +1,43 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "REQUEST",
+  "method": "publish",
+  "request_id": "request_publish_001",
+  "correlation_id": "correlation_demo_001",
+  "tenant_id": "tenant_demo_001",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "deadline": "2026-07-15T22:00:00Z",
+  "idempotency_key": "publication_idempotency_001",
+  "cancellation_token_ref": "cancel_token_demo_001",
+  "trace_context": {
+    "traceparent": "00-demo-trace"
+  },
+  "validation_report_ref": {
+    "artifact_id": "artifact_validation_report_001",
+    "sha256": "1ff755cf64852857ab0e5551a7073f3e8c690d64429e73c9d0fece1a6352dc5a",
+    "role": "VALIDATION_REPORT"
+  },
+  "staged_output_refs": [
+    {
+      "artifact_id": "artifact_stage_output_001",
+      "sha256": "a7620a7cad8017867aeff91a8ebf92f75dc63c1904b3265f7a616d589d847357",
+      "role": "PRIMARY_EDIT"
+    }
+  ],
+  "output_profile": {
+    "artifact_type": "COG",
+    "role": "PRIMARY_EDIT"
+  },
+  "lineage": [
+    {
+      "relation": "DERIVED_FROM",
+      "artifact_id": "artifact_source_raster_001"
+    }
+  ],
+  "retention_policy": {
+    "retention_class": "project"
+  },
+  "compare_and_set_token": "compare_set_token_001",
+  "publication_key": "publication_key_demo_001"
+}

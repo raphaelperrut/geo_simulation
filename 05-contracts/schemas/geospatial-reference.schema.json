@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/geospatial-reference.schema.json",
+  "title": "Geospatial Reference Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crs",
+    "axis_order",
+    "transform",
+    "width",
+    "height",
+    "bounds",
+    "resolution",
+    "dtype",
+    "bands",
+    "nodata_policy",
+    "alpha_policy",
+    "grid_alignment"
+  ],
+  "properties": {
+    "crs": {
+      "type": "string",
+      "minLength": 1
+    },
+    "axis_order": {
+      "enum": [
+        "xy",
+        "yx"
+      ]
+    },
+    "transform": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bounds": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number"
+      }
+    },
+    "resolution": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "dtype": {
+      "type": "string"
+    },
+    "bands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "role"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "role": {
+            "type": "string"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "nodata_policy": {
+      "enum": [
+        "NONE",
+        "PER_BAND",
+        "VALIDITY_MASK"
+      ]
+    },
+    "nodata_values": {
+      "type": "array",
+      "items": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "validity_mask_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "alpha_policy": {
+      "enum": [
+        "NONE",
+        "STRAIGHT",
+        "PREMULTIPLIED"
+      ]
+    },
+    "partial_pixel_policy": {
+      "enum": [
+        "BINARY",
+        "COVERAGE_FRACTION",
+        "ALPHA_WEIGHTED"
+      ]
+    },
+    "grid_alignment": {
+      "enum": [
+        "PIXEL_IS_AREA",
+        "PIXEL_IS_POINT"
+      ]
+    },
+    "rotated_grid": {
+      "type": "boolean"
+    },
+    "antimeridian_strategy": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "SPLIT",
+        "WRAP"
+      ]
+    },
+    "polar_strategy": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "LOCAL_PROJECTED_CRS",
+        "REJECT"
+      ]
+    },
+    "overview_levels": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 2
+      }
+    },
+    "validation_status": {
+      "enum": [
+        "UNVALIDATED",
+        "VALID",
+        "INVALID"
+      ]
+    }
+  }
+}

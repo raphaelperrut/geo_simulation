@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/quality-gate.schema.json",
+  "title": "Quality Gate Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "quality_gate_id",
+    "name",
+    "metrics",
+    "blocking_policy",
+    "human_review_policy",
+    "evidence_required",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "quality_gate_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "metric",
+          "operator",
+          "threshold",
+          "category"
+        ],
+        "properties": {
+          "metric": {
+            "enum": [
+              "outside_mask_change",
+              "alpha_leakage",
+              "edge_continuity",
+              "prompt_adherence",
+              "runtime_seconds",
+              "peak_vram_mb",
+              "context_change",
+              "structural_preservation",
+              "scale_consistency",
+              "repetitive_texture_score",
+              "shadow_consistency",
+              "border_continuity",
+              "seed_stability",
+              "blind_human_score",
+              "rejection_rate"
+            ]
+          },
+          "operator": {
+            "enum": [
+              "LT",
+              "LTE",
+              "GT",
+              "GTE",
+              "EQ"
+            ]
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "category": {
+            "enum": [
+              "TECHNICAL",
+              "SEMANTIC",
+              "OPERATIONAL"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blocking_policy": {
+      "enum": [
+        "BLOCK_ON_ANY_FAILURE",
+        "BLOCK_ON_CRITICAL",
+        "ADVISORY"
+      ]
+    },
+    "human_review_policy": {
+      "enum": [
+        "NEVER",
+        "OPTIONAL",
+        "REQUIRED",
+        "BLIND_REQUIRED"
+      ]
+    },
+    "evidence_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "override_allowed": {
+      "type": "boolean"
+    },
+    "override_roles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

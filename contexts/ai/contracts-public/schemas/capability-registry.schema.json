@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/capability-registry.schema.json",
+  "title": "AI Capability Registry v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capability_manifest_id",
+    "backend_id",
+    "model_manifest_id",
+    "supported_operations",
+    "supported_modalities",
+    "supports_mask",
+    "supports_scribble",
+    "supports_reference_images",
+    "maximum_pixels",
+    "required_vram_mb",
+    "supported_dtypes",
+    "license_status",
+    "production_status",
+    "quality_profile",
+    "timeout_profile",
+    "published_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "capability_manifest_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "backend_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "model_manifest_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "supported_operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "supported_modalities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "TEXT",
+          "MASK",
+          "SCRIBBLE",
+          "REFERENCE_IMAGE",
+          "RASTER",
+          "VECTOR"
+        ]
+      }
+    },
+    "supports_mask": {
+      "type": "boolean"
+    },
+    "supports_scribble": {
+      "type": "boolean"
+    },
+    "supports_reference_images": {
+      "type": "boolean"
+    },
+    "maximum_pixels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "required_vram_mb": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supported_dtypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "license_status": {
+      "enum": [
+        "APPROVED",
+        "RESTRICTED",
+        "BLOCKED",
+        "UNKNOWN"
+      ]
+    },
+    "production_status": {
+      "enum": [
+        "EXPERIMENTAL",
+        "CANARY",
+        "PRODUCTION",
+        "DEPRECATED",
+        "BLOCKED"
+      ]
+    },
+    "quality_profile": {
+      "type": "string"
+    },
+    "timeout_profile": {
+      "type": "string"
+    },
+    "tenant_allowlist": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 128
+      }
+    },
+    "cost_profile": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

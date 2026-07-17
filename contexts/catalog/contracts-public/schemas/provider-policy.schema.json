@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/provider-policy.schema.json",
+  "title": "Provider Policy Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_policy_id",
+    "provider_id",
+    "policy_version",
+    "effective_from",
+    "capabilities",
+    "maximum_cache_ttl_seconds",
+    "required_attribution",
+    "required_attestation",
+    "default_decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "provider_policy_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "policy_version": {
+      "type": "string"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effective_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "can_view",
+        "can_cache_temporarily",
+        "can_persist_source_pixels",
+        "can_use_for_inference",
+        "can_create_derivative",
+        "can_export_composite",
+        "can_export_source_pixels"
+      ],
+      "properties": {
+        "can_view": {
+          "type": "boolean"
+        },
+        "can_cache_temporarily": {
+          "type": "boolean"
+        },
+        "can_persist_source_pixels": {
+          "type": "boolean"
+        },
+        "can_use_for_inference": {
+          "type": "boolean"
+        },
+        "can_create_derivative": {
+          "type": "boolean"
+        },
+        "can_export_composite": {
+          "type": "boolean"
+        },
+        "can_export_source_pixels": {
+          "type": "boolean"
+        }
+      }
+    },
+    "maximum_cache_ttl_seconds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "required_attribution": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_attestation": {
+      "type": "boolean"
+    },
+    "jurisdictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "terms_uri": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri"
+    },
+    "default_decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "REQUIRE_ATTESTATION"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "legal_review_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

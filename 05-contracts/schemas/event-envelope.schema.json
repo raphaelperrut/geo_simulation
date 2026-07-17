@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/event-envelope.schema.json",
+  "title": "Event Taxonomy Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "event_category",
+    "event_type",
+    "event_version",
+    "tenant_id",
+    "aggregate_id",
+    "aggregate_version",
+    "occurred_at",
+    "correlation_id",
+    "causation_id",
+    "actor_id",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "event_category": {
+      "enum": [
+        "DomainEvent",
+        "IntegrationEvent",
+        "TaskMessage",
+        "ProgressEvent",
+        "AuditEvent"
+      ]
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "event_version": {
+      "type": "string"
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "organization_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "project_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aggregate_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "aggregate_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "causation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "actor_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "payload_schema_version": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "retention_class": {
+      "enum": [
+        "ephemeral",
+        "project",
+        "audit",
+        "legal_hold",
+        "benchmark",
+        "model_cache"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+﻿gate,status,decision,required_evidence
+Architecture contracts and DDD,PASS_DOCUMENTAL,A0 may start,Phase A-F validators PASS
+CTO risk controls,PASS_DOCUMENTAL,Pilot planning allowed,Phase G validator PASS
+Capacity benchmark,NOT_EXECUTED,Production blocked,p50/p95/p99 by workload and component
+GPU qualification,NOT_EXECUTED,GPU production blocked,VRAM throughput quality OOM fallback
+Cost/TCO calibration,UNPRICED,Budget approval blocked,real rates and unit economics
+Resilient topology,NOT_IMPLEMENTED,99.5% SLO blocked,failure domains redundancy and game day
+Backup/DR,NOT_EXECUTED,Production blocked,integrated restore within RPO/RTO
+Migration/rollback,NOT_EXECUTED,Production blocked,app schema model config rehearsal
+Security validation,NOT_EXECUTED,Production blocked,threat model scans pentest tabletop
+LGPD deployment readiness,NOT_EXECUTED,Personal/restricted data production blocked,treatment register roles RIPD decision DSAR incident
+Vendor exit rehearsal,NOT_EXECUTED,Low-lock-in claim blocked,export rebuild reconcile rollback
+Pilot authorization,GO_WITH_CONDITIONS,A0 and controlled pilot,Owner approval and explicit limits
+Production authorization,NO_GO_CURRENTLY,No production/SLA claim,all evidence gates PASS

@@ -1,0 +1,10 @@
+finding,severity,problem,resolution,status
+D-R01,BLOCKER,ADRs 001–041 não cumpriam o template definitivo anunciado no catálogo,"Normalizados 41/41 com classe, issues, dependências, drivers, opções, invariantes, migração/rollback, evidências e rastreabilidade",RESOLVED
+D-R02,MEDIUM,ADR-013 possuía metadata Registro duplicada e conteúdo insuficiente para supersession auditável,"Metadata deduplicada; histórico, consequências, migração e relação com ADR-041 explicitados",RESOLVED
+D-R03,BLOCKER,"Quatro ciclos no grafo Depende de: 042↔067, 043↔057, 050↔059 e 052↔058",Direção de precedência corrigida sem alterar decisões; grafo completo agora é acíclico,RESOLVED
+D-R04,HIGH,Arquitetura do cliente Next.js/React/TypeScript permanecia implícita,ADR-073,RESOLVED
+D-R05,HIGH,Toolchain e lockfiles reproduzíveis permaneciam implícitos,ADR-074,RESOLVED
+D-R06,HIGH,"Contrato vetorial, precisão e reparo não estavam decididos autonomamente",ADR-075,RESOLVED
+D-R07,HIGH,Publicação/exportação não possuía workflow e manifest canônicos,ADR-076,RESOLVED
+D-R08,HIGH,Validator da Fase D validava seções completas somente para ADRs >= 042 e não detectava ciclos,"Validator fortalecido para todos os ADRs, metadata duplicada, issues, links de dependência, supersession, sequência, matriz e DAG",RESOLVED
+D-R09,LOW,"Relatórios, manifest, status e checksums refletiam a primeira aprovação, não a revalidação",Artefatos de governança e integridade regenerados,RESOLVED

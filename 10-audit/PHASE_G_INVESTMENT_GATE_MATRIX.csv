@@ -1,0 +1,18 @@
+﻿gate_id,gate,status,decision,required_evidence,work_package_ids
+ARCH_REVIEW,Architecture contracts and DDD,PASS_DOCUMENTAL,A0.1 planning allowed,Phase A-F validators PASS,GWP-001
+A0_START,Start foundation A0.1,GO,A0.1 may start with Owner authorization,Documentary baseline and assigned owners,GWP-001
+A0_EXIT,A0 architecture conformance,NOT_EXECUTED,Sprint 0.1 blocked,A0.1-A0.4 PASS; 80 ADRs; 15 core contracts; conformance evidence,GWP-001;GWP-002;GWP-016
+PILOT_BUILD_START,Start building pilot/MVP,BLOCKED_UNTIL_A0_PASS,Starts only after A0_EXIT and Owner decision,A0_EXIT PASS,GWP-001
+PILOT_LAUNCH,Release controlled pilot to users,NO_GO_CURRENTLY,Pilot launch blocked; A0 alone is insufficient,A0 alone is insufficient; Sprint 1.12 PASS plus minimum cost/capacity/backup/rollback/security/privacy/support controls,GWP-003;GWP-004;GWP-005;GWP-006;GWP-007;GWP-008;GWP-009;GWP-010;GWP-011;GWP-012;GWP-013;GWP-014;GWP-015;GWP-018;GWP-020;GWP-021
+CAPACITY,Capacity benchmark,NOT_EXECUTED,Production blocked,"p50/p95/p99, saturation and headroom by workload/component",GWP-004;GWP-019;GWP-020
+GPU_PRODUCTION,GPU qualification,NOT_EXECUTED,GPU production blocked,VRAM/runtime/quality/OOM/cold-start/fallback/device compatibility,GWP-006
+BUDGET_APPROVAL,Cost/TCO calibration,UNPRICED,Budget approval blocked,"Real rates, cloud/on-prem scenarios and unit economics",GWP-005
+RESILIENT_TOPOLOGY,Resilient production topology,NOT_IMPLEMENTED,99.5% SLO claim blocked,"Failure domains, redundancy, capacity and game day",GWP-019
+BACKUP_DR,Backup and disaster recovery,NOT_EXECUTED,Pilot launch/production blocked as applicable,"Integrated restore, immutable copy, key recovery and ransomware drill",GWP-009
+MIGRATION_ROLLBACK,Migration and rollback,NOT_EXECUTED,Pilot launch/production blocked as applicable,App/schema/model/config rehearsal within approved time,GWP-003;GWP-010
+SECURITY,Security validation,NOT_EXECUTED,Pilot launch/production blocked,"Threat model, malicious-input tests, scans, pentest, incident tabletop",GWP-013
+PRIVACY_LGPD,LGPD deployment readiness,NOT_EXECUTED,Personal/restricted data blocked,"Treatment register, roles, RIPD decision, DSAR, incident and supplier/transfer evidence",GWP-014
+DATA_RESIDENCY,Data classification and residency,NOT_EXECUTED,Restricted deployment blocked,"Handling labels, residency register, egress policy and external-AI decision",GWP-015
+OPERATING_MODEL,Operating model and support,NOT_EXECUTED,Pilot launch/production blocked,"RACI, on-call/support, escalation, service accounts and bus-factor drill",GWP-018
+CLAIM_LOW_LOCK_IN,Vendor exit rehearsal,NOT_EXECUTED,Low-lock-in claim blocked,"Export, rebuild, reconcile and rollback critical dependencies",GWP-002;GWP-017
+PRODUCTION,Production authorization,NO_GO_CURRENTLY,No production/SLA/compliance/cost claim,All applicable work packages PASS and unexpired; residual risks accepted,GWP-022

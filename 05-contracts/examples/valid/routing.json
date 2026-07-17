@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "routing_decision_id": "route_01HXYZ12345",
+  "tenant_id": "ten_01HXYZ123456",
+  "organization_id": "org_01HXYZ123456",
+  "operation": "image_edit.remove",
+  "candidate_order": [
+    "backend_lama_01HXYZ"
+  ],
+  "selected_candidate": "backend_lama_01HXYZ",
+  "rejected_candidates": [],
+  "allow_fallback": true,
+  "maximum_fallbacks": 1,
+  "effective_backend_id": "backend_lama_01HXYZ",
+  "effective_model_manifest_id": "model_01HXYZ12345",
+  "backend_changed_by_fallback": false,
+  "fallback_history": [],
+  "decision_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "created_at": "2026-07-15T18:00:00Z"
+}

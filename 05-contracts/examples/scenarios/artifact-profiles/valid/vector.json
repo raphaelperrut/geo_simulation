@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0.0",
+  "kind": "ARTIFACT",
+  "artifact_id": "artifact_vector_profile_001",
+  "tenant_id": "tenant_demo_001",
+  "organization_id": "org_demo_001",
+  "project_id": "project_demo_001",
+  "workflow_run_id": "workflow_run_demo_001",
+  "job_id": "job_demo_001",
+  "operation_id": "operation_demo_001",
+  "artifact_type": "VECTOR",
+  "role": "DERIVED_VECTOR",
+  "media_type": "application/geopackage+sqlite3",
+  "format_profile": "vector-profile-v1",
+  "storage": {
+    "storage_uri": "s3://tenant-demo/artifacts/artifact_vector_profile_001",
+    "object_version": "v1",
+    "size_bytes": 1048576,
+    "encryption_profile": "sse-kms-tenant-v1"
+  },
+  "integrity": {
+    "hash_algorithm": "SHA-256",
+    "sha256": "21b7880109588a8c2561a6cdd2c94d4b42e17538055ef1c80f10be711b38edb1",
+    "metadata_hash": "d624290317d2465710c90964941872070f51f91406a04ad55777fbf3e893454c",
+    "chunk_hashes": [],
+    "signature_required": false,
+    "signature_ref": null
+  },
+  "lifecycle": "AVAILABLE",
+  "retention_class": "project",
+  "synthetic_status": "MIXED",
+  "classification": "INTERNAL",
+  "lineage": [
+    {
+      "relation": "DERIVED_FROM",
+      "artifact_id": "artifact_source_reference_001",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "created_at": "2026-07-15T18:05:00Z",
+  "created_by": "principal_worker_gpu_001",
+  "metadata_schema_version": "2.0.0",
+  "geospatial": {
+    "crs": "EPSG:31983",
+    "axis_order": "xy",
+    "bounds": [
+      500000.0,
+      7400000.0,
+      501024.0,
+      7401024.0
+    ],
+    "geometry_types": [
+      "Polygon"
+    ],
+    "precision_model": "fixed-0.001m",
+    "topology_policy": "VALID_SIMPLE_FEATURES"
+  },
+  "type_profile": {
+    "format": "GPKG",
+    "geometry_types": [
+      "Polygon"
+    ],
+    "feature_count": 12,
+    "field_schema": [
+      {
+        "name": "class",
+        "type": "string",
+        "nullable": false
+      }
+    ],
+    "spatial_index": true
+  },
+  "validation": {
+    "status": "PASSED",
+    "validator_version": "2.0.0",
+    "checks": [
+      {
+        "check": "vector-profile",
+        "status": "PASS",
+        "details": {}
+      }
+    ],
+    "evidence_artifact_ids": [
+      "artifact_quality_report_001"
+    ]
+  }
+}

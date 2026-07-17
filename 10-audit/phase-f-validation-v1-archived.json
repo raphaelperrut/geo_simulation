@@ -1,0 +1,19 @@
+{
+  "phase": "F",
+  "review": "SPRINT_BY_SPRINT",
+  "status": "PASS",
+  "sprints": 35,
+  "issues": 229,
+  "sprint_review_files": 35,
+  "issue_matrix_rows": 229,
+  "surface_matrix_rows": 229,
+  "criteria_tracked": 4204,
+  "legacy_validators": {
+    "validate_phase_a.py": "PASS",
+    "validate_phase_b.py": "PASS",
+    "validate_phase_c.py": "PASS",
+    "validate_phase_d.py": "PASS",
+    "validate_phase_e.py": "PASS"
+  },
+  "errors": []
+}

@@ -1,0 +1,19 @@
+upstream,downstream,mode,published_language,ddd_relationship
+Identity,Projects,sync+event,AuthorizationDecision.v1; MembershipGranted.v1,OHS/PL
+Identity,Processing,sync+event,AuthorizationDecision.v1; OrganizationCreated.v1,OHS/PL
+Catalog,Projects,sync+event,SourceDescriptor.v1; SourceRegistered.v1,Customer-Supplier
+Catalog,Editing,sync+event,EditCaseDescriptor.v1; TemplateApproved.v1,Customer-Supplier
+Catalog,AI,sync+event,TemplateSnapshot.v1; ProviderDecision.v1,Customer-Supplier
+Projects,Editing,sync+event,SceneDescriptor.v1; SceneChanged.v1,Customer-Supplier
+Raster,Editing,sync+event,GridSpec.v1; PatchDescriptor.v1; RasterValidated.v1,Conformist+ACL
+Raster,Segmentation,sync,RasterWindowPort.v1; GridSpec.v1,Conformist+ACL
+Raster,Analysis,sync,BandDescriptor.v1; RasterWindowPort.v1,Conformist+ACL
+Editing,Processing,command+event,RequestEditExecution.v1; EditRequested.v1,Published Language
+Segmentation,Processing,command+event,RequestSegmentationExecution.v1,Published Language
+Analysis,Processing,command+event,RequestAnalysisExecution.v1,Published Language
+AI,Processing,sync+event,RouteDecision.v1; ModelInvocationSpec.v1,OHS/PL
+Processing,Storage,sync+event,ArtifactRegistration.v1; ArtifactRegistered.v1,Customer-Supplier
+Storage,Projects,sync+event,ArtifactDescriptor.v1,OHS/PL
+Storage,Editing,sync+event,ArtifactDescriptor.v1,OHS/PL
+Storage,Segmentation,sync+event,ArtifactDescriptor.v1,OHS/PL
+Storage,Analysis,sync+event,ArtifactDescriptor.v1,OHS/PL

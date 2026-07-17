@@ -1,0 +1,13 @@
+﻿risk_id,risk,probability,impact,mitigation,target_residual
+RG-01,Single-host failure in production,HIGH,CRITICAL,PRODUCTION_RESILIENT class; off-site backup,MEDIUM
+RG-02,GPU cost/throughput unknown,HIGH,HIGH,benchmark + calibrated FinOps model,MEDIUM
+RG-03,Queue starvation or poison retry loop,MEDIUM,HIGH,fairness aging retry budget quarantine reconciliation,LOW
+RG-04,Cross-tenant data exposure,LOW,CRITICAL,server-side scope negative tests audit,LOW
+RG-05,Restore inconsistent across DB and objects,MEDIUM,CRITICAL,integrated restore manifest/tombstone reconciliation,LOW
+RG-06,Vendor/runtime exit fails,MEDIUM,HIGH,exit rehearsal and open contracts,MEDIUM
+RG-07,LGPD incident handled late,MEDIUM,CRITICAL,incident clock owner tabletop communication workflow,LOW
+RG-08,Schema migration blocks or corrupts production,MEDIUM,CRITICAL,expand-contract rehearsal backup forward fix,LOW
+RG-09,Observability cost/cardinality explosion,MEDIUM,MEDIUM,allowlist sampling retention cost budget,LOW
+RG-10,Audit ledger leaks sensitive content,LOW,HIGH,allowlist redaction restricted access tests,LOW
+RG-11,Hidden person dependency,MEDIUM,HIGH,runbooks ownership rotation bus-factor review,MEDIUM
+RG-12,Storage growth exceeds budget,HIGH,HIGH,TTL quotas GC storage forecast and alerts,MEDIUM

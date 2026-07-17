@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/identity-public.schema.json",
+  "title": "Identity Public Contract v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "organization_id",
+    "subject_id",
+    "membership_state",
+    "roles",
+    "decision_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "organization_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "subject_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "membership_state": {
+      "enum": [
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED"
+      ]
+    },
+    "roles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "decision_version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

@@ -1,0 +1,31 @@
+file,contract,owner_context,source_path,related_event
+IDENTITY_PUBLIC.md,Identity Public,Identity,contexts/identity/contracts-public/IDENTITY_PUBLIC.md,producer-owned
+PROJECTS_PUBLIC.md,Projects Public,Projects,contexts/projects/contracts-public/PROJECTS_PUBLIC.md,producer-owned
+PROVIDER_POLICY.md,Provider Policy,Catalog,contexts/catalog/contracts-public/PROVIDER_POLICY.md,producer-owned
+REMOTE_SOURCE.md,Remote Source,Catalog,contexts/catalog/contracts-public/REMOTE_SOURCE.md,producer-owned
+EDIT_CASE_REGISTRY.md,Edit Case Registry,Catalog,contexts/catalog/contracts-public/EDIT_CASE_REGISTRY.md,producer-owned
+TEMPLATE_LIFECYCLE.md,Template Lifecycle,Catalog,contexts/catalog/contracts-public/TEMPLATE_LIFECYCLE.md,producer-owned
+TEMPLATE_CONTRACT.md,Template Contract,Catalog,contexts/catalog/contracts-public/TEMPLATE_CONTRACT.md,producer-owned
+GEOSPATIAL_REFERENCE.md,Geospatial Reference,Raster,contexts/raster/contracts-public/GEOSPATIAL_REFERENCE.md,producer-owned
+GEOSPATIAL_METADATA.md,Geospatial Metadata,Raster,contexts/raster/contracts-public/GEOSPATIAL_METADATA.md,producer-owned
+EDITING_PUBLIC.md,Editing Public,Editing,contexts/editing/contracts-public/EDITING_PUBLIC.md,producer-owned
+SEGMENTATION_PUBLIC.md,Segmentation Public,Segmentation,contexts/segmentation/contracts-public/SEGMENTATION_PUBLIC.md,producer-owned
+AI_BACKEND.md,Ai Backend,AI,contexts/ai/contracts-public/AI_BACKEND.md,producer-owned
+CAPABILITY_REGISTRY.md,Capability Registry,AI,contexts/ai/contracts-public/CAPABILITY_REGISTRY.md,producer-owned
+MODEL_MANIFEST.md,Model Manifest,AI,contexts/ai/contracts-public/MODEL_MANIFEST.md,producer-owned
+PROMPT_BUNDLE.md,Prompt Bundle,AI,contexts/ai/contracts-public/PROMPT_BUNDLE.md,producer-owned
+ROUTING.md,Routing,AI,contexts/ai/contracts-public/ROUTING.md,producer-owned
+ARTIFACTS.md,Artifacts,Storage,contexts/storage/contracts-public/ARTIFACTS.md,producer-owned
+WORKFLOW_EXECUTION.md,Workflow Execution,Processing,contexts/processing/contracts-public/WORKFLOW_EXECUTION.md,producer-owned
+EXECUTION_PLAN.md,Execution Plan,Processing,contexts/processing/contracts-public/EXECUTION_PLAN.md,producer-owned
+JOBS.md,Jobs,Processing,contexts/processing/contracts-public/JOBS.md,producer-owned
+QUALITY_GATE.md,Quality Gate,Processing,contexts/processing/contracts-public/QUALITY_GATE.md,producer-owned
+ANALYSIS_PUBLIC.md,Analysis Public,Analysis,contexts/analysis/contracts-public/ANALYSIS_PUBLIC.md,producer-owned
+IDENTITY_PUBLIC.md,Identity Public Contract,Identity,contexts/identity/contracts-public/IDENTITY_PUBLIC.md,producer-owned
+PROJECTS_PUBLIC.md,Projects Public Contract,Projects,contexts/projects/contracts-public/PROJECTS_PUBLIC.md,producer-owned
+EDITING_PUBLIC.md,Editing Public Contract,Editing,contexts/editing/contracts-public/EDITING_PUBLIC.md,producer-owned
+SEGMENTATION_PUBLIC.md,Segmentation Public Contract,Segmentation,contexts/segmentation/contracts-public/SEGMENTATION_PUBLIC.md,producer-owned
+ANALYSIS_PUBLIC.md,Analysis Public Contract,Analysis,contexts/analysis/contracts-public/ANALYSIS_PUBLIC.md,producer-owned
+API.md,Api,PLATFORM,platform/contracts-kernel/contracts-public/API.md,convention/envelope only
+EVENTS.md,Events,PLATFORM,platform/contracts-kernel/contracts-public/EVENTS.md,convention/envelope only
+ERRORS.md,Errors,PLATFORM,platform/contracts-kernel/contracts-public/ERRORS.md,convention/envelope only

@@ -1,0 +1,21 @@
+{
+  "context": "Processing",
+  "slug": "processing",
+  "subdomain_type": "supporting",
+  "schema_owner": "processing",
+  "purpose": "Workflows, planos, jobs, tentativas, quotas e process managers cross-context.",
+  "aggregates": [
+    "WorkflowRun",
+    "ExecutionPlan",
+    "Operation",
+    "Job",
+    "ComputeBudget"
+  ],
+  "allowed_cross_context_dependency": "published_contract_or_event_only",
+  "forbidden": [
+    "cross_context_domain_import",
+    "cross_schema_write",
+    "cross_context_foreign_key",
+    "shared_business_entity"
+  ]
+}

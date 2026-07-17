@@ -1,0 +1,29 @@
+# Architecture Decision Records — catálogo definitivo
+
+**Status:** APPROVED / REVALIDATED — Fase D concluída em 2026-07-15  
+**Série vigente:** ADR-001 a ADR-080  
+**Registros:** 80; 79 Accepted; 1 Superseded (ADR-013 por ADR-041).  
+**Nota:** ADR-077–080 foram adicionados pela Fase G após o fechamento histórico da Fase D.
+
+## Regras
+
+1. IDs são permanentes e nunca renumerados, mesmo quando uma decisão é superseded.
+2. Um ADR resolve uma decisão material com alternativas e consequências próprias; detalhes operacionais ficam em contratos/runbooks.
+3. Estados permitidos: `Proposed`, `Accepted`, `Deprecated`, `Superseded by ADR-NNN`, `Rejected`.
+4. Mudança material exige ADR sucessor; edição corretiva que não altera semântica pode atualizar evidência/changelog.
+5. Todo ADR informa escopo (`PLATFORM` ou um dos dez Bounded Contexts), classe, issues, dependências, opções, invariantes, rollback, evidências e rastreabilidade.
+6. `Depende de` é uma relação de precedência e deve permanecer acíclica; `Supersede / Amends` não integra esse grafo.
+7. Nenhum ADR cria requisito funcional novo: ele resolve como implementar requisitos aprovados ou explicita gate arquitetural.
+8. Contratos e migrations incompatíveis seguem ADR-048, ADR-038 e ADR-064.
+
+## Critério para abrir ADR
+
+Abrir ADR quando houver escolha de stack/runtime, ownership de dados, boundary, modelo persistente, contrato público, política de compatibilidade, segurança, consistência, execução distribuída, formato canônico, operação ou trade-off com custo de reversão relevante.
+
+Não abrir ADR para refactor local, nome de variável, detalhe reversível de implementação ou configuração temporária sem impacto arquitetural.
+
+## Fluxo
+
+`Proposed → review Owner/Tech Lead + owner do contexto → Accepted/Rejected → implementação → evidência → eventual successor`.
+
+O registro consolidado está em [`../DECISION_REGISTER.md`](../DECISION_REGISTER.md). A revalidação está em [`../../10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](../../10-audit/PHASE_D_REVALIDATION_REPORT_V2.md).

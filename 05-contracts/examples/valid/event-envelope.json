@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "event_id": "evt_01HXYZ123456",
+  "event_category": "DomainEvent",
+  "event_type": "WorkflowRunCreated",
+  "event_version": "1.0.0",
+  "tenant_id": "ten_01HXYZ123456",
+  "organization_id": "org_01HXYZ123456",
+  "project_id": "prj_01HXYZ123456",
+  "aggregate_id": "run_01HXYZ123456",
+  "aggregate_version": 1,
+  "occurred_at": "2026-07-15T18:00:00Z",
+  "published_at": null,
+  "correlation_id": "cor_01HXYZ123456",
+  "causation_id": null,
+  "actor_id": "usr_01HXYZ123456",
+  "payload_schema_version": "1.0.0",
+  "payload": {},
+  "retention_class": "audit"
+}

@@ -1,0 +1,382 @@
+issue_id,depends_on,dependency_type,basis,blocking
+FOUND-0002,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0003,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0004,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0005,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0005,FOUND-0003,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0006,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0007,FOUND-0003,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0008,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0009,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0010,FOUND-0002,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0010,FOUND-0009,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0013,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0014,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0014,FOUND-0002,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0014,FOUND-0003,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0014,FOUND-0010,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0015,FOUND-0007,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0016,FOUND-0015,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0017,FOUND-0005,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0018,FOUND-0017,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0019,FOUND-0005,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0020,FOUND-0019,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0021,FOUND-0019,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0021,FOUND-0020,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0022,FOUND-0020,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0023,FOUND-0005,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0024,FOUND-0023,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0025,FOUND-0023,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0026,FOUND-0018,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0027,FOUND-0017,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0027,FOUND-0018,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0027,FOUND-0023,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0028,FOUND-0015,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0028,FOUND-0016,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0028,FOUND-0027,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0029,FOUND-0006,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0030,FOUND-0029,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0031,FOUND-0029,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0031,FOUND-0023,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0032,FOUND-0016,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0033,FOUND-0032,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0034,FOUND-0006,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0035,FOUND-0034,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0036,FOUND-0035,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0037,FOUND-0006,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0038,FOUND-0037,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0039,FOUND-0037,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0039,FOUND-0038,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0040,FOUND-0019,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0040,FOUND-0034,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0040,FOUND-0039,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0041,FOUND-0037,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0041,FOUND-0038,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0042,FOUND-0029,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0042,FOUND-0033,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0042,FOUND-0036,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0042,FOUND-0040,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0042,FOUND-0041,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0043,FOUND-0040,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0044,FOUND-0006,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0045,FOUND-0020,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0045,FOUND-0044,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0046,FOUND-0026,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0047,FOUND-0046,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0048,FOUND-0001,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0049,FOUND-0048,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0050,FOUND-0015,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0050,FOUND-0025,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0051,FOUND-0006,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0052,FOUND-0051,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0054,FOUND-0053,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0055,FOUND-0043,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0055,FOUND-0047,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0055,FOUND-0049,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0055,FOUND-0054,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+FOUND-0056,FOUND-0055,PHASE_B_NORMATIVE,PHASE_B_ISSUE_DEPENDENCY_MATRIX,YES
+GEO-0002,GEO-0001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0004,GEO-0001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0005,GEO-0003,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0201,GEO-0001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0201,GEO-0005,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0202,GEO-0001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0203,GEO-0202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0203,GEO-0101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0203,GEO-0102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0203,GEO-0103,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0203,GEO-0104,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0204,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0204,GEO-0203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0204,GEO-0101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0205,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0205,GEO-0203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0205,GEO-0102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0206,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0206,GEO-0202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0206,FOUND-0019,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0206,FOUND-0020,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0206,FOUND-0023,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0207,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0207,GEO-0204,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0207,GEO-0205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0207,GEO-0206,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0208,GEO-0203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0208,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0209,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0209,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0209,GEO-0107,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0209,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0302,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0303,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0303,GEO-0102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0304,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0304,GEO-0205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0305,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0306,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0306,GEO-0605,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0401,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0402,GEO-0103,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0402,GEO-0203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0403,GEO-0402,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0403,GEO-0205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0403,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0404,GEO-0402,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0404,GEO-0203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0502,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0503,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0504,GEO-0502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0504,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0505,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0505,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0506,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0506,GEO-0504,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0507,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0508,GEO-0504,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0508,GEO-0507,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0601,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0602,GEO-0601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0602,GEO-0502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0603,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0604,GEO-0601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0604,GEO-0603,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0604,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0605,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0605,GEO-0604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0606,GEO-0605,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0701,GEO-0302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0702,GEO-0701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0703,GEO-0701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0704,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0704,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0705,GEO-0701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0705,GEO-0702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0705,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0706,GEO-0702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0706,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0707,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0707,GEO-0701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0708,GEO-0702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0708,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0708,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0801,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0801,GEO-0105,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0802,GEO-0801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0803,GEO-0801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0804,GEO-0801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0805,GEO-0801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0901,GEO-0201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0901,FOUND-0019,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0901,FOUND-0020,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0902,GEO-0901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0902,GEO-0104,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0903,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0903,GEO-0206,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0904,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-0904,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1002,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1004,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1004,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1005,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1005,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1006,GEO-1005,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1006,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1006,GEO-0209,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1007,GEO-0105,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1101,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1101,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1102,GEO-1101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1102,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1102,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1103,GEO-1101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1103,GEO-1102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1201,GEO-0105,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1201,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1202,GEO-1201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1202,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1203,GEO-1202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1203,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1203,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1301,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1301,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1302,GEO-1301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1302,GEO-0702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1302,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1303,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1303,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1304,GEO-1302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1401,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1401,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1402,GEO-1401,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1402,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1402,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1403,GEO-1401,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1403,GEO-1402,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1403,GEO-1202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1501,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1501,GEO-0901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1502,GEO-1501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1502,GEO-1001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1503,GEO-1502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1503,GEO-2701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1601,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1601,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1603,GEO-0604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1603,GEO-0903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1604,GEO-1601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1604,GEO-1603,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1605,GEO-1601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1606,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1607,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1607,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1607,GEO-1605,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1701,GEO-0104,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1701,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1702,GEO-1701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1702,GEO-1603,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1702,GEO-1604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1703,GEO-1702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1704,GEO-1701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1704,GEO-1604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1801,GEO-0801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1801,GEO-2701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1802,GEO-1801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1803,GEO-1802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1803,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1901,GEO-1802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1902,GEO-1802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1903,GEO-1901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1903,GEO-1902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1904,GEO-1802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-1904,GEO-1901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2001,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2002,GEO-2001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2003,GEO-2001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2004,GEO-2001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2004,GEO-0703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2101,GEO-1903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2102,GEO-1903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2103,GEO-2101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2103,GEO-2102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2201,GEO-1604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2202,GEO-1604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2202,GEO-1802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2203,GEO-2202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2301,GEO-1601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2302,GEO-1601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2302,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2303,GEO-2302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2303,GEO-1606,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2304,GEO-0903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2304,GEO-1004,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2305,GEO-2302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2305,GEO-2303,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2305,GEO-2304,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2401,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2401,GEO-2502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2402,GEO-0301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2403,GEO-0107,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2403,GEO-2406,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2404,GEO-1203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2404,GEO-1604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2405,GEO-2606,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2406,GEO-0107,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2406,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2407,GEO-0707,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2407,GEO-0903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2408,GEO-0904,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2409,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2409,GEO-0107,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2409,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2409,GEO-0209,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2410,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2410,GEO-2409,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2502,GEO-0202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2502,FOUND-0015,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2502,FOUND-0016,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2503,GEO-2502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2503,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2601,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2602,GEO-2601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2603,GEO-2601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2603,GEO-2602,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2604,GEO-2602,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2604,GEO-2603,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2605,GEO-2601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2605,GEO-0903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2606,FOUND-0044,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2702,GEO-2701,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2703,GEO-2702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2704,GEO-2703,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2704,GEO-3105,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2705,GEO-0501,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2705,GEO-0503,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2705,GEO-0505,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2705,GEO-2302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2705,GEO-2303,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2706,GEO-1904,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2707,GEO-0106,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2707,GEO-0208,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2707,GEO-2702,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2801,GEO-0102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2801,GEO-0404,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2802,GEO-2801,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2802,GEO-0403,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2802,GEO-2301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2802,GEO-2302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2802,GEO-2303,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2803,GEO-2304,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2804,GEO-0401,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2804,GEO-0402,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2805,GEO-1607,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2805,GEO-2802,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2805,GEO-2803,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2805,GEO-2804,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2901,GEO-0504,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2901,GEO-0508,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2902,GEO-0604,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2902,GEO-1603,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2903,GEO-0901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2903,GEO-1007,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2904,GEO-0508,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2904,GEO-0902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2905,GEO-0205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2905,GEO-0502,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2906,GEO-0205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2906,GEO-0304,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2907,GEO-0601,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2907,GEO-0602,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2907,GEO-2901,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-2907,GEO-2902,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3002,GEO-3001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3003,GEO-3001,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3004,GEO-3002,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3004,GEO-3003,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3101,GEO-3002,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3102,GEO-3101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3103,GEO-3101,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3103,GEO-3102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3104,GEO-3102,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3105,GEO-3103,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3201,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3202,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3203,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3204,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3205,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3206,GEO-2704,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3201,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3202,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3203,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3204,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3205,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3301,GEO-3206,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3302,GEO-3301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3303,GEO-3301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3304,GEO-3302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3304,GEO-3303,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3304,GEO-2605,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3305,GEO-3301,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3305,GEO-0207,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3305,GEO-2302,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+GEO-3305,GEO-1903,PHASE_F_DERIVED_EXECUTION,technical sequencing and artifact prerequisite,YES
+FOUND-0011,FOUND-0001,PHASE_F_DERIVED_EXECUTION,shared CODEOWNERS path and executable monorepo prerequisite,YES

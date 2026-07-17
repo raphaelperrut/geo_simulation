@@ -1,0 +1,25 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "RESPONSE",
+  "method": "validate",
+  "request_id": "request_validate_001",
+  "status": "OK",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "model_manifest_id": "model_qwen_image_edit_001",
+  "diagnostics": [],
+  "warnings": [],
+  "started_at": "2026-07-15T21:00:00Z",
+  "completed_at": "2026-07-15T21:00:01Z",
+  "error": null,
+  "valid": true,
+  "check_results": [
+    {
+      "check_id": "quality_grid_preserved_001",
+      "status": "PASS"
+    }
+  ],
+  "blocking_failures": [],
+  "recommended_disposition": "PUBLISH",
+  "validation_report_artifact_id": "artifact_validation_report_001"
+}

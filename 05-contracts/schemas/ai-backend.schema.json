@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/ai-backend.schema.json",
+  "title": "AI Backend Contract v2 Descriptor",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "backend_id",
+    "adapter_version",
+    "provider",
+    "execution_mode",
+    "interface_methods",
+    "method_contracts",
+    "capability_manifest_ids",
+    "model_manifest_ids",
+    "supported_contracts",
+    "resource_profile",
+    "timeout_profile",
+    "concurrency_profile",
+    "health_contract",
+    "error_mapping",
+    "security_profile",
+    "production_status",
+    "feature_flag",
+    "integrity"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "kind": {
+      "const": "AI_BACKEND_DESCRIPTOR"
+    },
+    "backend_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "adapter_version": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 2
+    },
+    "execution_mode": {
+      "enum": [
+        "IN_PROCESS",
+        "LOCAL_SERVICE",
+        "REMOTE_SERVICE"
+      ]
+    },
+    "interface_methods": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "const": "supports"
+        },
+        {
+          "const": "estimate"
+        },
+        {
+          "const": "execute"
+        },
+        {
+          "const": "validate"
+        },
+        {
+          "const": "publish"
+        }
+      ],
+      "items": false
+    },
+    "method_contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supports",
+        "estimate",
+        "execute",
+        "validate",
+        "publish"
+      ],
+      "properties": {
+        "supports": {
+          "$ref": "#/$defs/supportsContract"
+        },
+        "estimate": {
+          "$ref": "#/$defs/estimateContract"
+        },
+        "execute": {
+          "$ref": "#/$defs/executeContract"
+        },
+        "validate": {
+          "$ref": "#/$defs/validateContract"
+        },
+        "publish": {
+          "$ref": "#/$defs/publishContract"
+        }
+      }
+    },
+    "capability_manifest_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 160,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      }
+    },
+    "model_manifest_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 160,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      }
+    },
+    "supported_contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prompt_bundle",
+        "execution_plan",
+        "artifact"
+      ],
+      "properties": {
+        "prompt_bundle": {
+          "type": "string",
+          "minLength": 1
+        },
+        "execution_plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "resource_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum_vram_mb",
+        "maximum_pixels",
+        "supported_dtypes",
+        "gpu_required"
+      ],
+      "properties": {
+        "minimum_vram_mb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_pixels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "supported_dtypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "gpu_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "timeout_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supports_ms",
+        "estimate_ms",
+        "execute_ms",
+        "validate_ms",
+        "publish_ms"
+      ],
+      "properties": {
+        "supports_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "estimate_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "execute_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "validate_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "publish_ms": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "concurrency_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_concurrent_executions",
+        "queue_supported",
+        "cancellation_supported"
+      ],
+      "properties": {
+        "max_concurrent_executions": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "queue_supported": {
+          "type": "boolean"
+        },
+        "cancellation_supported": {
+          "type": "boolean"
+        }
+      }
+    },
+    "health_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startup",
+        "readiness",
+        "diagnostics"
+      ],
+      "properties": {
+        "startup": {
+          "type": "string",
+          "minLength": 1
+        },
+        "readiness": {
+          "type": "string",
+          "minLength": 1
+        },
+        "diagnostics": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "error_mapping": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "backend_code",
+          "category",
+          "retryable"
+        ],
+        "properties": {
+          "backend_code": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "UNSUPPORTED",
+              "INVALID_REQUEST",
+              "POLICY_DENIED",
+              "RESOURCE_EXHAUSTED",
+              "DEPENDENCY_UNAVAILABLE",
+              "MODEL_LOAD_FAILED",
+              "INFERENCE_FAILED",
+              "OUTPUT_INVALID",
+              "CANCELLED",
+              "TIMED_OUT",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "security_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_residency",
+        "network_egress",
+        "remote_code_disabled",
+        "secret_handling"
+      ],
+      "properties": {
+        "data_residency": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "network_egress": {
+          "enum": [
+            "DENY",
+            "ALLOWLIST",
+            "PROVIDER_REQUIRED"
+          ]
+        },
+        "remote_code_disabled": {
+          "type": "boolean"
+        },
+        "secret_handling": {
+          "const": "REFERENCE_ONLY"
+        }
+      }
+    },
+    "production_status": {
+      "enum": [
+        "DRAFT",
+        "EXPERIMENTAL",
+        "REVIEW",
+        "PRODUCTION",
+        "DEPRECATED",
+        "BLOCKED"
+      ]
+    },
+    "feature_flag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "descriptor_hash",
+        "signature_required"
+      ],
+      "properties": {
+        "descriptor_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "signature_required": {
+          "type": "boolean"
+        },
+        "signature_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 160,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "signature_required": {
+                "const": true
+              }
+            },
+            "required": [
+              "signature_required"
+            ]
+          },
+          "then": {
+            "required": [
+              "signature_ref"
+            ],
+            "properties": {
+              "signature_ref": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "supportsContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_kind",
+        "response_kind",
+        "side_effects",
+        "idempotency",
+        "timeout_key"
+      ],
+      "properties": {
+        "request_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "response_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "side_effects": {
+          "const": "NONE"
+        },
+        "idempotency": {
+          "const": "NATURAL"
+        },
+        "timeout_key": {
+          "type": "string",
+          "pattern": "^[a-z_]+_ms$"
+        }
+      }
+    },
+    "estimateContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_kind",
+        "response_kind",
+        "side_effects",
+        "idempotency",
+        "timeout_key"
+      ],
+      "properties": {
+        "request_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "response_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "side_effects": {
+          "const": "TELEMETRY_READ_ONLY"
+        },
+        "idempotency": {
+          "const": "FINGERPRINTED"
+        },
+        "timeout_key": {
+          "type": "string",
+          "pattern": "^[a-z_]+_ms$"
+        }
+      }
+    },
+    "executeContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_kind",
+        "response_kind",
+        "side_effects",
+        "idempotency",
+        "timeout_key"
+      ],
+      "properties": {
+        "request_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "response_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "side_effects": {
+          "const": "STAGED_OUTPUTS"
+        },
+        "idempotency": {
+          "const": "OPERATION_FINGERPRINT_AND_ATTEMPT"
+        },
+        "timeout_key": {
+          "type": "string",
+          "pattern": "^[a-z_]+_ms$"
+        }
+      }
+    },
+    "validateContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_kind",
+        "response_kind",
+        "side_effects",
+        "idempotency",
+        "timeout_key"
+      ],
+      "properties": {
+        "request_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "response_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "side_effects": {
+          "const": "VALIDATION_REPORT_STAGE"
+        },
+        "idempotency": {
+          "const": "OUTPUT_HASH_AND_PROFILE"
+        },
+        "timeout_key": {
+          "type": "string",
+          "pattern": "^[a-z_]+_ms$"
+        }
+      }
+    },
+    "publishContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_kind",
+        "response_kind",
+        "side_effects",
+        "idempotency",
+        "timeout_key"
+      ],
+      "properties": {
+        "request_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "response_kind": {
+          "type": "string",
+          "pattern": "^[A-Z_]+$"
+        },
+        "side_effects": {
+          "const": "OFFICIAL_ARTIFACT_PROMOTION"
+        },
+        "idempotency": {
+          "const": "PUBLICATION_KEY_COMPARE_AND_SET"
+        },
+        "timeout_key": {
+          "type": "string",
+          "pattern": "^[a-z_]+_ms$"
+        }
+      }
+    }
+  }
+}

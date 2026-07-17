@@ -1,0 +1,45 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "REQUEST",
+  "method": "validate",
+  "request_id": "request_validate_001",
+  "correlation_id": "correlation_demo_001",
+  "tenant_id": "tenant_demo_001",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "deadline": "2026-07-15T22:00:00Z",
+  "idempotency_key": null,
+  "cancellation_token_ref": "cancel_token_demo_001",
+  "trace_context": {
+    "traceparent": "00-demo-trace"
+  },
+  "prompt_bundle_ref": {
+    "artifact_id": "artifact_prompt_bundle_001",
+    "sha256": "661f9f563faf4b19e730cdcfe93420e7ab4aedf15159a3dce6c589bacef34b51",
+    "role": "PROMPT_BUNDLE"
+  },
+  "execution_plan_ref": {
+    "artifact_id": "artifact_execution_plan_001",
+    "sha256": "6e57cd6f523268f266a72fd4a5be33c135dc0d88a21c60f6bffb579825700aa1",
+    "role": "EXECUTION_PLAN"
+  },
+  "staged_output_refs": [
+    {
+      "artifact_id": "artifact_stage_output_001",
+      "sha256": "a7620a7cad8017867aeff91a8ebf92f75dc63c1904b3265f7a616d589d847357",
+      "role": "PRIMARY_EDIT"
+    }
+  ],
+  "quality_checks": [
+    {
+      "check_id": "quality_grid_preserved_001",
+      "severity": "BLOCKING"
+    }
+  ],
+  "artifact_metadata": [
+    {
+      "artifact_id": "artifact_stage_output_001",
+      "crs": "EPSG:31983"
+    }
+  ]
+}

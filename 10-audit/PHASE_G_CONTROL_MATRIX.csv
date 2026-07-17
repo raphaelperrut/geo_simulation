@@ -1,0 +1,18 @@
+﻿topic,scope,control,work_package_ids,blocking_gates,documentary_state,implementation_state,evidence_state
+gargalos,API/DB/tiles/GPU/storage/queue,"SLIs, saturation triggers, benchmark e headroom",GWP-004;GWP-019;GWP-020,PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+locks,transactions/migrations/model-load/publish,No external I/O in transaction; timeout; CAS; contention tests,GWP-003;GWP-010,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+hidden_dependencies,services/data/licenses/people/secrets,"Critical dependency register, owner, pin/hash, fallback e exit test",GWP-002,A0_EXIT;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+vendor_lock_in,data/API/runtime/identity/operations,Open contracts plus exit rehearsal,GWP-017,CLAIM_LOW_LOCK_IN;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+scale,control plane/tiles/workers/stateful data,"Deployment classes, failure domains, headroom e game day",GWP-019,PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+cost,TCO e custo marginal,"Usage ledger, cloud/on-prem scenarios, unit economics e sensitivity",GWP-005,BUDGET_APPROVAL;PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+gpu,VRAM/throughput/model residency/OOM/runtime,Qualification envelope per backend/model/device class,GWP-006,GPU_PRODUCTION;PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+latency,API/tiles/queue/runtime/publish,"p50/p95/p99, SLO, burn alerts e freeze policy",GWP-008,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+queue,fairness/backpressure/deadline/poison retry,"Admission limits, aging, shedding, quarantine e reconciliation",GWP-007,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+backup,DB/objects/identity/keys/audit,"Immutable/off-site copy, integrated restore, ransomware/key recovery game day",GWP-009,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+migration,schema/app/contract/model/config,"Expand-contract, lock budget, rehearsal e forward-fix/rollback",GWP-010,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+audit,append-only sanitized evidence,"Trusted clock, SoD, retention, WORM-equivalent, query e reconciliation",GWP-011,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+observability,logs/metrics/traces/SLI,"OTel, cardinality/privacy budget, owner, runbook e drill",GWP-012,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+security,isolation/supply chain/malicious input/incidents,"Threat model, sandbox, scans, vuln SLA, pentest e tabletop",GWP-013,PILOT_LAUNCH;RESTRICTED_PRODUCTION;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+lgpd,inventory/roles/RIPD/DSAR/incident/transfer,Deployment treatment register and privacy evidence,GWP-014;GWP-015,PILOT_LAUNCH;RESTRICTED_PRODUCTION;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+rollback,app/schema/model/config/infrastructure,"Immutable releases, compatibility, rehearsal e maximum recovery time",GWP-010,PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED
+versioning,API/events/artifacts/models/templates,"SemVer, N/N-1, support window, compatibility corpus e deprecation",GWP-016,A0_EXIT;PILOT_LAUNCH;PRODUCTION,COMPLETE,NOT_STARTED,NOT_EXECUTED

@@ -1,0 +1,22 @@
+{
+  "phase": "G",
+  "review": "CTO_REVIEW",
+  "status": "PASS",
+  "current_adr_records": 80,
+  "phase_g_adrs": 4,
+  "findings": 18,
+  "controls": 17,
+  "risks": 12,
+  "investment_gates": 13,
+  "decision": "GO_WITH_CONDITIONS",
+  "production_readiness": "NO_GO_CURRENTLY",
+  "legacy_validators": {
+    "validate_phase_a.py": "PASS",
+    "validate_phase_b.py": "PASS",
+    "validate_phase_c.py": "PASS",
+    "validate_phase_d.py": "PASS",
+    "validate_phase_e.py": "PASS",
+    "validate_phase_f.py": "PASS"
+  },
+  "errors": []
+}

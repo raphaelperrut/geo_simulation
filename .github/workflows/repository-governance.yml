@@ -1,0 +1,63 @@
+name: repository-governance
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate reviewed baseline
+        run: |
+          python 10-audit/sync_contract_registry.py --check
+          python 10-audit/validate_phase_a.py
+          python 10-audit/validate_phase_b.py
+          python 10-audit/validate_phase_c.py
+          python 10-audit/validate_phase_d.py
+          python 10-audit/validate_phase_e.py
+          python 10-audit/validate_phase_f.py
+          python 10-audit/validate_phase_g.py
+          python 10-audit/validate_final_readiness.py
+
+      - name: Ensure validation does not mutate tracked content
+        run: git diff --exit-code
+
+  pr-title:
+    name: pr-title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          title = os.environ['PR_TITLE']
+          pattern = r'^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test|adr|spike)(\([a-z0-9_.-]+\))?!?: .+ \[(FOUND-[0-9]{4}|GEO-[0-9]{4}|ADR-[0-9]{3}|A0-START)\]$'
+          if not re.match(pattern, title):
+              print('Invalid PR title:', title)
+              print('Expected: type(scope): result [FOUND-0001|GEO-0001|ADR-081|A0-START]')
+              sys.exit(1)
+          PY

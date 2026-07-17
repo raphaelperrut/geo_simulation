@@ -1,0 +1,16 @@
+# Copie para .github/CODEOWNERS após substituir todos os placeholders.
+*                                           @OWNER
+/03-architecture/                           @ARCHITECT @OWNER
+/05-contracts/                              @ARCHITECT @API_CONTRACT_OWNER
+/contexts/identity/                         @IDENTITY_OWNER @SECURITY_OWNER
+/contexts/projects/                         @PROJECTS_OWNER
+/contexts/catalog/                          @CATALOG_OWNER @LEGAL_OWNER
+/contexts/raster/                           @GEO_OWNER
+/contexts/editing/                          @EDITING_OWNER @FRONTEND_OWNER
+/contexts/segmentation/                     @SEGMENTATION_OWNER @GEO_OWNER
+/contexts/ai/                               @AI_OWNER
+/contexts/storage/                          @STORAGE_OWNER @SECURITY_OWNER
+/contexts/processing/                       @PROCESSING_OWNER @SRE_OWNER
+/contexts/analysis/                         @ANALYSIS_OWNER @GEO_OWNER
+/migrations/                                @DATABASE_OWNER @TECH_LEAD
+/.github/workflows/                         @DEVOPS_OWNER @SECURITY_OWNER

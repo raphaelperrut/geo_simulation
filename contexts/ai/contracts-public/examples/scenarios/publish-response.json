@@ -1,0 +1,25 @@
+{
+  "contract_version": "2.0.0",
+  "message_type": "RESPONSE",
+  "method": "publish",
+  "request_id": "request_publish_001",
+  "status": "OK",
+  "backend_id": "backend_qwen_image_edit_001",
+  "adapter_version": "2.0.0",
+  "model_manifest_id": "model_qwen_image_edit_001",
+  "diagnostics": [],
+  "warnings": [],
+  "started_at": "2026-07-15T21:00:00Z",
+  "completed_at": "2026-07-15T21:00:01Z",
+  "error": null,
+  "published": true,
+  "artifact_ids": [
+    "artifact_cog_output_001"
+  ],
+  "publication_manifest_artifact_id": "artifact_publication_manifest_001",
+  "superseded_artifact_ids": [],
+  "catalog_refs": [
+    "catalog_entry_output_001"
+  ],
+  "audit_event_id": "audit_event_publish_001"
+}

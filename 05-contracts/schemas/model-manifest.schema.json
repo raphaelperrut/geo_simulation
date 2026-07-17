@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/model-manifest.schema.json",
+  "title": "Immutable Model Manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider",
+    "model_id",
+    "revision",
+    "checkpoint_hash",
+    "license",
+    "framework_version",
+    "torch_version",
+    "cuda_version",
+    "dtype",
+    "minimum_vram_mb",
+    "tested_hardware",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "revision": {
+      "type": "string",
+      "not": {
+        "enum": [
+          "latest",
+          "main",
+          "master"
+        ]
+      }
+    },
+    "checkpoint_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "license": {
+      "type": "string"
+    },
+    "framework_version": {
+      "type": "string"
+    },
+    "torch_version": {
+      "type": "string"
+    },
+    "cuda_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dtype": {
+      "type": "string"
+    },
+    "minimum_vram_mb": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tested_hardware": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "gpu",
+          "vram_mb",
+          "driver_version",
+          "result"
+        ],
+        "properties": {
+          "gpu": {
+            "type": "string"
+          },
+          "vram_mb": {
+            "type": "integer"
+          },
+          "driver_version": {
+            "type": "string"
+          },
+          "result": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "LIMITED"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "enum": [
+        "EXPERIMENTAL",
+        "CANARY",
+        "PRODUCTION",
+        "DEPRECATED",
+        "BLOCKED"
+      ]
+    },
+    "known_limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "benchmark_artifact_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

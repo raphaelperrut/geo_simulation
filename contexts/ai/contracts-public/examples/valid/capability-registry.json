@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "capability_manifest_id": "cap_01HXYZ123456",
+  "backend_id": "backend_lama_01HXYZ",
+  "model_manifest_id": "model_01HXYZ12345",
+  "supported_operations": [
+    "image_edit.remove"
+  ],
+  "supported_modalities": [
+    "TEXT",
+    "MASK",
+    "RASTER"
+  ],
+  "supports_mask": true,
+  "supports_scribble": false,
+  "supports_reference_images": false,
+  "maximum_pixels": 1048576,
+  "required_vram_mb": 4096,
+  "supported_dtypes": [
+    "float16"
+  ],
+  "license_status": "APPROVED",
+  "production_status": "PRODUCTION",
+  "quality_profile": "cleanup-v1",
+  "timeout_profile": "gpu-medium",
+  "tenant_allowlist": [],
+  "cost_profile": "local-gpu",
+  "published_at": "2026-07-15T18:00:00Z"
+}

@@ -1,0 +1,19 @@
+﻿risk_id,risk,probability,impact,owner,work_package_ids,mitigation,target_residual,acceptance_authority
+RG2-01,Single-host usado indevidamente como produção,HIGH,CRITICAL,SRE + CTO,GWP-019;GWP-022,PRODUCTION_RESILIENT + gate executivo,MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-02,Custo/throughput GPU desconhecido,HIGH,HIGH,AI + FinOps,GWP-005;GWP-006,Benchmark e rates reais,MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-03,"Starvation, prioridade inversa ou poison retry",MEDIUM,HIGH,Processing + SRE,GWP-007,Fairness/admission/quarantine/reconciliation,LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-04,Exposição cross-tenant,LOW,CRITICAL,Security + Identity,GWP-013,"Negative tests, scope server-side e audit",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-05,Restore inconsistente ou chave irrecuperável,MEDIUM,CRITICAL,Storage + SRE,GWP-009,Restore integrado e key recovery,LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-06,Ransomware/corrupção alcança backups,MEDIUM,CRITICAL,Security + Storage,GWP-009,Cópia imutável/off-site e game day,LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-07,Exit de provider/runtime falha,MEDIUM,HIGH,Architecture,GWP-002;GWP-017,Dependency register e exit rehearsal,MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-08,Incidente LGPD fora do prazo,MEDIUM,CRITICAL,Controller + Legal,GWP-014,"Clock, owner, tabletop e communication workflow",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-09,Migração bloqueia/corrompe produção,MEDIUM,CRITICAL,Data + DevOps,GWP-003;GWP-010,"Expand-contract, lock budget e rehearsal",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-10,Telemetria vaza dados ou explode custo/cardinalidade,MEDIUM,HIGH,SRE + Security,GWP-012,"Allowlist, sampling, retention e budget",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-11,Ledger de auditoria alterável ou temporalmente inconsistente,LOW,HIGH,Security + Compliance,GWP-011,"Trusted clock, SoD e WORM-equivalent",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-12,Dependência de pessoa/credencial,MEDIUM,HIGH,Tech Lead,GWP-002;GWP-018,"Service accounts, runbooks, rotation e bus factor",MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-13,Storage cresce acima do orçamento,HIGH,HIGH,Storage + FinOps,GWP-005;GWP-020,"TTL, quotas, GC, forecast e alerts",MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-14,Arquivo raster/archive/model malicioso compromete worker,MEDIUM,CRITICAL,Security + Geo + AI,GWP-013,"Sandbox, parsers allowlist, limits e safe model formats",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-15,Dados restritos/pessoais residem ou saem da região não aprovada,MEDIUM,CRITICAL,Data Owner + Legal,GWP-014;GWP-015,"Classification, residency e egress gate",LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-16,Piloto lançado logo após A0 sem MVP/controles mínimos,HIGH,HIGH,Product Owner + CTO,GWP-021,Gate de piloto após Sprint 1.12,LOW,Owner + CTO; Security/Legal quando aplicável
+RG2-17,Equipe sem suporte/on-call suficiente,MEDIUM,HIGH,Owner + SRE,GWP-018,Operating model e tabletop,MEDIUM,Owner + CTO; Security/Legal quando aplicável
+RG2-18,Evidência antiga permanece aceita após mudança material,MEDIUM,HIGH,QA + control owner,GWP-001;GWP-022,valid_until e rerun trigger,LOW,Owner + CTO; Security/Legal quando aplicável
