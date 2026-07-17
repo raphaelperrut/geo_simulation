@@ -44,7 +44,7 @@ jobs:
           python 10-audit/validate_phase_e.py
           python 10-audit/validate_phase_f.py
           python 10-audit/validate_phase_g.py
-          python 10-audit/validate_final_readiness.py
+          python 10-audit/validate_final_readiness.py --check
 
       - name: Ensure validation does not mutate tracked content
         run: git diff --exit-code

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
@@ -13,8 +14,49 @@ ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / '10-audit'
 errors: list[str] = []
 
+OBSERVATIONAL_FIELDS = (
+    'repository_files',
+    'json_files_checked',
+    'csv_files_checked',
+    'markdown_links_checked',
+)
+
+NORMATIVE_FIELDS = (
+    'review',
+    'status',
+    'phase_status',
+    'planned_file_rows',
+    'duplicate_delivery_paths',
+    'collision_register_rows',
+    'pseudo_context_paths',
+    'final_findings',
+    'foundation_implementation',
+    'product_implementation',
+    'pilot_launch',
+    'production_readiness',
+    'errors',
+)
+
 def fail(message: str) -> None:
     errors.append(message)
+
+def parse_mode(argv: list[str]) -> str:
+    parser = argparse.ArgumentParser(
+        description='Validate final readiness without mutating the repository by default.'
+    )
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--check', action='store_true', help='validate without writing files')
+    modes.add_argument('--update', action='store_true', help='update the versioned attestation')
+    args = parser.parse_args(argv)
+    return 'update' if args.update else 'check'
+
+def normative_projection(payload: dict[str, object]) -> dict[str, object]:
+    return {field: payload.get(field) for field in NORMATIVE_FIELDS}
+
+def write_json_lf(path: Path, payload: dict[str, object]) -> None:
+    content = json.dumps(payload, ensure_ascii=False, indent=2) + '\n'
+    with path.open('w', encoding='utf-8', newline='\n') as file:
+        file.write(content)
 
 def csv_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding='utf-8-sig', newline='') as f:
@@ -173,7 +215,9 @@ for script_name, item in attestation.get('validators',{}).items():
     if sha256_portable_text(result_path) != item.get('result_sha256'):
         fail(f'attested result changed: {script_name}')
 
-result = {
+mode = parse_mode(sys.argv[1:])
+attestation_path = AUDIT/'final-readiness-validation.json'
+result: dict[str, object] = {
     'review':'FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4',
     'status':'PASS' if not errors else 'FAIL',
     'phase_status':phase_status,
@@ -192,6 +236,19 @@ result = {
     'production_readiness':'NO_GO_CURRENTLY',
     'errors':errors,
 }
-(AUDIT/'final-readiness-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+if mode == 'check':
+    try:
+        attested = json.loads(attestation_path.read_text(encoding='utf-8'))
+    except Exception as exc:
+        fail(f'cannot load final readiness attestation: {exc}')
+    else:
+        if normative_projection(result) != normative_projection(attested):
+            fail('versioned final readiness normative projection is stale')
+    result['status'] = 'PASS' if not errors else 'FAIL'
+    result['errors'] = errors
+else:
+    write_json_lf(attestation_path, result)
+
 print(json.dumps(result,ensure_ascii=False,indent=2))
 raise SystemExit(0 if not errors else 1)
