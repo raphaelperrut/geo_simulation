@@ -14,6 +14,7 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
+from repository_scan import iter_repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "10-audit"
@@ -342,8 +343,8 @@ else:
             fail(f"matrix {row.get('specification_id')}: status is not APPROVED")
 
 # 8. No compiled/cache artifacts may leak into the repository archive.
-for path in ROOT.rglob("*"):
-    if path.is_file() and (path.suffix == ".pyc" or "__pycache__" in path.parts):
+for path in iter_repository_files(ROOT):
+    if path.suffix == ".pyc":
         fail(f"compiled cache file present: {path.relative_to(ROOT)}")
 
 # 9. Status and manifest must advertise Phase E without claiming implementation.

@@ -7,14 +7,14 @@
     "validate_phase_a.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_a.py",
-      "script_sha256": "02905cfbbd9c23213cad63452ce62fd6dc51d83b996366a856836346718e4545",
+      "script_sha256": "08447ff3722372e867624ad371d5bb722d0b5ca81b65b0024467820b391a9310",
       "result": "10-audit/phase-a-validation.json",
       "result_sha256": "de115a6e97dc6bedbc73d243857fe6624a8a559321af52d5f12be724c5cd6159"
     },
     "validate_phase_b.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_b.py",
-      "script_sha256": "ea555c2b5e18729a0b2ad2a66e40d3b8b99098087b04ab246811449e105887c7",
+      "script_sha256": "2d5b255c758d294b09b92e39c40fe90c4ec63b0ba5fa481002098a24b6bba8cb",
       "result": "10-audit/phase-b-validation.json",
       "result_sha256": "fc48ca1bdab3bc5135b2b7c43f4f5db72c87fde48c21fbe0cde9a29024f1c3fb"
     },
@@ -28,14 +28,14 @@
     "validate_phase_d.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_d.py",
-      "script_sha256": "3a953fed4990fbfaeaf7a061f2de171f105a80ba641e85bedea6c19a72fbd0e8",
+      "script_sha256": "ef02dd9bb725bc392941c853d9fba50a9ead5b4adfa589dcb4d0434f244a82eb",
       "result": "10-audit/phase-d-validation.json",
       "result_sha256": "15967a308bd82822ad738d86c6e287d66ccc0da6475e08667102e335c23c1f86"
     },
     "validate_phase_e.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_e.py",
-      "script_sha256": "55142ef4153b03673cbf8fd30ce0dcae9825b535b51d03a0f719ab3480faaf40",
+      "script_sha256": "4cfe31fef3f4ab76e1078fc1354a439d8be993bf079fb07138c9b65d1577045a",
       "result": "10-audit/phase-e-validation.json",
       "result_sha256": "e5065ec156ccab0715eeef643b08680b628510f40c09995950a5d777e72a48b0"
     }

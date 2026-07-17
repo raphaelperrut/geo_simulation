@@ -27,7 +27,7 @@
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/Makefile` | Platform | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/turbo.json` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/.gitignore` | Platform | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/.gitignore` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/.editorconfig` | Platform | `PLANNED_NOT_CREATED` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.

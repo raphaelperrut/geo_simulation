@@ -10,6 +10,7 @@ from collections import Counter
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from repository_scan import iter_repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "10-audit"
@@ -339,7 +340,7 @@ for term in required_current:
 
 # Relative Markdown links
 link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-for path in ROOT.rglob("*.md"):
+for path in iter_repository_files(ROOT, "*.md"):
     text = path.read_text(encoding="utf-8", errors="ignore")
     for target in link_re.findall(text):
         target = target.split("#", 1)[0]

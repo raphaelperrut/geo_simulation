@@ -170,11 +170,11 @@ A documentação e a arquitetura podem orientar implementação. O primeiro movi
 
 ## 10. Documentos operacionais relacionados
 
-- [`../00-governance/START_HERE.md`](../00-governance/START_HERE.md)
-- [`../01-orchestration/IMPLEMENTATION_OPERATIONS_GUIDE.md`](../01-orchestration/IMPLEMENTATION_OPERATIONS_GUIDE.md)
-- [`SPRINT_OUTCOMES_CATALOG.md`](SPRINT_OUTCOMES_CATALOG.md)
-- [`../03-architecture/ADR_PRACTICAL_GUIDE.md`](../03-architecture/ADR_PRACTICAL_GUIDE.md)
-- [`../04-engineering/GITHUB_REPOSITORY_OPERATING_MODEL.md`](../04-engineering/GITHUB_REPOSITORY_OPERATING_MODEL.md)
+- [`../START_HERE.md`](../START_HERE.md)
+- [`../../01-orchestration/IMPLEMENTATION_OPERATIONS_GUIDE.md`](../../01-orchestration/IMPLEMENTATION_OPERATIONS_GUIDE.md)
+- [`../../02-product/SPRINT_OUTCOMES_CATALOG.md`](../../02-product/SPRINT_OUTCOMES_CATALOG.md)
+- [`../../03-architecture/ADR_PRACTICAL_GUIDE.md`](../../03-architecture/ADR_PRACTICAL_GUIDE.md)
+- [`../../04-engineering/GITHUB_REPOSITORY_OPERATING_MODEL.md`](../../04-engineering/GITHUB_REPOSITORY_OPERATING_MODEL.md)
 
 ---
 

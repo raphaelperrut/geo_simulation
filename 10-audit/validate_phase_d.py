@@ -9,6 +9,7 @@ import subprocess
 import sys
 from collections import Counter
 from urllib.parse import unquote
+from repository_scan import iter_repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "10-audit"
@@ -243,7 +244,7 @@ for topic, aid in required.items():
 
 # Local Markdown links
 link_pattern = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
-for md in ROOT.rglob("*.md"):
+for md in iter_repository_files(ROOT, "*.md"):
     text = md.read_text(encoding="utf-8")
     for raw in link_pattern.findall(text):
         target = raw.strip().split()[0].strip("<>")
