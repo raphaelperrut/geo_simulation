@@ -4,22 +4,26 @@
   "github_issue": 8,
   "occurrence_id": "FOUND-0001@A0.1",
   "sprint": "A0.1",
-  "status": "IN_PROGRESS",
-  "generated_at": "2026-07-18T22:53:40.7304434-03:00",
+  "status": "DONE",
+  "generated_at": "2026-07-18T23:41:40.9986829-03:00",
   "source": {
     "base_commit": "6d60c96b86421d667b6624d5eff696e3c789a277",
     "branch": "foundation/FOUND-0001-monorepo-layout",
-    "working_tree": "DIRTY_UNCOMMITTED",
-    "commit_created": false,
-    "push_executed": false,
-    "merge_executed": false
+    "commit_created": true,
+    "push_executed": true,
+    "pull_request": 25,
+    "pull_request_state": "MERGED",
+    "ci_status": "GREEN",
+    "merge_executed": true,
+    "merge_commit": "c63ca81ea86e2473b839db930e170fcaa533f60e",
+    "github_issue_state": "CLOSED"
   },
   "status_distinction": {
-    "github_issue_project_status": "IN_PROGRESS",
-    "github_issue_project_status_source": "OWNER_DECISION",
-    "found_0001_document_status": "IN_PROGRESS",
+    "github_issue_state": "CLOSED",
+    "github_issue_state_source": "GITHUB_ISSUE_8",
+    "found_0001_document_status": "DONE",
     "phase_f_historical_review_snapshot": "NOT_STARTED_PRESERVED",
-    "interpretation": "The implementation and technical evidence are verified, but FOUND-0001 is not DONE. Historical Phase F review matrices remain read-only snapshots. Owner review, deferred Owner re-review, Pull Request, green CI and merge remain pending.",
+    "interpretation": "FOUND-0001 is DONE after Owner review, deferred Owner re-review, push, Pull Request #25, green CI and integration in commit c63ca81ea86e2473b839db930e170fcaa533f60e. Historical Phase F review matrices remain read-only snapshots and are not promoted by this issue-level closure.",
     "inspected_read_only": [
       "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
       "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv"
@@ -39,6 +43,13 @@
     "gitattributes": "UNCHANGED",
     "gitignore": "UNCHANGED"
   },
+  "promotion_authorization": {
+    "a0_1_exit": "NOT_EXECUTED",
+    "a0_exit": "NOT_EXECUTED",
+    "pilot_launch": "NO_GO_CURRENTLY",
+    "production_readiness": "NO_GO_CURRENTLY",
+    "interpretation": "Closure of FOUND-0001 does not authorize A0_1_EXIT, A0_EXIT, pilot launch or production."
+  },
   "reviews": {
     "CODEX_REVIEW": {
       "status": "COMPLETED",
@@ -48,17 +59,17 @@
     },
     "OWNER_REVIEW": {
       "reviewer": "Raphael Perrut",
-      "status": "NOT_EXECUTED",
-      "decision": "NOT_EXECUTED",
+      "status": "COMPLETED",
+      "decision": "APPROVED_FOR_CI",
       "counts_as_human_independent_review": false,
-      "evidence_source": "Pending the Owner review procedure required by 09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md."
+      "evidence_source": "Owner review record for GitHub Pull Request #25 under 09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md."
     },
     "OWNER_DEFERRED_REVIEW": {
       "reviewer": "Raphael Perrut",
-      "status": "NOT_EXECUTED",
-      "decision": "NOT_EXECUTED",
+      "status": "COMPLETED",
+      "decision": "APPROVED_FOR_MERGE",
       "counts_as_human_independent_review": false,
-      "evidence_source": "Pending deferred Owner re-review under the A0.1 solo review governance gate."
+      "evidence_source": "Deferred Owner re-review record for GitHub Pull Request #25 under the A0.1 solo review governance gate."
     },
     "HUMAN_INDEPENDENT_REVIEW": {
       "reviewer": "NOT_ASSIGNED",
@@ -88,12 +99,13 @@
       "id": "integrated_prerequisites",
       "executable": "git",
       "arguments": [
-        "log",
-        "--oneline",
-        "-2"
+        "show",
+        "--no-patch",
+        "--format=%H%n%P%n%s",
+        "c63ca81ea86e2473b839db930e170fcaa533f60e"
       ],
       "exit_code": 0,
-      "stdout": "6d60c96 docs(governance): define A0.1 solo review controls [A0-START] (#24)\nb7c16fb fix(audit): validate shared Phase F paths safely (#23); Refs #22",
+      "stdout": "c63ca81ea86e2473b839db930e170fcaa533f60e\n6d60c96b86421d667b6624d5eff696e3c789a277\nfeat(foundation): establish monorepo layout [FOUND-0001] (#25)",
       "stderr": "",
       "result": "PASS"
     },
@@ -103,8 +115,11 @@
       "arguments": [
         "-"
       ],
+      "stdin": "from __future__ import annotations\nimport csv\nimport io\nimport json\nimport subprocess\nimport tomllib\n\nBASE = \"6d60c96b86421d667b6624d5eff696e3c789a277\"\nMERGE = \"c63ca81ea86e2473b839db930e170fcaa533f60e\"\nEXPECTED = {\n    \".editorconfig\",\n    \"08-delivery/file-plans/FOUND-0001.md\",\n    \"08-delivery/issues/FOUND-0001.md\",\n    \"08-delivery/test-plans/FOUND-0001.md\",\n    \"10-audit/PHASE_F_FILE_PLAN_MATRIX.csv\",\n    \"10-audit/evidence/FOUND-0001/A0.1/review.json\",\n    \"CODEOWNERS\",\n    \"Makefile\",\n    \"package.json\",\n    \"pnpm-workspace.yaml\",\n    \"pyproject.toml\",\n    \"turbo.json\",\n}\n\ndef git(*args: str) -> str:\n    return subprocess.run([\"git\", *args], check=True, capture_output=True, text=True, encoding=\"utf-8\").stdout\n\ndef at(commit: str, path: str) -> str:\n    return git(\"show\", f\"{commit}:{path}\")\n\nchanged = set(git(\"diff\", \"--name-only\", BASE, MERGE).splitlines())\nassert changed == EXPECTED, f\"unexpected diff: {sorted(changed ^ EXPECTED)}\"\nprint(\"PASS 1: initial monorepo layout and workspace roots are materialized\")\n\npackage = json.loads(at(MERGE, \"package.json\"))\nworkspace = at(MERGE, \"pnpm-workspace.yaml\")\nturbo = json.loads(at(MERGE, \"turbo.json\"))\npyproject = tomllib.loads(at(MERGE, \"pyproject.toml\"))\nmakefile = at(MERGE, \"Makefile\")\ncodeowners = at(MERGE, \"CODEOWNERS\")\neditorconfig = at(MERGE, \".editorconfig\")\nassert package[\"private\"] is True\nassert package[\"workspaces\"] == [\"apps/*\", \"contexts/*\", \"platform/*\"]\nassert not any(key in package for key in (\"scripts\", \"dependencies\", \"devDependencies\"))\nassert all(root in workspace for root in ('\"apps/*\"', '\"contexts/*\"', '\"platform/*\"'))\nassert turbo == {\"$schema\": \"https://turbo.build/schema.json\", \"tasks\": {}}\nassert pyproject[\"project\"][\"dependencies\"] == []\nassert pyproject[\"tool\"][\"uv\"][\"package\"] is False\nassert makefile.count(\"\\nhelp:\") == 1 and \".PHONY: help\" in makefile\nassert \"@raphaelperrut\" in codeowners and \"@OWNER\" not in codeowners\nassert \"end_of_line = lf\" in editorconfig\nprint(\"PASS 2-8: package, pnpm, turbo, Python, Makefile, CODEOWNERS and editor normalization are coherent\")\n\nassert not any(path.startswith((\"apps/\", \"contexts/\", \"platform/\", \"infra/\", \"migrations/\", \"05-contracts/\", \"03-architecture/\", \"09-status/gates/\")) for path in changed)\nassert package.get(\"scripts\") is None and turbo[\"tasks\"] == {} and pyproject[\"project\"][\"dependencies\"] == []\nprint(\"PASS 9: no product application, scripts, dependencies or runtime tasks were implemented\")\n\nassert \"uv.lock\" not in changed and \"pnpm-lock.yaml\" not in changed\nassert \"Setup and doctor belong to FOUND-0008\" in makefile\nprint(\"PASS 10: FOUND-0008/0009 future toolchain and test artifacts remain absent and unexecuted\")\n\nfor path in (\"CODEOWNERS\", \"Makefile\", \"package.json\", \"pnpm-workspace.yaml\", \"pyproject.toml\", \"turbo.json\", \".editorconfig\"):\n    assert git(\"cat-file\", \"-e\", f\"{MERGE}:{path}\") == \"\"\nprint(\"PASS 11: shared paths are present in the integrated commit\")\n\nmatrix = \"10-audit/PHASE_F_FILE_PLAN_MATRIX.csv\"\nbefore = list(csv.DictReader(io.StringIO(at(BASE, matrix))))\nafter = list(csv.DictReader(io.StringIO(at(MERGE, matrix))))\nassert len(before) == len(after)\nchanges = []\nfor old, new in zip(before, after, strict=True):\n    for field in old:\n        if old[field] != new[field]:\n            changes.append((old[\"occurrence_id\"], old[\"path\"], field, old[field], new[field]))\nassert len(changes) == 8\nassert all(item[0] == \"FOUND-0001@A0.1\" and item[2] == \"existence_state\" and item[3:] == (\"PLANNED_NOT_CREATED\", \"EXISTS\") for item in changes)\nprint(\"PASS 12: exactly eight FOUND-0001 existence_state cells changed; all other matrix rows are identical to the base commit\")",
+      "stdin_sha256": "ddd6dd807e8c3cd45b5510ac1ba4ca47ce15dcaed24f65f880f9edc5ac093ea4",
+      "reproduction": "$r = Get-Content -Raw '10-audit/evidence/FOUND-0001/A0.1/review.json' | ConvertFrom-Json; $c = $r.commands | Where-Object id -eq 'functional_scope_check'; $c.stdin | & $c.executable @($c.arguments)",
       "exit_code": 0,
-      "stdout": "PASS 1: initial monorepo layout and workspace roots are materialized\nPASS 2-8: package, pnpm, turbo, Python, Makefile, CODEOWNERS and editor normalization are coherent\nPASS 9: no product application, scripts, dependencies or runtime tasks were implemented\nPASS 10: FOUND-0008/0009 future toolchain and test artifacts remain absent and unexecuted\nPASS 11: shared paths are present in resolved serialization records\nPASS 12: exactly eight FOUND-0001 existence_state cells changed; all other matrix rows are identical to origin/main",
+      "stdout": "PASS 1: initial monorepo layout and workspace roots are materialized\nPASS 2-8: package, pnpm, turbo, Python, Makefile, CODEOWNERS and editor normalization are coherent\nPASS 9: no product application, scripts, dependencies or runtime tasks were implemented\nPASS 10: FOUND-0008/0009 future toolchain and test artifacts remain absent and unexecuted\nPASS 11: shared paths are present in the integrated commit\nPASS 12: exactly eight FOUND-0001 existence_state cells changed; all other matrix rows are identical to the base commit",
       "stderr": "",
       "result": "PASS"
     },
@@ -123,7 +138,7 @@
       ],
       "exit_code": 0,
       "stdout": "",
-      "stderr": "Ran 57 tests in 129.786s\n\nOK",
+      "stderr": "Ran 57 tests in 257.197s\n\nOK",
       "result": "PASS",
       "checks": 57
     },
@@ -228,8 +243,8 @@
   "artifacts": [
     {
       "path": "08-delivery/issues/FOUND-0001.md",
-      "sha256_raw": "f3b428d9940b1d60265389fbac356cdbd23547a2ba867e64e152189a06c2fb48",
-      "sha256_lf_normalized": "f3b428d9940b1d60265389fbac356cdbd23547a2ba867e64e152189a06c2fb48",
+      "sha256_raw": "8f2afb735905d6a198bd1d308aae4022ed061949631292421d156d7ac4449bd6",
+      "sha256_lf_normalized": "8f2afb735905d6a198bd1d308aae4022ed061949631292421d156d7ac4449bd6",
       "canonical_hash": "sha256_lf_normalized",
       "detected_line_endings": "LF",
       "encoding": "UTF-8",
@@ -237,8 +252,8 @@
     },
     {
       "path": "08-delivery/file-plans/FOUND-0001.md",
-      "sha256_raw": "af1e700a5dc5a5630eea26f4f560114bb85e15556992ecbe48a1c7fd4f52aca8",
-      "sha256_lf_normalized": "af1e700a5dc5a5630eea26f4f560114bb85e15556992ecbe48a1c7fd4f52aca8",
+      "sha256_raw": "51494be2b05d489be50f38b676c1f82345452f5bcf42f8a028943fbf67bf18d0",
+      "sha256_lf_normalized": "51494be2b05d489be50f38b676c1f82345452f5bcf42f8a028943fbf67bf18d0",
       "canonical_hash": "sha256_lf_normalized",
       "detected_line_endings": "LF",
       "encoding": "UTF-8",
@@ -246,8 +261,8 @@
     },
     {
       "path": "08-delivery/test-plans/FOUND-0001.md",
-      "sha256_raw": "f007cace24853e02c564b7279d911e476b4b6343446ba54eaff74bd2096675e6",
-      "sha256_lf_normalized": "f007cace24853e02c564b7279d911e476b4b6343446ba54eaff74bd2096675e6",
+      "sha256_raw": "61dd6ef6f78ab02f554035aea8224f25b4f77eab56ca1ff2fb645db752350ed3",
+      "sha256_lf_normalized": "61dd6ef6f78ab02f554035aea8224f25b4f77eab56ca1ff2fb645db752350ed3",
       "canonical_hash": "sha256_lf_normalized",
       "detected_line_endings": "LF",
       "encoding": "UTF-8",
@@ -355,38 +370,25 @@
     "lint, format and typecheck owned by FOUND-0008",
     "layer tests owned by FOUND-0009",
     "HUMAN_INDEPENDENT_REVIEW; waived for A0.1 implementation and not a PASS",
-    "OWNER_REVIEW",
-    "OWNER_DEFERRED_REVIEW",
     "SRE_OPERATIONS_REVIEW",
-    "pull request review",
-    "green CI",
-    "merge"
+    "A0_1_EXIT",
+    "A0_EXIT",
+    "PILOT_LAUNCH",
+    "PRODUCTION"
   ],
   "risks": [
     "Reduced assurance remains because no qualified independent human reviewer is assigned; the waiver expires at A0_1_EXIT and is not a human independent PASS.",
-    "Owner review and deferred Owner re-review remain mandatory before integration under the A0.1 solo review governance gate.",
+    "Owner review and deferred Owner re-review were completed for Pull Request #25, but neither counts as independent human review.",
     "A0_1_EXIT remains subject to consolidated independent review or explicit Owner risk acceptance at the sprint gate.",
     "Pilot and production remain blocked; Phase G PASS is documentary and preserves GO_WITH_CONDITIONS, NO_GO_CURRENTLY for pilot, and NO_GO_CURRENTLY for production.",
     "Setup, doctor, executable toolchain, pins, lockfiles, lint, typecheck and layer-test harness remain future work owned by FOUND-0008 and FOUND-0009.",
     "ADR-041 includes Analysis while MONOREPO_LAYOUT.md omits an explicit contexts/analysis line; the directory exists in the baseline, and FOUND-0001 does not own the documentary correction."
   ],
   "rollback": {
-    "uncommitted_worktree": {
-      "procedure": [
-        "Remove only .editorconfig, 10-audit/evidence/FOUND-0001/A0.1/review.json, CODEOWNERS, Makefile, package.json, pnpm-workspace.yaml, pyproject.toml and turbo.json.",
-        "Restore 08-delivery/issues/FOUND-0001.md, 08-delivery/file-plans/FOUND-0001.md, 08-delivery/test-plans/FOUND-0001.md and 10-audit/PHASE_F_FILE_PLAN_MATRIX.csv from the pre-FOUND-0001 baseline without rewriting shared history.",
-        "Do not modify .gitignore or .gitattributes."
-      ]
-    },
-    "post_commit_pre_merge": {
-      "procedure": [
-        "Create a dedicated revert commit with git revert <FOUND-0001-commit>.",
-        "Review the revert diff and run all mandatory validators before push."
-      ]
-    },
     "post_merge": {
       "procedure": [
-        "Revert the merged FOUND-0001 commit with git revert <commit>, or use git revert -m 1 <merge-commit> when the integration produced a merge commit.",
+        "Create a dedicated rollback branch from current main.",
+        "Revert the integrated FOUND-0001 commit with git revert c63ca81ea86e2473b839db930e170fcaa533f60e.",
         "Open a rollback PR; do not rewrite shared history."
       ]
     },

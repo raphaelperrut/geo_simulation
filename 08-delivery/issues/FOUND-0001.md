@@ -2,8 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS`
-- **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
+- **Status de implementação:** `DONE`
+- **Prontidão documental:** `REQUIREMENTS_APPROVED` — baseline de requisitos que regeu a execução concluída
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
 - **Fonte:** Fase A consolidada, aprovada em 2026-07-15
@@ -25,21 +25,21 @@ Nenhuma dependência fundacional explícita.
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato — `N/A`, nenhum contrato foi alterado;
+- [x] riscos, lacunas, migration e rollback registrados — migration `N/A`;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [ ] revisão humana independente concluída — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; não representa `PASS`;
+- [x] evidências anexadas ao handoff agregado.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -73,7 +73,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0001@A0.1` | `IMPLEMENTATION_OWNER` | Criar diretórios, manifests e ownership sem implementar funcionalidades de produto. | YES | `IN_PROGRESS` |
+| `FOUND-0001@A0.1` | `IMPLEMENTATION_OWNER` | Criar diretórios, manifests e ownership sem implementar funcionalidades de produto. | YES | `DONE` |
 
 ### Dependências
 
@@ -85,7 +85,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0001.md`](../file-plans/FOUND-0001.md)
-- **Estado:** manifests e ownership estruturais da raiz foram materializados; nenhum runtime ou diretório vazio foi criado. A issue permanece `IN_PROGRESS`, pendente de evidência completa, reviews, PR, CI e merge. Setup, doctor e toolchain executável pertencem à FOUND-0008.
+- **Estado:** manifests e ownership estruturais da raiz foram materializados; nenhum runtime ou diretório vazio foi criado. A entrega foi integrada pela PR `#25`, com CI `GREEN`, no commit `c63ca81ea86e2473b839db930e170fcaa533f60e`; a GitHub Issue `#8` está `CLOSED`. Setup, doctor e toolchain executável pertencem à FOUND-0008.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -102,12 +102,12 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0001.md`](../test-plans/FOUND-0001.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** critérios técnicos aplicáveis `PASS`; a revisão humana independente permanece `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem equivalência a `PASS`. Evidência agregada em `/10-audit/evidence/FOUND-0001/A0.1/review.json`.
 
 ### Artefatos
 
-- `AUDIT`: `/10-audit/evidence/FOUND-0001/<sprint>/review.json`;
-- `REPORT`: resultados de testes por `criterion_id`;
+- `AUDIT`: `/10-audit/evidence/FOUND-0001/A0.1/review.json`;
+- `REPORT`: `/10-audit/evidence/FOUND-0001/A0.1/review.json#/criteria`;
 - `FILE_PLAN`: `/08-delivery/file-plans/FOUND-0001.md`;
 - `TEST_PLAN`: `/08-delivery/test-plans/FOUND-0001.md`;
 - artefatos técnicos adicionais conforme os modos de superfície, sempre com hash, lineage, versão, ambiente e owner.
@@ -120,13 +120,14 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Review
 
-- **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
+- **Reviewers mínimos do plano:** Tech Lead + QA independente + SRE/Operations; a exceção A0.1 aplicada está registrada abaixo.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IN_PROGRESS`; implementação e evidência técnica verificadas, sem promoção da issue para `DONE`.
+- **Implementação:** `DONE`; integração revisada pela PR `#25`, CI `GREEN`, commit `c63ca81ea86e2473b839db930e170fcaa533f60e`.
 - **Governança temporária A0.1:** `CODEX_REVIEW=COMPLETED`; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, com assurance reduzida e sem equivalência a `PASS` humano independente.
-- **Review do Owner:** ainda sujeito a review e deferred re-review conforme `09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md`.
+- **Review do Owner:** `COMPLETED / APPROVED_FOR_CI`.
+- **Deferred Owner re-review:** `COMPLETED / APPROVED_FOR_MERGE`.
 - **Expiração do waiver:** `A0_1_EXIT`; não se estende automaticamente a A0.2, piloto ou produção.
-- **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
+- **Limite de promoção:** `A0_EXIT=NOT_EXECUTED`; `PILOT_LAUNCH=NO_GO_CURRENTLY`; `PRODUCTION_READINESS=NO_GO_CURRENTLY`. O encerramento desta issue não autoriza nenhuma dessas promoções.
 - **Segregação:** o waiver temporário não declara revisão humana independente; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
