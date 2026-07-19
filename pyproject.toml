@@ -1,0 +1,9 @@
+[project]
+name = "geo-simulation-workspace"
+version = "0.0.0"
+description = "Structural Python workspace for the Geo Simulation monorepo."
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false

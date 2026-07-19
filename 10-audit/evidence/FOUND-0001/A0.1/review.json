@@ -1,0 +1,414 @@
+{
+  "schema_version": "2.0",
+  "issue_id": "FOUND-0001",
+  "github_issue": 8,
+  "occurrence_id": "FOUND-0001@A0.1",
+  "sprint": "A0.1",
+  "status": "IN_PROGRESS",
+  "generated_at": "2026-07-18T22:53:40.7304434-03:00",
+  "source": {
+    "base_commit": "6d60c96b86421d667b6624d5eff696e3c789a277",
+    "branch": "foundation/FOUND-0001-monorepo-layout",
+    "working_tree": "DIRTY_UNCOMMITTED",
+    "commit_created": false,
+    "push_executed": false,
+    "merge_executed": false
+  },
+  "status_distinction": {
+    "github_issue_project_status": "IN_PROGRESS",
+    "github_issue_project_status_source": "OWNER_DECISION",
+    "found_0001_document_status": "IN_PROGRESS",
+    "phase_f_historical_review_snapshot": "NOT_STARTED_PRESERVED",
+    "interpretation": "The implementation and technical evidence are verified, but FOUND-0001 is not DONE. Historical Phase F review matrices remain read-only snapshots. Owner review, deferred Owner re-review, Pull Request, green CI and merge remain pending.",
+    "inspected_read_only": [
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv"
+    ]
+  },
+  "scope": {
+    "owner": "Raphael Perrut",
+    "tech_lead": "Raphael Perrut",
+    "platform_owner": "Raphael Perrut",
+    "product_functionality": "NOT_IMPLEMENTED",
+    "contracts": "UNCHANGED",
+    "migrations": "UNCHANGED",
+    "gates": "UNCHANGED",
+    "adrs": "UNCHANGED",
+    "roadmap": "UNCHANGED",
+    "od_002": "OPEN",
+    "gitattributes": "UNCHANGED",
+    "gitignore": "UNCHANGED"
+  },
+  "reviews": {
+    "CODEX_REVIEW": {
+      "status": "COMPLETED",
+      "decision": "APPROVED",
+      "counts_as_human_independent_review": false,
+      "evidence_source": "Separate Codex review session after integration of GitHub Issue #22 and the A0.1 solo review governance decision."
+    },
+    "OWNER_REVIEW": {
+      "reviewer": "Raphael Perrut",
+      "status": "NOT_EXECUTED",
+      "decision": "NOT_EXECUTED",
+      "counts_as_human_independent_review": false,
+      "evidence_source": "Pending the Owner review procedure required by 09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md."
+    },
+    "OWNER_DEFERRED_REVIEW": {
+      "reviewer": "Raphael Perrut",
+      "status": "NOT_EXECUTED",
+      "decision": "NOT_EXECUTED",
+      "counts_as_human_independent_review": false,
+      "evidence_source": "Pending deferred Owner re-review under the A0.1 solo review governance gate."
+    },
+    "HUMAN_INDEPENDENT_REVIEW": {
+      "reviewer": "NOT_ASSIGNED",
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "decision": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "counts_as_human_independent_review": false,
+      "evidence_source": "09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md; reduced assurance; waiver is not a human independent PASS and expires at A0_1_EXIT."
+    },
+    "SRE_OPERATIONS_REVIEW": {
+      "reviewer": "NOT_ASSIGNED",
+      "status": "NOT_EXECUTED",
+      "decision": "NOT_EXECUTED"
+    }
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "working_directory": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation",
+    "python_executable": ".\\.venv\\Scripts\\python.exe",
+    "python_version": "3.12.10",
+    "git_core_autocrlf": "true",
+    "encoding": "UTF-8",
+    "canonical_text_hash": "sha256_lf_normalized",
+    "normalization": "Replace CRLF with LF, then replace remaining CR with LF before calculating sha256_lf_normalized."
+  },
+  "commands": [
+    {
+      "id": "integrated_prerequisites",
+      "executable": "git",
+      "arguments": [
+        "log",
+        "--oneline",
+        "-2"
+      ],
+      "exit_code": 0,
+      "stdout": "6d60c96 docs(governance): define A0.1 solo review controls [A0-START] (#24)\nb7c16fb fix(audit): validate shared Phase F paths safely (#23); Refs #22",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "functional_scope_check",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "-"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS 1: initial monorepo layout and workspace roots are materialized\nPASS 2-8: package, pnpm, turbo, Python, Makefile, CODEOWNERS and editor normalization are coherent\nPASS 9: no product application, scripts, dependencies or runtime tasks were implemented\nPASS 10: FOUND-0008/0009 future toolchain and test artifacts remain absent and unexecuted\nPASS 11: shared paths are present in resolved serialization records\nPASS 12: exactly eight FOUND-0001 existence_state cells changed; all other matrix rows are identical to origin/main",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "unit_tests",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "10-audit/tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Ran 57 tests in 129.786s\n\nOK",
+      "result": "PASS",
+      "checks": 57
+    },
+    {
+      "id": "validate_phase_a",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_a.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"status\":\"PASS\",\"checks\":{\"schemas\":22,\"valid_examples\":22,\"invalid_examples\":22,\"adrs\":80,\"found_issues\":56,\"broken_or_other_errors\":0},\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_b",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_b.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"review\":\"PHASE_B_REQUIREMENTS_REVALIDATION_V2\",\"status\":\"PASS\",\"checks\":{\"issues\":229,\"sprints\":35,\"adrs\":80,\"acceptance_matrix_rows\":1588,\"errors\":0},\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_c",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_c.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"phase\":\"C\",\"review\":\"REVALIDATION_V2\",\"status\":\"PASS\",\"issue_rows\":229,\"sprint_rows\":35,\"adr_rows\":41,\"canonical_contexts\":10,\"platform_is_bounded_context\":false,\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_d",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_d.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"phase\":\"D\",\"review\":\"ADR_DEFINITIVE_REVALIDATION_V2\",\"status\":\"PASS\",\"adr_records\":80,\"accepted\":79,\"superseded\":1,\"dependency_cycles\":0,\"markdown_link_errors\":0,\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_e",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_e.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"phase\":\"E\",\"review\":\"SPECIFICATIONS_REVALIDATION_V2\",\"status\":\"PASS\",\"specifications\":6,\"schema_count\":22,\"valid_fixtures\":22,\"invalid_fixtures\":22,\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_f",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_f.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"phase\":\"F\",\"review\":\"SPRINT_BY_SPRINT_REVALIDATION_V2\",\"status\":\"PASS\",\"file_plan_rows\":1870,\"file_collision_paths\":59,\"resolved_file_collisions\":59,\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_phase_g",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_phase_g.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"phase\":\"G\",\"review\":\"CTO_REVIEW_REVALIDATION_V2\",\"status\":\"PASS\",\"decision\":\"GO_WITH_CONDITIONS\",\"a0_exit\":\"NOT_EXECUTED\",\"pilot_launch\":\"NO_GO_CURRENTLY\",\"production_readiness\":\"NO_GO_CURRENTLY\",\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    },
+    {
+      "id": "validate_final_readiness_check",
+      "executable": ".\\.venv\\Scripts\\python.exe",
+      "arguments": [
+        "10-audit/validate_final_readiness.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"review\":\"FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4\",\"status\":\"PASS\",\"phase_status\":{\"A\":\"PASS\",\"B\":\"PASS\",\"C\":\"PASS\",\"D\":\"PASS\",\"E\":\"PASS\",\"F\":\"PASS\",\"G\":\"PASS\"},\"repository_files\":1465,\"foundation_implementation\":\"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\"product_implementation\":\"BLOCKED_UNTIL_A0_EXIT_PASS\",\"pilot_launch\":\"NO_GO_CURRENTLY\",\"production_readiness\":\"NO_GO_CURRENTLY\",\"errors\":[]}",
+      "stderr": "",
+      "result": "PASS"
+    }
+  ],
+  "diagnostic_attempts": [
+    {
+      "id": "unit_tests_timeout_attempt",
+      "exit_code": 124,
+      "result": "TIMEOUT_INCOMPLETE",
+      "stderr": "The first full-suite attempt reached the 120-second command limit while tests were still passing. The complete rerun with a larger timeout passed 57/57."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "08-delivery/issues/FOUND-0001.md",
+      "sha256_raw": "f3b428d9940b1d60265389fbac356cdbd23547a2ba867e64e152189a06c2fb48",
+      "sha256_lf_normalized": "f3b428d9940b1d60265389fbac356cdbd23547a2ba867e64e152189a06c2fb48",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "08-delivery/file-plans/FOUND-0001.md",
+      "sha256_raw": "af1e700a5dc5a5630eea26f4f560114bb85e15556992ecbe48a1c7fd4f52aca8",
+      "sha256_lf_normalized": "af1e700a5dc5a5630eea26f4f560114bb85e15556992ecbe48a1c7fd4f52aca8",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "08-delivery/test-plans/FOUND-0001.md",
+      "sha256_raw": "f007cace24853e02c564b7279d911e476b4b6343446ba54eaff74bd2096675e6",
+      "sha256_lf_normalized": "f007cace24853e02c564b7279d911e476b4b6343446ba54eaff74bd2096675e6",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "sha256_raw": "065128ffce0e5cc61fb45e95dfe85a1e5058d57c476c01892b8bd6df0cd88863",
+      "sha256_lf_normalized": "065128ffce0e5cc61fb45e95dfe85a1e5058d57c476c01892b8bd6df0cd88863",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256_raw": "144af1d46febfaf2d4ab4d516a896b723ca1a5569c1e9b2ad8549d647fcd27fa",
+      "sha256_lf_normalized": "144af1d46febfaf2d4ab4d516a896b723ca1a5569c1e9b2ad8549d647fcd27fa",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "package.json",
+      "sha256_raw": "ebfd04362f87e36e8872215bfea601549db5ea21c8f060f27c9c57a9a9bd57a7",
+      "sha256_lf_normalized": "ebfd04362f87e36e8872215bfea601549db5ea21c8f060f27c9c57a9a9bd57a7",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256_raw": "6f582177beb0f6ca6d611ebacbc9f53ffd5377f20017ab79bef8ef165c6cae9b",
+      "sha256_lf_normalized": "6f582177beb0f6ca6d611ebacbc9f53ffd5377f20017ab79bef8ef165c6cae9b",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "Makefile",
+      "sha256_raw": "fdd09f00a1640e98baa39d66397efd464cc33ea447d6b41b328759bbcb9ce83e",
+      "sha256_lf_normalized": "941ddb6cb05791dbef38579c670a504fb027073552daaa742409a34773079671",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "CRLF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "CODEOWNERS",
+      "sha256_raw": "dd9aa538604fe600eb1ec0daec83d30b4b6ca730e503cf05cb4ab0047081ce8b",
+      "sha256_lf_normalized": "60f37d42f0c19c64b0f8c15f55e84ad317cfa94ac34ec791bea296c948df8e4f",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "CRLF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": "turbo.json",
+      "sha256_raw": "918ad4e48eb39826c9a034611fd765c3c418c7ccfb890bc9c469ba33d2261d7b",
+      "sha256_lf_normalized": "918ad4e48eb39826c9a034611fd765c3c418c7ccfb890bc9c469ba33d2261d7b",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "LF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": ".gitignore",
+      "changed": false,
+      "sha256_raw": "7f131664dbcb44dc3ed5927a42c5d01482c14de5199d6321b43e4d9e10ee8672",
+      "sha256_lf_normalized": "02d73e2662ed7705f05ea263ba9fee5910790c669695037aa63b74a83a6a8af4",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "MIXED",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    },
+    {
+      "path": ".editorconfig",
+      "sha256_raw": "7b8c4b6f7a3c195fbe969572078a7b44b2fb096d2d90179f424c3d64686920dc",
+      "sha256_lf_normalized": "a38dc184aabf62d6bea89d602420a10eb74d0cf4c464968cf6b597670752e669",
+      "canonical_hash": "sha256_lf_normalized",
+      "detected_line_endings": "CRLF",
+      "encoding": "UTF-8",
+      "git_core_autocrlf": "true"
+    }
+  ],
+  "self_hash": {
+    "path": "10-audit/evidence/FOUND-0001/A0.1/review.json",
+    "status": "NOT_RECORDED_SELF_REFERENTIAL",
+    "reason": "Embedding the file hash inside the same file would change the hashed bytes and make the value non-reproducible."
+  },
+  "criteria": {
+    "AC-FOUND-0001-GATE-01": "PASS",
+    "AC-FOUND-0001-GATE-02": "PASS",
+    "AC-FOUND-0001-GATE-03": "PASS",
+    "AC-FOUND-0001-GATE-04": "PASS",
+    "AC-FOUND-0001-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "AC-FOUND-0001-GATE-06": "PASS"
+  },
+  "not_executed": [
+    "setup and doctor owned by FOUND-0008",
+    "exact toolchain pins and lockfiles owned by FOUND-0008",
+    "lint, format and typecheck owned by FOUND-0008",
+    "layer tests owned by FOUND-0009",
+    "HUMAN_INDEPENDENT_REVIEW; waived for A0.1 implementation and not a PASS",
+    "OWNER_REVIEW",
+    "OWNER_DEFERRED_REVIEW",
+    "SRE_OPERATIONS_REVIEW",
+    "pull request review",
+    "green CI",
+    "merge"
+  ],
+  "risks": [
+    "Reduced assurance remains because no qualified independent human reviewer is assigned; the waiver expires at A0_1_EXIT and is not a human independent PASS.",
+    "Owner review and deferred Owner re-review remain mandatory before integration under the A0.1 solo review governance gate.",
+    "A0_1_EXIT remains subject to consolidated independent review or explicit Owner risk acceptance at the sprint gate.",
+    "Pilot and production remain blocked; Phase G PASS is documentary and preserves GO_WITH_CONDITIONS, NO_GO_CURRENTLY for pilot, and NO_GO_CURRENTLY for production.",
+    "Setup, doctor, executable toolchain, pins, lockfiles, lint, typecheck and layer-test harness remain future work owned by FOUND-0008 and FOUND-0009.",
+    "ADR-041 includes Analysis while MONOREPO_LAYOUT.md omits an explicit contexts/analysis line; the directory exists in the baseline, and FOUND-0001 does not own the documentary correction."
+  ],
+  "rollback": {
+    "uncommitted_worktree": {
+      "procedure": [
+        "Remove only .editorconfig, 10-audit/evidence/FOUND-0001/A0.1/review.json, CODEOWNERS, Makefile, package.json, pnpm-workspace.yaml, pyproject.toml and turbo.json.",
+        "Restore 08-delivery/issues/FOUND-0001.md, 08-delivery/file-plans/FOUND-0001.md, 08-delivery/test-plans/FOUND-0001.md and 10-audit/PHASE_F_FILE_PLAN_MATRIX.csv from the pre-FOUND-0001 baseline without rewriting shared history.",
+        "Do not modify .gitignore or .gitattributes."
+      ]
+    },
+    "post_commit_pre_merge": {
+      "procedure": [
+        "Create a dedicated revert commit with git revert <FOUND-0001-commit>.",
+        "Review the revert diff and run all mandatory validators before push."
+      ]
+    },
+    "post_merge": {
+      "procedure": [
+        "Revert the merged FOUND-0001 commit with git revert <commit>, or use git revert -m 1 <merge-commit> when the integration produced a merge commit.",
+        "Open a rollback PR; do not rewrite shared history."
+      ]
+    },
+    "phase_f_file_plan_matrix_restoration": {
+      "procedure": [
+        "Restore only the eight FOUND-0001@A0.1 existence_state cells from EXISTS to PLANNED_NOT_CREATED.",
+        "Do not alter any FOUND-0008, FOUND-0011 or other issue rows.",
+        "Keep PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv and PHASE_F_ISSUE_REVIEW_MATRIX.csv unchanged."
+      ]
+    },
+    "mandatory_post_rollback_validation": [
+      ".\\.venv\\Scripts\\python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_a.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_b.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_c.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_d.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_e.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_f.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_phase_g.py",
+      ".\\.venv\\Scripts\\python.exe 10-audit/validate_final_readiness.py --check",
+      "git diff --check",
+      "git status --short --untracked-files=all"
+    ]
+  }
+}

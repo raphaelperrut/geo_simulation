@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -73,7 +73,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0001@A0.1` | `IMPLEMENTATION_OWNER` | Criar diretórios, manifests e ownership sem implementar funcionalidades de produto. | YES | `NOT_STARTED` |
+| `FOUND-0001@A0.1` | `IMPLEMENTATION_OWNER` | Criar diretórios, manifests e ownership sem implementar funcionalidades de produto. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -85,7 +85,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0001.md`](../file-plans/FOUND-0001.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** manifests e ownership estruturais da raiz foram materializados; nenhum runtime ou diretório vazio foi criado. A issue permanece `IN_PROGRESS`, pendente de evidência completa, reviews, PR, CI e merge. Setup, doctor e toolchain executável pertencem à FOUND-0008.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -122,8 +122,11 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `IN_PROGRESS`; implementação e evidência técnica verificadas, sem promoção da issue para `DONE`.
+- **Governança temporária A0.1:** `CODEX_REVIEW=COMPLETED`; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, com assurance reduzida e sem equivalência a `PASS` humano independente.
+- **Review do Owner:** ainda sujeito a review e deferred re-review conforme `09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md`.
+- **Expiração do waiver:** `A0_1_EXIT`; não se estende automaticamente a A0.2, piloto ou produção.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Segregação:** o waiver temporário não declara revisão humana independente; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
