@@ -1,0 +1,16 @@
+* @raphaelperrut
+
+/apps/ @raphaelperrut
+/contexts/ @raphaelperrut
+/platform/ @raphaelperrut
+/infra/ @raphaelperrut
+/migrations/ @raphaelperrut
+
+/pyproject.toml @raphaelperrut
+/package.json @raphaelperrut
+/pnpm-workspace.yaml @raphaelperrut
+/Makefile @raphaelperrut
+/CODEOWNERS @raphaelperrut
+/turbo.json @raphaelperrut
+/.gitignore @raphaelperrut
+/.editorconfig @raphaelperrut
