@@ -2,12 +2,34 @@
   "name": "geo-simulation-workspace",
   "version": "0.0.0",
   "private": true,
+  "packageManager": "pnpm@11.15.0+sha512.266f8957a30d2be6e9468e5e66bcdedd35a794175f71b067ba8504d686cce1d0c0f429b33c323c3c569ad4891e667574a49ff71d1b89a22cc66f13c65818c578",
   "engines": {
-    "node": "24.x"
+    "node": "24.18.0"
   },
   "workspaces": [
     "apps/*",
     "contexts/*",
     "platform/*"
-  ]
+  ],
+  "scripts": {
+    "prelint": "uv run --frozen --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "lint": "eslint --max-warnings 0 tools/toolchain/fixtures/valid.ts",
+    "preformat": "uv run --frozen --python 3.12.10 --no-python-downloads --no-managed-python ruff format tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "format": "prettier --write tools/toolchain/fixtures/valid.ts",
+    "preformat-check": "uv run --frozen --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "format-check": "prettier --check tools/toolchain/fixtures/valid.ts",
+    "pretypecheck": "uv run --frozen --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "typecheck": "tsc --project tsconfig.base.json --noEmit",
+    "doctor": "uv run --frozen --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
+    "presetup": "uv sync --locked --python 3.12.10 --no-python-downloads --no-managed-python",
+    "setup": "corepack pnpm@11.15.0 install --frozen-lockfile"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.7.0",
+    "globals": "17.7.0",
+    "prettier": "3.9.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.64.0"
+  }
 }
