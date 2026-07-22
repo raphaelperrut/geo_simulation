@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS_DOCUMENTAL_GATE` — nenhuma ferramenta, configuração ou lockfile é materializado antes do hard gate documental
+- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — toolchain materializada e em validação autoral; `DONE` permanece bloqueado por review independente, Owner review, CI e merge
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -100,7 +100,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `NOT_STARTED` |
+| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -112,7 +112,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** reconciliação documental em andamento; os caminhos técnicos permanecem `PLANNED_NOT_CREATED` até o hard gate documental passar. O inventário final autorizado possui exatamente 21 paths.
+- **Estado:** hard gate documental concluído e os 14 paths técnicos/evidenciais materializados; o inventário final autorizado permanece exatamente 21 paths. A implementação aguarda review independente, Owner review, CI e merge.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -129,7 +129,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; execução autoral e evidência produzidas sem promover review independente, Owner review ou encerramento.
 
 ### Artefatos
 
@@ -149,7 +149,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `IMPLEMENTED_AWAITING_REVIEW`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `NOT_EXECUTED` — hard gate documental em andamento
+- **Status de execução:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW` — suíte positiva/negativa passou no Windows; review independente, Owner review e Linux CI permanecem não executados
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 

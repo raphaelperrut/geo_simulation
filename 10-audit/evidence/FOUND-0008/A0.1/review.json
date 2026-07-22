@@ -1,0 +1,232 @@
+{
+  "schema_version": "2.0",
+  "issue_id": "FOUND-0008",
+  "github_issue": 15,
+  "occurrence_id": "FOUND-0008@A0.1",
+  "sprint": "A0.1",
+  "status": "IMPLEMENTED_AWAITING_REVIEW",
+  "generated_at": "2026-07-22T11:21:32.8618937-03:00",
+  "source": {
+    "baseline": "main@3b49c38e7678195920024656929f0ad9bdbaf0c1",
+    "branch": "chore/FOUND-0008-unified-toolchain",
+    "document_commit": "074b56df1839f3092cfec4def3babb182e57c0e5",
+    "technical_commit": "b9390e1",
+    "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+    "commit_count_expected": 3,
+    "push_executed_at_generation": false,
+    "pull_request_at_generation": "NOT_CREATED"
+  },
+  "scope": {
+    "authorized_paths": 21,
+    "observed_paths": 21,
+    "unexpected_paths": [],
+    "primary_context": "N/A",
+    "cross_cutting_scope": "PLATFORM_NON_BOUNDED_CONTEXT",
+    "api": "N/A_NO_CHANGE",
+    "database": "N/A_NO_CHANGE",
+    "frontend_product": "N/A_NO_CHANGE",
+    "geo": "N/A_NO_CHANGE",
+    "ai": "N/A_NO_CHANGE",
+    "contracts": "UNCHANGED",
+    "migrations": "UNCHANGED",
+    "pnpm_workspace": "UNCHANGED",
+    "turbo": "UNCHANGED",
+    "npmrc": "NOT_CREATED",
+    "linux_ci": "DEFERRED_TO_GEO-0004"
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "working_directory": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation",
+    "python": "3.12.10",
+    "venv_python": "3.12.10",
+    "node": "24.18.0",
+    "uv": "0.11.29",
+    "corepack": "0.35.0",
+    "pnpm_via_versioned_corepack": "11.15.0",
+    "make": "ABSENT_INFORMATIONAL_ON_WINDOWS",
+    "git": "2.54.0.windows.1",
+    "git_core_autocrlf": "true",
+    "encoding": "UTF-8",
+    "canonical_text_hash": "sha256_lf_normalized"
+  },
+  "pins": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "ruff": "0.15.22",
+    "ruff_format": "0.15.22",
+    "mypy": "2.3.0",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "eslint": "10.7.0",
+    "@eslint/js": "10.0.1",
+    "typescript-eslint": "8.64.0",
+    "globals": "17.7.0",
+    "prettier": "3.9.5",
+    "typescript": "6.0.3",
+    "floating_direct_dependencies": 0,
+    "package_manager": "pnpm@11.15.0+sha512.266f8957a30d2be6e9468e5e66bcdedd35a794175f71b067ba8504d686cce1d0c0f429b33c323c3c569ad4891e667574a49ff71d1b89a22cc66f13c65818c578"
+  },
+  "locks": {
+    "uv_lock": {
+      "generator": "uv 0.11.29",
+      "command": "uv lock --python 3.12.10 --no-python-downloads --no-managed-python",
+      "sync_command": "uv sync --locked --python 3.12.10 --no-python-downloads --no-managed-python",
+      "status": "PASS"
+    },
+    "pnpm_lock": {
+      "generator": "corepack pnpm@11.15.0",
+      "command": "corepack use pnpm@11.15.0",
+      "frozen_command": "corepack pnpm@11.15.0 install --frozen-lockfile",
+      "lockfile_version": "9.0",
+      "status": "PASS"
+    },
+    "python_downloaded_or_managed": false,
+    "corepack_enable_used": false,
+    "global_pnpm_used": false
+  },
+  "positive_tests": {
+    "status": "PASS",
+    "commands": [
+      {"id": "manifest_parse", "command": ".venv/Scripts/python.exe -c <json/tomllib parse>", "exit_code": 0},
+      {"id": "config_import", "command": "node --input-type=module -e <import eslint/prettier configs>", "exit_code": 0},
+      {"id": "format", "command": "corepack pnpm@11.15.0 run format", "exit_code": 0, "targets": "2 Python + 1 TypeScript"},
+      {"id": "lint", "command": "corepack pnpm@11.15.0 run lint", "exit_code": 0, "tools": "Ruff + ESLint"},
+      {"id": "format_check", "command": "corepack pnpm@11.15.0 run format-check", "exit_code": 0, "tools": "Ruff Format + Prettier"},
+      {"id": "typecheck", "command": "corepack pnpm@11.15.0 run typecheck", "exit_code": 0, "tools": "mypy strict + tsc noEmit"},
+      {"id": "doctor", "command": "corepack pnpm@11.15.0 run doctor", "exit_code": 0, "checks": "53/53"},
+      {"id": "setup", "command": "corepack pnpm@11.15.0 run setup", "exit_code": 0, "mode": "uv locked + pnpm frozen"},
+      {"id": "package_manager_resolution", "command": "corepack pnpm --version", "exit_code": 0, "stdout": "11.15.0"},
+      {"id": "unversioned_corepack_lifecycle_proof", "command": "corepack pnpm run lint", "exit_code": 0, "interpretation": "deterministic through hashed packageManager; not used as the implementation default"},
+      {"id": "portable_cwd", "command": "corepack pnpm@11.15.0 --dir geo_simulation run doctor", "cwd": "repository parent", "exit_code": 0, "checks": "53/53"},
+      {"id": "unit_tests", "command": ".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v", "exit_code": 0, "checks": "57/57", "duration_seconds": 160.756},
+      {"id": "git_diff_check", "command": "git diff --check", "exit_code": 0}
+    ],
+    "fixtures": {
+      "python": "tools/toolchain/fixtures/valid.py",
+      "typescript": "tools/toolchain/fixtures/valid.ts",
+      "empty_discovery_prevented": true
+    }
+  },
+  "negative_tests": {
+    "status": "PASS",
+    "rejection_cases": 16,
+    "recovery_assertions": 1,
+    "cases": [
+      {"id": "ruff_lint_error", "expected": "NONZERO", "exit_code": 1},
+      {"id": "ruff_format_divergence", "expected": "NONZERO", "exit_code": 1},
+      {"id": "mypy_type_error", "expected": "NONZERO", "exit_code": 1},
+      {"id": "eslint_no_unused_vars", "expected": "NONZERO", "exit_code": 1, "rule": "@typescript-eslint/no-unused-vars"},
+      {"id": "prettier_style_crlf_divergence", "expected": "NONZERO", "exit_code": 1},
+      {"id": "tsc_type_error", "expected": "NONZERO", "exit_code": 2},
+      {"id": "doctor_version_fixture_divergence", "expected": "NONZERO", "exit_code": 1},
+      {"id": "doctor_managed_python_policy", "expected": "NONZERO", "exit_code": 1},
+      {"id": "doctor_empty_command", "expected": "NONZERO", "exit_code": 1},
+      {"id": "pnpm_stale_lock", "expected": "NONZERO", "exit_code": 1},
+      {"id": "uv_stale_lock", "expected": "NONZERO", "exit_code": 1},
+      {"id": "lifecycle_prelint", "expected": "PRE_HOOK_EXIT_7", "exit_code": 7},
+      {"id": "lifecycle_preformat", "expected": "PRE_HOOK_EXIT_7", "exit_code": 7},
+      {"id": "lifecycle_preformat_check", "expected": "PRE_HOOK_EXIT_7", "exit_code": 7},
+      {"id": "lifecycle_pretypecheck", "expected": "PRE_HOOK_EXIT_7", "exit_code": 7},
+      {"id": "lifecycle_presetup", "expected": "PRE_HOOK_EXIT_7", "exit_code": 7},
+      {"id": "prettier_lf_recovery", "expected": "LF_BYTES_AFTER_WRITE", "exit_code": 0, "result": "PASS"}
+    ],
+    "temporary_inputs": [
+      {"name": "invalid.py", "bytes": 84, "line_ending": "LF", "sha256": "e487dfecd4718d156ca52fc04f1d56f33e7280095d92225a2d2c2c3c1a08dcb2", "transport": "stdin"},
+      {"name": "invalid.ts", "bytes": 26, "line_ending": "LF", "sha256": "2cd2d658b58d64d49ffe8873714a25684adacac34f5deb992cc8fd1b5a751d9d", "transport": "temporary file"},
+      {"name": "crlf.ts", "bytes": 30, "line_ending": "CRLF", "sha256": "dd193671e4fd039d94d2f283a2acb1e8ccd9de41900440e5eef5e3ff0350cc34", "transport": "temporary file"}
+    ],
+    "temporary_inputs_removed": true
+  },
+  "lifecycle": {
+    "positive": ["prelint->lint", "preformat->format", "preformat-check->format-check", "pretypecheck->typecheck", "presetup->setup"],
+    "negative_order_proof": "Each pre-hook exited 7 while its main hook was configured to exit 0; pnpm returned 7 in all five cases.",
+    "status": "PASS"
+  },
+  "validators": {
+    "unit_tests": "PASS_57_OF_57",
+    "phase_a": "PASS",
+    "phase_b": "PASS",
+    "phase_c": "PASS",
+    "phase_d": "PASS",
+    "phase_e": "PASS",
+    "phase_f": "PASS_1877_ROWS_59_OF_59_COLLISIONS",
+    "phase_g": "PASS_GO_WITH_CONDITIONS",
+    "final_readiness_update": "PASS",
+    "final_readiness_check": "PASS",
+    "phase_status": {"A": "PASS", "B": "PASS", "C": "PASS", "D": "PASS", "E": "PASS", "F": "PASS", "G": "PASS"}
+  },
+  "diagnostic_attempts": [
+    {"id": "doctor_windows_command_resolution", "result": "FAIL_CORRECTED_AND_RERUN", "detail": "subprocess required explicit resolution of corepack.cmd; final doctor passed 53/53"},
+    {"id": "unit_tests_with_node_modules_copy", "result": "INFRASTRUCTURE_ERROR_NOT_PASS", "checks_run": 29, "detail": "copytree encountered pnpm links; node_modules was moved to Temp and restored for complete reruns"},
+    {"id": "unit_tests_before_matrix_reconciliation", "result": "EXPECTED_GATE_FAILURE_NOT_PASS", "checks_run": 57, "failures": 5},
+    {"id": "unit_tests_package_row_order", "result": "ORACLE_NOOP_CORRECTED_NOT_PASS", "checks_run": 57, "failures": 1},
+    {"id": "negative_prettier_outside_config_scope", "result": "INCONCLUSIVE_NOT_PASS", "detail": "isolated in-scope rerun detected divergence and normalized LF"}
+  ],
+  "artifacts": [
+    {"path": ".node-version", "sha256_raw": "55075b5ec4e8b31936cbbc282b8829116d1fd48f2f2f1856dee592a6650700ce", "sha256_lf": "55075b5ec4e8b31936cbbc282b8829116d1fd48f2f2f1856dee592a6650700ce", "line_endings": "LF"},
+    {"path": ".python-version", "sha256_raw": "5b703ca38d3fd391f3e889f7ba893f94b921ff9e7b7e5d8d6622d5f7daca7049", "sha256_lf": "5b703ca38d3fd391f3e889f7ba893f94b921ff9e7b7e5d8d6622d5f7daca7049", "line_endings": "LF"},
+    {"path": "Makefile", "sha256_raw": "36d3608dfe76ec1e41868845c15b2a1b4c194c8c88829b2cd1c7976ee30bc061", "sha256_lf": "36d3608dfe76ec1e41868845c15b2a1b4c194c8c88829b2cd1c7976ee30bc061", "line_endings": "LF"},
+    {"path": "eslint.config.mjs", "sha256_raw": "5a5b6394a4178951ab6b341eb1740356bcaafe1fe82291f634d6a2fe9c29ae5c", "sha256_lf": "5a5b6394a4178951ab6b341eb1740356bcaafe1fe82291f634d6a2fe9c29ae5c", "line_endings": "LF"},
+    {"path": "package.json", "sha256_raw": "e357eb0ad157926bac50e9143f093fb06f7904d5c7305e2506adeec88d77e942", "sha256_lf": "e357eb0ad157926bac50e9143f093fb06f7904d5c7305e2506adeec88d77e942", "line_endings": "LF"},
+    {"path": "pnpm-lock.yaml", "sha256_raw": "1c6710a2edf9f1739bc9747d02800e6970fd005d823d94df9e1683af66840ae5", "sha256_lf": "1c6710a2edf9f1739bc9747d02800e6970fd005d823d94df9e1683af66840ae5", "line_endings": "LF"},
+    {"path": "prettier.config.mjs", "sha256_raw": "eceb4796cd8b4749d1f7ccfcc0a02292a4af73c71bd0d71b179575780769af1a", "sha256_lf": "eceb4796cd8b4749d1f7ccfcc0a02292a4af73c71bd0d71b179575780769af1a", "line_endings": "LF"},
+    {"path": "pyproject.toml", "sha256_raw": "84669ba1e7209e40db063e47807bd317217f3217156ba1b75cbb85c2db0fe992", "sha256_lf": "84669ba1e7209e40db063e47807bd317217f3217156ba1b75cbb85c2db0fe992", "line_endings": "LF"},
+    {"path": "tsconfig.base.json", "sha256_raw": "cc59677fcfb8d692fb813f71633168fc04361121265d2d1946635e0757359dee", "sha256_lf": "cc59677fcfb8d692fb813f71633168fc04361121265d2d1946635e0757359dee", "line_endings": "LF"},
+    {"path": "uv.lock", "sha256_raw": "9901eba348de2cb01247b49034a40a9c1131d937ae246b70d50c50c3a4a4ba06", "sha256_lf": "9901eba348de2cb01247b49034a40a9c1131d937ae246b70d50c50c3a4a4ba06", "line_endings": "LF"},
+    {"path": "tools/toolchain/doctor.py", "sha256_raw": "b03f156c9586cfbc8c847aadfc236b3bdfd5e147909c8c0ea0da9aa3a25c8c85", "sha256_lf": "b03f156c9586cfbc8c847aadfc236b3bdfd5e147909c8c0ea0da9aa3a25c8c85", "line_endings": "LF"},
+    {"path": "tools/toolchain/fixtures/valid.py", "sha256_raw": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "sha256_lf": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "line_endings": "LF"},
+    {"path": "tools/toolchain/fixtures/valid.ts", "sha256_raw": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "sha256_lf": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "line_endings": "LF"},
+    {"path": "08-delivery/issues/FOUND-0008.md", "sha256_raw": "a4d035692f0468dcd77e18a017dd98dc142fa40f9783f2f9bf3dc9cfd7d7f5b6", "sha256_lf": "a4d035692f0468dcd77e18a017dd98dc142fa40f9783f2f9bf3dc9cfd7d7f5b6", "line_endings": "LF"},
+    {"path": "08-delivery/file-plans/FOUND-0008.md", "sha256_raw": "4161830215d1017aab070316f1c8353ffee35bc3fb1456dfbeccc4c3569735cb", "sha256_lf": "4161830215d1017aab070316f1c8353ffee35bc3fb1456dfbeccc4c3569735cb", "line_endings": "LF"},
+    {"path": "08-delivery/test-plans/FOUND-0008.md", "sha256_raw": "316b3dffe631c4dcd386752d02a458a52a0e202f5732c76f40c171d11313cf40", "sha256_lf": "316b3dffe631c4dcd386752d02a458a52a0e202f5732c76f40c171d11313cf40", "line_endings": "LF"},
+    {"path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv", "sha256_raw": "c2e7956d0e26a2311396313772d12b9496528177735de5fe94e65963fa4991df", "sha256_lf": "c2e7956d0e26a2311396313772d12b9496528177735de5fe94e65963fa4991df", "line_endings": "LF"},
+    {"path": "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv", "sha256_raw": "2cb0f1009bfe0c0d46e89bde5863a623a8e929de57692998223d09fb23c8dce9", "sha256_lf": "2cb0f1009bfe0c0d46e89bde5863a623a8e929de57692998223d09fb23c8dce9", "line_endings": "LF"},
+    {"path": "10-audit/phase-f-validation.json", "sha256_raw": "3637c2ba0cd93ea2c93856ec372b50babd650f5ad9f3774cec87f2ce063cdb88", "sha256_lf": "3637c2ba0cd93ea2c93856ec372b50babd650f5ad9f3774cec87f2ce063cdb88", "line_endings": "LF"},
+    {"path": "10-audit/final-readiness-validation.json", "sha256_raw": "d2da89a0e99bdbcb499a3fc581a1eb12a5603b0e433dea0981ffb852fdea7fbb", "sha256_lf": "d2da89a0e99bdbcb499a3fc581a1eb12a5603b0e433dea0981ffb852fdea7fbb", "line_endings": "LF"}
+  ],
+  "self_hash": {
+    "path": "10-audit/evidence/FOUND-0008/A0.1/review.json",
+    "status": "NOT_RECORDED_SELF_REFERENTIAL",
+    "reason": "Embedding the evidence hash in itself would change the hashed bytes."
+  },
+  "criteria": {
+    "AC-FOUND-0008-GATE-01": "PASS_AUTHOR_SCOPE_INSPECTION",
+    "AC-FOUND-0008-GATE-02": "PASS_NOT_APPLICABLE_NO_PRODUCT_DATA",
+    "AC-FOUND-0008-GATE-03": "PASS_AUTHOR_VALIDATORS",
+    "AC-FOUND-0008-GATE-04": "PASS_AUTHOR_WINDOWS_APPLICABLE_CHECKS",
+    "AC-FOUND-0008-GATE-05": "NOT_EXECUTED",
+    "AC-FOUND-0008-GATE-06": "PASS_AUTHOR_EVIDENCE_ATTACHED"
+  },
+  "reviews": {
+    "CODEX_AUTHOR": "EXECUTED",
+    "CODEX_REVIEW": "NOT_EXECUTED",
+    "OWNER_REVIEW": "NOT_EXECUTED",
+    "OWNER_DEFERRED_REVIEW": "NOT_EXECUTED",
+    "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED"
+  },
+  "promotions": {
+    "FOUND_0008_DONE": "NOT_PROMOTED",
+    "A0_1_EXIT": "NOT_EXECUTED",
+    "A0_EXIT": "NOT_EXECUTED",
+    "PILOT": "NO_GO_CURRENTLY",
+    "PRODUCTION": "NO_GO_CURRENTLY"
+  },
+  "risks": [
+    "Linux execution and CI evidence are deferred to GEO-0004 and are not represented as PASS.",
+    "Make is absent on this Windows host; the equivalent versioned Corepack lifecycle commands passed.",
+    "Independent Codex review and all Owner reviews remain NOT_EXECUTED; this author evidence cannot close the issue.",
+    "The A0 start gate file named in the operating guide is absent; explicit Owner authorization in this continuation and canonical READY_TO_START_A0.1 state were used without adding an out-of-scope gate file.",
+    "Audit dependencies are governed separately by 10-audit/requirements.txt; setup correctly restores .venv to uv.lock, so audit requirements were reinstalled only for the documentary test suite."
+  ],
+  "rollback": {
+    "procedure": [
+      "Create a dedicated rollback branch from the then-current shared branch.",
+      "Revert the evidence commit, technical commit b9390e1, and documentary commit 074b56df in reverse order through a reviewed PR.",
+      "Restore package.json, pyproject.toml, Makefile, uv.lock, and pnpm-lock.yaml as coherent units.",
+      "Remove only the FOUND-0008-exclusive configs, doctor, fixtures, and version files.",
+      "Restore only FOUND-0008@A0.1 matrix rows, FCR-042 if changed, and canonical regenerated projections.",
+      "Reexecute frozen setup, public commands, 10-audit unit tests, validators A-G, and final readiness."
+    ],
+    "prohibited": ["force-push", "history rewrite", "automatic merge", "issue closure"]
+  }
+}

@@ -2,7 +2,7 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `IN_PROGRESS_DOCUMENTAL_GATE`
+- **Status:** `IMPLEMENTED_AWAITING_REVIEW`
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -24,20 +24,20 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
-| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0008/A0.1/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
+| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0008/A0.1/review.json` | QA | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/package.json` | Platform | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/pyproject.toml` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/eslint.config.mjs` | Frontend | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/prettier.config.mjs` | Frontend | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/tsconfig.base.json` | Frontend | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/eslint.config.mjs` | Frontend | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/prettier.config.mjs` | Frontend | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/tsconfig.base.json` | Frontend | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/Makefile` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/.python-version` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/.node-version` | Platform/Frontend | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/doctor.py` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.py` | QA/Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.ts` | QA/Frontend | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/uv.lock` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/pnpm-lock.yaml` | Platform/Frontend | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/.python-version` | Platform | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/.node-version` | Platform/Frontend | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/doctor.py` | Platform | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.py` | QA/Platform | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.ts` | QA/Frontend | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/uv.lock` | Platform | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/pnpm-lock.yaml` | Platform/Frontend | `EXISTS` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
 

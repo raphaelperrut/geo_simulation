@@ -102,6 +102,52 @@ def check_files() -> list[Result]:
     return results
 
 
+def check_file_contents() -> list[Result]:
+    """Validate version files, configs, fixtures, and lock metadata."""
+    contents = {
+        relative: (ROOT / relative).read_text(encoding="utf-8")
+        for relative in REQUIRED_FILES
+        if (ROOT / relative).is_file()
+    }
+    checks = {
+        "python-version-file": contents.get(".python-version", "").strip() == "3.12.10",
+        "node-version-file": contents.get(".node-version", "").strip() == "24.18.0",
+        "python-fixture": "def format_coordinate("
+        in contents.get("tools/toolchain/fixtures/valid.py", ""),
+        "typescript-fixture": "function formatCoordinate("
+        in contents.get("tools/toolchain/fixtures/valid.ts", ""),
+        "eslint-config": all(
+            token in contents.get("eslint.config.mjs", "")
+            for token in ("@eslint/js", "typescript-eslint", "tools/toolchain/fixtures/**/*.ts")
+        ),
+        "prettier-config": all(
+            token in contents.get("prettier.config.mjs", "")
+            for token in ('endOfLine: "lf"', "trailingComma")
+        ),
+        "uv-lock": all(
+            token in contents.get("uv.lock", "")
+            for token in (
+                'requires-python = "==3.12.*"',
+                'name = "mypy"',
+                'version = "2.3.0"',
+                'name = "ruff"',
+                'version = "0.15.22"',
+            )
+        ),
+        "pnpm-lock": all(
+            token in contents.get("pnpm-lock.yaml", "")
+            for token in (
+                "lockfileVersion: '9.0'",
+                "specifier: 10.7.0",
+                "specifier: 3.9.5",
+                "specifier: 6.0.3",
+                "specifier: 8.64.0",
+            )
+        ),
+    }
+    return [Result(f"content:{name}", ok, str(ok)) for name, ok in checks.items()]
+
+
 def load_manifests() -> tuple[dict[str, object], dict[str, object]]:
     """Load JSON and TOML manifests without modifying them."""
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
@@ -255,6 +301,7 @@ def collect_results() -> list[Result]:
         check_runtime("pnpm", ["corepack", "pnpm@11.15.0", "--version"], EXPECTED["pnpm"]),
     ]
     results.extend(check_files())
+    results.extend(check_file_contents())
     try:
         package, pyproject = load_manifests()
     except (OSError, ValueError, tomllib.TOMLDecodeError) as exc:
