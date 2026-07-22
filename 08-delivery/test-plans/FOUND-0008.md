@@ -1,15 +1,46 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `NOT_EXECUTED` — hard gate documental em andamento
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
 ## Perfis de execução previstos
 
-- `make lint` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make typecheck` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make test` — seletor normativo; deve ser materializado/confirmado durante a implementação.
+- `corepack pnpm run lint` / `make lint` — Ruff seguido de ESLint, sem warnings e com fixtures explícitas.
+- `corepack pnpm run format-check` / `make format-check` — Ruff Format e Prettier em modo check.
+- `corepack pnpm run typecheck` / `make typecheck` — mypy strict seguido de TypeScript `noEmit`.
+- `corepack pnpm run doctor` / `make doctor` — diagnóstico read-only do host, manifests, locks, configs e targets.
+- `corepack pnpm run setup` / `make setup` — uv locked sem download/managed Python e pnpm frozen via Corepack.
+- `make test` permanece fora do escopo e sob ownership da FOUND-0009.
+
+## Matriz de verificação técnica planejada
+
+### Testes positivos
+
+- parse de `pyproject.toml`, `package.json` e `tsconfig.base.json`; import de `eslint.config.mjs` e `prettier.config.mjs`;
+- locks gerados com Python `3.12.10`/uv `0.11.29` e Node `24.18.0`/pnpm `11.15.0`, seguidos de setup locked/frozen;
+- doctor read-only; Ruff lint/format-check; mypy strict; ESLint com zero warnings; Prettier check; TypeScript `noEmit`;
+- scripts públicos, lifecycle `pre*`, targets Make quando disponível, contagem mínima de targets, proteção contra execução vazia e `git diff --check`;
+- fixtures `valid.py` e `valid.ts` processadas por todas as ferramentas aplicáveis;
+- Fases A–G, readiness e inspeção do diff restrito aos 21 paths.
+
+### Testes negativos
+
+Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Serão exercitados: erro Ruff, divergência Ruff Format, erro mypy, violação ESLint, divergência Prettier, erro tsc, versão/fixture divergente no doctor, comando vazio, Python gerenciado ou incorreto, lock stale, ordem dos lifecycles `prelint`, `preformat`, `preformat-check`, `pretypecheck` e `presetup`, CRLF/LF, cwd e paths portáveis. Casos por stdin registram bytes UTF-8, line ending, SHA-256, comando, cwd, exit code, stdout e stderr.
+
+## Ambiente, pins e compatibilidade
+
+- Python `3.12.10`; uv `0.11.29`; Ruff/Ruff Format `0.15.22`; mypy `2.3.0`.
+- Node `24.18.0`; pnpm `11.15.0`; ESLint `10.7.0`; `@eslint/js` `10.0.1`; `typescript-eslint` `8.64.0`; `globals` `17.7.0`; Prettier `3.9.5`; TypeScript `6.0.3`.
+- Windows é executado nesta ocorrência. Linux da toolchain é `DEFERRED_TO_GEO-0004`, sem ser declarado PASS.
+- Ausência dos runtimes exatos após o primeiro commit documental resulta em `BLOCKED_BY_EXTERNAL_TOOLCHAIN`, sem locks, configs ou falsa evidência.
+
+## Evidência e rollback
+
+A evidência agregada planejada é `/10-audit/evidence/FOUND-0008/A0.1/review.json`, schema `2.0`, com ambiente, hashes raw/LF, comandos, resultados positivos/negativos, stdin, critérios, itens não executados, reviews, riscos, limitações e rollback. `CODEX_REVIEW`, Owner reviews, `A0_1_EXIT`, `A0_EXIT`, piloto e produção permanecem `NOT_EXECUTED`/não promovidos nesta sessão autora.
+
+Rollback restaura manifests e locks em conjunto, remove somente configs/fixtures/doctor exclusivos, restaura as linhas `FOUND-0008@A0.1`, `FCR-042` e projeções canônicas, e reexecuta setup/checks/Fases A–G/readiness sem force-push ou reescrita de `main`.
 
 ## Critérios canônicos e oráculos
 

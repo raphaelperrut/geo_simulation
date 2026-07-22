@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS_DOCUMENTAL_GATE` — nenhuma ferramenta, configuração ou lockfile é materializado antes do hard gate documental
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -16,6 +16,34 @@ Fixar ferramentas e comandos reprodutíveis para Python e TypeScript.
 ## Dependências
 
 FOUND-0001
+
+## Decisões de implementação autorizadas
+
+- **Python:** Python `3.12.10`, uv `0.11.29`, Ruff/Ruff Format `0.15.22` e mypy `2.3.0`.
+- **JavaScript/TypeScript:** Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
+- **Pins:** todas as dependências diretas da toolchain usam versões exatas, sem `latest`, caret ou tilde; `packageManager` inclui o hash canônico do pnpm.
+- **Setup determinístico:** uv executa em modo locked/frozen com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen.
+- **Runtimes:** `.python-version` e `.node-version` são normativos. A issue não instala nem substitui Python ou Node e proíbe `uv python install`.
+- **Lockfiles:** `/uv.lock` e `/pnpm-lock.yaml` são gerados somente após o hard gate documental e a comprovação dos runtimes exatos.
+- **Doctor:** `/tools/toolchain/doctor.py` é read-only, portável Windows/Linux, não instala nem corrige o host e agrega falhas em exit code não zero.
+- **Fixtures:** `/tools/toolchain/fixtures/valid.py` e `/tools/toolchain/fixtures/valid.ts` garantem targets reais e não vazios para lint, format e typecheck.
+- **Interfaces públicas:** `corepack pnpm run lint`, `format`, `format-check`, `typecheck`, `doctor` e `setup`, com fachada equivalente no `Makefile`.
+- **Projeções geradas:** `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são regeneradas apenas por seus validators canônicos, nunca editadas manualmente.
+
+## Fronteiras de ownership
+
+- `FOUND-0009` continua owner exclusivo de unit, contract, integration e E2E por camada/package; esta issue testa somente a própria toolchain e suas fixtures de conformidade.
+- `GEO-0004` continua owner exclusivo da materialização de CI; a execução Linux desta toolchain é `DEFERRED_TO_GEO-0004`.
+- Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc`, `pnpm-workspace.yaml` ou `turbo.json` integra esta entrega.
+- API, banco, frontend, Geo e IA permanecem `N/A`; `PLATFORM` é escopo transversal, não Bounded Context.
+
+## Condição de encerramento e evidência
+
+A ocorrência só pode chegar a `DONE` após merge humano, CI obrigatória verde, testes positivos e negativos reproduzíveis, evidência agregada em `/10-audit/evidence/FOUND-0008/A0.1/review.json`, CODEX_REVIEW em sessão separada, Owner review e ausência de `BLOCKER/HIGH`. Esta sessão autora não promove `DONE`, `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.
+
+## Rollback planejado
+
+Rollback preserva histórico compartilhado: descartar apenas mudanças locais classificadas ou reverter, por PR, os commits documental, técnico e de evidência; restaurar manifests e lockfiles em conjunto; remover configs, fixtures e doctor introduzidos; restaurar somente as linhas `FOUND-0008@A0.1`, `FCR-042` e as projeções regeneradas; reinstalar dependências a partir dos locks restaurados e reexecutar toolchain, Fases A–G e readiness. Não usar force-push, reescrever `main` nem apagar evidência integrada.
 
 ## Referências obrigatórias
 
@@ -84,7 +112,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** reconciliação documental em andamento; os caminhos técnicos permanecem `PLANNED_NOT_CREATED` até o hard gate documental passar. O inventário final autorizado possui exatamente 21 paths.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
