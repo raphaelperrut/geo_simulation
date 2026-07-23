@@ -1,17 +1,17 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW` — suíte positiva/negativa passou no Windows; review independente, Owner review e Linux CI permanecem não executados
+- **Status de execução:** `CHANGES_REQUESTED_REMEDIATION_NOT_EXECUTED` — seis findings aguardam implementação e reprodução; nova revisão independente, Owner review e Linux CI permanecem não executados
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
 ## Perfis de execução previstos
 
-- `corepack pnpm run lint` / `make lint` — Ruff seguido de ESLint, sem warnings e com fixtures explícitas.
-- `corepack pnpm run format-check` / `make format-check` — Ruff Format e Prettier em modo check.
-- `corepack pnpm run typecheck` / `make typecheck` — mypy strict seguido de TypeScript `noEmit`.
-- `corepack pnpm run doctor` / `make doctor` — diagnóstico read-only do host, manifests, locks, configs e targets.
-- `corepack pnpm run setup` / `make setup` — uv locked sem download/managed Python e pnpm frozen via Corepack.
+- `corepack pnpm@11.15.0 run lint` / `make lint` — Ruff seguido de ESLint, sem warnings, com fixtures explícitas e uv `--no-sync`.
+- `corepack pnpm@11.15.0 run format-check` / `make format-check` — Ruff Format e Prettier em modo check, com uv `--no-sync`.
+- `corepack pnpm@11.15.0 run typecheck` / `make typecheck` — mypy strict seguido de TypeScript `noEmit`, com uv `--no-sync`.
+- `corepack pnpm@11.15.0 run doctor` / `make doctor` — diagnóstico read-only/offline do host, manifests, locks, configs e targets, sem materializar Corepack ou `.venv`.
+- `corepack pnpm@11.15.0 run setup` / `make setup` — único comando autorizado a sincronizar; uv locked inclui grupos pinados de desenvolvimento e auditoria, sem download/managed Python, e pnpm frozen via Corepack.
 - `make test` permanece fora do escopo e sob ownership da FOUND-0009.
 
 ## Matriz de verificação técnica planejada
@@ -23,11 +23,23 @@
 - doctor read-only; Ruff lint/format-check; mypy strict; ESLint com zero warnings; Prettier check; TypeScript `noEmit`;
 - scripts públicos, lifecycle `pre*`, targets Make quando disponível, contagem mínima de targets, proteção contra execução vazia e `git diff --check`;
 - fixtures `valid.py` e `valid.ts` processadas por todas as ferramentas aplicáveis;
-- Fases A–G, readiness e inspeção do diff restrito aos 21 paths.
+- setup seguido imediatamente pela suíte e pelos validadores A–G, sem `pip install`, reinstalação intermediária ou movimentação de `node_modules`;
+- Fases A–G, readiness e inspeção do diff restrito aos 23 paths.
 
 ### Testes negativos
 
-Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Serão exercitados: erro Ruff, divergência Ruff Format, erro mypy, violação ESLint, divergência Prettier, erro tsc, versão/fixture divergente no doctor, comando vazio, Python gerenciado ou incorreto, lock stale, ordem dos lifecycles `prelint`, `preformat`, `preformat-check`, `pretypecheck` e `presetup`, CRLF/LF, cwd e paths portáveis. Casos por stdin registram bytes UTF-8, line ending, SHA-256, comando, cwd, exit code, stdout e stderr.
+Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Serão exercitados: erro Ruff, divergência Ruff Format, erro mypy, violação ESLint, divergência Prettier, erro tsc, versão/fixture divergente no doctor, comando vazio, Python gerenciado ou incorreto, locks uv e pnpm stale/ausentes/inválidos, Corepack com cache vazio e rede desabilitada, check sem `.venv`, falha/interrupção de readiness sem tocar a projeção real, reordenação das linhas `/package.json`, ordem dos lifecycles `prelint`, `preformat`, `preformat-check`, `pretypecheck` e `presetup`, CRLF/LF, cwd e paths portáveis. Casos por stdin registram bytes UTF-8, line ending, SHA-256, comando, cwd, exit code, stdout e stderr.
+
+## Cobertura da remediação solicitada
+
+| Finding | Reprodução planejada | Estado |
+|---|---|---|
+| `RVW-FOUND-0008-001` | setup limpo seguido imediatamente pela suíte e validator A sem instalação adicional | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-005` | checks sem `.venv` e com dependências ausentes falham sem sincronizar ou criar ambiente | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `NOT_EXECUTED` |
 
 ## Ambiente, pins e compatibilidade
 

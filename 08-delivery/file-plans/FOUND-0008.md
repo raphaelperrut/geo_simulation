@@ -2,7 +2,7 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `IMPLEMENTED_AWAITING_REVIEW`
+- **Status:** `IN_PROGRESS` — remediação autorizada após `CHANGES_REQUESTED`
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -36,6 +36,8 @@
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/doctor.py` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.py` | QA/Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/fixtures/valid.ts` | QA/Frontend | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/10-audit/tests/test_final_readiness_cli.py` | QA/Platform | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/10-audit/tests/test_phase_f_shared_path_validation.py` | QA/Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/uv.lock` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/pnpm-lock.yaml` | Platform/Frontend | `EXISTS` | NO |
 
@@ -43,7 +45,9 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 
 ## Decisões normativas do plano
 
-- O inventário acima contém exatamente 21 paths: 7 administrativos/evidência e 14 de entrega técnica.
+- O inventário acima contém exatamente 23 paths: 8 administrativos/evidência e 15 de entrega técnica.
+- Os dois testes de auditoria adicionais foram autorizados pelo Owner para corrigir `RVW-FOUND-0008-004` e `RVW-FOUND-0008-006`. `CODEOWNERS` aplica o owner padrão, o histórico confirma finalidade de QA/Platform, não existe ocorrência anterior desses paths na matriz F, não há colisão aberta e nenhuma outra issue os bloqueia.
+- A expansão cria uma única ocorrência para cada novo path; portanto não altera o collision register nem `FCR-042`.
 - Pins: Python `3.12.10`, uv `0.11.29`, Ruff `0.15.22`, mypy `2.3.0`, Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
 - Setup Python é locked e fail-closed contra downloads/managed Python; setup Node usa Corepack e frozen lock. A issue não instala Python ou Node.
 - O doctor é read-only; as duas fixtures válidas impedem comandos vazios; fixtures inválidas só existem em diretório temporário durante testes negativos.
@@ -53,4 +57,4 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 
 ## Rollback
 
-Reverter por unidade lógica os commits documental, técnico e de evidência; manifests e locks voltam sempre em conjunto. Restaurar somente as linhas desta ocorrência, `FCR-042` e as projeções geradas; remover somente os arquivos exclusivos introduzidos; reexecutar setup frozen, checks da toolchain, Fases A–G e readiness. Não reescrever `main` nem usar force-push.
+Reverter por unidade lógica os commits documental, técnico, de testes e de evidência; manifests e locks voltam sempre em conjunto. Restaurar somente as linhas desta ocorrência, `FCR-042` e as projeções geradas; reverter as alterações nos dois testes de auditoria sem removê-los; remover somente os arquivos exclusivos introduzidos; reexecutar setup frozen, checks da toolchain, Fases A–G e readiness. Não reescrever `main` nem usar force-push.

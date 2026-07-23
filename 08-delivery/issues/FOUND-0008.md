@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — toolchain materializada e em validação autoral; `DONE` permanece bloqueado por review independente, Owner review, CI e merge
+- **Status de implementação:** `IN_PROGRESS` — review independente anterior decidiu `CHANGES_REQUESTED`; remediação autoral em curso, sem promover `DONE`, Owner review, exits, piloto ou produção
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -36,6 +36,26 @@ FOUND-0001
 - `GEO-0004` continua owner exclusivo da materialização de CI; a execução Linux desta toolchain é `DEFERRED_TO_GEO-0004`.
 - Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc`, `pnpm-workspace.yaml` ou `turbo.json` integra esta entrega.
 - API, banco, frontend, Geo e IA permanecem `N/A`; `PLATFORM` é escopo transversal, não Bounded Context.
+
+## Remediação do review independente
+
+- **Decisão anterior:** `CHANGES_REQUESTED`.
+- **PR:** `#28`, preservada `OPEN` e `DRAFT`.
+- **Issue:** `#15`, preservada `OPEN`.
+- **Nova revisão independente:** `NOT_EXECUTED`.
+
+| Finding | Severidade | Estado antes da implementação | Correção requerida |
+|---|---|---|---|
+| `RVW-FOUND-0008-001` | `HIGH` | `PENDING_IMPLEMENTATION` | tornar o setup autocontido para a suíte e os validadores de `10-audit` |
+| `RVW-FOUND-0008-002` | `HIGH` | `PENDING_IMPLEMENTATION` | validar coerência estrutural entre manifests e locks em modo fail-closed |
+| `RVW-FOUND-0008-003` | `HIGH` | `PENDING_IMPLEMENTATION` | impedir materialização ou acesso de rede do Corepack pelo doctor |
+| `RVW-FOUND-0008-004` | `MEDIUM` | `PENDING_IMPLEMENTATION` | executar testes de readiness somente em cópia temporária |
+| `RVW-FOUND-0008-005` | `MEDIUM` | `PENDING_IMPLEMENTATION` | impedir sync ou criação de `.venv` pelos checks não-setup |
+| `RVW-FOUND-0008-006` | `MEDIUM` | `PENDING_IMPLEMENTATION` | tornar a mutação da matriz independente da ordem física das linhas |
+
+### Expansão de escopo autorizada
+
+O Owner autorizou incluir `/10-audit/tests/test_final_readiness_cli.py` e `/10-audit/tests/test_phase_f_shared_path_validation.py`. A pesquisa na matriz F, collision register, file plans, issues, `CODEOWNERS`, histórico Git e referências confirmou owner aplicável `QA/Platform`, inexistência de ocorrência anterior para esses paths, nenhuma colisão aberta e nenhum bloqueio por outra issue. Os testes foram introduzidos com os respectivos validators de auditoria e a correção pertence à FOUND-0008 porque reproduz diretamente os findings `004` e `006`. O inventário normativo passa de 21 para exatamente 23 paths; `FCR-042` não muda.
 
 ## Condição de encerramento e evidência
 
@@ -112,7 +132,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** hard gate documental concluído e os 14 paths técnicos/evidenciais materializados; o inventário final autorizado permanece exatamente 21 paths. A implementação aguarda review independente, Owner review, CI e merge.
+- **Estado:** remediação documental autorizada; o inventário final contém exatamente 23 paths, incluindo os dois testes de auditoria autorizados pelo Owner. As seis correções técnicas permanecem pendentes neste gate documental.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -129,7 +149,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; execução autoral e evidência produzidas sem promover review independente, Owner review ou encerramento.
+- **Estado:** `CHANGES_REQUESTED_REMEDIATION_NOT_EXECUTED`; o review anterior permanece registrado e nenhum finding é representado como corrigido neste gate documental.
 
 ### Artefatos
 
@@ -148,8 +168,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Review
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
-- **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IMPLEMENTED_AWAITING_REVIEW`.
+- **Resultado documental anterior:** `PASS_DOCUMENTAL_REVALIDATED`.
+- **Review independente anterior:** `CHANGES_REQUESTED`.
+- **Implementação:** `IN_PROGRESS`.
+- **Nova revisão independente:** `NOT_EXECUTED`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
