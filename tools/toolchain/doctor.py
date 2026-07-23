@@ -1,12 +1,14 @@
-"""Read-only conformance doctor for the FOUND-0008 unified toolchain."""
+"""Read-only, offline conformance doctor for the FOUND-0008 toolchain."""
 
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,7 +21,11 @@ EXPECTED: Final = {
     "uv": "0.11.29",
     "pnpm": "11.15.0",
 }
-PYTHON_FLAGS: Final = "--python 3.12.10 --no-python-downloads --no-managed-python"
+PYTHON_REQUIRED_FLAGS: Final = (
+    "--python 3.12.10",
+    "--no-python-downloads",
+    "--no-managed-python",
+)
 PYTHON_TARGETS: Final = "tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py"
 TYPESCRIPT_TARGET: Final = "tools/toolchain/fixtures/valid.ts"
 REQUIRED_FILES: Final = (
@@ -45,6 +51,10 @@ NODE_PINS: Final = {
     "typescript": "6.0.3",
     "typescript-eslint": "8.64.0",
 }
+PYTHON_GROUP_PINS: Final = {
+    "dev": {"mypy": "2.3.0", "ruff": "0.15.22"},
+    "audit": {"jsonschema": "4.26.0", "pyyaml": "6.0.3"},
+}
 
 
 @dataclass(frozen=True)
@@ -57,102 +67,89 @@ class Result:
     blocking: bool = True
 
 
-def run_version(command: list[str]) -> tuple[bool, str]:
-    """Run a read-only version command and return its first output line."""
+def offline_environment() -> dict[str, str]:
+    """Return an environment that forbids Corepack and uv network access."""
+    environment = os.environ.copy()
+    environment["COREPACK_ENABLE_NETWORK"] = "0"
+    environment["UV_OFFLINE"] = "1"
+    environment["UV_PYTHON_DOWNLOADS"] = "never"
+    return environment
+
+
+def run_command(
+    command: list[str],
+    *,
+    cwd: Path = ROOT,
+    environment: dict[str, str] | None = None,
+    timeout: int = 60,
+) -> tuple[bool, str]:
+    """Run one observational command and return a compact combined result."""
     executable = shutil.which(command[0]) or command[0]
     try:
         completed = subprocess.run(
             [executable, *command[1:]],
-            cwd=ROOT,
+            cwd=cwd,
             check=False,
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=timeout,
+            env=environment,
         )
     except (OSError, subprocess.TimeoutExpired) as exc:
         return False, str(exc)
-    output = (completed.stdout or completed.stderr).strip().splitlines()
-    detail = output[0] if output else f"exit {completed.returncode} with no output"
+    output = "\n".join(
+        part.strip() for part in (completed.stdout, completed.stderr) if part.strip()
+    )
+    lines = output.splitlines()
+    if lines:
+        detail = lines[0] if completed.returncode == 0 else lines[-1]
+    else:
+        detail = f"exit {completed.returncode} with no output"
     return completed.returncode == 0, detail
 
 
-def check_runtime(name: str, command: list[str], expected: str) -> Result:
+def check_runtime(
+    name: str,
+    command: list[str],
+    expected: str,
+    *,
+    environment: dict[str, str] | None = None,
+) -> Result:
     """Check that a version command succeeds and reports the exact pin."""
-    ok, detail = run_version(command)
+    ok, detail = run_command(command, environment=environment)
     normalized = detail.removeprefix("Python ").removeprefix("v")
     if name == "uv":
         normalized = normalized.removeprefix("uv ").split()[0]
     return Result(name, ok and normalized == expected, detail)
 
 
-def check_functional(name: str, command: list[str]) -> Result:
+def check_functional(
+    name: str, command: list[str], *, environment: dict[str, str] | None = None
+) -> Result:
     """Check that an unpinned supporting command is callable."""
-    ok, detail = run_version(command)
+    ok, detail = run_command(command, environment=environment)
     return Result(name, ok, detail)
 
 
 def check_files() -> list[Result]:
     """Require every planned technical file to exist and be non-empty."""
-    results: list[Result] = []
-    for relative in REQUIRED_FILES:
-        path = ROOT / relative
-        results.append(
-            Result(f"file:{relative}", path.is_file() and path.stat().st_size > 0, relative)
+    return [
+        Result(
+            f"file:{relative}",
+            (ROOT / relative).is_file() and (ROOT / relative).stat().st_size > 0,
+            relative,
         )
-    return results
-
-
-def check_file_contents() -> list[Result]:
-    """Validate version files, configs, fixtures, and lock metadata."""
-    contents = {
-        relative: (ROOT / relative).read_text(encoding="utf-8")
         for relative in REQUIRED_FILES
-        if (ROOT / relative).is_file()
-    }
-    checks = {
-        "python-version-file": contents.get(".python-version", "").strip() == "3.12.10",
-        "node-version-file": contents.get(".node-version", "").strip() == "24.18.0",
-        "python-fixture": "def format_coordinate("
-        in contents.get("tools/toolchain/fixtures/valid.py", ""),
-        "typescript-fixture": "function formatCoordinate("
-        in contents.get("tools/toolchain/fixtures/valid.ts", ""),
-        "eslint-config": all(
-            token in contents.get("eslint.config.mjs", "")
-            for token in ("@eslint/js", "typescript-eslint", "tools/toolchain/fixtures/**/*.ts")
-        ),
-        "prettier-config": all(
-            token in contents.get("prettier.config.mjs", "")
-            for token in ('endOfLine: "lf"', "trailingComma")
-        ),
-        "uv-lock": all(
-            token in contents.get("uv.lock", "")
-            for token in (
-                'requires-python = "==3.12.*"',
-                'name = "mypy"',
-                'version = "2.3.0"',
-                'name = "ruff"',
-                'version = "0.15.22"',
-            )
-        ),
-        "pnpm-lock": all(
-            token in contents.get("pnpm-lock.yaml", "")
-            for token in (
-                "lockfileVersion: '9.0'",
-                "specifier: 10.7.0",
-                "specifier: 3.9.5",
-                "specifier: 6.0.3",
-                "specifier: 8.64.0",
-            )
-        ),
-    }
-    return [Result(f"content:{name}", ok, str(ok)) for name, ok in checks.items()]
+    ]
 
 
 def load_manifests() -> tuple[dict[str, object], dict[str, object]]:
     """Load JSON and TOML manifests without modifying them."""
-    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
-    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    return package, pyproject
+    package_value: object = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    pyproject_value: object = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    if not isinstance(package_value, dict) or not isinstance(pyproject_value, dict):
+        raise ValueError("manifests must contain top-level objects")
+    return package_value, pyproject_value
 
 
 def nested(mapping: dict[str, object], *keys: str) -> object:
@@ -165,19 +162,38 @@ def nested(mapping: dict[str, object], *keys: str) -> object:
     return current
 
 
+def normalized_pin(value: object) -> tuple[str, str] | None:
+    """Parse an exact PEP 508-style name==version pin."""
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+-]+)", value)
+    if match is None:
+        return None
+    return match.group(1).lower().replace("_", "-"), match.group(2)
+
+
+def manifest_group_pins(pyproject: dict[str, object], group: str) -> dict[str, str]:
+    """Return exact pins from one dependency group, rejecting non-string entries."""
+    values = nested(pyproject, "dependency-groups", group)
+    if not isinstance(values, list):
+        return {}
+    parsed = [normalized_pin(value) for value in values]
+    if any(item is None for item in parsed):
+        return {}
+    return {name: version for item in parsed if item is not None for name, version in [item]}
+
+
 def check_python_policy(pyproject: dict[str, object]) -> list[Result]:
-    """Validate exact Python, uv, Ruff, and mypy policy pins."""
-    dev = nested(pyproject, "dependency-groups", "dev")
-    pins = set(dev) if isinstance(dev, list) else set()
+    """Validate exact Python, uv, setup-group, Ruff, mypy, and audit pins."""
     checks = {
         "requires-python": nested(pyproject, "project", "requires-python") == ">=3.12,<3.13",
         "uv-required-version": nested(pyproject, "tool", "uv", "required-version") == "==0.11.29",
         "uv-python-downloads": nested(pyproject, "tool", "uv", "python-downloads") == "never",
         "uv-python-preference": nested(pyproject, "tool", "uv", "python-preference")
         == "only-system",
-        "ruff-pin": "ruff==0.15.22" in pins,
-        "mypy-pin": "mypy==2.3.0" in pins,
     }
+    for group, expected in PYTHON_GROUP_PINS.items():
+        checks[f"group-{group}-pins"] = manifest_group_pins(pyproject, group) == expected
     return [Result(f"policy:{name}", ok, str(ok)) for name, ok in checks.items()]
 
 
@@ -213,6 +229,7 @@ def check_node_policy(package: dict[str, object]) -> list[Result]:
         "format-check",
         "pretypecheck",
         "typecheck",
+        "predoctor",
         "doctor",
         "presetup",
         "setup",
@@ -223,6 +240,32 @@ def check_node_policy(package: dict[str, object]) -> list[Result]:
         )
     )
     return results
+
+
+def check_file_contents() -> list[Result]:
+    """Validate version files, configs, and non-empty fixtures."""
+    contents = {
+        relative: (ROOT / relative).read_text(encoding="utf-8")
+        for relative in REQUIRED_FILES
+        if (ROOT / relative).is_file()
+    }
+    checks = {
+        "python-version-file": contents.get(".python-version", "").strip() == "3.12.10",
+        "node-version-file": contents.get(".node-version", "").strip() == "24.18.0",
+        "python-fixture": "def format_coordinate("
+        in contents.get("tools/toolchain/fixtures/valid.py", ""),
+        "typescript-fixture": "function formatCoordinate("
+        in contents.get("tools/toolchain/fixtures/valid.ts", ""),
+        "eslint-config": all(
+            token in contents.get("eslint.config.mjs", "")
+            for token in ("@eslint/js", "typescript-eslint", "tools/toolchain/fixtures/**/*.ts")
+        ),
+        "prettier-config": all(
+            token in contents.get("prettier.config.mjs", "")
+            for token in ('endOfLine: "lf"', "trailingComma")
+        ),
+    }
+    return [Result(f"content:{name}", ok, str(ok)) for name, ok in checks.items()]
 
 
 def check_nonempty_execution(package: dict[str, object]) -> list[Result]:
@@ -242,26 +285,249 @@ def check_nonempty_execution(package: dict[str, object]) -> list[Result]:
 
 
 def check_safe_commands(package: dict[str, object]) -> list[Result]:
-    """Require non-managed Python flags and explicit Corepack pnpm setup."""
+    """Require no-sync checks and a single explicit deterministic setup path."""
     scripts = nested(package, "scripts")
     script_map = scripts if isinstance(scripts, dict) else {}
-    python_scripts = (
+    checks = ("prelint", "preformat", "preformat-check", "pretypecheck", "doctor")
+    setup_python = str(script_map.get("presetup"))
+    flags_ok = all(
+        all(flag in str(script_map.get(name)) for flag in PYTHON_REQUIRED_FLAGS) for name in checks
+    ) and all(flag in setup_python for flag in PYTHON_REQUIRED_FLAGS)
+    no_sync = all("uv run --no-sync" in str(script_map.get(name)) for name in checks)
+    preflight_scripts = (
         "prelint",
         "preformat",
         "preformat-check",
         "pretypecheck",
-        "doctor",
-        "presetup",
+        "predoctor",
     )
-    flags_ok = all(PYTHON_FLAGS in str(script_map.get(name)) for name in python_scripts)
+    preflight_ok = all(
+        all(
+            token in str(script_map.get(name))
+            for token in (
+                ".venv/pyvenv.cfg",
+                "corepack pnpm@11.15.0 run setup",
+                "process.exit(1)",
+            )
+        )
+        for name in preflight_scripts
+    )
+    setup_groups = "uv sync --locked --group dev --group audit" in setup_python
     no_install = all("uv python install" not in str(value) for value in script_map.values())
-    setup = str(script_map.get("setup"))
-    setup_ok = setup == "corepack pnpm@11.15.0 install --frozen-lockfile"
+    setup_node = str(script_map.get("setup"))
+    setup_node_ok = setup_node == "corepack pnpm@11.15.0 install --frozen-lockfile"
     return [
         Result("commands:python-flags", flags_ok, str(flags_ok)),
+        Result("commands:no-sync-checks", no_sync, str(no_sync)),
+        Result("commands:missing-venv-preflight", preflight_ok, str(preflight_ok)),
+        Result("commands:setup-groups", setup_groups, setup_python),
         Result("commands:no-python-install", no_install, str(no_install)),
-        Result("commands:corepack-frozen", setup_ok, setup),
+        Result("commands:corepack-frozen", setup_node_ok, setup_node),
     ]
+
+
+def uv_lock_packages(lock: dict[str, object]) -> list[dict[str, object]]:
+    """Return package tables from a parsed uv lock."""
+    packages = lock.get("package")
+    if not isinstance(packages, list):
+        return []
+    return [item for item in packages if isinstance(item, dict)]
+
+
+def check_uv_lock_structure(pyproject: dict[str, object]) -> list[Result]:
+    """Parse uv.lock and compare direct group metadata with pyproject pins."""
+    lock_path = ROOT / "uv.lock"
+    try:
+        lock_value: object = tomllib.loads(lock_path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        return [Result("lock:uv-structure", False, str(exc))]
+    if not isinstance(lock_value, dict):
+        return [Result("lock:uv-structure", False, "top-level TOML table missing")]
+    packages = uv_lock_packages(lock_value)
+    root_package = next(
+        (item for item in packages if item.get("name") == "geo-simulation-workspace"), None
+    )
+    results = [
+        Result(
+            "lock:uv-structure", bool(packages) and root_package is not None, str(len(packages))
+        ),
+        Result(
+            "lock:uv-python",
+            lock_value.get("requires-python") == "==3.12.*",
+            str(lock_value.get("requires-python")),
+        ),
+    ]
+    if root_package is None:
+        return results
+    metadata = root_package.get("metadata")
+    requires_dev = metadata.get("requires-dev") if isinstance(metadata, dict) else None
+    requires_map = requires_dev if isinstance(requires_dev, dict) else {}
+    for group, expected in PYTHON_GROUP_PINS.items():
+        values = requires_map.get(group)
+        actual: dict[str, str] = {}
+        if isinstance(values, list):
+            for item in values:
+                if isinstance(item, dict):
+                    name = item.get("name")
+                    specifier = item.get("specifier")
+                    if isinstance(name, str) and isinstance(specifier, str):
+                        actual[name.lower().replace("_", "-")] = specifier.removeprefix("==")
+        results.append(Result(f"lock:uv-metadata-{group}", actual == expected, str(actual)))
+        results.append(
+            Result(
+                f"lock:uv-manifest-{group}",
+                manifest_group_pins(pyproject, group) == expected,
+                str(manifest_group_pins(pyproject, group)),
+            )
+        )
+    return results
+
+
+def check_uv_lock_official() -> Result:
+    """Use uv's official offline check without syncing or creating an environment."""
+    ok, detail = run_command(
+        [
+            "uv",
+            "lock",
+            "--check",
+            "--offline",
+            "--python",
+            "3.12.10",
+            "--no-python-downloads",
+            "--no-managed-python",
+        ],
+        environment=offline_environment(),
+    )
+    return Result("lock:uv-official-offline", ok, detail)
+
+
+def check_pnpm_lock_official() -> Result:
+    """Validate pnpm importer/metadata in a disposable offline frozen install."""
+    package_path = ROOT / "package.json"
+    lock_path = ROOT / "pnpm-lock.yaml"
+    if not package_path.is_file() or not lock_path.is_file():
+        return Result("lock:pnpm-official-offline", False, "package.json or pnpm-lock.yaml missing")
+    try:
+        with tempfile.TemporaryDirectory(prefix="found-0008-pnpm-lock-") as temporary:
+            temp_root = Path(temporary)
+            shutil.copy2(package_path, temp_root / "package.json")
+            shutil.copy2(lock_path, temp_root / "pnpm-lock.yaml")
+            ok, detail = run_command(
+                [
+                    "corepack",
+                    "pnpm@11.15.0",
+                    "install",
+                    "--frozen-lockfile",
+                    "--offline",
+                    "--ignore-scripts",
+                ],
+                cwd=temp_root,
+                environment=offline_environment(),
+                timeout=120,
+            )
+    except OSError as exc:
+        return Result("lock:pnpm-official-offline", False, str(exc))
+    return Result("lock:pnpm-official-offline", ok, detail)
+
+
+def known_uv_python_roots() -> list[Path]:
+    """Return known uv-managed Python roots; this is bounded path detection."""
+    candidates: list[Path] = []
+    configured = os.environ.get("UV_PYTHON_INSTALL_DIR")
+    if configured:
+        candidates.append(Path(configured))
+    app_data = os.environ.get("APPDATA")
+    if app_data:
+        candidates.append(Path(app_data) / "uv" / "python")
+    local_data = os.environ.get("LOCALAPPDATA")
+    if local_data:
+        candidates.append(Path(local_data) / "uv" / "python")
+    xdg_data = os.environ.get("XDG_DATA_HOME")
+    candidates.append(
+        (Path(xdg_data) if xdg_data else Path.home() / ".local" / "share") / "uv" / "python"
+    )
+    return [candidate.resolve() for candidate in candidates]
+
+
+def under_path(path: Path, root: Path) -> bool:
+    """Return whether a resolved path is inside a resolved root."""
+    try:
+        path.resolve().relative_to(root.resolve())
+    except ValueError:
+        return False
+    return True
+
+
+def parse_pyvenv(path: Path) -> dict[str, str]:
+    """Parse the simple key/value pyvenv.cfg format."""
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            values[key.strip().lower()] = value.strip()
+    return values
+
+
+def check_python_provenance() -> list[Result]:
+    """Detect known uv-managed interpreter origins without claiming absolute attestation."""
+    executable = Path(sys.executable).resolve()
+    prefix = Path(sys.prefix).resolve()
+    base_prefix = Path(sys.base_prefix).resolve()
+    roots = known_uv_python_roots()
+    base_managed = any(under_path(base_prefix, root) for root in roots)
+    executable_managed = any(under_path(executable, root) for root in roots)
+    results = [
+        Result("python:sys-executable", executable.is_file(), str(executable)),
+        Result("python:prefix", prefix.exists(), str(prefix)),
+        Result("python:base-prefix", base_prefix.exists(), str(base_prefix)),
+        Result(
+            "python:known-uv-managed-paths",
+            not base_managed and not executable_managed,
+            "bounded known-path detection; no absolute provenance attestation",
+        ),
+    ]
+    venv = ROOT / ".venv"
+    if not venv.exists():
+        results.append(
+            Result(
+                "venv",
+                False,
+                "missing project environment; run corepack pnpm@11.15.0 run setup",
+            )
+        )
+        return results
+    cfg_path = venv / "pyvenv.cfg"
+    if not cfg_path.is_file():
+        results.append(Result("venv:pyvenv-cfg", False, "missing .venv/pyvenv.cfg"))
+        return results
+    cfg = parse_pyvenv(cfg_path)
+    origin_values = [cfg.get("home", ""), cfg.get("executable", "")]
+    origins = [Path(value).resolve() for value in origin_values if value]
+    origins_managed = any(any(under_path(origin, root) for root in roots) for origin in origins)
+    expected_venv = venv.resolve()
+    results.extend(
+        [
+            Result("venv:active-prefix", prefix == expected_venv, str(prefix)),
+            Result("venv:base-distinct", base_prefix != prefix, str(base_prefix)),
+            Result("venv:pyvenv-cfg", bool(origins), str(cfg_path)),
+            Result(
+                "venv:known-uv-managed-origin",
+                not origins_managed,
+                "bounded known-path detection; pyvenv home/executable outside known uv roots",
+            ),
+        ]
+    )
+    return results
+
+
+def check_audit_dependencies() -> Result:
+    """Require setup-provisioned validator dependencies without installing them."""
+    ok, detail = run_command(
+        [sys.executable, "-c", "import jsonschema, yaml; print('jsonschema+PyYAML available')"]
+    )
+    if not ok:
+        detail = f"{detail}; run corepack pnpm@11.15.0 run setup"
+    return Result("venv:audit-dependencies", ok, detail)
 
 
 def check_makefile() -> list[Result]:
@@ -281,37 +547,37 @@ def check_makefile() -> list[Result]:
     ]
 
 
-def check_venv() -> Result:
-    """When .venv exists, require its interpreter to match Python exactly."""
-    venv = ROOT / ".venv"
-    if not venv.exists():
-        return Result("venv", True, "absent (optional)", blocking=False)
-    executable = venv / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
-    ok, detail = run_version([str(executable), "--version"])
-    return Result("venv", ok and detail == "Python 3.12.10", detail)
-
-
 def collect_results() -> list[Result]:
-    """Run every read-only conformance check and aggregate failures."""
+    """Run every read-only/offline conformance check and aggregate failures."""
+    offline = offline_environment()
     results = [
         check_runtime("python", [sys.executable, "--version"], EXPECTED["python"]),
         check_runtime("node", ["node", "--version"], EXPECTED["node"]),
         check_runtime("uv", ["uv", "--version"], EXPECTED["uv"]),
-        check_functional("corepack", ["corepack", "--version"]),
-        check_runtime("pnpm", ["corepack", "pnpm@11.15.0", "--version"], EXPECTED["pnpm"]),
+        check_functional("corepack", ["corepack", "--version"], environment=offline),
+        check_runtime(
+            "pnpm",
+            ["corepack", "pnpm@11.15.0", "--version"],
+            EXPECTED["pnpm"],
+            environment=offline,
+        ),
     ]
     results.extend(check_files())
     results.extend(check_file_contents())
     try:
         package, pyproject = load_manifests()
-    except (OSError, ValueError, tomllib.TOMLDecodeError) as exc:
+    except (OSError, ValueError, json.JSONDecodeError, tomllib.TOMLDecodeError) as exc:
         return [*results, Result("manifests", False, str(exc))]
     results.extend(check_python_policy(pyproject))
     results.extend(check_node_policy(package))
     results.extend(check_nonempty_execution(package))
     results.extend(check_safe_commands(package))
+    results.extend(check_uv_lock_structure(pyproject))
+    results.append(check_uv_lock_official())
+    results.append(check_pnpm_lock_official())
+    results.extend(check_python_provenance())
+    results.append(check_audit_dependencies())
     results.extend(check_makefile())
-    results.append(check_venv())
     return results
 
 
