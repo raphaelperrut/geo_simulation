@@ -524,6 +524,7 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
             ignore=shutil.ignore_patterns(
                 ".git",
                 ".venv",
+                "node_modules",
                 "__pycache__",
                 "*.pyc",
             ),
@@ -1249,9 +1250,32 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
         )
 
     def test_occurrence_issue_sprint_associations_fail(self) -> None:
+        def select_occurrences(
+            data: list[dict[str, str]],
+            path: str,
+            occurrence_ids: tuple[str, ...],
+        ) -> dict[str, dict[str, str]]:
+            rows = self.file_rows_for(data, path)
+            selected: dict[str, dict[str, str]] = {}
+            for occurrence_id in occurrence_ids:
+                matches = [
+                    row for row in rows if row["occurrence_id"] == occurrence_id
+                ]
+                self.assertEqual(
+                    len(matches),
+                    1,
+                    f"expected one normative {path} row for {occurrence_id}",
+                )
+                selected[occurrence_id] = matches[0]
+            return selected
+
         def unknown_occurrence(data: list[dict[str, str]], _: list[str]) -> None:
-            rows = self.file_rows_for(data, "/CODEOWNERS")
-            rows[0]["occurrence_id"] = "ALIEN@A0.1"
+            selected = select_occurrences(
+                data,
+                "/CODEOWNERS",
+                ("FOUND-0001@A0.1",),
+            )
+            selected["FOUND-0001@A0.1"]["occurrence_id"] = "ALIEN@A0.1"
 
         self.assert_mutation_fails(
             FILE_MATRIX,
@@ -1260,10 +1284,13 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
         )
 
         def swapped_occurrences(data: list[dict[str, str]], _: list[str]) -> None:
-            rows = self.file_rows_for(data, "/CODEOWNERS")
-            rows[0]["occurrence_id"], rows[1]["occurrence_id"] = (
-                rows[1]["occurrence_id"],
-                rows[0]["occurrence_id"],
+            occurrence_ids = ("FOUND-0001@A0.1", "FOUND-0011@A0.1")
+            selected = select_occurrences(data, "/CODEOWNERS", occurrence_ids)
+            first = selected[occurrence_ids[0]]
+            second = selected[occurrence_ids[1]]
+            first["occurrence_id"], second["occurrence_id"] = (
+                second["occurrence_id"],
+                first["occurrence_id"],
             )
 
         self.assert_mutation_fails(
@@ -1273,22 +1300,55 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
         )
 
         def swapped_issues(data: list[dict[str, str]], _: list[str]) -> None:
-            rows = self.file_rows_for(data, "/CODEOWNERS")
-            rows[0]["issue_id"], rows[1]["issue_id"] = (
-                rows[1]["issue_id"],
-                rows[0]["issue_id"],
+            occurrence_ids = ("FOUND-0001@A0.1", "FOUND-0011@A0.1")
+            selected = select_occurrences(data, "/CODEOWNERS", occurrence_ids)
+            first = selected[occurrence_ids[0]]
+            second = selected[occurrence_ids[1]]
+            first["issue_id"], second["issue_id"] = (
+                second["issue_id"],
+                first["issue_id"],
             )
 
         self.assert_mutation_fails(FILE_MATRIX, swapped_issues, "issue mismatch")
 
-        def swapped_sprints(data: list[dict[str, str]], _: list[str]) -> None:
-            rows = self.file_rows_for(data, "/package.json")
-            rows[0]["sprint"], rows[1]["sprint"] = (
-                rows[1]["sprint"],
-                rows[0]["sprint"],
+        expected_occurrences = ("FOUND-0008@A0.1", "GEO-0001@0.1")
+
+        def swap_known_sprints(
+            data: list[dict[str, str]],
+            _: list[str],
+            *,
+            reorder: bool,
+        ) -> None:
+            if reorder:
+                data.reverse()
+            selected = select_occurrences(data, "/package.json", expected_occurrences)
+            first = selected[expected_occurrences[0]]
+            second = selected[expected_occurrences[1]]
+            original = (first["sprint"], second["sprint"])
+            self.assertNotEqual(
+                original[0],
+                original[1],
+                "selected normative occurrences must have distinct sprints",
+            )
+            first["sprint"], second["sprint"] = original[1], original[0]
+            modified = (first["sprint"], second["sprint"])
+            self.assertNotEqual(
+                modified,
+                original,
+                "sprint mutation must modify the payload before validation",
             )
 
-        self.assert_mutation_fails(FILE_MATRIX, swapped_sprints, "sprint mismatch")
+        for reordered in (False, True):
+            with self.subTest(reordered=reordered):
+                self.assert_mutation_fails(
+                    FILE_MATRIX,
+                    lambda data, fieldnames, reordered=reordered: swap_known_sprints(
+                        data,
+                        fieldnames,
+                        reorder=reordered,
+                    ),
+                    "sprint mismatch",
+                )
 
         collision_cases = (
             (
