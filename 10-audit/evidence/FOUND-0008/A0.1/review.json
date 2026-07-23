@@ -5,20 +5,45 @@
   "occurrence_id": "FOUND-0008@A0.1",
   "sprint": "A0.1",
   "status": "IMPLEMENTED_AWAITING_REVIEW",
-  "generated_at": "2026-07-22T11:21:32.8618937-03:00",
+  "generated_at": "2026-07-22T23:42:21.8547301-03:00",
   "source": {
     "baseline": "main@3b49c38e7678195920024656929f0ad9bdbaf0c1",
     "branch": "chore/FOUND-0008-unified-toolchain",
     "document_commit": "074b56df1839f3092cfec4def3babb182e57c0e5",
-    "technical_commit": "b9390e1",
+    "technical_commit": "b9390e1b3c3bed27eee8b87e7423e4b595d9e6bb",
+    "original_evidence_commit": "3d1432556bb78fade8c690ccf981dd70e03c87b4",
     "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
-    "commit_count_expected": 3,
+    "remediation_commits": {
+      "authorization": "020d775178ae83e9c61d2f904b9b0300cb86692c",
+      "tooling": "348d3d3f72bc454eab276665a45dad6d5d377dc2",
+      "audit_tests": "6592662f25c18a9382a63d3dcd5ede6f82116669",
+      "evidence": "NOT_RECORDED_SELF_REFERENTIAL"
+    },
+    "commit_count_expected": 7,
     "push_executed_at_generation": false,
-    "pull_request_at_generation": "NOT_CREATED"
+    "pull_request_at_generation": "#28_OPEN_DRAFT"
   },
+  "review_history": [
+    {
+      "review": "INDEPENDENT_REVIEW",
+      "decision": "CHANGES_REQUESTED",
+      "finding_ids": [
+        "RVW-FOUND-0008-001",
+        "RVW-FOUND-0008-002",
+        "RVW-FOUND-0008-003",
+        "RVW-FOUND-0008-004",
+        "RVW-FOUND-0008-005",
+        "RVW-FOUND-0008-006"
+      ]
+    },
+    {
+      "review": "INDEPENDENT_REREVIEW",
+      "decision": "NOT_EXECUTED"
+    }
+  ],
   "scope": {
-    "authorized_paths": 21,
-    "observed_paths": 21,
+    "authorized_paths": 23,
+    "observed_paths": 23,
     "unexpected_paths": [],
     "primary_context": "N/A",
     "cross_cutting_scope": "PLATFORM_NON_BOUNDED_CONTEXT",
@@ -33,6 +58,126 @@
     "turbo": "UNCHANGED",
     "npmrc": "NOT_CREATED",
     "linux_ci": "DEFERRED_TO_GEO-0004"
+  },
+  "remediation": {
+    "author_status": "PASS_AUTHOR_VALIDATION",
+    "target_state": "IMPLEMENTED_AWAITING_REVIEW",
+    "previous_review": "CHANGES_REQUESTED",
+    "independent_rereview": "NOT_EXECUTED",
+    "owner_review": "NOT_EXECUTED",
+    "pull_request": "#28_OPEN_DRAFT",
+    "findings": [
+      {
+        "id": "RVW-FOUND-0008-001",
+        "severity": "HIGH",
+        "before": "Setup exact sync removed validator-only jsonschema/PyYAML dependencies and required manual recovery.",
+        "correction": "Added exact jsonschema==4.26.0 and PyYAML==6.0.3 audit group to pyproject/uv.lock; setup synchronizes dev+audit locked.",
+        "reproduction": "corepack pnpm@11.15.0 run setup followed by validator A and the full audit suite without pip install",
+        "result": "PASS_AUTHOR_VALIDATION"
+      },
+      {
+        "id": "RVW-FOUND-0008-002",
+        "severity": "HIGH",
+        "before": "Doctor accepted lockfiles by string presence without proving direct manifest/importer metadata coherence.",
+        "correction": "Doctor parses uv lock metadata and runs official uv/pnpm offline locked/frozen checks in disposable copies.",
+        "reproduction": "stale pyproject/package manifests and missing/invalid uv/pnpm locks",
+        "result": "PASS_REJECTED_ALL_NEGATIVES"
+      },
+      {
+        "id": "RVW-FOUND-0008-003",
+        "severity": "HIGH",
+        "before": "Doctor invoked versioned Corepack without disabling network and could materialize pnpm.",
+        "correction": "Every Corepack subprocess started by doctor receives COREPACK_ENABLE_NETWORK=0.",
+        "reproduction": "empty temporary COREPACK_HOME with network disabled",
+        "result": "PASS_NONZERO_NO_PNPM_PAYLOAD_CACHE_FILES_0"
+      },
+      {
+        "id": "RVW-FOUND-0008-004",
+        "severity": "MEDIUM",
+        "before": "Final readiness CLI tests edited and restored the versioned repository projection.",
+        "correction": "Final readiness tests run validators against hard-linked disposable repository copies with detached temporary attestations.",
+        "reproduction": "isolated readiness 5/5 and full suite with node_modules present",
+        "result": "PASS_REAL_PROJECTION_SHA256_UNCHANGED"
+      },
+      {
+        "id": "RVW-FOUND-0008-005",
+        "severity": "MEDIUM",
+        "before": "Non-setup uv run checks could synchronize or create a project environment.",
+        "correction": "All non-setup uv run commands use --no-sync and lifecycle preflight rejects a missing .venv before uv starts.",
+        "reproduction": "public lint in disposable project without .venv",
+        "result": "PASS_NONZERO_SETUP_GUIDANCE_VENV_NOT_CREATED"
+      },
+      {
+        "id": "RVW-FOUND-0008-006",
+        "severity": "MEDIUM",
+        "before": "Sprint mutation selected rows by physical position and could become a no-op after matrix reordering.",
+        "correction": "Mutation selects FOUND-0008@A0.1 and GEO-0001@0.1 explicitly, asserts distinct sprints and actual payload change, and reruns after physical reversal.",
+        "reproduction": "isolated occurrence/sprint mutation test in temporary matrix",
+        "result": "PASS_ORDER_INDEPENDENT"
+      }
+    ],
+    "operational_sequence": [
+      "corepack pnpm@11.15.0 run setup",
+      "corepack pnpm@11.15.0 run format-check",
+      "corepack pnpm@11.15.0 run lint",
+      "corepack pnpm@11.15.0 run typecheck",
+      "corepack pnpm@11.15.0 run doctor",
+      ".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v",
+      ".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check",
+      ".venv/Scripts/python.exe 10-audit/validate_phase_[a-g].py",
+      ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check"
+    ],
+    "execution_constraints": {
+      "manual_pip_install": false,
+      "intermediate_reinstall": false,
+      "manual_projection_restore": false,
+      "node_modules_moved_or_removed": false,
+      "temporary_cases_cleaned": true
+    },
+    "setup": {
+      "command": "corepack pnpm@11.15.0 run setup",
+      "uv": "LOCKED_GROUPS_DEV_AUDIT",
+      "pnpm": "FROZEN_LOCKFILE_11.15.0",
+      "manual_pip_install": false,
+      "python_download": false,
+      "node_modules_moved": false,
+      "audit_dependencies_immediately_available": true
+    },
+    "doctor": {
+      "command": "corepack pnpm@11.15.0 run doctor",
+      "status": "PASS_70_OF_70",
+      "network": "DISABLED_FOR_COREPACK_AND_UV",
+      "sync": false,
+      "repository_writes": false,
+      "lock_policy": "FAIL_CLOSED_OFFICIAL_AND_STRUCTURAL",
+      "python_provenance": "KNOWN_UV_MANAGED_PATHS_REJECTED_NO_ABSOLUTE_ATTESTATION"
+    },
+    "checks": {
+      "format_check": "PASS_NO_SYNC",
+      "lint": "PASS_NO_SYNC",
+      "typecheck": "PASS_NO_SYNC",
+      "missing_venv_preflight": "PASS_FAILED_BEFORE_UV_WITH_SETUP_GUIDANCE",
+      "unit_tests": "PASS_57_OF_57_NODE_MODULES_PRESENT",
+      "readiness_isolated": "PASS_5_OF_5",
+      "readiness_projection_sha256_before": "EC33E1F417B470941D84228018AF7E2A8A618E9B4C8EAB40DC346503B4B19B63",
+      "readiness_projection_sha256_after": "EC33E1F417B470941D84228018AF7E2A8A618E9B4C8EAB40DC346503B4B19B63",
+      "registry_sync": "PASS",
+      "phase_a_to_g": "PASS",
+      "final_readiness": "PASS"
+    },
+    "matrix": {
+      "file_plan_rows": 1879,
+      "found_0008_paths": 23,
+      "collisions": "59_OF_59_RESOLVED",
+      "fcr_042": "SEMANTICALLY_UNCHANGED",
+      "package_json_order": [
+        "FOUND-0001@A0.1",
+        "FOUND-0008@A0.1",
+        "GEO-0001@0.1"
+      ]
+    },
+    "temporary_inputs_removed": true,
+    "linux": "DEFERRED_TO_GEO-0004"
   },
   "environment": {
     "operating_system": "Windows",
@@ -70,7 +215,7 @@
     "uv_lock": {
       "generator": "uv 0.11.29",
       "command": "uv lock --python 3.12.10 --no-python-downloads --no-managed-python",
-      "sync_command": "uv sync --locked --python 3.12.10 --no-python-downloads --no-managed-python",
+      "sync_command": "uv sync --locked --group dev --group audit --python 3.12.10 --no-python-downloads --no-managed-python",
       "status": "PASS"
     },
     "pnpm_lock": {
@@ -93,12 +238,12 @@
       {"id": "lint", "command": "corepack pnpm@11.15.0 run lint", "exit_code": 0, "tools": "Ruff + ESLint"},
       {"id": "format_check", "command": "corepack pnpm@11.15.0 run format-check", "exit_code": 0, "tools": "Ruff Format + Prettier"},
       {"id": "typecheck", "command": "corepack pnpm@11.15.0 run typecheck", "exit_code": 0, "tools": "mypy strict + tsc noEmit"},
-      {"id": "doctor", "command": "corepack pnpm@11.15.0 run doctor", "exit_code": 0, "checks": "53/53"},
-      {"id": "setup", "command": "corepack pnpm@11.15.0 run setup", "exit_code": 0, "mode": "uv locked + pnpm frozen"},
+      {"id": "doctor", "command": "corepack pnpm@11.15.0 run doctor", "exit_code": 0, "checks": "70/70", "mode": "offline read-only no-sync"},
+      {"id": "setup", "command": "corepack pnpm@11.15.0 run setup", "exit_code": 0, "mode": "uv locked dev+audit + pnpm frozen", "manual_pip_install": false},
       {"id": "package_manager_resolution", "command": "corepack pnpm --version", "exit_code": 0, "stdout": "11.15.0"},
       {"id": "unversioned_corepack_lifecycle_proof", "command": "corepack pnpm run lint", "exit_code": 0, "interpretation": "deterministic through hashed packageManager; not used as the implementation default"},
       {"id": "portable_cwd", "command": "corepack pnpm@11.15.0 --dir geo_simulation run doctor", "cwd": "repository parent", "exit_code": 0, "checks": "53/53"},
-      {"id": "unit_tests", "command": ".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v", "exit_code": 0, "checks": "57/57", "duration_seconds": 160.756},
+      {"id": "unit_tests", "command": ".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v", "exit_code": 0, "checks": "57/57", "duration_seconds": 150.225, "node_modules_present": true},
       {"id": "git_diff_check", "command": "git diff --check", "exit_code": 0}
     ],
     "fixtures": {
@@ -149,7 +294,7 @@
     "phase_c": "PASS",
     "phase_d": "PASS",
     "phase_e": "PASS",
-    "phase_f": "PASS_1877_ROWS_59_OF_59_COLLISIONS",
+    "phase_f": "PASS_1879_ROWS_59_OF_59_COLLISIONS",
     "phase_g": "PASS_GO_WITH_CONDITIONS",
     "final_readiness_update": "PASS",
     "final_readiness_check": "PASS",
@@ -167,22 +312,24 @@
     {"path": ".python-version", "sha256_raw": "5b703ca38d3fd391f3e889f7ba893f94b921ff9e7b7e5d8d6622d5f7daca7049", "sha256_lf": "5b703ca38d3fd391f3e889f7ba893f94b921ff9e7b7e5d8d6622d5f7daca7049", "line_endings": "LF"},
     {"path": "Makefile", "sha256_raw": "36d3608dfe76ec1e41868845c15b2a1b4c194c8c88829b2cd1c7976ee30bc061", "sha256_lf": "36d3608dfe76ec1e41868845c15b2a1b4c194c8c88829b2cd1c7976ee30bc061", "line_endings": "LF"},
     {"path": "eslint.config.mjs", "sha256_raw": "5a5b6394a4178951ab6b341eb1740356bcaafe1fe82291f634d6a2fe9c29ae5c", "sha256_lf": "5a5b6394a4178951ab6b341eb1740356bcaafe1fe82291f634d6a2fe9c29ae5c", "line_endings": "LF"},
-    {"path": "package.json", "sha256_raw": "e357eb0ad157926bac50e9143f093fb06f7904d5c7305e2506adeec88d77e942", "sha256_lf": "e357eb0ad157926bac50e9143f093fb06f7904d5c7305e2506adeec88d77e942", "line_endings": "LF"},
+    {"path": "package.json", "sha256_raw": "510de6dadc132137650d657aee134d524cb2c19c8a276dd64e42d802c93ce151", "sha256_lf": "510de6dadc132137650d657aee134d524cb2c19c8a276dd64e42d802c93ce151", "line_endings": "LF"},
     {"path": "pnpm-lock.yaml", "sha256_raw": "1c6710a2edf9f1739bc9747d02800e6970fd005d823d94df9e1683af66840ae5", "sha256_lf": "1c6710a2edf9f1739bc9747d02800e6970fd005d823d94df9e1683af66840ae5", "line_endings": "LF"},
     {"path": "prettier.config.mjs", "sha256_raw": "eceb4796cd8b4749d1f7ccfcc0a02292a4af73c71bd0d71b179575780769af1a", "sha256_lf": "eceb4796cd8b4749d1f7ccfcc0a02292a4af73c71bd0d71b179575780769af1a", "line_endings": "LF"},
-    {"path": "pyproject.toml", "sha256_raw": "84669ba1e7209e40db063e47807bd317217f3217156ba1b75cbb85c2db0fe992", "sha256_lf": "84669ba1e7209e40db063e47807bd317217f3217156ba1b75cbb85c2db0fe992", "line_endings": "LF"},
+    {"path": "pyproject.toml", "sha256_raw": "ca1fdab93b4fc4982d828bc2464b5c2a12e85abea2acc0741b84c3ca08818c88", "sha256_lf": "ca1fdab93b4fc4982d828bc2464b5c2a12e85abea2acc0741b84c3ca08818c88", "line_endings": "LF"},
     {"path": "tsconfig.base.json", "sha256_raw": "cc59677fcfb8d692fb813f71633168fc04361121265d2d1946635e0757359dee", "sha256_lf": "cc59677fcfb8d692fb813f71633168fc04361121265d2d1946635e0757359dee", "line_endings": "LF"},
-    {"path": "uv.lock", "sha256_raw": "9901eba348de2cb01247b49034a40a9c1131d937ae246b70d50c50c3a4a4ba06", "sha256_lf": "9901eba348de2cb01247b49034a40a9c1131d937ae246b70d50c50c3a4a4ba06", "line_endings": "LF"},
-    {"path": "tools/toolchain/doctor.py", "sha256_raw": "b03f156c9586cfbc8c847aadfc236b3bdfd5e147909c8c0ea0da9aa3a25c8c85", "sha256_lf": "b03f156c9586cfbc8c847aadfc236b3bdfd5e147909c8c0ea0da9aa3a25c8c85", "line_endings": "LF"},
+    {"path": "uv.lock", "sha256_raw": "130900cb3536b047625dde4553eb8a44404b28265537ae3af767551c5a5c8556", "sha256_lf": "130900cb3536b047625dde4553eb8a44404b28265537ae3af767551c5a5c8556", "line_endings": "LF"},
+    {"path": "tools/toolchain/doctor.py", "sha256_raw": "b760132ad325b2cd3234a257946501e0d23fe241b30cccc00ff22399b6fdeadb", "sha256_lf": "b760132ad325b2cd3234a257946501e0d23fe241b30cccc00ff22399b6fdeadb", "line_endings": "LF"},
     {"path": "tools/toolchain/fixtures/valid.py", "sha256_raw": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "sha256_lf": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "line_endings": "LF"},
     {"path": "tools/toolchain/fixtures/valid.ts", "sha256_raw": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "sha256_lf": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "line_endings": "LF"},
-    {"path": "08-delivery/issues/FOUND-0008.md", "sha256_raw": "a4d035692f0468dcd77e18a017dd98dc142fa40f9783f2f9bf3dc9cfd7d7f5b6", "sha256_lf": "a4d035692f0468dcd77e18a017dd98dc142fa40f9783f2f9bf3dc9cfd7d7f5b6", "line_endings": "LF"},
-    {"path": "08-delivery/file-plans/FOUND-0008.md", "sha256_raw": "4161830215d1017aab070316f1c8353ffee35bc3fb1456dfbeccc4c3569735cb", "sha256_lf": "4161830215d1017aab070316f1c8353ffee35bc3fb1456dfbeccc4c3569735cb", "line_endings": "LF"},
-    {"path": "08-delivery/test-plans/FOUND-0008.md", "sha256_raw": "316b3dffe631c4dcd386752d02a458a52a0e202f5732c76f40c171d11313cf40", "sha256_lf": "316b3dffe631c4dcd386752d02a458a52a0e202f5732c76f40c171d11313cf40", "line_endings": "LF"},
-    {"path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv", "sha256_raw": "c2e7956d0e26a2311396313772d12b9496528177735de5fe94e65963fa4991df", "sha256_lf": "c2e7956d0e26a2311396313772d12b9496528177735de5fe94e65963fa4991df", "line_endings": "LF"},
+    {"path": "08-delivery/issues/FOUND-0008.md", "sha256_raw": "b3e8aa422511919c624771795dbe484e75ea00e89ca948ac5a593a91a37087e6", "sha256_lf": "b3e8aa422511919c624771795dbe484e75ea00e89ca948ac5a593a91a37087e6", "line_endings": "LF"},
+    {"path": "08-delivery/file-plans/FOUND-0008.md", "sha256_raw": "d7722788e3028fbcac72e3cfec3facbb7f7dbac58fec381c3be7a204d6f33d24", "sha256_lf": "d7722788e3028fbcac72e3cfec3facbb7f7dbac58fec381c3be7a204d6f33d24", "line_endings": "LF"},
+    {"path": "08-delivery/test-plans/FOUND-0008.md", "sha256_raw": "adc81a0369e6ca1ceb1ab941f41c786a5193694e34b70d5d1ee5718864d563db", "sha256_lf": "adc81a0369e6ca1ceb1ab941f41c786a5193694e34b70d5d1ee5718864d563db", "line_endings": "LF"},
+    {"path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv", "sha256_raw": "213aa361d194da3fface4858f6a94fbe1990ad91b66dd3948a78a1125751725b", "sha256_lf": "213aa361d194da3fface4858f6a94fbe1990ad91b66dd3948a78a1125751725b", "line_endings": "LF"},
     {"path": "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv", "sha256_raw": "2cb0f1009bfe0c0d46e89bde5863a623a8e929de57692998223d09fb23c8dce9", "sha256_lf": "2cb0f1009bfe0c0d46e89bde5863a623a8e929de57692998223d09fb23c8dce9", "line_endings": "LF"},
-    {"path": "10-audit/phase-f-validation.json", "sha256_raw": "3637c2ba0cd93ea2c93856ec372b50babd650f5ad9f3774cec87f2ce063cdb88", "sha256_lf": "3637c2ba0cd93ea2c93856ec372b50babd650f5ad9f3774cec87f2ce063cdb88", "line_endings": "LF"},
-    {"path": "10-audit/final-readiness-validation.json", "sha256_raw": "d2da89a0e99bdbcb499a3fc581a1eb12a5603b0e433dea0981ffb852fdea7fbb", "sha256_lf": "d2da89a0e99bdbcb499a3fc581a1eb12a5603b0e433dea0981ffb852fdea7fbb", "line_endings": "LF"}
+    {"path": "10-audit/phase-f-validation.json", "sha256_raw": "f46618af13d4646872f00a748f9394aac8e474c96768ef70bd9cf4036771a9de", "sha256_lf": "f46618af13d4646872f00a748f9394aac8e474c96768ef70bd9cf4036771a9de", "line_endings": "LF"},
+    {"path": "10-audit/final-readiness-validation.json", "sha256_raw": "ec33e1f417b470941d84228018af7e2a8a618e9b4c8eab40dc346503b4b19b63", "sha256_lf": "ec33e1f417b470941d84228018af7e2a8a618e9b4c8eab40dc346503b4b19b63", "line_endings": "LF"},
+    {"path": "10-audit/tests/test_final_readiness_cli.py", "sha256_raw": "098e99f9921a1e95900b056016d598aaf5a37d3b19eb97774185f440d73ff8cd", "sha256_lf": "098e99f9921a1e95900b056016d598aaf5a37d3b19eb97774185f440d73ff8cd", "line_endings": "LF"},
+    {"path": "10-audit/tests/test_phase_f_shared_path_validation.py", "sha256_raw": "6a25ecb65f0fb980b77c9868e48cd0c469701918245d6a0d9704b95ffef09169", "sha256_lf": "6a25ecb65f0fb980b77c9868e48cd0c469701918245d6a0d9704b95ffef09169", "line_endings": "LF"}
   ],
   "self_hash": {
     "path": "10-audit/evidence/FOUND-0008/A0.1/review.json",
@@ -199,10 +346,11 @@
   },
   "reviews": {
     "CODEX_AUTHOR": "EXECUTED",
+    "PREVIOUS_INDEPENDENT_REVIEW": "CHANGES_REQUESTED",
     "CODEX_REVIEW": "NOT_EXECUTED",
     "OWNER_REVIEW": "NOT_EXECUTED",
     "OWNER_DEFERRED_REVIEW": "NOT_EXECUTED",
-    "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED"
+    "HUMAN_INDEPENDENT_REREVIEW": "NOT_EXECUTED"
   },
   "promotions": {
     "FOUND_0008_DONE": "NOT_PROMOTED",
@@ -216,12 +364,12 @@
     "Make is absent on this Windows host; the equivalent versioned Corepack lifecycle commands passed.",
     "Independent Codex review and all Owner reviews remain NOT_EXECUTED; this author evidence cannot close the issue.",
     "The A0 start gate file named in the operating guide is absent; explicit Owner authorization in this continuation and canonical READY_TO_START_A0.1 state were used without adding an out-of-scope gate file.",
-    "Audit dependencies are governed separately by 10-audit/requirements.txt; setup correctly restores .venv to uv.lock, so audit requirements were reinstalled only for the documentary test suite."
+    "Python provenance validation is fail-closed for known uv-managed roots and pyvenv.cfg origins but does not claim an absolute supply-chain attestation for every possible host installation path."
   ],
   "rollback": {
     "procedure": [
       "Create a dedicated rollback branch from the then-current shared branch.",
-      "Revert the evidence commit, technical commit b9390e1, and documentary commit 074b56df in reverse order through a reviewed PR.",
+      "Revert the final evidence commit, remediation commits 6592662, 348d3d3 and 020d775, then the original evidence, technical and documentary commits in reverse order through a reviewed PR.",
       "Restore package.json, pyproject.toml, Makefile, uv.lock, and pnpm-lock.yaml as coherent units.",
       "Remove only the FOUND-0008-exclusive configs, doctor, fixtures, and version files.",
       "Restore only FOUND-0008@A0.1 matrix rows, FCR-042 if changed, and canonical regenerated projections.",

@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `CHANGES_REQUESTED_REMEDIATION_NOT_EXECUTED` — seis findings aguardam implementação e reprodução; nova revisão independente, Owner review e Linux CI permanecem não executados
+- **Status de execução:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW` — seis findings remediados e reproduzidos no Windows; nova revisão independente, Owner review e Linux CI permanecem não executados
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -34,12 +34,22 @@ Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Ser
 
 | Finding | Reprodução planejada | Estado |
 |---|---|---|
-| `RVW-FOUND-0008-001` | setup limpo seguido imediatamente pela suíte e validator A sem instalação adicional | `NOT_EXECUTED` |
-| `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `NOT_EXECUTED` |
-| `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `NOT_EXECUTED` |
-| `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `NOT_EXECUTED` |
-| `RVW-FOUND-0008-005` | checks sem `.venv` e com dependências ausentes falham sem sincronizar ou criar ambiente | `NOT_EXECUTED` |
-| `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `NOT_EXECUTED` |
+| `RVW-FOUND-0008-001` | setup limpo seguido imediatamente pela suíte e validator A sem instalação adicional | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-005` | checks sem `.venv` e com dependências ausentes falham sem sincronizar ou criar ambiente | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `PASS_AUTHOR_VALIDATION` |
+
+## Resultado autoral da remediação
+
+- setup locked/frozen PASS, sem `pip install` manual, download de Python ou movimentação de `node_modules`;
+- `format-check`, `lint`, `typecheck` e doctor PASS; doctor `70/70` em modo offline/read-only;
+- suíte `10-audit` `57/57` PASS com `node_modules` presente;
+- readiness isolado `5/5` PASS; SHA-256 real antes/depois `EC33E1F417B470941D84228018AF7E2A8A618E9B4C8EAB40DC346503B4B19B63`;
+- manifests stale, locks ausentes/inválidos, cache Corepack vazio e preflight sem `.venv` rejeitados em temporários removidos;
+- registry sync, A–G e readiness PASS; Fase F `1.879` linhas, exatamente 23 paths para a ocorrência e `59/59` colisões resolvidas;
+- Linux permanece `DEFERRED_TO_GEO-0004`; nova revisão independente e Owner review permanecem `NOT_EXECUTED`.
 
 ## Ambiente, pins e compatibilidade
 

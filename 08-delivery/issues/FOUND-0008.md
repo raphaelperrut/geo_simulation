@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS` — review independente anterior decidiu `CHANGES_REQUESTED`; remediação autoral em curso, sem promover `DONE`, Owner review, exits, piloto ou produção
+- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — os seis findings do review `CHANGES_REQUESTED` foram remediados e validados pela sessão autora; nova revisão independente e Owner review permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -22,12 +22,12 @@ FOUND-0001
 - **Python:** Python `3.12.10`, uv `0.11.29`, Ruff/Ruff Format `0.15.22` e mypy `2.3.0`.
 - **JavaScript/TypeScript:** Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
 - **Pins:** todas as dependências diretas da toolchain usam versões exatas, sem `latest`, caret ou tilde; `packageManager` inclui o hash canônico do pnpm.
-- **Setup determinístico:** uv executa em modo locked/frozen com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen.
+- **Setup determinístico:** uv sincroniza os grupos pinados `dev` e `audit` em modo locked com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen. Nenhum `pip install` separado integra o fluxo.
 - **Runtimes:** `.python-version` e `.node-version` são normativos. A issue não instala nem substitui Python ou Node e proíbe `uv python install`.
 - **Lockfiles:** `/uv.lock` e `/pnpm-lock.yaml` são gerados somente após o hard gate documental e a comprovação dos runtimes exatos.
-- **Doctor:** `/tools/toolchain/doctor.py` é read-only, portável Windows/Linux, não instala nem corrige o host e agrega falhas em exit code não zero.
+- **Doctor:** `/tools/toolchain/doctor.py` é read-only/offline, portável Windows/Linux, desabilita rede do Corepack e uv, valida manifests contra locks em modo fail-closed, não instala nem corrige o host e agrega falhas em exit code não zero.
 - **Fixtures:** `/tools/toolchain/fixtures/valid.py` e `/tools/toolchain/fixtures/valid.ts` garantem targets reais e não vazios para lint, format e typecheck.
-- **Interfaces públicas:** `corepack pnpm run lint`, `format`, `format-check`, `typecheck`, `doctor` e `setup`, com fachada equivalente no `Makefile`.
+- **Interfaces públicas:** `corepack pnpm@11.15.0 run lint`, `format`, `format-check`, `typecheck`, `doctor` e `setup`, com fachada equivalente no `Makefile`; checks usam preflight de `.venv` e uv `--no-sync`.
 - **Projeções geradas:** `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são regeneradas apenas por seus validators canônicos, nunca editadas manualmente.
 
 ## Fronteiras de ownership
@@ -44,14 +44,16 @@ FOUND-0001
 - **Issue:** `#15`, preservada `OPEN`.
 - **Nova revisão independente:** `NOT_EXECUTED`.
 
-| Finding | Severidade | Estado antes da implementação | Correção requerida |
+| Finding | Severidade original | Correção aplicada | Estado autoral |
 |---|---|---|---|
-| `RVW-FOUND-0008-001` | `HIGH` | `PENDING_IMPLEMENTATION` | tornar o setup autocontido para a suíte e os validadores de `10-audit` |
-| `RVW-FOUND-0008-002` | `HIGH` | `PENDING_IMPLEMENTATION` | validar coerência estrutural entre manifests e locks em modo fail-closed |
-| `RVW-FOUND-0008-003` | `HIGH` | `PENDING_IMPLEMENTATION` | impedir materialização ou acesso de rede do Corepack pelo doctor |
-| `RVW-FOUND-0008-004` | `MEDIUM` | `PENDING_IMPLEMENTATION` | executar testes de readiness somente em cópia temporária |
-| `RVW-FOUND-0008-005` | `MEDIUM` | `PENDING_IMPLEMENTATION` | impedir sync ou criação de `.venv` pelos checks não-setup |
-| `RVW-FOUND-0008-006` | `MEDIUM` | `PENDING_IMPLEMENTATION` | tornar a mutação da matriz independente da ordem física das linhas |
+| `RVW-FOUND-0008-001` | `HIGH` | grupo uv `audit` pinado e setup locked autocontido para suíte/validators | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-002` | `HIGH` | checks estruturais e oficiais offline rejeitam manifests/locks stale, ausentes ou inválidos | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-003` | `HIGH` | `COREPACK_ENABLE_NETWORK=0`; cache vazio falha sem materializar pnpm | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-004` | `MEDIUM` | testes de readiness executam em cópias temporárias e preservam SHA-256 real | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-005` | `MEDIUM` | preflight falha antes do uv sem `.venv`; checks usam `--no-sync` | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-006` | `MEDIUM` | mutação seleciona ocorrências explícitas e passa após reordenação física | `PASS_AUTHOR_VALIDATION` |
+
+Validação final autoral: setup sem instalação intermediária, comandos públicos PASS, doctor `70/70`, suíte `57/57`, registry sync PASS, Fases A–G PASS, Fase F com `1.879` linhas e `59/59` colisões resolvidas e readiness PASS. A linha `/package.json` foi restaurada à ordem natural `FOUND-0001` → `FOUND-0008` → `GEO-0001`; `FCR-042` permanece semanticamente inalterado.
 
 ### Expansão de escopo autorizada
 
@@ -132,7 +134,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** remediação documental autorizada; o inventário final contém exatamente 23 paths, incluindo os dois testes de auditoria autorizados pelo Owner. As seis correções técnicas permanecem pendentes neste gate documental.
+- **Estado:** remediação implementada e validada pela sessão autora; o inventário final contém exatamente 23 paths, incluindo os dois testes de auditoria autorizados pelo Owner. Nova revisão independente permanece `NOT_EXECUTED`.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -149,7 +151,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `CHANGES_REQUESTED_REMEDIATION_NOT_EXECUTED`; o review anterior permanece registrado e nenhum finding é representado como corrigido neste gate documental.
+- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; os seis findings possuem correção e reprodução autoral, sem representar a nova revisão independente ou Owner review como executados.
 
 ### Artefatos
 
@@ -170,7 +172,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental anterior:** `PASS_DOCUMENTAL_REVALIDATED`.
 - **Review independente anterior:** `CHANGES_REQUESTED`.
-- **Implementação:** `IN_PROGRESS`.
+- **Implementação:** `IMPLEMENTED_AWAITING_REVIEW`.
 - **Nova revisão independente:** `NOT_EXECUTED`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.

@@ -2,7 +2,7 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `IN_PROGRESS` — remediação autorizada após `CHANGES_REQUESTED`
+- **Status:** `IMPLEMENTED_AWAITING_REVIEW` — remediação autoral concluída após `CHANGES_REQUESTED`; nova revisão independente pendente
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -49,8 +49,10 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 - Os dois testes de auditoria adicionais foram autorizados pelo Owner para corrigir `RVW-FOUND-0008-004` e `RVW-FOUND-0008-006`. `CODEOWNERS` aplica o owner padrão, o histórico confirma finalidade de QA/Platform, não existe ocorrência anterior desses paths na matriz F, não há colisão aberta e nenhuma outra issue os bloqueia.
 - A expansão cria uma única ocorrência para cada novo path; portanto não altera o collision register nem `FCR-042`.
 - Pins: Python `3.12.10`, uv `0.11.29`, Ruff `0.15.22`, mypy `2.3.0`, Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
-- Setup Python é locked e fail-closed contra downloads/managed Python; setup Node usa Corepack e frozen lock. A issue não instala Python ou Node.
-- O doctor é read-only; as duas fixtures válidas impedem comandos vazios; fixtures inválidas só existem em diretório temporário durante testes negativos.
+- Setup Python é locked, inclui explicitamente os grupos pinados `dev` e `audit` e é fail-closed contra downloads/managed Python; setup Node usa Corepack e frozen lock. A issue não instala Python ou Node e não exige `pip install` separado.
+- O doctor é read-only/offline, valida coerência manifest-lock por checks estruturais e oficiais, bloqueia rede do Corepack e não sincroniza; as duas fixtures válidas impedem comandos vazios e fixtures inválidas só existem em temporários.
+- Checks não-setup usam uv `--no-sync` e preflight portável que orienta executar setup antes que o uv possa criar `.venv`.
+- Os dois testes de auditoria operam em cópias temporárias; a projeção real de readiness permaneceu byte a byte inalterada e a mutação de `/package.json` é independente da ordem física.
 - `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são projeções geradas exclusivamente pelos validators canônicos.
 - `/package.json`, `/pyproject.toml` e `/Makefile` preservam a materialização histórica da FOUND-0001; a FOUND-0008 não se torna segundo materializer nessas linhas compartilhadas.
 - FOUND-0009 mantém ownership dos testes por camada/package; CI Linux permanece `DEFERRED_TO_GEO-0004`.
