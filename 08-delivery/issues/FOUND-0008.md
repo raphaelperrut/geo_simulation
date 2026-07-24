@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — os seis findings do review `CHANGES_REQUESTED` foram remediados e validados pela sessão autora; nova revisão independente e Owner review permanecem pendentes
+- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — a primeira rerevisão independente retornou novamente `CHANGES_REQUESTED`; a segunda remediação autora está autorizada, sem promover a issue para `DONE`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -22,42 +22,49 @@ FOUND-0001
 - **Python:** Python `3.12.10`, uv `0.11.29`, Ruff/Ruff Format `0.15.22` e mypy `2.3.0`.
 - **JavaScript/TypeScript:** Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
 - **Pins:** todas as dependências diretas da toolchain usam versões exatas, sem `latest`, caret ou tilde; `packageManager` inclui o hash canônico do pnpm.
-- **Setup determinístico:** uv sincroniza os grupos pinados `dev` e `audit` em modo locked com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen. Nenhum `pip install` separado integra o fluxo.
+- **Setup determinístico:** uv sincroniza os grupos pinados `dev` e `audit` em modo locked com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen. O bootstrap canônico usa exclusivamente `corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup`; nenhum `pip install` separado integra o fluxo.
 - **Runtimes:** `.python-version` e `.node-version` são normativos. A issue não instala nem substitui Python ou Node e proíbe `uv python install`.
 - **Lockfiles:** `/uv.lock` e `/pnpm-lock.yaml` são gerados somente após o hard gate documental e a comprovação dos runtimes exatos.
 - **Doctor:** `/tools/toolchain/doctor.py` é read-only/offline, portável Windows/Linux, desabilita rede do Corepack e uv, valida manifests contra locks em modo fail-closed, não instala nem corrige o host e agrega falhas em exit code não zero.
 - **Fixtures:** `/tools/toolchain/fixtures/valid.py` e `/tools/toolchain/fixtures/valid.ts` garantem targets reais e não vazios para lint, format e typecheck.
-- **Interfaces públicas:** `corepack pnpm@11.15.0 run lint`, `format`, `format-check`, `typecheck`, `doctor` e `setup`, com fachada equivalente no `Makefile`; checks usam preflight de `.venv` e uv `--no-sync`.
+- **Interfaces públicas:** `corepack pnpm@11.15.0 run lint`, `format`, `format-check`, `typecheck` e `doctor`, com fachada equivalente no `Makefile`; checks usam `verifyDepsBeforeRun: error`, preflight de `.venv` e uv `--no-sync`. Somente o setup recebe o override explícito de bootstrap.
 - **Projeções geradas:** `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são regeneradas apenas por seus validators canônicos, nunca editadas manualmente.
 
 ## Fronteiras de ownership
 
 - `FOUND-0009` continua owner exclusivo de unit, contract, integration e E2E por camada/package; esta issue testa somente a própria toolchain e suas fixtures de conformidade.
 - `GEO-0004` continua owner exclusivo da materialização de CI; a execução Linux desta toolchain é `DEFERRED_TO_GEO-0004`.
-- Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc`, `pnpm-workspace.yaml` ou `turbo.json` integra esta entrega.
+- Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc` ou `turbo.json` integra esta entrega. `/pnpm-workspace.yaml` entra exclusivamente para configurar `verifyDepsBeforeRun: error`, preservando os roots materializados por FOUND-0001 e a evolução futura de GEO-0001.
 - API, banco, frontend, Geo e IA permanecem `N/A`; `PLATFORM` é escopo transversal, não Bounded Context.
 
-## Remediação do review independente
+## Histórico de review e segunda remediação
 
-- **Decisão anterior:** `CHANGES_REQUESTED`.
+- **Primeiro review independente:** `CHANGES_REQUESTED`.
+- **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
 - **PR:** `#28`, preservada `OPEN` e `DRAFT`.
 - **Issue:** `#15`, preservada `OPEN`.
-- **Nova revisão independente:** `NOT_EXECUTED`.
+- **Próxima revisão independente:** `NOT_EXECUTED`.
 
-| Finding | Severidade original | Correção aplicada | Estado autoral |
+| Finding | Severidade original | Resultado da rerevisão / ação autorizada | Estado |
 |---|---|---|---|
-| `RVW-FOUND-0008-001` | `HIGH` | grupo uv `audit` pinado e setup locked autocontido para suíte/validators | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-002` | `HIGH` | checks estruturais e oficiais offline rejeitam manifests/locks stale, ausentes ou inválidos | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-003` | `HIGH` | `COREPACK_ENABLE_NETWORK=0`; cache vazio falha sem materializar pnpm | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-004` | `MEDIUM` | testes de readiness executam em cópias temporárias e preservam SHA-256 real | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-005` | `MEDIUM` | preflight falha antes do uv sem `.venv`; checks usam `--no-sync` | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-006` | `MEDIUM` | mutação seleciona ocorrências explícitas e passa após reordenação física | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-001` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-002` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-003` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-004` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-005` | `MEDIUM` | o preflight de `.venv` funciona, mas pnpm ainda instala `node_modules` antes do lifecycle | `PARTIALLY_REMEDIATED` |
+| `RVW-FOUND-0008-006` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RRV-FOUND-0008-001` | `MEDIUM` | adicionar guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `PENDING_IMPLEMENTATION` |
+| `RRV-FOUND-0008-002` | `LOW` | substituir contagens stale do doctor pela contagem factual final e preservar o histórico | `PENDING_EVIDENCE_REFRESH` |
 
-Validação final autoral: setup sem instalação intermediária, comandos públicos PASS, doctor `70/70`, suíte `57/57`, registry sync PASS, Fases A–G PASS, Fase F com `1.879` linhas e `59/59` colisões resolvidas e readiness PASS. A linha `/package.json` foi restaurada à ordem natural `FOUND-0001` → `FOUND-0008` → `GEO-0001`; `FCR-042` permanece semanticamente inalterado.
+Os resultados da remediação anterior permanecem históricos. A rerevisão reproduziu que, sem `node_modules` e `.venv`, pnpm 11 materializa dependências antes de executar `prelint`; portanto `RRV-FOUND-0008-001` permanece bloqueante até implementação e reprodução.
 
 ### Expansão de escopo autorizada
 
 O Owner autorizou incluir `/10-audit/tests/test_final_readiness_cli.py` e `/10-audit/tests/test_phase_f_shared_path_validation.py`. A pesquisa na matriz F, collision register, file plans, issues, `CODEOWNERS`, histórico Git e referências confirmou owner aplicável `QA/Platform`, inexistência de ocorrência anterior para esses paths, nenhuma colisão aberta e nenhum bloqueio por outra issue. Os testes foram introduzidos com os respectivos validators de auditoria e a correção pertence à FOUND-0008 porque reproduz diretamente os findings `004` e `006`. O inventário normativo passa de 21 para exatamente 23 paths; `FCR-042` não muda.
+
+### Autorização controlada do 24º path
+
+O Owner autorizou condicionalmente `/pnpm-workspace.yaml`. A pesquisa integral confirmou: FOUND-0001 é o materializer histórico; `CODEOWNERS` atribui o path a `@raphaelperrut`; FOUND-0008 depende normativamente de FOUND-0001 e pode acrescentar somente o guard de execução implícita; GEO-0001 preserva a evolução futura dos roots no sprint 0.1. O FCR-048 passa a serializar `FOUND-0001@A0.1` → `FOUND-0008@A0.1` → `GEO-0001@0.1`. Não há colisão incompatível, `.npmrc` continua proibido e nenhum segundo path novo foi autorizado. O inventário máximo passa a exatamente 24 paths.
 
 ## Condição de encerramento e evidência
 
@@ -134,7 +141,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** remediação implementada e validada pela sessão autora; o inventário final contém exatamente 23 paths, incluindo os dois testes de auditoria autorizados pelo Owner. Nova revisão independente permanece `NOT_EXECUTED`.
+- **Estado:** segunda remediação autorizada após nova decisão `CHANGES_REQUESTED`; o inventário passa a exatamente 24 paths com `/pnpm-workspace.yaml`. O finding bloqueante permanece pendente até implementação e reprodução; próxima revisão independente permanece `NOT_EXECUTED`.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -151,7 +158,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; os seis findings possuem correção e reprodução autoral, sem representar a nova revisão independente ou Owner review como executados.
+- **Estado:** `NOT_EXECUTED` para a segunda remediação; cinco findings anteriores permanecem `REMEDIATED`, `RVW-FOUND-0008-005` está `PARTIALLY_REMEDIATED` e os dois findings da rerevisão aguardam implementação/evidência.
 
 ### Artefatos
 
@@ -171,9 +178,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental anterior:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Review independente anterior:** `CHANGES_REQUESTED`.
+- **Primeiro review independente:** `CHANGES_REQUESTED`.
+- **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
 - **Implementação:** `IMPLEMENTED_AWAITING_REVIEW`.
-- **Nova revisão independente:** `NOT_EXECUTED`.
+- **Próxima revisão independente:** `NOT_EXECUTED`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

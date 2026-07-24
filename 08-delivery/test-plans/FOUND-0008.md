@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW` — seis findings remediados e reproduzidos no Windows; nova revisão independente, Owner review e Linux CI permanecem não executados
+- **Status de execução:** `NOT_EXECUTED` — a primeira rerevisão retornou `CHANGES_REQUESTED`; a segunda remediação foi autorizada, mas os novos resultados ainda não foram produzidos
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -11,7 +11,7 @@
 - `corepack pnpm@11.15.0 run format-check` / `make format-check` — Ruff Format e Prettier em modo check, com uv `--no-sync`.
 - `corepack pnpm@11.15.0 run typecheck` / `make typecheck` — mypy strict seguido de TypeScript `noEmit`, com uv `--no-sync`.
 - `corepack pnpm@11.15.0 run doctor` / `make doctor` — diagnóstico read-only/offline do host, manifests, locks, configs e targets, sem materializar Corepack ou `.venv`.
-- `corepack pnpm@11.15.0 run setup` / `make setup` — único comando autorizado a sincronizar; uv locked inclui grupos pinados de desenvolvimento e auditoria, sem download/managed Python, e pnpm frozen via Corepack.
+- `corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup` / `make setup` — bootstrap canônico e único comando autorizado a sincronizar; uv locked inclui grupos pinados de desenvolvimento e auditoria, sem download/managed Python, e pnpm frozen via Corepack.
 - `make test` permanece fora do escopo e sob ownership da FOUND-0009.
 
 ## Matriz de verificação técnica planejada
@@ -24,24 +24,26 @@
 - scripts públicos, lifecycle `pre*`, targets Make quando disponível, contagem mínima de targets, proteção contra execução vazia e `git diff --check`;
 - fixtures `valid.py` e `valid.ts` processadas por todas as ferramentas aplicáveis;
 - setup seguido imediatamente pela suíte e pelos validadores A–G, sem `pip install`, reinstalação intermediária ou movimentação de `node_modules`;
-- Fases A–G, readiness e inspeção do diff restrito aos 23 paths.
+- Fases A–G, readiness e inspeção do diff restrito aos 24 paths.
 
 ### Testes negativos
 
-Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Serão exercitados: erro Ruff, divergência Ruff Format, erro mypy, violação ESLint, divergência Prettier, erro tsc, versão/fixture divergente no doctor, comando vazio, Python gerenciado ou incorreto, locks uv e pnpm stale/ausentes/inválidos, Corepack com cache vazio e rede desabilitada, check sem `.venv`, falha/interrupção de readiness sem tocar a projeção real, reordenação das linhas `/package.json`, ordem dos lifecycles `prelint`, `preformat`, `preformat-check`, `pretypecheck` e `presetup`, CRLF/LF, cwd e paths portáveis. Casos por stdin registram bytes UTF-8, line ending, SHA-256, comando, cwd, exit code, stdout e stderr.
+Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Serão exercitados: erro Ruff, divergência Ruff Format, erro mypy, violação ESLint, divergência Prettier, erro tsc, versão/fixture divergente no doctor, comando vazio, Python gerenciado ou incorreto, locks uv e pnpm stale/ausentes/inválidos, Corepack com cache vazio e rede desabilitada, check sem `.venv`, falha/interrupção de readiness sem tocar a projeção real, reordenação das linhas `/package.json`, ordem dos lifecycles `prelint`, `preformat`, `preformat-check`, `pretypecheck` e `presetup`, CRLF/LF, cwd e paths portáveis. A segunda remediação acrescenta: ausência simultânea de `node_modules`/`.venv`, `node_modules` stale, `node_modules` válido sem `.venv`, bootstrap limpo e rejeição pelo doctor de workspace config ausente, divergente (`install`/`false`) ou YAML inválido. Casos por stdin registram bytes UTF-8, line ending, SHA-256, comando, cwd, exit code, stdout e stderr.
 
 ## Cobertura da remediação solicitada
 
 | Finding | Reprodução planejada | Estado |
 |---|---|---|
-| `RVW-FOUND-0008-001` | setup limpo seguido imediatamente pela suíte e validator A sem instalação adicional | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-005` | checks sem `.venv` e com dependências ausentes falham sem sincronizar ou criar ambiente | `PASS_AUTHOR_VALIDATION` |
-| `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `PASS_AUTHOR_VALIDATION` |
+| `RVW-FOUND-0008-001` | setup limpo seguido imediatamente pela suíte e validator A sem instalação adicional | `REMEDIATED` |
+| `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `REMEDIATED` |
+| `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `REMEDIATED` |
+| `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `REMEDIATED` |
+| `RVW-FOUND-0008-005` | repetir check sem ambos os ambientes e comprovar que pnpm não materializa `node_modules` antes do preflight | `PARTIALLY_REMEDIATED` |
+| `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `REMEDIATED` |
+| `RRV-FOUND-0008-001` | guard `verifyDepsBeforeRun: error`, preflight em duas camadas, bootstrap exclusivo e negativos em temporários | `NOT_EXECUTED` |
+| `RRV-FOUND-0008-002` | auditar e substituir todas as contagens stale pela contagem factual final do doctor | `NOT_EXECUTED` |
 
-## Resultado autoral da remediação
+## Resultado histórico da primeira remediação
 
 - setup locked/frozen PASS, sem `pip install` manual, download de Python ou movimentação de `node_modules`;
 - `format-check`, `lint`, `typecheck` e doctor PASS; doctor `70/70` em modo offline/read-only;
@@ -50,6 +52,8 @@ Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Ser
 - manifests stale, locks ausentes/inválidos, cache Corepack vazio e preflight sem `.venv` rejeitados em temporários removidos;
 - registry sync, A–G e readiness PASS; Fase F `1.879` linhas, exatamente 23 paths para a ocorrência e `59/59` colisões resolvidas;
 - Linux permanece `DEFERRED_TO_GEO-0004`; nova revisão independente e Owner review permanecem `NOT_EXECUTED`.
+
+Esses resultados não encerram a segunda remediação. A rerevisão demonstrou que o negativo anterior sem `.venv` permitia ao pnpm criar `node_modules` antes do lifecycle; o novo teste fail-closed deve provar ausência de qualquer instalação implícita.
 
 ## Ambiente, pins e compatibilidade
 
