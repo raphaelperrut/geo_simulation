@@ -2,7 +2,7 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `IMPLEMENTED_AWAITING_REVIEW` — primeira rerevisão retornou `CHANGES_REQUESTED`; segunda remediação autorizada sem promoção para `DONE`
+- **Status:** `IMPLEMENTED_AWAITING_REVIEW` — segunda remediação autora concluída após nova decisão `CHANGES_REQUESTED`; terceira revisão independente pendente
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -54,6 +54,8 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 - Setup Python é locked, inclui explicitamente os grupos pinados `dev` e `audit` e é fail-closed contra downloads/managed Python; setup Node usa Corepack e frozen lock. O bootstrap canônico exclusivo é `corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup`; checks nunca recebem esse override. A issue não instala Python ou Node e não exige `pip install` separado.
 - O doctor é read-only/offline, valida coerência manifest-lock por checks estruturais e oficiais, bloqueia rede do Corepack e não sincroniza; as duas fixtures válidas impedem comandos vazios e fixtures inválidas só existem em temporários.
 - Checks não-setup devem falhar no pnpm antes do lifecycle quando `node_modules` estiver ausente/stale; com `node_modules` válido, usam o preflight portável de `.venv` e uv `--no-sync`.
+- O doctor valida estruturalmente o YAML, o valor exato do guard, ausência de `.npmrc`/config conflitante, bootstrap exclusivo no `Makefile`, locks e lifecycles; resultado autoral final `81/81`.
+- A instalação frozen com pnpm `11.15.0` confirmou que `/pnpm-lock.yaml` permanece byte a byte inalterado; o guard não muda importer, resolução ou hash do `packageManager`.
 - Os dois testes de auditoria operam em cópias temporárias; a projeção real de readiness permaneceu byte a byte inalterada e a mutação de `/package.json` é independente da ordem física.
 - `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são projeções geradas exclusivamente pelos validators canônicos.
 - `/package.json`, `/pyproject.toml`, `/pnpm-workspace.yaml` e `/Makefile` preservam a materialização histórica da FOUND-0001; a FOUND-0008 apenas os evolui após a dependência normativa.

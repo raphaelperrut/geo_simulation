@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0008
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
-- **Status de execução:** `NOT_EXECUTED` — a primeira rerevisão retornou `CHANGES_REQUESTED`; a segunda remediação foi autorizada, mas os novos resultados ainda não foram produzidos
+- **Status de execução:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW` — segunda remediação reproduzida no Windows após nova decisão `CHANGES_REQUESTED`; terceira revisão independente, Owner review e Linux CI permanecem não executados
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -38,22 +38,33 @@ Todos usam diretório/cópia temporária ou stdin e são removidos ao final. Ser
 | `RVW-FOUND-0008-002` | manifests stale, locks ausentes, inválidos, com pin e metadata/importer divergentes | `REMEDIATED` |
 | `RVW-FOUND-0008-003` | cache Corepack temporário vazio, rede desabilitada e confirmação de ausência de download | `REMEDIATED` |
 | `RVW-FOUND-0008-004` | readiness isolado e suíte completa em cópia temporária, projeção real byte a byte inalterada | `REMEDIATED` |
-| `RVW-FOUND-0008-005` | repetir check sem ambos os ambientes e comprovar que pnpm não materializa `node_modules` antes do preflight | `PARTIALLY_REMEDIATED` |
+| `RVW-FOUND-0008-005` | check sem ambos os ambientes falha no guard do pnpm sem materializar `node_modules`; preflight de `.venv` preservado | `REMEDIATED` |
 | `RVW-FOUND-0008-006` | mutação por ocorrências semânticas explícitas continua efetiva após reordenação física | `REMEDIATED` |
-| `RRV-FOUND-0008-001` | guard `verifyDepsBeforeRun: error`, preflight em duas camadas, bootstrap exclusivo e negativos em temporários | `NOT_EXECUTED` |
-| `RRV-FOUND-0008-002` | auditar e substituir todas as contagens stale pela contagem factual final do doctor | `NOT_EXECUTED` |
+| `RRV-FOUND-0008-001` | guard `verifyDepsBeforeRun: error`, preflight em duas camadas, bootstrap exclusivo e negativos em temporários | `PASS_AUTHOR_VALIDATION` |
+| `RRV-FOUND-0008-002` | auditar e substituir todas as contagens stale pela contagem factual final do doctor | `PASS_AUTHOR_VALIDATION_81_OF_81` |
 
 ## Resultado histórico da primeira remediação
 
 - setup locked/frozen PASS, sem `pip install` manual, download de Python ou movimentação de `node_modules`;
-- `format-check`, `lint`, `typecheck` e doctor PASS; doctor `70/70` em modo offline/read-only;
+- `format-check`, `lint`, `typecheck` e doctor PASS; o doctor ampliado foi revalidado nesta segunda remediação como `81/81` em modo offline/read-only;
 - suíte `10-audit` `57/57` PASS com `node_modules` presente;
 - readiness isolado `5/5` PASS; SHA-256 real antes/depois `EC33E1F417B470941D84228018AF7E2A8A618E9B4C8EAB40DC346503B4B19B63`;
 - manifests stale, locks ausentes/inválidos, cache Corepack vazio e preflight sem `.venv` rejeitados em temporários removidos;
 - registry sync, A–G e readiness PASS; Fase F `1.879` linhas, exatamente 23 paths para a ocorrência e `59/59` colisões resolvidas;
 - Linux permanece `DEFERRED_TO_GEO-0004`; nova revisão independente e Owner review permanecem `NOT_EXECUTED`.
 
-Esses resultados não encerram a segunda remediação. A rerevisão demonstrou que o negativo anterior sem `.venv` permitia ao pnpm criar `node_modules` antes do lifecycle; o novo teste fail-closed deve provar ausência de qualquer instalação implícita.
+Esses resultados não encerravam a segunda remediação: a rerevisão demonstrou que o negativo anterior sem `.venv` permitia ao pnpm criar `node_modules` antes do lifecycle. O resultado atual abaixo substitui esse falso PASS sem apagar o histórico.
+
+## Resultado autoral da segunda remediação
+
+- bootstrap canônico limpo PASS; `.venv` e `node_modules` foram criados somente pelo setup, sem `pip install`, download de Python ou alteração dos locks;
+- `format-check`, `lint`, `typecheck` e doctor PASS; doctor `81/81`, offline/read-only e sem sync;
+- ausência total de ambientes, estado Node stale e `node_modules` válido sem `.venv` foram rejeitados sem instalação implícita;
+- workspace config ausente, `install`, `false` e YAML inválido foram rejeitados pelo doctor (`4/4`);
+- suíte `10-audit` `57/57` PASS final em `298.675s`, com `node_modules` presente;
+- registry sync, A–G e readiness PASS; Fase F `1.880` linhas, exatamente 24 paths e `59/59` colisões resolvidas;
+- SHA-256 da projeção readiness antes/depois `60592038D252E4A9377980966541661FBA212EDF1BD244BDD9D96FD55669AA15`;
+- Linux permanece `DEFERRED_TO_GEO-0004`; terceira revisão independente e Owner review permanecem `NOT_EXECUTED`.
 
 ## Ambiente, pins e compatibilidade
 

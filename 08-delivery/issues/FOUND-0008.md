@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — a primeira rerevisão independente retornou novamente `CHANGES_REQUESTED`; a segunda remediação autora está autorizada, sem promover a issue para `DONE`
+- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — a segunda remediação foi implementada e validada pela sessão autora após nova decisão `CHANGES_REQUESTED`; terceira revisão independente e Owner review permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -51,12 +51,12 @@ FOUND-0001
 | `RVW-FOUND-0008-002` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
 | `RVW-FOUND-0008-003` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
 | `RVW-FOUND-0008-004` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
-| `RVW-FOUND-0008-005` | `MEDIUM` | o preflight de `.venv` funciona, mas pnpm ainda instala `node_modules` antes do lifecycle | `PARTIALLY_REMEDIATED` |
+| `RVW-FOUND-0008-005` | `MEDIUM` | o guard do pnpm agora falha antes do lifecycle e o preflight de `.venv` continua fail-closed | `REMEDIATED` |
 | `RVW-FOUND-0008-006` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
-| `RRV-FOUND-0008-001` | `MEDIUM` | adicionar guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `PENDING_IMPLEMENTATION` |
-| `RRV-FOUND-0008-002` | `LOW` | substituir contagens stale do doctor pela contagem factual final e preservar o histórico | `PENDING_EVIDENCE_REFRESH` |
+| `RRV-FOUND-0008-001` | `MEDIUM` | guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `PASS_AUTHOR_VALIDATION` |
+| `RRV-FOUND-0008-002` | `LOW` | contagens stale removidas; doctor atual registrado como `81/81` em todas as entradas correntes | `PASS_AUTHOR_VALIDATION` |
 
-Os resultados da remediação anterior permanecem históricos. A rerevisão reproduziu que, sem `node_modules` e `.venv`, pnpm 11 materializa dependências antes de executar `prelint`; portanto `RRV-FOUND-0008-001` permanece bloqueante até implementação e reprodução.
+Os resultados da remediação anterior permanecem históricos. A segunda remediação demonstrou que, sem `node_modules` e `.venv`, pnpm falha com `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN` antes do lifecycle e não cria ambientes; com `node_modules` válido e `.venv` ausente, o preflight orienta o bootstrap e não chama uv.
 
 ### Expansão de escopo autorizada
 
@@ -141,7 +141,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** segunda remediação autorizada após nova decisão `CHANGES_REQUESTED`; o inventário passa a exatamente 24 paths com `/pnpm-workspace.yaml`. O finding bloqueante permanece pendente até implementação e reprodução; próxima revisão independente permanece `NOT_EXECUTED`.
+- **Estado:** segunda remediação implementada e validada pela sessão autora; o inventário final contém exatamente 24 paths com `/pnpm-workspace.yaml`. Próxima revisão independente permanece `NOT_EXECUTED`.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -158,7 +158,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED` para a segunda remediação; cinco findings anteriores permanecem `REMEDIATED`, `RVW-FOUND-0008-005` está `PARTIALLY_REMEDIATED` e os dois findings da rerevisão aguardam implementação/evidência.
+- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; os cinco findings anteriormente remediados permanecem fechados, `RVW-FOUND-0008-005` foi concluído e os dois findings da rerevisão possuem reprodução autoral, sem representar nova revisão independente ou Owner review.
 
 ### Artefatos
 
