@@ -4,8 +4,8 @@
   "github_issue": 15,
   "occurrence_id": "FOUND-0008@A0.1",
   "sprint": "A0.1",
-  "status": "IMPLEMENTED_AWAITING_REVIEW",
-  "generated_at": "2026-07-24T00:30:12.9231055-03:00",
+  "status": "APPROVED_FOR_MERGE",
+  "generated_at": "2026-07-24T20:02:21Z",
   "source": {
     "baseline": "main@3b49c38e7678195920024656929f0ad9bdbaf0c1",
     "branch": "chore/FOUND-0008-unified-toolchain",
@@ -22,11 +22,12 @@
     "second_remediation_commits": {
       "authorization": "c1e85bbb42a8e38744d79df84f4d5d6d3ab787d7",
       "tooling": "3e105b18725456c13f39f4f69acac610bba2a938",
-      "evidence": "NOT_RECORDED_SELF_REFERENTIAL"
+      "evidence": "59110ccc8b9401e9034a53e1c43e845590c0ea33"
     },
-    "commit_count_expected": 10,
-    "push_executed_at_generation": false,
-    "second_remediation_push_executed": false,
+    "owner_approval_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+    "commit_count_expected": 11,
+    "push_executed_at_generation": true,
+    "second_remediation_push_executed": true,
     "pull_request_at_generation": "#28_OPEN_DRAFT"
   },
   "review_history": [
@@ -60,7 +61,17 @@
     },
     {
       "review": "THIRD_INDEPENDENT_REVIEW",
-      "decision": "NOT_EXECUTED"
+      "decision": "APPROVED_FOR_OWNER_REVIEW",
+      "prior_finding_results": {
+        "RRV-FOUND-0008-001": "REMEDIATED",
+        "RRV-FOUND-0008-002": "REMEDIATED"
+      },
+      "new_findings": []
+    },
+    {
+      "review": "OWNER_REVIEW",
+      "decision": "APPROVED_WITH_DEFERRED_RISKS",
+      "target_state": "APPROVED_FOR_MERGE"
     }
   ],
   "scope": {
@@ -83,11 +94,11 @@
   },
   "remediation": {
     "author_status": "PASS_AUTHOR_VALIDATION",
-    "target_state": "IMPLEMENTED_AWAITING_REVIEW",
+    "target_state": "APPROVED_FOR_MERGE",
     "previous_review": "CHANGES_REQUESTED",
     "independent_rereview": "CHANGES_REQUESTED",
-    "third_independent_review": "NOT_EXECUTED",
-    "owner_review": "NOT_EXECUTED",
+    "third_independent_review": "APPROVED_FOR_OWNER_REVIEW",
+    "owner_review": "APPROVED_WITH_DEFERRED_RISKS",
     "pull_request": "#28_OPEN_DRAFT",
     "findings": [
       {
@@ -207,9 +218,9 @@
   "second_remediation": {
     "author_status": "PASS_AUTHOR_VALIDATION",
     "decision_received": "CHANGES_REQUESTED",
-    "target_state": "IMPLEMENTED_AWAITING_REVIEW",
-    "third_independent_review": "NOT_EXECUTED",
-    "owner_review": "NOT_EXECUTED",
+    "target_state": "APPROVED_FOR_MERGE",
+    "third_independent_review": "APPROVED_FOR_OWNER_REVIEW",
+    "owner_review": "APPROVED_WITH_DEFERRED_RISKS",
     "findings": [
       {
         "id": "RRV-FOUND-0008-001",
@@ -218,7 +229,7 @@
         "before": "With node_modules and .venv absent, pnpm 11 used its default install behavior before prelint and materialized node_modules.",
         "correction": "pnpm-workspace.yaml now sets verifyDepsBeforeRun:error; only the canonical setup bootstrap passes --config.verify-deps-before-run=false.",
         "reproduction": "corepack pnpm@11.15.0 run lint in a disposable project without node_modules or .venv",
-        "result": "PASS_NONZERO_ERR_PNPM_VERIFY_DEPS_BEFORE_RUN_NO_ENVIRONMENT_OR_LOCK_WRITES"
+        "result": "REMEDIATED"
       },
       {
         "id": "RRV-FOUND-0008-002",
@@ -227,7 +238,7 @@
         "before": "Evidence retained stale doctor check totals in portable and diagnostic entries.",
         "correction": "All current doctor entries use the factual augmented total 81/81 while earlier review decisions remain preserved in review_history.",
         "reproduction": "repository-wide search for stale doctor totals plus final public doctor execution",
-        "result": "PASS_81_OF_81_NO_STALE_53_OF_53"
+        "result": "REMEDIATED"
       }
     ],
     "workspace": {
@@ -279,6 +290,45 @@
       "readiness_projection_sha256": "60592038D252E4A9377980966541661FBA212EDF1BD244BDD9D96FD55669AA15"
     },
     "linux": "DEFERRED_TO_GEO-0004"
+  },
+  "owner_finalization": {
+    "third_independent_review": {
+      "decision": "APPROVED_FOR_OWNER_REVIEW",
+      "finding_results": {
+        "RRV-FOUND-0008-001": "REMEDIATED",
+        "RRV-FOUND-0008-002": "REMEDIATED"
+      },
+      "new_findings": []
+    },
+    "owner_review": {
+      "decision": "APPROVED_WITH_DEFERRED_RISKS",
+      "target_state": "APPROVED_FOR_MERGE"
+    },
+    "deferred_risks": [
+      "LINUX_TOOLCHAIN_AND_CI_DEFERRED_TO_GEO_0004",
+      "MAKE_ABSENT_INFORMATIONAL_ON_WINDOWS",
+      "PYTHON_PROVENANCE_BOUNDED_TO_FAIL_CLOSED_KNOWN_ROOT_DETECTION"
+    ],
+    "final_validation": {
+      "format_check": "PASS",
+      "lint": "PASS",
+      "typecheck": "PASS",
+      "doctor": "PASS_81_OF_81",
+      "unit_tests": "PASS_57_OF_57",
+      "unit_tests_duration_seconds": 328.070,
+      "phase_a_to_g": "PASS",
+      "final_readiness": "PASS",
+      "phase_f_rows": 1880,
+      "found_0008_paths": 24,
+      "collisions": "59_OF_59_RESOLVED"
+    },
+    "not_promoted": {
+      "FOUND_0008_DONE": true,
+      "A0_1_EXIT": true,
+      "A0_EXIT": true,
+      "PILOT": true,
+      "PRODUCTION": true
+    }
   },
   "environment": {
     "operating_system": "Windows",
@@ -430,9 +480,9 @@
     {"path": "tools/toolchain/doctor.py", "sha256_raw": "ed0ad5115c0e7d16c32d5a4413fdb67deb505867b0ad5dd32b81ad3e9c532953", "sha256_lf": "ed0ad5115c0e7d16c32d5a4413fdb67deb505867b0ad5dd32b81ad3e9c532953", "line_endings": "LF"},
     {"path": "tools/toolchain/fixtures/valid.py", "sha256_raw": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "sha256_lf": "9bef9e46132098e7eeb620a9acc30c95da410b17cc91e104fb4c77601b1a38c0", "line_endings": "LF"},
     {"path": "tools/toolchain/fixtures/valid.ts", "sha256_raw": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "sha256_lf": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d", "line_endings": "LF"},
-    {"path": "08-delivery/issues/FOUND-0008.md", "sha256_raw": "98a554c82801e6c7afd84355901b09b958cec185521f9166d6237dccc0dd9b02", "sha256_lf": "98a554c82801e6c7afd84355901b09b958cec185521f9166d6237dccc0dd9b02", "line_endings": "LF"},
-    {"path": "08-delivery/file-plans/FOUND-0008.md", "sha256_raw": "511f4a57683bf8efc32a620b67f527357f3d2d7e96a484dc67572eb57b3e9669", "sha256_lf": "511f4a57683bf8efc32a620b67f527357f3d2d7e96a484dc67572eb57b3e9669", "line_endings": "LF"},
-    {"path": "08-delivery/test-plans/FOUND-0008.md", "sha256_raw": "d51178063229b2d9c2de7a6d76fa2e22d79def319fb776a48374193ea8e6d934", "sha256_lf": "d51178063229b2d9c2de7a6d76fa2e22d79def319fb776a48374193ea8e6d934", "line_endings": "LF"},
+    {"path": "08-delivery/issues/FOUND-0008.md", "sha256_raw": "8a9c0750fc964c84a4e00699f714a32e34b84d50230ced5eaf1e65eb1486b9f1", "sha256_lf": "8a9c0750fc964c84a4e00699f714a32e34b84d50230ced5eaf1e65eb1486b9f1", "line_endings": "LF"},
+    {"path": "08-delivery/file-plans/FOUND-0008.md", "sha256_raw": "8c6aae2c26d07f845001c08fc1781bce715836304142859af87b8b8b5aac7511", "sha256_lf": "8c6aae2c26d07f845001c08fc1781bce715836304142859af87b8b8b5aac7511", "line_endings": "LF"},
+    {"path": "08-delivery/test-plans/FOUND-0008.md", "sha256_raw": "6020d8430a0895348dcf1ffd9ed8fca129e59d310c20ace1ba3d0c32160863c5", "sha256_lf": "6020d8430a0895348dcf1ffd9ed8fca129e59d310c20ace1ba3d0c32160863c5", "line_endings": "LF"},
     {"path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv", "sha256_raw": "63e6461cc1416f31d116bd38ec3a751e4d913f158d5f74bddb27e2d9cd487134", "sha256_lf": "63e6461cc1416f31d116bd38ec3a751e4d913f158d5f74bddb27e2d9cd487134", "line_endings": "LF"},
     {"path": "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv", "sha256_raw": "c315eb9a1b8027249233c2b07f63aa565e7c75f67ffcb68fe0f15e2f15490f92", "sha256_lf": "c315eb9a1b8027249233c2b07f63aa565e7c75f67ffcb68fe0f15e2f15490f92", "line_endings": "LF"},
     {"path": "10-audit/phase-f-validation.json", "sha256_raw": "efdfaa2e6c93e17e56915f67fdbbb757db2842ec939f1d7c6729012e53779844", "sha256_lf": "efdfaa2e6c93e17e56915f67fdbbb757db2842ec939f1d7c6729012e53779844", "line_endings": "LF"},
@@ -450,20 +500,21 @@
     "AC-FOUND-0008-GATE-02": "PASS_NOT_APPLICABLE_NO_PRODUCT_DATA",
     "AC-FOUND-0008-GATE-03": "PASS_AUTHOR_VALIDATORS",
     "AC-FOUND-0008-GATE-04": "PASS_AUTHOR_WINDOWS_APPLICABLE_CHECKS",
-    "AC-FOUND-0008-GATE-05": "NOT_EXECUTED",
+    "AC-FOUND-0008-GATE-05": "PASS",
     "AC-FOUND-0008-GATE-06": "PASS_AUTHOR_EVIDENCE_ATTACHED"
   },
   "reviews": {
     "CODEX_AUTHOR": "EXECUTED",
     "PREVIOUS_INDEPENDENT_REVIEW": "CHANGES_REQUESTED",
     "FIRST_INDEPENDENT_REREVIEW": "CHANGES_REQUESTED",
-    "CODEX_REVIEW": "NOT_EXECUTED",
-    "OWNER_REVIEW": "NOT_EXECUTED",
+    "CODEX_REVIEW": "EXECUTED",
+    "OWNER_REVIEW": "APPROVED_WITH_DEFERRED_RISKS",
     "OWNER_DEFERRED_REVIEW": "NOT_EXECUTED",
-    "THIRD_INDEPENDENT_REVIEW": "NOT_EXECUTED"
+    "THIRD_INDEPENDENT_REVIEW": "APPROVED_FOR_OWNER_REVIEW"
   },
   "promotions": {
     "FOUND_0008_DONE": "NOT_PROMOTED",
+    "FOUND_0008_STATUS": "APPROVED_FOR_MERGE",
     "A0_1_EXIT": "NOT_EXECUTED",
     "A0_EXIT": "NOT_EXECUTED",
     "PILOT": "NO_GO_CURRENTLY",
@@ -472,8 +523,6 @@
   "risks": [
     "Linux execution and CI evidence are deferred to GEO-0004 and are not represented as PASS.",
     "Make is absent on this Windows host; the equivalent versioned Corepack lifecycle commands passed.",
-    "Third independent review and all Owner reviews remain NOT_EXECUTED; this author evidence cannot close the issue.",
-    "The A0 start gate file named in the operating guide is absent; explicit Owner authorization in this continuation and canonical READY_TO_START_A0.1 state were used without adding an out-of-scope gate file.",
     "Python provenance validation is fail-closed for known uv-managed roots and pyvenv.cfg origins but does not claim an absolute supply-chain attestation for every possible host installation path."
   ],
   "rollback": {

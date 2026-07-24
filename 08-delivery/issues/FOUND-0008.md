@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IMPLEMENTED_AWAITING_REVIEW` — a segunda remediação foi implementada e validada pela sessão autora após nova decisão `CHANGES_REQUESTED`; terceira revisão independente e Owner review permanecem pendentes
+- **Status de implementação:** `APPROVED_FOR_MERGE` — terceira revisão independente concluiu `APPROVED_FOR_OWNER_REVIEW` sem novos findings e o Owner decidiu `APPROVED_WITH_DEFERRED_RISKS`; integração pela PR `#28` permanece pendente
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -37,13 +37,15 @@ FOUND-0001
 - Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc` ou `turbo.json` integra esta entrega. `/pnpm-workspace.yaml` entra exclusivamente para configurar `verifyDepsBeforeRun: error`, preservando os roots materializados por FOUND-0001 e a evolução futura de GEO-0001.
 - API, banco, frontend, Geo e IA permanecem `N/A`; `PLATFORM` é escopo transversal, não Bounded Context.
 
-## Histórico de review e segunda remediação
+## Histórico de review, remediações e aprovação final
 
 - **Primeiro review independente:** `CHANGES_REQUESTED`.
 - **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
-- **PR:** `#28`, preservada `OPEN` e `DRAFT`.
-- **Issue:** `#15`, preservada `OPEN`.
-- **Próxima revisão independente:** `NOT_EXECUTED`.
+- **Terceira revisão independente:** `APPROVED_FOR_OWNER_REVIEW`.
+- **Novos findings na terceira revisão:** nenhum.
+- **Owner review:** `APPROVED_WITH_DEFERRED_RISKS`.
+- **PR:** `#28`, preservada `OPEN` e `DRAFT` até os checks finais.
+- **Issue:** `#15`, preservada `OPEN` até o merge confirmado.
 
 | Finding | Severidade original | Resultado da rerevisão / ação autorizada | Estado |
 |---|---|---|---|
@@ -53,10 +55,10 @@ FOUND-0001
 | `RVW-FOUND-0008-004` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
 | `RVW-FOUND-0008-005` | `MEDIUM` | o guard do pnpm agora falha antes do lifecycle e o preflight de `.venv` continua fail-closed | `REMEDIATED` |
 | `RVW-FOUND-0008-006` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
-| `RRV-FOUND-0008-001` | `MEDIUM` | guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `PASS_AUTHOR_VALIDATION` |
-| `RRV-FOUND-0008-002` | `LOW` | contagens stale removidas; doctor atual registrado como `81/81` em todas as entradas correntes | `PASS_AUTHOR_VALIDATION` |
+| `RRV-FOUND-0008-001` | `MEDIUM` | guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `REMEDIATED` |
+| `RRV-FOUND-0008-002` | `LOW` | contagens stale removidas; doctor atual registrado como `81/81` em todas as entradas correntes | `REMEDIATED` |
 
-Os resultados da remediação anterior permanecem históricos. A segunda remediação demonstrou que, sem `node_modules` e `.venv`, pnpm falha com `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN` antes do lifecycle e não cria ambientes; com `node_modules` válido e `.venv` ausente, o preflight orienta o bootstrap e não chama uv.
+Os resultados das remediações anteriores permanecem históricos. A terceira revisão independente confirmou os dois findings da rerevisão como `REMEDIATED`, não abriu novos findings e encaminhou `APPROVED_FOR_OWNER_REVIEW`. O Owner aceitou os riscos residuais de Linux/GEO-0004, Make ausente no Windows e proveniência Python limitada à detecção fail-closed de roots conhecidos, decidindo `APPROVED_WITH_DEFERRED_RISKS`.
 
 ### Expansão de escopo autorizada
 
@@ -68,7 +70,7 @@ O Owner autorizou condicionalmente `/pnpm-workspace.yaml`. A pesquisa integral c
 
 ## Condição de encerramento e evidência
 
-A ocorrência só pode chegar a `DONE` após merge humano, CI obrigatória verde, testes positivos e negativos reproduzíveis, evidência agregada em `/10-audit/evidence/FOUND-0008/A0.1/review.json`, CODEX_REVIEW em sessão separada, Owner review e ausência de `BLOCKER/HIGH`. Esta sessão autora não promove `DONE`, `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.
+A ocorrência permanece `APPROVED_FOR_MERGE` até o merge humano e a confirmação pós-merge da PR `#28`. A terceira revisão independente e o Owner review foram concluídos sem `BLOCKER/HIGH` aberto. Esta finalização não promove antecipadamente `DONE`, `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.
 
 ## Rollback planejado
 
@@ -81,21 +83,21 @@ Rollback preserva histórico compartilhado: descartar apenas mudanças locais cl
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [x] revisão independente concluída;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -129,7 +131,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `IN_PROGRESS` |
+| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `APPROVED_FOR_MERGE` |
 
 ### Dependências
 
@@ -141,7 +143,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** segunda remediação implementada e validada pela sessão autora; o inventário final contém exatamente 24 paths com `/pnpm-workspace.yaml`. Próxima revisão independente permanece `NOT_EXECUTED`.
+- **Estado:** segunda remediação implementada e validada; o inventário final contém exatamente 24 paths com `/pnpm-workspace.yaml`. Terceira revisão independente `APPROVED_FOR_OWNER_REVIEW` e Owner review `APPROVED_WITH_DEFERRED_RISKS`.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -158,7 +160,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `AUTHOR_VALIDATION_PASS_AWAITING_REVIEW`; os cinco findings anteriormente remediados permanecem fechados, `RVW-FOUND-0008-005` foi concluído e os dois findings da rerevisão possuem reprodução autoral, sem representar nova revisão independente ou Owner review.
+- **Estado:** `APPROVED_FOR_MERGE`; todos os findings anteriores permanecem remediados, `RRV-FOUND-0008-001` e `RRV-FOUND-0008-002` foram confirmados como `REMEDIATED` pela terceira revisão independente e o Owner aceitou os riscos deferidos.
 
 ### Artefatos
 
@@ -180,8 +182,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Resultado documental anterior:** `PASS_DOCUMENTAL_REVALIDATED`.
 - **Primeiro review independente:** `CHANGES_REQUESTED`.
 - **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
-- **Implementação:** `IMPLEMENTED_AWAITING_REVIEW`.
-- **Próxima revisão independente:** `NOT_EXECUTED`.
+- **Implementação:** `APPROVED_FOR_MERGE`.
+- **Terceira revisão independente:** `APPROVED_FOR_OWNER_REVIEW`.
+- **Owner review:** `APPROVED_WITH_DEFERRED_RISKS`.
+- **Riscos deferidos:** Linux/GEO-0004, Make ausente no Windows e proveniência Python limitada a roots conhecidos.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

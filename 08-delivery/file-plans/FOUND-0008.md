@@ -2,7 +2,7 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `IMPLEMENTED_AWAITING_REVIEW` — segunda remediação autora concluída após nova decisão `CHANGES_REQUESTED`; terceira revisão independente pendente
+- **Status:** `APPROVED_FOR_MERGE` — terceira revisão independente `APPROVED_FOR_OWNER_REVIEW` e Owner review `APPROVED_WITH_DEFERRED_RISKS`; integração pela PR `#28` pendente
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -47,6 +47,8 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 ## Decisões normativas do plano
 
 - O inventário acima contém exatamente 24 paths: 8 administrativos/evidência e 16 de entrega técnica.
+- A terceira revisão independente confirmou `RRV-FOUND-0008-001` e `RRV-FOUND-0008-002` como `REMEDIATED`, não abriu novos findings e decidiu `APPROVED_FOR_OWNER_REVIEW`; o Owner decidiu `APPROVED_WITH_DEFERRED_RISKS`.
+- Os riscos aceitos e deferidos são a execução Linux/CI sob ownership de GEO-0004, Make ausente no host Windows e a proveniência Python limitada à detecção fail-closed de roots conhecidos. Nenhum deles altera o inventário ou bloqueia o merge da FOUND-0008.
 - Os dois testes de auditoria adicionais foram autorizados pelo Owner para corrigir `RVW-FOUND-0008-004` e `RVW-FOUND-0008-006`. `CODEOWNERS` aplica o owner padrão, o histórico confirma finalidade de QA/Platform, não existe ocorrência anterior desses paths na matriz F, não há colisão aberta e nenhuma outra issue os bloqueia.
 - A expansão cria uma única ocorrência para cada novo path; portanto não altera o collision register nem `FCR-042`.
 - `/pnpm-workspace.yaml` foi materializado por FOUND-0001, pertence a Platform segundo `CODEOWNERS` e será evoluído futuramente por GEO-0001. A ocorrência FOUND-0008 adiciona apenas o guard `verifyDepsBeforeRun: error`, preserva os roots existentes e fica serializada no FCR-048 entre FOUND-0001 e GEO-0001.
