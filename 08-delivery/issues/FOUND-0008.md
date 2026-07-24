@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `APPROVED_FOR_MERGE` — terceira revisão independente concluiu `APPROVED_FOR_OWNER_REVIEW` sem novos findings e o Owner decidiu `APPROVED_WITH_DEFERRED_RISKS`; integração pela PR `#28` permanece pendente
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -17,6 +17,65 @@ Fixar ferramentas e comandos reprodutíveis para Python e TypeScript.
 
 FOUND-0001
 
+## Decisões de implementação autorizadas
+
+- **Python:** Python `3.12.10`, uv `0.11.29`, Ruff/Ruff Format `0.15.22` e mypy `2.3.0`.
+- **JavaScript/TypeScript:** Node `24.18.0`, pnpm `11.15.0`, ESLint `10.7.0`, `@eslint/js` `10.0.1`, `typescript-eslint` `8.64.0`, `globals` `17.7.0`, Prettier `3.9.5` e TypeScript `6.0.3`.
+- **Pins:** todas as dependências diretas da toolchain usam versões exatas, sem `latest`, caret ou tilde; `packageManager` inclui o hash canônico do pnpm.
+- **Setup determinístico:** uv sincroniza os grupos pinados `dev` e `audit` em modo locked com `--python 3.12.10 --no-python-downloads --no-managed-python`; pnpm executa via Corepack e instala em modo frozen. O bootstrap canônico usa exclusivamente `corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup`; nenhum `pip install` separado integra o fluxo.
+- **Runtimes:** `.python-version` e `.node-version` são normativos. A issue não instala nem substitui Python ou Node e proíbe `uv python install`.
+- **Lockfiles:** `/uv.lock` e `/pnpm-lock.yaml` são gerados somente após o hard gate documental e a comprovação dos runtimes exatos.
+- **Doctor:** `/tools/toolchain/doctor.py` é read-only/offline, portável Windows/Linux, desabilita rede do Corepack e uv, valida manifests contra locks em modo fail-closed, não instala nem corrige o host e agrega falhas em exit code não zero.
+- **Fixtures:** `/tools/toolchain/fixtures/valid.py` e `/tools/toolchain/fixtures/valid.ts` garantem targets reais e não vazios para lint, format e typecheck.
+- **Interfaces públicas:** `corepack pnpm@11.15.0 run lint`, `format`, `format-check`, `typecheck` e `doctor`, com fachada equivalente no `Makefile`; checks usam `verifyDepsBeforeRun: error`, preflight de `.venv` e uv `--no-sync`. Somente o setup recebe o override explícito de bootstrap.
+- **Projeções geradas:** `/10-audit/phase-f-validation.json` e `/10-audit/final-readiness-validation.json` são regeneradas apenas por seus validators canônicos, nunca editadas manualmente.
+
+## Fronteiras de ownership
+
+- `FOUND-0009` continua owner exclusivo de unit, contract, integration e E2E por camada/package; esta issue testa somente a própria toolchain e suas fixtures de conformidade.
+- `GEO-0004` continua owner exclusivo da materialização de CI; a execução Linux desta toolchain é `DEFERRED_TO_GEO-0004`.
+- Nenhum código funcional, workflow, contrato, migration, schema, `.npmrc` ou `turbo.json` integra esta entrega. `/pnpm-workspace.yaml` entra exclusivamente para configurar `verifyDepsBeforeRun: error`, preservando os roots materializados por FOUND-0001 e a evolução futura de GEO-0001.
+- API, banco, frontend, Geo e IA permanecem `N/A`; `PLATFORM` é escopo transversal, não Bounded Context.
+
+## Histórico de review, remediações e aprovação final
+
+- **Primeiro review independente:** `CHANGES_REQUESTED`.
+- **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
+- **Terceira revisão independente:** `APPROVED_FOR_OWNER_REVIEW`.
+- **Novos findings na terceira revisão:** nenhum.
+- **Owner review:** `APPROVED_WITH_DEFERRED_RISKS`.
+- **PR:** `#28`, preservada `OPEN` e `DRAFT` até os checks finais.
+- **Issue:** `#15`, preservada `OPEN` até o merge confirmado.
+
+| Finding | Severidade original | Resultado da rerevisão / ação autorizada | Estado |
+|---|---|---|---|
+| `RVW-FOUND-0008-001` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-002` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-003` | `HIGH` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-004` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RVW-FOUND-0008-005` | `MEDIUM` | o guard do pnpm agora falha antes do lifecycle e o preflight de `.venv` continua fail-closed | `REMEDIATED` |
+| `RVW-FOUND-0008-006` | `MEDIUM` | remediação anterior confirmada pela rerevisão | `REMEDIATED` |
+| `RRV-FOUND-0008-001` | `MEDIUM` | guard estrutural `verifyDepsBeforeRun: error`, bootstrap exclusivo de setup e testes em temporários | `REMEDIATED` |
+| `RRV-FOUND-0008-002` | `LOW` | contagens stale removidas; doctor atual registrado como `81/81` em todas as entradas correntes | `REMEDIATED` |
+
+Os resultados das remediações anteriores permanecem históricos. A terceira revisão independente confirmou os dois findings da rerevisão como `REMEDIATED`, não abriu novos findings e encaminhou `APPROVED_FOR_OWNER_REVIEW`. O Owner aceitou os riscos residuais de Linux/GEO-0004, Make ausente no Windows e proveniência Python limitada à detecção fail-closed de roots conhecidos, decidindo `APPROVED_WITH_DEFERRED_RISKS`.
+
+### Expansão de escopo autorizada
+
+O Owner autorizou incluir `/10-audit/tests/test_final_readiness_cli.py` e `/10-audit/tests/test_phase_f_shared_path_validation.py`. A pesquisa na matriz F, collision register, file plans, issues, `CODEOWNERS`, histórico Git e referências confirmou owner aplicável `QA/Platform`, inexistência de ocorrência anterior para esses paths, nenhuma colisão aberta e nenhum bloqueio por outra issue. Os testes foram introduzidos com os respectivos validators de auditoria e a correção pertence à FOUND-0008 porque reproduz diretamente os findings `004` e `006`. O inventário normativo passa de 21 para exatamente 23 paths; `FCR-042` não muda.
+
+### Autorização controlada do 24º path
+
+O Owner autorizou condicionalmente `/pnpm-workspace.yaml`. A pesquisa integral confirmou: FOUND-0001 é o materializer histórico; `CODEOWNERS` atribui o path a `@raphaelperrut`; FOUND-0008 depende normativamente de FOUND-0001 e pode acrescentar somente o guard de execução implícita; GEO-0001 preserva a evolução futura dos roots no sprint 0.1. O FCR-048 passa a serializar `FOUND-0001@A0.1` → `FOUND-0008@A0.1` → `GEO-0001@0.1`. Não há colisão incompatível, `.npmrc` continua proibido e nenhum segundo path novo foi autorizado. O inventário máximo passa a exatamente 24 paths.
+
+## Condição de encerramento e evidência
+
+A ocorrência permanece `APPROVED_FOR_MERGE` até o merge humano e a confirmação pós-merge da PR `#28`. A terceira revisão independente e o Owner review foram concluídos sem `BLOCKER/HIGH` aberto. Esta finalização não promove antecipadamente `DONE`, `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.
+
+## Rollback planejado
+
+Rollback preserva histórico compartilhado: descartar apenas mudanças locais classificadas ou reverter, por PR, os commits documental, técnico e de evidência; restaurar manifests e lockfiles em conjunto; remover configs, fixtures e doctor introduzidos; restaurar somente as linhas `FOUND-0008@A0.1`, `FCR-042` e as projeções regeneradas; reinstalar dependências a partir dos locks restaurados e reexecutar toolchain, Fases A–G e readiness. Não usar force-push, reescrever `main` nem apagar evidência integrada.
+
 ## Referências obrigatórias
 
 - **ADRs:** ADR-011
@@ -24,21 +83,21 @@ FOUND-0001
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [x] revisão independente concluída;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -72,7 +131,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `NOT_STARTED` |
+| `FOUND-0008@A0.1` | `IMPLEMENTATION_OWNER` | Fixar ferramentas e comandos reprodutíveis para Python e TypeScript. | YES | `APPROVED_FOR_MERGE` |
 
 ### Dependências
 
@@ -84,7 +143,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0008.md`](../file-plans/FOUND-0008.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** segunda remediação implementada e validada; o inventário final contém exatamente 24 paths com `/pnpm-workspace.yaml`. Terceira revisão independente `APPROVED_FOR_OWNER_REVIEW` e Owner review `APPROVED_WITH_DEFERRED_RISKS`.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +160,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0008.md`](../test-plans/FOUND-0008.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `APPROVED_FOR_MERGE`; todos os findings anteriores permanecem remediados, `RRV-FOUND-0008-001` e `RRV-FOUND-0008-002` foram confirmados como `REMEDIATED` pela terceira revisão independente e o Owner aceitou os riscos deferidos.
 
 ### Artefatos
 
@@ -120,8 +179,13 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Review
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
-- **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Resultado documental anterior:** `PASS_DOCUMENTAL_REVALIDATED`.
+- **Primeiro review independente:** `CHANGES_REQUESTED`.
+- **Primeira rerevisão independente:** `CHANGES_REQUESTED`.
+- **Implementação:** `APPROVED_FOR_MERGE`.
+- **Terceira revisão independente:** `APPROVED_FOR_OWNER_REVIEW`.
+- **Owner review:** `APPROVED_WITH_DEFERRED_RISKS`.
+- **Riscos deferidos:** Linux/GEO-0004, Make ausente no Windows e proveniência Python limitada a roots conhecidos.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
