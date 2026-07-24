@@ -14,6 +14,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final
 
+import yaml  # type: ignore[import-untyped]
+
 ROOT: Final = Path(__file__).resolve().parents[2]
 EXPECTED: Final = {
     "python": "3.12.10",
@@ -30,6 +32,7 @@ PYTHON_TARGETS: Final = "tools/toolchain/doctor.py tools/toolchain/fixtures/vali
 TYPESCRIPT_TARGET: Final = "tools/toolchain/fixtures/valid.ts"
 REQUIRED_FILES: Final = (
     "package.json",
+    "pnpm-workspace.yaml",
     "pyproject.toml",
     ".python-version",
     ".node-version",
@@ -55,6 +58,8 @@ PYTHON_GROUP_PINS: Final = {
     "dev": {"mypy": "2.3.0", "ruff": "0.15.22"},
     "audit": {"jsonschema": "4.26.0", "pyyaml": "6.0.3"},
 }
+WORKSPACE_PACKAGES: Final = ["apps/*", "contexts/*", "platform/*"]
+CANONICAL_SETUP: Final = "corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup"
 
 
 @dataclass(frozen=True)
@@ -152,6 +157,14 @@ def load_manifests() -> tuple[dict[str, object], dict[str, object]]:
     return package_value, pyproject_value
 
 
+def load_workspace_config() -> dict[str, object]:
+    """Parse the pnpm workspace YAML structurally without modifying it."""
+    value: object = yaml.safe_load((ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8"))
+    if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
+        raise ValueError("pnpm-workspace.yaml must contain a string-keyed mapping")
+    return {str(key): item for key, item in value.items()}
+
+
 def nested(mapping: dict[str, object], *keys: str) -> object:
     """Read a nested manifest value with a clear missing-value result."""
     current: object = mapping
@@ -242,6 +255,43 @@ def check_node_policy(package: dict[str, object]) -> list[Result]:
     return results
 
 
+def check_workspace_policy(package: dict[str, object]) -> list[Result]:
+    """Validate the pnpm run guard and reject conflicting configuration."""
+    try:
+        workspace = load_workspace_config()
+    except (OSError, ValueError, yaml.YAMLError) as exc:
+        return [Result("workspace:yaml-structure", False, str(exc))]
+    allowed_keys = {"packages", "verifyDepsBeforeRun"}
+    return [
+        Result("workspace:yaml-structure", True, "mapping"),
+        Result(
+            "workspace:verify-deps-before-run",
+            workspace.get("verifyDepsBeforeRun") == "error",
+            str(workspace.get("verifyDepsBeforeRun")),
+        ),
+        Result(
+            "workspace:packages",
+            workspace.get("packages") == WORKSPACE_PACKAGES,
+            str(workspace.get("packages")),
+        ),
+        Result(
+            "workspace:no-extra-config",
+            set(workspace) == allowed_keys,
+            ",".join(sorted(workspace)),
+        ),
+        Result(
+            "workspace:no-package-pnpm-config",
+            nested(package, "pnpm") is None,
+            str(nested(package, "pnpm")),
+        ),
+        Result(
+            "workspace:no-npmrc",
+            not (ROOT / ".npmrc").exists(),
+            str((ROOT / ".npmrc").exists()),
+        ),
+    ]
+
+
 def check_file_contents() -> list[Result]:
     """Validate version files, configs, and non-empty fixtures."""
     contents = {
@@ -306,7 +356,7 @@ def check_safe_commands(package: dict[str, object]) -> list[Result]:
             token in str(script_map.get(name))
             for token in (
                 ".venv/pyvenv.cfg",
-                "corepack pnpm@11.15.0 run setup",
+                CANONICAL_SETUP,
                 "process.exit(1)",
             )
         )
@@ -316,6 +366,30 @@ def check_safe_commands(package: dict[str, object]) -> list[Result]:
     no_install = all("uv python install" not in str(value) for value in script_map.values())
     setup_node = str(script_map.get("setup"))
     setup_node_ok = setup_node == "corepack pnpm@11.15.0 install --frozen-lockfile"
+    check_names = (
+        "prelint",
+        "lint",
+        "preformat",
+        "format",
+        "preformat-check",
+        "format-check",
+        "pretypecheck",
+        "typecheck",
+        "predoctor",
+        "doctor",
+    )
+    checks_without_override = all(
+        "--config.verify-deps-before-run" not in re.sub(r"'[^']*'", "", str(script_map.get(name)))
+        for name in check_names
+    )
+    install_tokens = ("uv sync", "pnpm@11.15.0 install")
+    setup_only_installs = all(
+        not any(token in str(script_map.get(name)) for token in install_tokens)
+        for name in check_names
+    ) and all(
+        token in f"{script_map.get('presetup')} {script_map.get('setup')}"
+        for token in install_tokens
+    )
     return [
         Result("commands:python-flags", flags_ok, str(flags_ok)),
         Result("commands:no-sync-checks", no_sync, str(no_sync)),
@@ -323,6 +397,16 @@ def check_safe_commands(package: dict[str, object]) -> list[Result]:
         Result("commands:setup-groups", setup_groups, setup_python),
         Result("commands:no-python-install", no_install, str(no_install)),
         Result("commands:corepack-frozen", setup_node_ok, setup_node),
+        Result(
+            "commands:checks-without-bootstrap-override",
+            checks_without_override,
+            str(checks_without_override),
+        ),
+        Result(
+            "commands:setup-only-installs",
+            setup_only_installs,
+            str(setup_only_installs),
+        ),
     ]
 
 
@@ -405,13 +489,19 @@ def check_pnpm_lock_official() -> Result:
     """Validate pnpm importer/metadata in a disposable offline frozen install."""
     package_path = ROOT / "package.json"
     lock_path = ROOT / "pnpm-lock.yaml"
-    if not package_path.is_file() or not lock_path.is_file():
-        return Result("lock:pnpm-official-offline", False, "package.json or pnpm-lock.yaml missing")
+    workspace_path = ROOT / "pnpm-workspace.yaml"
+    if not package_path.is_file() or not lock_path.is_file() or not workspace_path.is_file():
+        return Result(
+            "lock:pnpm-official-offline",
+            False,
+            "package.json, pnpm-lock.yaml, or pnpm-workspace.yaml missing",
+        )
     try:
         with tempfile.TemporaryDirectory(prefix="found-0008-pnpm-lock-") as temporary:
             temp_root = Path(temporary)
             shutil.copy2(package_path, temp_root / "package.json")
             shutil.copy2(lock_path, temp_root / "pnpm-lock.yaml")
+            shutil.copy2(workspace_path, temp_root / "pnpm-workspace.yaml")
             ok, detail = run_command(
                 [
                     "corepack",
@@ -492,7 +582,7 @@ def check_python_provenance() -> list[Result]:
             Result(
                 "venv",
                 False,
-                "missing project environment; run corepack pnpm@11.15.0 run setup",
+                f"missing project environment; run {CANONICAL_SETUP}",
             )
         )
         return results
@@ -526,7 +616,7 @@ def check_audit_dependencies() -> Result:
         [sys.executable, "-c", "import jsonschema, yaml; print('jsonschema+PyYAML available')"]
     )
     if not ok:
-        detail = f"{detail}; run corepack pnpm@11.15.0 run setup"
+        detail = f"{detail}; run {CANONICAL_SETUP}"
     return Result("venv:audit-dependencies", ok, detail)
 
 
@@ -536,8 +626,20 @@ def check_makefile() -> list[Result]:
     targets = set(re.findall(r"^([a-z][a-z-]*):", content, flags=re.MULTILINE))
     required = {"help", "setup", "doctor", "lint", "format", "format-check", "typecheck"}
     available = shutil.which("make") is not None
+    setup_lines = [
+        line.strip()
+        for line in content.splitlines()
+        if "--config.verify-deps-before-run=false" in line
+    ]
+    setup_bootstrap = setup_lines == [CANONICAL_SETUP]
     return [
         Result("make:targets", required <= targets, ",".join(sorted(targets))),
+        Result("make:setup-bootstrap", setup_bootstrap, str(setup_lines)),
+        Result(
+            "make:checks-without-bootstrap-override",
+            content.count("--config.verify-deps-before-run=false") == 1,
+            str(content.count("--config.verify-deps-before-run=false")),
+        ),
         Result(
             "make:host",
             True,
@@ -570,6 +672,7 @@ def collect_results() -> list[Result]:
         return [*results, Result("manifests", False, str(exc))]
     results.extend(check_python_policy(pyproject))
     results.extend(check_node_policy(package))
+    results.extend(check_workspace_policy(package))
     results.extend(check_nonempty_execution(package))
     results.extend(check_safe_commands(package))
     results.extend(check_uv_lock_structure(pyproject))

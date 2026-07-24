@@ -12,7 +12,7 @@ help:
 	@echo "  typecheck     Run mypy strict and TypeScript noEmit."
 
 setup:
-	$(PNPM) run setup
+	corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup
 
 doctor:
 	$(PNPM) run doctor
