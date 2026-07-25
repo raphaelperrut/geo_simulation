@@ -20,8 +20,41 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/issues/FOUND-0011.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/test-plans/FOUND-0011.md` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0011.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | Tech Lead | `PLANNED_NOT_CREATED` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
+
+## Autorização preparatória para reconciliação da matriz
+
+Esta alteração preparatória autoriza a futura modificação da matriz.
+Ela não modifica a matriz nesta PR.
+
+- **Caminho e operação futura:** `MODIFY_EXISTING` em `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`.
+- **Owner:** `PLATFORM`.
+- **Issue e ocorrência:** `FOUND-0011`; `FOUND-0011@A0.1`.
+- **Estado:** arquivo físico `EXISTS`; operação futura `PLANNED_NOT_IMPLEMENTED`; inclusão administrativa `DOCUMENT_ONLY`, sem declarar runtime.
+- **Justificativa:** reconciliar o estado físico de `/CODEOWNERS`; diferenciar a existência física do arquivo da mudança específica da FOUND-0011; registrar a criação futura da política de branches e worktrees; preservar a rastreabilidade da Fase F; vincular caminhos, critérios, ownership, testes e evidência; e eliminar o bloqueador `PLANNING_BLOCKED_FILE_PLAN`.
+- **Dependência:** `FOUND-0001`, já integrada, materializou `/CODEOWNERS`; esta autorização não absorve escopo nem altera a entrega da FOUND-0001.
+- **Critérios relacionados:** `AC-FOUND-0011-GATE-01`, `AC-FOUND-0011-GATE-03`, `AC-FOUND-0011-GATE-04`, `AC-FOUND-0011-GATE-05` e `AC-FOUND-0011-GATE-06`, todos preservados em `NOT_EXECUTED`.
+- **Serialização:** `FOUND-0001@A0.1 → FOUND-0011@A0.1`; `FCR-003`; `/CODEOWNERS`. A modificação futura da matriz permanece serializada sob owner único e não pode ocorrer em paralelo com outro escritor do mesmo arquivo.
+- **Colisões relevantes:** `FCR-003` continua `RESOLVED` por dependência direta bloqueante; a futura reconciliação administrativa não cria dependência circular, não altera o collision register e não autoriza caminhos de outra issue.
+- **Validação futura:** diff restrito às linhas de `FOUND-0011@A0.1`; validação estrutural da matriz e dos shared paths; `unittest` de `10-audit/tests`; `sync_contract_registry.py --check`; `validate_final_readiness.py --check`; `git diff --check`; e review independente.
+- **Evidência futura:** resultados por `criterion_id`, diff exato e review em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; nenhum bundle de evidência é criado por esta alteração preparatória.
+- **Rollback desta autorização:** revert seletivo somente da linha e desta seção adicionadas ao file plan, sem alteração da matriz, sem reescrita de histórico e sem impacto sobre a entrega já integrada da FOUND-0001.
+
+## Decisões do Owner para a implementação futura
+
+| ID | Decisão aprovada |
+|---|---|
+| `DR-01` | Autorizar `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` no file plan da FOUND-0011. |
+| `DR-02` | Usar a regex aprovada e limite máximo de 100 caracteres para branches. |
+| `DR-03` | Permitir exceção automática apenas para `dependabot/**`; outras automações exigem autorização. |
+| `DR-04` | Permitir rebase somente antes do primeiro push; após o primeiro push, sincronizar por merge de `main`, sem force push. |
+| `DR-05` | Criar worktrees em diretório irmão no padrão `..\geo_simulation-<identificador>`. |
+| `DR-06` | Condicionar assinatura de commit à configuração previamente validada. |
+| `DR-07` | Usar o prefixo `fix/` para hotfix e aplicar os mesmos gates mínimos. |
+| `DR-08` | Definir regras explícitas de CODEOWNERS para caminhos centrais, usando somente o handle real `@raphaelperrut`. |
+| `DR-09` | Tratar enforcement remoto em follow-up separado, fora desta alteração preparatória. |
