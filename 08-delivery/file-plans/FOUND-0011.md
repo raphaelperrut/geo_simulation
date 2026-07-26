@@ -23,6 +23,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/test-plans/FOUND-0011.md` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0011.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `CREATE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `EXISTS` | NO |
 | `DELIVERY` | `MODIFY_EXISTING` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
@@ -74,7 +75,52 @@ artefatos administrativos derivados, sem ampliar runtime ou funcionalidade.
 - **Evidência futura:** resultados por `criterion_id`, diff exato e review em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; nenhum bundle de evidência é criado por esta alteração preparatória.
 - **Rollback desta autorização:** revert seletivo somente da linha e desta seção adicionadas ao file plan, sem alteração da matriz, sem reescrita de histórico e sem impacto sobre a entrega já integrada da FOUND-0001.
 
-## Autorização preparatória para a projeção de Final Readiness
+## Autorização preparatória para a projeção da Fase F
+
+Esta alteração preparatória autoriza a futura regeneração canônica de
+`10-audit/phase-f-validation.json`. A projeção não é modificada nem regenerada
+nesta PR.
+
+- **Caminho, operação e estado físico:** `MODIFY_EXISTING` em `/10-audit/phase-f-validation.json`; arquivo físico `EXISTS`.
+- **Classificação e runtime:** `PHASE_F_ADMIN`; `DOCUMENT_ONLY`, sem declarar runtime funcional.
+- **Issue, ocorrência e owner canônico:** `FOUND-0011`; `FOUND-0011@A0.1`; `QA/Platform`, conforme o precedente de `FOUND-0008@A0.1` no file plan e na matriz da Fase F. O owner primário da FOUND-0011 permanece `PLATFORM`.
+- **Estado de planejamento:** `PLANNED_NOT_IMPLEMENTED` nesta PR preparatória; a futura regeneração permanece bloqueada até o squash merge e o review separado desta autorização.
+- **Fonte canônica:** `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`, em conjunto com as demais matrizes, planos e registros consumidos por `10-audit/validate_phase_f.py`; a projeção é derivada e não é fonte autoral.
+- **Justificativa:** a FOUND-0011 modifica legitimamente `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`; a matriz passa de `1880` para `1881` linhas de dados; `/10-audit/phase-f-validation.json` é uma projeção versionada derivada; `10-audit/validate_phase_f.py` sempre regenera essa projeção; o CI exige byte-equivalência após a regeneração por meio de `git diff --exit-code`; a projeção rastreada está stale em `file_plan_rows=1880`; a regeneração futura deve ocorrer somente pelo validator canônico; e esta PR preparatória não modifica nem regenera a projeção.
+- **Finding de CI:** `P32-CI-001` — no workflow `repository-governance`, run `30192264445`, job `89767521155`, o validator F produziu `file_plan_rows=1881` e o passo `git diff --exit-code` falhou no diff exclusivo `1880 → 1881` da projeção F.
+- **Validator responsável e comando canônico futuro:** `10-audit/validate_phase_f.py`, executado somente depois da integração desta autorização:
+
+```powershell
+C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
+  10-audit/validate_phase_f.py
+```
+
+- **Ausência de modo check:** `validate_phase_f.py` não oferece `--check`; sua execução default escreve a projeção. O freshness da Fase F deve ser comprovado por `regeneração canônica → inspeção do diff → commit da projeção → git diff --exit-code`.
+- **Critérios relacionados:** `AC-FOUND-0011-GATE-01`, `AC-FOUND-0011-GATE-03`, `AC-FOUND-0011-GATE-04`, `AC-FOUND-0011-GATE-05` e `AC-FOUND-0011-GATE-06`; esta autorização não promove critério e os estados factuais devem ser registrados na evidência futura.
+- **Testes e validação futuros:** depois de regenerar e inspecionar a projeção F, executar:
+
+```powershell
+git diff --check
+
+C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
+  10-audit/validate_final_readiness.py --update
+
+C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
+  10-audit/validate_final_readiness.py --check
+```
+
+Também devem ser repetidos os testes de `10-audit/tests`,
+`10-audit/sync_contract_registry.py --check`, a suíte aplicável e os checks de
+CI, sempre com comandos e exit codes factuais.
+
+- **Evidência futura:** `/10-audit/evidence/FOUND-0011/A0.1/review.json` deve registrar o finding, a regeneração canônica, hashes antes/depois, diff, comandos, exit codes, ausência de edição manual, suíte e CI final; esta PR não modifica evidência.
+- **Serialização:** a PR draft `#32`, a branch `foundation/FOUND-0011-branch-worktree-ownership` e a worktree `..\geo_simulation-found-0011` permanecem congeladas e read-only até o review separado e o squash merge desta PR preparatória.
+- **Risco:** regeneração antecipada, manual ou fora da ordem pode incorporar fonte não autorizada, mascarar staleness ou deixar a cascata inconsistente. O controle é manter a PR #32 congelada, usar somente o validator canônico após o merge e revisar o diff antes de qualquer commit.
+- **Proibição de edição manual:** `phase-f-validation.json` MUST NOT ser editado manualmente, inclusive para alterar apenas contagem, status ou errors.
+- **Rollback desta PR preparatória:** remover somente esta autorização e restaurar as declarações de escopo anteriores por revert do squash commit; não modificar matriz ou projeções, não modificar a PR #32 e não reescrever histórico. Se a autorização for revertida, a PR #32 MUST NOT ser retomada.
+- **Rollback futuro da projeção F:** restaurar primeiro as fontes canônicas; executar novamente `validate_phase_f.py`; conferir o diff; executar final readiness `--update`; executar `--check`; repetir os checks; nunca editar manualmente a projeção.
+
+## Autorização preparatória já integrada para a projeção de Final Readiness
 
 Esta alteração preparatória autoriza a futura regeneração canônica de
 `10-audit/final-readiness-validation.json`.
@@ -91,7 +137,7 @@ a revisão desta autorização.
 - **Critérios relacionados:** `AC-FOUND-0011-GATE-01`, `AC-FOUND-0011-GATE-03`, `AC-FOUND-0011-GATE-04`, `AC-FOUND-0011-GATE-05` e `AC-FOUND-0011-GATE-06`, preservados em `NOT_EXECUTED` nesta alteração preparatória.
 - **Teste e validator futuros:** executar `10-audit/validate_final_readiness.py --update` exclusivamente para a regeneração canônica após reconciliar a branch principal com `main`; depois executar `unittest` de `10-audit/tests`, `10-audit/sync_contract_registry.py --check`, `10-audit/validate_final_readiness.py --check` e `git diff --check`. Nenhum validator em modo de escrita integra esta PR.
 - **Evidência futura:** registrar o diff exato, hashes e exit codes dos comandos por `criterion_id` em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; a presente PR não cria nem modifica evidência.
-- **Serialização operacional:** a branch `foundation/FOUND-0011-branch-worktree-ownership`, na worktree `..\geo_simulation-found-0011`, permanece local, não publicada, frozen e read-only durante esta PR. A retomada deve seguir integralmente o procedimento obrigatório abaixo; não é permitida escrita simultânea nas worktrees preparatória e principal da implementação.
+- **Serialização operacional:** a PR draft `#32`, a branch publicada `foundation/FOUND-0011-branch-worktree-ownership` e a worktree `..\geo_simulation-found-0011` permanecem frozen e read-only durante esta PR. A retomada deve seguir integralmente o procedimento obrigatório abaixo; não é permitida escrita simultânea nas worktrees preparatória e principal da implementação.
 - **Risco:** uma regeneração antecipada, manual ou concorrente pode incorporar fontes não autorizadas, mascarar uma projeção stale ou ampliar o diff. O controle é manter a implementação pausada, usar somente o validator canônico após o merge e revisar que a futura projeção reflita exclusivamente as fontes autorizadas.
 - **Rollback desta PR preparatória:** remover somente a entrada de `/10-audit/final-readiness-validation.json` e esta seção do file plan por revert em PR após integração, sem reescrever histórico; não modificar a matriz, a projeção, os sete arquivos da implementação pausada nem a branch principal da implementação; preservar a worktree pausada até a decisão de retomada.
 - **Rollback futuro da projeção:** restaurar primeiro as fontes canônicas autorizadas e então regenerar a projeção pelo validator; nunca editar manualmente para simular consistência; executar novamente `10-audit/validate_final_readiness.py --check` e registrar hashes e exit codes.
@@ -100,18 +146,26 @@ a revisão desta autorização.
 
 Após o review e o squash merge desta PR preparatória:
 
+Estado congelado atual: PR draft `#32`; branch publicada
+`foundation/FOUND-0011-branch-worktree-ownership`; worktree
+`..\geo_simulation-found-0011`. Os passos 2 a 4 abaixo registram o checkpoint
+histórico já concluído e MUST NOT ser repetidos. A retomada operacional atual
+começa pela atualização da `main`, inspeção read-only da worktree congelada e
+merge normal da nova `main` na branch da PR #32.
+
 ### 1. Atualização de `main` e preflight da worktree pausada
 
 1. a worktree principal, reservada para `main`, MUST estar limpa e executar
    fast-forward de `main` em relação a `origin/main`;
 2. o SHA de `main`, de `origin/main` e de `refs/heads/main` no remote MUST ser
    confirmado e registrado;
-3. a autorização integrada do oitavo caminho,
+3. as autorizações integradas das projeções
+   `10-audit/phase-f-validation.json` e
    `10-audit/final-readiness-validation.json`, com owner `QA/Platform`,
    categoria `PHASE_F_ADMIN`, operação `MODIFY_EXISTING`, estado `EXISTS`,
-   runtime `DOCUMENT_ONLY`, ocorrência `FOUND-0011@A0.1` e mecanismo
-   `10-audit/validate_final_readiness.py --update`, MUST ser confirmada na nova
-   `main`;
+   runtime `DOCUMENT_ONLY`, ocorrência `FOUND-0011@A0.1` e validators
+   canônicos `validate_phase_f.py` e
+   `validate_final_readiness.py --update`, MUST ser confirmadas na nova `main`;
 4. a worktree pausada `..\geo_simulation-found-0011` MUST ser inspecionada
    antes de qualquer operação mutante;
 5. qualquer divergência de branch, worktree, refs, autorização, escopo ou
@@ -187,9 +241,10 @@ git status --short --branch --untracked-files=all
 git diff --cached --name-only
 ```
 
-O merge da nova `main` somente pode começar com os sete caminhos preservados no
-checkpoint, working tree limpa, staging vazio, SHA do checkpoint registrado e
-branch ainda não publicada. Qualquer mudança staged, unstaged ou untracked
+O merge da nova `main` somente pode começar com os commits existentes
+preservados, working tree limpa, staging vazio e SHA atual registrado. A branch
+publicada deve ser atualizada somente por merge, commits normais e push normal.
+Qualquer mudança staged, unstaged ou untracked
 MUST bloquear o merge.
 
 ### 5. Merge normativo da nova `main`
@@ -219,15 +274,17 @@ O conflito esperado em `08-delivery/file-plans/FOUND-0011.md` MUST ser resolvido
 manual e conscientemente. A versão resolvida MUST preservar simultaneamente:
 
 1. as mudanças da implementação principal;
-2. a autorização de `10-audit/final-readiness-validation.json`;
-3. o owner `QA/Platform`;
-4. a categoria `PHASE_F_ADMIN`;
-5. o mecanismo `validate_final_readiness.py --update`;
-6. as decisões `DR-01` a `DR-09`;
-7. este procedimento de checkpoint;
-8. este procedimento de retomada;
-9. o escopo final de exatamente oito caminhos;
-10. rollback e evidência.
+2. a autorização de `10-audit/phase-f-validation.json`;
+3. a autorização de `10-audit/final-readiness-validation.json`;
+4. o owner `QA/Platform`;
+5. a categoria `PHASE_F_ADMIN`;
+6. os mecanismos `validate_phase_f.py` e
+   `validate_final_readiness.py --update`;
+7. as decisões `DR-01` a `DR-09`;
+8. este procedimento de checkpoint;
+9. este procedimento de retomada;
+10. o escopo final de exatamente nove caminhos;
+11. rollback e evidência.
 
 Após a resolução, MUST executar:
 
@@ -243,7 +300,7 @@ commit.
 
 ### 7. Escopo final obrigatório
 
-O diff final da implementação MUST conter exatamente estes oito caminhos:
+O diff final da implementação MUST conter exatamente estes nove caminhos:
 
 ```text
 00-governance/BRANCH_AND_WORKTREE_POLICY.md
@@ -252,18 +309,46 @@ O diff final da implementação MUST conter exatamente estes oito caminhos:
 08-delivery/test-plans/FOUND-0011.md
 CODEOWNERS
 10-audit/PHASE_F_FILE_PLAN_MATRIX.csv
+10-audit/phase-f-validation.json
 10-audit/final-readiness-validation.json
 10-audit/evidence/FOUND-0011/A0.1/review.json
 ```
 
+O staging final MUST ser explícito:
+
+```powershell
+git add -- `
+  '00-governance/BRANCH_AND_WORKTREE_POLICY.md' `
+  '08-delivery/issues/FOUND-0011.md' `
+  '08-delivery/file-plans/FOUND-0011.md' `
+  '08-delivery/test-plans/FOUND-0011.md' `
+  'CODEOWNERS' `
+  '10-audit/PHASE_F_FILE_PLAN_MATRIX.csv' `
+  '10-audit/phase-f-validation.json' `
+  '10-audit/final-readiness-validation.json' `
+  '10-audit/evidence/FOUND-0011/A0.1/review.json'
+
+git diff --cached --name-only
+git diff --cached --stat
+git diff --cached --check
+```
+
 Não existe exceção por subconjunto nesta implementação. Qualquer quantidade ou
-lista diferente de exatamente oito caminhos MUST bloquear commit, push e PR.
+lista diferente de exatamente nove caminhos MUST bloquear commit, push, PR e
+merge.
 
 ### 8. Regeneração canônica da projeção
 
-Somente depois do checkpoint, do merge da nova `main`, da resolução consciente,
-da matriz F reconciliada e da confirmação dos oito caminhos autorizados, MUST
-ser executado:
+Somente depois do checkpoint histórico, do merge da nova `main`, da resolução
+consciente, da matriz F reconciliada e da confirmação dos nove caminhos
+autorizados, MUST ser executado:
+
+```powershell
+C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
+  10-audit/validate_phase_f.py
+```
+
+O diff da projeção F MUST ser inspecionado. Em seguida, MUST ser executado:
 
 ```powershell
 C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
@@ -277,7 +362,26 @@ C:\Users\DGEO2CGEO\Documents\GitHub\geo_simulation\.venv\Scripts\python.exe `
   10-audit/validate_final_readiness.py --check
 ```
 
-A projeção é derivada e MUST NOT ser editada manualmente.
+As projeções são derivadas e MUST NOT ser editadas manualmente.
+
+### 8.1. Cascata e freshness das projeções
+
+```text
+PHASE_F_FILE_PLAN_MATRIX.csv
+├──→ phase-f-validation.json
+└──→ final-readiness-validation.json
+
+phase-f-validation.json.status/errors
+└──→ final-readiness-validation.json.phase_status/errors
+```
+
+`validate_phase_g.py` reinvoca `validate_phase_f.py`; isso não substitui a
+necessidade de versionar a projeção F atualizada. `final-readiness --check`
+valida a projeção normativa da readiness e consome status/errors publicados
+pela Fase F, mas não verifica integralmente o freshness detalhado da projeção F.
+O freshness da Fase F depende também de
+`regeneração canônica → inspeção do diff → commit da projeção →
+git diff --exit-code` limpo.
 
 ### 9. Evidência obrigatória
 
@@ -285,22 +389,29 @@ Depois de `--update`, `--check` e dos demais testes, o arquivo
 `10-audit/evidence/FOUND-0011/A0.1/review.json` MUST ser atualizado. Além dos
 requisitos já existentes, o bundle MUST registrar explicitamente:
 
-- hashes dos sete caminhos antes do checkpoint;
-- SHA do checkpoint e staged file list do checkpoint;
+- findings `P32-CI-001`, `P32-CI-002`, `P32-CI-003`, `P32-CI-004` e
+  `P32-CI-005`;
+- workflow, run, job, comando `validate_phase_f.py` e reinvocação por
+  `validate_phase_g.py`;
+- diff `1880 → 1881` e nono caminho;
+- PR preparatória, squash commit e nova `main`;
+- hashes dos caminhos antes do checkpoint histórico;
+- SHA do checkpoint histórico e staged file list correspondente;
 - confirmação da worktree limpa e do staging vazio antes do merge;
 - SHA da nova `main`, referência escolhida e comando de merge;
 - SHA do merge commit;
 - conflito detectado, arquivo conflitante e forma de resolução;
-- preservação da autorização e confirmação dos oito caminhos;
+- preservação das autorizações e confirmação dos nove caminhos;
 - hash da matriz antes e depois;
-- hash da projeção antes e depois;
-- comando `--update` e seu exit code;
-- comando `--check` e seu exit code;
-- testes e validators repetidos;
-- falhas preexistentes e sua classificação;
-- confirmação explícita de que a projeção não foi editada manualmente;
-- confirmação de que stash, rebase e force push não foram usados;
-- findings, reviews, rollback e estado factual dos gates.
+- hash da projeção F antes e depois;
+- comando e exit code do validator F;
+- confirmação de nenhuma edição manual;
+- hash da final readiness antes e depois;
+- comandos `--update` e `--check`, exit codes e resultado factual, inclusive se
+  byte-idêntico;
+- suíte final, CI verde final e falha CRLF preexistente;
+- confirmação de que amend, stash, rebase e force push não foram usados;
+- critérios e gates factuais e novo review separado.
 
 ### 10. Fechamento da implementação
 
@@ -309,39 +420,64 @@ Depois da regeneração e da atualização da evidência:
 1. todos os testes e validators aplicáveis MUST ser repetidos;
 2. `format-check` MUST registrar a falha CRLF factual, caso persista;
 3. todo `BLOCKER` e `HIGH` MUST ser resolvido;
-4. o diff MUST conter exatamente os oito caminhos autorizados;
+4. o diff MUST conter exatamente os nove caminhos autorizados;
 5. o checkpoint e o merge commit podem permanecer no histórico da branch;
 6. a futura PR principal será integrada a `main` por squash merge, que
    consolidará os commits intermediários;
 7. o histórico local MUST NOT ser reescrito ou comprimido;
-8. somente após review local a branch pode ser publicada por push normal;
-9. a PR principal MUST ser criada como draft;
+8. somente após review local a branch pode ser atualizada por push normal;
+9. a PR #32 MUST permanecer draft até CI verde e nova revisão;
 10. nenhum critério ou gate pode ser promovido sem a evidência factual
     aplicável.
 
 A sequência normativa é:
 
 ```text
-review e squash merge desta PR
-→ fast-forward da main
-→ confirmação da autorização do oitavo caminho na main
-→ inspeção e hashes dos sete caminhos
-→ staging explícito dos sete caminhos
-→ checkpoint commit local
-→ confirmação de worktree limpa
-→ merge da nova main na branch principal
-→ conflito real no file plan
+alteração preparatória
+→ review separado
+→ squash merge
+→ atualização da main
+→ merge da nova main na branch #32
+→ conflito esperado no file plan
 → resolução consciente
-→ confirmação de exatamente oito caminhos
-→ regeneração canônica da projeção
-→ readiness --check
-→ repetição de todos os testes e validators
+→ preservação das autorizações anteriores
+→ inclusão do nono caminho
+→ confirmação de exatamente nove caminhos
+→ validate_phase_f.py
+→ inspeção do diff da projeção F
+→ validate_final_readiness.py --update
+→ validate_final_readiness.py --check
+→ suíte e checks
 → atualização de review.json
-→ review local
-→ commit de conclusão, quando necessário
-→ push normal da branch
-→ PR draft principal
+→ commits normais
+→ push normal
+→ CI
+→ nova revisão da PR #32
 ```
+
+### 11. Proibições de serialização
+
+Amend, rebase, stash, force push, edição manual das projeções, descarte dos
+commits existentes, recriação da branch e fechamento ou substituição da PR #32
+são expressamente proibidos.
+
+### 12. Rollback
+
+O rollback desta PR preparatória consiste em remover somente a autorização do
+nono caminho e restaurar as declarações de escopo anteriores somente por revert
+do squash commit. Não modifica matriz ou projeções, não modifica a PR #32, não
+reescreve histórico e proíbe retomar a PR #32 enquanto a autorização estiver
+revertida.
+
+O rollback futuro da projeção F deve:
+
+1. restaurar as fontes canônicas;
+2. executar novamente `validate_phase_f.py`;
+3. conferir o diff;
+4. executar `validate_final_readiness.py --update`;
+5. executar `validate_final_readiness.py --check`;
+6. repetir os checks;
+7. nunca editar manualmente a projeção.
 
 ## Decisões do Owner aplicadas
 
