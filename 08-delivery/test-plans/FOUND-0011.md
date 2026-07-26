@@ -1,26 +1,129 @@
 # Plano de testes e critérios — FOUND-0011
 
 - **Issue:** Definir política de branches, worktrees e ownership
-- **Status de execução:** `NOT_EXECUTED`
-- **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
-- **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
+- **Status de execução:** `BLOCKED` — suíte específica 69/69; suíte de auditoria 55/57; file plan insuficiente para reconciliar a projeção final
+- **Fonte canônica:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
+- **Evidência agregada:** `/10-audit/evidence/FOUND-0011/A0.1/review.json`
+- **Regra:** nenhum resultado é `PASS` antes da execução factual. O
+  `format-check` vermelho deve permanecer vermelho e ser classificado apenas
+  após comparação reproduzível com a baseline.
 
-## Perfis de execução previstos
+## Perfis de execução
 
-- `make lint` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make typecheck` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make test` — seletor normativo; deve ser materializado/confirmado durante a implementação.
+- suíte de política inline, read-only exceto temporários fora do repositório;
+- suíte Python de `10-audit/tests`;
+- `sync_contract_registry.py --check`;
+- `validate_final_readiness.py --check`;
+- `corepack pnpm@11.15.0 run format-check`;
+- `corepack pnpm@11.15.0 run lint`;
+- `corepack pnpm@11.15.0 run typecheck`;
+- `corepack pnpm@11.15.0 run doctor`;
+- controles Git de escopo, whitespace e matriz.
 
-## Critérios canônicos e oráculos
+## Convenções da tabela
 
-| ID | Tipo | Critério | Oráculo canônico | Teste Fase F | Evidência planejada | Estado |
-|---|---|---|---|---|---|---|
-| `AC-FOUND-0011-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-01.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0011-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-02.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0011-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-03.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0011-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos normativos do sprint (`make lint`, `make test`, `make doctor` e checks aplicáveis); retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-04.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0011-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Aprovação registrada por reviewer independente sem blocker aberto. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-05.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0011-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e evidências: ids, hashes, lineage/correlation, comandos e resultados registrados. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0011/gates/AC-FOUND-0011-GATE-06.json` | `NOT_EXECUTED` |
+- **Comando P:** suíte inline que lê a política, `CODEOWNERS`, matrizes e estado
+  Git sem criar fixture versionada.
+- **Comando G:** comandos Git read-only da worktree da issue e da principal.
+- **Factual:** preenchido após a execução no evidence bundle.
+- **Estado inicial:** `NOT_EXECUTED`; o resultado final deve usar apenas estado
+  factual já existente no repositório, como `PASS`, `FAIL`, `NOT_EXECUTED` ou
+  `NOT_APPLICABLE`.
+
+## Branch naming
+
+| Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `BR-01` | nomes válidos | sete exemplos aprovados | P | regex e len ≤100 | todos aceitos | PASS | GATE-03 | `review.json#/tests/BR-01` | all | `PASS` |
+| `BR-02` | prefixo inválido | `feature/GEO-0701-aoi` | P | regex | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-02` | all | `PASS` |
+| `BR-03` | ID ausente | `docs/policy-without-id` | P | regex | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-03` | all | `PASS` |
+| `BR-04` | ID lowercase | `foundation/found-0011-policy` | P | regex | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-04` | all | `PASS` |
+| `BR-05` | espaço | `fix/GEO-0903 idempotency` | P | regex | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-05` | all | `PASS` |
+| `BR-06` | slug vazio | `foundation/FOUND-0011-` | P | regex | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-06` | all | `PASS` |
+| `BR-07` | comprimento 100 | nome sintético de 100 chars | P | regex e len | aceito | PASS | GATE-03 | `review.json#/tests/BR-07` | all | `PASS` |
+| `BR-08` | comprimento 101 | nome sintético de 101 chars | P | limite 100 | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-08` | all | `PASS` |
+| `BR-09` | exceção Dependabot | `dependabot/npm_and_yarn/x` | P | exceção exata `dependabot/**` | aceito como automação | PASS | GATE-03 | `review.json#/tests/BR-09` | all | `PASS` |
+| `BR-10` | outro bot | `renovate/npm` sem autorização | P | somente Dependabot automático | rejeitado | PASS | GATE-03 | `review.json#/tests/BR-10` | all | `PASS` |
+| `BR-11` | base divergente | SHA base ≠ main/remote | P | preflight fail-closed | início bloqueado | PASS | GATE-01 | `review.json#/tests/BR-11` | all | `PASS` |
+
+## Worktrees
+
+| Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `WT-01` | branch única | inventário porcelain | G/P | um branch por worktree | verdadeiro | PASS | GATE-03 | `review.json#/tests/WT-01` | Windows | `PASS` |
+| `WT-02` | principal em main | worktree principal | G | branch `main`, limpa | verdadeiro | PASS | GATE-01 | `review.json#/tests/WT-02` | Windows | `PASS` |
+| `WT-03` | detached HEAD | cenário documental controlado | P | escrita proibida | bloqueado | PASS | GATE-03 | `review.json#/tests/WT-03` | all | `PASS` |
+| `WT-04` | worktree suja | status sintético com modificação | P | reutilização proibida | bloqueado | PASS | GATE-03 | `review.json#/tests/WT-04` | all | `PASS` |
+| `WT-05` | cleanup | merge + inventário de arquivos | P | inspeção antes da remoção | exigida | PASS | GATE-06 | `review.json#/tests/WT-05` | all | `PASS` |
+| `WT-06` | path Windows | `..\geo_simulation-found-0011` | P | comando normativo presente | válido | PASS | GATE-03 | `review.json#/tests/WT-06` | Windows | `PASS` |
+| `WT-07` | path Linux | `../geo_simulation-found-0011` | P | equivalente documentado | válido | PASS | GATE-03 | `review.json#/tests/WT-07` | Linux/macOS documental | `PASS` |
+| `WT-08` | prune | `prunable`/prune automático | P | não autoriza cleanup | rejeitado | PASS | GATE-03 | `review.json#/tests/WT-08` | all | `PASS` |
+
+## Concorrência
+
+| Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `CC-01` | PR no mesmo path | PR sintética toca `CODEOWNERS` | P | overlap bloqueia | bloqueado | PASS | GATE-03 | `review.json#/tests/CC-01` | all | `PASS` |
+| `CC-02` | worktree concorrente | dois writers no mesmo path | P | overlap bloqueia | bloqueado | PASS | GATE-03 | `review.json#/tests/CC-02` | all | `PASS` |
+| `CC-03` | duas issues no CODEOWNERS | FOUND-0001 e FOUND-0011 | P | ordem FCR-003 | serializado | PASS | GATE-03 | `review.json#/tests/CC-03` | all | `PASS` |
+| `CC-04` | ausência de lock | nenhum lock/claim/lease | P | não é autorização | bloqueio permanece | PASS | GATE-03 | `review.json#/tests/CC-04` | all | `PASS` |
+| `CC-05` | collision register | `FCR-003` | P | `RESOLVED` + dependência correta | válido | PASS | GATE-03 | `review.json#/tests/CC-05` | all | `PASS` |
+| `CC-06` | central sem serialização | path central com dois writers | P | escrita proibida | bloqueado | PASS | GATE-03 | `review.json#/tests/CC-06` | all | `PASS` |
+
+## CODEOWNERS
+
+| Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `CO-01` | arquivo ativo | `/CODEOWNERS` | P | arquivo raiz existe | verdadeiro | PASS | GATE-03 | `review.json#/tests/CO-01` | all | `PASS` |
+| `CO-02` | sintaxe | linhas não comentário | P | pattern + owner | válido | PASS | GATE-03 | `review.json#/tests/CO-02` | all | `PASS` |
+| `CO-03` | handle real | `@raphaelperrut` | P | único handle autorizado | verdadeiro | PASS | GATE-03 | `review.json#/tests/CO-03` | all | `PASS` |
+| `CO-04` | Team inexistente | `@platform` | P | handle proibido | rejeitado | PASS | GATE-03 | `review.json#/tests/CO-04` | all | `PASS` |
+| `CO-05` | precedência | fallback + específico posterior | P | última regra prevalece | específico aplicável | PASS | GATE-03 | `review.json#/tests/CO-05` | all | `PASS` |
+| `CO-06` | fallback | caminho sem regra específica | P | `* @raphaelperrut` | coberto | PASS | GATE-03 | `review.json#/tests/CO-06` | all | `PASS` |
+| `CO-07` | cobertura central | paths centrais aprovados | P | todas as regras presentes | coberto | PASS | GATE-03 | `review.json#/tests/CO-07` | all | `PASS` |
+| `CO-08` | owner do arquivo | `/CODEOWNERS` | P | owner explícito real | coberto | PASS | GATE-03 | `review.json#/tests/CO-08` | all | `PASS` |
+| `CO-09` | autor independente | autor = owner | P | não conta como independente | rejeitado como review independente | PASS | GATE-05 | `review.json#/tests/CO-09` | all | `PASS` |
+
+## Escopo
+
+| Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `SC-01` | somente sete paths | diff + untracked | G/P | conjunto = sete autorizados | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-01` | Windows | `PASS` |
+| `SC-02` | nenhum funcional | paths/diff | P | sem Python/TS/produto | verdadeiro | PASS | GATE-02 | `review.json#/tests/SC-02` | all | `PASS` |
+| `SC-03` | nenhum gate | diff | P | A0/piloto/produção não promovidos | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-03` | all | `PASS` |
+| `SC-04` | nenhuma config remota | inventário de ações | P | somente consultas + push/PR ao final | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-04` | all | `PASS` |
+| `SC-05` | matriz restrita | baseline × branch | P | somente FOUND-0011 muda; uma linha própria adicionada | verdadeiro | PASS | GATE-03 | `review.json#/tests/SC-05` | all | `PASS` |
+
+## Critérios canônicos e resultados
+
+| ID | Oráculo resumido | Evidência | Estado factual atual |
+|---|---|---|---|
+| `AC-FOUND-0011-GATE-01` | diff limitado, requisito e configuração remota inalterados | `review.json#/criteria/AC-FOUND-0011-GATE-01` | `PASS` |
+| `AC-FOUND-0011-GATE-02` | invariantes e superfícies de produto inalterados | `review.json#/criteria/AC-FOUND-0011-GATE-02` | `PASS` |
+| `AC-FOUND-0011-GATE-03` | ownership, serialização, regex e CODEOWNERS válidos | `review.json#/criteria/AC-FOUND-0011-GATE-03` | `PASS` |
+| `AC-FOUND-0011-GATE-04` | suíte, lint, typecheck, doctor e format-check factuais | `review.json#/criteria/AC-FOUND-0011-GATE-04` | `BLOCKED` |
+| `AC-FOUND-0011-GATE-05` | review separado; waiver não é PASS | `review.json#/criteria/AC-FOUND-0011-GATE-05` | `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` |
+| `AC-FOUND-0011-GATE-06` | evidence bundle, hashes, lineage, rollback e handoff | `review.json#/criteria/AC-FOUND-0011-GATE-06` | `PASS` |
+
+## Execução factual agregada
+
+| Comando/check | Exit code | Resultado factual |
+|---|---:|---|
+| suíte inline BR/WT/CC/CO/SC + estrutura da política | 0 | `PASS`, 69/69 |
+| `unittest discover` após correção do materializer | 1 | `FAIL`, 55/57; duas falhas por projeção readiness stale |
+| `sync_contract_registry.py --check` | 0 | `PASS` |
+| `validate_final_readiness.py --check` | 1 | `FAIL`; `planned_file_rows=1881`, projeção versionada stale |
+| `pnpm format-check` na main, antes/depois | 1 | `PREEXISTING_TOOLCHAIN_FAILURE`, somente `valid.ts` |
+| `pnpm lint` na main com ambiente existente | 0 | `PASS` |
+| `pnpm typecheck` na main com ambiente existente | 0 | `PASS` |
+| `pnpm doctor` na main com ambiente existente | 0 | `PASS`, 81/81 |
+| quatro comandos pnpm na worktree da issue | 1 cada | `BLOCKED_ENVIRONMENT`; guard `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`, sem instalação |
+| diff/hash de `valid.ts` entre main e issue | 0 | idêntico, SHA-256 `84f9fedf...d05aad` |
+
+O blocker de projeção requer
+`/10-audit/final-readiness-validation.json`. Como esse é um oitavo caminho,
+nenhum update, commit, push ou PR foi executado. O problema CRLF de `valid.ts`
+permanece fora do escopo e não foi mascarado.
 
 ## Gate por ocorrência
 
@@ -28,11 +131,14 @@
 |---|---|---|---:|
 | `FOUND-0011@A0.1` | `IMPLEMENTATION_OWNER` | Evitar sobreposição de arquivos centrais entre agentes. | YES |
 
-## Evidências mínimas
+## Limitações obrigatórias
 
-- resultado bruto e resumo dos testes;
-- versão/commit/ambiente;
-- fixtures e hashes aplicáveis;
-- diff de contratos/migrations quando aplicável;
-- review independente e rollback;
-- vínculo inequívoco com cada `criterion_id`.
+- Testes negativos de worktree são simulações/inspeções controladas; nenhuma
+  worktree destrutiva adicional é criada.
+- Linux/macOS é validado documentalmente nesta sessão Windows e permanece
+  sujeito à execução futura em CI/host compatível.
+- `CODEX_REVIEW`, Owner review, deferred Owner re-review e CI são posteriores à
+  sessão escritora.
+- O waiver humano independente permanece
+  `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, nunca `PASS`.
+- Nenhum resultado promove `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.

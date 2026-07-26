@@ -1,16 +1,28 @@
 * @raphaelperrut
 
+# Repository-wide structural ownership.
 /apps/ @raphaelperrut
 /contexts/ @raphaelperrut
 /platform/ @raphaelperrut
 /infra/ @raphaelperrut
 /migrations/ @raphaelperrut
 
+# Central governance, contracts, gates, audit, and automation.
+/00-governance/ @raphaelperrut
+/05-contracts/ @raphaelperrut
+/09-status/gates/ @raphaelperrut
+/10-audit/ @raphaelperrut
+/.github/workflows/ @raphaelperrut
+
+# Central root files. The repository operates in CURRENT_SINGLE_OWNER_MODE;
+# these explicit rules improve routing but do not create human segregation.
+/AGENTS.md @raphaelperrut
+/.gitattributes @raphaelperrut
+/.editorconfig @raphaelperrut
+/CODEOWNERS @raphaelperrut
 /pyproject.toml @raphaelperrut
 /package.json @raphaelperrut
 /pnpm-workspace.yaml @raphaelperrut
 /Makefile @raphaelperrut
-/CODEOWNERS @raphaelperrut
 /turbo.json @raphaelperrut
 /.gitignore @raphaelperrut
-/.editorconfig @raphaelperrut

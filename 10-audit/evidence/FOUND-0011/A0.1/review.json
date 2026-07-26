@@ -1,0 +1,510 @@
+{
+  "schema": "geo-simulation.issue-review",
+  "schema_version": "2.0",
+  "issue": {
+    "id": "FOUND-0011",
+    "github_number": 18,
+    "title": "Definir política de branches, worktrees e ownership",
+    "state_at_preflight": "OPEN",
+    "milestone": "A0.1"
+  },
+  "occurrence": "FOUND-0011@A0.1",
+  "sprint": "A0.1",
+  "objective": "Evitar sobreposição de arquivos centrais entre agentes por meio de política versionada de branches, worktrees, concorrência, ownership e CODEOWNERS.",
+  "status": "BLOCKED",
+  "branch": "foundation/FOUND-0011-branch-worktree-ownership",
+  "base_branch": "main",
+  "base_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+  "remote_main_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+  "commit_sha": null,
+  "commit_sha_status": "NOT_AVAILABLE_BEFORE_COMMIT; the evidence file is part of the candidate commit and no hash is invented",
+  "repository": "raphaelperrut/geo_simulation",
+  "operating_system": {
+    "family": "Windows",
+    "shell": "PowerShell",
+    "timezone": "America/Sao_Paulo",
+    "git_core_autocrlf": "true"
+  },
+  "tool_versions": {
+    "git": "2.54.0.windows.1",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "decisions": {
+    "DR-01": "Phase F matrix modification limited to FOUND-0011@A0.1 and its administrative self-row.",
+    "DR-02": "Approved branch regex and maximum length of 100 characters.",
+    "DR-03": "Only dependabot/** is an automatic branch exception.",
+    "DR-04": "Rebase only before first push; merge origin/main after publication; force push prohibited.",
+    "DR-05": "Issue worktrees use a sibling geo_simulation-<identifier> directory.",
+    "DR-06": "Signed commit only with previously configured and validated signing key; no signing key was configured.",
+    "DR-07": "Hotfix uses fix/<issue>-<slug> and remains gated.",
+    "DR-08": "CODEOWNERS uses only the real @raphaelperrut handle and preserves bounded-context ownership authority.",
+    "DR-09": "Remote enforcement remains out of scope and is a future follow-up."
+  },
+  "dependencies": {
+    "normative": [],
+    "derived_execution": [
+      "FOUND-0001"
+    ],
+    "evidence": "FOUND-0001 is integrated; FCR-003 serializes FOUND-0001@A0.1 -> FOUND-0011@A0.1 for /CODEOWNERS",
+    "status": "SATISFIED"
+  },
+  "file_plan": {
+    "authorized_count": 7,
+    "state": "BLOCKED_FILE_PLAN",
+    "paths": [
+      {
+        "path": "08-delivery/issues/FOUND-0011.md",
+        "operation": "MODIFY_EXISTING",
+        "owner": "PLATFORM"
+      },
+      {
+        "path": "08-delivery/file-plans/FOUND-0011.md",
+        "operation": "MODIFY_EXISTING",
+        "owner": "PLATFORM"
+      },
+      {
+        "path": "08-delivery/test-plans/FOUND-0011.md",
+        "operation": "MODIFY_EXISTING",
+        "owner": "QA"
+      },
+      {
+        "path": "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+        "operation": "CREATE",
+        "owner": "Tech Lead"
+      },
+      {
+        "path": "CODEOWNERS",
+        "operation": "MODIFY_EXISTING",
+        "owner": "Platform"
+      },
+      {
+        "path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+        "operation": "MODIFY_EXISTING",
+        "owner": "PLATFORM"
+      },
+      {
+        "path": "10-audit/evidence/FOUND-0011/A0.1/review.json",
+        "operation": "CREATE",
+        "owner": "QA"
+      }
+    ]
+  },
+  "changed_files": {
+    "expected": [
+      "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+      "08-delivery/file-plans/FOUND-0011.md",
+      "08-delivery/issues/FOUND-0011.md",
+      "08-delivery/test-plans/FOUND-0011.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/evidence/FOUND-0011/A0.1/review.json",
+      "CODEOWNERS"
+    ],
+    "actual": [
+      "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+      "08-delivery/file-plans/FOUND-0011.md",
+      "08-delivery/issues/FOUND-0011.md",
+      "08-delivery/test-plans/FOUND-0011.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/evidence/FOUND-0011/A0.1/review.json",
+      "CODEOWNERS"
+    ],
+    "unexpected": []
+  },
+  "file_hashes": {
+    "algorithm": "SHA-256",
+    "normalization": "raw bytes; self-hash is not recorded because it is self-referential",
+    "artifacts": [
+      {
+        "path": "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+        "sha256_raw": "b1531052a6380b7662f8337536bbecfdb1c2f39602f5ab0193afefc6512ffb66"
+      },
+      {
+        "path": "08-delivery/file-plans/FOUND-0011.md",
+        "sha256_raw": "f715972bf79f67fe306e9e6b9b28de0613eae7d6b855e0f4111efadba533c77c"
+      },
+      {
+        "path": "08-delivery/issues/FOUND-0011.md",
+        "sha256_raw": "ca1d5def5090a5018ca05a297b581d160cd876286bccf6e285c44838d285c2f5"
+      },
+      {
+        "path": "08-delivery/test-plans/FOUND-0011.md",
+        "sha256_raw": "a078e6cdc120d7c769bc12567677588ffbc925930e45c324d05f04a0d9f5e350"
+      },
+      {
+        "path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+        "sha256_raw": "c6ec2c56aa4d3e6a3be9a63293ebebeb88597daf9d40b7b07fc88925fca8d33b"
+      },
+      {
+        "path": "CODEOWNERS",
+        "sha256_raw": "e5b5afeb7a3231ab6e8584b45de429a1402bb313b30345ff053958105ebdafed"
+      }
+    ],
+    "self_hash": {
+      "path": "10-audit/evidence/FOUND-0011/A0.1/review.json",
+      "status": "NOT_RECORDED_SELF_REFERENTIAL"
+    }
+  },
+  "branch_inventory": {
+    "preflight": {
+      "local_found_0011_branch": false,
+      "remote_found_0011_branch": false,
+      "open_pull_requests": 0
+    },
+    "implementation_branch_created": true,
+    "published": false
+  },
+  "worktree_inventory": {
+    "preflight_count": 1,
+    "current_count": 2,
+    "primary": {
+      "branch": "main",
+      "head": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+      "reserved_for_main": true,
+      "clean_at_preflight": true
+    },
+    "issue": {
+      "branch": "foundation/FOUND-0011-branch-worktree-ownership",
+      "head_at_creation": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+      "sibling_identifier": "geo_simulation-found-0011",
+      "detached": false,
+      "locked": false
+    }
+  },
+  "pull_request_inventory": {
+    "preflight_open": [],
+    "collision": "NONE",
+    "draft_pull_request": "NOT_CREATED"
+  },
+  "collision_preflight": {
+    "status": "PASS",
+    "issue_confirmed": true,
+    "owner_confirmed": true,
+    "dependencies_confirmed": true,
+    "entry_gate_confirmed": true,
+    "collision_register_checked": true,
+    "worktrees_checked": true,
+    "branches_checked": true,
+    "pull_requests_checked": true,
+    "planned_paths_compared": true,
+    "concurrent_writer": false,
+    "fcr_003": "RESOLVED_BY_SERIALIZATION",
+    "technical_lock_interpretation": "Absence of a lock, claim, or lease is not authorization for concurrent writing."
+  },
+  "central_files": {
+    "classification_documented": true,
+    "serialization_documented": true,
+    "categories": [
+      "repository governance",
+      "build and toolchain",
+      "automation",
+      "contracts and schemas",
+      "migrations",
+      "audit, gates, status and registries",
+      "validators"
+    ],
+    "overlapping_write_policy": "FAIL_CLOSED"
+  },
+  "codeowners": {
+    "active_path": "CODEOWNERS",
+    "fallback_preserved": "* @raphaelperrut",
+    "only_real_handle": "@raphaelperrut",
+    "central_rules_added": true,
+    "bounded_context_ownership_redefined": false,
+    "operating_mode": "CURRENT_SINGLE_OWNER_MODE",
+    "human_segregation_created": false,
+    "required_codeowners_review_proven": false,
+    "remote_enforcement_changed": false
+  },
+  "tests": {
+    "status": "PASS_39_OF_39_POLICY_CASES",
+    "branch": {
+      "BR-01": "PASS",
+      "BR-02": "PASS",
+      "BR-03": "PASS",
+      "BR-04": "PASS",
+      "BR-05": "PASS",
+      "BR-06": "PASS",
+      "BR-07": "PASS",
+      "BR-08": "PASS",
+      "BR-09": "PASS",
+      "BR-10": "PASS",
+      "BR-11": "PASS"
+    },
+    "worktree": {
+      "WT-01": "PASS",
+      "WT-02": "PASS",
+      "WT-03": "PASS",
+      "WT-04": "PASS",
+      "WT-05": "PASS",
+      "WT-06": "PASS",
+      "WT-07": "PASS",
+      "WT-08": "PASS"
+    },
+    "concurrency": {
+      "CC-01": "PASS",
+      "CC-02": "PASS",
+      "CC-03": "PASS",
+      "CC-04": "PASS",
+      "CC-05": "PASS",
+      "CC-06": "PASS"
+    },
+    "codeowners": {
+      "CO-01": "PASS",
+      "CO-02": "PASS",
+      "CO-03": "PASS",
+      "CO-04": "PASS",
+      "CO-05": "PASS",
+      "CO-06": "PASS",
+      "CO-07": "PASS",
+      "CO-08": "PASS",
+      "CO-09": "PASS"
+    },
+    "scope": {
+      "SC-01": "PASS",
+      "SC-02": "PASS",
+      "SC-03": "PASS",
+      "SC-04": "PASS",
+      "SC-05": "PASS"
+    }
+  },
+  "commands": [
+    {
+      "id": "policy_conformance",
+      "command": "inline Python policy, CODEOWNERS, matrix, worktree and scope conformance suite",
+      "exit_code": 0,
+      "result": "PASS",
+      "checks": 69
+    },
+    {
+      "id": "unit_tests",
+      "command": "main-worktree .venv Python -m unittest discover -s 10-audit/tests -p test_*.py -v",
+      "exit_code": 1,
+      "result": "FAIL_55_OF_57",
+      "detail": "Only test_check_does_not_modify_attestation and test_check_ignores_repository_files_difference fail; both report the authorized Phase F matrix change makes the versioned final-readiness projection stale."
+    },
+    {
+      "id": "sync_contract_registry",
+      "command": "main-worktree .venv Python 10-audit/sync_contract_registry.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "validate_final_readiness",
+      "command": "main-worktree .venv Python 10-audit/validate_final_readiness.py --check",
+      "exit_code": 1,
+      "result": "FAIL_FILE_PLAN",
+      "detail": "planned_file_rows=1881; updating 10-audit/final-readiness-validation.json would require an unauthorized eighth path."
+    },
+    {
+      "id": "format_check_main_baseline",
+      "command": "corepack pnpm@11.15.0 run format-check",
+      "working_copy": "main",
+      "exit_code": 1,
+      "result": "PREEXISTING_TOOLCHAIN_FAILURE",
+      "detail": "Prettier reports tools/toolchain/fixtures/valid.ts; file is outside FOUND-0011."
+    },
+    {
+      "id": "format_check_issue_before",
+      "command": "corepack pnpm@11.15.0 run format-check",
+      "working_copy": "issue worktree before policy changes",
+      "exit_code": null,
+      "result": "NOT_EXECUTED",
+      "detail": "The pre-write comparison used main. The issue worktree has no local node_modules or .venv, and the request prohibits installing or creating them."
+    },
+    {
+      "id": "format_check_issue_after",
+      "command": "corepack pnpm@11.15.0 run format-check",
+      "working_copy": "issue worktree after policy changes",
+      "exit_code": 1,
+      "result": "BLOCKED_ENVIRONMENT",
+      "detail": "ERR_PNPM_VERIFY_DEPS_BEFORE_RUN before lifecycle; no installation was performed."
+    },
+    {
+      "id": "lint",
+      "command": "corepack pnpm@11.15.0 run lint",
+      "working_copy": "issue worktree",
+      "exit_code": 1,
+      "result": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "typecheck",
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "working_copy": "issue worktree",
+      "exit_code": 1,
+      "result": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "doctor",
+      "command": "corepack pnpm@11.15.0 run doctor",
+      "working_copy": "issue worktree",
+      "exit_code": 1,
+      "result": "BLOCKED_ENVIRONMENT"
+    },
+    {
+      "id": "toolchain_main_after",
+      "command": "corepack pnpm@11.15.0 run format-check; lint; typecheck; doctor",
+      "working_copy": "main with existing dependencies; FOUND-0011 changes are documentation-only",
+      "exit_codes": {
+        "format_check": 1,
+        "lint": 0,
+        "typecheck": 0,
+        "doctor": 0
+      },
+      "result": "FORMAT_PREEXISTING_FAILURE; LINT_TYPECHECK_DOCTOR_PASS",
+      "doctor_checks": "81/81"
+    },
+    {
+      "id": "valid_ts_baseline_comparison",
+      "command": "git diff --exit-code main -- tools/toolchain/fixtures/valid.ts; SHA-256 comparison",
+      "exit_code": 0,
+      "result": "PASS_IDENTICAL",
+      "sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad"
+    },
+    {
+      "id": "phase_f_validator_diagnostic_attempt",
+      "command": "Python 10-audit/validate_phase_f.py",
+      "exit_code": 1,
+      "result": "DIAGNOSTIC_ABORTED_NO_CHANGE",
+      "detail": "The validator attempted to write its versioned projection and was denied. Immediate scope check confirmed no eighth file changed; the command was not rerun."
+    }
+  ],
+  "exit_codes": {
+    "policy_conformance": 0,
+    "unit_tests": 1,
+    "sync_contract_registry": 0,
+    "validate_final_readiness": 1,
+    "format_check_main_baseline": 1,
+    "format_check_issue_before": null,
+    "format_check_issue_after": 1,
+    "lint": 1,
+    "typecheck": 1,
+    "doctor": 1,
+    "lint_main": 0,
+    "typecheck_main": 0,
+    "doctor_main": 0
+  },
+  "criteria": {
+    "AC-FOUND-0011-GATE-01": "PASS",
+    "AC-FOUND-0011-GATE-02": "PASS",
+    "AC-FOUND-0011-GATE-03": "PASS",
+    "AC-FOUND-0011-GATE-04": "BLOCKED",
+    "AC-FOUND-0011-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "AC-FOUND-0011-GATE-06": "PASS"
+  },
+  "reviews": {
+    "implementation_session": {
+      "status": "BLOCKED_FILE_PLAN",
+      "separate_writer_worktree": true
+    },
+    "CODEX_REVIEW": {
+      "status": "NOT_EXECUTED",
+      "counts_as_human_independent_review": false
+    },
+    "OWNER_REVIEW": {
+      "status": "NOT_EXECUTED",
+      "counts_as_human_independent_review": false
+    },
+    "OWNER_DEFERRED_REVIEW": {
+      "status": "NOT_EXECUTED",
+      "counts_as_human_independent_review": false
+    },
+    "HUMAN_INDEPENDENT_REVIEW": {
+      "reviewer": "NOT_ASSIGNED",
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "decision": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "counts_as_human_independent_review": false,
+      "expires": "A0_1_EXIT"
+    }
+  },
+  "waivers": [
+    {
+      "id": "A0_1_SOLO_REVIEW",
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "pass": false,
+      "source": "09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md",
+      "limitation": "Reduced assurance; separate Codex review, Owner review, deferred Owner re-review and green CI remain required before integration."
+    }
+  ],
+  "risks": [
+    "Single-owner mode does not provide independent human segregation or bus-factor resilience.",
+    "Remote rulesets, branch protection, required approvals and required CODEOWNERS review are not proven or changed by this issue.",
+    "The Windows toolchain baseline has a preexisting Prettier failure on tools/toolchain/fixtures/valid.ts; FOUND-0011 does not own that path.",
+    "Linux/macOS worktree commands are documented but not executed in this Windows session.",
+    "The authorized Phase F matrix self-row makes the final-readiness projection stale. Fixing it requires 10-audit/final-readiness-validation.json, an unauthorized eighth path."
+  ],
+  "limitations": {
+    "api": "NOT_APPLICABLE_UNCHANGED",
+    "database": "NOT_APPLICABLE_UNCHANGED",
+    "frontend": "NOT_APPLICABLE_UNCHANGED",
+    "geo": "NOT_APPLICABLE_UNCHANGED",
+    "ai": "NOT_APPLICABLE_UNCHANGED",
+    "contracts": "UNCHANGED",
+    "schemas": "UNCHANGED",
+    "migrations": "UNCHANGED",
+    "remote_configuration": "OUT_OF_SCOPE_UNCHANGED",
+    "a0_1_exit": "NOT_EXECUTED",
+    "a0_exit": "NOT_EXECUTED",
+    "pilot_launch": "NO_GO_CURRENTLY",
+    "production": "NO_GO_CURRENTLY"
+  },
+  "blocker": {
+    "verdict": "FOUND_0011_IMPLEMENTATION_BLOCKED_FILE_PLAN",
+    "severity": "BLOCKER",
+    "required_path": "10-audit/final-readiness-validation.json",
+    "required_operation": "REGENERATE_WITH_CANONICAL_VALIDATOR",
+    "authorized": false,
+    "reason": "The authorized matrix reconciliation changes planned_file_rows from 1880 to 1881 and the check-mode readiness validator fails until its versioned projection is regenerated.",
+    "actions_not_executed": [
+      "staging",
+      "commit",
+      "push",
+      "draft pull request"
+    ],
+    "resolution_required": "Formal file-plan authorization for the eighth path, followed by canonical regeneration and full validation rerun."
+  },
+  "rollback": {
+    "before_integration": [
+      "Discard or revert only the seven authorized issue-branch paths.",
+      "Do not change main, rewrite history, prune worktrees, or force-remove a worktree."
+    ],
+    "after_integration": [
+      "Create a dedicated rollback branch from current main.",
+      "Use git revert for the integrated FOUND-0011 commit and open a reviewed rollback pull request.",
+      "Restore only FOUND-0011@A0.1 matrix rows and preserve FOUND-0001 and FCR-003.",
+      "Preserve or supersede integrated evidence; do not erase history."
+    ],
+    "validation": [
+      "rerun policy conformance and scope tests",
+      "rerun the Python audit suite and check-mode validators",
+      "rerun applicable pinned toolchain checks",
+      "confirm both worktrees are clean"
+    ]
+  },
+  "lineage": {
+    "source_of_truth": [
+      "00-governance/START_HERE.md",
+      "10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv",
+      "03-architecture/adrs/ADR-011-estrutura-do-monorepo-e-ownership-modular.md",
+      "06-quality/SPRINT_REVIEW_STANDARD.md",
+      "10-audit/phase-f-reviews/sprint-a0-1-fundacao-modular-boundaries-e-governanca-de-codigo.md",
+      "08-delivery/issues/FOUND-0011.md",
+      "08-delivery/file-plans/FOUND-0011.md",
+      "08-delivery/test-plans/FOUND-0011.md",
+      "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv"
+    ],
+    "base_commit": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+    "candidate_commit": "NOT_CREATED_BLOCKED_FILE_PLAN",
+    "pull_request": "NOT_CREATED"
+  },
+  "timestamps": {
+    "preflight_started_at": "2026-07-25T18:42:00-03:00",
+    "worktree_created_at": "2026-07-25T18:47:00-03:00",
+    "evidence_created_at": "2026-07-25T19:16:16.7882126-03:00",
+    "validation_completed_at": "2026-07-25T20:12:05.6885172-03:00",
+    "commit_created_at": null,
+    "push_completed_at": null,
+    "pull_request_created_at": null
+  }
+}
