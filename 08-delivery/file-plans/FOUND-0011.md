@@ -21,6 +21,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/test-plans/FOUND-0011.md` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0011.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | Tech Lead | `PLANNED_NOT_CREATED` | NO |
@@ -44,6 +45,28 @@ Ela não modifica a matriz nesta PR.
 - **Validação futura:** diff restrito às linhas de `FOUND-0011@A0.1`; validação estrutural da matriz e dos shared paths; `unittest` de `10-audit/tests`; `sync_contract_registry.py --check`; `validate_final_readiness.py --check`; `git diff --check`; e review independente.
 - **Evidência futura:** resultados por `criterion_id`, diff exato e review em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; nenhum bundle de evidência é criado por esta alteração preparatória.
 - **Rollback desta autorização:** revert seletivo somente da linha e desta seção adicionadas ao file plan, sem alteração da matriz, sem reescrita de histórico e sem impacto sobre a entrega já integrada da FOUND-0001.
+
+## Autorização preparatória para a projeção de Final Readiness
+
+Esta alteração preparatória autoriza a futura regeneração canônica de
+`10-audit/final-readiness-validation.json`.
+
+A projeção não é modificada nesta PR.
+A implementação principal da FOUND-0011 permanece pausada até o merge e
+a revisão desta autorização.
+
+- **Caminho e operação futura:** `MODIFY_EXISTING` em `/10-audit/final-readiness-validation.json`.
+- **Owner canônico:** `QA/Platform`, conforme a ocorrência existente de `FOUND-0008@A0.1` para o mesmo caminho na matriz da Fase F e em seu file plan; o owner primário da FOUND-0011 permanece `PLATFORM`.
+- **Classificação, ocorrência e estado:** `PHASE_F_ADMIN`; `DOCUMENT_ONLY`; `FOUND-0011@A0.1`; arquivo físico `EXISTS`; operação futura `PLANNED_NOT_IMPLEMENTED`, sem declarar runtime.
+- **Justificativa:** a implementação principal da FOUND-0011 modifica legitimamente `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` ao adicionar uma linha administrativa autorizada para a própria ocorrência, elevando `planned_file_rows` de `1880` para `1881`. `/10-audit/final-readiness-validation.json` é a projeção versionada derivada dessa matriz e das demais fontes canônicas; após a alteração da matriz, deve ser regenerada pelo mecanismo canônico para que `10-audit/validate_final_readiness.py --check` deixe de reportar a projeção normativa como stale.
+- **Dependência e limitação de escopo:** a regeneração futura depende do merge e da revisão desta autorização e deve refletir somente as alterações já autorizadas nas fontes canônicas da FOUND-0011, inclusive a linha administrativa da matriz. Esta autorização não permite edição manual nem conteúdo arbitrário na projeção, não autoriza outro path e não regenera ou modifica a projeção nesta PR.
+- **Critérios relacionados:** `AC-FOUND-0011-GATE-01`, `AC-FOUND-0011-GATE-03`, `AC-FOUND-0011-GATE-04`, `AC-FOUND-0011-GATE-05` e `AC-FOUND-0011-GATE-06`, preservados em `NOT_EXECUTED` nesta alteração preparatória.
+- **Teste e validator futuros:** executar `10-audit/validate_final_readiness.py --update` exclusivamente para a regeneração canônica após reconciliar a branch principal com `main`; depois executar `unittest` de `10-audit/tests`, `10-audit/sync_contract_registry.py --check`, `10-audit/validate_final_readiness.py --check` e `git diff --check`. Nenhum validator em modo de escrita integra esta PR.
+- **Evidência futura:** registrar o diff exato, hashes e exit codes dos comandos por `criterion_id` em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; a presente PR não cria nem modifica evidência.
+- **Serialização operacional:** a branch `foundation/FOUND-0011-branch-worktree-ownership`, na worktree `..\geo_simulation-found-0011`, permanece local, não publicada, frozen e read-only durante esta PR. A ordem obrigatória é `alteração preparatória do file plan → review → merge → atualização de main → reconciliação segura da branch principal → regeneração da projeção → repetição dos validadores`. Não é permitida escrita simultânea nas worktrees preparatória e principal da implementação.
+- **Risco:** uma regeneração antecipada, manual ou concorrente pode incorporar fontes não autorizadas, mascarar uma projeção stale ou ampliar o diff. O controle é manter a implementação pausada, usar somente o validator canônico após o merge e revisar que a futura projeção reflita exclusivamente as fontes autorizadas.
+- **Rollback desta PR preparatória:** remover somente a entrada de `/10-audit/final-readiness-validation.json` e esta seção do file plan por revert em PR após integração, sem reescrever histórico; não modificar a matriz, a projeção, os sete arquivos da implementação pausada nem a branch principal da implementação; preservar a worktree pausada até a decisão de retomada.
+- **Rollback futuro da projeção:** restaurar primeiro as fontes canônicas autorizadas e então regenerar a projeção pelo validator; nunca editar manualmente para simular consistência; executar novamente `10-audit/validate_final_readiness.py --check` e registrar hashes e exit codes.
 
 ## Decisões do Owner para a implementação futura
 
