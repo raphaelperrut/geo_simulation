@@ -2,8 +2,11 @@
 
 - **Issue:** Definir política de branches, worktrees e ownership
 - **Owner primário:** `PLATFORM`
-- **Status:** `PLANNED_NOT_IMPLEMENTED`
-- **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
+- **Status:** `IN_PROGRESS` — exatamente nove caminhos materializados,
+  reconciliados ou regenerados; CI verde incorporado até o evidence cutoff,
+  com CI do novo HEAD e review separado sujeitos a verificação externa
+- **Regra:** somente os nove caminhos abaixo estão autorizados. Nenhum deles
+  declara runtime ou funcionalidade de produto.
 
 ## Ocorrências
 
@@ -23,16 +26,42 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
-| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | Tech Lead | `PLANNED_NOT_CREATED` | NO |
+| `EVIDENCE` | `CREATE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `CREATE` | `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | Tech Lead | `EXISTS` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
 
-## Autorização preparatória para reconciliação da matriz
+## Reconciliação executada
 
-Esta alteração preparatória autoriza a futura modificação da matriz.
-Ela não modifica a matriz nesta PR.
+- **Matriz F:** recebeu somente a linha administrativa da própria matriz e as
+  atualizações de operação/estado das linhas de `FOUND-0011@A0.1`; todas as
+  linhas de outras ocorrências permanecem byte-equivalentes à baseline.
+- **Semântica de `/CODEOWNERS`:** o arquivo físico está `EXISTS` pela linha
+  materializadora de `FOUND-0001@A0.1`; a linha modificadora da FOUND-0011
+  permanece `PLANNED_NOT_CREATED` para não declarar um segundo materializer,
+  conforme a semântica fail-closed do validator da Fase F.
+- **Dependência:** `FOUND-0001`, já integrada, materializou `/CODEOWNERS`; esta
+  entrega o modifica sem absorver ou reabrir o escopo da FOUND-0001.
+- **Serialização:** `FOUND-0001@A0.1 → FOUND-0011@A0.1`, conforme `FCR-003`.
+  O registro permanece `RESOLVED` como ordenação obrigatória; não é permissão
+  para escrita paralela.
+- **Critérios relacionados:** `AC-FOUND-0011-GATE-01` a
+  `AC-FOUND-0011-GATE-06`, com resultados factuais no evidence bundle.
+- **Superfícies:** API, banco, frontend, Geo, IA, contratos, schemas e
+  migrations não são alterados.
+- **Evidência:** `/10-audit/evidence/FOUND-0011/A0.1/review.json`.
+- **Rollback:** restaurar somente as linhas e os nove caminhos desta ocorrência por
+  revert seletivo antes da integração ou `git revert` em PR após integração;
+  preservar as linhas da FOUND-0001 e o `FCR-003`.
+
+## Autorizações preparatórias integradas
+
+As autorizações das PRs preparatórias foram reconciliadas com a implementação
+materializada. Elas preservam a matriz F e a projeção de Final Readiness como
+artefatos administrativos derivados, sem ampliar runtime ou funcionalidade.
+
+### Reconciliação da matriz F
 
 - **Caminho e operação futura:** `MODIFY_EXISTING` em `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`.
 - **Owner:** `PLATFORM`.
@@ -451,7 +480,63 @@ O rollback futuro da projeção F deve:
 6. repetir os checks;
 7. nunca editar manualmente a projeção.
 
-## Decisões do Owner para a implementação futura
+## Registro factual da remediação da PR #32
+
+- **PR principal:** `#32`, preservada aberta e draft na branch
+  `foundation/FOUND-0011-branch-worktree-ownership`.
+- **Finding original:** `P32-CI-001`, workflow `repository-governance`, run
+  `30192264445`, job `89767521155`; o validator F gerou
+  `file_plan_rows=1881`, mas a projeção versionada continha `1880`.
+- **Autorização do nono caminho:** PR #33, squash commit
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`, modificando somente este file
+  plan para autorizar `10-audit/phase-f-validation.json`.
+- **Baseline integrada:** `main == origin/main == remote main` em
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`.
+- **Merge:** `git merge main`; exit inicial `1` pelo conflito esperado somente
+  neste file plan; merge commit
+  `35831117a00171c60f3031cc6785e4302631f46d`.
+- **Resolução:** reconciliação manual three-way, sem resolução integral por
+  `ours` ou `theirs`, preservando as autorizações das PRs #31/#33, o histórico,
+  DR-01 a DR-09, a cascata, a evidência e o rollback.
+- **Projeção F:** regenerada somente por `validate_phase_f.py`, sem edição
+  manual; diff exclusivo `file_plan_rows: 1880 → 1881`; exit `0`.
+- **Final readiness:** `--update=0` e `--check=0`; arquivo byte-idêntico, com
+  `planned_file_rows=1881`, fases A–G `PASS` e `errors=[]`.
+- **Escopo:** exatamente nove caminhos; não existe exceção por subconjunto e
+  nenhum décimo caminho foi produzido.
+- **Estado:** issue #18 e ocorrência permanecem `IN_PROGRESS`; o CI de
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3` está concluído e o novo review
+  separado permanece pendente; nenhum gate foi promovido.
+- **Serialização preservada:** não foram usados amend, rebase, stash ou force
+  push; as projeções não foram editadas manualmente.
+
+## Evidence cutoff de R32-EVID-001
+
+- **Evidence cutoff commit:**
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3`.
+- **CI incorporado:** run `30220869971`, `status=completed`,
+  `conclusion=success`, com
+  `headSha=a16e1e895ddac9eb59581f5591b2e9489e6921a3`;
+  job `pr-title=89842985151/SUCCESS` e
+  job `validate=89842985122/SUCCESS`.
+- **Atestação do novo HEAD:**
+  `current_head_ci_attestation_mode=EXTERNAL_POST_COMMIT_REVIEW` e
+  `current_head_ci_embedded_in_same_commit=false`.
+- **Causalidade:** o resultado do CI do commit atual somente é criado após o
+  commit ser publicado; portanto ele não pode integrar o próprio conteúdo
+  versionado.
+- **Proibição de recursão:** é proibido criar novo commit exclusivamente para
+  registrar o CI do próprio HEAD. O reviewer deve consultar o GitHub Checks API
+  após o push.
+- **Condição do review:** o run externo deve estar concluído com `pr-title` e
+  `validate` verdes, e seu `headSha` deve coincidir exatamente com o HEAD atual
+  da PR. Qualquer commit posterior invalida a aprovação anterior e exige nova
+  atestação externa, sem produzir commit recursivo de evidência.
+- **Freshness:** a aprovação exige que nenhum commit posterior ao run exista e
+  que nenhuma projeção esteja stale. Matriz F, projeção F e projeção final
+  permanecem intactas nesta remediação documental.
+
+## Decisões do Owner aplicadas
 
 | ID | Decisão aprovada |
 |---|---|
@@ -464,3 +549,56 @@ O rollback futuro da projeção F deve:
 | `DR-07` | Usar o prefixo `fix/` para hotfix e aplicar os mesmos gates mínimos. |
 | `DR-08` | Definir regras explícitas de CODEOWNERS para caminhos centrais, usando somente o handle real `@raphaelperrut`. |
 | `DR-09` | Tratar enforcement remoto em follow-up separado, fora desta alteração preparatória. |
+
+## Critérios, testes, evidência e rollback por caminho
+
+| Caminho | Critérios principais | Testes/oráculo | Evidência | Rollback |
+|---|---|---|---|---|
+| `/08-delivery/issues/FOUND-0011.md` | GATE-01, GATE-02, GATE-06 | estado factual, superfícies N/A e handoff | `review.json#/criteria` | restaurar ficha anterior |
+| `/08-delivery/file-plans/FOUND-0011.md` | GATE-01, GATE-03, GATE-06 | inventário igual aos nove paths | `review.json#/file_plan` | restaurar plano anterior |
+| `/08-delivery/test-plans/FOUND-0011.md` | GATE-03, GATE-04, GATE-06 | casos BR/WT/CC/CO/SC e validadores | `review.json#/tests` | restaurar plano anterior |
+| `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | GATE-01, GATE-03 | estrutura normativa, regex e casos negativos | `review.json#/tests` | remover a política por revert |
+| `/CODEOWNERS` | GATE-03 | sintaxe, fallback, precedência e handles | `review.json#/codeowners` | restaurar somente as regras centrais adicionadas |
+| `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | GATE-01, GATE-03, GATE-06 | diff limitado à ocorrência, schema e validators | `review.json#/file_plan` | restaurar somente as sete linhas da ocorrência |
+| `/10-audit/phase-f-validation.json` | GATE-01, GATE-04, GATE-06 | regenerar exclusivamente por `validate_phase_f.py`; inspecionar diff; provar freshness por commit e `git diff --exit-code` | `review.json#/pr_32_remediation/phase_f_projection` | restaurar as fontes canônicas e regenerar; nunca editar manualmente |
+| `/10-audit/final-readiness-validation.json` | GATE-01, GATE-04, GATE-06 | regenerar exclusivamente por `validate_final_readiness.py --update`; validar por `--check` | `review.json#/commands` | restaurar as fontes canônicas autorizadas e regenerar; nunca editar manualmente |
+| `/10-audit/evidence/FOUND-0011/A0.1/review.json` | GATE-04, GATE-05, GATE-06 | JSON parseável, comandos/exit codes/hashes | o próprio bundle; self-hash não registrado | remover antes da integração ou superseder após integração |
+
+## Limites de escopo e review
+
+- Não há ampliação além dos nove caminhos e não existe exceção por subconjunto.
+- `/10-audit/phase-f-validation.json` está autorizado com owner `QA/Platform`,
+  operação `MODIFY_EXISTING`, estado `EXISTS`, categoria `PHASE_F_ADMIN`,
+  runtime `DOCUMENT_ONLY` e ocorrência `FOUND-0011@A0.1`.
+- `/10-audit/final-readiness-validation.json` está autorizado com owner
+  `QA/Platform`, operação `MODIFY_EXISTING`, estado `EXISTS`, categoria
+  `PHASE_F_ADMIN`, runtime `DOCUMENT_ONLY` e ocorrência `FOUND-0011@A0.1`.
+- A linha administrativa da matriz elevou `file_plan_rows` e
+  `planned_file_rows` de `1880` para `1881`; a projeção F foi regenerada por
+  `validate_phase_f.py`, e a projeção final foi reinvocada por `--update` e
+  validada em seguida por `--check`.
+- Edição manual de qualquer projeção é proibida.
+- **Checkpoint local:** `c4f54592cf4d522495047b81e0a34abf51d17a3b`,
+  contendo exatamente os sete caminhos preservados e sem push isolado.
+- **Main integrada:** `main@e633169cfc3c33bdefd0c134be82b5a045b41fc9`
+  pelo comando `git merge main`.
+- **Conflito e resolução:** somente este file plan entrou em conflito; a
+  resolução preservou a implementação principal, as autorizações do oitavo e
+  do nono
+  caminho, as decisões DR-01 a DR-09, evidência e rollback.
+- **Merge commit:** `35831117a00171c60f3031cc6785e4302631f46d`.
+- **Operações ausentes:** nenhum amend, stash, rebase ou force push foi usado.
+- **Validação:** projeção F regenerada canonicamente, final readiness
+  `--update=0` e `--check=0`, sequência A–G e registry aprovados, auditoria
+  57/57. Na worktree da issue, a toolchain permaneceu bloqueada pelo guard de
+  dependências; na comparação ambiental da main, lint/typecheck/doctor
+  passaram.
+- **Falha preexistente:** `format-check=1` somente em
+  `tools/toolchain/fixtures/valid.ts`, caminho fora da issue e não alterado.
+- `CURRENT_SINGLE_OWNER_MODE` permanece vigente.
+- O CI de `a16e1e895ddac9eb59581f5591b2e9489e6921a3` está registrado como verde.
+  O CI do novo HEAD usa `EXTERNAL_POST_COMMIT_REVIEW`; `CODEX_REVIEW`, Owner
+  review e deferred Owner re-review permanecem pendentes.
+- O waiver de review humano independente não é `PASS` e expira em `A0_1_EXIT`.
+- Rulesets, branch protection, required approvals e required CODEOWNERS review
+  permanecem follow-up futuro, sem alteração remota nesta issue.

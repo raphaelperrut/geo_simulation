@@ -2,7 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS` — remediação documental da PR #32
+  concluída até o evidence cutoff; CI do novo HEAD e review separado dependem
+  de verificação externa pós-commit
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -24,21 +26,23 @@ Nenhuma dependência fundacional explícita.
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado na branch da issue;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo definidos;
+- [x] exemplos válidos e inválidos do branch naming definidos;
+- [x] riscos, lacunas, migration `N/A` e rollback registrados;
+- [x] matriz de rastreabilidade reconciliada nas linhas da ocorrência.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [ ] lint/typecheck/test/doctor aplicáveis passam — suíte `57/57`, registry,
+  readiness, lint, typecheck e doctor aprovados; `format-check` permanece
+  vermelho por falha CRLF preexistente e fora do escopo;
 - [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] evidências factuais anexadas ao handoff local.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -61,6 +65,93 @@ Nenhuma dependência fundacional explícita.
 | PLATFORM | governança/adapters/harness sem write ownership de negócio | `/platform/architecture` |
 
 <!-- PHASE_C_DDD_END -->
+
+## Implementação local da ocorrência
+
+- **Política normativa:** `/00-governance/BRANCH_AND_WORKTREE_POLICY.md`.
+- **Branch:** `foundation/FOUND-0011-branch-worktree-ownership`.
+- **Worktree escritora:** diretório irmão `geo_simulation-found-0011`; a
+  worktree principal permanece reservada para `main`.
+- **Branch taxonomy:** `foundation`, `feat`, `fix`, `docs`, `chore`, `adr` e
+  `spike`, com work ID obrigatório, regex aprovada e limite de 100 caracteres.
+- **Sincronização:** rebase somente antes do primeiro push; após publicação,
+  merge de `origin/main`; force push proibido.
+- **Concorrência:** preflight obrigatório de issue, owner, dependências, gate,
+  collision register, worktrees, branches, PRs e caminhos planejados.
+- **Arquivos centrais:** writes sobrepostos são serializados; ausência de lock,
+  claim ou lease não autoriza escrita concorrente.
+- **Ownership:** o ownership de Bounded Contexts da `FOUND-0003` é preservado;
+  esta issue governa somente a capacidade transversal `PLATFORM`.
+- **CODEOWNERS:** fallback e regras existentes preservados; cobertura central
+  explícita usa apenas `@raphaelperrut`.
+- **Modo de operação:** `CURRENT_SINGLE_OWNER_MODE`; CODEOWNERS, Codex review e
+  Owner review não criam segregação humana.
+- **Enforcement remoto:** rulesets, branch protection, required approvals,
+  required CODEOWNERS review, Teams, colaboradores e outras configurações
+  remotas permanecem fora do escopo e exigem follow-up autorizado.
+- **Superfícies de produto:** API, banco, frontend, Geo e IA permanecem `N/A`;
+  contratos, schemas, migrations e runtime permanecem inalterados.
+- **Evidência agregada:** `/10-audit/evidence/FOUND-0011/A0.1/review.json`.
+- **Rollback:** antes da integração, descartar/reverter somente a branch; após
+  integração, usar branch dedicada e `git revert` por PR, restaurando somente
+  as linhas da ocorrência e preservando histórico/evidência.
+- **Handoff:** branch e PR draft devem ser entregues para review separado; esta
+  ocorrência não será marcada `DONE` antes de review e integração.
+
+## Estado factual da retomada
+
+- **Finding:** `P32-CI-001` bloqueou o job `validate` do workflow
+  `repository-governance` (run `30192264445`, job `89767521155`): a matriz
+  possuía `1881` linhas, mas `phase-f-validation.json` permanecia versionada
+  com `file_plan_rows=1880`.
+- **Autorizações:** a PR #31 integrou o oitavo caminho
+  `/10-audit/final-readiness-validation.json`; a PR #33 integrou o nono caminho
+  `/10-audit/phase-f-validation.json` no squash commit
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`.
+- **Preservação:** os sete caminhos anteriores foram preservados no checkpoint
+  local `c4f54592cf4d522495047b81e0a34abf51d17a3b`.
+- **Sincronização atual:** `main`, `origin/main` e o remote foram confirmados em
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`; essa ref foi integrada por
+  `git merge main`, sem amend, stash, rebase ou force push.
+- **Conflito:** somente `/08-delivery/file-plans/FOUND-0011.md`; resolução
+  consciente preservou a implementação, as autorizações das PRs #31/#33, os
+  procedimentos históricos e as decisões DR-01 a DR-09. Merge commit:
+  `35831117a00171c60f3031cc6785e4302631f46d`.
+- **Projeção F:** regenerada exclusivamente por `validate_phase_f.py`, sem
+  edição manual; diff exclusivo `file_plan_rows: 1880 → 1881`,
+  `status=PASS`, `errors=[]`.
+- **Projeção final:** `validate_final_readiness.py --update` e `--check`
+  retornaram `0`; o arquivo permaneceu byte-idêntico, com
+  `planned_file_rows=1881`, fases A–G `PASS` e `errors=[]`.
+- **Suítes:** sequência A–G e registry PASS; auditoria 57/57; readiness PASS.
+  Na worktree da issue, a toolchain foi bloqueada por
+  `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`; na comparação ambiental da `main`, lint,
+  typecheck e doctor passaram, com doctor 81/81.
+- **Falha preexistente:** `format-check` permanece vermelho somente em
+  `tools/toolchain/fixtures/valid.ts`, fora do escopo e sem alteração nesta
+  issue; os blobs e SHA-256 de `main` e da branch são idênticos.
+- **Escopo final:** exatamente nove caminhos documentais/administrativos,
+  nenhum décimo caminho.
+- **CI incorporado:** o commit
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3` é o
+  `evidence_cutoff_commit`. O run `30220869971` foi concluído com `SUCCESS`
+  nesse mesmo `headSha`; os jobs `pr-title` (`89842985151`) e `validate`
+  (`89842985122`) também concluíram com `SUCCESS`.
+- **Finding desta remediação:** `R32-EVID-001` é remediado no conteúdo pela
+  adoção formal do evidence cutoff. O CI do novo commit documental não é
+  incorporado no próprio commit: usa
+  `current_head_ci_attestation_mode=EXTERNAL_POST_COMMIT_REVIEW` e
+  `current_head_ci_embedded_in_same_commit=false`.
+- **Estado remoto:** a mesma PR #32 permanece aberta e draft. Após o push, o
+  reviewer deve comprovar externamente que o run verde aponta exatamente para
+  o HEAD atual e que não existe commit posterior.
+- **Causalidade:** o CI do próprio commit somente existe depois de sua criação e
+  publicação. Não será criado outro commit exclusivamente para registrar esse
+  CI; tal commit recursivo é proibido.
+- **Próximo gate:** novo review separado; GATE-05 permanece pendente, a issue
+  #18 permanece aberta e `IN_PROGRESS`, e nenhum gate A0/piloto/produção foi
+  promovido.
+
 ## Definition of Done
 
 A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
@@ -72,7 +163,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0011@A0.1` | `IMPLEMENTATION_OWNER` | Evitar sobreposição de arquivos centrais entre agentes. | YES | `NOT_STARTED` |
+| `FOUND-0011@A0.1` | `IMPLEMENTATION_OWNER` | Evitar sobreposição de arquivos centrais entre agentes. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -84,7 +175,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0011.md`](../file-plans/FOUND-0011.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** exatamente nove caminhos autorizados foram materializados,
+  reconciliados ou regenerados na branch da issue. Nenhum runtime ou arquivo
+  funcional faz parte da entrega.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,12 +194,13 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0011.md`](../test-plans/FOUND-0011.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** plano detalhado materializado; resultados factuais são registrados
+  após execução em `/10-audit/evidence/FOUND-0011/A0.1/review.json`.
 
 ### Artefatos
 
-- `AUDIT`: `/10-audit/evidence/FOUND-0011/<sprint>/review.json`;
-- `REPORT`: resultados de testes por `criterion_id`;
+- `AUDIT`: `/10-audit/evidence/FOUND-0011/A0.1/review.json`;
+- `REPORT`: `/10-audit/evidence/FOUND-0011/A0.1/review.json#/criteria`;
 - `FILE_PLAN`: `/08-delivery/file-plans/FOUND-0011.md`;
 - `TEST_PLAN`: `/08-delivery/test-plans/FOUND-0011.md`;
 - artefatos técnicos adicionais conforme os modos de superfície, sempre com hash, lineage, versão, ambiente e owner.
@@ -121,7 +215,15 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `IN_PROGRESS` — materializada na PR draft #32, com CI verde
+  versionado até `a16e1e895ddac9eb59581f5591b2e9489e6921a3`; CI do novo HEAD
+  sujeito a `EXTERNAL_POST_COMMIT_REVIEW` e review separado ainda pendente.
+- **Governança temporária A0.1:** `CODEX_REVIEW=NOT_EXECUTED`;
+  `OWNER_REVIEW=NOT_EXECUTED`; `OWNER_DEFERRED_REVIEW=NOT_EXECUTED`;
+  `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem
+  equivalência a `PASS` e com expiração em `A0_1_EXIT`.
+- **Enforcement remoto:** `NOT_EXECUTED / OUT_OF_SCOPE`; nenhuma proteção
+  remota é declarada por esta implementação.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
