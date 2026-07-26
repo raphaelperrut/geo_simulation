@@ -11,13 +11,13 @@
   "occurrence": "FOUND-0011@A0.1",
   "sprint": "A0.1",
   "objective": "Evitar sobreposição de arquivos centrais entre agentes por meio de política versionada de branches, worktrees, concorrência, ownership e CODEOWNERS.",
-  "status": "BLOCKED",
+  "status": "IN_PROGRESS",
   "branch": "foundation/FOUND-0011-branch-worktree-ownership",
   "base_branch": "main",
   "base_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
-  "remote_main_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+  "remote_main_sha": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
   "commit_sha": null,
-  "commit_sha_status": "NOT_AVAILABLE_BEFORE_COMMIT; the evidence file is part of the candidate commit and no hash is invented",
+  "commit_sha_status": "NOT_RECORDED_SELF_REFERENTIAL_FINAL_COMMIT; checkpoint and merge commit SHAs are recorded explicitly",
   "repository": "raphaelperrut/geo_simulation",
   "operating_system": {
     "family": "Windows",
@@ -51,8 +51,8 @@
     "status": "SATISFIED"
   },
   "file_plan": {
-    "authorized_count": 7,
-    "state": "BLOCKED_FILE_PLAN",
+    "authorized_count": 8,
+    "state": "AUTHORIZED_IN_PROGRESS",
     "paths": [
       {
         "path": "08-delivery/issues/FOUND-0011.md",
@@ -85,6 +85,11 @@
         "owner": "PLATFORM"
       },
       {
+        "path": "10-audit/final-readiness-validation.json",
+        "operation": "MODIFY_EXISTING",
+        "owner": "QA/Platform"
+      },
+      {
         "path": "10-audit/evidence/FOUND-0011/A0.1/review.json",
         "operation": "CREATE",
         "owner": "QA"
@@ -99,6 +104,7 @@
       "08-delivery/test-plans/FOUND-0011.md",
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
       "10-audit/evidence/FOUND-0011/A0.1/review.json",
+      "10-audit/final-readiness-validation.json",
       "CODEOWNERS"
     ],
     "actual": [
@@ -108,6 +114,7 @@
       "08-delivery/test-plans/FOUND-0011.md",
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
       "10-audit/evidence/FOUND-0011/A0.1/review.json",
+      "10-audit/final-readiness-validation.json",
       "CODEOWNERS"
     ],
     "unexpected": []
@@ -218,7 +225,7 @@
     "remote_enforcement_changed": false
   },
   "tests": {
-    "status": "PASS_39_OF_39_POLICY_CASES",
+    "status": "PASS_40_OF_40_POLICY_CASES_75_OF_75_ASSERTIONS",
     "branch": {
       "BR-01": "PASS",
       "BR-02": "PASS",
@@ -266,10 +273,11 @@
       "SC-02": "PASS",
       "SC-03": "PASS",
       "SC-04": "PASS",
-      "SC-05": "PASS"
+      "SC-05": "PASS",
+      "SC-06": "PASS"
     }
   },
-  "commands": [
+  "commands_before_resume": [
     {
       "id": "policy_conformance",
       "command": "inline Python policy, CODEOWNERS, matrix, worktree and scope conformance suite",
@@ -370,7 +378,7 @@
       "detail": "The validator attempted to write its versioned projection and was denied. Immediate scope check confirmed no eighth file changed; the command was not rerun."
     }
   ],
-  "exit_codes": {
+  "exit_codes_before_resume": {
     "policy_conformance": 0,
     "unit_tests": 1,
     "sync_contract_registry": 0,
@@ -385,17 +393,88 @@
     "typecheck_main": 0,
     "doctor_main": 0
   },
+  "commands": [
+    {
+      "id": "policy_conformance",
+      "command": "ephemeral inline Python policy, CODEOWNERS, matrix, worktree, canonical projection and scope conformance suite",
+      "exit_code": 0,
+      "result": "PASS_40_OF_40_CASES_75_OF_75_ASSERTIONS"
+    },
+    {
+      "id": "unit_tests",
+      "command": "main-worktree .venv Python -m unittest discover -s 10-audit/tests -p test_*.py -v",
+      "exit_code": 0,
+      "result": "PASS_57_OF_57"
+    },
+    {
+      "id": "sync_contract_registry",
+      "command": "main-worktree .venv Python 10-audit/sync_contract_registry.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "validate_final_readiness_update",
+      "command": "main-worktree .venv Python 10-audit/validate_final_readiness.py --update",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "validate_final_readiness_check",
+      "command": "main-worktree .venv Python 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "toolchain_issue_worktree",
+      "command": "corepack pnpm@11.15.0 run format-check; lint; typecheck; doctor",
+      "exit_codes": {
+        "format_check": 1,
+        "lint": 1,
+        "typecheck": 1,
+        "doctor": 1
+      },
+      "result": "BLOCKED_ENVIRONMENT",
+      "detail": "ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; no dependency installation was performed."
+    },
+    {
+      "id": "toolchain_main_worktree",
+      "command": "corepack pnpm@11.15.0 run format-check; lint; typecheck; doctor",
+      "exit_codes": {
+        "format_check": 1,
+        "lint": 0,
+        "typecheck": 0,
+        "doctor": 0
+      },
+      "result": "FORMAT_PREEXISTING_TOOLCHAIN_FAILURE; LINT_TYPECHECK_DOCTOR_PASS",
+      "doctor_checks": "81/81"
+    }
+  ],
+  "exit_codes": {
+    "policy_conformance": 0,
+    "unit_tests": 0,
+    "sync_contract_registry": 0,
+    "validate_final_readiness_update": 0,
+    "validate_final_readiness_check": 0,
+    "format_check_issue": 1,
+    "lint_issue": 1,
+    "typecheck_issue": 1,
+    "doctor_issue": 1,
+    "format_check_main": 1,
+    "lint_main": 0,
+    "typecheck_main": 0,
+    "doctor_main": 0
+  },
   "criteria": {
     "AC-FOUND-0011-GATE-01": "PASS",
     "AC-FOUND-0011-GATE-02": "PASS",
     "AC-FOUND-0011-GATE-03": "PASS",
-    "AC-FOUND-0011-GATE-04": "BLOCKED",
+    "AC-FOUND-0011-GATE-04": "IN_PROGRESS",
     "AC-FOUND-0011-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
     "AC-FOUND-0011-GATE-06": "PASS"
   },
   "reviews": {
     "implementation_session": {
-      "status": "BLOCKED_FILE_PLAN",
+      "status": "IN_PROGRESS",
       "separate_writer_worktree": true
     },
     "CODEX_REVIEW": {
@@ -432,7 +511,7 @@
     "Remote rulesets, branch protection, required approvals and required CODEOWNERS review are not proven or changed by this issue.",
     "The Windows toolchain baseline has a preexisting Prettier failure on tools/toolchain/fixtures/valid.ts; FOUND-0011 does not own that path.",
     "Linux/macOS worktree commands are documented but not executed in this Windows session.",
-    "The authorized Phase F matrix self-row makes the final-readiness projection stale. Fixing it requires 10-audit/final-readiness-validation.json, an unauthorized eighth path."
+    "The Phase F matrix self-row changed planned_file_rows from 1880 to 1881; PR #31 authorized the eighth path and the canonical projection was regenerated successfully."
   ],
   "limitations": {
     "api": "NOT_APPLICABLE_UNCHANGED",
@@ -450,23 +529,240 @@
     "production": "NO_GO_CURRENTLY"
   },
   "blocker": {
-    "verdict": "FOUND_0011_IMPLEMENTATION_BLOCKED_FILE_PLAN",
-    "severity": "BLOCKER",
-    "required_path": "10-audit/final-readiness-validation.json",
-    "required_operation": "REGENERATE_WITH_CANONICAL_VALIDATOR",
-    "authorized": false,
-    "reason": "The authorized matrix reconciliation changes planned_file_rows from 1880 to 1881 and the check-mode readiness validator fails until its versioned projection is regenerated.",
-    "actions_not_executed": [
-      "staging",
-      "commit",
-      "push",
-      "draft pull request"
-    ],
-    "resolution_required": "Formal file-plan authorization for the eighth path, followed by canonical regeneration and full validation rerun."
+    "status": "RESOLVED",
+    "severity": "NONE",
+    "previous_verdict": "FOUND_0011_IMPLEMENTATION_BLOCKED_FILE_PLAN",
+    "resolution": "PR #31 authorized 10-audit/final-readiness-validation.json; main was merged, the file plan conflict was reconciled, and the projection was regenerated by the canonical validator.",
+    "blocker_count": 0,
+    "high_count": 0
+  },
+  "controlled_resume": {
+    "mode": "IMPLEMENTATION / CONTROLLED_RESUME / STRICT_FILE_PLAN / FAIL_CLOSED",
+    "status": "IN_PROGRESS",
+    "old_baseline_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
+    "new_main_sha": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+    "origin_main_sha": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+    "remote_main_sha": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+    "preparatory_pull_request": {
+      "number": 31,
+      "state": "MERGED",
+      "base": "main",
+      "head": "docs/FOUND-0011-readiness-file-plan-amendment",
+      "squash_commit": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+      "changed_paths": [
+        "08-delivery/file-plans/FOUND-0011.md"
+      ],
+      "eighth_path_authorized": true
+    },
+    "integrity_before_checkpoint": {
+      "status": "PASS",
+      "staging_empty": true,
+      "modified_tracked": 5,
+      "untracked": 2,
+      "commit_count_above_old_baseline": 0,
+      "hash_algorithm": "SHA-256",
+      "hashes": {
+        "00-governance/BRANCH_AND_WORKTREE_POLICY.md": "b1531052a6380b7662f8337536bbecfdb1c2f39602f5ab0193afefc6512ffb66",
+        "08-delivery/issues/FOUND-0011.md": "ca1d5def5090a5018ca05a297b581d160cd876286bccf6e285c44838d285c2f5",
+        "08-delivery/file-plans/FOUND-0011.md": "f715972bf79f67fe306e9e6b9b28de0613eae7d6b855e0f4111efadba533c77c",
+        "08-delivery/test-plans/FOUND-0011.md": "a078e6cdc120d7c769bc12567677588ffbc925930e45c324d05f04a0d9f5e350",
+        "CODEOWNERS": "e5b5afeb7a3231ab6e8584b45de429a1402bb313b30345ff053958105ebdafed",
+        "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "c6ec2c56aa4d3e6a3be9a63293ebebeb88597daf9d40b7b07fc88925fca8d33b",
+        "10-audit/evidence/FOUND-0011/A0.1/review.json": "43d666f25ba2217f5acfd8f0260e9faccfb1c6d3cdd2777f289bede72dbdd1f5"
+      }
+    },
+    "checkpoint": {
+      "sha": "c4f54592cf4d522495047b81e0a34abf51d17a3b",
+      "message": "docs(repo): checkpoint FOUND-0011 before main synchronization [FOUND-0011]",
+      "created_at": "2026-07-26T03:44:26-03:00",
+      "staged_path_count": 7,
+      "staged_paths": [
+        "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+        "08-delivery/file-plans/FOUND-0011.md",
+        "08-delivery/issues/FOUND-0011.md",
+        "08-delivery/test-plans/FOUND-0011.md",
+        "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+        "10-audit/evidence/FOUND-0011/A0.1/review.json",
+        "CODEOWNERS"
+      ],
+      "worktree_clean_after": true,
+      "staging_empty_after": true,
+      "pushed_in_isolation": false
+    },
+    "main_merge": {
+      "reference": "main",
+      "reference_sha": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+      "command": "git merge main",
+      "initial_exit_code": 1,
+      "expected_conflict_detected": true,
+      "conflicted_paths": [
+        "08-delivery/file-plans/FOUND-0011.md"
+      ],
+      "resolution": "Manual three-way reconciliation preserved the checkpoint implementation and PR #31 authorization; no whole-file ours/theirs resolution was used.",
+      "authorization_preserved": {
+        "path": "10-audit/final-readiness-validation.json",
+        "owner": "QA/Platform",
+        "operation": "MODIFY_EXISTING",
+        "state": "EXISTS",
+        "category": "PHASE_F_ADMIN",
+        "runtime": "DOCUMENT_ONLY",
+        "occurrence": "FOUND-0011@A0.1",
+        "generator": "10-audit/validate_final_readiness.py --update",
+        "manual_edit_prohibited": true
+      },
+      "merge_commit_sha": "38ba4bce7e541a9e51e39d177c1e7c89b993932e",
+      "merge_commit_created_at": "2026-07-26T03:46:50-03:00"
+    },
+    "final_scope": {
+      "count": 8,
+      "status": "PASS",
+      "paths": [
+        "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+        "08-delivery/issues/FOUND-0011.md",
+        "08-delivery/file-plans/FOUND-0011.md",
+        "08-delivery/test-plans/FOUND-0011.md",
+        "CODEOWNERS",
+        "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+        "10-audit/final-readiness-validation.json",
+        "10-audit/evidence/FOUND-0011/A0.1/review.json"
+      ],
+      "unexpected_paths": [],
+      "functional_paths": [],
+      "remote_configuration_paths": []
+    },
+    "canonical_projection": {
+      "matrix_hash_before": "c6ec2c56aa4d3e6a3be9a63293ebebeb88597daf9d40b7b07fc88925fca8d33b",
+      "matrix_hash_after": "c6ec2c56aa4d3e6a3be9a63293ebebeb88597daf9d40b7b07fc88925fca8d33b",
+      "projection_hash_before": "60592038d252e4a9377980966541661fba212edf1bd244bdd9d96fd55669aa15",
+      "projection_hash_after": "3374e91d42b1ed7000880ddafa3aa773a1254027b9f37830146da57aa57fac8a",
+      "update_command": "main-worktree .venv Python 10-audit/validate_final_readiness.py --update",
+      "update_exit_code": 0,
+      "check_command": "main-worktree .venv Python 10-audit/validate_final_readiness.py --check",
+      "check_exit_code": 0,
+      "planned_file_rows_before": 1880,
+      "planned_file_rows_after": 1881,
+      "status": "PASS",
+      "errors": [],
+      "warnings": [],
+      "manually_edited": false
+    },
+    "validation": {
+      "policy_conformance": {
+        "exit_code": 0,
+        "result": "PASS",
+        "cases": "40/40",
+        "assertions": "75/75",
+        "harness_false_negative_attempts": 3,
+        "harness_false_negative_reason": "Brittle whitespace, capitalization, and unrelated-word oracles in the ephemeral inline harness; no repository file changed and the final normalized suite passed."
+      },
+      "audit_unit_tests": {
+        "exit_code": 0,
+        "result": "PASS",
+        "tests": "57/57"
+      },
+      "contract_registry_check": {
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      "final_readiness_check": {
+        "exit_code": 0,
+        "result": "PASS",
+        "planned_file_rows": 1881,
+        "errors": []
+      },
+      "issue_worktree_toolchain": {
+        "format_check_exit_code": 1,
+        "lint_exit_code": 1,
+        "typecheck_exit_code": 1,
+        "doctor_exit_code": 1,
+        "classification": "BLOCKED_ENVIRONMENT",
+        "detail": "ERR_PNPM_VERIFY_DEPS_BEFORE_RUN; no dependency installation was performed."
+      },
+      "main_worktree_toolchain": {
+        "format_check_exit_code": 1,
+        "format_check_result": "PREEXISTING_TOOLCHAIN_FAILURE",
+        "format_check_path": "tools/toolchain/fixtures/valid.ts",
+        "lint_exit_code": 0,
+        "typecheck_exit_code": 0,
+        "doctor_exit_code": 0,
+        "doctor_checks": "81/81"
+      },
+      "preexisting_crlf_comparison": {
+        "main_sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad",
+        "issue_sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad",
+        "git_diff_exit_code": 0,
+        "changed_by_found_0011": false,
+        "classification": "PREEXISTING_TOOLCHAIN_FAILURE"
+      }
+    },
+    "current_artifact_hashes": {
+      "algorithm": "SHA-256",
+      "self_hash_omitted": true,
+      "artifacts": {
+        "00-governance/BRANCH_AND_WORKTREE_POLICY.md": "b1531052a6380b7662f8337536bbecfdb1c2f39602f5ab0193afefc6512ffb66",
+        "08-delivery/issues/FOUND-0011.md": "de061daac9f1bc6db41becb8e1a8edae76f619f6db3fa7620fe003e3bc0d3dc1",
+        "08-delivery/file-plans/FOUND-0011.md": "e6b9fb4a97c7b3228884e4c55219a6482d885f6e1b0fe2b3061071c03075482e",
+        "08-delivery/test-plans/FOUND-0011.md": "09a3a263997bb803a86e0f2f1ad29ad148909be3f9549d827a75476be5828cda",
+        "CODEOWNERS": "e5b5afeb7a3231ab6e8584b45de429a1402bb313b30345ff053958105ebdafed",
+        "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "c6ec2c56aa4d3e6a3be9a63293ebebeb88597daf9d40b7b07fc88925fca8d33b",
+        "10-audit/final-readiness-validation.json": "3374e91d42b1ed7000880ddafa3aa773a1254027b9f37830146da57aa57fac8a"
+      }
+    },
+    "inventories": {
+      "branch": {
+        "implementation_branch": "foundation/FOUND-0011-branch-worktree-ownership",
+        "remote_branch_before_push": false,
+        "published": false
+      },
+      "worktree": {
+        "count": 2,
+        "primary_branch": "main",
+        "primary_clean": true,
+        "issue_detached": false,
+        "issue_locked": false
+      },
+      "pull_requests": {
+        "open_before_push": 0,
+        "concurrent_overlap": false,
+        "main_draft_pull_request": "NOT_CREATED_BEFORE_FINAL_COMMIT"
+      }
+    },
+    "prohibited_operations": {
+      "stash_used": false,
+      "rebase_used": false,
+      "force_push_used": false,
+      "projection_manually_edited": false,
+      "dependencies_installed": false,
+      "remote_configuration_changed": false
+    },
+    "findings": {
+      "BLOCKER": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "NONE": "No implementation finding; the preexisting CRLF toolchain failure is tracked as a residual repository risk."
+    },
+    "criteria": {
+      "AC-FOUND-0011-GATE-01": "PASS",
+      "AC-FOUND-0011-GATE-02": "PASS",
+      "AC-FOUND-0011-GATE-03": "PASS",
+      "AC-FOUND-0011-GATE-04": "IN_PROGRESS",
+      "AC-FOUND-0011-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "AC-FOUND-0011-GATE-06": "PASS"
+    },
+    "review": {
+      "local_review": "COMPLETED",
+      "separate_review": "NOT_EXECUTED",
+      "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "waiver_is_pass": false,
+      "issue_done": false,
+      "a0_1_promoted": false
+    },
+    "completed_at": "2026-07-26T03:58:02.5218800-03:00"
   },
   "rollback": {
     "before_integration": [
-      "Discard or revert only the seven authorized issue-branch paths.",
+      "Discard or revert only the eight authorized issue-branch paths.",
       "Do not change main, rewrite history, prune worktrees, or force-remove a worktree."
     ],
     "after_integration": [
@@ -495,14 +791,19 @@
       "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv"
     ],
     "base_commit": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
-    "candidate_commit": "NOT_CREATED_BLOCKED_FILE_PLAN",
-    "pull_request": "NOT_CREATED"
+    "checkpoint_commit": "c4f54592cf4d522495047b81e0a34abf51d17a3b",
+    "main_squash_commit": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
+    "merge_commit": "38ba4bce7e541a9e51e39d177c1e7c89b993932e",
+    "candidate_commit": "SELF_REFERENTIAL_FINAL_COMMIT_NOT_RECORDED",
+    "pull_request": "NOT_CREATED_BEFORE_FINAL_COMMIT"
   },
   "timestamps": {
     "preflight_started_at": "2026-07-25T18:42:00-03:00",
     "worktree_created_at": "2026-07-25T18:47:00-03:00",
     "evidence_created_at": "2026-07-25T19:16:16.7882126-03:00",
-    "validation_completed_at": "2026-07-25T20:12:05.6885172-03:00",
+    "checkpoint_created_at": "2026-07-26T03:44:26-03:00",
+    "main_merged_at": "2026-07-26T03:46:50-03:00",
+    "validation_completed_at": "2026-07-26T03:58:02.5218800-03:00",
     "commit_created_at": null,
     "push_completed_at": null,
     "pull_request_created_at": null

@@ -2,8 +2,8 @@
 
 - **Issue:** Definir política de branches, worktrees e ownership
 - **Owner primário:** `PLATFORM`
-- **Status:** `IN_PROGRESS` — sete caminhos materializados/reconciliados e
-  oitavo caminho autorizado para regeneração canônica após o merge de `main`
+- **Status:** `IN_PROGRESS` — exatamente oito caminhos materializados,
+  reconciliados ou regenerados; PR draft e review separado pendentes
 - **Regra:** somente os oito caminhos abaixo estão autorizados. Nenhum deles
   declara runtime ou funcionalidade de produto.
 
@@ -380,6 +380,19 @@ review e squash merge desta PR
   `1881`; a projeção será regenerada exclusivamente por
   `validate_final_readiness.py --update` e validada em seguida por `--check`.
 - Edição manual da projeção é proibida.
+- **Checkpoint local:** `c4f54592cf4d522495047b81e0a34abf51d17a3b`,
+  contendo exatamente os sete caminhos preservados e sem push isolado.
+- **Main integrada:** `main@6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc`
+  pelo comando `git merge main`.
+- **Conflito e resolução:** somente este file plan entrou em conflito; a
+  resolução preservou a implementação principal, a autorização do oitavo
+  caminho, as decisões DR-01 a DR-09, evidência e rollback.
+- **Merge commit:** `38ba4bce7e541a9e51e39d177c1e7c89b993932e`.
+- **Operações ausentes:** nenhum stash, rebase ou force push foi usado.
+- **Validação:** projeção regenerada somente por `--update`, `--check=0`, suíte
+  específica 40/40, auditoria 57/57, registry/lint/typecheck/doctor aprovados.
+- **Falha preexistente:** `format-check=1` somente em
+  `tools/toolchain/fixtures/valid.ts`, caminho fora da issue e não alterado.
 - `CURRENT_SINGLE_OWNER_MODE` permanece vigente.
 - `CODEX_REVIEW`, Owner review e deferred Owner re-review permanecem pendentes
   nesta sessão escritora.

@@ -2,8 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `BLOCKED` — política e sete caminhos autorizados
-  materializados, mas a validação final exige um oitavo caminho não autorizado
+- **Status de implementação:** `IN_PROGRESS` — implementação e validações
+  locais concluídas; PR draft e review separado ainda pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -37,7 +37,9 @@ Nenhuma dependência fundacional explícita.
 - [x] não inventa requisito de produto ainda não aprovado na Fase B;
 - [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
 - [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam — `BLOCKED`: suíte `55/57`;
+- [ ] lint/typecheck/test/doctor aplicáveis passam — suíte `57/57`, registry,
+  readiness, lint, typecheck e doctor aprovados; `format-check` permanece
+  vermelho por falha CRLF preexistente e fora do escopo;
 - [ ] revisão independente concluída;
 - [x] evidências factuais anexadas ao handoff local.
 
@@ -95,21 +97,27 @@ Nenhuma dependência fundacional explícita.
 - **Handoff:** branch e PR draft devem ser entregues para review separado; esta
   ocorrência não será marcada `DONE` antes de review e integração.
 
-## Bloqueio factual de validação
+## Estado factual da retomada
 
-- **Veredito:** `FOUND_0011_IMPLEMENTATION_BLOCKED_FILE_PLAN`.
-- **Falha:** `validate_final_readiness.py --check` retorna `1` porque a projeção
-  normativa versionada está stale após a linha administrativa autorizada elevar
-  `planned_file_rows` de `1880` para `1881`.
-- **Suíte:** `55/57`; as duas falhas são
-  `test_check_does_not_modify_attestation` e
-  `test_check_ignores_repository_files_difference`, ambas pelo mesmo stale
-  projection.
-- **Caminho necessário, mas não autorizado:**
+- **Autorização:** a PR #31 integrou formalmente o oitavo caminho
   `/10-audit/final-readiness-validation.json`.
-- **Decisão fail-closed:** o oitavo caminho não foi alterado; commit, push e PR
-  draft não foram executados. Nova autorização formal de file plan é necessária
-  para regenerar a projeção pelo validator canônico e reexecutar os gates.
+- **Preservação:** os sete caminhos anteriores foram preservados no checkpoint
+  local `c4f54592cf4d522495047b81e0a34abf51d17a3b`.
+- **Sincronização:** `main@6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc`
+  foi integrada por merge, sem stash, rebase ou force push.
+- **Conflito:** somente `/08-delivery/file-plans/FOUND-0011.md`; resolução
+  consciente preservou a implementação e a autorização da PR #31.
+- **Projeção:** regenerada exclusivamente por
+  `validate_final_readiness.py --update`; `planned_file_rows=1881`,
+  `status=PASS`, `errors=[]`; `--check` retorna `0`.
+- **Suítes:** política 40/40 (75/75 asserções), auditoria 57/57, registry PASS,
+  readiness PASS, lint PASS, typecheck PASS e doctor 81/81.
+- **Falha preexistente:** `format-check` permanece vermelho somente em
+  `tools/toolchain/fixtures/valid.ts`, fora do escopo e sem alteração nesta
+  issue.
+- **Escopo final:** exatamente oito caminhos documentais/administrativos.
+- **Próximo gate:** PR draft e review separado; GATE-05 permanece pendente e o
+  waiver A0.1 não equivale a `PASS`.
 
 ## Definition of Done
 
@@ -122,7 +130,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0011@A0.1` | `IMPLEMENTATION_OWNER` | Evitar sobreposição de arquivos centrais entre agentes. | YES | `BLOCKED` |
+| `FOUND-0011@A0.1` | `IMPLEMENTATION_OWNER` | Evitar sobreposição de arquivos centrais entre agentes. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -134,9 +142,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0011.md`](../file-plans/FOUND-0011.md)
-- **Estado:** os sete caminhos autorizados foram materializados ou reconciliados
-  na branch da issue. Nenhum runtime, arquivo funcional ou oitavo caminho faz
-  parte da entrega.
+- **Estado:** exatamente oito caminhos autorizados foram materializados,
+  reconciliados ou regenerados na branch da issue. Nenhum runtime ou arquivo
+  funcional faz parte da entrega.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -174,8 +182,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `BLOCKED` — materializada localmente, porém o validator
-  exige a projeção central fora dos sete caminhos autorizados.
+- **Implementação:** `IN_PROGRESS` — materializada e validada localmente,
+  pendente de PR draft e review separado.
 - **Governança temporária A0.1:** `CODEX_REVIEW=NOT_EXECUTED`;
   `OWNER_REVIEW=NOT_EXECUTED`; `OWNER_DEFERRED_REVIEW=NOT_EXECUTED`;
   `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem

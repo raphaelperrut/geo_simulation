@@ -1,7 +1,9 @@
 # Plano de testes e critérios — FOUND-0011
 
 - **Issue:** Definir política de branches, worktrees e ownership
-- **Status de execução:** `BLOCKED` — suíte específica 69/69; suíte de auditoria 55/57; file plan insuficiente para reconciliar a projeção final
+- **Status de execução:** `IN_PROGRESS` — suíte específica 40/40 (75/75
+  asserções), suíte de auditoria 57/57 e validators aprovados; review separado
+  pendente e `format-check` vermelho por falha preexistente
 - **Fonte canônica:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Evidência agregada:** `/10-audit/evidence/FOUND-0011/A0.1/review.json`
 - **Regra:** nenhum resultado é `PASS` antes da execução factual. O
@@ -88,11 +90,12 @@
 
 | Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `SC-01` | somente sete paths | diff + untracked | G/P | conjunto = sete autorizados | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-01` | Windows | `PASS` |
+| `SC-01` | exatamente oito paths | diff + untracked | G/P | conjunto = oito autorizados | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-01` | Windows | `PASS` |
 | `SC-02` | nenhum funcional | paths/diff | P | sem Python/TS/produto | verdadeiro | PASS | GATE-02 | `review.json#/tests/SC-02` | all | `PASS` |
 | `SC-03` | nenhum gate | diff | P | A0/piloto/produção não promovidos | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-03` | all | `PASS` |
 | `SC-04` | nenhuma config remota | inventário de ações | P | somente consultas + push/PR ao final | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-04` | all | `PASS` |
 | `SC-05` | matriz restrita | baseline × branch | P | somente FOUND-0011 muda; uma linha própria adicionada | verdadeiro | PASS | GATE-03 | `review.json#/tests/SC-05` | all | `PASS` |
+| `SC-06` | projeção canônica | `final-readiness-validation.json` | P + validator | `--update` canônico, `--check=0`, `planned_file_rows=1881`, `errors=[]` | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-06` | Windows | `PASS` |
 
 ## Critérios canônicos e resultados
 
@@ -101,7 +104,7 @@
 | `AC-FOUND-0011-GATE-01` | diff limitado, requisito e configuração remota inalterados | `review.json#/criteria/AC-FOUND-0011-GATE-01` | `PASS` |
 | `AC-FOUND-0011-GATE-02` | invariantes e superfícies de produto inalterados | `review.json#/criteria/AC-FOUND-0011-GATE-02` | `PASS` |
 | `AC-FOUND-0011-GATE-03` | ownership, serialização, regex e CODEOWNERS válidos | `review.json#/criteria/AC-FOUND-0011-GATE-03` | `PASS` |
-| `AC-FOUND-0011-GATE-04` | suíte, lint, typecheck, doctor e format-check factuais | `review.json#/criteria/AC-FOUND-0011-GATE-04` | `BLOCKED` |
+| `AC-FOUND-0011-GATE-04` | suíte, lint, typecheck, doctor e format-check factuais | `review.json#/criteria/AC-FOUND-0011-GATE-04` | `IN_PROGRESS` — `format-check` classificado como `PREEXISTING_TOOLCHAIN_FAILURE` |
 | `AC-FOUND-0011-GATE-05` | review separado; waiver não é PASS | `review.json#/criteria/AC-FOUND-0011-GATE-05` | `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` |
 | `AC-FOUND-0011-GATE-06` | evidence bundle, hashes, lineage, rollback e handoff | `review.json#/criteria/AC-FOUND-0011-GATE-06` | `PASS` |
 
@@ -109,10 +112,11 @@
 
 | Comando/check | Exit code | Resultado factual |
 |---|---:|---|
-| suíte inline BR/WT/CC/CO/SC + estrutura da política | 0 | `PASS`, 69/69 |
-| `unittest discover` após correção do materializer | 1 | `FAIL`, 55/57; duas falhas por projeção readiness stale |
+| suíte inline BR/WT/CC/CO/SC + estrutura da política | 0 | `PASS`, 40/40 casos e 75/75 asserções |
+| `unittest discover` após regeneração canônica | 0 | `PASS`, 57/57 |
 | `sync_contract_registry.py --check` | 0 | `PASS` |
-| `validate_final_readiness.py --check` | 1 | `FAIL`; `planned_file_rows=1881`, projeção versionada stale |
+| `validate_final_readiness.py --update` | 0 | `PASS`; projeção regenerada sem edição manual, `planned_file_rows=1881`, `errors=[]` |
+| `validate_final_readiness.py --check` | 0 | `PASS`; `planned_file_rows=1881`, projeção versionada atual |
 | `pnpm format-check` na main, antes/depois | 1 | `PREEXISTING_TOOLCHAIN_FAILURE`, somente `valid.ts` |
 | `pnpm lint` na main com ambiente existente | 0 | `PASS` |
 | `pnpm typecheck` na main com ambiente existente | 0 | `PASS` |
@@ -120,10 +124,10 @@
 | quatro comandos pnpm na worktree da issue | 1 cada | `BLOCKED_ENVIRONMENT`; guard `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`, sem instalação |
 | diff/hash de `valid.ts` entre main e issue | 0 | idêntico, SHA-256 `84f9fedf...d05aad` |
 
-O blocker de projeção requer
-`/10-audit/final-readiness-validation.json`. Como esse é um oitavo caminho,
-nenhum update, commit, push ou PR foi executado. O problema CRLF de `valid.ts`
-permanece fora do escopo e não foi mascarado.
+O blocker de projeção foi resolvido pela autorização integrada da PR #31 e pela
+regeneração canônica do oitavo caminho. O problema CRLF de `valid.ts` permanece
+fora do escopo, é classificado como `PREEXISTING_TOOLCHAIN_FAILURE` e não foi
+mascarado nem marcado como `PASS`. Não há finding local `BLOCKER` ou `HIGH`.
 
 ## Gate por ocorrência
 
