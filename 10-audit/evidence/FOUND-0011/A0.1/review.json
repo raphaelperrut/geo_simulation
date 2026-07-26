@@ -17,7 +17,7 @@
   "base_sha": "8ab7eb1c8ef9d64a5e466590ff0842253e7bdf6b",
   "remote_main_sha": "e633169cfc3c33bdefd0c134be82b5a045b41fc9",
   "commit_sha": null,
-  "commit_sha_status": "NOT_RECORDED_SELF_REFERENTIAL_FINAL_COMMIT; checkpoint and merge commit SHAs are recorded explicitly",
+  "commit_sha_status": "CURRENT_REMEDIATION_COMMIT_NOT_YET_CREATED; its CI is attested externally after publication",
   "repository": "raphaelperrut/geo_simulation",
   "operating_system": {
     "family": "Windows",
@@ -292,7 +292,8 @@
       "SC-07": "PASS",
       "SC-08": "PASS",
       "SC-09": "PASS",
-      "SC-10": "NOT_EXECUTED"
+      "SC-10": "PASS",
+      "SC-EVIDENCE-CUTOFF": "PENDING_EXTERNAL_POST_COMMIT_REVIEW"
     }
   },
   "commands_before_resume": [
@@ -518,7 +519,7 @@
     "AC-FOUND-0011-GATE-03": "PASS",
     "AC-FOUND-0011-GATE-04": "IN_PROGRESS",
     "AC-FOUND-0011-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
-    "AC-FOUND-0011-GATE-06": "PASS"
+    "AC-FOUND-0011-GATE-06": "VERSIONED_EVIDENCE_COMPLETE_THROUGH_CUTOFF_CURRENT_HEAD_CI_PENDING_EXTERNAL_REVIEW"
   },
   "reviews": {
     "implementation_session": {
@@ -560,7 +561,7 @@
     "The Windows toolchain baseline has a preexisting Prettier failure on tools/toolchain/fixtures/valid.ts; FOUND-0011 does not own that path.",
     "Linux/macOS worktree commands are documented but not executed in this Windows session.",
     "The Phase F matrix self-row changed planned_file_rows from 1880 to 1881; PR #31 authorized the eighth path, PR #33 authorized the ninth path, and both projections were regenerated or checked canonically.",
-    "The final CI result for the last evidence commit remains pending and must be recorded without amending history."
+    "CI is versioned through evidence cutoff a16e1e895ddac9eb59581f5591b2e9489e6921a3; the current remediation commit CI must be attested externally after publication without a recursive evidence commit."
   ],
   "limitations": {
     "api": "NOT_APPLICABLE_UNCHANGED",
@@ -578,7 +579,7 @@
     "production": "NO_GO_CURRENTLY"
   },
   "blocker": {
-    "status": "RESOLVED_LOCAL_PENDING_FINAL_CI",
+    "status": "RESOLVED_CONTENT_PENDING_EXTERNAL_CURRENT_HEAD_CI",
     "severity": "NONE",
     "previous_verdict": "PR_32_REMEDIATION_BLOCKED_FILE_PLAN",
     "resolution": "PR #33 authorized 10-audit/phase-f-validation.json; main e633169 was merged normally, the file plan conflict was reconciled, Phase F was regenerated canonically to file_plan_rows=1881, and final readiness passed.",
@@ -810,7 +811,7 @@
       "HIGH": 0,
       "MEDIUM": 0,
       "LOW": 1,
-      "NONE": "No open implementation blocker or high finding; the preexisting CRLF toolchain failure remains a residual repository risk and final CI is pending."
+      "NONE": "Historical controlled-resume snapshot: no open implementation blocker or high finding; the then-pending final CI is superseded by the green evidence cutoff attestation."
     },
     "criteria": {
       "AC-FOUND-0011-GATE-01": "PASS",
@@ -831,8 +832,8 @@
     "completed_at": "2026-07-26T03:58:02.5218800-03:00"
   },
   "pr_32_remediation": {
-    "mode": "IMPLEMENTATION / CONTROLLED_RESUME / EXISTING_PR_REMEDIATION / FAIL_CLOSED",
-    "status": "LOCAL_REMEDIATION_COMPLETE_FINAL_CI_PENDING",
+    "mode": "IMPLEMENTATION / EXISTING_PR_REMEDIATION / EVIDENCE_CUTOFF / FAIL_CLOSED",
+    "status": "EVIDENCE_CUTOFF_DOCUMENTED_CURRENT_HEAD_CI_EXTERNAL",
     "pull_request": {
       "number": 32,
       "title": "docs(repo): define branch worktree and ownership policy [FOUND-0011]",
@@ -1046,7 +1047,7 @@
     "findings": {
       "P32-CI-001": {
         "severity": "HIGH_AT_DISCOVERY",
-        "status": "RESOLVED_LOCALLY_PENDING_FINAL_CI",
+        "status": "RESOLVED_WITH_GREEN_CUTOFF_CI",
         "detail": "Tracked Phase F projection was stale at file_plan_rows=1880 while the canonical validator generated 1881, causing git diff --exit-code to fail."
       },
       "P32-CI-002": {
@@ -1069,6 +1070,11 @@
         "status": "CONTROL_APPLIED",
         "detail": "Final readiness was already byte-current at planned_file_rows=1881 and therefore did not by itself prove detailed Phase F projection freshness; the explicit Phase F regeneration closes that gap."
       },
+      "R32-EVID-001": {
+        "severity": "HIGH_AT_DISCOVERY",
+        "status": "REMEDIATED_LOCALLY_PENDING_EXTERNAL_CURRENT_HEAD_CI",
+        "detail": "CI run 30220869971 and jobs 89842985151/89842985122 for a16e1e895ddac9eb59581f5591b2e9489e6921a3 are versioned as the evidence cutoff; CI for the current remediation commit must be attested externally with an exact PR HEAD match and no recursive evidence commit."
+      },
       "open_blocker_count": 0,
       "open_high_count": 0
     },
@@ -1078,7 +1084,7 @@
       "AC-FOUND-0011-GATE-03": "PASS",
       "AC-FOUND-0011-GATE-04": "IN_PROGRESS_TOOLCHAIN_BRANCH_BLOCKED_ENVIRONMENT",
       "AC-FOUND-0011-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION_REVIEW_STILL_REQUIRED",
-      "AC-FOUND-0011-GATE-06": "PASS_LOCAL_EVIDENCE_FINAL_CI_PENDING"
+      "AC-FOUND-0011-GATE-06": "VERSIONED_EVIDENCE_COMPLETE_THROUGH_CUTOFF_CURRENT_HEAD_CI_PENDING_EXTERNAL_REVIEW"
     },
     "waiver": {
       "id": "A0_1_SOLO_REVIEW",
@@ -1126,15 +1132,53 @@
       "final_result": "SUCCESS"
     },
     "final_evidence_commit_ci": {
-      "commit": "SELF_REFERENTIAL_NOT_RECORDED",
-      "status": "PENDING_POST_PUSH_CONFIRMATION",
-      "required_result": "pr-title=SUCCESS; validate=SUCCESS"
+      "commit": "a16e1e895ddac9eb59581f5591b2e9489e6921a3",
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS",
+      "run": 30220869971,
+      "head_sha": "a16e1e895ddac9eb59581f5591b2e9489e6921a3",
+      "pr_title_job": 89842985151,
+      "pr_title_conclusion": "SUCCESS",
+      "validate_job": 89842985122,
+      "validate_conclusion": "SUCCESS"
+    },
+    "evidence_cutoff": {
+      "commit_sha": "a16e1e895ddac9eb59581f5591b2e9489e6921a3",
+      "ci": {
+        "run_id": 30220869971,
+        "head_sha": "a16e1e895ddac9eb59581f5591b2e9489e6921a3",
+        "status": "completed",
+        "conclusion": "success",
+        "jobs": {
+          "pr_title": {
+            "job_id": 89842985151,
+            "conclusion": "success"
+          },
+          "validate": {
+            "job_id": 89842985122,
+            "conclusion": "success"
+          }
+        }
+      }
+    },
+    "current_head_ci_attestation": {
+      "mode": "EXTERNAL_POST_COMMIT_REVIEW",
+      "embedded_in_same_commit": false,
+      "reason": "The CI result for the current commit is created only after the commit is published.",
+      "required_for_owner_approval": true,
+      "required_head_match": true,
+      "no_commit_after_approved_run": true,
+      "recursive_evidence_commit_prohibited": true,
+      "status_before_push": "PENDING_EXTERNAL_POST_COMMIT_REVIEW"
     },
     "review": {
       "local_review": "COMPLETED_ZERO_BLOCKER_ZERO_HIGH",
       "new_separate_review": "NOT_EXECUTED",
-      "ready_for_rereview": false,
-      "ready_condition": "Final evidence commit CI must be green; readiness will be confirmed from GitHub without another self-referential evidence commit."
+      "ready_for_rereview": true,
+      "owner_approval": "PENDING",
+      "issue_state": "OPEN",
+      "a0_1_promoted": false,
+      "ready_condition": "Versioned evidence is complete through a16e1e895ddac9eb59581f5591b2e9489e6921a3; owner approval still requires external green CI for the current PR HEAD, exact headSha match, no later commit, no stale projection and no recursive evidence commit."
     }
   },
   "rollback": {
@@ -1172,7 +1216,7 @@
     "main_squash_commit": "e633169cfc3c33bdefd0c134be82b5a045b41fc9",
     "prior_main_squash_commit": "6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc",
     "merge_commit": "35831117a00171c60f3031cc6785e4302631f46d",
-    "candidate_commit": "SELF_REFERENTIAL_FINAL_COMMIT_NOT_RECORDED",
+    "candidate_commit": "CURRENT_REMEDIATION_COMMIT_NOT_RECORDED_BEFORE_CREATION",
     "pull_request": 32
   },
   "timestamps": {

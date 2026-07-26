@@ -3,7 +3,8 @@
 - **Issue:** Definir política de branches, worktrees e ownership
 - **Owner primário:** `PLATFORM`
 - **Status:** `IN_PROGRESS` — exatamente nove caminhos materializados,
-  reconciliados ou regenerados; CI final e review separado pendentes
+  reconciliados ou regenerados; CI verde incorporado até o evidence cutoff,
+  com CI do novo HEAD e review separado sujeitos a verificação externa
 - **Regra:** somente os nove caminhos abaixo estão autorizados. Nenhum deles
   declara runtime ou funcionalidade de produto.
 
@@ -503,10 +504,37 @@ O rollback futuro da projeção F deve:
   `planned_file_rows=1881`, fases A–G `PASS` e `errors=[]`.
 - **Escopo:** exatamente nove caminhos; não existe exceção por subconjunto e
   nenhum décimo caminho foi produzido.
-- **Estado:** issue #18 e ocorrência permanecem `IN_PROGRESS`; CI do commit
-  final e novo review separado permanecem pendentes; nenhum gate foi promovido.
+- **Estado:** issue #18 e ocorrência permanecem `IN_PROGRESS`; o CI de
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3` está concluído e o novo review
+  separado permanece pendente; nenhum gate foi promovido.
 - **Serialização preservada:** não foram usados amend, rebase, stash ou force
   push; as projeções não foram editadas manualmente.
+
+## Evidence cutoff de R32-EVID-001
+
+- **Evidence cutoff commit:**
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3`.
+- **CI incorporado:** run `30220869971`, `status=completed`,
+  `conclusion=success`, com
+  `headSha=a16e1e895ddac9eb59581f5591b2e9489e6921a3`;
+  job `pr-title=89842985151/SUCCESS` e
+  job `validate=89842985122/SUCCESS`.
+- **Atestação do novo HEAD:**
+  `current_head_ci_attestation_mode=EXTERNAL_POST_COMMIT_REVIEW` e
+  `current_head_ci_embedded_in_same_commit=false`.
+- **Causalidade:** o resultado do CI do commit atual somente é criado após o
+  commit ser publicado; portanto ele não pode integrar o próprio conteúdo
+  versionado.
+- **Proibição de recursão:** é proibido criar novo commit exclusivamente para
+  registrar o CI do próprio HEAD. O reviewer deve consultar o GitHub Checks API
+  após o push.
+- **Condição do review:** o run externo deve estar concluído com `pr-title` e
+  `validate` verdes, e seu `headSha` deve coincidir exatamente com o HEAD atual
+  da PR. Qualquer commit posterior invalida a aprovação anterior e exige nova
+  atestação externa, sem produzir commit recursivo de evidência.
+- **Freshness:** a aprovação exige que nenhum commit posterior ao run exista e
+  que nenhuma projeção esteja stale. Matriz F, projeção F e projeção final
+  permanecem intactas nesta remediação documental.
 
 ## Decisões do Owner aplicadas
 
@@ -568,8 +596,9 @@ O rollback futuro da projeção F deve:
 - **Falha preexistente:** `format-check=1` somente em
   `tools/toolchain/fixtures/valid.ts`, caminho fora da issue e não alterado.
 - `CURRENT_SINGLE_OWNER_MODE` permanece vigente.
-- CI do commit final, `CODEX_REVIEW`, Owner review e deferred Owner re-review
-  permanecem pendentes nesta sessão escritora.
+- O CI de `a16e1e895ddac9eb59581f5591b2e9489e6921a3` está registrado como verde.
+  O CI do novo HEAD usa `EXTERNAL_POST_COMMIT_REVIEW`; `CODEX_REVIEW`, Owner
+  review e deferred Owner re-review permanecem pendentes.
 - O waiver de review humano independente não é `PASS` e expira em `A0_1_EXIT`.
 - Rulesets, branch protection, required approvals e required CODEOWNERS review
   permanecem follow-up futuro, sem alteração remota nesta issue.

@@ -2,8 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS` — remediação local da PR #32
-  concluída; CI do commit final e review separado ainda pendentes
+- **Status de implementação:** `IN_PROGRESS` — remediação documental da PR #32
+  concluída até o evidence cutoff; CI do novo HEAD e review separado dependem
+  de verificação externa pós-commit
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -131,8 +132,22 @@ Nenhuma dependência fundacional explícita.
   issue; os blobs e SHA-256 de `main` e da branch são idênticos.
 - **Escopo final:** exatamente nove caminhos documentais/administrativos,
   nenhum décimo caminho.
-- **Estado remoto:** a mesma PR #32 permanece draft; o CI do commit final ainda
-  deve ser executado e registrado.
+- **CI incorporado:** o commit
+  `a16e1e895ddac9eb59581f5591b2e9489e6921a3` é o
+  `evidence_cutoff_commit`. O run `30220869971` foi concluído com `SUCCESS`
+  nesse mesmo `headSha`; os jobs `pr-title` (`89842985151`) e `validate`
+  (`89842985122`) também concluíram com `SUCCESS`.
+- **Finding desta remediação:** `R32-EVID-001` é remediado no conteúdo pela
+  adoção formal do evidence cutoff. O CI do novo commit documental não é
+  incorporado no próprio commit: usa
+  `current_head_ci_attestation_mode=EXTERNAL_POST_COMMIT_REVIEW` e
+  `current_head_ci_embedded_in_same_commit=false`.
+- **Estado remoto:** a mesma PR #32 permanece aberta e draft. Após o push, o
+  reviewer deve comprovar externamente que o run verde aponta exatamente para
+  o HEAD atual e que não existe commit posterior.
+- **Causalidade:** o CI do próprio commit somente existe depois de sua criação e
+  publicação. Não será criado outro commit exclusivamente para registrar esse
+  CI; tal commit recursivo é proibido.
 - **Próximo gate:** novo review separado; GATE-05 permanece pendente, a issue
   #18 permanece aberta e `IN_PROGRESS`, e nenhum gate A0/piloto/produção foi
   promovido.
@@ -200,8 +215,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IN_PROGRESS` — materializada e remediada localmente na
-  PR draft #32, pendente de CI final verde e review separado.
+- **Implementação:** `IN_PROGRESS` — materializada na PR draft #32, com CI verde
+  versionado até `a16e1e895ddac9eb59581f5591b2e9489e6921a3`; CI do novo HEAD
+  sujeito a `EXTERNAL_POST_COMMIT_REVIEW` e review separado ainda pendente.
 - **Governança temporária A0.1:** `CODEX_REVIEW=NOT_EXECUTED`;
   `OWNER_REVIEW=NOT_EXECUTED`; `OWNER_DEFERRED_REVIEW=NOT_EXECUTED`;
   `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem

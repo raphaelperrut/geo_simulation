@@ -103,7 +103,8 @@
 | `SC-07` | final readiness reconciliada | `final-readiness-validation.json` | `--update` + `--check` | exit `0/0`, byte-idêntica, `planned_file_rows=1881`, fases A–G `PASS`, `errors=[]` | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-07` | Windows | `PASS` |
 | `SC-08` | ausência de décimo caminho | união commitado + não commitado + untracked | G | contagem `9`, lista exata, inesperados `[]` | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-08` | Windows | `PASS` |
 | `SC-09` | reinvocação pelo validator G | sequência A–G | `validate_phase_g.py` | F reinvocada, `file_plan_rows=1881`, nenhuma projeção adicional em diff semântico | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-09` | Windows | `PASS` |
-| `SC-10` | CI do commit final | `repository-governance` | GitHub Actions | `pr-title=SUCCESS`, `validate=SUCCESS`, árvore canônica limpa | pendente | NOT_EXECUTED | GATE-05 | `review.json#/tests/SC-10` | GitHub | `NOT_EXECUTED` |
+| `SC-10` | CI do evidence cutoff | `repository-governance` | GitHub Actions | `run=30220869971`, `headSha=a16e1e895ddac9eb59581f5591b2e9489e6921a3`, `pr-title=SUCCESS`, `validate=SUCCESS` | verdadeiro | PASS | GATE-05 | `review.json#/tests/SC-10` | GitHub | `PASS` |
+| `SC-EVIDENCE-CUTOFF` | CI do novo HEAD sem recursão | commit-pai verde + novo commit documental | GitHub Checks API após push | bundle contém CI verde do commit-pai; run externo aponta para o HEAD atual; nenhum commit posterior; nenhum commit criado só para registrar o próprio CI | pendente de review externo pós-commit | PENDING_EXTERNAL_POST_COMMIT_REVIEW | GATE-05/GATE-06 | `review.json#/tests/SC-EVIDENCE-CUTOFF` | GitHub | `PENDING_EXTERNAL_POST_COMMIT_REVIEW` |
 
 ## Critérios canônicos e resultados
 
@@ -114,7 +115,7 @@
 | `AC-FOUND-0011-GATE-03` | ownership, serialização, regex e CODEOWNERS válidos | `review.json#/criteria/AC-FOUND-0011-GATE-03` | `PASS` |
 | `AC-FOUND-0011-GATE-04` | suíte, lint, typecheck, doctor e format-check factuais | `review.json#/criteria/AC-FOUND-0011-GATE-04` | `IN_PROGRESS` — `format-check` classificado como `PREEXISTING_TOOLCHAIN_FAILURE` |
 | `AC-FOUND-0011-GATE-05` | review separado; waiver não é PASS | `review.json#/criteria/AC-FOUND-0011-GATE-05` | `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` |
-| `AC-FOUND-0011-GATE-06` | evidence bundle, hashes, lineage, rollback e handoff | `review.json#/criteria/AC-FOUND-0011-GATE-06` | `PASS` |
+| `AC-FOUND-0011-GATE-06` | evidence bundle, hashes, lineage, rollback e handoff | `review.json#/criteria/AC-FOUND-0011-GATE-06` | evidência versionada `PASS` até o cutoff; CI do HEAD atual `PENDING_EXTERNAL_POST_COMMIT_REVIEW` |
 
 ## Execução factual agregada
 
@@ -134,6 +135,8 @@
 | `pnpm doctor` na main com ambiente existente | 0 | `PASS`, 81/81 |
 | quatro comandos pnpm na worktree da issue | 1 cada | `BLOCKED_ENVIRONMENT`; guard `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`, sem instalação |
 | diff/hash de `valid.ts` entre main e issue | 0 | idêntico, SHA-256 `84f9fedf...d05aad` |
+| CI do evidence cutoff `a16e1e8…` | 0 | `PASS`; run `30220869971`, `headSha=a16e1e895ddac9eb59581f5591b2e9489e6921a3`, `pr-title=89842985151/SUCCESS`, `validate=89842985122/SUCCESS` |
+| CI do novo HEAD | N/A antes do push | `PENDING_EXTERNAL_POST_COMMIT_REVIEW`; deve ser comprovado externamente, apontar para o HEAD atual e não gerar commit recursivo |
 
 O blocker de projeção foi resolvido pela autorização integrada da PR #31 e pela
 regeneração canônica do oitavo caminho. O problema CRLF de `valid.ts` permanece
@@ -152,8 +155,10 @@ mascarado nem marcado como `PASS`. Não há finding local `BLOCKER` ou `HIGH`.
   worktree destrutiva adicional é criada.
 - Linux/macOS é validado documentalmente nesta sessão Windows e permanece
   sujeito à execução futura em CI/host compatível.
-- `CODEX_REVIEW`, Owner review, deferred Owner re-review e CI são posteriores à
-  sessão escritora.
+- `CODEX_REVIEW`, Owner review e deferred Owner re-review permanecem
+  posteriores à sessão escritora. O CI do novo HEAD é verificado externamente
+  após o push; não é incorporado no próprio commit e não autoriza outro commit
+  exclusivamente para registrar esse CI.
 - O waiver humano independente permanece
   `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, nunca `PASS`.
 - Nenhum resultado promove `A0_1_EXIT`, `A0_EXIT`, piloto ou produção.
