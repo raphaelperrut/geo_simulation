@@ -15,6 +15,10 @@
 - suíte de política inline, read-only exceto temporários fora do repositório;
 - suíte Python de `10-audit/tests`;
 - `sync_contract_registry.py --check`;
+- `validate_phase_a.py` a `validate_phase_g.py`, sabendo que escrevem projeções;
+- `validate_phase_f.py` como único gerador canônico da projeção F, sem modo
+  read-only;
+- `validate_final_readiness.py --update`;
 - `validate_final_readiness.py --check`;
 - `corepack pnpm@11.15.0 run format-check`;
 - `corepack pnpm@11.15.0 run lint`;
@@ -90,12 +94,16 @@
 
 | Test ID | Cenário | Entrada | Comando | Oráculo | Esperado | Factual | Critério | Evidência | Plataforma | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `SC-01` | exatamente oito paths | diff + untracked | G/P | conjunto = oito autorizados | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-01` | Windows | `PASS` |
+| `SC-01` | exatamente nove paths | diff commitado + não commitado + untracked | G/P | conjunto = nove autorizados | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-01` | Windows | `PASS` |
 | `SC-02` | nenhum funcional | paths/diff | P | sem Python/TS/produto | verdadeiro | PASS | GATE-02 | `review.json#/tests/SC-02` | all | `PASS` |
 | `SC-03` | nenhum gate | diff | P | A0/piloto/produção não promovidos | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-03` | all | `PASS` |
 | `SC-04` | nenhuma config remota | inventário de ações | P | somente consultas + push/PR ao final | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-04` | all | `PASS` |
 | `SC-05` | matriz restrita | baseline × branch | P | somente FOUND-0011 muda; uma linha própria adicionada | verdadeiro | PASS | GATE-03 | `review.json#/tests/SC-05` | all | `PASS` |
-| `SC-06` | projeção canônica | `final-readiness-validation.json` | P + validator | `--update` canônico, `--check=0`, `planned_file_rows=1881`, `errors=[]` | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-06` | Windows | `PASS` |
+| `SC-06` | projeção F canônica | `phase-f-validation.json` | `validate_phase_f.py` | sem edição manual; diff exclusivo `file_plan_rows: 1880 → 1881`; `errors=[]` | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-06` | Windows | `PASS` |
+| `SC-07` | final readiness reconciliada | `final-readiness-validation.json` | `--update` + `--check` | exit `0/0`, byte-idêntica, `planned_file_rows=1881`, fases A–G `PASS`, `errors=[]` | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-07` | Windows | `PASS` |
+| `SC-08` | ausência de décimo caminho | união commitado + não commitado + untracked | G | contagem `9`, lista exata, inesperados `[]` | verdadeiro | PASS | GATE-01 | `review.json#/tests/SC-08` | Windows | `PASS` |
+| `SC-09` | reinvocação pelo validator G | sequência A–G | `validate_phase_g.py` | F reinvocada, `file_plan_rows=1881`, nenhuma projeção adicional em diff semântico | verdadeiro | PASS | GATE-04 | `review.json#/tests/SC-09` | Windows | `PASS` |
+| `SC-10` | CI do commit final | `repository-governance` | GitHub Actions | `pr-title=SUCCESS`, `validate=SUCCESS`, árvore canônica limpa | pendente | NOT_EXECUTED | GATE-05 | `review.json#/tests/SC-10` | GitHub | `NOT_EXECUTED` |
 
 ## Critérios canônicos e resultados
 
@@ -115,8 +123,11 @@
 | suíte inline BR/WT/CC/CO/SC + estrutura da política | 0 | `PASS`, 40/40 casos e 75/75 asserções |
 | `unittest discover` após regeneração canônica | 0 | `PASS`, 57/57 |
 | `sync_contract_registry.py --check` | 0 | `PASS` |
-| `validate_final_readiness.py --update` | 0 | `PASS`; projeção regenerada sem edição manual, `planned_file_rows=1881`, `errors=[]` |
+| `validate_phase_f.py` | 0 | `PASS`; única mudança `file_plan_rows: 1880 → 1881`, sem edição manual |
+| sequência `validate_phase_a.py` … `validate_phase_g.py` | 0 cada | `PASS`; A–E e G sem diff semântico adicional; G reinvocou F |
+| `validate_final_readiness.py --update` | 0 | `PASS`; bytes permaneceram idênticos, `planned_file_rows=1881`, fases A–G `PASS`, `errors=[]` |
 | `validate_final_readiness.py --check` | 0 | `PASS`; `planned_file_rows=1881`, projeção versionada atual |
+| toolchain na worktree da issue | 1 cada | `BLOCKED_ENVIRONMENT`; `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`, sem instalação |
 | `pnpm format-check` na main, antes/depois | 1 | `PREEXISTING_TOOLCHAIN_FAILURE`, somente `valid.ts` |
 | `pnpm lint` na main com ambiente existente | 0 | `PASS` |
 | `pnpm typecheck` na main com ambiente existente | 0 | `PASS` |

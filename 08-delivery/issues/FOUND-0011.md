@@ -2,8 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS` — implementação e validações
-  locais concluídas; PR draft e review separado ainda pendentes
+- **Status de implementação:** `IN_PROGRESS` — remediação local da PR #32
+  concluída; CI do commit final e review separado ainda pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -99,25 +99,43 @@ Nenhuma dependência fundacional explícita.
 
 ## Estado factual da retomada
 
-- **Autorização:** a PR #31 integrou formalmente o oitavo caminho
-  `/10-audit/final-readiness-validation.json`.
+- **Finding:** `P32-CI-001` bloqueou o job `validate` do workflow
+  `repository-governance` (run `30192264445`, job `89767521155`): a matriz
+  possuía `1881` linhas, mas `phase-f-validation.json` permanecia versionada
+  com `file_plan_rows=1880`.
+- **Autorizações:** a PR #31 integrou o oitavo caminho
+  `/10-audit/final-readiness-validation.json`; a PR #33 integrou o nono caminho
+  `/10-audit/phase-f-validation.json` no squash commit
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`.
 - **Preservação:** os sete caminhos anteriores foram preservados no checkpoint
   local `c4f54592cf4d522495047b81e0a34abf51d17a3b`.
-- **Sincronização:** `main@6d0b7ee9250f292dc1a0ef4c1c842220e78adfdc`
-  foi integrada por merge, sem stash, rebase ou force push.
+- **Sincronização atual:** `main`, `origin/main` e o remote foram confirmados em
+  `e633169cfc3c33bdefd0c134be82b5a045b41fc9`; essa ref foi integrada por
+  `git merge main`, sem amend, stash, rebase ou force push.
 - **Conflito:** somente `/08-delivery/file-plans/FOUND-0011.md`; resolução
-  consciente preservou a implementação e a autorização da PR #31.
-- **Projeção:** regenerada exclusivamente por
-  `validate_final_readiness.py --update`; `planned_file_rows=1881`,
-  `status=PASS`, `errors=[]`; `--check` retorna `0`.
-- **Suítes:** política 40/40 (75/75 asserções), auditoria 57/57, registry PASS,
-  readiness PASS, lint PASS, typecheck PASS e doctor 81/81.
+  consciente preservou a implementação, as autorizações das PRs #31/#33, os
+  procedimentos históricos e as decisões DR-01 a DR-09. Merge commit:
+  `35831117a00171c60f3031cc6785e4302631f46d`.
+- **Projeção F:** regenerada exclusivamente por `validate_phase_f.py`, sem
+  edição manual; diff exclusivo `file_plan_rows: 1880 → 1881`,
+  `status=PASS`, `errors=[]`.
+- **Projeção final:** `validate_final_readiness.py --update` e `--check`
+  retornaram `0`; o arquivo permaneceu byte-idêntico, com
+  `planned_file_rows=1881`, fases A–G `PASS` e `errors=[]`.
+- **Suítes:** sequência A–G e registry PASS; auditoria 57/57; readiness PASS.
+  Na worktree da issue, a toolchain foi bloqueada por
+  `ERR_PNPM_VERIFY_DEPS_BEFORE_RUN`; na comparação ambiental da `main`, lint,
+  typecheck e doctor passaram, com doctor 81/81.
 - **Falha preexistente:** `format-check` permanece vermelho somente em
   `tools/toolchain/fixtures/valid.ts`, fora do escopo e sem alteração nesta
-  issue.
-- **Escopo final:** exatamente oito caminhos documentais/administrativos.
-- **Próximo gate:** PR draft e review separado; GATE-05 permanece pendente e o
-  waiver A0.1 não equivale a `PASS`.
+  issue; os blobs e SHA-256 de `main` e da branch são idênticos.
+- **Escopo final:** exatamente nove caminhos documentais/administrativos,
+  nenhum décimo caminho.
+- **Estado remoto:** a mesma PR #32 permanece draft; o CI do commit final ainda
+  deve ser executado e registrado.
+- **Próximo gate:** novo review separado; GATE-05 permanece pendente, a issue
+  #18 permanece aberta e `IN_PROGRESS`, e nenhum gate A0/piloto/produção foi
+  promovido.
 
 ## Definition of Done
 
@@ -142,7 +160,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0011.md`](../file-plans/FOUND-0011.md)
-- **Estado:** exatamente oito caminhos autorizados foram materializados,
+- **Estado:** exatamente nove caminhos autorizados foram materializados,
   reconciliados ou regenerados na branch da issue. Nenhum runtime ou arquivo
   funcional faz parte da entrega.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
@@ -182,8 +200,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IN_PROGRESS` — materializada e validada localmente,
-  pendente de PR draft e review separado.
+- **Implementação:** `IN_PROGRESS` — materializada e remediada localmente na
+  PR draft #32, pendente de CI final verde e review separado.
 - **Governança temporária A0.1:** `CODEX_REVIEW=NOT_EXECUTED`;
   `OWNER_REVIEW=NOT_EXECUTED`; `OWNER_DEFERRED_REVIEW=NOT_EXECUTED`;
   `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem
