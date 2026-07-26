@@ -63,10 +63,71 @@ a revisão desta autorização.
 - **Critérios relacionados:** `AC-FOUND-0011-GATE-01`, `AC-FOUND-0011-GATE-03`, `AC-FOUND-0011-GATE-04`, `AC-FOUND-0011-GATE-05` e `AC-FOUND-0011-GATE-06`, preservados em `NOT_EXECUTED` nesta alteração preparatória.
 - **Teste e validator futuros:** executar `10-audit/validate_final_readiness.py --update` exclusivamente para a regeneração canônica após reconciliar a branch principal com `main`; depois executar `unittest` de `10-audit/tests`, `10-audit/sync_contract_registry.py --check`, `10-audit/validate_final_readiness.py --check` e `git diff --check`. Nenhum validator em modo de escrita integra esta PR.
 - **Evidência futura:** registrar o diff exato, hashes e exit codes dos comandos por `criterion_id` em `/10-audit/evidence/FOUND-0011/A0.1/review.json`; a presente PR não cria nem modifica evidência.
-- **Serialização operacional:** a branch `foundation/FOUND-0011-branch-worktree-ownership`, na worktree `..\geo_simulation-found-0011`, permanece local, não publicada, frozen e read-only durante esta PR. A ordem obrigatória é `alteração preparatória do file plan → review → merge → atualização de main → reconciliação segura da branch principal → regeneração da projeção → repetição dos validadores`. Não é permitida escrita simultânea nas worktrees preparatória e principal da implementação.
+- **Serialização operacional:** a branch `foundation/FOUND-0011-branch-worktree-ownership`, na worktree `..\geo_simulation-found-0011`, permanece local, não publicada, frozen e read-only durante esta PR. A retomada deve seguir integralmente o procedimento obrigatório abaixo; não é permitida escrita simultânea nas worktrees preparatória e principal da implementação.
 - **Risco:** uma regeneração antecipada, manual ou concorrente pode incorporar fontes não autorizadas, mascarar uma projeção stale ou ampliar o diff. O controle é manter a implementação pausada, usar somente o validator canônico após o merge e revisar que a futura projeção reflita exclusivamente as fontes autorizadas.
 - **Rollback desta PR preparatória:** remover somente a entrada de `/10-audit/final-readiness-validation.json` e esta seção do file plan por revert em PR após integração, sem reescrever histórico; não modificar a matriz, a projeção, os sete arquivos da implementação pausada nem a branch principal da implementação; preservar a worktree pausada até a decisão de retomada.
 - **Rollback futuro da projeção:** restaurar primeiro as fontes canônicas autorizadas e então regenerar a projeção pelo validator; nunca editar manualmente para simular consistência; executar novamente `10-audit/validate_final_readiness.py --check` e registrar hashes e exit codes.
+
+## Procedimento obrigatório de retomada da implementação principal
+
+Após o review e o squash merge desta PR preparatória:
+
+1. a worktree principal MUST atualizar `main` por fast-forward;
+2. a worktree pausada MUST ser inspecionada antes de qualquer operação mutante;
+3. os sete caminhos já materializados MUST ser preservados;
+4. a nova `main` MUST ser integrada à branch
+   `foundation/FOUND-0011-branch-worktree-ownership` por merge;
+5. rebase MUST NOT ser usado nessa retomada, apesar de a branch ainda não ter
+   sido publicada, porque já existe trabalho local materializado e auditado;
+6. force push MUST NOT ser usado;
+7. o conflito esperado em
+   `08-delivery/file-plans/FOUND-0011.md` MUST ser resolvido conscientemente;
+8. a resolução MUST preservar simultaneamente:
+   a. as atualizações da implementação principal;
+   b. a autorização integrada de
+      `10-audit/final-readiness-validation.json`;
+   c. as decisões `DR-01` a `DR-09`;
+   d. o escopo final de oito caminhos;
+9. nenhum dos sete caminhos existentes pode ser descartado, substituído ou
+   regenerado silenciosamente durante a resolução;
+10. após o merge e a resolução, o diff MUST ser conferido antes da regeneração;
+11. `10-audit/validate_final_readiness.py --update` MUST ser executado somente
+    depois de a matriz F reconciliada estar presente na branch;
+12. `10-audit/validate_final_readiness.py --check` MUST ser executado
+    imediatamente após a regeneração;
+13. a projeção MUST NOT ser editada manualmente;
+14. `10-audit/evidence/FOUND-0011/A0.1/review.json` MUST ser atualizado depois
+    da regeneração, do `--check` e dos demais testes finais;
+15. o evidence bundle MUST registrar:
+    a. o merge de `main`;
+    b. a resolução do conflito;
+    c. a preservação dos sete caminhos;
+    d. a inclusão do oitavo caminho;
+    e. os hashes antes e depois;
+    f. os comandos e exit codes;
+16. antes do commit principal, o diff MUST conter exatamente os oito caminhos
+    autorizados, ou um subconjunto expressamente justificado pelo file plan;
+17. todos os testes e validators aplicáveis MUST ser repetidos após a resolução;
+18. o commit, push e PR principal somente podem ocorrer depois da confirmação de
+    zero `BLOCKER` e zero `HIGH`.
+
+A sequência normativa é:
+
+```text
+review e squash merge desta PR
+→ fast-forward da main
+→ inspeção da worktree pausada
+→ merge da main na branch principal
+→ resolução consciente do file plan
+→ preservação dos sete caminhos e da nova autorização
+→ confirmação dos oito caminhos
+→ regeneração canônica da projeção
+→ readiness --check
+→ repetição dos testes e validators
+→ atualização de review.json
+→ review
+→ commit, push e PR principal
+```
 
 ## Decisões do Owner para a implementação futura
 
