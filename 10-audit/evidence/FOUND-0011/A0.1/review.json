@@ -849,7 +849,7 @@
         "validate": "FAILURE",
         "validate_job": 89767521155
       },
-      "final_state": "PENDING_PUSH_AND_FINAL_CI"
+      "final_state": "OPEN_DRAFT_MERGEABLE_NINE_FILES"
     },
     "preparatory_pull_request": {
       "number": 33,
@@ -1107,15 +1107,34 @@
       "production": "NO_GO_CURRENTLY"
     },
     "ci_after_remediation": {
-      "commit": "NOT_CREATED_YET",
-      "pr_title": "NOT_EXECUTED",
-      "validate": "NOT_EXECUTED",
-      "final_result": "NOT_EXECUTED"
+      "commit": "b1542330b04c0b3d9406f4273a2c67c806d85ce8",
+      "workflow": "repository-governance",
+      "run": 30220807156,
+      "pr_title": {
+        "job": 89842816291,
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS"
+      },
+      "validate": {
+        "job": 89842816286,
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS"
+      },
+      "git_diff_exit_code": 0,
+      "stale_projections": [],
+      "pull_request_file_count": 9,
+      "final_result": "SUCCESS"
+    },
+    "final_evidence_commit_ci": {
+      "commit": "SELF_REFERENTIAL_NOT_RECORDED",
+      "status": "PENDING_POST_PUSH_CONFIRMATION",
+      "required_result": "pr-title=SUCCESS; validate=SUCCESS"
     },
     "review": {
-      "local_review": "IN_PROGRESS",
+      "local_review": "COMPLETED_ZERO_BLOCKER_ZERO_HIGH",
       "new_separate_review": "NOT_EXECUTED",
-      "ready_for_rereview": false
+      "ready_for_rereview": false,
+      "ready_condition": "Final evidence commit CI must be green; readiness will be confirmed from GitHub without another self-referential evidence commit."
     }
   },
   "rollback": {
