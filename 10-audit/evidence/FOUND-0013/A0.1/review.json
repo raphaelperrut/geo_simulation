@@ -7,13 +7,15 @@
   "objective": "Garantir que agentes leiam os ADRs, contratos e o sprint fundacional corretos.",
   "status": "IMPLEMENTED_PENDING_REVIEW",
   "generated_at": "2026-07-27T01:55:37.1791447Z",
-  "last_updated_at": "2026-07-27T13:21:11.7641854Z",
+  "last_updated_at": "2026-07-27T15:36:08.8826789Z",
   "repository": {
     "base_branch": "main",
     "base_sha": "964aacc70cf2468fe80ca56adbf1d225660025d7",
     "local_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
     "origin_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
     "remote_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "synced_main_sha": "436be67035ff86e73ce5bb016db2c62b27866e71",
+    "main_sync_merge_commit": "f30a8d788cac2c39457e960b64e09b24073f3e7e",
     "branch": "docs/FOUND-0013-agents-context",
     "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0013",
     "implementation_commit": "5555b36a327559b9c84323f989ae416721021005",
@@ -152,7 +154,18 @@
     {"id":"phase_a_to_e_isolated","command":"validate_phase_a.py through validate_phase_e.py in temporary isolated archive","exit_code":0,"result":"PASS_A_B_C_D_E_TEMP_REMOVED"},
     {"id":"phase_g","command":".venv/Scripts/python.exe 10-audit/validate_phase_g.py","exit_code":0,"result":"PASS_REINVOKED_PHASE_F_NO_UNEXPECTED_DIFF"},
     {"id":"final_readiness_update","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update","exit_code":0,"result":"PASS_1479_FILES_217_JSON_41_CSV_2413_LINKS"},
-    {"id":"final_readiness_check","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_ALL_PHASES_ERRORS_EMPTY"}
+    {"id":"final_readiness_check","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_ALL_PHASES_ERRORS_EMPTY"},
+    {"id":"sync_main_toolchain_resolution","command":"git fetch origin; git merge origin/main","exit_code":0,"result":"PASS_MAIN_436BE670_MERGED_WITHOUT_CONFLICT"},
+    {"id":"valid_ts_rematerialization","command":"git restore from HEAD with LF checkout after controlled replacement","exit_code":0,"result":"PASS_I_LF_W_LF_ATTR_TEXT_EOL_LF_BLOB_B9139D6_DIFF_EMPTY"},
+    {"id":"format_check_after_main_sync","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run format-check","exit_code":0,"result":"PASS"},
+    {"id":"lint_after_main_sync","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run lint","exit_code":0,"result":"PASS"},
+    {"id":"typecheck_after_main_sync","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run typecheck","exit_code":0,"result":"PASS"},
+    {"id":"doctor_after_main_sync","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run doctor","exit_code":0,"result":"PASS_81_OF_81"},
+    {"id":"audit_unit_tests_after_main_sync","command":".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57","duration_seconds":195.988},
+    {"id":"contract_registry_after_main_sync","command":".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS"},
+    {"id":"phase_f_after_main_sync","command":".venv/Scripts/python.exe 10-audit/validate_phase_f.py","exit_code":0,"result":"PASS_1886_ROWS_1588_CRITERIA_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
+    {"id":"final_readiness_after_main_sync","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update; --check","exit_code":0,"result":"PASS_1886_PLANNED_ROWS_ALL_PHASES_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
+    {"id":"phase_a_to_g_after_main_sync","command":"sync_contract_registry.py --check; validate_phase_a.py through validate_phase_g.py; validate_final_readiness.py --check in temporary isolated archive","exit_code":0,"result":"PASS_A_B_C_D_E_F_G_FINAL_TEMP_REMOVED"}
   ],
   "tests": [
     {"id":"AG-01","method":"filesystem assertion","oracle":"AGENTS found at repository root","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
@@ -194,7 +207,7 @@
     "AC-FOUND-0013-GATE-01": "PASS",
     "AC-FOUND-0013-GATE-02": "PASS",
     "AC-FOUND-0013-GATE-03": "PASS",
-    "AC-FOUND-0013-GATE-04": "IN_PROGRESS",
+    "AC-FOUND-0013-GATE-04": "PASS",
     "AC-FOUND-0013-GATE-05": "NOT_EXECUTED",
     "AC-FOUND-0013-GATE-06": "PASS"
   },
@@ -217,7 +230,14 @@
       "path": "tools/toolchain/fixtures/valid.ts",
       "sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad",
       "git_diff_against_origin_main": "EMPTY",
-      "classification": "PREEXISTING_TOOLCHAIN_FAILURE"
+      "classification": "PREEXISTING_TOOLCHAIN_FAILURE",
+      "historical_condition": true,
+      "resolved_by_issue": 36,
+      "resolved_by_pull_request": 37,
+      "resolution_squash_merge": "436be67035ff86e73ce5bb016db2c62b27866e71",
+      "current_blob": "b9139d6b7628c8f98f72277846e526b5a2afda84",
+      "current_sha256_lf": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d",
+      "current_result": "PASS"
     },
     "self_hash": "NOT_RECORDED_SELF_REFERENTIAL"
   },
@@ -288,11 +308,40 @@
         },
         "valid_ts_in_diff": false
       }
+    },
+    "toolchain_resolution_sync": {
+      "prior_condition": "PREEXISTING_TOOLCHAIN_FAILURE",
+      "resolution_issue": 36,
+      "resolution_pull_request": 37,
+      "resolution_squash_merge": "436be67035ff86e73ce5bb016db2c62b27866e71",
+      "branch_merge_commit": "f30a8d788cac2c39457e960b64e09b24073f3e7e",
+      "validated_after_main_merge": true,
+      "dependency_environment": "TEMPORARY_JUNCTIONS_TO_INSTALLED_MAIN_DEPENDENCIES_WITH_LOCATION_GUARD_OVERRIDE_REMOVED_AFTER_RUN",
+      "valid_ts_blob_before_and_after": "b9139d6b7628c8f98f72277846e526b5a2afda84",
+      "valid_ts_in_diff": false,
+      "eol": {
+        "index": "lf",
+        "worktree": "lf",
+        "text": "set",
+        "attribute": "eol=lf"
+      },
+      "current_checks": {
+        "format_check": {"exit_code": 0, "result": "PASS"},
+        "lint": {"exit_code": 0, "result": "PASS"},
+        "typecheck": {"exit_code": 0, "result": "PASS"},
+        "doctor": {"exit_code": 0, "result": "PASS_81_OF_81"},
+        "audit_unit_tests": {"exit_code": 0, "result": "PASS_57_OF_57"},
+        "contract_registry": {"exit_code": 0, "result": "PASS"},
+        "phase_f": {"exit_code": 0, "result": "PASS_1886_ROWS"},
+        "final_readiness": {"exit_code": 0, "result": "PASS_1886_PLANNED_ROWS"}
+      },
+      "gate_04": "PASS",
+      "gate_05": "NOT_EXECUTED"
     }
   },
   "evidence_cutoff": {
-    "commit_sha": "5555b36a327559b9c84323f989ae416721021005",
-    "tree_sha": "d82befdd98ba7c8c92fada86abe8c3c5ec8258d4",
+    "commit_sha": "f30a8d788cac2c39457e960b64e09b24073f3e7e",
+    "tree_sha": "1780933df0c9fee248518d3aa262c90c84af0dc8",
     "covers": [
       "AGENTS.md",
       "01-orchestration/context-packs/domain-contexts.md",
@@ -302,7 +351,9 @@
       "lint PASS",
       "typecheck PASS",
       "doctor 81/81",
-      "format-check preexisting failure"
+      "format-check PASS after main sync",
+      "Phase F PASS with 1886 rows",
+      "Final Readiness PASS with 1886 planned rows"
     ],
     "limitation": "The evidence/admin commit cannot embed its own future SHA or current-head CI without recursive self-reference."
   },
@@ -362,15 +413,18 @@
         "path": "tools/toolchain/fixtures/valid.ts",
         "result": "PREEXISTING_TOOLCHAIN_FAILURE",
         "in_diff": false,
-        "corrected": false,
-        "masks_new_regression": false
+        "corrected": true,
+        "masks_new_regression": false,
+        "resolved_by_issue": 36,
+        "resolved_by_pull_request": 37,
+        "resolution_squash_merge": "436be67035ff86e73ce5bb016db2c62b27866e71",
+        "current_result": "PASS"
       }
     ]
   },
   "risks": [
     "The routing controls are documentary and do not by themselves enforce remote behavior.",
-    "Human independent review has not occurred; GATE-05 remains NOT_EXECUTED.",
-    "The preexisting CRLF format-check failure remains red and outside this issue's scope."
+    "Human independent review has not occurred; GATE-05 remains NOT_EXECUTED."
   ],
   "limitations": [
     "No product, API, database, frontend, Geo or AI runtime was implemented.",
@@ -403,7 +457,7 @@
     "implementation_commit_created_at": "2026-07-26T22:50:26-03:00",
     "specific_tests_completed_at": "2026-07-27T01:49:43.1179075Z",
     "evidence_generated_at": "2026-07-27T01:55:37.1791447Z",
-    "validation_completed_at": "2026-07-27T13:21:11.7641854Z",
+    "validation_completed_at": "2026-07-27T15:36:08.8826789Z",
     "push_completed_at": null,
     "pull_request_created_at": null,
     "ci_observed_at": null

@@ -37,8 +37,8 @@ FOUND-0001
 - [x] não inventa requisito de produto ainda não aprovado na Fase B;
 - [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
 - [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam — lint, typecheck, doctor,
-  testes e validators passam; `format-check` preserva falha CRLF preexistente;
+- [x] lint/typecheck/test/doctor aplicáveis passam — toolchain, testes e
+  validators passam após integração da correção de EOL pela issue #36 / PR #37;
 - [ ] revisão independente concluída;
 - [x] evidências anexadas ao handoff.
 
@@ -164,12 +164,13 @@ mappings definitivos permanecem `DEFERRED_TO_FOUND_0003`.
 - testes documentais `AG-01..10`, `CP-01..16` e `GV-01..08`: `PASS` (`34/34`);
 - suíte `10-audit/tests`: `PASS` (`57/57`);
 - contract registry, Fase F e Final Readiness: `PASS`;
-- lint, typecheck e doctor: `PASS`;
-- format-check: `PREEXISTING_TOOLCHAIN_FAILURE` em
-  `tools/toolchain/fixtures/valid.ts`, fora do diff e sem correção nesta issue;
+- format-check, lint, typecheck e doctor: `PASS`; doctor `81/81`;
+- a falha CRLF anteriormente observada foi resolvida pela issue #36 / PR #37,
+  squash merge `436be67035ff86e73ce5bb016db2c62b27866e71`; `valid.ts` mantém o blob
+  `b9139d6b7628c8f98f72277846e526b5a2afda84` e permanece fora do diff;
 - `GATE-01`, `GATE-02`, `GATE-03` e `GATE-06`: satisfeitos pela evidência
   writer;
-- `GATE-04`: `IN_PROGRESS` pela falha preexistente explicitamente separada;
+- `GATE-04`: `PASS` após execução factual sobre a main integrada;
 - `GATE-05`: `NOT_EXECUTED`; self-review, Codex review e Owner review não
   equivalem a review humano independente.
 

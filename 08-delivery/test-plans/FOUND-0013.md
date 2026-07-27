@@ -1,8 +1,8 @@
 # Plano de testes e critérios — FOUND-0013
 
 - **Issue:** Atualizar AGENTS e context packs para A0
-- **Status de execução:** `IN_PROGRESS` — checks writer executados; review
-  independente pendente e `format-check` vermelho por falha preexistente
+- **Status de execução:** `IN_PROGRESS` — checks writer verdes após sincronização
+  com a main; review independente permanece pendente
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Evidência agregada:** `/10-audit/evidence/FOUND-0013/A0.1/review.json` (`EXISTS`)
 - **Regra:** resultados abaixo são factuais; check não executado não é `PASS`,
@@ -43,15 +43,16 @@ Total específico: `34/34 PASS`.
 |---|---:|---|
 | suíte `10-audit/tests` | `0` | `PASS 57/57` |
 | contract registry `--check` | `0` | `PASS` |
-| Phase F writer | `0` | `PASS`, `1885` file rows, `1588` critérios, `errors=[]`; projeção byte-idêntica antes da mudança administrativa final |
+| Phase F writer | `0` | `PASS`, `1886` file rows, `1588` critérios, `errors=[]`; projeção byte-idêntica |
 | lint | `0` | `PASS` |
 | typecheck | `0` | `PASS` |
 | doctor | `0` | `PASS 81/81` |
-| format-check | `1` | `PREEXISTING_TOOLCHAIN_FAILURE`, somente `tools/toolchain/fixtures/valid.ts` |
+| format-check | `0` | `PASS` após issue #36 / PR #37 / squash merge `436be67035ff86e73ce5bb016db2c62b27866e71` |
 
-A falha CRLF é preexistente, está fora do diff, tem blob preservado e não é
-marcada `PASS` nem corrigida por esta issue. Nenhuma falha adicional foi
-observada.
+A falha CRLF anteriormente observada permanece registrada no histórico do
+bundle. Após a correção integrada pela FOUND-0008, `valid.ts` foi rematerializado
+com `i/lf`, `w/lf`, `attr/text eol=lf`, manteve o blob
+`b9139d6b7628c8f98f72277846e526b5a2afda84` e ficou fora do diff da FOUND-0013.
 
 ## Critérios canônicos e oráculos
 
@@ -60,7 +61,7 @@ observada.
 | `AC-FOUND-0013-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B | diff limitado ao objetivo/ADRs e zero path funcional | `review.json#/criteria/AC-FOUND-0013-GATE-01` | `PASS` |
 | `AC-FOUND-0013-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis | invariantes preservados; escopo documental sem dado de produto | `review.json#/criteria/AC-FOUND-0013-GATE-02` | `PASS` |
 | `AC-FOUND-0013-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner | ownership, collision preflight, DDD e validators aprovados | `review.json#/criteria/AC-FOUND-0013-GATE-03` | `PASS` |
-| `AC-FOUND-0013-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam | testes, lint, typecheck, doctor e validators factuais; format-check separado | `review.json#/criteria/AC-FOUND-0013-GATE-04` | `IN_PROGRESS` — `PREEXISTING_TOOLCHAIN_FAILURE` |
+| `AC-FOUND-0013-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam | toolchain, testes e validators factuais após merge da main | `review.json#/criteria/AC-FOUND-0013-GATE-04` | `PASS` |
 | `AC-FOUND-0013-GATE-05` | `ISSUE_GATE` | revisão independente concluída | aprovação de reviewer independente sem blocker | `review.json#/criteria/AC-FOUND-0013-GATE-05` | `NOT_EXECUTED` |
 | `AC-FOUND-0013-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff | bundle com ids, comandos, exit codes, hashes, lineage, riscos e rollback | `review.json#/criteria/AC-FOUND-0013-GATE-06` | `PASS` |
 
