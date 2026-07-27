@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "work_id": "FOUND-0003",
+  "github_issue": 10,
+  "occurrence_id": "FOUND-0003@A0.1",
+  "sprint": "A0.1",
+  "objective": "Materializar bounded contexts, boundaries e ownership técnico e documental.",
+  "status": "READY_FOR_REVIEW_SINGLE_OWNER",
+  "generated_at": "2026-07-27T21:39:13.6064001Z",
+  "last_updated_at": "2026-07-27T21:53:19.6586518Z",
+  "repository": {
+    "base_branch": "main",
+    "branch": "docs/FOUND-0003-bounded-contexts",
+    "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0003",
+    "base_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
+    "head_before_commit": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
+    "origin_main_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
+    "divergence_head_origin_main": "0/0",
+    "issue_state": "OPEN",
+    "pull_request": null,
+    "merge": null
+  },
+  "dependencies": {
+    "normative": ["FOUND-0001"],
+    "derived": [],
+    "sprint_gate": "A0.1<-ENTRY",
+    "found_0001": "SATISFIED_CANONICAL_ISSUE_8_CLOSED_AND_COMMITS_IN_MAIN"
+  },
+  "sources_read": [
+    "AGENTS.md",
+    "00-governance/START_HERE.md",
+    "09-status/PROJECT_STATUS.md",
+    "00-governance/BRANCH_AND_WORKTREE_POLICY.md",
+    "06-quality/SPRINT_REVIEW_STANDARD.md",
+    "10-audit/phase-f-reviews/sprint-a0-1-fundacao-modular-boundaries-e-governanca-de-codigo.md",
+    "07-templates/HANDOFF.md",
+    "08-delivery/issues/FOUND-0003.md",
+    "08-delivery/file-plans/FOUND-0003.md",
+    "08-delivery/test-plans/FOUND-0003.md",
+    "03-architecture/DECISION_REGISTER.md",
+    "03-architecture/baseline/REFERENCE_ARCHITECTURE.md",
+    "03-architecture/adrs/ADR-011-estrutura-do-monorepo-e-ownership-modular.md",
+    "03-architecture/adrs/ADR-012-direcao-de-dependencias-e-arquitetura-hexagonal.md",
+    "03-architecture/adrs/ADR-013-bounded-contexts-e-ownership-de-dados.md",
+    "03-architecture/adrs/ADR-038-ownership-de-schema-e-disciplina-de-migrations.md",
+    "03-architecture/adrs/ADR-041-context-first-domain-driven-design.md",
+    "03-architecture/MONOREPO_LAYOUT.md",
+    "03-architecture/BOUNDARIES_CANDIDATE.md",
+    "03-architecture/DEPENDENCY_RULES.md",
+    "03-architecture/ddd/README.md",
+    "03-architecture/ddd/STRATEGIC_DESIGN.md",
+    "03-architecture/ddd/BOUNDED_CONTEXTS.md",
+    "03-architecture/ddd/CONTEXT_MAP.md",
+    "03-architecture/ddd/UBIQUITOUS_LANGUAGE.md",
+    "03-architecture/ddd/AGGREGATE_CATALOG.md",
+    "03-architecture/ddd/DOMAIN_EVENTS.md",
+    "03-architecture/ddd/COMMANDS_AND_USE_CASES.md",
+    "03-architecture/ddd/PROCESS_MANAGERS.md",
+    "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md",
+    "03-architecture/ddd/CONTEXT_DEPENDENCY_RULES.md",
+    "03-architecture/ddd/BOUNDARY_CONFORMANCE_CHECKLIST.md",
+    "03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv",
+    "03-architecture/ddd/CONTEXT_INTEGRATION_MATRIX.csv",
+    "01-orchestration/context-packs/domain-contexts.md",
+    "10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv",
+    "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_C_SPRINT_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_C_REVALIDATION_REPORT_V2.md",
+    "10-audit/evidence/FOUND-0013/A0.1/review.json#deferred_items",
+    "explicit Owner continuation decision for consolidated evidence and four additional paths"
+  ],
+  "owner_decisions": [
+    {
+      "id": "OD-FOUND-0003-01",
+      "decision": "Use one consolidated evidence bundle for all FOUND-0003 criteria.",
+      "path": "10-audit/evidence/FOUND-0003/A0.1/review.json"
+    },
+    {
+      "id": "OD-FOUND-0003-02",
+      "decision": "Do not create individual gate evidence files.",
+      "forbidden_path": "10-audit/evidence/FOUND-0003/gates/"
+    },
+    {
+      "id": "OD-FOUND-0003-03",
+      "decision": "Authorize the Phase F file/criteria matrices and the two canonical validation projections.",
+      "scope": "FOUND-0003 rows and canonical writer output only"
+    }
+  ],
+  "bounded_contexts": [
+    {"id":"identity","name":"Identity","type":"generic","domain_owner":"Identity","technical_owner":"Identity","documentary_owner":"Architect","path_owner":"Identity","codeowners_handle":"@raphaelperrut","schema":"identity","paths":["/contexts/identity/","/migrations/identity/"]},
+    {"id":"projects","name":"Projects","type":"supporting","domain_owner":"Projects","technical_owner":"Projects","documentary_owner":"Architect","path_owner":"Projects","codeowners_handle":"@raphaelperrut","schema":"projects","paths":["/contexts/projects/","/migrations/projects/"]},
+    {"id":"catalog","name":"Catalog","type":"supporting","domain_owner":"Catalog","technical_owner":"Catalog","documentary_owner":"Architect","path_owner":"Catalog","codeowners_handle":"@raphaelperrut","schema":"catalog","paths":["/contexts/catalog/","/migrations/catalog/"]},
+    {"id":"raster","name":"Raster","type":"core","domain_owner":"Raster","technical_owner":"Raster","documentary_owner":"Architect","path_owner":"Raster","codeowners_handle":"@raphaelperrut","schema":"raster","paths":["/contexts/raster/","/migrations/raster/"]},
+    {"id":"editing","name":"Editing","type":"core","domain_owner":"Editing","technical_owner":"Editing","documentary_owner":"Architect","path_owner":"Editing","codeowners_handle":"@raphaelperrut","schema":"editing","paths":["/contexts/editing/","/migrations/editing/"]},
+    {"id":"segmentation","name":"Segmentation","type":"core","domain_owner":"Segmentation","technical_owner":"Segmentation","documentary_owner":"Architect","path_owner":"Segmentation","codeowners_handle":"@raphaelperrut","schema":"segmentation","paths":["/contexts/segmentation/","/migrations/segmentation/"]},
+    {"id":"ai","name":"AI","type":"supporting","domain_owner":"AI","technical_owner":"AI","documentary_owner":"Architect","path_owner":"AI","codeowners_handle":"@raphaelperrut","schema":"ai","paths":["/contexts/ai/","/migrations/ai/"]},
+    {"id":"storage","name":"Storage","type":"generic","domain_owner":"Storage","technical_owner":"Storage","documentary_owner":"Architect","path_owner":"Storage","codeowners_handle":"@raphaelperrut","schema":"storage","paths":["/contexts/storage/","/migrations/storage/"]},
+    {"id":"processing","name":"Processing","type":"supporting","domain_owner":"Processing","technical_owner":"Processing","documentary_owner":"Architect","path_owner":"Processing","codeowners_handle":"@raphaelperrut","schema":"processing","paths":["/contexts/processing/","/migrations/processing/"]},
+    {"id":"analysis","name":"Analysis","type":"core","domain_owner":"Analysis","technical_owner":"Analysis","documentary_owner":"Architect","path_owner":"Analysis","codeowners_handle":"@raphaelperrut","schema":"analysis","paths":["/contexts/analysis/","/migrations/analysis/"]}
+  ],
+  "ownership_model": {
+    "domain_and_write_owner": "the canonical Bounded Context",
+    "technical_owner": "the canonical Bounded Context role",
+    "documentary_owner_for_registry": "Architect",
+    "human_owner": "not inferred by this artifact",
+    "codeowners_handle": "@raphaelperrut",
+    "single_owner_mode": true,
+    "independent_review_created_by_codeowners": false
+  },
+  "boundaries": {
+    "allowed_dependencies": [
+      "same-context adapters/interfaces -> application -> domain",
+      "same-context application -> own domain and local ports",
+      "cross-context published contract/API/port",
+      "versioned integration event and transactional outbox",
+      "opaque ID or immutable snapshot reference",
+      "read-only disposable composite read model",
+      "Processing-owned coordination state without participant invariants"
+    ],
+    "forbidden_dependencies": [
+      "cross-context domain/application import",
+      "cross-schema write, foreign key, trigger, cascade or ACID transaction",
+      "business rule in UI, HTTP route, worker, migration or generic shared module",
+      "Processing mutation of participant aggregate",
+      "Storage interpretation of another context's business meaning",
+      "Catalog bypass of AI routing",
+      "unowned Shared/common/utils/helpers business logic"
+    ],
+    "primary_context_policy": "One primary context for domain/cross-context work; N/A only for explicit PLATFORM transversal work.",
+    "cross_context_policy": "Participants consume published languages without ownership transfer; Processing owns process managers when applicable."
+  },
+  "cross_context_relations": {
+    "source": "03-architecture/ddd/CONTEXT_INTEGRATION_MATRIX.csv",
+    "row_count": 18,
+    "materialized_in": "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md"
+  },
+  "path_mappings": {
+    "bounded_context_pattern": "/contexts/<context>/{domain,application,adapters,contracts-public,tests}/",
+    "migration_pattern": "/migrations/<context>/",
+    "transversal_paths": ["/apps/","/platform/","/infra/","/05-contracts/","/tests/system/"],
+    "platform_is_bounded_context": false,
+    "shared_context_exists": false,
+    "shared_kernel": "minimal, PLATFORM-owned, versioned, no business entities"
+  },
+  "authorized_paths": [
+    "/03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md",
+    "/03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv",
+    "/08-delivery/file-plans/FOUND-0003.md",
+    "/08-delivery/issues/FOUND-0003.md",
+    "/08-delivery/test-plans/FOUND-0003.md",
+    "/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+    "/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "/10-audit/phase-f-validation.json",
+    "/10-audit/final-readiness-validation.json",
+    "/10-audit/evidence/FOUND-0003/A0.1/review.json"
+  ],
+  "changed_paths": [
+    "/03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md",
+    "/03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv",
+    "/08-delivery/file-plans/FOUND-0003.md",
+    "/08-delivery/issues/FOUND-0003.md",
+    "/08-delivery/test-plans/FOUND-0003.md",
+    "/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+    "/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "/10-audit/phase-f-validation.json",
+    "/10-audit/final-readiness-validation.json",
+    "/10-audit/evidence/FOUND-0003/A0.1/review.json"
+  ],
+  "deferred_items": [
+    "FOUND-0002: automatic boundary/import/cycle enforcement",
+    "FOUND-0005: functional domain/application skeleton",
+    "FOUND-0009: test reorganization by layer/package",
+    "FOUND-0010: architecture harness",
+    "nested AGENTS.md by Bounded Context",
+    "definitive context packs by Bounded Context",
+    "functional APIs, migrations, schemas and services"
+  ],
+  "commands": [
+    {"id":"continuation_preflight","command":"git status/branch/rev-parse/fetch/divergence/worktree; gh issue view 10; gh pr list","exit_code":0,"result":"PASS_CLEAN_DEDICATED_WORKTREE_BASELINE_0_0_ISSUE_OPEN_ZERO_OPEN_PRS"},
+    {"id":"collision_preflight","command":"compare ten authorized paths with Phase F matrix, collision register, worktrees and open PRs","exit_code":0,"result":"PASS_NO_ACTIVE_CONCURRENT_WRITER"},
+    {"id":"specific_document_tests_initial","command":"PowerShell DDD-01..DDD-16 with default Windows PowerShell text decoding","exit_code":1,"result":"SUPERSEDED_INVALID_METHOD_UTF8_READ_AS_ANSI_FOUR_FALSE_NEGATIVES"},
+    {"id":"specific_document_tests_utf8","command":"PowerShell DDD-01..DDD-16 with explicit UTF-8 decoding","exit_code":0,"result":"PASS_16_OF_16"},
+    {"id":"phase_f","command":"main .venv python 10-audit/validate_phase_f.py","exit_code":0,"result":"PASS_1890_FILE_ROWS_1588_CRITERIA_ERRORS_EMPTY"},
+    {"id":"final_readiness_update","command":"main .venv python 10-audit/validate_final_readiness.py --update","exit_code":0,"result":"PASS_1890_PLANNED_ROWS_ERRORS_EMPTY"},
+    {"id":"final_readiness_check","command":"main .venv python 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_1890_PLANNED_ROWS_ERRORS_EMPTY"},
+    {"id":"contract_registry","command":"main .venv python 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS"},
+    {"id":"audit_tests","command":"main .venv python -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57","duration_seconds":210.436},
+    {"id":"pnpm_guard_initial","command":"candidate checks with junctioned main dependencies and canonical pnpm guard","exit_code":1,"result":"ENVIRONMENT_GUARD_BLOCKED_BEFORE_CHECKS_WORKSPACE_STRUCTURE_CHANGED"},
+    {"id":"primary_toolchain_checks","command":"format-check/lint/typecheck/doctor in installed primary worktree after candidate toolchain byte-identity check","exit_code":1,"result":"LINT_TYPECHECK_DOCTOR_PASS_81_OF_81_FORMAT_CHECK_PREEXISTING_PRIMARY_CRLF_ONLY"},
+    {"id":"candidate_format_check","command":"candidate format-check with temporary dependency junctions and pnpm location guard disabled","exit_code":0,"result":"PASS_LF_CHECKOUT_TEMPORARIES_REMOVED"},
+    {"id":"candidate_toolchain_checks","command":"candidate lint/typecheck/doctor with temporary dependency junctions and pnpm location guard disabled","exit_code":0,"result":"PASS_LINT_TYPECHECK_DOCTOR_81_OF_81_TEMPORARIES_REMOVED"},
+    {"id":"final_self_review","command":"DDD-01..16 plus consolidated evidence, file-plan and non-FOUND-0003 matrix isolation assertions","exit_code":0,"result":"PASS_21_OF_21"}
+  ],
+  "specific_tests": [
+    {"id":"DDD-01","method":"canonical set comparison","oracle":"exactly ten canonical contexts","result":"PASS"},
+    {"id":"DDD-02","method":"negative set assertion","oracle":"no extra context, PLATFORM or Shared","result":"PASS"},
+    {"id":"DDD-03","method":"CSV completeness assertion","oracle":"responsibility present for every row","result":"PASS"},
+    {"id":"DDD-04","method":"ownership assertion","oracle":"technical/documentary/path/handle roles are explicit","result":"PASS"},
+    {"id":"DDD-05","method":"filesystem and mapping assertion","oracle":"context paths and transversal classification present","result":"PASS"},
+    {"id":"DDD-06","method":"aggregate owner uniqueness","oracle":"no conflicting primary write owner","result":"PASS"},
+    {"id":"DDD-07","method":"boundary section assertion","oracle":"allowed and forbidden dependencies explicit","result":"PASS"},
+    {"id":"DDD-08","method":"cross-context policy assertion","oracle":"primary context and participant policy explicit","result":"PASS"},
+    {"id":"DDD-09","method":"negative context assertion","oracle":"PLATFORM is not a Bounded Context","result":"PASS"},
+    {"id":"DDD-10","method":"Shared Kernel assertion","oracle":"owner, boundary and ADR change rule explicit","result":"PASS"},
+    {"id":"DDD-11","method":"authority assertion","oracle":"ADR-041 and Phase C remain authoritative","result":"PASS"},
+    {"id":"DDD-12","method":"diff scope assertion","oracle":"no FOUND-0002 enforcement","result":"PASS"},
+    {"id":"DDD-13","method":"diff scope assertion","oracle":"no FOUND-0005 functional skeleton","result":"PASS"},
+    {"id":"DDD-14","method":"diff scope assertion","oracle":"no FOUND-0009/0010 test or harness scope","result":"PASS"},
+    {"id":"DDD-15","method":"filesystem assertion","oracle":"mapped roots resolve","result":"PASS"},
+    {"id":"DDD-16","method":"git diff allowlist","oracle":"only authorized paths changed","result":"PASS"}
+  ],
+  "criteria": {
+    "AC-FOUND-0003-GATE-01": {"method":"diff-to-issue/ADR/Phase C comparison","oracle":"no unapproved product capability","result":"PASS","evidence":["DDD-01","DDD-02","DDD-11","DDD-12","DDD-13","DDD-14","DDD-16"]},
+    "AC-FOUND-0003-GATE-02": {"method":"architecture invariant review","oracle":"applicable tenancy, authorization, provenance and immutability rules are preserved","result":"PASS","evidence":["DDD-03","DDD-05","DDD-07","DDD-08"]},
+    "AC-FOUND-0003-GATE-03": {"method":"ownership uniqueness and dependency review","oracle":"no cycle, duplicate owner or unowned generic module introduced","result":"PASS","evidence":["DDD-04","DDD-06","DDD-07","DDD-09","DDD-10"]},
+    "AC-FOUND-0003-GATE-04": {"method":"normative repository commands and applicable validators","oracle":"all executed checks exit zero without unjustified skip","result":"PASS","evidence":["specific_document_tests_utf8","phase_f","final_readiness_check","contract_registry","audit_tests","candidate_format_check","candidate_toolchain_checks"]},
+    "AC-FOUND-0003-GATE-05": {"method":"independent review inspection","oracle":"independent reviewer approval without blocker","result":"NOT_EXECUTED","evidence":[],"limitation":"Writer self-review and single-owner mode do not count as independent human review."},
+    "AC-FOUND-0003-GATE-06": {"method":"consolidated bundle inspection","oracle":"criterion IDs, hashes, lineage, commands, results, rollback and handoff content present","result":"PASS","evidence":["this consolidated review.json","hashes","rollback","evidence_cutoff"]}
+  },
+  "hashes": {
+    "algorithm": "SHA-256 raw working-tree bytes",
+    "evidence_self_hash": "EXCLUDED_TO_AVOID_SELF_REFERENCE",
+    "files": {
+      "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md": "2b86d7498356f952514e3bef4186e1ef7ad1dda5b52fea5a4ccf0f000d3b448b",
+      "03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv": "75ca1671f674452607de18e79d5c1e6a22887c90b0f357549a1f6a87f4a152b6",
+      "08-delivery/file-plans/FOUND-0003.md": "dee2095660c2c765a49be589f115694c0ea02866568fbb70af9a99656f96b0cf",
+      "08-delivery/issues/FOUND-0003.md": "778f6f3143a33bb9a07bc60d8db145d44c2d14fde5f661a49ddd07b16656a2b9",
+      "08-delivery/test-plans/FOUND-0003.md": "6f4c2f15af1f29ff0203754bc55c796c615ead5154153531e4724e588dca6c94",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "0f1e88fb4d42946ebb02cd3ee647b7db869fbb389c9c7d6d19cb19ccce753edd",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "8d7f2dcf7e953af609f402bf95ab3edc6aa355d1b7ed2a82aac969f116f8950a",
+      "10-audit/final-readiness-validation.json": "a3757fd86b772560a7ec9f8e666089de4bd345050568954adfae3ecc3e5faf1f",
+      "10-audit/phase-f-validation.json": "6f431bc6ef49025750e95fd502da2a7bb924438c20a591f44f115d5e537458e2"
+    }
+  },
+  "collisions": {
+    "active_open_prs": 0,
+    "concurrent_writers": 0,
+    "authorized_paths_with_unresolved_collision": [],
+    "central_path_history": "previous writers are integrated; no active overlap",
+    "status": "PASS"
+  },
+  "findings": {
+    "BLOCKER": [],
+    "HIGH": [],
+    "MEDIUM": [],
+    "LOW": [],
+    "resolved_test_method_issues": [
+      {"id":"TST-ENCODING-001","issue":"Default Windows PowerShell decoding produced four false negatives.","resolution":"Re-ran the same assertions with explicit UTF-8; 16/16 PASS."}
+    ]
+  },
+  "risks": [
+    "Processing may grow beyond coordination unless participant invariants remain in their owners.",
+    "Catalog may require future reassessment if source and edit catalogs develop independent languages and cadences.",
+    "Public contracts may proliferate and require compatibility/versioning gates.",
+    "Single-owner mode does not provide independent human segregation."
+  ],
+  "rollback": {
+    "before_merge": "Revert only FOUND-0003 branch commits or close the PR; do not alter main or rewrite history.",
+    "after_merge": "Use a dedicated branch and reviewed git revert; restore only FOUND-0003 matrix rows, regenerate projections canonically and preserve/supersede integrated evidence.",
+    "prohibited": ["force push","history rewrite","evidence deletion","restoring the superseded 19-context model"]
+  },
+  "evidence_cutoff": {
+    "base_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
+    "working_tree_state": "VALIDATED_UNCOMMITTED_AUTHORIZED_DIFF",
+    "self_referential_commit_sha": "NOT_RECORDED",
+    "cutoff_at": "2026-07-27T21:53:19.6586518Z"
+  },
+  "reviews": {
+    "writer_self_review": "PASS_21_OF_21_NOT_INDEPENDENT_REVIEW",
+    "codex_separate_review": "NOT_EXECUTED",
+    "human_independent_review": "NOT_EXECUTED",
+    "single_owner_exception": "NOT_A_PASS",
+    "review_external_pending": true
+  },
+  "ci": {
+    "status": "NOT_STARTED",
+    "pull_request": null,
+    "remote_checks": []
+  }
+}

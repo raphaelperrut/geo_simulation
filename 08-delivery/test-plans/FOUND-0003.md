@@ -1,9 +1,9 @@
 # Plano de testes e critérios — FOUND-0003
 
 - **Issue:** Materializar bounded contexts e owners
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `PASS_AUTHOR_VALIDATION / REVIEW_PENDING`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
-- **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
+- **Regra:** este plano mapeia critérios e oráculos; os estados `PASS` abaixo refletem execução factual do writer e não substituem review independente nem merge.
 
 ## Perfis de execução previstos
 
@@ -15,12 +15,12 @@
 
 | ID | Tipo | Critério | Oráculo canônico | Teste Fase F | Evidência planejada | Estado |
 |---|---|---|---|---|---|---|
-| `AC-FOUND-0003-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-01.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0003-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-02.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0003-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-03.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0003-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos normativos do sprint (`make lint`, `make test`, `make doctor` e checks aplicáveis); retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-04.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0003-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Aprovação registrada por reviewer independente sem blocker aberto. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-05.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0003-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e evidências: ids, hashes, lineage/correlation, comandos e resultados registrados. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/gates/AC-FOUND-0003-GATE-06.json` | `NOT_EXECUTED` |
+| `AC-FOUND-0003-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `PASS` |
+| `AC-FOUND-0003-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `PASS` |
+| `AC-FOUND-0003-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `PASS` |
+| `AC-FOUND-0003-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos normativos do sprint (`make lint`, `make test`, `make doctor` e checks aplicáveis); retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `PASS` |
+| `AC-FOUND-0003-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Aprovação registrada por reviewer independente sem blocker aberto. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `NOT_EXECUTED` |
+| `AC-FOUND-0003-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e evidências: ids, hashes, lineage/correlation, comandos e resultados registrados. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | `PASS` |
 
 ## Gate por ocorrência
 
@@ -36,3 +36,34 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Evidência consolidada
+
+Por decisão explícita do Owner, todos os critérios desta ocorrência usam
+somente `/10-audit/evidence/FOUND-0003/A0.1/review.json`. O bundle contém uma
+entrada individualizada por `criterion_id`, método, oráculo, resultado e
+limitação. Nenhum arquivo deve ser criado em
+`/10-audit/evidence/FOUND-0003/gates/`.
+
+## Asserções documentais específicas
+
+Estas asserções auxiliam os seis critérios canônicos e não os substituem.
+
+| ID | Oráculo | Estado |
+|---|---|---|
+| `DDD-01` | exatamente os dez contextos canônicos estão materializados | `PASS` |
+| `DDD-02` | nenhum contexto extra foi introduzido | `PASS` |
+| `DDD-03` | todo contexto possui responsabilidade clara | `PASS` |
+| `DDD-04` | owners técnico e documental são explícitos sem colaborador fictício | `PASS` |
+| `DDD-05` | paths possuem contexto primário ou classificação transversal | `PASS` |
+| `DDD-06` | não há owner primário conflitante | `PASS` |
+| `DDD-07` | dependências permitidas e proibidas estão explícitas | `PASS` |
+| `DDD-08` | relações cross-context preservam primary context e participants | `PASS` |
+| `DDD-09` | `PLATFORM` não é Bounded Context | `PASS` |
+| `DDD-10` | Shared Kernel possui owner, boundary e regra de mudança | `PASS` |
+| `DDD-11` | ADR-041 e Fase C permanecem autoridades | `PASS` |
+| `DDD-12` | nenhum enforcement da FOUND-0002 foi antecipado | `PASS` |
+| `DDD-13` | nenhum skeleton funcional da FOUND-0005 foi antecipado | `PASS` |
+| `DDD-14` | nenhum escopo da FOUND-0009/0010 foi antecipado | `PASS` |
+| `DDD-15` | links e paths explícitos resolvem | `PASS` |
+| `DDD-16` | somente paths autorizados possuem diff | `PASS` |

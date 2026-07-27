@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS` — implementação documental materializada; review, CI remoto e merge pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -24,21 +24,43 @@ FOUND-0001
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato — `N/A`, nenhum
+  contrato específico é alterado;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
+
+## Implementação writer — FOUND-0003@A0.1
+
+- **Issue GitHub:** `#10`, aberta.
+- **Baseline:** `9a4d4af8870a3fe0defda9a348bb1ab062f515ca`.
+- **Branch:** `docs/FOUND-0003-bounded-contexts`.
+- **Modelo:** dez Bounded Contexts canônicos; `PLATFORM` permanece superfície
+  transversal não-BC.
+- **Entregáveis:** registry de ownership, boundaries, dependências, relações
+  cross-context e mappings de paths em
+  `03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv` e
+  `03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md`.
+- **Evidência:** bundle consolidado
+  `10-audit/evidence/FOUND-0003/A0.1/review.json`; arquivos individuais em
+  `10-audit/evidence/FOUND-0003/gates/` não são usados.
+- **Escopo negativo:** nenhum código funcional, endpoint, migration,
+  enforcement, skeleton, reorganização de testes, harness, nested `AGENTS.md`
+  ou pack por contexto foi criado.
+- **Review:** self-review writer é registrável; review humano independente,
+  integração, fechamento da issue e qualquer estado pós-merge permanecem
+  pendentes.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
 - [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
