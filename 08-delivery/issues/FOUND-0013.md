@@ -2,8 +2,10 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS` — implementação writer concluída;
-  review separado e merge permanecem pendentes
+- **Status de implementação:** `READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION`
+  — implementação writer, self-review do Owner, review Codex em sessão
+  independente e controles compensatórios concluídos; merge autorizado pelo
+  Owner sem alegação de review humano independente
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -39,7 +41,8 @@ FOUND-0001
 - [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
 - [x] lint/typecheck/test/doctor aplicáveis passam — toolchain, testes e
   validators passam após integração da correção de EOL pela issue #36 / PR #37;
-- [ ] revisão independente concluída;
+- [ ] revisão independente concluída —
+  `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; waiver não é `PASS`;
 - [x] evidências anexadas ao handoff.
 
 
@@ -104,8 +107,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0013.md`](../test-plans/FOUND-0013.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** testes writer executados e evidence bundle criado; review
-  independente permanece `NOT_EXECUTED`.
+- **Estado:** testes writer executados e evidence bundle criado; review humano
+  independente está `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem equivalência
+  a `PASS`.
 
 ### Artefatos
 
@@ -125,9 +129,12 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IN_PROGRESS` — pronta para review separado.
-- **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Implementação:** `READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION`.
+- **Saída operacional:** integração autorizada pelo Owner no modo
+  `OWNER_SINGLE_OWNER_EXCEPTION`.
+- **Segregação:** não há revisor humano independente elegível; nenhum revisor
+  fictício foi registrado e `GATE-05` não foi promovido para `PASS`;
+  `BLOCKER/HIGH` continua impedindo merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
 
@@ -148,10 +155,11 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Paths da ocorrência
 
-O universo autorizado permanece com os dez paths exatos do file plan. O diff
-writer não adiciona path funcional, não altera `CODEOWNERS`, workflows,
-validators, schemas, contratos ou migrations. Os outros sete context packs
-permanecem byte-idênticos à baseline.
+O diff da PR contém exatamente oito paths efetivos autorizados pelo file plan;
+os dois paths de projeção autorizados que permaneceram byte-idênticos não
+integram o diff. O writer não adiciona path funcional, não altera `CODEOWNERS`,
+workflows, validators, schemas, contratos ou migrations. Os outros sete
+context packs permanecem byte-idênticos à baseline.
 
 ### Decisões e deferimentos
 
@@ -171,18 +179,36 @@ mappings definitivos permanecem `DEFERRED_TO_FOUND_0003`.
 - `GATE-01`, `GATE-02`, `GATE-03` e `GATE-06`: satisfeitos pela evidência
   writer;
 - `GATE-04`: `PASS` após execução factual sobre a main integrada;
-- `GATE-05`: `NOT_EXECUTED`; self-review, Codex review e Owner review não
-  equivalem a review humano independente.
+- `GATE-05`: `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; self-review, Codex
+  review e Owner review não equivalem a review humano independente, e waiver
+  não é `PASS`.
+
+### Exceção single-owner para integração
+
+- `repository_mode=SINGLE_OWNER`;
+- `independent_human_reviewer_available=false`;
+- `reason=PROJECT_SOLO_NO_ELIGIBLE_EXTERNAL_REVIEWER`;
+- `owner_self_review_completed=true`;
+- `codex_independent_session_review_completed=true`;
+- `ci_and_validators_completed=true`;
+- `waiver_is_pass=false`;
+- `human_independent_review=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`;
+- decisão explícita de `@raphaelperrut`: autorizar integração e encerramento da
+  ocorrência em modo single-owner, sem revisor fictício e sem alegação de
+  aprovação humana independente.
+
+Controles compensatórios: head remoto fixado, leitura integral do diff em
+sessão Codex separada, exatamente oito paths no diff, zero `BLOCKER/HIGH`,
+toolchain, suíte `57/57`, contract registry, Final Readiness e CI verdes.
 
 ### Riscos, rollback e handoff
 
-Risco residual: erro humano de roteamento continua possível porque as regras
-são documentais; review separado deve reproduzir os oráculos e confirmar links,
-escopo e ausência de staleness. Antes da integração, descartar ou reverter
-somente os commits desta branch. Depois da integração, usar branch dedicada,
-`git revert`, regeneração canônica das projeções e nova validação; nunca
-reescrever histórico.
+Risco residual: assurance reduzida e erro humano de roteamento continuam
+possíveis porque não houve review humano independente e as regras são
+documentais. Antes da integração, descartar ou reverter somente os commits
+desta branch. Depois da integração, usar branch dedicada, `git revert`,
+regeneração canônica das projeções e nova validação; nunca reescrever histórico.
 
-A saída writer é uma PR draft para review separado. A issue GitHub permanece
-aberta; esta sessão não declara `DONE`, `CLOSED`, `POST_MERGE_VALIDATED`, merge
-ou promoção de A0.1.
+A PR pode sair de draft e ser integrada após os checks remotos obrigatórios.
+A issue GitHub permanece aberta até `PR MERGED`, main validada e pós-merge
+verde. Esta exceção não promove A0.1, piloto ou produção.

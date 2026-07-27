@@ -1,8 +1,9 @@
 # Plano de testes e critérios — FOUND-0013
 
 - **Issue:** Atualizar AGENTS e context packs para A0
-- **Status de execução:** `IN_PROGRESS` — checks writer verdes após sincronização
-  com a main; review independente permanece pendente
+- **Status de execução:** `READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION` —
+  checks writer verdes; review humano independente dispensado pelo Owner sem
+  equivalência a `PASS`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Evidência agregada:** `/10-audit/evidence/FOUND-0013/A0.1/review.json` (`EXISTS`)
 - **Regra:** resultados abaixo são factuais; check não executado não é `PASS`,
@@ -62,7 +63,7 @@ com `i/lf`, `w/lf`, `attr/text eol=lf`, manteve o blob
 | `AC-FOUND-0013-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis | invariantes preservados; escopo documental sem dado de produto | `review.json#/criteria/AC-FOUND-0013-GATE-02` | `PASS` |
 | `AC-FOUND-0013-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner | ownership, collision preflight, DDD e validators aprovados | `review.json#/criteria/AC-FOUND-0013-GATE-03` | `PASS` |
 | `AC-FOUND-0013-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam | toolchain, testes e validators factuais após merge da main | `review.json#/criteria/AC-FOUND-0013-GATE-04` | `PASS` |
-| `AC-FOUND-0013-GATE-05` | `ISSUE_GATE` | revisão independente concluída | aprovação de reviewer independente sem blocker | `review.json#/criteria/AC-FOUND-0013-GATE-05` | `NOT_EXECUTED` |
+| `AC-FOUND-0013-GATE-05` | `ISSUE_GATE` | revisão independente concluída | aprovação de reviewer independente sem blocker | `review.json#/criteria/AC-FOUND-0013-GATE-05` | `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` |
 | `AC-FOUND-0013-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff | bundle com ids, comandos, exit codes, hashes, lineage, riscos e rollback | `review.json#/criteria/AC-FOUND-0013-GATE-06` | `PASS` |
 
 `PHASE_F_CRITERIA_TEST_MATRIX.csv` permanece sem diff: seu schema e validator
@@ -78,12 +79,25 @@ da ocorrência vivem neste test plan e no bundle agregado.
 
 ## Review e promoção
 
+- `repository_mode`: `SINGLE_OWNER`;
+- `independent_human_reviewer_available`: `false`;
+- `reason`: `PROJECT_SOLO_NO_ELIGIBLE_EXTERNAL_REVIEWER`;
 - `CODEX_AUTHOR_SELF_REVIEW`: `PASS`; não satisfaz `GATE-05`;
-- `CODEX_REVIEW`: `NOT_EXECUTED` em sessão separada;
-- `OWNER_REVIEW`: `NOT_EXECUTED`;
-- `HUMAN_INDEPENDENT_REVIEW`: `NOT_EXECUTED`;
-- `GATE-05`: `NOT_EXECUTED`;
+- `CODEX_REVIEW`: `PASS` em sessão independente; não é review humano;
+- `OWNER_REVIEW`: `PASS_SELF_REVIEW_NOT_INDEPENDENT`;
+- `HUMAN_INDEPENDENT_REVIEW`:
+  `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`;
+- `GATE-05`: `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, nunca `PASS`;
+- `waiver_is_pass`: `false`;
+- `CI_AND_VALIDATORS`: `PASS`;
+- decisão de `@raphaelperrut`: integração e encerramento autorizados em modo
+  single-owner, sem revisor fictício ou alegação de aprovação humana
+  independente;
 - issue, A0.1, A0_EXIT, piloto e produção: não promovidos.
+
+Controles compensatórios: head remoto imutável durante o review, diff integral
+de oito paths, zero `BLOCKER/HIGH`, self-review do Owner, review Codex em sessão
+separada, CI, toolchain, suíte `57/57`, contract registry e Final Readiness.
 
 ## Limitações e rollback
 

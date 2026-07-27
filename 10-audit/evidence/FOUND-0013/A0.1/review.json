@@ -5,9 +5,9 @@
   "occurrence_id": "FOUND-0013@A0.1",
   "sprint": "A0.1",
   "objective": "Garantir que agentes leiam os ADRs, contratos e o sprint fundacional corretos.",
-  "status": "IMPLEMENTED_PENDING_REVIEW",
+  "status": "READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION",
   "generated_at": "2026-07-27T01:55:37.1791447Z",
-  "last_updated_at": "2026-07-27T15:36:08.8826789Z",
+  "last_updated_at": "2026-07-27T16:53:03.2136421Z",
   "repository": {
     "base_branch": "main",
     "base_sha": "964aacc70cf2468fe80ca56adbf1d225660025d7",
@@ -62,9 +62,7 @@
       "08-delivery/file-plans/FOUND-0013.md",
       "08-delivery/test-plans/FOUND-0013.md",
       "10-audit/evidence/FOUND-0013/A0.1/review.json",
-      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
-      "10-audit/phase-f-validation.json",
       "10-audit/final-readiness-validation.json"
     ],
     "actual_paths_expected_at_evidence_cutoff": [
@@ -77,7 +75,7 @@
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
       "10-audit/final-readiness-validation.json"
     ],
-    "no_diff_authorized_paths": [
+    "file_plan_no_diff_paths": [
       "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
       "10-audit/phase-f-validation.json"
     ],
@@ -165,7 +163,16 @@
     {"id":"contract_registry_after_main_sync","command":".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS"},
     {"id":"phase_f_after_main_sync","command":".venv/Scripts/python.exe 10-audit/validate_phase_f.py","exit_code":0,"result":"PASS_1886_ROWS_1588_CRITERIA_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
     {"id":"final_readiness_after_main_sync","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update; --check","exit_code":0,"result":"PASS_1886_PLANNED_ROWS_ALL_PHASES_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
-    {"id":"phase_a_to_g_after_main_sync","command":"sync_contract_registry.py --check; validate_phase_a.py through validate_phase_g.py; validate_final_readiness.py --check in temporary isolated archive","exit_code":0,"result":"PASS_A_B_C_D_E_F_G_FINAL_TEMP_REMOVED"}
+    {"id":"phase_a_to_g_after_main_sync","command":"sync_contract_registry.py --check; validate_phase_a.py through validate_phase_g.py; validate_final_readiness.py --check in temporary isolated archive","exit_code":0,"result":"PASS_A_B_C_D_E_F_G_FINAL_TEMP_REMOVED"},
+    {"id":"single_owner_environment_reuse","command":"temporary .venv and node_modules junctions to installed main dependencies","exit_code":0,"result":"PASS_TEMPORARY_IGNORED_LINKS"},
+    {"id":"single_owner_format_check","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run format-check","exit_code":0,"result":"PASS","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_lint","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run lint","exit_code":0,"result":"PASS","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_typecheck","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run typecheck","exit_code":0,"result":"PASS","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_doctor","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run doctor","exit_code":0,"result":"PASS_81_OF_81","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_audit","command":".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57","duration_seconds":223.023,"completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_contract_registry","command":".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_final_readiness","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_1886_PLANNED_ROWS_ERRORS_EMPTY","completed_at":"2026-07-27T16:59:00Z"},
+    {"id":"single_owner_diff_check","command":"git diff --check","exit_code":0,"result":"PASS","completed_at":"2026-07-27T16:59:00Z"}
   ],
   "tests": [
     {"id":"AG-01","method":"filesystem assertion","oracle":"AGENTS found at repository root","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
@@ -208,7 +215,7 @@
     "AC-FOUND-0013-GATE-02": "PASS",
     "AC-FOUND-0013-GATE-03": "PASS",
     "AC-FOUND-0013-GATE-04": "PASS",
-    "AC-FOUND-0013-GATE-05": "NOT_EXECUTED",
+    "AC-FOUND-0013-GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
     "AC-FOUND-0013-GATE-06": "PASS"
   },
   "hashes": {
@@ -373,19 +380,42 @@
     "independent_review_created_by_codeowners": false
   },
   "reviews": {
+    "repository_mode": "SINGLE_OWNER",
+    "independent_human_reviewer_available": false,
+    "reason": "PROJECT_SOLO_NO_ELIGIBLE_EXTERNAL_REVIEWER",
     "CODEX_AUTHOR_SELF_REVIEW": "PASS",
-    "CODEX_REVIEW_SEPARATE_SESSION": "NOT_EXECUTED",
-    "OWNER_REVIEW": "NOT_EXECUTED",
-    "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED",
-    "waivers": [],
+    "owner_self_review_completed": true,
+    "CODEX_REVIEW_SEPARATE_SESSION": "PASS_NOT_HUMAN_INDEPENDENT_REVIEW",
+    "codex_independent_session_review_completed": true,
+    "OWNER_REVIEW": "PASS_SELF_REVIEW_NOT_INDEPENDENT",
+    "HUMAN_INDEPENDENT_REVIEW": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "counts_as_human_independent_review": false,
+    "ci_and_validators_completed": true,
+    "waivers": [
+      {
+        "id": "A0_1_SOLO_REVIEW",
+        "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+        "reason": "PROJECT_SOLO_NO_ELIGIBLE_EXTERNAL_REVIEWER",
+        "pass": false,
+        "expires": "A0_1_EXIT",
+        "integration_authorized": true,
+        "closure_authorized_after_post_merge_validation": true,
+        "owner": "@raphaelperrut",
+        "limitation": "Reduced assurance; no fictitious reviewer and no claim of independent human approval."
+      }
+    ],
     "waiver_is_pass": false,
-    "gate_05": "NOT_EXECUTED"
+    "gate_05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "owner_decision": "AUTHORIZE_INTEGRATION_AND_CLOSURE_IN_SINGLE_OWNER_MODE"
   },
   "ci": {
-    "status": "NOT_EXECUTED",
-    "reason": "PR not created at evidence generation time",
-    "head_sha": null,
-    "checks": []
+    "status": "SUCCESS",
+    "pull_request": 35,
+    "head_sha": "f13f5d8a8acf13174f376ef9b7e804a13e38120a",
+    "checks": [
+      {"name": "validate", "status": "COMPLETED", "conclusion": "SUCCESS"},
+      {"name": "pr-title", "status": "COMPLETED", "conclusion": "SUCCESS"}
+    ]
   },
   "self_review": {
     "full_diff_read": true,
@@ -424,12 +454,13 @@
   },
   "risks": [
     "The routing controls are documentary and do not by themselves enforce remote behavior.",
-    "Human independent review has not occurred; GATE-05 remains NOT_EXECUTED."
+    "Human independent review has not occurred; GATE-05 is waived for A0.1 implementation, never PASS.",
+    "Single-owner mode has reduced assurance and no independent human segregation."
   ],
   "limitations": [
     "No product, API, database, frontend, Geo or AI runtime was implemented.",
     "Exact preflight start time was not captured; only command completion timestamps that were emitted are recorded.",
-    "Current-head CI cannot be embedded before push and PR creation without recursive evidence."
+    "Current-head CI for f13f5d8a8acf13174f376ef9b7e804a13e38120a was observed before this evidence-only update; the next head requires fresh CI."
   ],
   "rollback": {
     "before_integration": [
@@ -443,7 +474,7 @@
       "Preserve or supersede integrated evidence; never erase it.",
       "Rerun specific tests, audit suite, validators and toolchain checks through a reviewed PR."
     ],
-    "prohibited": ["force push", "history rewrite", "automatic merge", "issue closure by writer"]
+    "prohibited": ["force push", "history rewrite", "admin bypass", "issue closure before post-merge validation"]
   },
   "promotions": {
     "FOUND_0013_DONE": "NOT_PROMOTED",
@@ -459,7 +490,8 @@
     "evidence_generated_at": "2026-07-27T01:55:37.1791447Z",
     "validation_completed_at": "2026-07-27T15:36:08.8826789Z",
     "push_completed_at": null,
-    "pull_request_created_at": null,
-    "ci_observed_at": null
+    "pull_request_created_at": "2026-07-27T02:07:24Z",
+    "ci_observed_at": "2026-07-27T16:50:00Z",
+    "single_owner_exception_recorded_at": "2026-07-27T16:53:03.2136421Z"
   }
 }
