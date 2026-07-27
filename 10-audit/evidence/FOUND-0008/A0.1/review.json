@@ -72,6 +72,170 @@
       "review": "OWNER_REVIEW",
       "decision": "APPROVED_WITH_DEFERRED_RISKS",
       "target_state": "APPROVED_FOR_MERGE"
+    },
+    {
+      "review": "CORRECTIVE_FOLLOW_UP",
+      "type": "CORRECTIVE_FOLLOW_UP",
+      "decision": "PASS_AUTHOR_VALIDATION_PENDING_INDEPENDENT_REVIEW",
+      "recorded_at": "2026-07-27T14:38:08.0409642Z",
+      "identity": {
+        "canonical_work_item": "FOUND-0008",
+        "occurrence": "FOUND-0008@A0.1",
+        "nature": "corrective follow-up",
+        "github_issue": 36,
+        "github_issue_url": "https://github.com/raphaelperrut/geo_simulation/issues/36",
+        "original_issue": "#15_CLOSED"
+      },
+      "source": {
+        "baseline": "main@964aacc70cf2468fe80ca56adbf1d225660025d7",
+        "branch": "fix/FOUND-0008-typescript-eol",
+        "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0008-eol",
+        "authorization_commit": "344cc7319fce1e4b6c66b89a1363f85c7e2f8135",
+        "technical_commit": "190688c2d44f578de5def62802657f735cc481e5",
+        "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+        "pull_request": "NOT_CREATED_AT_EVIDENCE_CUTOFF"
+      },
+      "historical_lineage": {
+        "pull_request": "#28_MERGED",
+        "pull_request_url": "https://github.com/raphaelperrut/geo_simulation/pull/28",
+        "pull_request_head": "326acd6f2d498b9a0989625dd324a26eec5f0f81",
+        "merge_commit": "70813433f3897685c8e0486ebdbf976061f73eac",
+        "merged_at": "2026-07-24T20:08:47Z",
+        "original_evidence": {
+          "commit": "3d1432556bb78fade8c690ccf981dd70e03c87b4",
+          "blob": "2866b64e4ed261f70bb2f8d5cc3eee8df4b70529",
+          "sha256": "99fa131a8119f4a57d1643600380aac5d1c17927690d3f6c9084deec4b6ac11b",
+          "bytes": 15691
+        },
+        "prior_review_history_items_preserved": 4,
+        "prior_review_history_sha256": "d811525a71139f7f103e0d14eaa15c941894b51833173dc881740105b14f1934"
+      },
+      "cause_and_correction": {
+        "cause": "Missing *.ts eol=lf in .gitattributes allowed Git for Windows with core.autocrlf=true to materialize the TypeScript fixture as CRLF.",
+        "gitattributes_before": {
+          "rule": "ABSENT",
+          "blob": "9738fe0290aa249bd63e21613a97d883bd0e124f",
+          "sha256": "615467e03c07922bfdd06722a356b503b83516262793e78fe67e094104edcde2"
+        },
+        "gitattributes_after": {
+          "rule": "*.ts text eol=lf",
+          "blob": "42f4e4c54e0847e28731e08e319d42538e7edc81",
+          "sha256": "98e6fc7a0d1a82347da9ba808673e333e03267f475f5ab1d736817a8ebaddf3a"
+        },
+        "valid_ts": {
+          "path": "tools/toolchain/fixtures/valid.ts",
+          "blob_before": "b9139d6b7628c8f98f72277846e526b5a2afda84",
+          "blob_after": "b9139d6b7628c8f98f72277846e526b5a2afda84",
+          "sha256": "abe102b23a8eefaa349147682ee9ac6ecbbff9aeba17d5ae818b6f0a53d96a4d",
+          "diff": "NONE",
+          "index_eol": "LF",
+          "working_tree_eol": "LF",
+          "bom": false,
+          "final_newline": "LF"
+        }
+      },
+      "environment": {
+        "operating_system": "Windows",
+        "git": "2.54.0.windows.1",
+        "git_core_autocrlf": "true",
+        "python": "3.12.10",
+        "node": "24.18.0",
+        "pnpm": "11.15.0",
+        "prettier": "3.9.5",
+        "ruff": "0.15.22"
+      },
+      "commands": [
+        {"id": "git_check_attr", "command": "git check-attr -a -- tools/toolchain/fixtures/valid.ts", "exit_code": 0},
+        {"id": "git_ls_files_eol", "command": "git ls-files --eol -- tools/toolchain/fixtures/valid.ts", "exit_code": 0},
+        {"id": "fresh_checkout", "command": "git clone --no-checkout --no-hardlinks . <temp>; git -C <temp> config core.autocrlf true; git -C <temp> checkout --detach HEAD", "exit_code": 0},
+        {"id": "pnpm_offline_frozen_environment", "command": "corepack pnpm@11.15.0 install --offline --frozen-lockfile", "exit_code": 0, "lock_unchanged": true},
+        {"id": "format_check", "command": "corepack pnpm@11.15.0 run format-check", "exit_code": 0},
+        {"id": "lint", "command": "corepack pnpm@11.15.0 run lint", "exit_code": 0},
+        {"id": "typecheck", "command": "corepack pnpm@11.15.0 run typecheck", "exit_code": 0},
+        {"id": "doctor", "command": "corepack pnpm@11.15.0 run doctor", "exit_code": 0, "checks": "81/81"},
+        {"id": "negative_crlf", "command": "corepack pnpm@11.15.0 exec prettier --check tools/toolchain/fixtures/.found-0008-negative-crlf.ts", "exit_code": 1, "expected": "NONZERO", "temporary_input_removed": true},
+        {"id": "audit_suite", "command": ".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v", "exit_code": 0, "checks": "57/57", "duration_seconds": 207.163},
+        {"id": "contract_registry", "command": ".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check", "exit_code": 0},
+        {"id": "phase_a_to_g", "command": ".venv/Scripts/python.exe 10-audit/validate_phase_[a-g].py", "exit_code": 0},
+        {"id": "final_readiness_update", "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update", "exit_code": 0},
+        {"id": "final_readiness_check", "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check", "exit_code": 0},
+        {"id": "git_diff_check", "command": "git diff --check", "exit_code": 0}
+      ],
+      "tests": {
+        "git_attribute": "PASS_TEXT_SET_EOL_LF",
+        "fresh_checkout_windows": "PASS_CORE_AUTOCRLF_TRUE_ZERO_CRLF",
+        "working_tree": "PASS_I_LF_W_LF_NO_BOM_FINAL_LF",
+        "blob_invariant": "PASS",
+        "format_check": "PASS",
+        "negative_crlf": {
+          "result": "PASS_REJECTED",
+          "bytes": 170,
+          "crlf_sequences": 4,
+          "sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad",
+          "prettier_exit_code": 1,
+          "temporary_input_removed": true
+        },
+        "lint": "PASS",
+        "typecheck": "PASS",
+        "doctor": "PASS_81_OF_81",
+        "audit_suite": "PASS_57_OF_57",
+        "contract_registry": "PASS",
+        "validators": {
+          "A": "PASS",
+          "B": "PASS",
+          "C": "PASS",
+          "D": "PASS",
+          "E": "PASS",
+          "F": "PASS",
+          "G": "PASS"
+        },
+        "phase_f": {
+          "file_plan_rows": 1886,
+          "delivery_items": 875,
+          "criteria_total": 1588,
+          "found_0008_paths": 25,
+          "collisions": "59_OF_59_RESOLVED",
+          "duplicates": 0
+        },
+        "final_readiness": {
+          "status": "PASS",
+          "planned_file_rows": 1886
+        }
+      },
+      "diagnostic_attempts": [
+        {
+          "id": "negative_crlf_outside_config_scope",
+          "result": "INCONCLUSIVE_NOT_PASS",
+          "detail": "Prettier accepted a CRLF copy outside the repository configuration scope; the copy was removed and the test was rerun in scope."
+        }
+      ],
+      "evidence_cutoff": {
+        "kind": "TECHNICAL_COMMIT",
+        "commit": "190688c2d44f578de5def62802657f735cc481e5",
+        "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+        "includes": "authorization, technical correction, local tests and generated projection state",
+        "excludes": "this append-only evidence commit, pull request head checks, independent review and merge"
+      },
+      "review_state": {
+        "author_validation": "PASS",
+        "independent_review": "PENDING",
+        "blocker_high_open": 0,
+        "merge": "NOT_EXECUTED"
+      },
+      "risks": [
+        "Independent review and conclusive CI for the pull request head remain pending.",
+        "PR #35 overlaps two administrative projections and must remain draft and frozen until this follow-up is integrated.",
+        "The correction governs Git materialization of TypeScript text files and does not claim product, pilot or production readiness."
+      ],
+      "rollback": {
+        "method": "git revert",
+        "procedure": [
+          "Revert the corrective evidence commit, technical commit 190688c2d44f578de5def62802657f735cc481e5 and authorization commit 344cc7319fce1e4b6c66b89a1363f85c7e2f8135 through a reviewed pull request.",
+          "Remove only the *.ts text eol=lf rule and the FOUND-0008@A0.1 /.gitattributes matrix row.",
+          "Regenerate Phase F and Final Readiness projections with their canonical writers and rerun all gates."
+        ],
+        "prohibited": ["force-push", "rebase", "history rewrite", "automatic merge", "reopen issue #15"]
+      }
     }
   ],
   "scope": {

@@ -3,7 +3,7 @@
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
 - **Status da entrega original:** `DONE` — issue `#15` fechada; PR `#28` integrada pelo merge commit `70813433f3897685c8e0486ebdbf976061f73eac`
-- **Corrective follow-up:** `IN_PROGRESS` — issue `#36`; revisão independente e merge pendentes
+- **Corrective follow-up:** `PASS_AUTHOR_VALIDATION` — issue `#36`; revisão independente, CI conclusivo e merge pendentes
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências

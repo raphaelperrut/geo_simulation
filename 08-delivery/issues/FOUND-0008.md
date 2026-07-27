@@ -3,7 +3,7 @@
 ## Estado documental
 
 - **Status de implementação original:** `DONE` — issue GitHub `#15` fechada; PR `#28` integrada pelo merge commit `70813433f3897685c8e0486ebdbf976061f73eac`
-- **Corrective follow-up:** `IN_PROGRESS` — issue GitHub `#36`; revisão independente e merge permanecem pendentes
+- **Corrective follow-up:** `PASS_AUTHOR_VALIDATION` — issue GitHub `#36`; revisão independente, CI conclusivo e merge permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
