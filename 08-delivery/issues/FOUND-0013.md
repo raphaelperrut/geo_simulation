@@ -2,7 +2,10 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION`
+  — implementação writer, self-review do Owner, review Codex em sessão
+  independente e controles compensatórios concluídos; merge autorizado pelo
+  Owner sem alegação de review humano independente
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -24,21 +27,23 @@ FOUND-0001
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos: `N/A`, pois a issue não altera contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam — toolchain, testes e
+  validators passam após integração da correção de EOL pela issue #36 / PR #37;
+- [ ] revisão independente concluída —
+  `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; waiver não é `PASS`;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -72,7 +77,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0013@A0.1` | `IMPLEMENTATION_OWNER` | Garantir que agentes leiam ADRs, contratos e sprint fundacional corretos. | YES | `NOT_STARTED` |
+| `FOUND-0013@A0.1` | `IMPLEMENTATION_OWNER` | Garantir que agentes leiam ADRs, contratos e sprint fundacional corretos. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -84,7 +89,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0013.md`](../file-plans/FOUND-0013.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** implementação documental materializada somente nos paths
+  autorizados; não há mudança de runtime.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +107,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0013.md`](../test-plans/FOUND-0013.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** testes writer executados e evidence bundle criado; review humano
+  independente está `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem equivalência
+  a `PASS`.
 
 ### Artefatos
 
@@ -121,8 +129,86 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
-- **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Implementação:** `READY_FOR_INTEGRATION_SINGLE_OWNER_EXCEPTION`.
+- **Saída operacional:** integração autorizada pelo Owner no modo
+  `OWNER_SINGLE_OWNER_EXCEPTION`.
+- **Segregação:** não há revisor humano independente elegível; nenhum revisor
+  fictício foi registrado e `GATE-05` não foi promovido para `PASS`;
+  `BLOCKER/HIGH` continua impedindo merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Implementação writer — FOUND-0013@A0.1
+
+### Escopo materializado
+
+- `AGENTS.md` adota regras permanentes concisas e roteamento determinístico;
+- `domain-contexts.md` funciona como guard DDD externo;
+- autoridade é separada por domínio, sem precedência linear global;
+- seleção segue ocorrência → etapa → sessão → papel → superfície →
+  `MANDATORY` → `CONDITIONAL` → `OPTIONAL`;
+- sessões `PLANNING`, `IMPLEMENTATION`, `REVIEW` e `POST_MERGE` possuem entrada,
+  permissões, proibições, parada e saída distintas;
+- `PLATFORM` e superfícies sem pack físico encaminham diretamente às fontes
+  aplicáveis e não criam Bounded Context;
+- estado transitório foi removido do `AGENTS.md`.
+
+### Paths da ocorrência
+
+O diff da PR contém exatamente oito paths efetivos autorizados pelo file plan;
+os dois paths de projeção autorizados que permaneceram byte-idênticos não
+integram o diff. O writer não adiciona path funcional, não altera `CODEOWNERS`,
+workflows, validators, schemas, contratos ou migrations. Os outros sete
+context packs permanecem byte-idênticos à baseline.
+
+### Decisões e deferimentos
+
+As decisões Owner `DR-01` a `DR-13` registradas no file plan foram aplicadas.
+Nested `AGENTS.md`, packs definitivos por Bounded Context, ownership DDD e
+mappings definitivos permanecem `DEFERRED_TO_FOUND_0003`.
+
+### Testes, critérios e review
+
+- testes documentais `AG-01..10`, `CP-01..16` e `GV-01..08`: `PASS` (`34/34`);
+- suíte `10-audit/tests`: `PASS` (`57/57`);
+- contract registry, Fase F e Final Readiness: `PASS`;
+- format-check, lint, typecheck e doctor: `PASS`; doctor `81/81`;
+- a falha CRLF anteriormente observada foi resolvida pela issue #36 / PR #37,
+  squash merge `436be67035ff86e73ce5bb016db2c62b27866e71`; `valid.ts` mantém o blob
+  `b9139d6b7628c8f98f72277846e526b5a2afda84` e permanece fora do diff;
+- `GATE-01`, `GATE-02`, `GATE-03` e `GATE-06`: satisfeitos pela evidência
+  writer;
+- `GATE-04`: `PASS` após execução factual sobre a main integrada;
+- `GATE-05`: `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; self-review, Codex
+  review e Owner review não equivalem a review humano independente, e waiver
+  não é `PASS`.
+
+### Exceção single-owner para integração
+
+- `repository_mode=SINGLE_OWNER`;
+- `independent_human_reviewer_available=false`;
+- `reason=PROJECT_SOLO_NO_ELIGIBLE_EXTERNAL_REVIEWER`;
+- `owner_self_review_completed=true`;
+- `codex_independent_session_review_completed=true`;
+- `ci_and_validators_completed=true`;
+- `waiver_is_pass=false`;
+- `human_independent_review=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`;
+- decisão explícita de `@raphaelperrut`: autorizar integração e encerramento da
+  ocorrência em modo single-owner, sem revisor fictício e sem alegação de
+  aprovação humana independente.
+
+Controles compensatórios: head remoto fixado, leitura integral do diff em
+sessão Codex separada, exatamente oito paths no diff, zero `BLOCKER/HIGH`,
+toolchain, suíte `57/57`, contract registry, Final Readiness e CI verdes.
+
+### Riscos, rollback e handoff
+
+Risco residual: assurance reduzida e erro humano de roteamento continuam
+possíveis porque não houve review humano independente e as regras são
+documentais. Antes da integração, descartar ou reverter somente os commits
+desta branch. Depois da integração, usar branch dedicada, `git revert`,
+regeneração canônica das projeções e nova validação; nunca reescrever histórico.
+
+A PR pode sair de draft e ser integrada após os checks remotos obrigatórios.
+A issue GitHub permanece aberta até `PR MERGED`, main validada e pós-merge
+verde. Esta exceção não promove A0.1, piloto ou produção.

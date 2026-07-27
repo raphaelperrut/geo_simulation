@@ -1,49 +1,267 @@
-# AGENTS.md — regras obrigatórias para Codex e agentes de engenharia
+# AGENTS.md — regras permanentes para agentes de engenharia
 
-## Estado atual
+## Finalidade e escopo
 
-`ARCHITECTURE_REVIEW: COMPLETE`; `REQUIREMENTS_REVIEW: COMPLETE / APPROVED`; `DOMAIN_DRIVEN_DESIGN: COMPLETE / APPROVED`; `ADR_DEFINITIVE: COMPLETE / APPROVED`; `SPECIFICATIONS: COMPLETE / APPROVED`; `SPRINT_REVIEW: COMPLETE`; `CTO_REVIEW: GO_WITH_CONDITIONS`; `NEXT_STAGE: A0.1`; produção bloqueada até evidências da Fase G.
+Este arquivo governa o repositório inteiro. Ele contém regras permanentes e
+roteamento determinístico para fontes canônicas; não é fonte de estado
+transitório, requisito de produto, decisão arquitetural, contrato, ownership de
+domínio ou autorização genérica de escrita.
 
-## Fonte de verdade — ordem
+Antes de agir, resolva a ocorrência pelas fontes versionadas e pelo estado
+remoto factual. Trabalhe somente no sprint e na ocorrência autorizados. Não
+invente requisito, endpoint, papel, modelo, formato, limite, integração,
+aprovação ou evidência.
 
-1. `00-governance/START_HERE.md`;
-2. requisitos aprovados da Fase B;
-3. `03-architecture/DECISION_REGISTER.md` e ADRs aplicáveis;
-4. baseline e documentos de boundaries/dependências;
-5. sprint A0/GEO vigente e issues atribuídas;
-6. contratos em `05-contracts/`, priorizando `PHASE_E_SPECIFICATION_SUITE.md`;
-7. schemas, fixtures e validators aplicáveis.
+## Autoridade por domínio
 
-## Regras de execução
+As restrições de domínios diferentes são cumulativas. Não existe precedência
+linear global. Uma fonte mais específica prevalece somente dentro do mesmo
+domínio e sem contrariar autoridade de outro domínio.
 
-- Confirme o contexto primário na matriz da Fase C; UI/backend/worker não são contextos.
-- Não importe domínio/aplicação de outro contexto nem escreva schema alheio.
-- Fluxo cross-context usa contrato/evento e process manager em Processing.
+| Domínio de decisão | Autoridade |
+|---|---|
+| Decisão excepcional | decisão explícita do Owner humano, dentro de sua autoridade |
+| Objetivo e escopo | issue e critérios canônicos |
+| Dependências | matrizes e fontes canônicas de dependência |
+| Arquitetura | `03-architecture/DECISION_REGISTER.md`, ADRs vigentes e seus sucessores |
+| Interfaces, schemas e invariantes | contratos públicos vigentes e seus validators |
+| Autorização de escrita | file plan da ocorrência, por operação, owner e path exato |
+| Testes e oráculos | critérios canônicos e test plan da ocorrência |
+| Operação do agente | este `AGENTS.md` e documentos operacionais aplicáveis |
+| Estado transitório | GitHub, `09-status/` e evidence bundle factual |
+| Conflito não resolvido | `FAIL_CLOSED` |
 
-- Trabalhe somente no sprint/issues atribuídos.
-- Não invente requisito, endpoint, papel, modelo, formato, limite ou integração.
-- Não substitua tecnologia/decisão sem ADR sucessor.
-- Não use mock, stub, fixture ou fallback como integração real.
-- Preserve tenant/organization/project scope, imutabilidade, CRS, grid, nodata, hashes, lineage e política.
-- Mudança de API, evento, banco, storage, artifact ou model manifest exige contrato/migration/rollback.
-- Rotas e UI não contêm regra de negócio; workers usam application services/UoW.
-- Proíba dependências circulares, `utils/common/helpers` sem owner, funções duplicadas e arquivos de responsabilidade múltipla.
-- Execute `make lint`, `make typecheck`, `make test`, `make contracts` e `make doctor` quando existirem no sprint.
-- Não faça merge automático; produza handoff para Integrador/Reviewer.
+`AGENTS.md` e file plan nunca substituem requisito, critério, dependência
+canônica, ADR vigente ou contrato vigente. O file plan autoriza escrita, mas
+não autoriza semântica incompatível. Decisão excepcional do Owner não cria
+review, evidência ou competência fora da autoridade do Owner.
 
-## Paralelização
+Em caso de conflito, ausência, staleness ou path necessário não autorizado:
 
-Somente com contrato estável, ownership de arquivos não sobreposto, migrations/schemas centrais com owner único e branch/worktree própria.
+1. pare antes de escrever;
+2. registre as fontes e o conflito;
+3. consulte o Owner humano.
 
-## Encerramento
+## Seleção determinística de contexto
 
-Entregue resumo, requisitos/ADRs, arquivos, contratos, migrations, testes/comandos/resultados, evidências, riscos, pendências e rollback usando `07-templates/HANDOFF.md`.
+Siga sempre:
 
+```text
+ocorrência
+→ etapa
+→ tipo de sessão
+→ papel
+→ superfície
+→ documentos MANDATORY
+→ packs CONDITIONAL
+→ documentos OPTIONAL
+```
 
-## Gate de execução — Fase F
+A ocorrência, sprint, papel, dependências, critérios e superfícies devem ser
+resolvidos na issue, no dossiê do sprint e nas matrizes canônicas das Fases B,
+C e F; o prompt isolado não basta.
 
-Antes de implementar ou revisar qualquer issue, seguir `06-quality/SPRINT_REVIEW_STANDARD.md`, a ficha da issue e o dossiê do sprint em `10-audit/phase-f-reviews/`. Toda entrega deve declarar dependências, arquivos, API, banco, frontend, geo, IA, testes, artefatos, critérios e review. `N/A` deve ser justificado; autor não pode ser o único aprovador.
+Sprint ou superfície incompatível com essas fontes é rejeitado. Quando a issue
+canônica declarar que não há contrato específico aplicável, registre `N/A` com
+a justificativa da fonte; não invente contrato para preencher ausência.
 
-## Gate de execução — Fase G
+### MANDATORY
 
-Não declarar piloto lançado, produção, SLA, baixo lock-in, conformidade LGPD ou custo conhecido sem os gates e evidências de `06-quality/CTO_REVIEW_STANDARD.md` e `06-quality/PHASE_G_EVIDENCE_AND_PROMOTION_STANDARD.md`. A0 PASS só libera decisão de iniciar Sprint 0.1. Single-host é candidato a piloto controlado; backend/modelo/GPU exige benchmark e custo; mudança stateful exige restore/migration/rollback; dado pessoal/restrito exige privacy/security/residency gate; suporte exige operating model.
+Leia integralmente, conforme aplicabilidade:
+
+- `AGENTS.md`;
+- `00-governance/START_HERE.md` e estado aplicável em `09-status/`;
+- issue e ocorrência atribuídas;
+- dependências e critérios canônicos;
+- file plan e test plan;
+- `06-quality/SPRINT_REVIEW_STANDARD.md` e dossiê do sprint em
+  `10-audit/phase-f-reviews/`;
+- para escrita, `00-governance/BRANCH_AND_WORKTREE_POLICY.md`;
+- ADRs vigentes e contratos públicos aplicáveis;
+- evidência, handoff e rollback exigidos pelo modo.
+
+Documento obrigatório ausente ou link obrigatório quebrado causa parada.
+ADRs e contratos aplicáveis devem ser identificados por rastreabilidade,
+superfície e paths afetados, sem leitura indiscriminada.
+
+### CONDITIONAL
+
+Componha zero ou mais packs existentes; eles são folhas de navegação e nunca
+substituem fontes canônicas.
+
+- Papel: `01-orchestration/context-packs/owner.md`,
+  `01-orchestration/context-packs/qa.md` e
+  `01-orchestration/context-packs/tech-lead.md`.
+- Superfície: `01-orchestration/context-packs/backend.md`,
+  `01-orchestration/context-packs/frontend.md`,
+  `01-orchestration/context-packs/geospatial.md` e
+  `01-orchestration/context-packs/ai-ml.md`.
+- Guard DDD: `01-orchestration/context-packs/domain-contexts.md`.
+
+Papel e superfície podem exigir vários packs. Pack stale, contraditório ou com
+referência obrigatória quebrada causa parada.
+
+Para `PLATFORM`, security, privacy, data, devops ou docs sem pack físico, não
+crie pack automaticamente e não leia o repositório inteiro. Vá diretamente às
+fontes canônicas da disciplina e da ocorrência. `PLATFORM` nunca é Bounded
+Context.
+
+### OPTIONAL
+
+Inclua somente documento que ajude a execução, não seja necessário ao oráculo,
+não amplie escopo e não contradiga fonte normativa. O prompt pode reduzir
+conteúdo `OPTIONAL`; nunca pode remover conteúdo `MANDATORY`.
+
+## Modos de sessão
+
+O modo deve ser declarado antes da ação. Uma sessão não acumula
+automaticamente permissões de outro modo.
+
+### PLANNING
+
+- **Finalidade:** determinar baseline, ocorrência, dependências, decisões,
+  file plan, testes, colisões e riscos.
+- **Entrada:** solicitação de planejamento e ocorrência identificável.
+- **Permissões:** somente leitura (`read-only`) e diagnósticos não mutantes.
+- **Proibições:** criar ou alterar branch, worktree, arquivo, commit, push, PR
+  ou estado remoto.
+- **Documentos:** conjunto `MANDATORY`, packs `CONDITIONAL` aplicáveis e fontes
+  necessárias para resolver o plano.
+- **Parada:** qualquer ambiguidade ou conflito que impeça plano seguro.
+- **Saída:** plano executável ou bloqueio factual.
+
+### IMPLEMENTATION
+
+- **Finalidade:** implementar uma ocorrência autorizada e produzir evidência
+  factual.
+- **Entrada:** baseline válida, dependências satisfeitas, branch e worktree
+  dedicadas, file plan exato, writer único e preflight de colisão aprovado.
+- **Permissões:** modificar somente paths e operações autorizados; executar
+  testes; fazer commits e push; abrir PR sem merge.
+- **Proibições:** ampliar escopo, escrever path não listado, usar writer
+  concorrente, alterar semântica por conveniência ou declarar resultado não
+  executado.
+- **Documentos:** todo o conjunto `MANDATORY`, inclusive política de
+  branch/worktree, critérios, test plan, evidência e rollback.
+- **Parada:** violação de escopo, dependência, autoridade, validação ou
+  evidência.
+- **Saída:** implementação testada, evidence bundle factual, handoff e PR para
+  review; nunca merge automático.
+
+### REVIEW
+
+- **Finalidade:** revisar o head completo contra baseline, fontes, file plan,
+  critérios, testes, evidência e rollback.
+- **Entrada:** sessão separada do writer e candidato identificável.
+- **Permissões:** somente leitura, reprodução não mutante e registro de
+  findings.
+- **Proibições:** corrigir findings, escrever na branch revisada, representar
+  self-review como independente ou aprovar além da evidência.
+- **Documentos:** fontes do candidato e todos os oráculos `MANDATORY`.
+- **Parada:** head instável, escopo indeterminado ou evidência não reproduzível.
+- **Saída:** decisão de review e findings classificados. Codex review não
+  equivale a review humano independente.
+
+### POST_MERGE
+
+- **Finalidade:** confirmar integração e reconciliar estado factual.
+- **Entrada:** PR integrada, número da PR, merge SHA e `main` identificados.
+- **Permissões:** validações pós-merge, confirmação de issue/critério/evidência
+  e cleanup normal autorizado.
+- **Proibições:** reescrever histórico, apagar evidência, inventar aprovação ou
+  promover sprint, piloto ou produção sem gate próprio.
+- **Documentos:** PR, merge SHA, `main`, issue, critérios, evidence bundle,
+  handoff, rollback e gates aplicáveis.
+- **Parada:** divergência entre PR, merge, `main` ou evidência.
+- **Saída:** validação pós-merge factual, pendências e cleanup seguro.
+
+## Boundaries e invariantes permanentes
+
+- Confirme o contexto primário e o escopo transversal nas matrizes da Fase C.
+  UI, backend, worker e `PLATFORM` não são Bounded Contexts.
+- Domínio/aplicação não importam internals de outro contexto nem escrevem
+  schema alheio. Fluxo cross-context usa port/contrato/evento publicado e
+  process manager em Processing quando aplicável.
+- Preserve tenant/organization/project scope, autorização server-side,
+  imutabilidade, CRS, grid, nodata, hashes, lineage e política aplicáveis.
+- Mudança de API, evento, banco, storage, artifact ou model manifest exige
+  contrato, migration e rollback conforme aplicabilidade.
+- Rotas e UI não contêm regra de negócio; workers usam application services e
+  UoW.
+- Proíba dependência circular, `utils/common/helpers` sem owner, função
+  duplicada e arquivo com responsabilidades incompatíveis.
+- Mock, stub, fixture ou fallback não é integração real.
+- Mudança de tecnologia ou decisão exige ADR sucessor aceito.
+
+## Ownership e segregação de review
+
+Termos distintos não podem ser colapsados:
+
+- **owner técnico/documental:** responsabilidade registrada em plano, matriz ou
+  `CODEOWNERS`;
+- **handle GitHub:** usuário ou time real usado para roteamento remoto;
+- **Owner humano:** autoridade de escopo, exceção e risco;
+- **writer:** único autor operacional da worktree;
+- **Codex reviewer:** sessão de review separada e read-only;
+- **revisor humano independente:** pessoa elegível, diferente do autor, que
+  emite a aprovação exigida.
+
+Regras invariantes:
+
+```text
+Codex review != review humano independente
+Owner review != review independente
+waiver != PASS
+```
+
+O autor não é seu próprio aprovador independente. `BLOCKER` ou `HIGH` aberto
+impede integração. Não altere `CODEOWNERS`, proteção remota ou papéis sem
+autorização específica.
+
+## Preflight e critérios de parada
+
+Antes de escrever, confirme baseline local/remota, issue/ocorrência,
+dependências, gate de entrada, branch/worktree, writer, file plan, open PRs,
+branches/worktrees concorrentes, collision register e ownership dos paths.
+
+Opere em `FAIL_CLOSED` quando houver:
+
+- baseline divergente ou issue ambígua;
+- dependência bloqueante;
+- writer concorrente ou colisão não resolvida;
+- path necessário não autorizado;
+- documento obrigatório ausente ou link obrigatório quebrado;
+- ADR ou contrato aplicável não identificado;
+- conflito entre fontes ou pack stale;
+- evidência não factual;
+- validator com diff inesperado;
+- tentativa de ampliar escopo;
+- tentativa de declarar review independente inexistente.
+
+## Comandos e evidência
+
+Não exija comando inexistente. Confira `Makefile`, `package.json`, toolchain,
+scripts e test plan antes de executar. Use apenas targets materializados; nesta
+baseline, os seletores públicos incluem `lint`, `format-check`, `typecheck` e
+`doctor`. Testes e validators documentais seguem os comandos versionados no
+test plan e nos guias aplicáveis.
+
+Um check não executado permanece `NOT_EXECUTED`; falha não é `PASS`; waiver não
+é `PASS`. Registre comando/método, ambiente, timestamp, exit code, resultado,
+limitações, hashes/lineage e critério exercitado. Preserve evidence cutoff sem
+fabricar SHA autorreferente.
+
+## Handoff, rollback e promoção
+
+Entregue o conteúdo aplicável de `07-templates/HANDOFF.md`: resumo,
+requisitos/ADRs, dependências, arquivos, contratos, migrations, testes e
+resultados, evidências, findings, riscos, pendências, próximo responsável e
+rollback.
+
+Antes de integração, reverta somente mudanças isoladas da branch. Depois de
+integração, use branch dedicada e `git revert` revisado; nunca reescreva
+histórico ou apague evidência.
+
+Não declare A0, piloto, produção, SLA, custo, baixo lock-in ou conformidade sem
+os gates e evidências aplicáveis da Fase G. A conclusão de uma issue não
+promove automaticamente sprint ou produto.

@@ -2,8 +2,10 @@
 
 - **Issue:** Atualizar AGENTS e context packs para A0
 - **Owner primário:** `PLATFORM`
-- **Status:** `PLANNED_NOT_IMPLEMENTED`
-- **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
+- **Status:** `IN_PROGRESS` — implementação writer materializada; review e
+  merge pendentes
+- **Regra:** a tabela autoriza somente os paths e operações exatos; autorização
+  de escrita não substitui requisito, ADR, contrato ou critério.
 
 ## Ocorrências
 
@@ -24,47 +26,35 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
-| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0013/A0.1/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
+| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0013/A0.1/review.json` | QA | `EXISTS` | NO |
 | `DELIVERY` | `MODIFY_EXISTING` | `/AGENTS.md` | Tech Lead | `EXISTS` | DOCUMENT_ONLY |
 | `DELIVERY` | `MODIFY_EXISTING` | `/01-orchestration/context-packs/domain-contexts.md` | Architect | `EXISTS` | DOCUMENT_ONLY |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
 
-## Autorização preparatória atômica
+## Baseline preparatória e implementação principal
 
-Esta autorização remove somente
-`FOUND_0013_PLANNING_BLOCKED_FILE_PLAN`. A PR preparatória altera, como uma
-unidade atômica, exatamente o file plan, o test plan, a matriz canônica de
-critérios, a matriz F e suas duas projeções canônicas. Ela não executa o
-objetivo funcional da FOUND-0013, não altera os dois itens `DELIVERY`, não cria
-evidência e não promove o status `PLANNED_NOT_IMPLEMENTED`.
+A autorização preparatória já está integrada na baseline da implementação
+principal. O universo da ocorrência permanece com exatamente dez paths; nenhum
+décimo primeiro path foi adicionado.
 
-O path set exclusivo da PR preparatória é:
+Estado físico e operacional writer:
 
-1. `/08-delivery/file-plans/FOUND-0013.md`;
-2. `/08-delivery/test-plans/FOUND-0013.md`;
-3. `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv`;
-4. `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`;
-5. `/10-audit/phase-f-validation.json`;
-6. `/10-audit/final-readiness-validation.json`.
+| Path | Estado writer |
+|---|---|
+| `/AGENTS.md` | `MODIFIED` |
+| `/01-orchestration/context-packs/domain-contexts.md` | `MODIFIED` |
+| `/08-delivery/issues/FOUND-0013.md` | `MODIFIED` |
+| `/08-delivery/file-plans/FOUND-0013.md` | `MODIFIED` |
+| `/08-delivery/test-plans/FOUND-0013.md` | `MODIFIED` |
+| `/10-audit/evidence/FOUND-0013/A0.1/review.json` | `CREATED / EXISTS` |
+| `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | `MODIFIED`, somente `PLANNED_NOT_CREATED → EXISTS` no bundle |
+| `/10-audit/final-readiness-validation.json` | `REGENERATED` pelo writer canônico |
+| `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv` | `NO_DIFF`; planned evidence já estava correto e o schema exige `NOT_EXECUTED/MAPPED_NOT_RUN` |
+| `/10-audit/phase-f-validation.json` | `NO_DIFF`; writer executado e projeção permaneceu byte-idêntica |
 
-Os quatro caminhos de `10-audit/` são administrativos, existentes e
-`DOCUMENT_ONLY`. `PHASE_F_CRITERIA_TEST_MATRIX.csv` é a fonte normativa da
-Fase F para planned evidence e estados dos critérios. As projeções devem ser
-regeneradas somente por `validate_phase_f.py` e
-`validate_final_readiness.py --update`; edição manual é proibida. Nenhum sétimo
-caminho está autorizado para a PR preparatória.
-
-O universo autorizado da ocorrência contém exatamente dez caminhos únicos:
-os seis caminhos da PR preparatória, a issue documental, o bundle agregado
-futuro e os dois itens `DELIVERY`. A correção do finding
-`TEST-01 — AGGREGATED_EVIDENCE_NOT_PROPAGATED_TO_CANONICAL_MATRIX` não é
-declarada concluída antes dos oráculos e validators finais.
-
-O bundle agregado
-`/10-audit/evidence/FOUND-0013/A0.1/review.json` permanece
-`PLANNED_NOT_CREATED` e fisicamente ausente. Sua criação pertence à futura PR
-principal, junto com resultados factuais por critério e review independente.
+As projeções são regeneradas somente por `validate_phase_f.py` e
+`validate_final_readiness.py --update`; edição manual continua proibida.
 
 ## Decisões aprovadas pelo Owner
 
@@ -100,18 +90,20 @@ principal, junto com resultados factuais por critério e review independente.
   subdiretório por gate não pertencem ao modelo aprovado, não devem ser
   criados nem permanecer como planned evidence.
 
-## Separação entre PRs
+## Estado de review
 
-A PR preparatória autoriza os caminhos administrativos e sincroniza as
-projeções. A futura PR principal poderá modificar somente os itens de entrega
-já planejados após novo preflight e review; nested `AGENTS`, packs por bounded
-context e ownership DDD continuam `DEFERRED_TO_FOUND_0003`. Esta preparação
-não inicia, implementa, conclui ou encerra a FOUND-0013.
+A implementação principal está materializada para entrega em PR draft.
+`GATE-05` permanece `NOT_EXECUTED`; a ocorrência não está `DONE`, não foi
+integrada e não encerra a issue antes de review e POST_MERGE próprios. Nested
+`AGENTS`, packs por Bounded Context e ownership DDD continuam
+`DEFERRED_TO_FOUND_0003`.
 
 ## Rollback
 
-Antes do commit, restaurar explicitamente apenas os seis arquivos da PR
-preparatória. Após commit ou push, criar commit de revert ou fechar a PR, sem
-reescrever histórico nem usar force push. Após eventual integração, reverter o
-commit integrado em branch dedicada, regenerar as duas projeções pelos writers
-canônicos, validar e abrir PR de rollback.
+Antes da integração, descartar ou reverter somente os commits e paths desta
+branch. Após push, usar novo commit de revert ou fechar a PR, sem reescrever
+histórico nem usar force push. Após eventual integração, reverter o commit
+integrado em branch dedicada, restaurar somente as linhas autorizadas das
+matrizes, regenerar as duas projeções pelos writers canônicos, validar e abrir
+PR de rollback. Evidência integrada deve ser preservada ou supersedida, nunca
+apagada.
