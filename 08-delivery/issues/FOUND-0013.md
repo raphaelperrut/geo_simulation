@@ -2,7 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS` — implementação writer concluída;
+  review separado e merge permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -24,21 +25,22 @@ FOUND-0001
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos: `N/A`, pois a issue não altera contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [ ] lint/typecheck/test/doctor aplicáveis passam — lint, typecheck, doctor,
+  testes e validators passam; `format-check` preserva falha CRLF preexistente;
 - [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -72,7 +74,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0013@A0.1` | `IMPLEMENTATION_OWNER` | Garantir que agentes leiam ADRs, contratos e sprint fundacional corretos. | YES | `NOT_STARTED` |
+| `FOUND-0013@A0.1` | `IMPLEMENTATION_OWNER` | Garantir que agentes leiam ADRs, contratos e sprint fundacional corretos. | YES | `IN_PROGRESS` |
 
 ### Dependências
 
@@ -84,7 +86,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0013.md`](../file-plans/FOUND-0013.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** implementação documental materializada somente nos paths
+  autorizados; não há mudança de runtime.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +104,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0013.md`](../test-plans/FOUND-0013.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** testes writer executados e evidence bundle criado; review
+  independente permanece `NOT_EXECUTED`.
 
 ### Artefatos
 
@@ -121,8 +125,63 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `IN_PROGRESS` — pronta para review separado.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Implementação writer — FOUND-0013@A0.1
+
+### Escopo materializado
+
+- `AGENTS.md` adota regras permanentes concisas e roteamento determinístico;
+- `domain-contexts.md` funciona como guard DDD externo;
+- autoridade é separada por domínio, sem precedência linear global;
+- seleção segue ocorrência → etapa → sessão → papel → superfície →
+  `MANDATORY` → `CONDITIONAL` → `OPTIONAL`;
+- sessões `PLANNING`, `IMPLEMENTATION`, `REVIEW` e `POST_MERGE` possuem entrada,
+  permissões, proibições, parada e saída distintas;
+- `PLATFORM` e superfícies sem pack físico encaminham diretamente às fontes
+  aplicáveis e não criam Bounded Context;
+- estado transitório foi removido do `AGENTS.md`.
+
+### Paths da ocorrência
+
+O universo autorizado permanece com os dez paths exatos do file plan. O diff
+writer não adiciona path funcional, não altera `CODEOWNERS`, workflows,
+validators, schemas, contratos ou migrations. Os outros sete context packs
+permanecem byte-idênticos à baseline.
+
+### Decisões e deferimentos
+
+As decisões Owner `DR-01` a `DR-13` registradas no file plan foram aplicadas.
+Nested `AGENTS.md`, packs definitivos por Bounded Context, ownership DDD e
+mappings definitivos permanecem `DEFERRED_TO_FOUND_0003`.
+
+### Testes, critérios e review
+
+- testes documentais `AG-01..10`, `CP-01..16` e `GV-01..08`: `PASS` (`34/34`);
+- suíte `10-audit/tests`: `PASS` (`57/57`);
+- contract registry, Fase F e Final Readiness: `PASS`;
+- lint, typecheck e doctor: `PASS`;
+- format-check: `PREEXISTING_TOOLCHAIN_FAILURE` em
+  `tools/toolchain/fixtures/valid.ts`, fora do diff e sem correção nesta issue;
+- `GATE-01`, `GATE-02`, `GATE-03` e `GATE-06`: satisfeitos pela evidência
+  writer;
+- `GATE-04`: `IN_PROGRESS` pela falha preexistente explicitamente separada;
+- `GATE-05`: `NOT_EXECUTED`; self-review, Codex review e Owner review não
+  equivalem a review humano independente.
+
+### Riscos, rollback e handoff
+
+Risco residual: erro humano de roteamento continua possível porque as regras
+são documentais; review separado deve reproduzir os oráculos e confirmar links,
+escopo e ausência de staleness. Antes da integração, descartar ou reverter
+somente os commits desta branch. Depois da integração, usar branch dedicada,
+`git revert`, regeneração canônica das projeções e nova validação; nunca
+reescrever histórico.
+
+A saída writer é uma PR draft para review separado. A issue GitHub permanece
+aberta; esta sessão não declara `DONE`, `CLOSED`, `POST_MERGE_VALIDATED`, merge
+ou promoção de A0.1.

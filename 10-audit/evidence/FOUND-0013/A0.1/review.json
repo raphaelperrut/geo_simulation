@@ -1,0 +1,359 @@
+{
+  "schema_version": "2.0",
+  "issue_id": "FOUND-0013",
+  "github_issue": 20,
+  "occurrence_id": "FOUND-0013@A0.1",
+  "sprint": "A0.1",
+  "objective": "Garantir que agentes leiam os ADRs, contratos e o sprint fundacional corretos.",
+  "status": "IMPLEMENTED_PENDING_REVIEW",
+  "generated_at": "2026-07-27T01:55:37.1791447Z",
+  "last_updated_at": "2026-07-27T02:08:19.0733982Z",
+  "repository": {
+    "base_branch": "main",
+    "base_sha": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "local_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "origin_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "remote_main_sha_at_preflight": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "branch": "docs/FOUND-0013-agents-context",
+    "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0013",
+    "implementation_commit": "5555b36a327559b9c84323f989ae416721021005",
+    "implementation_tree": "d82befdd98ba7c8c92fada86abe8c3c5ec8258d4",
+    "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+    "candidate_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+    "push_executed_at_generation": false,
+    "pull_request_at_generation": "NOT_CREATED"
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "corepack": "0.35.0",
+    "pnpm": "11.15.0",
+    "git": "2.54.0.windows.1",
+    "git_core_autocrlf": "true",
+    "encoding": "UTF-8",
+    "python_bytecode_disabled": true
+  },
+  "dependencies": {
+    "normative": ["FOUND-0001"],
+    "derived": [],
+    "sprint_gate": "A0.1<-ENTRY",
+    "found_0001_evidence": "main contains c63ca81ea86e2473b839db930e170fcaa533f60e and the canonical issue is DONE",
+    "status": "SATISFIED"
+  },
+  "scope": {
+    "primary_context": "N/A",
+    "delivery_scope": "PLATFORM_NON_BOUNDED_CONTEXT",
+    "classification": "cross_context_foundation",
+    "api": "N/A_NO_CHANGE",
+    "database": "N/A_NO_CHANGE",
+    "frontend": "N/A_NO_CHANGE",
+    "geo": "N/A_NO_CHANGE",
+    "ai": "N/A_NO_CHANGE",
+    "contracts": "N/A_NO_SPECIFIC_CONTRACT",
+    "migrations": "N/A_NO_CHANGE",
+    "runtime_functional_change": false,
+    "authorized_paths": [
+      "AGENTS.md",
+      "01-orchestration/context-packs/domain-contexts.md",
+      "08-delivery/issues/FOUND-0013.md",
+      "08-delivery/file-plans/FOUND-0013.md",
+      "08-delivery/test-plans/FOUND-0013.md",
+      "10-audit/evidence/FOUND-0013/A0.1/review.json",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/phase-f-validation.json",
+      "10-audit/final-readiness-validation.json"
+    ],
+    "actual_paths_expected_at_evidence_cutoff": [
+      "AGENTS.md",
+      "01-orchestration/context-packs/domain-contexts.md",
+      "08-delivery/issues/FOUND-0013.md",
+      "08-delivery/file-plans/FOUND-0013.md",
+      "08-delivery/test-plans/FOUND-0013.md",
+      "10-audit/evidence/FOUND-0013/A0.1/review.json",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/final-readiness-validation.json"
+    ],
+    "no_diff_authorized_paths": [
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/phase-f-validation.json"
+    ],
+    "unexpected_paths": []
+  },
+  "decisions": {
+    "DR-01": "IMPLEMENTED_HYBRID_AGENTS",
+    "DR-02": "IMPLEMENTED_REUSED_ROLE_AND_SURFACE_PACKS",
+    "DR-03": "PRESERVED_CONTEXT_PACK_DIRECTORY",
+    "DR-04": "IMPLEMENTED_MARKDOWN_NO_NEW_SCHEMA",
+    "DR-05": "IMPLEMENTED_CANONICAL_OCCURRENCE_ROLE_SURFACE_SELECTION",
+    "DR-06": "IMPLEMENTED_AUTHORITY_BY_DOMAIN_NO_GLOBAL_LINEAR_PRECEDENCE",
+    "DR-07": "IMPLEMENTED_MANDATORY_CONDITIONAL_OPTIONAL",
+    "DR-08": "IMPLEMENTED_WITH_EXISTING_VALIDATORS_AND_INLINE_TESTS",
+    "DR-09": "IMPLEMENTED_NO_TRANSIENT_STATE_IN_AGENTS",
+    "DR-10": "DEFERRED_TO_FOUND_0003",
+    "DR-11": "CODEOWNERS_UNCHANGED",
+    "DR-12": "CANONICAL_PROJECTION_WRITERS_ONLY",
+    "DR-13": "AGGREGATED_EVIDENCE_PATH_PRESERVED"
+  },
+  "context_selection_model": {
+    "flow": ["occurrence", "stage", "session_type", "role", "surface", "MANDATORY", "CONDITIONAL", "OPTIONAL"],
+    "mandatory_source_cannot_be_removed_by_prompt": true,
+    "optional_can_be_reduced_by_prompt": true,
+    "pack_substitutes_canonical_source": false,
+    "missing_physical_pack_creates_pack": false,
+    "platform_is_bounded_context": false,
+    "unresolved_conflict": "FAIL_CLOSED"
+  },
+  "authority_domains": {
+    "exceptional_decision": "explicit Owner decision within authority",
+    "objective_and_scope": "canonical issue and criteria",
+    "dependencies": "canonical dependency matrices and sources",
+    "architecture": "current ADRs and successors",
+    "interfaces_schemas_invariants": "current public contracts",
+    "write_authorization": "occurrence file plan by operation owner and exact path",
+    "tests_and_oracles": "canonical criteria and test plan",
+    "agent_operation": "AGENTS and applicable operating documents",
+    "transient_state": "GitHub, 09-status and factual evidence",
+    "unresolved_conflict": "FAIL_CLOSED"
+  },
+  "context_packs": {
+    "modified": {
+      "01-orchestration/context-packs/domain-contexts.md": "af223472bdffae590c075f764ec37c094e24e1a840e91fc80871b9a396586ab1"
+    },
+    "preserved_byte_identical": {
+      "01-orchestration/context-packs/owner.md": "180bafa7eb301c51e0dcd5e1619800954a07ecc47dffdd94f2f34ab3217c7651",
+      "01-orchestration/context-packs/qa.md": "335db8fcb4a8e1a5c08346cf776b62d8112de511d2d3f4f9def46245d0418f74",
+      "01-orchestration/context-packs/tech-lead.md": "2c64401e5d795c00cea590ba61f2e697e3cec892a4e5b19823808c3a0e3b850b",
+      "01-orchestration/context-packs/backend.md": "7292353dbe333240afaca5dc5ca8fde582fca3f7fdc0eb9cec387cb6c74ed918",
+      "01-orchestration/context-packs/frontend.md": "e99c020d4d591389f03e8bd1ef9e47250222022ffc94b7f8a2996ce9526b5a33",
+      "01-orchestration/context-packs/geospatial.md": "0a44d573b35e830a4d62fc55b643daa1cca799497c3c67012fd8815b0d2bff7f",
+      "01-orchestration/context-packs/ai-ml.md": "2a03bb2343a8bcee57cd030ef2cafce18481d0977708ea77e288a1c144bc0e8b"
+    }
+  },
+  "deferred_items": [
+    "DEFERRED_TO_FOUND_0003: nested AGENTS.md by Bounded Context",
+    "DEFERRED_TO_FOUND_0003: definitive packs by Bounded Context",
+    "DEFERRED_TO_FOUND_0003: DDD owner materialization",
+    "DEFERRED_TO_FOUND_0003: definitive boundary/owner/dependency mappings"
+  ],
+  "commands": [
+    {"id":"preflight_local","command":"git baseline, status, worktree, branch and diff inventory","exit_code":0,"result":"PASS_CLEAN_MAIN_0_0_DIVERGENCE"},
+    {"id":"preflight_remote","command":"git ls-remote; gh issue view/list; gh pr list","exit_code":0,"result":"PASS_ISSUE_20_OPEN_A0_1_ZERO_OPEN_PRS"},
+    {"id":"specific_document_tests","command":"PowerShell inline assertions for AG-01..10, CP-01..16 and GV-01..08","exit_code":0,"result":"PASS_34_OF_34","completed_at":"2026-07-27T01:49:43.1179075Z"},
+    {"id":"audit_unit_tests","command":".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57","duration_seconds":148.871},
+    {"id":"audit_unit_tests_final","command":".venv/Scripts/python.exe -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57_FINAL_ADMIN_STATE","duration_seconds":150.966},
+    {"id":"contract_registry","command":".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS"},
+    {"id":"phase_f_initial","command":".venv/Scripts/python.exe 10-audit/validate_phase_f.py","exit_code":0,"result":"PASS_1885_ROWS_1588_CRITERIA_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
+    {"id":"format_check","command":"corepack pnpm@11.15.0 run format-check","exit_code":1,"result":"PREEXISTING_TOOLCHAIN_FAILURE","affected_path":"tools/toolchain/fixtures/valid.ts"},
+    {"id":"lint","command":"corepack pnpm@11.15.0 run lint","exit_code":0,"result":"PASS"},
+    {"id":"typecheck","command":"corepack pnpm@11.15.0 run typecheck","exit_code":0,"result":"PASS"},
+    {"id":"doctor","command":"corepack pnpm@11.15.0 run doctor","exit_code":0,"result":"PASS_81_OF_81"},
+    {"id":"phase_a_to_e_isolated","command":"validate_phase_a.py through validate_phase_e.py in temporary isolated archive","exit_code":0,"result":"PASS_A_B_C_D_E_TEMP_REMOVED"},
+    {"id":"phase_g","command":".venv/Scripts/python.exe 10-audit/validate_phase_g.py","exit_code":0,"result":"PASS_REINVOKED_PHASE_F_NO_UNEXPECTED_DIFF"},
+    {"id":"final_readiness_update","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update","exit_code":0,"result":"PASS_1479_FILES_217_JSON_41_CSV_2413_LINKS"},
+    {"id":"final_readiness_check","command":".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_ALL_PHASES_ERRORS_EMPTY"}
+  ],
+  "tests": [
+    {"id":"AG-01","method":"filesystem assertion","oracle":"AGENTS found at repository root","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-02","method":"path resolution assertions","oracle":"all explicit AGENTS paths resolve","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-03","method":"content assertion","oracle":"authority by domain is cumulative and deterministic","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-04","method":"mode section assertion","oracle":"PLANNING is read-only and blocks writes","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-05","method":"mode section assertion","oracle":"IMPLEMENTATION requires exact file plan, branch/worktree and writer","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-06","method":"mode section assertion","oracle":"REVIEW is read-only and cannot fix findings","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-07","method":"mode section assertion","oracle":"POST_MERGE requires PR, merge SHA and evidence","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-08","method":"fail-closed assertion","oracle":"path outside file plan stops before writing","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-09","method":"regex negative assertion","oracle":"AGENTS contains no transient SHA, PR number or execution date","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"AG-10","method":"scope assertion","oracle":"no product endpoint or requirement is introduced","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-01","method":"filesystem assertion","oracle":"existing DDD pack remains selectable","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-02","method":"content assertion","oracle":"missing physical pack is not invented","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-03","method":"negative policy assertion","oracle":"stale pack causes stop","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-04","method":"negative policy assertion","oracle":"broken mandatory path causes stop","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-05","method":"negative policy assertion","oracle":"missing applicable ADR causes stop","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-06","method":"negative policy assertion","oracle":"missing applicable contract causes stop","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-07","method":"applicability assertion","oracle":"issue without specific contract records justified N/A","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-08","method":"negative policy assertion","oracle":"incorrect sprint is rejected","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-09","method":"negative policy assertion","oracle":"incorrect surface is rejected","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-10","method":"authority assertion","oracle":"pack composition has deterministic same-domain precedence","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-11","method":"optional-content assertion","oracle":"OPTIONAL is bounded and may be reduced","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-12","method":"mandatory-content assertion","oracle":"missing MANDATORY is detected","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-13","method":"DDD invariant assertion","oracle":"PLATFORM is not a Bounded Context","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-14","method":"routing assertion","oracle":"primary context routes to Phase C sources","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-15","method":"deferment assertion","oracle":"DDD extensions remain DEFERRED_TO_FOUND_0003","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"CP-16","method":"prompt-boundary assertion","oracle":"prompt cannot remove MANDATORY content","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-01","method":"branch regex assertion","oracle":"branch matches canonical grammar and length","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-02","method":"worktree assertion","oracle":"dedicated attached worktree is active","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-03","method":"remote preflight","oracle":"concurrent writer blocks; inventory contains none","exit_code":0,"result":"PASS","evidence":"preflight_remote","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-04","method":"collision register parse","oracle":"no unresolved collision on authorized paths","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-05","method":"git diff scope assertion","oracle":"all changed paths are authorized","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-06","method":"git diff negative assertion","oracle":"no functional runtime path changes","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-07","method":"promotion guard assertion","oracle":"implementation does not promote issue or gate","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]},
+    {"id":"GV-08","method":"rollback policy assertion","oracle":"rollback uses non-destructive revert without history rewrite","exit_code":0,"result":"PASS","evidence":"specific_document_tests","timestamp":"2026-07-27T01:49:43.1179075Z","limitations":[]}
+  ],
+  "criteria": {
+    "AC-FOUND-0013-GATE-01": "PASS",
+    "AC-FOUND-0013-GATE-02": "PASS",
+    "AC-FOUND-0013-GATE-03": "PASS",
+    "AC-FOUND-0013-GATE-04": "IN_PROGRESS_PREEXISTING_TOOLCHAIN_FAILURE",
+    "AC-FOUND-0013-GATE-05": "NOT_EXECUTED",
+    "AC-FOUND-0013-GATE-06": "PASS"
+  },
+  "hashes": {
+    "algorithm": "SHA-256 raw working-tree bytes",
+    "implementation_content": {
+      "AGENTS.md": "7ba69643e2c6ed8df26a6cb13b86d9c6f0549d4e324733a3010678190201e8ab",
+      "01-orchestration/context-packs/domain-contexts.md": "af223472bdffae590c075f764ec37c094e24e1a840e91fc80871b9a396586ab1"
+    },
+    "administrative_artifacts_before_evidence_self_update": {
+      "08-delivery/issues/FOUND-0013.md": "6ae9f5b299100f25905c8e3805e4d67a3091b5c0c43f45315e2fda8fd4fa78a8",
+      "08-delivery/file-plans/FOUND-0013.md": "676cb02dfe5a58797f6656aa4c7dcb2ae930c499746316cc6829d77b33532750",
+      "08-delivery/test-plans/FOUND-0013.md": "39f95e69d93d73858b5d4fb508e287fefa0ec3ef4289c8265de7fd69ce04f7e6",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "035c77e9c56a6b66e7da759483bd0aca1f10091dc207ce0f71cb1f987c88c84f",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "7381b3ecc02a2b57065752aca5c4c8f9fff83cf219785f2ae97b9d657d9a1ed7",
+      "10-audit/phase-f-validation.json": "84833119319423da145555fcb9ab7b20469ca3657cf0e45ca0056ab185090f35",
+      "10-audit/final-readiness-validation.json": "fda9380b7f0aefdbcfa0babf42a171f4a17f138d26df0a411623b56921c0bc60"
+    },
+    "preexisting_fixture": {
+      "path": "tools/toolchain/fixtures/valid.ts",
+      "sha256": "84f9fedf83422ebbe4057dd9a0a0cf7782c1f5d6087616dae9817582c7d05aad",
+      "git_diff_against_origin_main": "EMPTY",
+      "classification": "PREEXISTING_TOOLCHAIN_FAILURE"
+    },
+    "self_hash": "NOT_RECORDED_SELF_REFERENTIAL"
+  },
+  "lineage": {
+    "source_of_truth": [
+      "AGENTS.md",
+      "00-governance/START_HERE.md",
+      "08-delivery/issues/FOUND-0013.md",
+      "08-delivery/file-plans/FOUND-0013.md",
+      "08-delivery/test-plans/FOUND-0013.md",
+      "03-architecture/adrs/ADR-011-estrutura-do-monorepo-e-ownership-modular.md",
+      "03-architecture/adrs/ADR-041-context-first-domain-driven-design.md",
+      "10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv"
+    ],
+    "base_commit": "964aacc70cf2468fe80ca56adbf1d225660025d7",
+    "tested_implementation_commit": "5555b36a327559b9c84323f989ae416721021005",
+    "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL"
+  },
+  "evidence_cutoff": {
+    "commit_sha": "5555b36a327559b9c84323f989ae416721021005",
+    "tree_sha": "d82befdd98ba7c8c92fada86abe8c3c5ec8258d4",
+    "covers": [
+      "AGENTS.md",
+      "01-orchestration/context-packs/domain-contexts.md",
+      "specific_document_tests 34/34",
+      "audit unit tests 57/57",
+      "contract registry PASS",
+      "lint PASS",
+      "typecheck PASS",
+      "doctor 81/81",
+      "format-check preexisting failure"
+    ],
+    "limitation": "The evidence/admin commit cannot embed its own future SHA or current-head CI without recursive self-reference."
+  },
+  "collisions": {
+    "open_pull_requests_at_preflight": 0,
+    "remote_issue_branch_at_preflight": false,
+    "authorized_paths_with_unresolved_collision": [],
+    "writer_count": 1,
+    "status": "PASS"
+  },
+  "codeowners": {
+    "fallback": "@raphaelperrut",
+    "agents_owner": "@raphaelperrut",
+    "audit_owner": "@raphaelperrut",
+    "file_modified": false,
+    "single_owner_mode": true,
+    "independent_review_created_by_codeowners": false
+  },
+  "reviews": {
+    "CODEX_AUTHOR_SELF_REVIEW": "PASS",
+    "CODEX_REVIEW_SEPARATE_SESSION": "NOT_EXECUTED",
+    "OWNER_REVIEW": "NOT_EXECUTED",
+    "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED",
+    "waivers": [],
+    "waiver_is_pass": false,
+    "gate_05": "NOT_EXECUTED"
+  },
+  "ci": {
+    "status": "NOT_EXECUTED",
+    "reason": "PR not created at evidence generation time",
+    "head_sha": null,
+    "checks": []
+  },
+  "self_review": {
+    "full_diff_read": true,
+    "authorized_paths_only": true,
+    "transient_state_absent_from_agents": true,
+    "seven_other_packs_byte_identical": true,
+    "platform_not_bounded_context": true,
+    "found_0003_deferment_preserved": true,
+    "new_product_requirement": false,
+    "nonexistent_command_required": false,
+    "broken_mandatory_reference": false,
+    "gate_05_promoted": false,
+    "open_blocker_count": 0,
+    "open_high_count": 0,
+    "status": "PASS_NOT_INDEPENDENT_REVIEW"
+  },
+  "findings": {
+    "BLOCKER": [],
+    "HIGH": [],
+    "MEDIUM": [],
+    "LOW": [],
+    "preexisting": [
+      {
+        "id": "PREEXISTING-TOOLCHAIN-CRLF",
+        "path": "tools/toolchain/fixtures/valid.ts",
+        "result": "PREEXISTING_TOOLCHAIN_FAILURE",
+        "in_diff": false,
+        "corrected": false,
+        "masks_new_regression": false
+      }
+    ]
+  },
+  "risks": [
+    "The routing controls are documentary and do not by themselves enforce remote behavior.",
+    "Human independent review has not occurred; GATE-05 remains NOT_EXECUTED.",
+    "The preexisting CRLF format-check failure remains red and outside this issue's scope."
+  ],
+  "limitations": [
+    "No product, API, database, frontend, Geo or AI runtime was implemented.",
+    "Exact preflight start time was not captured; only command completion timestamps that were emitted are recorded.",
+    "Current-head CI cannot be embedded before push and PR creation without recursive evidence."
+  ],
+  "rollback": {
+    "before_integration": [
+      "Close the draft PR if created or add a normal revert commit on this branch.",
+      "Restore only the authorized FOUND-0013 paths; do not change main."
+    ],
+    "after_integration": [
+      "Create a dedicated rollback branch from current main.",
+      "Use git revert for the integrated FOUND-0013 commit; do not rewrite shared history.",
+      "Restore only FOUND-0013 matrix cells and regenerate Phase F and Final Readiness with canonical writers.",
+      "Preserve or supersede integrated evidence; never erase it.",
+      "Rerun specific tests, audit suite, validators and toolchain checks through a reviewed PR."
+    ],
+    "prohibited": ["force push", "history rewrite", "automatic merge", "issue closure by writer"]
+  },
+  "promotions": {
+    "FOUND_0013_DONE": "NOT_PROMOTED",
+    "ISSUE_20": "OPEN",
+    "A0_1_EXIT": "NOT_EXECUTED",
+    "A0_EXIT": "NOT_EXECUTED",
+    "PILOT": "NO_GO_CURRENTLY",
+    "PRODUCTION": "NO_GO_CURRENTLY"
+  },
+  "timestamps": {
+    "implementation_commit_created_at": "2026-07-26T22:50:26-03:00",
+    "specific_tests_completed_at": "2026-07-27T01:49:43.1179075Z",
+    "evidence_generated_at": "2026-07-27T01:55:37.1791447Z",
+    "validation_completed_at": "2026-07-27T02:08:19.0733982Z",
+    "push_completed_at": null,
+    "pull_request_created_at": null,
+    "ci_observed_at": null
+  }
+}
