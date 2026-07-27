@@ -7,7 +7,7 @@
   "objective": "Materializar bounded contexts, boundaries e ownership técnico e documental.",
   "status": "READY_FOR_REVIEW_SINGLE_OWNER",
   "generated_at": "2026-07-27T21:39:13.6064001Z",
-  "last_updated_at": "2026-07-27T22:00:14.7217970Z",
+  "last_updated_at": "2026-07-27T22:02:26.2150280Z",
   "repository": {
     "base_branch": "main",
     "branch": "docs/FOUND-0003-bounded-contexts",
@@ -206,7 +206,8 @@
     {"id":"final_self_review","command":"DDD-01..16 plus consolidated evidence, file-plan and non-FOUND-0003 matrix isolation assertions","exit_code":0,"result":"PASS_21_OF_21"},
     {"id":"implementation_commit_push","command":"git commit and normal git push of docs/FOUND-0003-bounded-contexts","exit_code":0,"result":"PASS_COMMIT_89474EB_PUSHED_NO_FORCE"},
     {"id":"draft_pr","command":"gh pr create --draft --base main --head docs/FOUND-0003-bounded-contexts","exit_code":0,"result":"PASS_PR_38_OPEN_DRAFT"},
-    {"id":"remote_state","command":"gh pr view 38 and gh issue view 10","exit_code":0,"result":"PASS_PR_OPEN_DRAFT_ONE_CHECK_SUCCESS_ONE_QUEUED_ISSUE_OPEN"}
+    {"id":"remote_state","command":"gh pr view 38 and gh issue view 10","exit_code":0,"result":"PASS_PR_OPEN_DRAFT_ONE_CHECK_SUCCESS_ONE_QUEUED_ISSUE_OPEN"},
+    {"id":"remote_ci_watch","command":"gh pr checks 38 --watch --interval 10","exit_code":0,"result":"PASS_PR_TITLE_AND_VALIDATE_SUCCESS_FOR_HEAD_4F504F4"}
   ],
   "specific_tests": [
     {"id":"DDD-01","method":"canonical set comparison","oracle":"exactly ten canonical contexts","result":"PASS"},
@@ -278,9 +279,9 @@
   },
   "evidence_cutoff": {
     "base_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
-    "working_tree_state": "IMPLEMENTATION_COMMITTED_AND_PUSHED; THIS PR/CI EVIDENCE UPDATE PRE_COMMIT",
+    "working_tree_state": "PR_DRAFT_OPEN_AND_CI_SUCCESS_OBSERVED; THIS CI EVIDENCE UPDATE PRE_COMMIT",
     "self_referential_commit_sha": "NOT_RECORDED",
-    "cutoff_at": "2026-07-27T22:00:14.7217970Z"
+    "cutoff_at": "2026-07-27T22:02:26.2150280Z"
   },
   "reviews": {
     "writer_self_review": "PASS_21_OF_21_NOT_INDEPENDENT_REVIEW",
@@ -290,12 +291,14 @@
     "review_external_pending": true
   },
   "ci": {
-    "status": "PENDING",
-    "observed_at": "2026-07-27T22:00:14.7217970Z",
+    "status": "PASS",
+    "observed_at": "2026-07-27T22:02:26.2150280Z",
+    "observed_head_sha": "4f504f4917fd25f3e2f88ec4201ee5f9520ef1e4",
+    "workflow_run": "https://github.com/raphaelperrut/geo_simulation/actions/runs/30309193601",
     "pull_request": 38,
     "remote_checks": [
       {"workflow":"repository-governance","name":"pr-title","status":"COMPLETED","conclusion":"SUCCESS"},
-      {"workflow":"repository-governance","name":"validate","status":"QUEUED","conclusion":null}
+      {"workflow":"repository-governance","name":"validate","status":"COMPLETED","conclusion":"SUCCESS"}
     ]
   }
 }
