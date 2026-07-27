@@ -20,6 +20,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/issues/FOUND-0013.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/test-plans/FOUND-0013.md` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0013.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
@@ -33,23 +34,32 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 
 Esta autorização remove somente
 `FOUND_0013_PLANNING_BLOCKED_FILE_PLAN`. A PR preparatória altera, como uma
-unidade atômica, exatamente o file plan, o test plan, a matriz F e suas duas
-projeções canônicas. Ela não executa o objetivo funcional da FOUND-0013, não
-altera os dois itens `DELIVERY`, não cria evidência e não promove o status
-`PLANNED_NOT_IMPLEMENTED`.
+unidade atômica, exatamente o file plan, o test plan, a matriz canônica de
+critérios, a matriz F e suas duas projeções canônicas. Ela não executa o
+objetivo funcional da FOUND-0013, não altera os dois itens `DELIVERY`, não cria
+evidência e não promove o status `PLANNED_NOT_IMPLEMENTED`.
 
 O path set exclusivo da PR preparatória é:
 
 1. `/08-delivery/file-plans/FOUND-0013.md`;
 2. `/08-delivery/test-plans/FOUND-0013.md`;
-3. `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`;
-4. `/10-audit/phase-f-validation.json`;
-5. `/10-audit/final-readiness-validation.json`.
+3. `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv`;
+4. `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`;
+5. `/10-audit/phase-f-validation.json`;
+6. `/10-audit/final-readiness-validation.json`.
 
-Os três caminhos de `10-audit/` são administrativos, existentes e
-`DOCUMENT_ONLY`. As projeções devem ser regeneradas somente por
-`validate_phase_f.py` e `validate_final_readiness.py --update`; edição manual
-é proibida. Nenhum sexto caminho está autorizado.
+Os quatro caminhos de `10-audit/` são administrativos, existentes e
+`DOCUMENT_ONLY`. `PHASE_F_CRITERIA_TEST_MATRIX.csv` é a fonte normativa da
+Fase F para planned evidence e estados dos critérios. As projeções devem ser
+regeneradas somente por `validate_phase_f.py` e
+`validate_final_readiness.py --update`; edição manual é proibida. Nenhum sétimo
+caminho está autorizado para a PR preparatória.
+
+O universo autorizado da ocorrência contém exatamente dez caminhos únicos:
+os seis caminhos da PR preparatória, a issue documental, o bundle agregado
+futuro e os dois itens `DELIVERY`. A correção do finding
+`TEST-01 — AGGREGATED_EVIDENCE_NOT_PROPAGATED_TO_CANONICAL_MATRIX` não é
+declarada concluída antes dos oráculos e validators finais.
 
 O bundle agregado
 `/10-audit/evidence/FOUND-0013/A0.1/review.json` permanece
@@ -83,6 +93,12 @@ principal, junto com resultados factuais por critério e review independente.
   `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`,
   `/10-audit/phase-f-validation.json` e
   `/10-audit/final-readiness-validation.json`.
+- **DR-13:** propagar canonicamente a evidência agregada: os critérios
+  `AC-FOUND-0013-GATE-01` a `AC-FOUND-0013-GATE-06` devem apontar, em toda
+  fonte normativa aplicável, para
+  `/10-audit/evidence/FOUND-0013/A0.1/review.json`; bundles individuais em
+  subdiretório por gate não pertencem ao modelo aprovado, não devem ser
+  criados nem permanecer como planned evidence.
 
 ## Separação entre PRs
 
@@ -94,7 +110,7 @@ não inicia, implementa, conclui ou encerra a FOUND-0013.
 
 ## Rollback
 
-Antes do commit, restaurar explicitamente apenas os cinco arquivos da PR
+Antes do commit, restaurar explicitamente apenas os seis arquivos da PR
 preparatória. Após commit ou push, criar commit de revert ou fechar a PR, sem
 reescrever histórico nem usar force push. Após eventual integração, reverter o
 commit integrado em branch dedicada, regenerar as duas projeções pelos writers
