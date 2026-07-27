@@ -7,7 +7,7 @@
   "objective": "Garantir que agentes leiam os ADRs, contratos e o sprint fundacional corretos.",
   "status": "IMPLEMENTED_PENDING_REVIEW",
   "generated_at": "2026-07-27T01:55:37.1791447Z",
-  "last_updated_at": "2026-07-27T02:08:19.0733982Z",
+  "last_updated_at": "2026-07-27T13:21:11.7641854Z",
   "repository": {
     "base_branch": "main",
     "base_sha": "964aacc70cf2468fe80ca56adbf1d225660025d7",
@@ -194,7 +194,7 @@
     "AC-FOUND-0013-GATE-01": "PASS",
     "AC-FOUND-0013-GATE-02": "PASS",
     "AC-FOUND-0013-GATE-03": "PASS",
-    "AC-FOUND-0013-GATE-04": "IN_PROGRESS_PREEXISTING_TOOLCHAIN_FAILURE",
+    "AC-FOUND-0013-GATE-04": "IN_PROGRESS",
     "AC-FOUND-0013-GATE-05": "NOT_EXECUTED",
     "AC-FOUND-0013-GATE-06": "PASS"
   },
@@ -236,7 +236,59 @@
     ],
     "base_commit": "964aacc70cf2468fe80ca56adbf1d225660025d7",
     "tested_implementation_commit": "5555b36a327559b9c84323f989ae416721021005",
-    "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL"
+    "evidence_commit": "NOT_RECORDED_SELF_REFERENTIAL",
+    "review_finding_correction": {
+      "finding_id": "F-001",
+      "originating_head": "0bf0b79eb1839584f9f3a71d2783903a4e7201f5",
+      "nature": "STATE_NORMALIZATION_AND_REASON_SEPARATION",
+      "agents_domain_context_semantics_changed": false,
+      "criterion_id": "AC-FOUND-0013-GATE-04",
+      "previous_state": "NON_CANONICAL_COMPOUND_STATE_REMOVED",
+      "canonical_state": "IN_PROGRESS",
+      "format_check_exit_code": 1,
+      "format_check_result": "PREEXISTING_TOOLCHAIN_FAILURE",
+      "format_check_path": "tools/toolchain/fixtures/valid.ts",
+      "changed_by_found_0013": false,
+      "path_authorized_in_found_0013": false,
+      "gate_satisfied": false,
+      "validation": {
+        "completed_at": "2026-07-27T13:21:11.7641854Z",
+        "audit_unit_tests": {
+          "exit_code": 0,
+          "result": "PASS_57_OF_57"
+        },
+        "contract_registry_check": {
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        "final_readiness_check": {
+          "exit_code": 0,
+          "result": "PASS",
+          "planned_file_rows": 1885,
+          "errors": []
+        },
+        "toolchain_environment": "PRIMARY_WORKTREE_INSTALLED_DEPENDENCIES_SAME_TOOLCHAIN_BASELINE",
+        "format_check": {
+          "exit_code": 1,
+          "result": "PREEXISTING_TOOLCHAIN_FAILURE",
+          "affected_path": "tools/toolchain/fixtures/valid.ts",
+          "regression": false
+        },
+        "lint": {
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        "typecheck": {
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        "doctor": {
+          "exit_code": 0,
+          "result": "PASS_81_OF_81"
+        },
+        "valid_ts_in_diff": false
+      }
+    }
   },
   "evidence_cutoff": {
     "commit_sha": "5555b36a327559b9c84323f989ae416721021005",
@@ -351,7 +403,7 @@
     "implementation_commit_created_at": "2026-07-26T22:50:26-03:00",
     "specific_tests_completed_at": "2026-07-27T01:49:43.1179075Z",
     "evidence_generated_at": "2026-07-27T01:55:37.1791447Z",
-    "validation_completed_at": "2026-07-27T02:08:19.0733982Z",
+    "validation_completed_at": "2026-07-27T13:21:11.7641854Z",
     "push_completed_at": null,
     "pull_request_created_at": null,
     "ci_observed_at": null
