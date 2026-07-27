@@ -2,7 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `APPROVED_FOR_MERGE` — terceira revisão independente concluiu `APPROVED_FOR_OWNER_REVIEW` sem novos findings e o Owner decidiu `APPROVED_WITH_DEFERRED_RISKS`; integração pela PR `#28` permanece pendente
+- **Status de implementação original:** `DONE` — issue GitHub `#15` fechada; PR `#28` integrada pelo merge commit `70813433f3897685c8e0486ebdbf976061f73eac`
+- **Corrective follow-up:** `IN_PROGRESS` — issue GitHub `#36`; revisão independente e merge permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -12,6 +13,24 @@
 ## Objetivo
 
 Fixar ferramentas e comandos reprodutíveis para Python e TypeScript.
+
+## Corrective follow-up — Windows CRLF materialization
+
+- **Canonical work item:** `FOUND-0008`
+- **Occurrence:** `FOUND-0008@A0.1`
+- **Nature:** `corrective follow-up`
+- **Issue corretiva:** `#36` — `[FOUND-0008] Follow-up: fix Windows CRLF materialization for TypeScript format-check`
+- **Entrega original preservada:** issue `#15` `CLOSED`; PR `#28` e merge commit `70813433f3897685c8e0486ebdbf976061f73eac` permanecem históricos e não são reabertos nem reescritos.
+- **Causa técnica:** `.gitattributes` não declarava `*.ts eol=lf`; com Git para Windows e `core.autocrlf=true`, `tools/toolchain/fixtures/valid.ts` era materializado como CRLF embora o blob versionado já fosse LF.
+- **Correção autorizada:** acrescentar `*.ts text eol=lf` em `.gitattributes`; nenhum conteúdo funcional, contrato, schema, migration, workflow, validator ou lockfile muda.
+- **Integridade da fixture:** `tools/toolchain/fixtures/valid.ts` não recebe diff e preserva o blob `b9139d6b7628c8f98f72277846e526b5a2afda84`.
+- **Paths do follow-up:** exatamente `.gitattributes`, os três documentos FOUND-0008, `10-audit/PHASE_F_FILE_PLAN_MATRIX.csv`, `10-audit/evidence/FOUND-0008/A0.1/review.json` e as duas projeções canônicas.
+- **Testes corretivos:** atributo Git, materialização Windows em checkout descartável com `core.autocrlf=true`, LF no index/working tree, ausência de BOM, newline final LF, blob invariável, `format-check`, negativo CRLF, lint, typecheck, doctor, auditoria, registry, validators A–G e Final Readiness.
+- **Evidência:** os quatro itens existentes de `review_history` permanecem intactos; o registro `CORRECTIVE_FOLLOW_UP` é append-only em `review.json#/review_history/4`, com evidence cutoff técnico e revisão independente pendente.
+- **Concorrência:** PR `#35` permanece draft, inalterada e congelada até a integração deste follow-up.
+- **Riscos:** revisão independente e CI do novo head permanecem gates factuais; a correção cobre materialização Git de `*.ts` e não amplia suporte operacional ou de produção.
+- **Rollback:** reverter os commits do follow-up por `git revert`, regenerar as projeções canônicas e reexecutar os gates; não usar amend, rebase, force push ou reescrita de histórico.
+- **Encerramento do follow-up:** review e merge permanecem pendentes; esta correção não altera o estado histórico `DONE` da entrega original e não promove A0, piloto ou produção.
 
 ## Dependências
 

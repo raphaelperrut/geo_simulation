@@ -2,7 +2,8 @@
 
 - **Issue:** Configurar lint, typecheck e formatting unificados
 - **Owner primário:** `PLATFORM`
-- **Status:** `APPROVED_FOR_MERGE` — terceira revisão independente `APPROVED_FOR_OWNER_REVIEW` e Owner review `APPROVED_WITH_DEFERRED_RISKS`; integração pela PR `#28` pendente
+- **Status da entrega original:** `DONE` — issue `#15` fechada; PR `#28` integrada pelo merge commit `70813433f3897685c8e0486ebdbf976061f73eac`
+- **Corrective follow-up:** `IN_PROGRESS` — issue `#36`; revisão independente e merge pendentes
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -41,12 +42,16 @@
 | `DELIVERY` | `MODIFY_EXISTING` | `/10-audit/tests/test_phase_f_shared_path_validation.py` | QA/Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/uv.lock` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/pnpm-lock.yaml` | Platform/Frontend | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/.gitattributes` | Platform | `EXISTS` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
 
 ## Decisões normativas do plano
 
-- O inventário acima contém exatamente 24 paths: 8 administrativos/evidência e 16 de entrega técnica.
+- Os primeiros 24 paths preservam integralmente o inventário histórico da entrega original.
+- O corrective follow-up autorizado pela issue `#36` acrescenta somente `/.gitattributes` como 25º path: `MODIFY_EXISTING`, owner canônico `Platform`, estado `EXISTS`, categoria `DELIVERY` e runtime `NO`.
+- `tools/toolchain/fixtures/valid.ts` permanece no inventário histórico, mas não recebe diff no follow-up; seu blob continua `b9139d6b7628c8f98f72277846e526b5a2afda84`.
+- O inventário corrente contém exatamente 25 paths: 8 administrativos/evidência e 17 de entrega técnica.
 - A terceira revisão independente confirmou `RRV-FOUND-0008-001` e `RRV-FOUND-0008-002` como `REMEDIATED`, não abriu novos findings e decidiu `APPROVED_FOR_OWNER_REVIEW`; o Owner decidiu `APPROVED_WITH_DEFERRED_RISKS`.
 - Os riscos aceitos e deferidos são a execução Linux/CI sob ownership de GEO-0004, Make ausente no host Windows e a proveniência Python limitada à detecção fail-closed de roots conhecidos. Nenhum deles altera o inventário ou bloqueia o merge da FOUND-0008.
 - Os dois testes de auditoria adicionais foram autorizados pelo Owner para corrigir `RVW-FOUND-0008-004` e `RVW-FOUND-0008-006`. `CODEOWNERS` aplica o owner padrão, o histórico confirma finalidade de QA/Platform, não existe ocorrência anterior desses paths na matriz F, não há colisão aberta e nenhuma outra issue os bloqueia.
@@ -66,3 +71,5 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
 ## Rollback
 
 Reverter por unidade lógica os commits documental, técnico, de testes e de evidência; manifests e locks voltam sempre em conjunto. Restaurar somente as linhas desta ocorrência, `FCR-042`, `FCR-048` e as projeções geradas; em `/pnpm-workspace.yaml`, remover apenas o guard da FOUND-0008 e preservar os roots materializados por FOUND-0001; reverter as alterações nos dois testes de auditoria sem removê-los; remover somente os arquivos exclusivos introduzidos; reexecutar setup frozen, checks da toolchain, Fases A–G e readiness. Não reescrever `main` nem usar force-push.
+
+Para o corrective follow-up da issue `#36`, usar `git revert` nos commits do follow-up, removendo somente a regra `*.ts text eol=lf`, a linha `/.gitattributes` da ocorrência e o registro corretivo append-only conforme novo evento auditável; regenerar as projeções pelos writers canônicos. Não alterar `valid.ts`, não reescrever evidência histórica e não usar amend, rebase ou force push.

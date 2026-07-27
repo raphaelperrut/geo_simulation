@@ -5,6 +5,27 @@
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; estados `PASS` só são declarados quando vinculados à evidência agregada versionada.
 
+## Revalidação corretiva — issue #36
+
+Esta seção é aditiva e não altera retrospectivamente os resultados históricos da entrega original. O corrective follow-up valida exclusivamente a materialização Windows de arquivos TypeScript após a inclusão de `*.ts text eol=lf` em `.gitattributes`.
+
+| Oráculo novo | Procedimento | Estado do follow-up |
+|---|---|---|
+| atributo Git | `git check-attr -a -- tools/toolchain/fixtures/valid.ts` deve resolver `text: set` e `eol: lf` | `NOT_EXECUTED` |
+| fresh checkout Windows | checkout descartável baseado no index/HEAD com `core.autocrlf=true` deve materializar `valid.ts` sem CRLF | `NOT_EXECUTED` |
+| working-tree LF | `git ls-files --eol` deve informar `i/lf w/lf attr/text eol=lf`; bytes sem BOM e com newline final LF | `NOT_EXECUTED` |
+| blob invariável | `HEAD:tools/toolchain/fixtures/valid.ts` deve permanecer `b9139d6b7628c8f98f72277846e526b5a2afda84`, sem diff | `NOT_EXECUTED` |
+| format-check verde | `corepack pnpm@11.15.0 run format-check` retorna `0` | `NOT_EXECUTED` |
+| negativo CRLF rejeitado | Prettier rejeita cópia temporária CRLF; a cópia é removida e não versionada | `NOT_EXECUTED` |
+| lint | `corepack pnpm@11.15.0 run lint` retorna `0` | `NOT_EXECUTED` |
+| typecheck | `corepack pnpm@11.15.0 run typecheck` retorna `0` | `NOT_EXECUTED` |
+| doctor | comando canônico retorna `0` e `81/81` | `NOT_EXECUTED` |
+| auditoria | suíte `10-audit/tests` retorna `57/57` | `NOT_EXECUTED` |
+| validators | contract registry, validators A–G e `git diff --check` retornam `0` | `NOT_EXECUTED` |
+| Final Readiness | writer `--update` e verificação `--check` retornam `0`, com projeção canônica | `NOT_EXECUTED` |
+
+Os estados acima serão consolidados factualmente em `review.json#/review_history/4`. Revisão independente, CI do head e merge permanecem pendentes e não podem ser inferidos da validação autora.
+
 ## Perfis de execução previstos
 
 - `corepack pnpm@11.15.0 run lint` / `make lint` — Ruff seguido de ESLint, sem warnings, com fixtures explícitas e uv `--no-sync`.
