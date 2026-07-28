@@ -2,7 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `REMEDIATED_AWAITING_REREVIEW` — quatro
+  findings do review do head `8661242` corrigidos pelo writer; validação
+  independente, merge e pós-merge permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -19,26 +21,55 @@ FOUND-0001
 
 ## Referências obrigatórias
 
-- **ADRs:** ADR-013
+- **ADRs:** ADR-041 — autoridade vigente; ADR-013 permanece somente como
+  referência histórica, superseded por ADR-041
 - **Contratos:** Nenhum contrato específico; atualizar documentação afetada.
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato — `N/A`, nenhum
+  contrato específico é alterado;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
+
+## Implementação writer — FOUND-0003@A0.1
+
+- **Issue GitHub:** `#10`, aberta.
+- **Baseline:** `9a4d4af8870a3fe0defda9a348bb1ab062f515ca`.
+- **Branch:** `docs/FOUND-0003-bounded-contexts`.
+- **Modelo:** dez Bounded Contexts canônicos; `PLATFORM` permanece superfície
+  transversal não-BC.
+- **Entregáveis:** registry de ownership, boundaries, dependências, relações
+  cross-context e mappings de paths em
+  `03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv` e
+  `03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md`.
+- **Evidência:** bundle consolidado
+  `10-audit/evidence/FOUND-0003/A0.1/review.json`; arquivos individuais em
+  `10-audit/evidence/FOUND-0003/gates/` não são usados.
+- **Escopo negativo:** nenhum código funcional, endpoint, migration,
+  enforcement, skeleton, reorganização de testes, harness, nested `AGENTS.md`
+  ou pack por contexto foi criado.
+- **Review:** o review independente do head
+  `866124248a55ba15435a481b498b26f135e16296` foi executado com resultado
+  `CHANGES_REQUIRED` (`1 HIGH`, `2 MEDIUM`, `1 LOW`). As correções estão
+  `RESOLVED_BY_WRITER`; re-review independente, integração, fechamento da
+  issue e qualquer estado pós-merge permanecem pendentes.
+- **CI remota:** é observada por head da PR e não constitui propriedade
+  atemporal deste documento. No cutoff do head revisado `8661242`, os checks
+  `validate` e `pr-title` concluíram com `SUCCESS`; para o novo head, consultar
+  o check rollup autoritativo da PR #38.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
 - [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
