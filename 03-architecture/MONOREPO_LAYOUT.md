@@ -2,6 +2,13 @@
 
 **Status:** `APPROVED` — ADR-011, alterado por ADR-041
 
+## Layout normativo
+
+A árvore abaixo descreve a forma normativa geral do monorepo; ela não é, por
+si só, inventário de materialização. O estado factual corrente é definido
+exclusivamente pelas seções “Materialização nesta baseline” e “Layout
+planejado, não materializado”.
+
 ```text
 apps/
   web/                       # composition root e adapters de apresentação
@@ -35,8 +42,18 @@ migrations/
   identity/ projects/ catalog/ raster/ editing/
   segmentation/ ai/ storage/ processing/ analysis/
 docs/
-tests/system/                # contract/E2E; não concentra regra de domínio
 ```
+
+## Layout planejado, não materializado
+
+| Path | Estado | Responsabilidade futura | Regra |
+|---|---|---|---|
+| `/tests/system/` | `PLANNED_NOT_CREATED` | FOUND-0009 — organização de testes por camada/package | não existe nesta baseline, não integra os roots atuais e sua criação exige autorização no file plan da FOUND controladora |
+
+A FOUND-0003 apenas reconcilia o estado documental. Ela não cria, não autoriza
+e não antecipa `/tests/system/`, `.gitkeep`, testes de sistema ou outra
+estrutura pertencente à FOUND-0009. A FOUND-0010 permanece limitada ao harness
+e aos testes arquiteturais explicitamente previstos no próprio file plan.
 
 ## Regras anti-monólito
 
@@ -55,4 +72,8 @@ Os antigos pacotes horizontais `packages/domain`, `packages/application`, `raste
 
 ## Materialização nesta baseline
 
-O skeleton descrito acima existe fisicamente em `contexts/`, `apps/`, `platform/`, `infra/` e `migrations/`. Esses arquivos documentam ownership e gates; não representam implementação funcional concluída.
+O conjunto materializado/current desta baseline é exclusivamente `contexts/`,
+`apps/`, `platform/`, `infra/` e `migrations/`. `/tests/system/` não está
+materializado e não pode ser usado como evidência de skeleton já criado. Esses
+arquivos documentam ownership e gates; não representam implementação funcional
+concluída.

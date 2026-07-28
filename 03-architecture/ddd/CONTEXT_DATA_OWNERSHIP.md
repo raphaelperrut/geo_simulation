@@ -301,14 +301,13 @@ ativo sujeito ao oráculo de resolução de paths da `DDD-15`.
 | `/infra/` | infraestrutura/adapters | não possui aggregate ou schema de negócio |
 | `/05-contracts/` | registry gerado | fonte canônica permanece no producer context |
 
-`/tests/system/` não existe e não integra o registry ativo. Os file plans
-vigentes também não o declaram como root planejado: a FOUND-0009 controla a
-futura organização por camada/package, enquanto a FOUND-0010 controla apenas
-o harness e os testes arquiteturais explicitamente listados em seu próprio
-file plan. Portanto, a menção a esse path é somente registro histórico do
-finding da PR #38 e não pode ser interpretada como path existente, planned
-root, autorização de criação ou responsabilidade materializada pela
-FOUND-0003.
+`/tests/system/` não existe e não integra o registry ativo. O layout normativo
+o classifica separadamente como `PLANNED_NOT_CREATED`, sob responsabilidade
+futura da FOUND-0009, mas o file plan vigente dessa FOUND não autoriza sua
+criação. A FOUND-0010 controla apenas o harness e os testes arquiteturais
+explicitamente listados em seu próprio file plan. Portanto, o path não pode
+ser interpretado como root existente, skeleton materializado ou autorização de
+criação pela FOUND-0003.
 
 Frontend, backend, geospatial, AI/ML, security, privacy, QA e DevOps são
 disciplinas. API, workers, filas, GDAL/Rasterio, runtimes de IA, S3/MinIO e

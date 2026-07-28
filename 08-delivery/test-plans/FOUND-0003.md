@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0003
 
 - **Issue:** Materializar bounded contexts e owners
-- **Status de execução:** `PASS_AUTHOR_REMEDIATION / REREVIEW_PENDING`
+- **Status de execução:** `PASS_AUTHOR_SECOND_REMEDIATION / THIRD_REVIEW_PENDING`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; os estados `PASS` abaixo refletem execução factual do writer e não substituem review independente nem merge.
 
@@ -65,17 +65,22 @@ Estas asserções auxiliam os seis critérios canônicos e não os substituem.
 | `DDD-12` | nenhum enforcement da FOUND-0002 foi antecipado | `PASS` |
 | `DDD-13` | nenhum skeleton funcional da FOUND-0005 foi antecipado | `PASS` |
 | `DDD-14` | nenhum escopo da FOUND-0009/0010 foi antecipado | `PASS` |
-| `DDD-15` | todos os roots do mapping ativo existem; referências históricas/deferidas ficam fora do registry ativo e não são tratadas como materializadas | `PASS` |
+| `DDD-15` | `DDD-15A` executável: todos os roots ativos/materializados resolvem no filesystem; `DDD-15B` documental: nenhuma fonte normativa aplicável afirma como materializado um path inexistente, salvo classificação explícita `PLANNED_NOT_CREATED` | `PASS_BY_WRITER` |
 | `DDD-16` | somente paths autorizados possuem diff | `PASS` |
 
 ## Remediação do review da PR #38
 
 | Finding | Severidade | Correção do writer | Oráculo | Estado |
 |---|---|---|---|---|
-| `F-01` | `HIGH` | `/tests/system/` removido dos mappings ativos; nenhuma estrutura de testes foi criada | filesystem assertion sobre todos os roots da tabela ativa | `RESOLVED_BY_WRITER` |
-| `F-02` | `MEDIUM` | ADR-041 registrada como autoridade vigente; ADR-013 somente histórica/superseded | ADR-041 e matrizes da Fase C | `RESOLVED_BY_WRITER` |
-| `F-03` | `MEDIUM` | sincronização de main e divergência do candidato separadas por comando/orientação/cutoff | `git rev-list --left-right --count` na orientação registrada | `RESOLVED_BY_WRITER` |
-| `F-04` | `LOW` | CI documentada por head/cutoff e delegada ao check rollup da PR para estado atual | PR #38 e `statusCheckRollup` | `RESOLVED_BY_WRITER` |
+| `F-01` | `HIGH` | registry ativo e `MONOREPO_LAYOUT.md` reconciliados; `/tests/system/` somente `PLANNED_NOT_CREATED`, sem criação física | `DDD-15A` filesystem + `DDD-15B` inspeção normativa | `RESOLVED_BY_WRITER_SECOND_REMEDIATION` |
+| `F-02` | `MEDIUM` | ADR-041 registrada como autoridade vigente; ADR-013 somente histórica/superseded | ADR-041 e matrizes da Fase C | `VERIFIED_RESOLVED_BY_REREVIEW` |
+| `F-03` | `MEDIUM` | linha temporal separa pre-commit `8661242 = 0/3`, candidato `9cada2a = 0/4` e pre-commit atual `9cada2a = 0/4` | comandos `git rev-list` com operands e cutoff explícitos | `RESOLVED_BY_WRITER_SECOND_REMEDIATION` |
+| `F-04` | `LOW` | CI documentada por head/cutoff e delegada ao check rollup da PR para estado atual | PR #38 e `statusCheckRollup` | `VERIFIED_RESOLVED_BY_REREVIEW` |
 
-`RESOLVED_BY_WRITER` não equivale a validação independente. O review do head
-`8661242` permanece `CHANGES_REQUIRED`; o novo candidato aguarda re-review.
+`RESOLVED_BY_WRITER_SECOND_REMEDIATION` não equivale a validação independente.
+Os reviews dos heads `8661242` e `9cada2a` permanecem `CHANGES_REQUIRED`; o
+novo candidato aguarda terceiro review.
+
+`DDD-15A` é uma verificação executável de filesystem. `DDD-15B` é inspeção
+documental nesta FOUND; não constitui enforcement arquitetural automatizado.
+Enforcement ampliado continua deferido às ocorrências próprias.

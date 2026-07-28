@@ -2,7 +2,7 @@
 
 - **Issue:** Materializar bounded contexts e owners
 - **Owner primário:** `PLATFORM`
-- **Status:** `IN_PROGRESS` — implementação writer materializada; review e merge pendentes
+- **Status:** `IN_PROGRESS` — segunda remediação writer em execução; terceiro review e merge pendentes
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -25,6 +25,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0003/A0.1/review.json` | QA | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/03-architecture/MONOREPO_LAYOUT.md` | Architect | `EXISTS` | DOCUMENT_ONLY |
 | `DELIVERY` | `MODIFY_EXISTING` | `/03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv` | Architect | `EXISTS` | DOCUMENT_ONLY |
 | `DELIVERY` | `MODIFY_EXISTING` | `/03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md` | Architect | `EXISTS` | DOCUMENT_ONLY |
 
@@ -46,6 +47,15 @@ O Owner autorizou a continuação após o bloqueio
 Esta ampliação preserva owners e classificações canônicos, não autoriza outro
 path e não amplia o escopo para código funcional, enforcement, skeleton,
 reorganização de testes ou harness.
+
+## Segunda decisão complementar do Owner
+
+Para remediar o segundo review da PR #38, o Owner ampliou o conjunto de dez
+para onze paths e autorizou `MODIFY_EXISTING` em
+`/03-architecture/MONOREPO_LAYOUT.md`, com owner canônico `Architect` e
+finalidade exclusiva de reconciliar o layout normativo com o estado factual.
+Não há autorização para criar `/tests/system/`, alterar o collision register,
+reorganizar o monorepo ou antecipar FOUND-0009/0010.
 
 ## Rollback
 
