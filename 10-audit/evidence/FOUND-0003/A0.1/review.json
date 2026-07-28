@@ -5,9 +5,9 @@
   "occurrence_id": "FOUND-0003@A0.1",
   "sprint": "A0.1",
   "objective": "Materializar bounded contexts, boundaries e ownership técnico e documental.",
-  "status": "READY_FOR_REVIEW_SINGLE_OWNER",
+  "status": "REMEDIATED_AWAITING_REREVIEW",
   "generated_at": "2026-07-27T21:39:13.6064001Z",
-  "last_updated_at": "2026-07-27T22:02:26.2150280Z",
+  "last_updated_at": "2026-07-28T00:32:06.0221178Z",
   "repository": {
     "base_branch": "main",
     "branch": "docs/FOUND-0003-bounded-contexts",
@@ -16,7 +16,21 @@
     "head_before_commit": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
     "implementation_commit": "89474eb92a338ff11543f63282443387a245dd89",
     "origin_main_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
-    "divergence_head_origin_main": "0/0",
+    "main_vs_origin_main_at_preflight": {
+      "command": "git rev-list --left-right --count main...origin/main",
+      "value": "0/0"
+    },
+    "origin_main_vs_reviewed_head": {
+      "command": "git rev-list --left-right --count origin/main...866124248a55ba15435a481b498b26f135e16296",
+      "value": "0/3",
+      "head_sha": "866124248a55ba15435a481b498b26f135e16296"
+    },
+    "origin_main_vs_candidate_head_at_evidence_cutoff": {
+      "command": "git rev-list --left-right --count origin/main...HEAD",
+      "value": "0/4",
+      "candidate_sha": "NOT_RECORDED_TO_AVOID_SELF_REFERENCE",
+      "cutoff_condition": "single remediation commit created from the validated authorized diff; verify immediately after commit"
+    },
     "issue_state": "OPEN",
     "pull_request": {
       "number": 38,
@@ -45,6 +59,10 @@
     "08-delivery/issues/FOUND-0003.md",
     "08-delivery/file-plans/FOUND-0003.md",
     "08-delivery/test-plans/FOUND-0003.md",
+    "08-delivery/issues/FOUND-0009.md",
+    "08-delivery/file-plans/FOUND-0009.md",
+    "08-delivery/issues/FOUND-0010.md",
+    "08-delivery/file-plans/FOUND-0010.md",
     "03-architecture/DECISION_REGISTER.md",
     "03-architecture/baseline/REFERENCE_ARCHITECTURE.md",
     "03-architecture/adrs/ADR-011-estrutura-do-monorepo-e-ownership-modular.md",
@@ -79,6 +97,7 @@
     "10-audit/PHASE_C_SPRINT_CONTEXT_MATRIX.csv",
     "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv",
     "10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_C_DOMAIN_DRIVEN_DESIGN_REPORT.md",
     "10-audit/PHASE_C_REVALIDATION_REPORT_V2.md",
     "10-audit/evidence/FOUND-0013/A0.1/review.json#deferred_items",
     "explicit Owner continuation decision for consolidated evidence and four additional paths"
@@ -98,6 +117,12 @@
       "id": "OD-FOUND-0003-03",
       "decision": "Authorize the Phase F file/criteria matrices and the two canonical validation projections.",
       "scope": "FOUND-0003 rows and canonical writer output only"
+    },
+    {
+      "id": "OD-FOUND-0003-04",
+      "decision": "Remediate the four binding findings from the independent review of PR #38 without changing branch, worktree, issue or PR.",
+      "reviewed_head": "866124248a55ba15435a481b498b26f135e16296",
+      "review_result": "CHANGES_REQUIRED"
     }
   ],
   "bounded_contexts": [
@@ -151,7 +176,16 @@
   "path_mappings": {
     "bounded_context_pattern": "/contexts/<context>/{domain,application,adapters,contracts-public,tests}/",
     "migration_pattern": "/migrations/<context>/",
-    "transversal_paths": ["/apps/","/platform/","/infra/","/05-contracts/","/tests/system/"],
+    "transversal_paths": ["/apps/","/platform/","/infra/","/05-contracts/"],
+    "excluded_non_materialized_paths": {
+      "/tests/system/": {
+        "state": "NOT_CREATED_NOT_PLANNED_BY_FOUND_0003",
+        "active_mapping": false,
+        "future_responsibility_for_exact_root": "UNASSIGNED_BY_CURRENT_CANONICAL_FILE_PLANS",
+        "related_deferred_authorities": "FOUND-0009 governs test organization; FOUND-0010 governs only its explicitly planned architecture harness paths",
+        "rule": "Historical finding reference only; must not be interpreted as an existing or planned root."
+      }
+    },
     "platform_is_bounded_context": false,
     "shared_context_exists": false,
     "shared_kernel": "minimal, PLATFORM-owned, versioned, no business entities"
@@ -180,6 +214,12 @@
     "/10-audit/final-readiness-validation.json",
     "/10-audit/evidence/FOUND-0003/A0.1/review.json"
   ],
+  "remediation_changed_paths": [
+    "/03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md",
+    "/08-delivery/issues/FOUND-0003.md",
+    "/08-delivery/test-plans/FOUND-0003.md",
+    "/10-audit/evidence/FOUND-0003/A0.1/review.json"
+  ],
   "deferred_items": [
     "FOUND-0002: automatic boundary/import/cycle enforcement",
     "FOUND-0005: functional domain/application skeleton",
@@ -190,7 +230,7 @@
     "functional APIs, migrations, schemas and services"
   ],
   "commands": [
-    {"id":"continuation_preflight","command":"git status/branch/rev-parse/fetch/divergence/worktree; gh issue view 10; gh pr list","exit_code":0,"result":"PASS_CLEAN_DEDICATED_WORKTREE_BASELINE_0_0_ISSUE_OPEN_ZERO_OPEN_PRS"},
+    {"id":"continuation_preflight","command":"preimplementation git status/branch/rev-parse/fetch and git rev-list --left-right --count HEAD...origin/main; gh issue view 10; gh pr list","exit_code":0,"result":"PASS_PREIMPLEMENTATION_HEAD_EQUAL_ORIGIN_MAIN_0_0_ISSUE_OPEN_ZERO_OPEN_PRS"},
     {"id":"collision_preflight","command":"compare ten authorized paths with Phase F matrix, collision register, worktrees and open PRs","exit_code":0,"result":"PASS_NO_ACTIVE_CONCURRENT_WRITER"},
     {"id":"specific_document_tests_initial","command":"PowerShell DDD-01..DDD-16 with default Windows PowerShell text decoding","exit_code":1,"result":"SUPERSEDED_INVALID_METHOD_UTF8_READ_AS_ANSI_FOUR_FALSE_NEGATIVES"},
     {"id":"specific_document_tests_utf8","command":"PowerShell DDD-01..DDD-16 with explicit UTF-8 decoding","exit_code":0,"result":"PASS_16_OF_16"},
@@ -207,7 +247,18 @@
     {"id":"implementation_commit_push","command":"git commit and normal git push of docs/FOUND-0003-bounded-contexts","exit_code":0,"result":"PASS_COMMIT_89474EB_PUSHED_NO_FORCE"},
     {"id":"draft_pr","command":"gh pr create --draft --base main --head docs/FOUND-0003-bounded-contexts","exit_code":0,"result":"PASS_PR_38_OPEN_DRAFT"},
     {"id":"remote_state","command":"gh pr view 38 and gh issue view 10","exit_code":0,"result":"PASS_PR_OPEN_DRAFT_ONE_CHECK_SUCCESS_ONE_QUEUED_ISSUE_OPEN"},
-    {"id":"remote_ci_watch","command":"gh pr checks 38 --watch --interval 10","exit_code":0,"result":"PASS_PR_TITLE_AND_VALIDATE_SUCCESS_FOR_HEAD_4F504F4"}
+    {"id":"remote_ci_watch","command":"gh pr checks 38 --watch --interval 10","exit_code":0,"result":"PASS_PR_TITLE_AND_VALIDATE_SUCCESS_FOR_HEAD_4F504F4"},
+    {"id":"independent_review_head_8661242","command":"independent review of PR #38 head 866124248a55ba15435a481b498b26f135e16296","exit_code":null,"result":"EXECUTED_CHANGES_REQUIRED_1_HIGH_2_MEDIUM_1_LOW"},
+    {"id":"remediation_preflight","command":"git fetch; branch/head/origin-main/divergence/status; gh issue view 10; gh pr view 38; git worktree list","exit_code":0,"result":"PASS_HEAD_8661242_ORIGIN_MAIN_9A4D4AF_ORIGIN_MAIN_VS_HEAD_0_3_CLEAN_ISSUE_OPEN_PR_OPEN_DRAFT"},
+    {"id":"remediation_specific_tests_initial","command":"PowerShell DDD-01..DDD-16 remediation assertions","exit_code":1,"result":"SUPERSEDED_COMMAND_PARSER_ERROR_NO_ASSERTION_EXECUTED"},
+    {"id":"remediation_specific_tests","command":"PowerShell DDD-01..DDD-16 with explicit UTF-8 and active-root filesystem assertion","exit_code":0,"result":"PASS_16_OF_16_DDD_15_ACTIVE_ROOTS_11_MISSING_0_TESTS_SYSTEM_ABSENT"},
+    {"id":"remediation_phase_f","command":"main .venv python 10-audit/validate_phase_f.py","exit_code":0,"result":"PASS_1890_FILE_ROWS_1588_CRITERIA_ERRORS_EMPTY"},
+    {"id":"remediation_final_readiness_update","command":"main .venv python 10-audit/validate_final_readiness.py --update","exit_code":0,"result":"PASS_1890_PLANNED_ROWS_ERRORS_EMPTY_PROJECTION_BYTE_IDENTICAL"},
+    {"id":"remediation_final_readiness_check","command":"main .venv python 10-audit/validate_final_readiness.py --check","exit_code":0,"result":"PASS_1890_PLANNED_ROWS_ERRORS_EMPTY"},
+    {"id":"remediation_contract_registry","command":"main .venv python 10-audit/sync_contract_registry.py --check","exit_code":0,"result":"PASS"},
+    {"id":"remediation_audit_tests","command":"main .venv python -m unittest discover -s 10-audit/tests -p test_*.py -v","exit_code":0,"result":"PASS_57_OF_57","duration_seconds":203.348},
+    {"id":"remediation_toolchain_checks","command":"corepack pnpm@11.15.0 --config.verify-deps-before-run=false run format-check/lint/typecheck/doctor using validated temporary dependency junctions removed in finally","exit_code":0,"result":"PASS_FORMAT_LINT_TYPECHECK_DOCTOR_81_OF_81_TEMPORARIES_REMOVED"},
+    {"id":"remediation_self_review","command":"four-finding verification plus scope, hash, review-state and filesystem assertions","exit_code":0,"result":"PASS_14_OF_14_FOUR_FINDINGS_RESOLVED_BY_WRITER_REREVIEW_PENDING"}
   ],
   "specific_tests": [
     {"id":"DDD-01","method":"canonical set comparison","oracle":"exactly ten canonical contexts","result":"PASS"},
@@ -224,7 +275,7 @@
     {"id":"DDD-12","method":"diff scope assertion","oracle":"no FOUND-0002 enforcement","result":"PASS"},
     {"id":"DDD-13","method":"diff scope assertion","oracle":"no FOUND-0005 functional skeleton","result":"PASS"},
     {"id":"DDD-14","method":"diff scope assertion","oracle":"no FOUND-0009/0010 test or harness scope","result":"PASS"},
-    {"id":"DDD-15","method":"filesystem assertion","oracle":"mapped roots resolve","result":"PASS"},
+    {"id":"DDD-15","method":"filesystem assertion over active mapping rows only","oracle":"every active mapped root resolves; historical/deferred references are outside the active registry","result":"PASS","evidence":"active roots all exist; /tests/system/ is absent from active rows and no directory was created"},
     {"id":"DDD-16","method":"git diff allowlist","oracle":"only authorized paths changed","result":"PASS"}
   ],
   "criteria": {
@@ -232,18 +283,18 @@
     "AC-FOUND-0003-GATE-02": {"method":"architecture invariant review","oracle":"applicable tenancy, authorization, provenance and immutability rules are preserved","result":"PASS","evidence":["DDD-03","DDD-05","DDD-07","DDD-08"]},
     "AC-FOUND-0003-GATE-03": {"method":"ownership uniqueness and dependency review","oracle":"no cycle, duplicate owner or unowned generic module introduced","result":"PASS","evidence":["DDD-04","DDD-06","DDD-07","DDD-09","DDD-10"]},
     "AC-FOUND-0003-GATE-04": {"method":"normative repository commands and applicable validators","oracle":"all executed checks exit zero without unjustified skip","result":"PASS","evidence":["specific_document_tests_utf8","phase_f","final_readiness_check","contract_registry","audit_tests","candidate_format_check","candidate_toolchain_checks"]},
-    "AC-FOUND-0003-GATE-05": {"method":"independent review inspection","oracle":"independent reviewer approval without blocker","result":"NOT_EXECUTED","evidence":[],"limitation":"Writer self-review and single-owner mode do not count as independent human review."},
+    "AC-FOUND-0003-GATE-05": {"method":"independent review inspection","oracle":"independent reviewer approval without blocker","result":"EXECUTED_CHANGES_REQUIRED_REREVIEW_PENDING","evidence":["independent_review_head_8661242"],"limitation":"The reviewed head was not approved. Writer remediation and single-owner mode do not count as independent approval."},
     "AC-FOUND-0003-GATE-06": {"method":"consolidated bundle inspection","oracle":"criterion IDs, hashes, lineage, commands, results, rollback and handoff content present","result":"PASS","evidence":["this consolidated review.json","hashes","rollback","evidence_cutoff"]}
   },
   "hashes": {
     "algorithm": "SHA-256 raw working-tree bytes",
     "evidence_self_hash": "EXCLUDED_TO_AVOID_SELF_REFERENCE",
     "files": {
-      "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md": "2b86d7498356f952514e3bef4186e1ef7ad1dda5b52fea5a4ccf0f000d3b448b",
+      "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md": "db77e29f7c2e8cd60ccdbc4844730250f8e83c68f5f847776bba70ac734b5b77",
       "03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv": "75ca1671f674452607de18e79d5c1e6a22887c90b0f357549a1f6a87f4a152b6",
       "08-delivery/file-plans/FOUND-0003.md": "dee2095660c2c765a49be589f115694c0ea02866568fbb70af9a99656f96b0cf",
-      "08-delivery/issues/FOUND-0003.md": "778f6f3143a33bb9a07bc60d8db145d44c2d14fde5f661a49ddd07b16656a2b9",
-      "08-delivery/test-plans/FOUND-0003.md": "6f4c2f15af1f29ff0203754bc55c796c615ead5154153531e4724e588dca6c94",
+      "08-delivery/issues/FOUND-0003.md": "b75c6fbd1372184874357ce9194eb68ccacdafc50cab35c7998e9c5912b20460",
+      "08-delivery/test-plans/FOUND-0003.md": "e43343573d6cd5215d491b99a5755b165e22a9c69b85f22ccc1b762005f66ab4",
       "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "0f1e88fb4d42946ebb02cd3ee647b7db869fbb389c9c7d6d19cb19ccce753edd",
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "8d7f2dcf7e953af609f402bf95ab3edc6aa355d1b7ed2a82aac969f116f8950a",
       "10-audit/final-readiness-validation.json": "a3757fd86b772560a7ec9f8e666089de4bd345050568954adfae3ecc3e5faf1f",
@@ -259,9 +310,48 @@
   },
   "findings": {
     "BLOCKER": [],
-    "HIGH": [],
-    "MEDIUM": [],
-    "LOW": [],
+    "HIGH": [
+      {
+        "id": "F-01",
+        "reviewed_head": "866124248a55ba15435a481b498b26f135e16296",
+        "finding": "DDD-15 falsely passed while /tests/system/ was an active mapping and did not exist.",
+        "correction": "Removed /tests/system/ from the active mapping without creating the directory; retained only an explicit historical/non-materialized record outside the active registry.",
+        "oracle": "filesystem assertion over every active mapping row",
+        "status": "RESOLVED_BY_WRITER",
+        "independent_validation": "REREVIEW_PENDING"
+      }
+    ],
+    "MEDIUM": [
+      {
+        "id": "F-02",
+        "reviewed_head": "866124248a55ba15435a481b498b26f135e16296",
+        "finding": "FOUND-0003 issue named superseded ADR-013 as the sole mandatory ADR.",
+        "correction": "ADR-041 is now the mandatory current authority; ADR-013 is historical and explicitly superseded.",
+        "oracle": "ADR-041 and Phase C ADR matrix",
+        "status": "RESOLVED_BY_WRITER",
+        "independent_validation": "REREVIEW_PENDING"
+      },
+      {
+        "id": "F-03",
+        "reviewed_head": "866124248a55ba15435a481b498b26f135e16296",
+        "finding": "The evidence field divergence_head_origin_main=0/0 conflated main synchronization with candidate divergence.",
+        "correction": "Replaced it with command-oriented main/origin-main, reviewed-head and candidate-head fields.",
+        "oracle": "git rev-list --left-right --count with the recorded operand order",
+        "status": "RESOLVED_BY_WRITER",
+        "independent_validation": "REREVIEW_PENDING"
+      }
+    ],
+    "LOW": [
+      {
+        "id": "F-04",
+        "reviewed_head": "866124248a55ba15435a481b498b26f135e16296",
+        "finding": "The versioned issue represented remote CI as timelessly pending.",
+        "correction": "Issue and evidence now use head-specific cutoffs and delegate current state to the PR check rollup.",
+        "oracle": "PR #38 statusCheckRollup by head SHA",
+        "status": "RESOLVED_BY_WRITER",
+        "independent_validation": "REREVIEW_PENDING"
+      }
+    ],
     "resolved_test_method_issues": [
       {"id":"TST-ENCODING-001","issue":"Default Windows PowerShell decoding produced four false negatives.","resolution":"Re-ran the same assertions with explicit UTF-8; 16/16 PASS."}
     ]
@@ -279,26 +369,37 @@
   },
   "evidence_cutoff": {
     "base_sha": "9a4d4af8870a3fe0defda9a348bb1ab062f515ca",
-    "working_tree_state": "PR_DRAFT_OPEN_AND_CI_SUCCESS_OBSERVED; THIS CI EVIDENCE UPDATE PRE_COMMIT",
+    "reviewed_head_sha": "866124248a55ba15435a481b498b26f135e16296",
+    "working_tree_state": "VALIDATED_AUTHORIZED_REMEDIATION_DIFF_BEFORE_SINGLE_CORRECTIVE_COMMIT",
     "self_referential_commit_sha": "NOT_RECORDED",
-    "cutoff_at": "2026-07-27T22:02:26.2150280Z"
+    "cutoff_at": "2026-07-28T00:32:06.0221178Z"
   },
   "reviews": {
-    "writer_self_review": "PASS_21_OF_21_NOT_INDEPENDENT_REVIEW",
-    "codex_separate_review": "NOT_EXECUTED",
-    "human_independent_review": "NOT_EXECUTED",
+    "writer_self_review": "PASS_DDD_16_OF_16_AND_REMEDIATION_SELF_REVIEW_14_OF_14_NOT_INDEPENDENT",
+    "independent_review_reviewed_head": "EXECUTED_CHANGES_REQUIRED",
+    "independent_review_reviewed_head_sha": "866124248a55ba15435a481b498b26f135e16296",
+    "independent_review_findings": {"HIGH":1,"MEDIUM":2,"LOW":1},
+    "writer_remediation": "FOUR_FINDINGS_RESOLVED_BY_WRITER",
+    "candidate_rereview": "REREVIEW_PENDING",
+    "human_independent_approval": "NOT_RECORDED",
     "single_owner_exception": "NOT_A_PASS",
     "review_external_pending": true
   },
   "ci": {
-    "status": "PASS",
-    "observed_at": "2026-07-27T22:02:26.2150280Z",
-    "observed_head_sha": "4f504f4917fd25f3e2f88ec4201ee5f9520ef1e4",
-    "workflow_run": "https://github.com/raphaelperrut/geo_simulation/actions/runs/30309193601",
     "pull_request": 38,
-    "remote_checks": [
-      {"workflow":"repository-governance","name":"pr-title","status":"COMPLETED","conclusion":"SUCCESS"},
-      {"workflow":"repository-governance","name":"validate","status":"COMPLETED","conclusion":"SUCCESS"}
-    ]
+    "reviewed_head": {
+      "sha": "866124248a55ba15435a481b498b26f135e16296",
+      "observed_at": "2026-07-28T00:20:57.5355319Z",
+      "workflow_run": "https://github.com/raphaelperrut/geo_simulation/actions/runs/30309306130",
+      "checks": [
+        {"workflow":"repository-governance","name":"pr-title","status":"COMPLETED","conclusion":"SUCCESS"},
+        {"workflow":"repository-governance","name":"validate","status":"COMPLETED","conclusion":"SUCCESS"}
+      ]
+    },
+    "remediation_candidate": {
+      "sha": "NOT_RECORDED_TO_AVOID_SELF_REFERENCE",
+      "status_at_local_evidence_cutoff": "NOT_EXECUTED_BEFORE_PUSH",
+      "authoritative_current_state": "Consult PR #38 statusCheckRollup for the current head."
+    }
   }
 }

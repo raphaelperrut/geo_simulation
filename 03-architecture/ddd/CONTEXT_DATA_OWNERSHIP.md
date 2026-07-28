@@ -1,6 +1,6 @@
 # Bounded Contexts, ownership e boundaries
 
-**Status:** `IMPLEMENTED_DOCUMENTALLY / AWAITING_REVIEW`
+**Status:** `REMEDIATED_BY_WRITER / AWAITING_REREVIEW`
 
 **Ocorrência:** `FOUND-0003@A0.1`
 
@@ -282,7 +282,10 @@ FOUND-0002 e o harness à FOUND-0010.
 - fluxos com três ou mais contextos usam process manager em Processing quando
   aplicável.
 
-## Paths transversais
+## Paths transversais ativos
+
+Os roots desta tabela existem na baseline candidata. Sua inclusão é um mapping
+ativo sujeito ao oráculo de resolução de paths da `DDD-15`.
 
 | Path | Classificação | Regra |
 |---|---|---|
@@ -297,7 +300,15 @@ FOUND-0002 e o harness à FOUND-0010.
 | `/platform/test-harness/` | capacidade transversal | pertence à FOUND-0010, não a esta ocorrência |
 | `/infra/` | infraestrutura/adapters | não possui aggregate ou schema de negócio |
 | `/05-contracts/` | registry gerado | fonte canônica permanece no producer context |
-| `/tests/system/` | conformance/E2E transversal | não concentra regra de domínio |
+
+`/tests/system/` não existe e não integra o registry ativo. Os file plans
+vigentes também não o declaram como root planejado: a FOUND-0009 controla a
+futura organização por camada/package, enquanto a FOUND-0010 controla apenas
+o harness e os testes arquiteturais explicitamente listados em seu próprio
+file plan. Portanto, a menção a esse path é somente registro histórico do
+finding da PR #38 e não pode ser interpretada como path existente, planned
+root, autorização de criação ou responsabilidade materializada pela
+FOUND-0003.
 
 Frontend, backend, geospatial, AI/ML, security, privacy, QA e DevOps são
 disciplinas. API, workers, filas, GDAL/Rasterio, runtimes de IA, S3/MinIO e

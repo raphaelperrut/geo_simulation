@@ -2,7 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS` — implementação documental materializada; review, CI remoto e merge pendentes
+- **Status de implementação:** `REMEDIATED_AWAITING_REREVIEW` — quatro
+  findings do review do head `8661242` corrigidos pelo writer; validação
+  independente, merge e pós-merge permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -19,7 +21,8 @@ FOUND-0001
 
 ## Referências obrigatórias
 
-- **ADRs:** ADR-013
+- **ADRs:** ADR-041 — autoridade vigente; ADR-013 permanece somente como
+  referência histórica, superseded por ADR-041
 - **Contratos:** Nenhum contrato específico; atualizar documentação afetada.
 
 ## Entregáveis mínimos
@@ -49,9 +52,15 @@ FOUND-0001
 - **Escopo negativo:** nenhum código funcional, endpoint, migration,
   enforcement, skeleton, reorganização de testes, harness, nested `AGENTS.md`
   ou pack por contexto foi criado.
-- **Review:** self-review writer é registrável; review humano independente,
-  integração, fechamento da issue e qualquer estado pós-merge permanecem
-  pendentes.
+- **Review:** o review independente do head
+  `866124248a55ba15435a481b498b26f135e16296` foi executado com resultado
+  `CHANGES_REQUIRED` (`1 HIGH`, `2 MEDIUM`, `1 LOW`). As correções estão
+  `RESOLVED_BY_WRITER`; re-review independente, integração, fechamento da
+  issue e qualquer estado pós-merge permanecem pendentes.
+- **CI remota:** é observada por head da PR e não constitui propriedade
+  atemporal deste documento. No cutoff do head revisado `8661242`, os checks
+  `validate` e `pr-title` concluíram com `SUCCESS`; para o novo head, consultar
+  o check rollup autoritativo da PR #38.
 
 ## Critérios de aceite
 
