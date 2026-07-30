@@ -15,7 +15,6 @@ import csv
 import json
 import os
 import posixpath
-import re
 import subprocess
 import sys
 import tempfile
@@ -38,6 +37,13 @@ IGNORED_PARTS: Final = {
 }
 PYTHON_SUFFIXES: Final = {".py", ".pyi"}
 TYPESCRIPT_SUFFIXES: Final = {".ts", ".tsx", ".mts", ".cts"}
+CANONICAL_CONTEXT_LAYERS: Final = (
+    "domain",
+    "application",
+    "adapters",
+    "contracts-public",
+    "tests",
+)
 CORE_LAYERS: Final = {"domain", "application"}
 LAYER_RANK: Final = {"domain": 0, "application": 1, "adapters": 2}
 INTERNAL_PREFIXES: Final = ("apps.", "contexts.", "platform.")
@@ -66,13 +72,91 @@ FORBIDDEN_CORE_IMPORTS: Final = {
     "torch",
     "transformers",
 }
-STATIC_TS_IMPORT = re.compile(
-    r"""^\s*(?:import|export)\s+(?:type\s+)?"""
-    r"""(?:[^'"]*?\s+from\s+)?['"](?P<target>[^'"]+)['"]\s*;?\s*$"""
-)
-TS_IMPORT_EQUALS = re.compile(
-    r"""^\s*import\s+[\w$]+\s*=\s*require\(\s*['"](?P<target>[^'"]+)['"]\s*\)\s*;?\s*$"""
-)
+TYPESCRIPT_AST_SCRIPT: Final = r"""
+const fs = require("node:fs");
+const ts = require("typescript");
+const input = JSON.parse(fs.readFileSync(0, "utf8"));
+const output = [];
+for (const file of [...input.files].sort((a, b) => a.path.localeCompare(b.path))) {
+  const kind = file.path.endsWith(".tsx") ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const source = ts.createSourceFile(
+    file.path,
+    file.content,
+    ts.ScriptTarget.Latest,
+    true,
+    kind,
+  );
+  for (const diagnostic of source.parseDiagnostics) {
+    const position = source.getLineAndCharacterOfPosition(diagnostic.start ?? 0);
+    output.push({
+      kind: "diagnostic",
+      path: file.path,
+      line: position.line + 1,
+      target: file.path,
+      code: "TS003",
+      message: ts.flattenDiagnosticMessageText(diagnostic.messageText, " "),
+    });
+  }
+  function lineOf(node) {
+    return source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
+  }
+  function addImport(node, value) {
+    output.push({
+      kind: "import",
+      path: file.path,
+      line: lineOf(node),
+      target: value,
+    });
+  }
+  function visit(node) {
+    if (
+      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
+      node.moduleSpecifier &&
+      ts.isStringLiteralLike(node.moduleSpecifier)
+    ) {
+      addImport(node, node.moduleSpecifier.text);
+    } else if (
+      ts.isImportEqualsDeclaration(node) &&
+      ts.isExternalModuleReference(node.moduleReference) &&
+      node.moduleReference.expression &&
+      ts.isStringLiteralLike(node.moduleReference.expression)
+    ) {
+      addImport(node, node.moduleReference.expression.text);
+    } else if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword
+    ) {
+      const argument = node.arguments[0];
+      if (
+        argument &&
+        (ts.isStringLiteralLike(argument) || ts.isNoSubstitutionTemplateLiteral(argument))
+      ) {
+        addImport(node, argument.text);
+      } else {
+        output.push({
+          kind: "diagnostic",
+          path: file.path,
+          line: lineOf(node),
+          target: "import(<non-literal>)",
+          code: "TS002",
+          message:
+            "dynamic import target is not a literal; use a literal module path " +
+            "or an explicit adapter",
+        });
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+}
+output.sort((a, b) =>
+  a.path.localeCompare(b.path) ||
+  a.line - b.line ||
+  (a.target || "").localeCompare(b.target || "") ||
+  (a.code || "").localeCompare(b.code || "")
+);
+process.stdout.write(JSON.stringify(output));
+"""
 
 
 @dataclass(frozen=True, order=True)
@@ -105,6 +189,22 @@ class SourceLocation:
     area: str
     context: str | None
     layer: str | None
+
+
+@dataclass(frozen=True)
+class PythonImport:
+    """One Python import preserving AST semantics for exact resolution."""
+
+    module: str
+    member: str | None
+    line: int
+    kind: str
+
+    @property
+    def target(self) -> str:
+        if self.member and self.member != "*":
+            return f"{self.module}.{self.member}" if self.module else self.member
+        return self.module
 
 
 @dataclass(frozen=True)
@@ -152,7 +252,9 @@ def read_csv(path: Path) -> list[dict[str, str]]:
     return rows
 
 
-def load_contexts(root: Path) -> tuple[dict[str, Context], list[Diagnostic]]:
+def load_contexts(
+    root: Path,
+) -> tuple[dict[str, Context], set[tuple[str, str]], list[Diagnostic]]:
     """Load manifests and validate their projection in canonical DDD matrices."""
 
     diagnostics: list[Diagnostic] = []
@@ -292,11 +394,13 @@ def load_contexts(root: Path) -> tuple[dict[str, Context], list[Diagnostic]]:
             )
 
     integration_keys: set[tuple[str, str]] = set()
+    allowed_public_dependencies: set[tuple[str, str]] = set()
+    slug_by_name = {context.name: context.slug for context in contexts.values()}
     for index, row in enumerate(integration_rows, start=2):
         upstream = row.get("upstream", "")
         downstream = row.get("downstream", "")
         key = (upstream, downstream)
-        if (
+        invalid = (
             upstream not in manifest_names
             or downstream not in manifest_names
             or upstream == downstream
@@ -304,7 +408,8 @@ def load_contexts(root: Path) -> tuple[dict[str, Context], list[Diagnostic]]:
             or not row.get("mode")
             or not row.get("published_language")
             or not row.get("ddd_relationship")
-        ):
+        )
+        if invalid:
             diagnostics.append(
                 Diagnostic(
                     "CFG003",
@@ -314,8 +419,10 @@ def load_contexts(root: Path) -> tuple[dict[str, Context], list[Diagnostic]]:
                     "integration row is unknown, duplicate, self-referential, or incomplete",
                 )
             )
+        else:
+            allowed_public_dependencies.add((slug_by_name[downstream], slug_by_name[upstream]))
         integration_keys.add(key)
-    return contexts, diagnostics
+    return contexts, allowed_public_dependencies, diagnostics
 
 
 def tracked_sources(root: Path) -> list[Path]:
@@ -356,8 +463,18 @@ def source_location(relative_path: str, contexts: dict[str, Context]) -> SourceL
 
     parts = PurePosixPath(relative_path).parts
     if len(parts) >= 2 and parts[0] == "contexts":
+        if len(parts) == 2 and parts[1] == "__init__.py":
+            return SourceLocation("contexts-package-glue", None, None)
         slug = parts[1]
-        layer = parts[2] if len(parts) >= 3 else None
+        if len(parts) == 3 and parts[2] == "__init__.py":
+            return SourceLocation("context-package-glue", slug, None)
+        if len(parts) == 3 and parts[2] in CANONICAL_CONTEXT_LAYERS:
+            return SourceLocation("context", slug, parts[2])
+        if len(parts) < 4:
+            return SourceLocation("context-invalid-layer", slug, None)
+        layer = parts[2]
+        if layer not in CANONICAL_CONTEXT_LAYERS:
+            return SourceLocation("context-invalid-layer", slug, layer)
         return SourceLocation("context", slug if slug in contexts else slug, layer)
     if len(parts) >= 2 and parts[0] == "apps":
         return SourceLocation(f"app:{parts[1]}", None, None)
@@ -376,22 +493,22 @@ def module_path(relative_path: str) -> str:
     return ".".join(parts)
 
 
-def resolve_module(target: str, python_modules: dict[str, str]) -> str | None:
-    """Resolve an exact or parent Python module to a tracked source."""
+def python_module_index(paths: Sequence[Path], root: Path) -> dict[str, str]:
+    """Index exact Python modules and packages without importing analyzed code."""
 
-    candidate = target
-    while candidate:
-        resolved = python_modules.get(candidate)
-        if resolved is not None:
-            return resolved
-        if "." not in candidate:
-            break
-        candidate = candidate.rsplit(".", 1)[0]
-    return None
+    index: dict[str, str] = {}
+    for path in paths:
+        relative = PurePosixPath(posix(path, root))
+        for parent in relative.parents:
+            if not parent.parts or parent.parts[0] not in PRODUCT_ROOTS:
+                continue
+            index.setdefault(".".join(parent.parts), parent.as_posix())
+        index[module_path(relative.as_posix())] = relative.as_posix()
+    return index
 
 
-def python_imports(path: Path, root: Path) -> tuple[list[tuple[str, int]], list[Diagnostic]]:
-    """Parse one Python file and return absolute import targets."""
+def python_imports(path: Path, root: Path) -> tuple[list[PythonImport], list[Diagnostic]]:
+    """Parse one Python file while preserving Import versus ImportFrom semantics."""
 
     relative = posix(path, root)
     try:
@@ -412,15 +529,24 @@ def python_imports(path: Path, root: Path) -> tuple[list[tuple[str, int]], list[
     importer_module = module_path(relative)
     importer_parts = importer_module.split(".") if importer_module else []
     package_parts = importer_parts if path.name == "__init__.py" else importer_parts[:-1]
-    imports: list[tuple[str, int]] = []
+    imports: list[PythonImport] = []
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            imports.extend((alias.name, node.lineno) for alias in node.names)
+            imports.extend(
+                PythonImport(alias.name, None, node.lineno, "import") for alias in node.names
+            )
         elif isinstance(node, ast.ImportFrom):
             if node.level:
                 keep = len(package_parts) - node.level + 1
                 if keep < 0:
-                    imports.append(("<invalid-relative-import>", node.lineno))
+                    imports.append(
+                        PythonImport(
+                            "<invalid-relative-import>",
+                            None,
+                            node.lineno,
+                            "from",
+                        )
+                    )
                     continue
                 prefix = package_parts[:keep]
                 if node.module:
@@ -428,11 +554,9 @@ def python_imports(path: Path, root: Path) -> tuple[list[tuple[str, int]], list[
                 target = ".".join(prefix)
             else:
                 target = node.module or ""
-            for alias in node.names:
-                imported_target = (
-                    target if alias.name == "*" or not target else f"{target}.{alias.name}"
-                )
-                imports.append((imported_target, node.lineno))
+            imports.extend(
+                PythonImport(target, alias.name, node.lineno, "from") for alias in node.names
+            )
     return imports, []
 
 
@@ -460,59 +584,186 @@ def resolve_typescript(
     return next((candidate for candidate in candidates if candidate in typescript_files), None)
 
 
-def typescript_imports(path: Path, root: Path) -> tuple[list[tuple[str, int]], list[Diagnostic]]:
-    """Parse supported static TypeScript imports and fail closed on relevant unknown syntax."""
+def typescript_imports(
+    paths: Sequence[Path],
+    root: Path,
+    *,
+    node_executable: str = "node",
+) -> tuple[dict[str, list[tuple[str, int]]], list[Diagnostic]]:
+    """Parse TypeScript/TSX with the pinned Compiler API via structured stdin."""
 
-    relative = posix(path, root)
-    try:
-        lines = path.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeError) as exc:
-        return [], [
-            Diagnostic("TS000", relative, 1, relative, f"cannot read TypeScript source: {exc}")
-        ]
-    imports: list[tuple[str, int]] = []
-    diagnostics: list[Diagnostic] = []
-    in_block_comment = False
-    for line_number, raw_line in enumerate(lines, start=1):
-        line = raw_line
-        if in_block_comment:
-            if "*/" not in line:
-                continue
-            line = line.split("*/", 1)[1]
-            in_block_comment = False
-        while "/*" in line:
-            before, after = line.split("/*", 1)
-            if "*/" in after:
-                line = before + after.split("*/", 1)[1]
-            else:
-                line = before
-                in_block_comment = True
-                break
-        line = line.split("//", 1)[0].strip()
-        if not line:
-            continue
-        match = TS_IMPORT_EQUALS.fullmatch(line) or STATIC_TS_IMPORT.fullmatch(line)
-        if match:
-            imports.append((match.group("target"), line_number))
-            continue
-        relevant = (
-            line.startswith("import ")
-            or (line.startswith("export ") and (" from " in line or line.startswith("export *")))
-            or "import(" in line
-            or re.search(r"\brequire\s*\(", line) is not None
-        )
-        if relevant:
-            diagnostics.append(
-                Diagnostic(
-                    "TS002",
-                    relative,
-                    line_number,
-                    line,
-                    "relevant import/export syntax is not safely supported; "
-                    "rewrite as a supported static import or extend the checker",
-                )
+    files: list[dict[str, str]] = []
+    for path in sorted(paths, key=lambda item: posix(item, root)):
+        relative = posix(path, root)
+        try:
+            files.append(
+                {
+                    "path": relative,
+                    "content": path.read_text(encoding="utf-8"),
+                }
             )
-    return imports, diagnostics
+        except (OSError, UnicodeError) as exc:
+            return {}, [
+                Diagnostic(
+                    "TS000",
+                    relative,
+                    1,
+                    relative,
+                    f"cannot read TypeScript source: {exc}",
+                )
+            ]
+    if not files:
+        return {}, []
+    try:
+        parser_root = Path(__file__).resolve().parents[2]
+        completed = subprocess.run(
+            [node_executable, "-e", TYPESCRIPT_AST_SCRIPT],
+            cwd=parser_root,
+            input=json.dumps({"files": files}, ensure_ascii=False),
+            check=False,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+    except OSError as exc:
+        first_path = files[0]["path"]
+        return {}, [
+            Diagnostic(
+                "TS000",
+                first_path,
+                1,
+                "typescript-compiler-api",
+                f"Node/TypeScript parser unavailable: {exc}",
+            )
+        ]
+    if completed.returncode != 0:
+        first_path = files[0]["path"]
+        detail = " ".join(
+            part.strip() for part in (completed.stdout, completed.stderr) if part.strip()
+        )
+        return {}, [
+            Diagnostic(
+                "TS000",
+                first_path,
+                1,
+                "typescript-compiler-api",
+                f"Node/TypeScript parser failed with exit {completed.returncode}: {detail}",
+            )
+        ]
+    try:
+        payload = json.loads(completed.stdout)
+    except json.JSONDecodeError as exc:
+        first_path = files[0]["path"]
+        return {}, [
+            Diagnostic(
+                "TS000",
+                first_path,
+                1,
+                "typescript-compiler-api",
+                f"Node/TypeScript parser returned invalid JSON: {exc}",
+            )
+        ]
+    if not isinstance(payload, list):
+        first_path = files[0]["path"]
+        return {}, [
+            Diagnostic(
+                "TS000",
+                first_path,
+                1,
+                "typescript-compiler-api",
+                "Node/TypeScript parser returned a non-list payload",
+            )
+        ]
+    imports: dict[str, list[tuple[str, int]]] = {file["path"]: [] for file in files}
+    diagnostics: list[Diagnostic] = []
+    for item in payload:
+        if not isinstance(item, dict):
+            return {}, [
+                Diagnostic(
+                    "TS000",
+                    files[0]["path"],
+                    1,
+                    "typescript-compiler-api",
+                    "Node/TypeScript parser returned a malformed result item",
+                )
+            ]
+        path_value = item.get("path")
+        line_value = item.get("line")
+        target_value = item.get("target")
+        if (
+            not isinstance(path_value, str)
+            or path_value not in imports
+            or not isinstance(line_value, int)
+            or not isinstance(target_value, str)
+        ):
+            return {}, [
+                Diagnostic(
+                    "TS000",
+                    files[0]["path"],
+                    1,
+                    "typescript-compiler-api",
+                    "Node/TypeScript parser returned invalid path, line, or target data",
+                )
+            ]
+        if item.get("kind") == "import":
+            imports[path_value].append((target_value, line_value))
+        elif item.get("kind") == "diagnostic":
+            code = item.get("code")
+            message = item.get("message")
+            if isinstance(code, str) and isinstance(message, str):
+                diagnostics.append(Diagnostic(code, path_value, line_value, target_value, message))
+            else:
+                return {}, [
+                    Diagnostic(
+                        "TS000",
+                        files[0]["path"],
+                        1,
+                        "typescript-compiler-api",
+                        "Node/TypeScript parser returned an invalid diagnostic",
+                    )
+                ]
+        else:
+            return {}, [
+                Diagnostic(
+                    "TS000",
+                    files[0]["path"],
+                    1,
+                    "typescript-compiler-api",
+                    "Node/TypeScript parser returned an unknown result kind",
+                )
+            ]
+    for path_value in imports:
+        imports[path_value].sort(key=lambda item: (item[1], item[0]))
+    return imports, sorted(set(diagnostics))
+
+
+def layer_diagnostics(
+    relative_path: str,
+    location: SourceLocation,
+) -> list[Diagnostic]:
+    """Reject source files outside exact canonical context layers."""
+
+    if location.area != "context-invalid-layer":
+        return []
+    found = location.layer or "<missing>"
+    allowed = ",".join(CANONICAL_CONTEXT_LAYERS)
+    return [
+        Diagnostic(
+            "LAY001",
+            relative_path,
+            1,
+            found,
+            f"found_layer={found} allowed_layers={allowed} "
+            "expected=move the source into one exact canonical layer",
+        )
+    ]
+
+
+def is_test_location(location: SourceLocation) -> bool:
+    """Return whether a source belongs to the canonical context tests layer."""
+
+    return location.area == "context" and location.layer == "tests"
 
 
 def boundary_diagnostics(
@@ -521,6 +772,7 @@ def boundary_diagnostics(
     target_text: str,
     line: int,
     contexts: dict[str, Context],
+    allowed_public_dependencies: set[tuple[str, str]],
 ) -> list[Diagnostic]:
     """Apply canonical DDD boundaries to one resolved internal edge."""
 
@@ -531,21 +783,39 @@ def boundary_diagnostics(
         f"importer={importer} source_context={source.context or 'N/A'} "
         f"target_context={target.context or 'N/A'}"
     )
-    if (
-        source.area == "context"
-        and source.layer in CORE_LAYERS
-        and target.area == "context"
-        and source.context != target.context
-    ):
+    if is_test_location(source):
+        return diagnostics
+    if is_test_location(target):
         diagnostics.append(
             Diagnostic(
-                "DEP001",
+                "DEP004",
                 importer,
                 line,
                 target_text,
-                f"{detail} expected=use a local port plus published contract/event",
+                f"{detail} expected=production code must not import context test helpers",
             )
         )
+    if source.context is not None and target.area == "context" and source.context != target.context:
+        public_allowed = (
+            target.layer == "contracts-public"
+            and target.context is not None
+            and (source.context, target.context) in allowed_public_dependencies
+        )
+        if not public_allowed:
+            expected = (
+                "consume only a canonically authorized contracts-public surface"
+                if target.layer == "contracts-public"
+                else "use a local port plus an authorized published contract/event"
+            )
+            diagnostics.append(
+                Diagnostic(
+                    "DEP001",
+                    importer,
+                    line,
+                    target_text,
+                    f"{detail} target_layer={target.layer or '<missing>'} expected={expected}",
+                )
+            )
     if (
         source.area == "context"
         and target.area == "context"
@@ -673,7 +943,11 @@ def importable_context_packages(root: Path, contexts: dict[str, Context]) -> lis
     ]
 
 
-def import_linter_configuration(root: Path, packages: Sequence[str]) -> str:
+def import_linter_configuration(
+    root: Path,
+    packages: Sequence[str],
+    allowed_public_dependencies: set[tuple[str, str]],
+) -> str:
     """Build deterministic Import Linter configuration from real canonical packages."""
 
     lines = ["[importlinter]", "root_packages =", "    contexts"]
@@ -697,16 +971,23 @@ def import_linter_configuration(root: Path, packages: Sequence[str]) -> str:
                 ]
             )
     for source_package in packages:
+        source_slug = source_package.rsplit(".", maxsplit=1)[-1]
         source_modules = [
             f"{source_package}.{layer}"
-            for layer in ("domain", "application")
+            for layer in ("adapters", "application", "domain", "contracts_public")
             if (root / Path(*f"{source_package}.{layer}".split(".")) / "__init__.py").is_file()
         ]
         forbidden_modules = [
             f"{target_package}.{layer}"
             for target_package in packages
             if target_package != source_package
-            for layer in ("domain", "application")
+            for layer in ("adapters", "application", "domain", "contracts_public")
+            if layer != "contracts_public"
+            or (
+                source_slug,
+                target_package.rsplit(".", maxsplit=1)[-1],
+            )
+            not in allowed_public_dependencies
             if (root / Path(*f"{target_package}.{layer}".split(".")) / "__init__.py").is_file()
         ]
         if source_modules and forbidden_modules:
@@ -715,7 +996,7 @@ def import_linter_configuration(root: Path, packages: Sequence[str]) -> str:
                 [
                     "",
                     f"[importlinter:contract:cross-{source_package.replace('.', '-')}]",
-                    f"name = No core cross-context imports from {source_package}",
+                    f"name = No unauthorized cross-context imports from {source_package}",
                     "type = forbidden",
                     "source_modules =",
                     *(f"    {module}" for module in source_modules),
@@ -731,13 +1012,21 @@ def import_linter_configuration(root: Path, packages: Sequence[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def run_import_linter(root: Path, contexts: dict[str, Context]) -> ImportLinterResult:
+def run_import_linter(
+    root: Path,
+    contexts: dict[str, Context],
+    allowed_public_dependencies: set[tuple[str, str]],
+) -> ImportLinterResult:
     """Execute Import Linter 2.13 with a generated config and no cache."""
 
     packages = importable_context_packages(root, contexts)
     if not packages:
         return ImportLinterResult(0, False, 0, "no importable Python context packages")
-    configuration = import_linter_configuration(root, packages)
+    configuration = import_linter_configuration(
+        root,
+        packages,
+        allowed_public_dependencies,
+    )
     with tempfile.TemporaryDirectory(prefix="found-0002-import-linter-") as temporary:
         config_path = Path(temporary) / "importlinter.ini"
         config_path.write_text(configuration, encoding="utf-8", newline="\n")
@@ -780,22 +1069,51 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
     """Run all checks against one repository or deterministic fixture root."""
 
     root = root.resolve()
-    contexts, diagnostics = load_contexts(root)
+    contexts, allowed_public_dependencies, diagnostics = load_contexts(root)
     sources = tracked_sources(root)
     python_paths = [path for path in sources if path.suffix.lower() in PYTHON_SUFFIXES]
     typescript_paths = [path for path in sources if path.suffix.lower() in TYPESCRIPT_SUFFIXES]
-    python_modules = {module_path(posix(path, root)): posix(path, root) for path in python_paths}
+    locations = {
+        posix(path, root): source_location(posix(path, root), contexts) for path in sources
+    }
+    for relative_path, location in locations.items():
+        diagnostics.extend(layer_diagnostics(relative_path, location))
+    production_python_paths = [
+        path for path in python_paths if not is_test_location(locations[posix(path, root)])
+    ]
+    production_typescript_paths = [
+        path for path in typescript_paths if not is_test_location(locations[posix(path, root)])
+    ]
+    python_modules = python_module_index(python_paths, root)
     typescript_files = {posix(path, root) for path in typescript_paths}
-    python_graph: dict[str, set[str]] = {posix(path, root): set() for path in python_paths}
-    typescript_graph: dict[str, set[str]] = {posix(path, root): set() for path in typescript_paths}
+    python_graph: dict[str, set[str]] = {
+        posix(path, root): set() for path in production_python_paths
+    }
+    typescript_graph: dict[str, set[str]] = {
+        posix(path, root): set() for path in production_typescript_paths
+    }
 
     for path in python_paths:
         importer = posix(path, root)
         imports, parse_diagnostics = python_imports(path, root)
         diagnostics.extend(parse_diagnostics)
         source = source_location(importer, contexts)
-        for target, line in imports:
-            top_level = target.split(".", 1)[0]
+        for import_spec in imports:
+            target = import_spec.target
+            line = import_spec.line
+            if source.area == "context-package-glue":
+                diagnostics.append(
+                    Diagnostic(
+                        "LAY002",
+                        importer,
+                        line,
+                        target,
+                        "context root __init__.py contains an architectural import; "
+                        "expected=keep package glue empty or move the import into one "
+                        "canonical layer",
+                    )
+                )
+            top_level = import_spec.module.split(".", 1)[0]
             if (
                 source.area == "context"
                 and source.layer in CORE_LAYERS
@@ -811,7 +1129,7 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
                         "expected=translate framework/infrastructure types in an adapter",
                     )
                 )
-            if target == "<invalid-relative-import>":
+            if import_spec.module == "<invalid-relative-import>":
                 diagnostics.append(
                     Diagnostic(
                         "RES001",
@@ -822,8 +1140,16 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
                     )
                 )
                 continue
-            internal = target.startswith(INTERNAL_PREFIXES)
-            resolved = resolve_module(target, python_modules)
+            internal = import_spec.module.startswith(INTERNAL_PREFIXES)
+            resolved: str | None = None
+            if import_spec.module in python_modules:
+                resolved = python_modules[import_spec.module]
+                if (
+                    import_spec.kind == "from"
+                    and import_spec.member not in {None, "*"}
+                    and f"{import_spec.module}.{import_spec.member}" in python_modules
+                ):
+                    resolved = python_modules[f"{import_spec.module}.{import_spec.member}"]
             if internal and resolved is None:
                 diagnostics.append(
                     Diagnostic(
@@ -837,14 +1163,39 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
                 continue
             if resolved is None:
                 continue
-            python_graph[importer].add(resolved)
-            diagnostics.extend(boundary_diagnostics(importer, resolved, target, line, contexts))
+            if importer in python_graph and resolved in python_graph:
+                python_graph[importer].add(resolved)
+            diagnostics.extend(
+                boundary_diagnostics(
+                    importer,
+                    resolved,
+                    target,
+                    line,
+                    contexts,
+                    allowed_public_dependencies,
+                )
+            )
 
+    typescript_import_map, parse_diagnostics = typescript_imports(
+        typescript_paths,
+        root,
+    )
+    diagnostics.extend(parse_diagnostics)
     for path in typescript_paths:
         importer = posix(path, root)
-        imports, parse_diagnostics = typescript_imports(path, root)
-        diagnostics.extend(parse_diagnostics)
-        for target, line in imports:
+        source = source_location(importer, contexts)
+        for target, line in typescript_import_map.get(importer, []):
+            if source.area == "context-package-glue":
+                diagnostics.append(
+                    Diagnostic(
+                        "LAY002",
+                        importer,
+                        line,
+                        target,
+                        "context root package glue contains an architectural import; "
+                        "expected=move the import into one canonical layer",
+                    )
+                )
             internal = target.startswith(".") or target.startswith(INTERNAL_TS_PREFIXES)
             resolved = resolve_typescript(importer, target, typescript_files)
             if internal and resolved is None:
@@ -860,15 +1211,29 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
                 continue
             if resolved is None:
                 continue
-            typescript_graph[importer].add(resolved)
-            diagnostics.extend(boundary_diagnostics(importer, resolved, target, line, contexts))
+            if importer in typescript_graph and resolved in typescript_graph:
+                typescript_graph[importer].add(resolved)
+            diagnostics.extend(
+                boundary_diagnostics(
+                    importer,
+                    resolved,
+                    target,
+                    line,
+                    contexts,
+                    allowed_public_dependencies,
+                )
+            )
 
     diagnostics.extend(cycle_diagnostics(python_graph, "PY001"))
     diagnostics.extend(cycle_diagnostics(typescript_graph, "TS001"))
 
     if execute_import_linter:
         try:
-            import_linter = run_import_linter(root, contexts)
+            import_linter = run_import_linter(
+                root,
+                contexts,
+                allowed_public_dependencies,
+            )
         except (ConfigurationError, OSError) as exc:
             import_linter = ImportLinterResult(0, False, 2, str(exc))
             diagnostics.append(
@@ -902,9 +1267,9 @@ def check_repository(root: Path, *, execute_import_linter: bool = True) -> Check
 
     return CheckResult(
         tuple(sorted(set(diagnostics))),
-        len(sources),
-        len(python_paths),
-        len(typescript_paths),
+        len(production_python_paths) + len(production_typescript_paths),
+        len(production_python_paths),
+        len(production_typescript_paths),
         import_linter,
     )
 

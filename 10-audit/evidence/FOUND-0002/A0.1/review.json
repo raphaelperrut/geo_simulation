@@ -4,9 +4,9 @@
   "github_issue": 9,
   "occurrence_id": "FOUND-0002@A0.1",
   "sprint": "A0.1",
-  "status": "PASS_AUTHOR_VALIDATION_AWAITING_REVIEW",
+  "status": "PASS_CORRECTION_AUTHOR_VALIDATION_AWAITING_RE_REVIEW",
   "generated_at": "2026-07-30T01:48:25.8177136Z",
-  "last_updated_at": "2026-07-30T01:55:29.7202590Z",
+  "last_updated_at": "2026-07-30T03:10:59.8645295Z",
   "repository": {
     "name": "raphaelperrut/geo_simulation",
     "base_branch": "main",
@@ -14,9 +14,18 @@
     "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0002",
     "base_sha": "2f5f6e7396ded84ad34612eed025b36570bff7f0",
     "origin_main_sha_at_preflight": "2f5f6e7396ded84ad34612eed025b36570bff7f0",
-    "commit_sha": null,
-    "commit_sha_status": "NOT_CREATED_AT_EVIDENCE_CUTOFF",
-    "pull_request": null,
+    "commit_sha": "8523cb2bcb2bde355114267423caec0f775c8fbc",
+    "commit_sha_status": "FIRST_REVIEWED_HEAD",
+    "correction_commit_sha": null,
+    "correction_commit_sha_status": "NOT_CREATED_AT_CORRECTION_EVIDENCE_CUTOFF",
+    "pull_request": {
+      "number": 39,
+      "url": "https://github.com/raphaelperrut/geo_simulation/pull/39",
+      "state": "OPEN",
+      "draft": true,
+      "reviewed_head_sha": "8523cb2bcb2bde355114267423caec0f775c8fbc",
+      "base_branch": "main"
+    },
     "merge": null
   },
   "owner_decisions": [
@@ -66,6 +75,37 @@
     "same_branch_reused": true,
     "same_worktree_reused": true
   },
+  "correction_round": {
+    "authorization": "CORRECTION_ROUND_AUTHORIZED",
+    "mode": "IMPLEMENTATION_CORRECTION / SINGLE_WRITER / HIGH_FINDINGS_ONLY / FAIL_CLOSED",
+    "first_review": {
+      "pull_request": 39,
+      "reviewed_head_sha": "8523cb2bcb2bde355114267423caec0f775c8fbc",
+      "result": "CHANGES_REQUIRED",
+      "high_findings": [
+        "F-001",
+        "F-002",
+        "F-003",
+        "F-004",
+        "F-005"
+      ]
+    },
+    "authorized_paths": [
+      "tools/architecture/check_dependencies.py",
+      "tools/architecture/tests/test_check_dependencies.py",
+      "08-delivery/test-plans/FOUND-0002.md",
+      "10-audit/evidence/FOUND-0002/A0.1/review.json"
+    ],
+    "paths_changed": [
+      "tools/architecture/check_dependencies.py",
+      "tools/architecture/tests/test_check_dependencies.py",
+      "08-delivery/test-plans/FOUND-0002.md",
+      "10-audit/evidence/FOUND-0002/A0.1/review.json"
+    ],
+    "out_of_scope_count": 0,
+    "re_review": "NOT_EXECUTED",
+    "human_independent_review": "NOT_EXECUTED"
+  },
   "environment": {
     "operating_system": "Windows",
     "python": "3.12.10",
@@ -111,7 +151,14 @@
     "real_tree_boundary_claim": "NOT_EXERCISED_NO_IMPORTABLE_PACKAGES",
     "real_tree_exit_code": 0,
     "real_tree_violations": 0,
-    "diagnostic_order": "rule,path,line,target"
+    "diagnostic_order": "rule,path,line,target",
+    "correction_behavior": {
+      "layer_classification": "Exact canonical layers only: domain, application, adapters, contracts-public, tests; unknown or missing layers fail with LAY001 and context package glue imports fail with LAY002.",
+      "test_isolation": "Canonical tests sources are excluded from production counts and cycle/boundary graphs; production-to-tests fails with DEP004 while unresolved targets remain checked.",
+      "cross_context": "Any production layer is forbidden from consuming another context's internals; contracts-public is allowed only for a canonical integration direction.",
+      "python_resolution": "ast.Import resolves the exact requested module/package; ast.ImportFrom resolves the exact base and treats an imported member as a symbol unless a real child module exists.",
+      "typescript_parser": "The pinned TypeScript Compiler API parses TS/TSX through structured stdin; runtime, API, output and syntax failures are fail-closed."
+    }
   },
   "import_linter_integration": {
     "version": "2.13",
@@ -120,15 +167,17 @@
     "tool_error_becomes_success": false,
     "artificial_packages_created_in_repository": false,
     "temporary_test_context_packages": 2,
-    "temporary_test_execution": "PASS",
-    "temporary_test_exit_code": 0,
+    "temporary_test_execution": "PASS_POSITIVE_AND_EXPECTED_FAIL_NEGATIVE",
+    "temporary_positive_exit_code": 0,
+    "temporary_negative_exit_code": 1,
+    "negative_contract": "No unauthorized cross-context imports from contexts.alpha",
     "mocked": false
   },
   "tests": {
     "focused_unit_suite": {
       "command": ".venv/Scripts/python.exe -m unittest discover -s tools/architecture/tests -p test_*.py -v",
       "exit_code": 0,
-      "passed": 19,
+      "passed": 41,
       "failed": 0,
       "errors": 0
     },
@@ -138,7 +187,11 @@
       "application to domain",
       "frontend composition through contracts-public",
       "empty tree with explicit zero-package summary",
-      "real Import Linter execution without cache"
+      "real Import Linter execution without cache",
+      "test-to-production imports with tests excluded from production counts",
+      "authorized contracts-public consumption",
+      "multiline TypeScript imports/exports, import type, side-effect import and TSX",
+      "literal dynamic TypeScript import"
     ],
     "covered_negative_cases": [
       "domain to adapter",
@@ -153,9 +206,89 @@
       "missing or inconsistent manifest",
       "ownership and integration matrix inconsistencies",
       "unsupported relevant TypeScript syntax",
-      "deterministic diagnostics under reversed discovery"
+      "deterministic diagnostics under reversed discovery",
+      "unknown, misspelled and missing context layers",
+      "architectural imports in context package glue",
+      "production-to-tests dependencies and mixed production/test cycles",
+      "adapter/application/domain access to another context's internals",
+      "unauthorized contracts-public consumption",
+      "exact missing Python submodules for absolute and relative imports",
+      "non-literal TypeScript dynamic import",
+      "TypeScript syntax and parser/runtime failures",
+      "false import text in comments, strings and template strings"
     ]
   },
+  "finding_remediation": [
+    {
+      "id": "F-001",
+      "original_severity": "HIGH",
+      "root_cause": "Layer classification accepted unknown or absent context layers without a violation.",
+      "remediation": "Exact canonical classification plus LAY001 for unknown/missing layers and LAY002 for non-empty context package glue.",
+      "regression_tests": [
+        "test_unknown_or_missing_context_layers_fail_closed",
+        "test_context_root_source_imports_are_not_a_bypass",
+        "test_context_init_package_glue_is_explicit_and_cannot_import"
+      ],
+      "status": "REMEDIATED_AUTHOR_VALIDATION"
+    },
+    {
+      "id": "F-002",
+      "original_severity": "HIGH",
+      "root_cause": "Canonical tests files participated in production graphs and counts.",
+      "remediation": "Tests are scanned for resolution but excluded from production graphs/counts; production-to-tests is DEP004.",
+      "regression_tests": [
+        "test_production_cannot_import_context_tests",
+        "test_context_tests_may_import_production_and_are_not_counted",
+        "test_test_only_cycles_are_excluded_from_production_graph",
+        "test_mixed_production_test_cycle_reports_forbidden_dependency",
+        "test_test_layer_still_checks_unresolved_internal_targets",
+        "test_typescript_production_cannot_import_context_tests"
+      ],
+      "status": "REMEDIATED_AUTHOR_VALIDATION"
+    },
+    {
+      "id": "F-003",
+      "original_severity": "HIGH",
+      "root_cause": "Cross-context enforcement was source-layer-limited and Import Linter contracts omitted adapters and published surfaces.",
+      "remediation": "Target-oriented enforcement rejects all foreign internals and permits only canonically authorized contracts-public; Import Linter covers every importable production layer.",
+      "regression_tests": [
+        "test_cross_context_internal_targets_are_always_forbidden",
+        "test_authorized_cross_context_public_contract_is_allowed",
+        "test_unauthorized_public_contract_defaults_fail_closed",
+        "test_real_import_linter_allows_authorized_published_contract",
+        "test_real_import_linter_rejects_adapter_cross_context_internal"
+      ],
+      "status": "REMEDIATED_AUTHOR_VALIDATION"
+    },
+    {
+      "id": "F-004",
+      "original_severity": "HIGH",
+      "root_cause": "Python resolution fell back from a missing requested submodule to an existing parent package.",
+      "remediation": "Import and ImportFrom AST semantics are retained and exact base/module resolution is required without parent fallback.",
+      "regression_tests": [
+        "test_python_import_resolution_preserves_ast_semantics",
+        "test_relative_python_import_resolution_is_exact",
+        "test_unresolved_internal_imports_fail_closed"
+      ],
+      "status": "REMEDIATED_AUTHOR_VALIDATION"
+    },
+    {
+      "id": "F-005",
+      "original_severity": "HIGH",
+      "root_cause": "A line-oriented TypeScript heuristic produced false positives and rejected valid multiline syntax.",
+      "remediation": "A deterministic TypeScript Compiler API AST process parses TS/TSX over structured stdin and fails closed on non-literal dynamic imports, parser/runtime/API errors, or malformed output.",
+      "regression_tests": [
+        "test_typescript_ast_supports_static_forms_and_tsx",
+        "test_typescript_ast_ignores_strings_comments_and_templates",
+        "test_typescript_dynamic_literal_is_analyzed",
+        "test_relevant_unsupported_typescript_syntax_fails_closed",
+        "test_typescript_syntax_error_fails_closed",
+        "test_typescript_parser_runtime_unavailable_fails_closed",
+        "test_typescript_diagnostics_are_deterministic"
+      ],
+      "status": "REMEDIATED_AUTHOR_VALIDATION"
+    }
+  ],
   "commands": [
     {
       "id": "phase-f-administrative",
@@ -200,6 +333,80 @@
       "result": "PASS_81_OF_81"
     }
   ],
+  "correction_commands": [
+    {
+      "id": "focused-suite",
+      "command": ".venv/Scripts/python.exe -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+      "exit_code": 0,
+      "result": "PASS_41_OF_41"
+    },
+    {
+      "id": "directed-probes",
+      "command": "nine individually selected unittest probes for F-001 through F-005 over temporary directories",
+      "exit_code": 0,
+      "result": "PASS_9_OF_9"
+    },
+    {
+      "id": "checker-real-first",
+      "command": ".venv/Scripts/python.exe tools/architecture/check_dependencies.py --root .",
+      "exit_code": 0,
+      "result": "PASS_ZERO_VIOLATIONS"
+    },
+    {
+      "id": "ruff-check",
+      "command": ".venv/Scripts/python.exe -m ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "ruff-format-check",
+      "command": ".venv/Scripts/python.exe -m ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "mypy-strict",
+      "command": ".venv/Scripts/python.exe -m mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "typescript-noemit",
+      "command": "corepack pnpm@11.15.0 exec tsc --noEmit -p tsconfig.base.json",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "doctor",
+      "command": ".venv/Scripts/python.exe tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "result": "PASS_81_OF_81"
+    },
+    {
+      "id": "phase-f",
+      "command": ".venv/Scripts/python.exe 10-audit/validate_phase_f.py",
+      "exit_code": 0,
+      "result": "PASS_1903_FILE_PLAN_ROWS_382_DEPENDENCIES_61_COLLISIONS"
+    },
+    {
+      "id": "final-readiness-check",
+      "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS_1903_PLANNED_FILE_ROWS"
+    },
+    {
+      "id": "contract-registry-and-phases-a-through-g",
+      "command": ".venv/Scripts/python.exe 10-audit/sync_contract_registry.py --check followed once by validate_phase_a.py through validate_phase_g.py",
+      "exit_code": 0,
+      "result": "PASS_ALL"
+    },
+    {
+      "id": "checker-determinism",
+      "command": "execute the real-tree checker twice and compare captured output ordinally",
+      "exit_code": 0,
+      "result": "PASS_IDENTICAL_OUTPUT"
+    }
+  ],
   "final_validation": {
     "status": "PASS",
     "completed_at": "2026-07-30T01:55:29.7202590Z",
@@ -224,6 +431,36 @@
     "git_diff_check": "PASS",
     "out_of_scope_content_diff_count": 0
   },
+  "correction_final_validation": {
+    "status": "PASS_AUTHOR_VALIDATION_AWAITING_RE_REVIEW",
+    "completed_at": "2026-07-30T03:10:59.8645295Z",
+    "focused_tests": "PASS_41_OF_41",
+    "directed_probes": "PASS_9_OF_9",
+    "checker_real_tree_first": "PASS_ZERO_VIOLATIONS",
+    "checker_real_tree_second": "PASS_ZERO_VIOLATIONS",
+    "checker_output_determinism": "PASS_IDENTICAL",
+    "import_linter_positive": "PASS_EXIT_0",
+    "import_linter_negative": "PASS_EXPECTED_EXIT_1_REAL_TOOL",
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "mypy_strict": "PASS",
+    "typescript_noemit": "PASS",
+    "doctor": "PASS_81_OF_81",
+    "contract_registry": "PASS",
+    "phase_a": "PASS",
+    "phase_b": "PASS",
+    "phase_c": "PASS",
+    "phase_d": "PASS",
+    "phase_e": "PASS",
+    "phase_f": "PASS",
+    "phase_g": "PASS",
+    "final_readiness_check": "PASS",
+    "final_readiness_update": "NOT_EXECUTED_NOT_REQUIRED_NO_PROJECTION_CHANGE",
+    "git_diff_check": "PASS",
+    "authorized_paths_changed": 4,
+    "out_of_scope_content_diff_count": 0,
+    "re_review": "NOT_EXECUTED"
+  },
   "validation_corrections": [
     {
       "gate": "Phase B",
@@ -238,8 +475,9 @@
   ],
   "hashes": {
     "algorithm": "SHA-256",
-    "tools/architecture/check_dependencies.py": "0ad34af8b4e12b3b8de0f21c35a463e3505a7338b9ccb0e9ca0f73eda7064a5c",
-    "tools/architecture/tests/test_check_dependencies.py": "0d1e4dd679a3cfa606773dd48753070f330ab1675558cd8ba3a61218b56535df",
+    "tools/architecture/check_dependencies.py": "010eb29506d5eff21b34f990456ea57fc4ff499647a040e056f54a50ca5b3ca7",
+    "tools/architecture/tests/test_check_dependencies.py": "b46a9b03cd665a870db6728f198b57fe9bcc19b3b6cf417f43729739f9ba8dfb",
+    "08-delivery/test-plans/FOUND-0002.md": "77a635df46c1201bc8f21292cb75805e9efee351216920c6ac68fd60ee7f09b5",
     ".github/workflows/architecture-boundaries.yml": "b1e73375d9ec3642bf23ee7cf7973caec2c8d253f35b4353c44cd15484879088",
     "pyproject.toml": "e34594ee94c1722ac4d03f425f7f5a5a148aafec34d9fb34210fdfdf119cb427",
     "uv.lock": "3263ee014f0da199eeddc43bab86d98aad9e356c3ce75d05523d58940fea5d3b",
@@ -274,21 +512,69 @@
   },
   "reviews": {
     "implementation_author_validation": "PASS",
-    "codex_focused_review": "NOT_EXECUTED",
+    "codex_focused_review": "COMPLETED_WITH_FIVE_HIGH_AND_FOUR_MEDIUM_FINDINGS",
+    "codex_re_review": "NOT_EXECUTED",
     "human_independent_review": "NOT_EXECUTED",
     "owner_scope_decision": "APPROVED",
     "codex_review_is_human_independent_review": false,
     "waiver_is_pass": false
   },
   "ci": {
-    "architecture_boundaries": "NOT_EXECUTED_UNTIL_DRAFT_PR",
-    "repository_governance": "NOT_EXECUTED_ON_CANDIDATE",
+    "architecture_boundaries": "PASS_ON_FIRST_REVIEWED_HEAD_CORRECTED_HEAD_PENDING_PUSH",
+    "repository_governance": "PASS_ON_FIRST_REVIEWED_HEAD_CORRECTED_HEAD_PENDING_PUSH",
     "workflow_file": ".github/workflows/architecture-boundaries.yml"
   },
   "findings": {
     "blocker": [],
-    "high": [],
-    "medium": [],
+    "high": [
+      {
+        "id": "F-001",
+        "original_severity": "HIGH",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "F-002",
+        "original_severity": "HIGH",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "F-003",
+        "original_severity": "HIGH",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "F-004",
+        "original_severity": "HIGH",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "F-005",
+        "original_severity": "HIGH",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      }
+    ],
+    "medium": [
+      {
+        "id": "F-006",
+        "subject": "Recursive Tarjan implementation",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      },
+      {
+        "id": "F-007",
+        "subject": "git ls-files fallback",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      },
+      {
+        "id": "F-008",
+        "subject": "Untracked-file detection in workflow",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      },
+      {
+        "id": "F-009",
+        "subject": "TEST_ONLY taxonomy",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      }
+    ],
     "low": []
   },
   "risks": [
@@ -304,8 +590,8 @@
     },
     {
       "severity": "GATE",
-      "risk": "Draft PR CI and focused review are not yet executed.",
-      "control": "Do not merge until required checks complete with BLOCKER=0 and HIGH=0."
+      "risk": "Corrected draft PR CI and the single re-review are not yet executed.",
+      "control": "Push normally, await required checks, and do not merge until the re-review confirms BLOCKER=0 and HIGH=0."
     },
     {
       "severity": "LOW",
@@ -320,9 +606,9 @@
     "force_push": false
   },
   "evidence_cutoff": {
-    "timestamp": "2026-07-30T01:48:25.8177136Z",
+    "timestamp": "2026-07-30T03:10:59.8645295Z",
     "candidate_commit_exists": false,
-    "reason": "The final candidate SHA cannot be embedded in the commit that creates it without self-reference.",
-    "post_commit_authority": "Use the draft PR headRefOid and final handoff after commit and push."
+    "reason": "The correction commit SHA and corrected-head CI cannot be embedded in the commit that creates this evidence without self-reference.",
+    "post_commit_authority": "Use draft PR #39 headRefOid, check runs and the correction handoff after commit and normal push."
   }
 }

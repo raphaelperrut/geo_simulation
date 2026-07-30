@@ -76,6 +76,7 @@ class DependencyCheckerTests(unittest.TestCase):
         *,
         ownership_override: str | None = None,
         invalid_integration: bool = False,
+        integrations: list[tuple[str, str]] | None = None,
     ) -> None:
         """Project fixture manifests into the two canonical matrices."""
 
@@ -124,15 +125,33 @@ class DependencyCheckerTests(unittest.TestCase):
                 ["upstream", "downstream", "mode", "published_language", "ddd_relationship"]
             )
             names = sorted(self.contexts.values())
-            if len(names) >= 2:
-                writer.writerow([names[0], names[1], "event", "FixtureEvent.v1", "OHS/PL"])
+            selected_integrations = integrations
+            if selected_integrations is None and len(names) >= 2:
+                selected_integrations = [(names[0], names[1])]
+            for upstream, downstream in selected_integrations or []:
+                upstream_name = self.contexts.get(upstream, upstream)
+                downstream_name = self.contexts.get(downstream, downstream)
+                writer.writerow(
+                    [
+                        upstream_name,
+                        downstream_name,
+                        "event",
+                        "FixtureEvent.v1",
+                        "OHS/PL",
+                    ]
+                )
             if invalid_integration:
                 writer.writerow(["Unknown", "Unknown", "", "", ""])
 
-    def result(self, *, import_linter: bool = False) -> Any:
+    def result(
+        self,
+        *,
+        import_linter: bool = False,
+        integrations: list[tuple[str, str]] | None = None,
+    ) -> Any:
         """Run the checker after writing canonical matrices."""
 
-        self.write_matrices()
+        self.write_matrices(integrations=integrations)
         return self.checker.check_repository(
             self.root,
             execute_import_linter=import_linter,
@@ -311,7 +330,7 @@ class DependencyCheckerTests(unittest.TestCase):
         self.add_context("alpha")
         self.write(
             "contexts/alpha/application/use_case.ts",
-            'const module = import("../domain/model");\n',
+            "const target = getTarget();\nconst module = import(target);\n",
         )
         result = self.result()
         self.assertEqual(["TS002"], self.rules(result))
@@ -345,6 +364,386 @@ class DependencyCheckerTests(unittest.TestCase):
             sorted(diagnostic.render() for diagnostic in normal.diagnostics),
             [diagnostic.render() for diagnostic in normal.diagnostics],
         )
+
+    def test_unknown_or_missing_context_layers_fail_closed(self) -> None:
+        self.add_context("alpha")
+        for relative in (
+            "contexts/alpha/bootstrap.py",
+            "contexts/alpha/adapter/service.py",
+            "contexts/alpha/domains/model.py",
+        ):
+            self.write(relative, "VALUE = 1\n")
+        result = self.result()
+        diagnostics = [
+            diagnostic for diagnostic in result.diagnostics if diagnostic.rule == "LAY001"
+        ]
+        self.assertEqual(3, len(diagnostics))
+        self.assertEqual(
+            {
+                "contexts/alpha/adapter/service.py",
+                "contexts/alpha/bootstrap.py",
+                "contexts/alpha/domains/model.py",
+            },
+            {diagnostic.path for diagnostic in diagnostics},
+        )
+        self.assertTrue(
+            all(
+                "allowed_layers=domain,application,adapters" in item.message for item in diagnostics
+            )
+        )
+
+    def test_context_root_source_imports_are_not_a_bypass(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/beta/domain/model.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/bootstrap.py",
+            "import fastapi\nimport contexts.beta.domain.model\n",
+        )
+        result = self.result()
+        self.assertEqual(["DEP001", "LAY001"], self.rules(result))
+        self.assertEqual(
+            "contexts/alpha/bootstrap.py",
+            next(item for item in result.diagnostics if item.rule == "LAY001").path,
+        )
+
+    def test_context_init_package_glue_is_explicit_and_cannot_import(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/alpha/__init__.py")
+        self.write("contexts/beta/domain/model.py", "VALUE = 1\n")
+        empty_result = self.result()
+        self.assertEqual((), empty_result.diagnostics)
+        self.write(
+            "contexts/alpha/__init__.py",
+            "import contexts.beta.domain.model\n",
+        )
+        import_result = self.result()
+        self.assertEqual(["DEP001", "LAY002"], self.rules(import_result))
+        self.assertIn(
+            "package glue",
+            next(item for item in import_result.diagnostics if item.rule == "LAY002").message,
+        )
+
+    def test_production_cannot_import_context_tests(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/tests/helper.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/application/use_case.py",
+            "import contexts.alpha.tests.helper\n",
+        )
+        result = self.result()
+        self.assertEqual(["DEP004"], self.rules(result))
+        self.assertEqual("contexts.alpha.tests.helper", result.diagnostics[0].target)
+
+    def test_context_tests_may_import_production_and_are_not_counted(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/application/use_case.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/tests/test_use_case.py",
+            "import contexts.alpha.application.use_case\n",
+        )
+        result = self.result()
+        self.assertEqual((), result.diagnostics)
+        self.assertEqual(1, result.python_files)
+        self.assertEqual(1, result.tracked_files)
+
+    def test_test_only_cycles_are_excluded_from_production_graph(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/tests/a.py", "import contexts.alpha.tests.b\n")
+        self.write("contexts/alpha/tests/b.py", "import contexts.alpha.tests.a\n")
+        self.write("contexts/alpha/tests/a.ts", 'import "./b";\n')
+        self.write("contexts/alpha/tests/b.ts", 'import "./a";\n')
+        result = self.result()
+        self.assertNotIn("PY001", self.rules(result))
+        self.assertNotIn("TS001", self.rules(result))
+        self.assertEqual(0, result.python_files)
+        self.assertEqual(0, result.typescript_files)
+
+    def test_mixed_production_test_cycle_reports_forbidden_dependency(self) -> None:
+        self.add_context("alpha")
+        self.write(
+            "contexts/alpha/application/use_case.py",
+            "import contexts.alpha.tests.helper\n",
+        )
+        self.write(
+            "contexts/alpha/tests/helper.py",
+            "import contexts.alpha.application.use_case\n",
+        )
+        result = self.result()
+        self.assertIn("DEP004", self.rules(result))
+        self.assertNotIn("PY001", self.rules(result))
+
+    def test_test_layer_still_checks_unresolved_internal_targets(self) -> None:
+        self.add_context("alpha")
+        self.write(
+            "contexts/alpha/tests/test_missing.py",
+            "import contexts.alpha.application.missing\n",
+        )
+        result = self.result()
+        self.assertEqual(["RES001"], self.rules(result))
+
+    def test_typescript_production_cannot_import_context_tests(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/tests/helper.ts", "export const value = 1;\n")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            'import "../tests/helper";\n',
+        )
+        result = self.result()
+        self.assertEqual(["DEP004"], self.rules(result))
+
+    def test_cross_context_internal_targets_are_always_forbidden(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/beta/domain/model.py", "VALUE = 1\n")
+        self.write("contexts/beta/application/service.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/adapters/bridge.py",
+            "import contexts.beta.domain.model\n",
+        )
+        self.write(
+            "contexts/alpha/application/use_case.py",
+            "import contexts.beta.domain.model\n",
+        )
+        self.write(
+            "contexts/alpha/domain/policy.py",
+            "import contexts.beta.application.service\n",
+        )
+        result = self.result(integrations=[("beta", "alpha")])
+        diagnostics = [
+            diagnostic for diagnostic in result.diagnostics if diagnostic.rule == "DEP001"
+        ]
+        self.assertEqual(3, len(diagnostics))
+        self.assertEqual(
+            {"adapters", "application", "domain"},
+            {self.checker.source_location(item.path, {}).layer for item in diagnostics},
+        )
+
+    def test_authorized_cross_context_public_contract_is_allowed(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            'import "contexts/beta/contracts-public/public";\n',
+        )
+        self.write("contexts/beta/contracts-public/public.ts", "export const value = 1;\n")
+        result = self.result(integrations=[("beta", "alpha")])
+        self.assertNotIn("DEP001", self.rules(result))
+
+    def test_unauthorized_public_contract_defaults_fail_closed(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/beta/contracts-public/public.ts", "export const value = 1;\n")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            'import "contexts/beta/contracts-public/public";\n',
+        )
+        result = self.result(integrations=[])
+        self.assertEqual(["DEP001"], self.rules(result))
+
+    def test_python_import_resolution_preserves_ast_semantics(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/domain/__init__.py", "EXPORTED = 1\n")
+        self.write("contexts/alpha/domain/present.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/application/valid.py",
+            "\n".join(
+                (
+                    "import contexts.alpha.domain.present",
+                    "from contexts.alpha.domain import EXPORTED",
+                    "from contexts.alpha.domain import present",
+                )
+            )
+            + "\n",
+        )
+        self.write(
+            "contexts/alpha/application/invalid.py",
+            "\n".join(
+                (
+                    "import contexts.alpha.domain.missing",
+                    "from contexts.alpha.domain.missing import Symbol",
+                )
+            )
+            + "\n",
+        )
+        result = self.result()
+        unresolved = [
+            diagnostic for diagnostic in result.diagnostics if diagnostic.rule == "RES001"
+        ]
+        self.assertEqual(2, len(unresolved))
+        self.assertEqual(
+            {
+                "contexts.alpha.domain.missing",
+                "contexts.alpha.domain.missing.Symbol",
+            },
+            {diagnostic.target for diagnostic in unresolved},
+        )
+
+    def test_relative_python_import_resolution_is_exact(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/domain/present.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/domain/valid.py",
+            "from .present import VALUE\n",
+        )
+        self.write(
+            "contexts/alpha/domain/invalid.py",
+            "from .missing import VALUE\n",
+        )
+        result = self.result()
+        self.assertEqual(["RES001"], self.rules(result))
+        self.assertEqual(
+            "contexts.alpha.domain.missing.VALUE",
+            result.diagnostics[0].target,
+        )
+
+    def test_typescript_ast_supports_static_forms_and_tsx(self) -> None:
+        self.add_context("alpha")
+        for name in ("one", "two", "types", "side"):
+            self.write(f"contexts/alpha/domain/{name}.ts", "export const value = 1;\n")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            "\n".join(
+                (
+                    "import {",
+                    "  value as one,",
+                    '} from "../domain/one"',
+                    "export {",
+                    "  value as two,",
+                    '} from "../domain/two";',
+                    'import type { value as Value } from "../domain/types";',
+                    'import "../domain/side"',
+                )
+            )
+            + "\n",
+        )
+        self.write(
+            "contexts/alpha/application/view.tsx",
+            'import { value } from "../domain/one";\n'
+            "export const View = () => <div>{value}</div>;\n",
+        )
+        result = self.result()
+        self.assertEqual((), result.diagnostics)
+
+    def test_typescript_ast_ignores_strings_comments_and_templates(self) -> None:
+        self.add_context("alpha")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            "\n".join(
+                (
+                    'const documentation = "call import( at runtime";',
+                    '// import "../domain/missing";',
+                    '/* export * from "../domain/missing"; */',
+                    "const template = `import('../domain/missing')`;",
+                )
+            )
+            + "\n",
+        )
+        result = self.result()
+        self.assertEqual((), result.diagnostics)
+
+    def test_typescript_dynamic_literal_is_analyzed(self) -> None:
+        self.add_context("alpha")
+        self.write("contexts/alpha/domain/model.ts", "export const value = 1;\n")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            'const module = import("../domain/model");\n',
+        )
+        result = self.result()
+        self.assertEqual((), result.diagnostics)
+
+    def test_typescript_syntax_error_fails_closed(self) -> None:
+        self.add_context("alpha")
+        self.write(
+            "contexts/alpha/application/use_case.ts",
+            'import { value from "../domain/model";\n',
+        )
+        result = self.result()
+        self.assertIn("TS003", self.rules(result))
+        diagnostic = next(item for item in result.diagnostics if item.rule == "TS003")
+        self.assertEqual("contexts/alpha/application/use_case.ts", diagnostic.path)
+
+    def test_typescript_parser_runtime_unavailable_fails_closed(self) -> None:
+        self.add_context("alpha")
+        path = self.write("contexts/alpha/application/use_case.ts", "export const x = 1;\n")
+        imports, diagnostics = self.checker.typescript_imports(
+            [path],
+            self.root,
+            node_executable="node-found-0002-does-not-exist",
+        )
+        self.assertEqual({}, imports)
+        self.assertEqual(["TS000"], [diagnostic.rule for diagnostic in diagnostics])
+        self.assertIn("unavailable", diagnostics[0].message)
+
+    def test_typescript_diagnostics_are_deterministic(self) -> None:
+        self.add_context("alpha")
+        first = self.write(
+            "contexts/alpha/application/a.ts",
+            'import "../domain/missing-a";\n',
+        )
+        second = self.write(
+            "contexts/alpha/application/b.ts",
+            'import "../domain/missing-b";\n',
+        )
+        normal_imports, normal_diagnostics = self.checker.typescript_imports(
+            [first, second],
+            self.root,
+        )
+        reverse_imports, reverse_diagnostics = self.checker.typescript_imports(
+            [second, first],
+            self.root,
+        )
+        self.assertEqual(normal_imports, reverse_imports)
+        self.assertEqual(normal_diagnostics, reverse_diagnostics)
+
+    def materialize_importable_context(self, slug: str) -> None:
+        """Create real importable canonical layers for Import Linter integration."""
+
+        self.write(f"contexts/{slug}/__init__.py")
+        for layer in ("domain", "application", "adapters", "contracts_public"):
+            self.write(f"contexts/{slug}/{layer}/__init__.py")
+
+    def test_real_import_linter_allows_authorized_published_contract(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/__init__.py")
+        self.materialize_importable_context("alpha")
+        self.materialize_importable_context("beta")
+        self.write("contexts/beta/contracts_public/public.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/application/use_case.py",
+            "import contexts.beta.contracts_public.public\n",
+        )
+        self.write_matrices(integrations=[("beta", "alpha")])
+        contexts, allowed, diagnostics = self.checker.load_contexts(self.root)
+        self.assertEqual([], diagnostics)
+        result = self.checker.run_import_linter(self.root, contexts, allowed)
+        self.assertTrue(result.executed)
+        self.assertEqual(0, result.exit_code, result.output)
+
+    def test_real_import_linter_rejects_adapter_cross_context_internal(self) -> None:
+        self.add_context("alpha")
+        self.add_context("beta")
+        self.write("contexts/__init__.py")
+        self.materialize_importable_context("alpha")
+        self.materialize_importable_context("beta")
+        self.write("contexts/beta/domain/model.py", "VALUE = 1\n")
+        self.write(
+            "contexts/alpha/adapters/bridge.py",
+            "import contexts.beta.domain.model\n",
+        )
+        self.write_matrices(integrations=[("beta", "alpha")])
+        contexts, allowed, diagnostics = self.checker.load_contexts(self.root)
+        self.assertEqual([], diagnostics)
+        result = self.checker.run_import_linter(self.root, contexts, allowed)
+        self.assertTrue(result.executed)
+        self.assertEqual(1, result.exit_code)
+        self.assertIn(
+            "No unauthorized cross-context imports from contexts.alpha",
+            result.output,
+        )
+        self.assertIn("BROKEN", result.output)
 
     def test_real_import_linter_integration_without_cache(self) -> None:
         self.add_context("alpha")

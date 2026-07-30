@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0002
 
 - **Issue:** Configurar regras automáticas de dependência
-- **Status de execução:** `PASS_AUTHOR_VALIDATION` — 19/19 testes focados e gates incrementais locais passaram; review separado permanece pendente
+- **Status de execução:** `PASS_CORRECTION_AUTHOR_VALIDATION` — 41/41 testes focados passaram na rodada única de correção; re-review separado permanece pendente
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -23,6 +23,9 @@
 - negativos: direções internas proibidas, cross-context no core, framework no core, ciclos Python/TypeScript diretos e indiretos, import interno não resolvido, frontend acessando internals, manifest/matriz inconsistentes e sintaxe TypeScript relevante não analisável;
 - propriedades: diagnóstico determinístico, ordenação estável e integração real do `import-linter==2.13` sobre packages temporários importáveis;
 - árvore real: reporta explicitamente zero packages Python importáveis quando esse for o estado factual, sem declarar boundary real exercitada.
+- regressões do primeiro review: camada canônica exata e package glue fail-closed (`F-001`), exclusão de `tests` dos grafos e contagens de produção (`F-002`), boundary cross-context orientado pelo alvo e contratos Import Linter para todas as origens de produção (`F-003`), resolução Python exata conforme `ast.Import`/`ast.ImportFrom` (`F-004`) e parsing TypeScript/TSX pela Compiler API pinada (`F-005`);
+- TypeScript/TSX: imports e exports estáticos multiline, `import type`, side-effect import, import dinâmico literal, rejeição determinística de import dinâmico não literal e ausência de falsos positivos em comentários, strings e template strings;
+- probes dirigidos: nove execuções independentes em diretórios temporários cobrem os cinco findings, inclusive Import Linter real positivo e negativo sem mocks.
 
 ## Critérios canônicos e oráculos
 
@@ -39,10 +42,11 @@
 
 | Gate | Resultado |
 |---|---|
-| unitários do checker + integração real Import Linter | `PASS` — 19/19 |
+| unitários do checker + integração real Import Linter | `PASS` — 41/41 (19 originais preservados, 22 regressões de correção) |
 | checker na árvore real | `PASS` — 1 Python, 0 TypeScript, 0 packages Python de contexto importáveis, 0 violações |
-| Ruff check / format-check | `PASS` — 3 arquivos Python afetados |
-| mypy strict | `PASS` — 3 arquivos Python afetados |
+| probes dirigidos F-001 a F-005 | `PASS` — 9/9 |
+| Ruff check / format-check | `PASS` — 2 arquivos Python alterados na correção |
+| mypy strict | `PASS` — 2 arquivos Python alterados na correção |
 | TypeScript `--noEmit` | `PASS` |
 | doctor | `PASS` — 81/81 |
 | Phase F administrativo | `PASS` — 382 dependências, 61 colisões, 0 erros |
