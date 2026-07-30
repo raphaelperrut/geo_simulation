@@ -1,0 +1,88 @@
+name: architecture-boundaries
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: architecture-boundaries-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: .python-version
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          version: 0.11.29
+          enable-cache: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - name: Install locked dependencies
+        run: corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup
+
+      - name: Run dependency checker unit tests
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python python -m unittest discover
+          -s tools/architecture/tests -p "test_*.py" -v
+
+      - name: Check real dependency boundaries
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python python tools/architecture/check_dependencies.py
+          --root .
+
+      - name: Ruff check
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python ruff check tools/architecture/check_dependencies.py
+          tools/architecture/tests/test_check_dependencies.py
+          tools/toolchain/doctor.py
+
+      - name: Ruff format check
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python ruff format --check
+          tools/architecture/check_dependencies.py
+          tools/architecture/tests/test_check_dependencies.py
+          tools/toolchain/doctor.py
+
+      - name: Mypy
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python mypy --strict
+          tools/architecture/check_dependencies.py
+          tools/architecture/tests/test_check_dependencies.py
+          tools/toolchain/doctor.py
+
+      - name: TypeScript noEmit
+        run: corepack pnpm@11.15.0 run typecheck
+
+      - name: Doctor
+        run: >
+          uv run --no-sync --python 3.12.10 --no-python-downloads
+          --no-managed-python python tools/toolchain/doctor.py
+
+      - name: Ensure validation does not mutate tracked content
+        run: git diff --exit-code

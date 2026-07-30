@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `PASS_AUTHOR_VALIDATION` — candidato implementado e validado; review separado e CI do draft PR permanecem pendentes
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -17,6 +17,15 @@ Adicionar checks de ciclos, imports proibidos e boundaries no CI.
 
 FOUND-0001
 
+## Decisão de implementação autorizada
+
+- **D-01:** `APPROVED` pelo Owner.
+- **Toolchain:** `import-linter==2.13` no grupo de desenvolvimento existente, `uv.lock` regenerado pelo writer canônico e pin/lock validados pelo doctor.
+- **Checker comum:** `/tools/architecture/check_dependencies.py` para execução local e CI, derivado dos manifests e matrizes canônicas, sem registry paralelo.
+- **Linguagens:** Import Linter efetivo para packages Python importáveis e análise estática determinística dos imports TypeScript suportados.
+- **CI:** workflow dedicado `architecture-boundaries`, com instalação locked e sem lógica arquitetural duplicada no YAML.
+- **Limites:** nenhum package vazio, `__init__.py` artificial, schema de banco, migration, regra de negócio, harness da FOUND-0010 ou `make test` da FOUND-0009.
+
 ## Referências obrigatórias
 
 - **ADRs:** ADR-012
@@ -24,21 +33,21 @@ FOUND-0001
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
 - [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -67,8 +76,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ## Critérios específicos da revalidação
 
-- [ ] usar import-linter, Ruff, análise TypeScript e testes de arquitetura;
-- [ ] bloquear imports proibidos e acesso cross-context;
+- [x] usar import-linter, Ruff, análise TypeScript e testes de arquitetura;
+- [x] bloquear imports proibidos e acesso cross-context;
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -77,12 +86,12 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0002@A0.1` | `IMPLEMENTATION_OWNER` | Adicionar checks de ciclos, imports proibidos e boundaries no CI. | YES | `NOT_STARTED` |
+| `FOUND-0002@A0.1` | `IMPLEMENTATION_OWNER` | Adicionar checks de ciclos, imports proibidos e boundaries no CI. | YES | `PASS_AUTHOR_VALIDATION` |
 
 ### Dependências
 
 - **Dependências normativas da Fase B:** `FOUND-0001`.
-- **Dependências de execução derivadas na Fase F:** nenhuma adicional.
+- **Dependências de execução derivadas na Fase F:** `FOUND-0008`.
 - **Gate(s) de sprint:** `A0.1<-ENTRY`.
 - **Regra:** dependência derivada organiza execução técnica; não amplia requisito funcional nem substitui a autoridade da Fase B.
 
@@ -126,7 +135,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `PASS_AUTHOR_VALIDATION`; review separado e CI do draft PR permanecem pendentes.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

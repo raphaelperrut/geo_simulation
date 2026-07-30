@@ -55,7 +55,7 @@ NODE_PINS: Final = {
     "typescript-eslint": "8.64.0",
 }
 PYTHON_GROUP_PINS: Final = {
-    "dev": {"mypy": "2.3.0", "ruff": "0.15.22"},
+    "dev": {"import-linter": "2.13", "mypy": "2.3.0", "ruff": "0.15.22"},
     "audit": {"jsonschema": "4.26.0", "pyyaml": "6.0.3"},
 }
 WORKSPACE_PACKAGES: Final = ["apps/*", "contexts/*", "platform/*"]

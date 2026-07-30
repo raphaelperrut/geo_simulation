@@ -1,0 +1,328 @@
+{
+  "schema_version": "2.0",
+  "issue_id": "FOUND-0002",
+  "github_issue": 9,
+  "occurrence_id": "FOUND-0002@A0.1",
+  "sprint": "A0.1",
+  "status": "PASS_AUTHOR_VALIDATION_AWAITING_REVIEW",
+  "generated_at": "2026-07-30T01:48:25.8177136Z",
+  "last_updated_at": "2026-07-30T01:55:29.7202590Z",
+  "repository": {
+    "name": "raphaelperrut/geo_simulation",
+    "base_branch": "main",
+    "branch": "foundation/FOUND-0002-dependency-rules",
+    "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0002",
+    "base_sha": "2f5f6e7396ded84ad34612eed025b36570bff7f0",
+    "origin_main_sha_at_preflight": "2f5f6e7396ded84ad34612eed025b36570bff7f0",
+    "commit_sha": null,
+    "commit_sha_status": "NOT_CREATED_AT_EVIDENCE_CUTOFF",
+    "pull_request": null,
+    "merge": null
+  },
+  "owner_decisions": [
+    {
+      "id": "D-01",
+      "status": "APPROVED",
+      "decision": "Integrate import-linter==2.13 reproducibly through pyproject.toml, the canonical uv.lock writer, doctor, checker tests, CI, matrices and projections."
+    },
+    {
+      "id": "D-01-SCOPE-EXPANSION",
+      "status": "APPROVED",
+      "decision": "Authorize MODIFY_EXISTING on 10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv only for the FOUND-0002 derived dependency projection."
+    }
+  ],
+  "dependencies": {
+    "normative": [
+      "FOUND-0001"
+    ],
+    "derived": [
+      "FOUND-0008"
+    ],
+    "found_0001": "SATISFIED_ISSUE_8_CLOSED",
+    "found_0008": "SATISFIED_ISSUE_15_CLOSED",
+    "projection_consistency": "PASS"
+  },
+  "administrative_blocker_resolution": {
+    "original_blocker": "Phase F required the issue-level derived dependency projection, but its matrix path was not in the exclusive file plan.",
+    "missing_path": "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "owner_authorization": "IMPLEMENTATION_RESUME_AUTHORIZED",
+    "exact_change": "Only the FOUND-0002 row phase_f_derived_dependencies field changed from empty to FOUND-0008.",
+    "phase_f_before": {
+      "status": "FAIL",
+      "exit_code": 1,
+      "principal_error": "FOUND-0002 occurrence derived dependency projection differed from issue projection."
+    },
+    "phase_f_after": {
+      "status": "PASS",
+      "exit_code": 0,
+      "dependency_edges": 382,
+      "derived_dependency_edges": 306,
+      "file_collision_paths": 61,
+      "errors": 0
+    },
+    "additional_paths_required": [],
+    "partial_work_discarded": false,
+    "same_session_reused": true,
+    "same_branch_reused": true,
+    "same_worktree_reused": true
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "uv": "0.11.29",
+    "pnpm": "11.15.0",
+    "import_linter": "2.13",
+    "grimp": "3.15"
+  },
+  "toolchain": {
+    "pin_location": "pyproject.toml#dependency-groups.dev",
+    "pin": "import-linter==2.13",
+    "lock": "uv.lock",
+    "lock_writer": "uv lock --python 3.12.10 --no-python-downloads --no-managed-python",
+    "unrelated_direct_versions_changed": false,
+    "doctor_pin_and_lock_validation": "PASS",
+    "doctor_checks": {
+      "passed": 81,
+      "total": 81
+    }
+  },
+  "checker": {
+    "entrypoint": "tools/architecture/check_dependencies.py",
+    "product_roots": [
+      "apps",
+      "contexts",
+      "platform"
+    ],
+    "canonical_sources": [
+      "contexts/*/context.json",
+      "03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv",
+      "03-architecture/ddd/CONTEXT_INTEGRATION_MATRIX.csv",
+      "03-architecture/adrs/ADR-012-direcao-de-dependencias-e-arquitetura-hexagonal.md",
+      "03-architecture/adrs/ADR-041-context-first-domain-driven-design.md",
+      "03-architecture/ddd/CONTEXT_DEPENDENCY_RULES.md"
+    ],
+    "parallel_registry_created": false,
+    "tracked_sources_on_real_tree": 1,
+    "python_files_on_real_tree": 1,
+    "typescript_files_on_real_tree": 0,
+    "real_importable_python_context_packages": 0,
+    "real_tree_import_linter_executed": false,
+    "real_tree_boundary_claim": "NOT_EXERCISED_NO_IMPORTABLE_PACKAGES",
+    "real_tree_exit_code": 0,
+    "real_tree_violations": 0,
+    "diagnostic_order": "rule,path,line,target"
+  },
+  "import_linter_integration": {
+    "version": "2.13",
+    "configuration": "Deterministically generated in a temporary directory from real canonical context packages and removed after execution.",
+    "cache": "DISABLED_WITH_NO_CACHE",
+    "tool_error_becomes_success": false,
+    "artificial_packages_created_in_repository": false,
+    "temporary_test_context_packages": 2,
+    "temporary_test_execution": "PASS",
+    "temporary_test_exit_code": 0,
+    "mocked": false
+  },
+  "tests": {
+    "focused_unit_suite": {
+      "command": ".venv/Scripts/python.exe -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+      "exit_code": 0,
+      "passed": 19,
+      "failed": 0,
+      "errors": 0
+    },
+    "covered_positive_cases": [
+      "same-context import",
+      "adapter to application",
+      "application to domain",
+      "frontend composition through contracts-public",
+      "empty tree with explicit zero-package summary",
+      "real Import Linter execution without cache"
+    ],
+    "covered_negative_cases": [
+      "domain to adapter",
+      "application to adapter",
+      "cross-context core import",
+      "framework import in core",
+      "direct and indirect Python cycles",
+      "direct and indirect TypeScript cycles",
+      "unresolved internal Python and TypeScript imports",
+      "frontend access to context internals",
+      "worker import of internal API route",
+      "missing or inconsistent manifest",
+      "ownership and integration matrix inconsistencies",
+      "unsupported relevant TypeScript syntax",
+      "deterministic diagnostics under reversed discovery"
+    ]
+  },
+  "commands": [
+    {
+      "id": "phase-f-administrative",
+      "command": "python 10-audit/validate_phase_f.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "checker-real",
+      "command": ".venv/Scripts/python.exe tools/architecture/check_dependencies.py --root .",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "ruff-check",
+      "command": ".venv/Scripts/python.exe -m ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "ruff-format-check",
+      "command": ".venv/Scripts/python.exe -m ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "mypy",
+      "command": ".venv/Scripts/python.exe -m mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "typescript-noemit",
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "doctor",
+      "command": ".venv/Scripts/python.exe tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "result": "PASS_81_OF_81"
+    }
+  ],
+  "final_validation": {
+    "status": "PASS",
+    "completed_at": "2026-07-30T01:55:29.7202590Z",
+    "focused_tests": "PASS_19_OF_19",
+    "checker_real_tree": "PASS_ZERO_VIOLATIONS",
+    "ruff_check": "PASS",
+    "ruff_format_check": "PASS",
+    "mypy_strict": "PASS",
+    "typescript_noemit": "PASS",
+    "doctor": "PASS_81_OF_81",
+    "uv_lock_offline": "PASS_22_PACKAGES",
+    "contract_registry": "PASS",
+    "phase_a": "PASS",
+    "phase_b": "PASS",
+    "phase_c": "PASS",
+    "phase_d": "PASS",
+    "phase_e": "PASS",
+    "phase_f": "PASS",
+    "phase_g": "PASS",
+    "final_readiness_update": "PASS",
+    "final_readiness_check": "PASS",
+    "git_diff_check": "PASS",
+    "out_of_scope_content_diff_count": 0
+  },
+  "validation_corrections": [
+    {
+      "gate": "Phase B",
+      "initial_result": "FAIL",
+      "cause": "A derived dependency explanatory bullet was placed inside the normative Dependencies section and was parsed as a Phase B edge.",
+      "correction": "Removed only that duplicate explanatory bullet; the canonical Phase F projections remain FOUND-0002 -> FOUND-0008.",
+      "final_result": "PASS",
+      "paths_changed": [
+        "08-delivery/issues/FOUND-0002.md"
+      ]
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "tools/architecture/check_dependencies.py": "0ad34af8b4e12b3b8de0f21c35a463e3505a7338b9ccb0e9ca0f73eda7064a5c",
+    "tools/architecture/tests/test_check_dependencies.py": "0d1e4dd679a3cfa606773dd48753070f330ab1675558cd8ba3a61218b56535df",
+    ".github/workflows/architecture-boundaries.yml": "b1e73375d9ec3642bf23ee7cf7973caec2c8d253f35b4353c44cd15484879088",
+    "pyproject.toml": "e34594ee94c1722ac4d03f425f7f5a5a148aafec34d9fb34210fdfdf119cb427",
+    "uv.lock": "3263ee014f0da199eeddc43bab86d98aad9e356c3ce75d05523d58940fea5d3b",
+    "tools/toolchain/doctor.py": "b7dde1e71a52664596a0e758a26cd87c15979114926e88de57c9ecd24d1e37be",
+    "review_json": "NOT_EMBEDDED_TO_AVOID_SELF_REFERENCE"
+  },
+  "criteria": {
+    "AC-FOUND-0002-GATE-01": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Diff is restricted to the Owner-authorized dependency-boundary scope."
+    },
+    "AC-FOUND-0002-GATE-02": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "No product data, authorization, tenancy, provenance, or mutability behavior changed."
+    },
+    "AC-FOUND-0002-GATE-03": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Checker, negative fixtures, real-tree run and Phase F dependency/collision validation pass."
+    },
+    "AC-FOUND-0002-GATE-04": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Focused tests, Ruff, format-check, mypy, TypeScript noEmit and doctor pass."
+    },
+    "AC-FOUND-0002-GATE-05": {
+      "status": "NOT_EXECUTED",
+      "evidence": "Separate Codex review and any applicable human-independent review remain pending; waiver is not PASS."
+    },
+    "AC-FOUND-0002-GATE-06": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "This aggregate bundle records lineage, commands, results, hashes, risks and rollback."
+    }
+  },
+  "reviews": {
+    "implementation_author_validation": "PASS",
+    "codex_focused_review": "NOT_EXECUTED",
+    "human_independent_review": "NOT_EXECUTED",
+    "owner_scope_decision": "APPROVED",
+    "codex_review_is_human_independent_review": false,
+    "waiver_is_pass": false
+  },
+  "ci": {
+    "architecture_boundaries": "NOT_EXECUTED_UNTIL_DRAFT_PR",
+    "repository_governance": "NOT_EXECUTED_ON_CANDIDATE",
+    "workflow_file": ".github/workflows/architecture-boundaries.yml"
+  },
+  "findings": {
+    "blocker": [],
+    "high": [],
+    "medium": [],
+    "low": []
+  },
+  "risks": [
+    {
+      "severity": "LOW",
+      "risk": "No importable Python context package exists in the current product tree.",
+      "control": "Explicit zero-package report plus real Import Linter integration test over two temporary importable contexts."
+    },
+    {
+      "severity": "LOW",
+      "risk": "TypeScript aliases are not materialized in the current repository.",
+      "control": "Checker supports current relative and product-root imports and fails closed on relevant unsupported syntax; aliases remain a future follow-up."
+    },
+    {
+      "severity": "GATE",
+      "risk": "Draft PR CI and focused review are not yet executed.",
+      "control": "Do not merge until required checks complete with BLOCKER=0 and HIGH=0."
+    },
+    {
+      "severity": "LOW",
+      "risk": "Phase A-E writers materialize CRLF in the Windows worktree although their clean-filtered hashes equal the index.",
+      "control": "No content diff exists for those out-of-scope projections; only authorized paths may be staged, and CI reruns writers on Linux."
+    }
+  ],
+  "rollback": {
+    "before_merge": "Discard only the isolated FOUND-0002 branch/worktree changes after explicit Owner direction.",
+    "after_merge": "Create a dedicated rollback branch and git revert the FOUND-0002 commits; regenerate Phase F and final-readiness projections and rerun gates.",
+    "history_rewrite": false,
+    "force_push": false
+  },
+  "evidence_cutoff": {
+    "timestamp": "2026-07-30T01:48:25.8177136Z",
+    "candidate_commit_exists": false,
+    "reason": "The final candidate SHA cannot be embedded in the commit that creates it without self-reference.",
+    "post_commit_authority": "Use the draft PR headRefOid and final handoff after commit and push."
+  }
+}
