@@ -1,4 +1,4 @@
-.PHONY: help setup doctor lint format format-check typecheck
+.PHONY: help setup doctor lint format format-check typecheck modularity
 
 PNPM := corepack pnpm@11.15.0
 
@@ -10,6 +10,7 @@ help:
 	@echo "  format        Format explicit Python and TypeScript targets."
 	@echo "  format-check  Check formatting without modifying files."
 	@echo "  typecheck     Run mypy strict and TypeScript noEmit."
+	@echo "  modularity    Run the canonical full modularity scan."
 
 setup:
 	corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup
@@ -28,3 +29,6 @@ format-check:
 
 typecheck:
 	$(PNPM) run typecheck
+
+modularity:
+	$(PNPM) run modularity

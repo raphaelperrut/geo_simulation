@@ -1,0 +1,80 @@
+schema_version: 1
+
+roots:
+  blocking:
+    - apps
+    - contexts
+    - platform
+    - infra
+    - migrations
+  tooling:
+    - tools
+
+extensions:
+  python:
+    - .py
+    - .pyi
+  typescript:
+    - .ts
+    - .tsx
+  javascript:
+    - .js
+    - .jsx
+    - .mjs
+    - .cjs
+  sql:
+    - .sql
+
+file_line_limit: 400
+function_line_limit: 50
+complexity_limit: 10
+
+test_policy:
+  path_markers:
+    - tests
+  file_size_severity: WARNING
+
+tooling_policy:
+  base_refs:
+    - origin/main
+    - main
+  legacy_rule_id: LEGACY_TOOLING_DEBT
+
+generic_name_denylist:
+  - utils
+  - helpers
+  - common
+  - misc
+  - general
+
+generic_name_warning_list:
+  - shared
+  - base
+  - core
+  - service
+  - services
+  - manager
+  - managers
+  - types
+  - constants
+  - models
+  - index
+  - support
+
+duplication:
+  version: 5.0.14
+  min_lines: 5
+  min_tokens: 50
+  threshold_percent: 0
+  exact_excludes: []
+
+generated_paths: []
+classified_names: []
+exceptions: []
+
+diagnostic_order:
+  - severity
+  - rule_id
+  - path
+  - start_line
+  - symbol
