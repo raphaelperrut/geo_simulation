@@ -12,16 +12,18 @@
     "platform/*"
   ],
   "scripts": {
-    "prelint": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
-    "lint": "eslint --max-warnings 0 tools/toolchain/fixtures/valid.ts",
-    "preformat": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "prelint": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py",
+    "lint": "eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"",
+    "preformat": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --line-length 999 --config format.skip-magic-trailing-comma=true --config lint.isort.split-on-trailing-comma=false tools/architecture/check_modularity.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --line-length 180 tools/architecture/tests/test_check_modularity.py",
     "format": "prettier --write tools/toolchain/fixtures/valid.ts",
-    "preformat-check": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+    "preformat-check": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check --line-length 999 --config format.skip-magic-trailing-comma=true --config lint.isort.split-on-trailing-comma=false tools/architecture/check_modularity.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check --line-length 180 tools/architecture/tests/test_check_modularity.py",
     "format-check": "prettier --check tools/toolchain/fixtures/valid.ts",
     "pretypecheck": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
     "typecheck": "tsc --project tsconfig.base.json --noEmit",
     "predoctor": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\"",
     "doctor": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
+    "premodularity": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\"",
+    "modularity": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_modularity.py",
     "presetup": "uv sync --locked --group dev --group audit --python 3.12.10 --no-python-downloads --no-managed-python",
     "setup": "corepack pnpm@11.15.0 install --frozen-lockfile"
   },
@@ -29,6 +31,7 @@
     "@eslint/js": "10.0.1",
     "eslint": "10.7.0",
     "globals": "17.7.0",
+    "jscpd": "5.0.14",
     "prettier": "3.9.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.64.0"
