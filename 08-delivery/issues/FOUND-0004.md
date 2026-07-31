@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `READY_FOR_REVIEW`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -70,6 +70,48 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - [ ] aplicar alvo <400 linhas por arquivo, <50 por função e complexidade ciclomática ≤10;
 - [ ] detectar duplicação e dead code;
 
+## Decisões de implementação autorizadas
+
+| ID | Decisão materializada |
+|---|---|
+| D-01 | linhas físicas; UTF-8; LF/CRLF normalizados; 399 passa e 400 falha |
+| D-02 | full scan de roots principais; testes têm file-size warning; tooling legado intocado é auditado |
+| D-03 | migrations manuais entram; generated somente por path/proveniência exatos |
+| D-04 | Ruff C901 e ESLint complexity classic, máximo 10 |
+| D-05 | denylist bloqueante e warning-list contextual; composition root/barrel exatos |
+| D-06 | responsabilidade única permanece review semântico; somente sinais confiáveis são automatizados |
+| D-07 | jscpd exato, 5 linhas, 50 tokens e threshold 0% |
+| D-08 | dead code no alcance Ruff/typescript-eslint/tsc; Vulture/Knip deferidos |
+| D-09 | exceções exatas, completas, expirantes/removíveis e fail-closed |
+| D-10 | full scan é canônico; diff mode não o substitui |
+| D-11 | nenhuma baseline infinita; dívida histórica de `/tools` gera `LEGACY_TOOLING_DEBT` |
+| D-12 | errors bloqueiam; warnings não alteram exit code sem errors |
+| D-13 | target `modularity`, scripts Node e entrypoint único |
+| D-14 | doctor não executa full scan; nenhum refactor do doctor |
+| D-15 | workflows sem mudança; CI remoto `DEFERRED_TO_GEO-0004` |
+| D-16 | fonte humana existente, YAML machine-readable e `check_modularity.py` |
+
+## Superfícies e contratos
+
+API, banco, frontend, Geo e IA são `N/A`: a ocorrência altera somente
+governança/tooling transversal de `PLATFORM`, que não é Bounded Context. A
+issue canônica declara nenhum contrato específico aplicável; não há schema,
+migration de dados, endpoint ou código de produto.
+
+## Review single-owner
+
+O fluxo usa `CODEX_REVIEW` técnico focado e controles compensatórios do gate
+A0.1. `HUMAN_INDEPENDENT_REVIEW` permanece
+`WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, nunca `PASS`. O waiver expira em
+`A0_1_EXIT` e não autoriza piloto ou produção.
+
+## CI e rollback
+
+CI remoto permanece `DEFERRED_TO_GEO-0004`; `.github/workflows/*` não faz
+parte do diff. Antes do merge, rollback atua somente na branch da issue.
+Depois do merge, rollback usa branch dedicada e PR com `git revert`, preserva
+evidência histórica e reexecuta os gates aplicáveis.
+
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
 
@@ -77,19 +119,22 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0004@A0.1` | `IMPLEMENTATION_OWNER` | Bloquear arquivos gigantes, módulos genéricos e responsabilidades múltiplas. | YES | `NOT_STARTED` |
+| `FOUND-0004@A0.1` | `IMPLEMENTATION_OWNER` | Bloquear arquivos gigantes, módulos genéricos e responsabilidades múltiplas. | YES | `READY_FOR_REVIEW` |
 
 ### Dependências
 
 - **Dependências normativas da Fase B:** `FOUND-0001`.
-- **Dependências de execução derivadas na Fase F:** nenhuma adicional.
+- **Dependências de execução derivadas na Fase F:** `FOUND-0008`, somente
+  `PHASE_F_DERIVED_EXECUTION` para serialização e reutilização da toolchain;
+  não é dependência normativa nem nativa do GitHub.
 - **Gate(s) de sprint:** `A0.1<-ENTRY`.
 - **Regra:** dependência derivada organiza execução técnica; não amplia requisito funcional nem substitui a autoridade da Fase B.
 
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0004.md`](../file-plans/FOUND-0004.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** implementação materializada nos paths autorizados; projeções
+  geradas exclusivamente pelos validators canônicos.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -106,7 +151,8 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0004.md`](../test-plans/FOUND-0004.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** author validation concluída; review Codex focado ainda não
+  iniciado e review humano independente permanece waiver explícito.
 
 ### Artefatos
 
@@ -126,7 +172,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `READY_FOR_REVIEW`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

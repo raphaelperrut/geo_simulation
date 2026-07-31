@@ -18,4 +18,30 @@ export default tseslint.config(
       },
     },
   },
+  {
+    files: [
+      "{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}",
+    ],
+    rules: {
+      complexity: ["error", { max: 10, variant: "classic" }],
+      "max-lines-per-function": [
+        "error",
+        {
+          max: 49,
+          skipBlankLines: false,
+          skipComments: false,
+          IIFEs: true,
+        },
+      ],
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          args: "all",
+          caughtErrors: "all",
+          vars: "all",
+        },
+      ],
+    },
+  },
 );

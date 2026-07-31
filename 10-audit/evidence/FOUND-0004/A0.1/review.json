@@ -1,0 +1,296 @@
+{
+  "schema_version": "2.0",
+  "issue_id": "FOUND-0004",
+  "github_issue": 11,
+  "occurrence_id": "FOUND-0004@A0.1",
+  "sprint": "A0.1",
+  "status": "AUTHOR_VALIDATION_PASS_AWAITING_CODEX_REVIEW",
+  "generated_at": "2026-07-31T01:26:02.4831053Z",
+  "last_updated_at": "2026-07-31T01:28:44.7300468Z",
+  "repository": {
+    "name": "raphaelperrut/geo_simulation",
+    "base_branch": "main",
+    "branch": "foundation/FOUND-0004-module-conventions",
+    "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0004",
+    "base_sha": "7eb5b99350b4fd80858350aed5dd7424d68d24b9",
+    "origin_main_sha_at_preflight": "7eb5b99350b4fd80858350aed5dd7424d68d24b9",
+    "candidate_commit_sha": null,
+    "candidate_commit_status": "NOT_CREATED_AT_EVIDENCE_CUTOFF",
+    "pull_request": null,
+    "merge": null
+  },
+  "authority": {
+    "session_mode": "IMPLEMENTATION",
+    "owner_authorization": "FOUND-0004_RESUME_AUTHORIZED",
+    "single_writer": true,
+    "formal_review_rounds_consumed": 0,
+    "formal_review_round_limit": 2,
+    "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "waiver_expires": "A0_1_EXIT",
+    "codex_review_is_human_independent_review": false,
+    "waiver_is_pass": false,
+    "ci_remote": "DEFERRED_TO_GEO-0004"
+  },
+  "dependencies": {
+    "normative": [
+      "FOUND-0001"
+    ],
+    "derived_execution": [
+      {
+        "from": "FOUND-0004",
+        "to": "FOUND-0008",
+        "relation_type": "PHASE_F_DERIVED_EXECUTION",
+        "semantics": [
+          "DERIVED_EXECUTION",
+          "SERIALIZATION_ONLY",
+          "PHASE_F_PROJECTION"
+        ],
+        "not_semantics": [
+          "NORMATIVE_DEPENDENCY",
+          "ISSUE_SCOPE_DEPENDENCY",
+          "GITHUB_BLOCKED_BY",
+          "GITHUB_BLOCKING",
+          "NEW_PREREQUISITE"
+        ]
+      }
+    ],
+    "github_native_readback": {
+      "blocked_by_issue_numbers": [
+        8
+      ],
+      "blocked_by_issue_ids": [
+        "FOUND-0001"
+      ],
+      "blocking_issue_numbers": [],
+      "contains_found_0008_issue_15": false,
+      "drift": false,
+      "method": "GET /repos/raphaelperrut/geo_simulation/issues/11/dependencies/blocked_by and /blocking"
+    },
+    "found_0001": "SATISFIED_ISSUE_8_CLOSED",
+    "found_0008": "SATISFIED_ISSUE_15_CLOSED",
+    "phase_f_projection_consistency": "PASS"
+  },
+  "implementation": {
+    "summary": "Machine-readable modularity policy, deterministic checker, focused characterization tests, canonical command integration and Phase F serialization projections.",
+    "product_surfaces": {
+      "api": "N/A",
+      "database": "N/A",
+      "frontend": "N/A",
+      "geospatial": "N/A",
+      "ai_ml": "N/A"
+    },
+    "thresholds": {
+      "file_lines": {
+        "pass_max": 399,
+        "fail_min": 400
+      },
+      "function_lines": {
+        "pass_max": 49,
+        "fail_min": 50
+      },
+      "complexity": {
+        "pass_max": 10,
+        "fail_min": 11
+      },
+      "duplication": {
+        "jscpd": "5.0.14",
+        "min_lines": 5,
+        "min_tokens": 50,
+        "threshold_percent": 0
+      }
+    },
+    "governed_roots": [
+      "apps",
+      "contexts",
+      "platform",
+      "infra",
+      "migrations",
+      "tools"
+    ],
+    "checker_lines": 398,
+    "test_file_lines": 289,
+    "workflow_changes": 0,
+    "unexpected_paths": 0
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "uv": "0.11.29",
+    "pnpm": "11.15.0",
+    "ruff": "0.15.22",
+    "eslint": "10.7.0",
+    "typescript": "6.0.3",
+    "jscpd": "5.0.14"
+  },
+  "commands": [
+    {
+      "id": "focused-tests",
+      "command": ".venv/Scripts/python.exe -m unittest tools.architecture.tests.test_check_modularity",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "18 tests passed"
+    },
+    {
+      "id": "boundaries",
+      "command": ".venv/Scripts/python.exe tools/architecture/check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS_WITH_LIMITATION",
+      "detail": "violations=0; import_linter_packages=0 because no real importable context package exists"
+    },
+    {
+      "id": "modularity",
+      "command": "corepack pnpm@11.15.0 run modularity",
+      "exit_code": 0,
+      "result": "PASS_WITH_WARNINGS",
+      "detail": "errors=0; files=8; warnings=24"
+    },
+    {
+      "id": "lint",
+      "command": "corepack pnpm@11.15.0 run lint",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "format-check",
+      "command": "corepack pnpm@11.15.0 run format-check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "typecheck",
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "doctor",
+      "command": "corepack pnpm@11.15.0 run doctor",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "81/81 checks passed"
+    },
+    {
+      "id": "phase-f",
+      "command": ".venv/Scripts/python.exe 10-audit/validate_phase_f.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "383 dependency edges; 307 derived edges; 64/64 collisions resolved; errors=0"
+    },
+    {
+      "id": "final-readiness",
+      "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "A-G PASS; 1488 repository files; 220 JSON; 41 CSV; 2413 links; errors=0"
+    },
+    {
+      "id": "final-readiness-check",
+      "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "preliminary_corrections": {
+    "formal_review_round": false,
+    "lint_first_attempt": {
+      "exit_code": 1,
+      "cause": "E501 on exact compact checker/test targets and SIM117 test contexts",
+      "resolution": "Exact Ruff E501 treatment for the two physical-line-policy artifacts, combined context managers, and compatible formatter configuration.",
+      "final_result": "PASS"
+    }
+  },
+  "modularity_diagnostics": {
+    "errors": 0,
+    "warnings": 24,
+    "legacy_tooling_debt_warnings": 22,
+    "new_or_modified_warnings": [
+      {
+        "rule_id": "MODULE_DEPOT_REVIEW",
+        "path": "tools/architecture/check_modularity.py",
+        "severity": "WARNING",
+        "disposition": "FOCUSED_REVIEW"
+      },
+      {
+        "rule_id": "RESPONSIBILITY_REVIEW",
+        "path": "tools/architecture/tests/test_check_modularity.py",
+        "severity": "WARNING",
+        "disposition": "FOCUSED_REVIEW"
+      }
+    ]
+  },
+  "criteria": {
+    "AC-FOUND-0004-GATE-01": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Diff is limited to the Owner-authorized foundational modularity scope."
+    },
+    "AC-FOUND-0004-GATE-02": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "No product, API, database, tenant, authorization, geospatial or AI behavior changed."
+    },
+    "AC-FOUND-0004-GATE-03": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Focused characterization, boundaries, full modularity scan and Phase F dependency/collision validation pass."
+    },
+    "AC-FOUND-0004-GATE-04": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "Focused tests, modularity, lint, format-check, typecheck, doctor, Phase F and Final Readiness pass."
+    },
+    "AC-FOUND-0004-GATE-05": {
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "evidence": "Human-independent review is waived; Codex focused review is pending and is not represented as human review."
+    },
+    "AC-FOUND-0004-GATE-06": {
+      "status": "PASS_AUTHOR_VALIDATION",
+      "evidence": "This aggregate bundle records scope, lineage, commands, results, limitations, hashes, review state and rollback."
+    }
+  },
+  "artifact_hashes_sha256": {
+    "06-quality/MODULARITY_THRESHOLDS.yaml": "A1816BD1DF08DB26D5CB33043F55B125FD75BC53A51377336F2518CA7BC4FD45",
+    "tools/architecture/check_modularity.py": "7B9C7F19EDA922F2E804CB4489C2159BA1FFE18B66A4D7F50FB5B94EEB965533",
+    "tools/architecture/tests/test_check_modularity.py": "9CF1CC49848E5FA6EE1E327B353D76217C8B1A6692B82B0828B5CDFFCD6DBF6B",
+    "package.json": "28CB13E656778EB0DD0BCAE34404A696B630AE31F9B4BBE7B03DA6F3C06AC00D",
+    "pnpm-lock.yaml": "289A69DF385168140277210235253C49DFEC3F646DB0173C139B0A92F2A3E642"
+  },
+  "reviews": {
+    "implementation_author_validation": "PASS",
+    "codex_focused_review": "NOT_STARTED",
+    "codex_re_review": "NOT_EXECUTED",
+    "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "formal_review_rounds_consumed": 0,
+    "blocker": "NOT_ASSESSED_BY_FORMAL_REVIEW",
+    "high": "NOT_ASSESSED_BY_FORMAL_REVIEW",
+    "medium": "NOT_ASSESSED_BY_FORMAL_REVIEW",
+    "low": "NOT_ASSESSED_BY_FORMAL_REVIEW"
+  },
+  "risks_and_limitations": [
+    {
+      "risk": "Remote CI wiring is outside this issue.",
+      "control": "Local gates are factual; CI remains DEFERRED_TO_GEO-0004."
+    },
+    {
+      "risk": "No real importable context package exists in the baseline.",
+      "control": "Boundary checker reports the limitation; focused negative/positive tests exercise the modularity policy."
+    },
+    {
+      "risk": "Tooling legacy debt remains visible.",
+      "control": "Untouched tooling emits warnings without becoming a permanent baseline; new or modified tooling remains blocking."
+    }
+  ],
+  "rollback": {
+    "before_merge": "Revert only commits on foundation/FOUND-0004-module-conventions or abandon the isolated worktree.",
+    "after_merge": "Create a dedicated rollback branch and reviewed PR using git revert of the merge/squash SHA; regenerate Phase F and Final Readiness and preserve this evidence."
+  },
+  "evidence_cutoff": {
+    "timestamp": "2026-07-31T01:26:02.4831053Z",
+    "candidate_commit_exists": false,
+    "reason": "The candidate commit SHA cannot be embedded in the commit that creates this evidence without self-reference.",
+    "post_commit_authority": "Use the stabilized branch HEAD, PR headRefOid, checks and final handoff as post-cutoff identity."
+  }
+}
