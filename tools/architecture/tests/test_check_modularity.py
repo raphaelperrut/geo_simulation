@@ -142,6 +142,10 @@ class PolicyTests(unittest.TestCase):
             {"path": "src/index.ts", "classification": "public_barrel", "owner": "PLATFORM"},
         ]
         self.assertNotIn("GENERIC_NAME_DENYLIST", {item.rule_id for item in modularity.local_checks(denied, self.fixture.root, self.fixture.policy(), {"src/utils.py"})})
+        for invalid in ({"path": "src/utils.py", "classification": None, "owner": "PLATFORM"}, {"path": "src/utils.py", "classification": "composition_root", "owner": True}):
+            self.fixture.config["classified_names"] = [invalid]
+            with self.subTest(invalid=invalid), self.assertRaises(modularity.PolicyError):
+                self.fixture.policy()
 
     def test_valid_exception_suppresses_only_exact_observation(self) -> None:
         self.fixture.config["exceptions"] = [
@@ -174,7 +178,8 @@ class PolicyTests(unittest.TestCase):
             "approver": "Owner",
             "expires": "2020-01-01",
         }
-        for mutation in (template, {**template, "path": "src/*.py", "expires": "2099-01-01"}):
+        invalid_empty = {**template, "justification": "", "expires": "", "removal": True}
+        for mutation in (template, {**template, "path": "src/*.py", "expires": "2099-01-01"}, invalid_empty, {**template, "expires": 123}):
             self.fixture.config["exceptions"] = [mutation]
             with self.subTest(mutation=mutation), self.assertRaises(modularity.PolicyError):
                 self.fixture.policy()
@@ -230,6 +235,15 @@ class ToolCharacterizationTests(unittest.TestCase):
             message = f"Function has a complexity of {complexity}. Maximum allowed is 10."
             item = modularity.normalized_tool("src/module.ts", "typescript", "FUNCTION_COMPLEXITY", message, 1, 1)
             self.assertEqual(item.observed > item.limit, fails)
+        completed = subprocess.run(
+            ["node", str(modularity.REPO / "node_modules/eslint/bin/eslint.js"), "--stdin", "--stdin-filename", "tools/review_sample.ts"],
+            cwd=modularity.REPO,
+            input="export function registered(value: string) { return value; }\n",
+            text=True,
+            check=False,
+            capture_output=True,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr or completed.stdout)
 
     def test_python_dead_code_scope_and_framework_registration(self) -> None:
         unused = self.fixture.source("src/unused.py", "import os\n\ndef f():\n    value = 1\n    return 2\n")
@@ -264,12 +278,10 @@ class ToolCharacterizationTests(unittest.TestCase):
         self.assertFalse(modularity.duplicate_checks(self.fixture.root, self.policy))
 
     def test_tool_version_mismatch_and_diagnostic_order(self) -> None:
-        completed = subprocess.CompletedProcess(["node"], 0, "cpd 0.0.0\n", "")
-        with (
-            patch.object(modularity, "execute", return_value=completed),
-            self.assertRaises(modularity.PolicyError),
-        ):
-            modularity.duplicate_checks(self.fixture.root, self.policy)
+        for reported in ("0.0.0", "15.0.14", "5.0.140"):
+            completed = subprocess.CompletedProcess(["node"], 0, f"{reported}\n", "")
+            with self.subTest(reported=reported), patch.object(modularity, "execute", return_value=completed), self.assertRaises(modularity.PolicyError):
+                modularity.duplicate_checks(self.fixture.root, self.policy)
         first = modularity.diagnostic("b.py", "python", "B", 1, 0, "b")
         second = modularity.diagnostic("a.py", "python", "A", 1, 0, "a")
         self.assertEqual([item.rule_id for item in modularity.ordered([first, second])], ["A", "B"])

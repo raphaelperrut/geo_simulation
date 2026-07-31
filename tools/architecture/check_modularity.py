@@ -120,20 +120,21 @@ def validate_records(config: Config) -> None:
         raise PolicyError("classified_names and exceptions must be lists")
     for index, raw in enumerate(config["classified_names"]):
         item = table(raw, f"classified_names[{index}]")
-        if set(item) != {"path", "classification", "owner"} or not item["owner"]:
+        if set(item) != {"path", "classification", "owner"} or not all(isinstance(item[key], str) and str(item[key]).strip() for key in ("classification", "owner")):
             raise PolicyError(f"classified_names[{index}] is invalid")
         exact(item["path"], f"classified_names[{index}].path")
     required = {"path", "rule_id", "observed", "limit", "justification", "owner", "follow_up", "risk", "approver"}
     for index, raw in enumerate(config["exceptions"]):
         item = table(raw, f"exceptions[{index}]")
-        if not required <= set(item) or set(item) - (required | {"expires", "removal"}):
+        textual, bounded = ("rule_id", "justification", "owner", "follow_up", "risk", "approver"), (item.get("observed"), item.get("limit"))
+        if not required <= set(item) or set(item) - (required | {"expires", "removal"}) or not all(isinstance(item[key], str) and str(item[key]).strip() for key in textual) or not all(isinstance(value, (int, str)) and not isinstance(value, bool) and (not isinstance(value, str) or value.strip()) for value in bounded) or any(key in item and (not isinstance(item[key], str) or not str(item[key]).strip()) for key in ("expires", "removal")):
             raise PolicyError(f"exceptions[{index}] has missing or unknown keys")
         exact(item["path"], f"exceptions[{index}].path")
-        if not item.get("expires") and not item.get("removal"):
+        if not any(isinstance(item.get(key), str) and str(item[key]).strip() for key in ("expires", "removal")):
             raise PolicyError(f"exceptions[{index}] needs expires or removal")
         if item.get("expires"):
             try:
-                expiry = date.fromisoformat(str(item["expires"]))
+                expiry = date.fromisoformat(item["expires"])  # type: ignore[arg-type]
             except ValueError as exc:
                 raise PolicyError(f"exceptions[{index}].expires is invalid") from exc
             if expiry < date.today():
@@ -322,7 +323,7 @@ def duplicate_checks(root: Path, config: Config) -> list[Diagnostic]:
     policy, roots = table(config["duplication"], "duplication"), table(config["roots"], "roots")
     runner = ["node", str(REPO / "node_modules/jscpd/run-jscpd.js")]
     version = execute([*runner, "--version"])
-    if version.returncode or str(policy["version"]) not in version.stdout:
+    if version.returncode or version.stdout.strip() != f"cpd {policy['version']}":
         raise PolicyError(f"jscpd version mismatch: {version.stdout.strip()}")
     targets = [str(root / item) for group in ("blocking", "tooling") for item in words(roots[group], group, empty=group == "tooling") if (root / item).is_dir()]
     with tempfile.TemporaryDirectory(prefix="found-0004-jscpd-") as temporary:

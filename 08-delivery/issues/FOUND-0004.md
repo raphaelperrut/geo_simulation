@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `READY_FOR_REVIEW`
+- **Status de implementação:** `CORRECTIONS_READY_FOR_RE_REVIEW`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -117,9 +117,13 @@ evidência histórica e reexecuta os gates aplicáveis.
 
 ### Sprint e ocorrências
 
-| Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
+| Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status da projeção Phase F |
 |---|---|---|---:|---|
-| `FOUND-0004@A0.1` | `IMPLEMENTATION_OWNER` | Bloquear arquivos gigantes, módulos genéricos e responsabilidades múltiplas. | YES | `READY_FOR_REVIEW` |
+| `FOUND-0004@A0.1` | `IMPLEMENTATION_OWNER` | Bloquear arquivos gigantes, módulos genéricos e responsabilidades múltiplas. | YES | `NOT_STARTED` |
+
+`NOT_STARTED` acima é a projeção documental imutável exigida pelo validator da
+Phase F; não é o ledger operacional. O estado operacional desta ficha está no
+cabeçalho e na evidência agregada.
 
 ### Dependências
 
@@ -172,7 +176,7 @@ evidência histórica e reexecuta os gates aplicáveis.
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `READY_FOR_REVIEW`.
+- **Estado operacional:** `CORRECTIONS_READY_FOR_RE_REVIEW`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

@@ -2,7 +2,7 @@
 
 - **Issue:** Definir convenções de módulos e limite de tamanho
 - **Ocorrência:** `FOUND-0004@A0.1`
-- **Status de execução:** `PASS_AUTHOR_VALIDATION_AWAITING_CODEX_REVIEW`
+- **Status de execução:** `PASS_AUTHOR_VALIDATION_AWAITING_CODEX_RE_REVIEW`
 - **Fonte canônica:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Evidência agregada:** `/10-audit/evidence/FOUND-0004/A0.1/review.json`
 - **Regra:** não criar novos `criterion_id`; requisitos específicos são
@@ -32,6 +32,17 @@
 | `AC-FOUND-0004-GATE-04` | checks aplicáveis passam | teste focado, modularity, lint, format-check, typecheck, doctor e validadores afetados retornam zero | `review.json#/criteria/AC-FOUND-0004-GATE-04` | `PASS_AUTHOR_VALIDATION` |
 | `AC-FOUND-0004-GATE-05` | revisão independente concluída | `HUMAN_INDEPENDENT_REVIEW` permanece waiver, nunca PASS; CODEX_REVIEW focado sem BLOCKER/HIGH e controles compensatórios | `review.json#/criteria/AC-FOUND-0004-GATE-05` | `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` |
 | `AC-FOUND-0004-GATE-06` | evidências anexadas ao handoff | JSON válido com comandos, exit codes, hashes, findings, rollback e status single-owner | `review.json#/criteria/AC-FOUND-0004-GATE-06` | `PASS_AUTHOR_VALIDATION` |
+
+### Semântica da projeção Phase F
+
+`PHASE_F_CRITERIA_TEST_MATRIX.csv` é uma projeção de planejamento: o validator
+canônico exige literalmente `execution_status=NOT_EXECUTED` e preserva
+`implementation_status=NOT_STARTED` nas matrizes de ocorrência/issue. Esses
+campos não são ledger operacional. Os resultados factuais ficam somente neste
+plano e no bundle agregado apontado por `planned_evidence`; os seis paths foram
+reconciliados para `review.json#/criteria/<criterion_id>`. Assim,
+`PASS_AUTHOR_VALIDATION` não é projetado como execução Phase F e o waiver de
+GATE-05 continua sem ser convertido em PASS.
 
 ## Sub-oráculos de GATE-03
 

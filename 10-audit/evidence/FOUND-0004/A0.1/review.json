@@ -4,9 +4,9 @@
   "github_issue": 11,
   "occurrence_id": "FOUND-0004@A0.1",
   "sprint": "A0.1",
-  "status": "AUTHOR_VALIDATION_PASS_AWAITING_CODEX_REVIEW",
+  "status": "HIGH_CORRECTIONS_APPLIED_AWAITING_CODEX_RE_REVIEW",
   "generated_at": "2026-07-31T01:26:02.4831053Z",
-  "last_updated_at": "2026-07-31T01:28:44.7300468Z",
+  "last_updated_at": "2026-07-31T01:50:14.4601687Z",
   "repository": {
     "name": "raphaelperrut/geo_simulation",
     "base_branch": "main",
@@ -14,8 +14,10 @@
     "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0004",
     "base_sha": "7eb5b99350b4fd80858350aed5dd7424d68d24b9",
     "origin_main_sha_at_preflight": "7eb5b99350b4fd80858350aed5dd7424d68d24b9",
-    "candidate_commit_sha": null,
-    "candidate_commit_status": "NOT_CREATED_AT_EVIDENCE_CUTOFF",
+    "candidate_commit_sha": "134a191333e8692365cc3474cc303534b0d93afb",
+    "candidate_commit_status": "FIRST_REVIEWED_HEAD",
+    "correction_commit_sha": null,
+    "correction_commit_status": "NOT_CREATED_AT_CORRECTION_EVIDENCE_CUTOFF",
     "pull_request": null,
     "merge": null
   },
@@ -23,7 +25,7 @@
     "session_mode": "IMPLEMENTATION",
     "owner_authorization": "FOUND-0004_RESUME_AUTHORIZED",
     "single_writer": true,
-    "formal_review_rounds_consumed": 0,
+    "formal_review_rounds_consumed": 1,
     "formal_review_round_limit": 2,
     "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
     "waiver_expires": "A0_1_EXIT",
@@ -68,7 +70,13 @@
     },
     "found_0001": "SATISFIED_ISSUE_8_CLOSED",
     "found_0008": "SATISFIED_ISSUE_15_CLOSED",
-    "phase_f_projection_consistency": "PASS"
+    "phase_f_projection_consistency": {
+      "dependency_projection": "PASS",
+      "file_and_collision_projection": "PASS",
+      "planned_evidence_projection": "PASS_AGGREGATE_POINTERS",
+      "runtime_status_projection": "STATIC_PLANNING_BASELINE",
+      "runtime_status_invariant": "validate_phase_f.py requires NOT_STARTED and NOT_EXECUTED; operational state is recorded only in the issue, test plan and evidence bundle"
+    }
   },
   "implementation": {
     "summary": "Machine-readable modularity policy, deterministic checker, focused characterization tests, canonical command integration and Phase F serialization projections.",
@@ -107,8 +115,8 @@
       "migrations",
       "tools"
     ],
-    "checker_lines": 398,
-    "test_file_lines": 289,
+    "checker_lines": 399,
+    "test_file_lines": 301,
     "workflow_changes": 0,
     "unexpected_paths": 0
   },
@@ -150,6 +158,13 @@
       "command": "corepack pnpm@11.15.0 run lint",
       "exit_code": 0,
       "result": "PASS"
+    },
+    {
+      "id": "eslint-governed-root-probes",
+      "command": "eslint --stdin --stdin-filename <root>/review_sample.ts for apps, contexts, platform, infra, migrations and tools",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "per-root exit codes: 0,0,0,0,0,0"
     },
     {
       "id": "format-check",
@@ -206,6 +221,48 @@
       "final_result": "PASS"
     }
   },
+  "review_round_1": {
+    "type": "CODEX_REVIEW_READ_ONLY",
+    "reviewed_head_sha": "134a191333e8692365cc3474cc303534b0d93afb",
+    "decision": "CHANGES_REQUESTED",
+    "counts": {
+      "blocker": 0,
+      "high": 4,
+      "medium": 2,
+      "low": 1
+    },
+    "high_corrections": [
+      {
+        "id": "R1-HIGH-01",
+        "subject": "ESLint parser services unavailable outside the fixture",
+        "resolution": "Use non-typechecked typescript-eslint strict rules for all governed roots, keep typecheck as the typed oracle, and add a real ESLint stdin characterization for tools/review_sample.ts.",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-02",
+        "subject": "Exception and classification records accepted empty or non-string authority fields",
+        "resolution": "Require non-empty string classification, owner, rule, justification, follow-up, risk, approver and objective expires/removal; reject boolean observations and limits.",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-03",
+        "subject": "jscpd exact pin used substring matching",
+        "resolution": "Require the complete version output to equal the exact canonical form cpd 5.0.14 and characterize substring-collision versions.",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-04",
+        "subject": "Phase F planned evidence paths and operational-state semantics diverged",
+        "resolution": "Point all six criteria to the aggregate evidence fragments and explicitly separate validator-enforced static planning statuses from the operational ledger.",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      }
+    ],
+    "intermediate_validation": {
+      "doctor_first_correction_attempt": "FAIL_80_OF_81_CONTENT_ESLINT_CONFIG",
+      "resolution": "Preserve strictTypeChecked and project only for the canonical fixture; use non-typechecked strict rules for all governed roots.",
+      "final_doctor": "PASS_81_OF_81"
+    }
+  },
   "modularity_diagnostics": {
     "errors": 0,
     "warnings": 24,
@@ -244,7 +301,7 @@
     },
     "AC-FOUND-0004-GATE-05": {
       "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
-      "evidence": "Human-independent review is waived; Codex focused review is pending and is not represented as human review."
+      "evidence": "Human-independent review is waived; Codex round 1 requested changes and the focused re-review is pending. Codex review is not represented as human review."
     },
     "AC-FOUND-0004-GATE-06": {
       "status": "PASS_AUTHOR_VALIDATION",
@@ -253,21 +310,62 @@
   },
   "artifact_hashes_sha256": {
     "06-quality/MODULARITY_THRESHOLDS.yaml": "A1816BD1DF08DB26D5CB33043F55B125FD75BC53A51377336F2518CA7BC4FD45",
-    "tools/architecture/check_modularity.py": "7B9C7F19EDA922F2E804CB4489C2159BA1FFE18B66A4D7F50FB5B94EEB965533",
-    "tools/architecture/tests/test_check_modularity.py": "9CF1CC49848E5FA6EE1E327B353D76217C8B1A6692B82B0828B5CDFFCD6DBF6B",
+    "tools/architecture/check_modularity.py": "245F602A851FA42E0D773A2925E16AC5E4D4986074F25BA27FBA553CF9B8DAC1",
+    "tools/architecture/tests/test_check_modularity.py": "AFE36D3524C3E6FF87CF46F1339BDE1F2B89BE44C0523E55486041A6EA516FC3",
+    "eslint.config.mjs": "112A5143F53794390A041B72777107175C25D5E8D4DFF6FAD6D20264D691E048",
     "package.json": "28CB13E656778EB0DD0BCAE34404A696B630AE31F9B4BBE7B03DA6F3C06AC00D",
     "pnpm-lock.yaml": "289A69DF385168140277210235253C49DFEC3F646DB0173C139B0A92F2A3E642"
   },
   "reviews": {
     "implementation_author_validation": "PASS",
-    "codex_focused_review": "NOT_STARTED",
-    "codex_re_review": "NOT_EXECUTED",
+    "codex_focused_review": "CHANGES_REQUESTED_0_BLOCKER_4_HIGH_2_MEDIUM_1_LOW",
+    "codex_re_review": "PENDING",
     "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
-    "formal_review_rounds_consumed": 0,
-    "blocker": "NOT_ASSESSED_BY_FORMAL_REVIEW",
-    "high": "NOT_ASSESSED_BY_FORMAL_REVIEW",
-    "medium": "NOT_ASSESSED_BY_FORMAL_REVIEW",
-    "low": "NOT_ASSESSED_BY_FORMAL_REVIEW"
+    "formal_review_rounds_consumed": 1,
+    "blocker": 0,
+    "high": 4,
+    "medium": 2,
+    "low": 1
+  },
+  "findings": {
+    "blocker": [],
+    "high": [
+      {
+        "id": "R1-HIGH-01",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-02",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-03",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      },
+      {
+        "id": "R1-HIGH-04",
+        "status": "REMEDIATED_AWAITING_RE_REVIEW"
+      }
+    ],
+    "medium": [
+      {
+        "id": "R1-MEDIUM-01",
+        "subject": "Roots are not restricted to repository-relative paths",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      },
+      {
+        "id": "R1-MEDIUM-02",
+        "subject": "Canonical checker emits MODULE_DEPOT_REVIEW",
+        "disposition": "FOLLOW_UP_MEDIUM_NON_BLOCKING"
+      }
+    ],
+    "low": [
+      {
+        "id": "R1-LOW-01",
+        "subject": "Command timestamps are aggregate rather than per-command",
+        "disposition": "FOLLOW_UP_LOW_NON_BLOCKING"
+      }
+    ]
   },
   "risks_and_limitations": [
     {
@@ -288,9 +386,11 @@
     "after_merge": "Create a dedicated rollback branch and reviewed PR using git revert of the merge/squash SHA; regenerate Phase F and Final Readiness and preserve this evidence."
   },
   "evidence_cutoff": {
-    "timestamp": "2026-07-31T01:26:02.4831053Z",
-    "candidate_commit_exists": false,
-    "reason": "The candidate commit SHA cannot be embedded in the commit that creates this evidence without self-reference.",
-    "post_commit_authority": "Use the stabilized branch HEAD, PR headRefOid, checks and final handoff as post-cutoff identity."
+    "timestamp": "2026-07-31T01:50:14.4601687Z",
+    "first_reviewed_commit_exists": true,
+    "first_reviewed_commit_sha": "134a191333e8692365cc3474cc303534b0d93afb",
+    "correction_commit_exists": false,
+    "reason": "The correction commit SHA cannot be embedded in the commit that creates the corrected evidence without self-reference.",
+    "post_commit_authority": "Use the stabilized corrected branch HEAD, PR headRefOid, checks and final handoff as post-cutoff identity."
   }
 }
