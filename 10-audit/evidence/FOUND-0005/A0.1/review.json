@@ -4,17 +4,17 @@
   "occurrence": "FOUND-0005@A0.1",
   "github_issue": 12,
   "milestone": "A0.1",
-  "status": "CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING",
+  "status": "FOUND_0005_ROUND_2_EVIDENCE_RECORDED_ADMIN_VERIFICATION_PENDING",
   "generated_at": "2026-08-01T20:49:01.6311948Z",
-  "last_updated_at": "2026-08-01T22:56:06.5628693Z",
+  "last_updated_at": "2026-08-01T23:19:36.2599280Z",
   "repository": {
     "name": "raphaelperrut/geo_simulation",
     "base_branch": "main",
     "base_sha": "54dfaed327466d0db162b29b960b84b163afb9c1",
     "origin_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
     "remote_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
-    "head_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
-    "head_sha_state": "ROUND_1_CORRECTION_COMMIT_BEFORE_EVIDENCE_ONLY_COMMIT",
+    "head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "head_sha_state": "ROUND_2_REVIEWED_HEAD_BEFORE_ADMINISTRATIVE_EVIDENCE_COMMIT",
     "branch": "foundation/FOUND-0005-domain-application-skeleton",
     "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0005",
     "pull_request": 42,
@@ -22,7 +22,7 @@
   },
   "authority": {
     "session_mode": "IMPLEMENTATION",
-    "session_scope": "FINDING_SCOPED_FOUND_0005_R1_001",
+    "session_scope": "ADMINISTRATIVE_EVIDENCE_ONLY_POST_ROUND_2",
     "collaboration_mode": "SINGLE_OWNER",
     "writer_mode": "SINGLE_WRITER",
     "dedicated_worktree": true,
@@ -33,6 +33,7 @@
       "OD-F5-B1": "APPROVED_EXACTLY_42_PATHS",
       "OD-F5-B2": "APPROVED_SINGLE_PHYSICAL_REVIEW_JSON_WITHOUT_UNSUPPORTED_FRAGMENTS"
     },
+    "owner_review": "PENDING",
     "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
     "codex_review_is_human_independent_review": false,
     "waiver_is_pass": false,
@@ -118,6 +119,17 @@
     "package_markers": 31,
     "nonempty_package_markers": 0
   },
+  "administrative_evidence_execution": {
+    "authorized_path": "/10-audit/evidence/FOUND-0005/A0.1/review.json",
+    "modified_paths": 1,
+    "created_paths": 0,
+    "deleted_paths": 0,
+    "extra_paths": 0,
+    "code_changed": 0,
+    "tests_changed": 0,
+    "package_markers_changed": 0,
+    "local_validation_status": "PASS_COMMIT_VERIFICATION_PENDING"
+  },
   "round_1_review": {
     "status": "CODEX_REVIEW_ROUND_1_COMPLETE",
     "reviewed_head_sha": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
@@ -139,10 +151,30 @@
       ]
     }
   },
+  "round_2_review": {
+    "review_round": 2,
+    "review_round_limit": 2,
+    "status": "COMPLETE",
+    "verdict": "FOUND_0005_REVIEW_ROUND_2_PASS",
+    "started_at": "2026-08-01T20:03:02.233-03:00",
+    "finished_at": "2026-08-01T20:07:13.723-03:00",
+    "duration": "00:04:11.490",
+    "previous_reviewed_head": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
+    "reviewed_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "scope": "FOUND-0005-R1-001_AND_CORRECTION_LINES_AND_DIRECTLY_AFFECTED_EVIDENCE",
+    "broad_review_rounds_exhausted": true,
+    "third_broad_review_allowed": false,
+    "material_regression": false,
+    "human_independent_review": false,
+    "owner_review": "PENDING"
+  },
   "correction": {
-    "status": "CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING",
+    "status": "CLOSED_VERIFIED_IN_CODEX_REVIEW_ROUND_2",
     "finding": "FOUND-0005-R1-001",
+    "original_severity": "HIGH",
+    "round_1_status": "OPEN",
     "correction_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+    "verified_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
     "modified_paths": [
       "/tools/scaffolding/generate_context_skeleton.py",
       "/tools/scaffolding/tests/test_generate_context_skeleton.py",
@@ -155,7 +187,19 @@
     "tests_before": 8,
     "tests_added": 2,
     "tests_after": 10,
-    "round_2": "PENDING"
+    "round_2": "VERIFIED_IN_CODEX_REVIEW_ROUND_2",
+    "verification": {
+      "newline_and_other_nonempty_content_rejected": true,
+      "non_regular_path_rejected": true,
+      "symlink_rejected_by_lstat_logic": true,
+      "preflight_before_write": true,
+      "exclusive_creation": true,
+      "final_validation": true,
+      "factual_marker_count": true,
+      "negative_probes": "PASS",
+      "generator_tests": "10_PASS",
+      "material_regression": false
+    }
   },
   "environment": {
     "operating_system": "Windows",
@@ -418,54 +462,103 @@
       "exit_code": 0,
       "result": "PASS",
       "detail": "Functional correction commit changed 3 authorized paths; evidence is the fourth authorized path; package markers modified=0; conditional projections modified=0; extras=0; product behavior=0."
+    },
+    {
+      "id": "post-round-2-administrative-preflight",
+      "command": "git fetch --prune origin; verify branch, local/tracking/ls-remote/PR heads, status, operations, worktrees, branches, PR #42, issue #12 and check runs",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "All heads matched reviewed head 27d9f11922fef7b2f53083fdb34d416905a5139b; worktree clean; no incomplete Git operation or concurrent writer; PR open/draft; issue open; 3 remote checks successful."
+    },
+    {
+      "id": "post-round-2-evidence-invariants",
+      "command": "parse review.json and compare schema, authorized paths, criteria, Round 1, historical commands and artifact hashes against reviewed head",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "schema=2.0; authorized_paths=42 preserved; criteria=6 preserved; Round 1 unchanged; 37 historical commands and artifact hashes preserved; finding closed; Owner review pending."
+    },
+    {
+      "id": "post-round-2-final-readiness-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS_BYTE_STABLE",
+      "detail": "final-readiness-validation.json SHA-256 remained 216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6."
+    },
+    {
+      "id": "post-round-2-audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed in 227.000 seconds."
+    },
+    {
+      "id": "post-round-2-administrative-scope",
+      "command": "git diff --check; git diff --name-status 27d9f11922fef7b2f53083fdb34d416905a5139b; inspect staged, unstaged and untracked",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "modified_paths=1; created_paths=0; deleted_paths=0; extra_paths=0; only review.json changed; code=0; tests=0; package markers=0."
     }
   ],
   "criteria": {
     "AC-FOUND-0005-GATE-01": {
-      "status": "PASS_AUTHOR_VALIDATION",
+      "status": "PASS",
       "evidence": "Exact reconciliation: authorized=42, actual=42, missing=0 and extras=0."
     },
     "AC-FOUND-0005-GATE-02": {
-      "status": "PASS_AUTHOR_VALIDATION",
+      "status": "PASS_OR_NA_FUNCTIONAL",
       "evidence": "All 31 markers are zero-byte files; no product, API, database, frontend, geospatial or AI behavior was introduced."
     },
     "AC-FOUND-0005-GATE-03": {
-      "status": "PASS_AUTHOR_VALIDATION",
+      "status": "PASS",
       "evidence": "41 dependency tests pass; real tree reports 10 Import Linter packages, execution=true and violations=0; changed-scope modularity errors=0."
     },
     "AC-FOUND-0005-GATE-04": {
-      "status": "PASS_AUTHOR_CORRECTION_VALIDATION_ROUND_2_PENDING",
-      "evidence": "FOUND-0005-R1-001 is corrected at 411c4fd: 10 generator tests and both negative probes pass; targeted Ruff/mypy, dependency gates, modularity, Phase F, Final Readiness and 57 audit tests pass. General format-check failure remains isolated to unchanged tools/toolchain/fixtures/valid.ts."
+      "status": "PASS_CODEX_REVIEW_ROUND_2",
+      "evidence": "FOUND-0005-R1-001 was corrected at 411c4fd and verified at reviewed head 27d9f119 in Codex Review Round 2. Ten generator tests and both negative probes pass; no material regression was found. The general format-check failure remains isolated to unchanged tools/toolchain/fixtures/valid.ts."
     },
     "AC-FOUND-0005-GATE-05": {
-      "status": "CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING",
-      "evidence": "Round 1 is complete; Round 2 has not occurred. No human-independent review occurred, and the single-owner waiver is not PASS."
+      "status": "CODEX_REVIEW_ROUND_2_COMPLETE_OWNER_REVIEW_PENDING",
+      "evidence": "Codex Review Round 2 is complete. OWNER_REVIEW_PENDING. HUMAN_INDEPENDENT_REVIEW_WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION; the waiver is not PASS, does not represent human-independent review and is not replaced by Codex review."
     },
     "AC-FOUND-0005-GATE-06": {
-      "status": "PASS_AUTHOR_VALIDATION",
-      "evidence": "This single physical bundle records scope, lineage, commands, exit codes, results, limitations, hashes, findings, review state and rollback without claiming closure."
+      "status": "EVIDENCE_UPDATED_ADMINISTRATIVE_VERIFICATION_PENDING",
+      "evidence": "This single physical bundle records Round 2, the closed finding, scope, lineage, commands, results, limitations and rollback. Its containing administrative commit must be verified externally without a self-referential SHA."
     }
   },
   "findings": {
+    "counts": {
+      "blocker": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
     "blocker": [],
-    "high": [
-      {
-        "id": "FOUND-0005-R1-001",
-        "severity": "HIGH",
-        "gate": "AC-FOUND-0005-GATE-04",
-        "status": "CORRECTED_AUTHOR_VALIDATED_REVIEW_ROUND_2_PENDING",
-        "reviewed_head_sha": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
-        "correction_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e"
-      }
-    ],
+    "high": [],
     "medium": [],
     "low": [],
+    "closed": [
+      {
+        "id": "FOUND-0005-R1-001",
+        "original_severity": "HIGH",
+        "gate": "AC-FOUND-0005-GATE-04",
+        "round_1_status": "OPEN",
+        "status": "CLOSED",
+        "verification": "VERIFIED_IN_CODEX_REVIEW_ROUND_2",
+        "previous_reviewed_head": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
+        "correction_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+        "verified_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+        "negative_probes": "PASS",
+        "generator_tests": "10_PASS",
+        "material_regression": false
+      }
+    ],
     "preexisting": [
       {
         "id": "PREEXISTING-FORMAT-01",
         "severity": "FOLLOW_UP",
+        "classification": "PREEXISTING / FOLLOW_UP / NON_BLOCKING",
         "path": "tools/toolchain/fixtures/valid.ts",
-        "status": "OPEN_OUTSIDE_FOUND_0005",
+        "status": "PREEXISTING_FOLLOW_UP_NON_BLOCKING",
         "evidence": "corepack pnpm@11.15.0 run format-check exits 1 on clean main; the path is unchanged and unauthorized for FOUND-0005."
       }
     ],
@@ -474,7 +567,7 @@
     ]
   },
   "limitations": [
-    "Round 2 review is pending in the existing read-only review session and is the second and last broad round.",
+    "At the prior evidence cutoff, Round 2 was pending; Round 2 is now complete and the administrative evidence commit remains to be verified.",
     "Human-independent review is unavailable in current single-owner mode and the waiver is not PASS.",
     "The dedicated worktree reuses the installed Python environment and node_modules from the clean primary worktree without modifying them.",
     "The general format-check is not green because of an isolated preexisting failure on an unchanged path; changed Python formatting is green.",
@@ -495,24 +588,45 @@
     "10-audit/final-readiness-validation.json": "216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6"
   },
   "review_policy": {
-    "next_session": "REVIEW_ONLY / READ_ONLY",
+    "next_session": "REVIEW_ONLY / READ_ONLY_ADMINISTRATIVE_EVIDENCE_COMMIT_VERIFICATION",
     "reuse_existing_review_session": true,
-    "scope": "FOUND-0005-R1-001_AND_CORRECTION_LINES_AND_DIRECTLY_AFFECTED_EVIDENCE",
+    "scope": "ADMINISTRATIVE_EVIDENCE_COMMIT_ONLY",
     "round_1": "CODEX_REVIEW_ROUND_1_COMPLETE",
-    "round_2": "PENDING_SECOND_AND_LAST_BROAD_ROUND",
+    "round_2": "FOUND_0005_REVIEW_ROUND_2_PASS",
     "maximum_broad_rounds": 2,
+    "broad_review_rounds_exhausted": true,
+    "third_broad_review_allowed": false,
     "maximum_minutes_per_broad_round": 90,
     "after_second_round": "RE_REVIEW_PRIOR_FINDINGS_AND_CORRECTION_LINES_ONLY",
     "merge_requires": "BLOCKER=0 AND HIGH=0"
+  },
+  "readiness": {
+    "code_correction_required": false,
+    "round_2_complete": true,
+    "third_broad_review_allowed": false,
+    "ready_for_owner_review_after_administrative_verification": true,
+    "pull_request": "OPEN_DRAFT",
+    "merged": false,
+    "issue": "OPEN",
+    "integration_authorized_in_this_stage": false,
+    "a0_exit_executed": false,
+    "product_promoted": false,
+    "pilot_promoted": false,
+    "production_promoted": false,
+    "next_steps": [
+      "ADMINISTRATIVE_EVIDENCE_COMMIT_VERIFICATION",
+      "OWNER_REVIEW_AND_INTEGRATION_DECISION"
+    ]
   },
   "rollback": {
     "before_merge": "Revert only the isolated FOUND-0005 commits or abandon the dedicated worktree without changing main.",
     "after_merge": "Create a dedicated rollback branch and reviewed PR using git revert of the squash/merge SHA; preserve evidence and rerun affected checks."
   },
   "evidence_cutoff": {
-    "timestamp": "2026-08-01T22:56:06.5628693Z",
+    "timestamp": "2026-08-01T23:19:36.2599280Z",
     "implementation_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+    "round_2_reviewed_head": "27d9f11922fef7b2f53083fdb34d416905a5139b",
     "evidence_commit_sha": null,
-    "reason": "The commit that versions this bundle cannot embed its own SHA without self-reference; use the branch HEAD and PR headRefOid as post-cutoff identity."
+    "reason": "The Round 2 reviewed head is 27d9f11922fef7b2f53083fdb34d416905a5139b. The administrative commit that versions this bundle cannot embed its own SHA without self-reference; identify it externally from the branch and PR head after push."
   }
 }
