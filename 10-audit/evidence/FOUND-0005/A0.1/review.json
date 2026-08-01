@@ -1,0 +1,663 @@
+{
+  "schema_version": "2.0",
+  "work_item": "FOUND-0005",
+  "occurrence": "FOUND-0005@A0.1",
+  "github_issue": 12,
+  "milestone": "A0.1",
+  "status": "OWNER_REVIEW_APPROVED_SQUASH_MERGE_AUTHORIZED",
+  "generated_at": "2026-08-01T20:49:01.6311948Z",
+  "last_updated_at": "2026-08-01T23:46:27.3670508Z",
+  "repository": {
+    "name": "raphaelperrut/geo_simulation",
+    "base_branch": "main",
+    "base_sha": "54dfaed327466d0db162b29b960b84b163afb9c1",
+    "origin_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
+    "remote_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
+    "head_sha": "ffb1db27150c4a530ea41b75c63e3cfb0b8e3264",
+    "head_sha_state": "POST_ROUND_2_EVIDENCE_VERIFIED_HEAD_BEFORE_OWNER_APPROVAL_COMMIT",
+    "branch": "foundation/FOUND-0005-domain-application-skeleton",
+    "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0005",
+    "pull_request": 42,
+    "merge": null
+  },
+  "authority": {
+    "session_mode": "IMPLEMENTATION",
+    "session_scope": "ADMINISTRATIVE_EVIDENCE_ONLY_POST_ROUND_2",
+    "collaboration_mode": "SINGLE_OWNER",
+    "writer_mode": "SINGLE_WRITER",
+    "dedicated_worktree": true,
+    "authorized_paths_only": true,
+    "fail_closed": true,
+    "closure_authority": true,
+    "owner_decisions": {
+      "OD-F5-B1": "APPROVED_EXACTLY_42_PATHS",
+      "OD-F5-B2": "APPROVED_SINGLE_PHYSICAL_REVIEW_JSON_WITHOUT_UNSUPPORTED_FRAGMENTS"
+    },
+    "owner_review": "APPROVED",
+    "owner_review_at": "2026-08-01T23:40:48.5605358Z",
+    "owner_integration_decision": "APPROVE_SQUASH_MERGE",
+    "owner_approval_scope": "FOUND_0005_INTEGRATION_INTO_MAIN_ONLY",
+    "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "codex_review_is_human_independent_review": false,
+    "waiver_is_pass": false,
+    "waiver_expires": "A0_1_EXIT"
+  },
+  "dependencies": {
+    "FOUND-0001": "SATISFIED_GITHUB_ISSUE_8_CLOSED",
+    "FOUND-0003": "SATISFIED_GITHUB_ISSUE_10_CLOSED",
+    "FOUND-0004": "INTEGRATED_PR_41_CHECKERS_AVAILABLE_ON_MAIN",
+    "github_native_blocked_by": [8, 10],
+    "github_native_blocking": [],
+    "drift": false
+  },
+  "authorized_paths": [
+    "/contexts/__init__.py",
+    "/contexts/identity/__init__.py",
+    "/contexts/identity/domain/__init__.py",
+    "/contexts/identity/application/__init__.py",
+    "/contexts/projects/__init__.py",
+    "/contexts/projects/domain/__init__.py",
+    "/contexts/projects/application/__init__.py",
+    "/contexts/catalog/__init__.py",
+    "/contexts/catalog/domain/__init__.py",
+    "/contexts/catalog/application/__init__.py",
+    "/contexts/raster/__init__.py",
+    "/contexts/raster/domain/__init__.py",
+    "/contexts/raster/application/__init__.py",
+    "/contexts/editing/__init__.py",
+    "/contexts/editing/domain/__init__.py",
+    "/contexts/editing/application/__init__.py",
+    "/contexts/segmentation/__init__.py",
+    "/contexts/segmentation/domain/__init__.py",
+    "/contexts/segmentation/application/__init__.py",
+    "/contexts/ai/__init__.py",
+    "/contexts/ai/domain/__init__.py",
+    "/contexts/ai/application/__init__.py",
+    "/contexts/storage/__init__.py",
+    "/contexts/storage/domain/__init__.py",
+    "/contexts/storage/application/__init__.py",
+    "/contexts/processing/__init__.py",
+    "/contexts/processing/domain/__init__.py",
+    "/contexts/processing/application/__init__.py",
+    "/contexts/analysis/__init__.py",
+    "/contexts/analysis/domain/__init__.py",
+    "/contexts/analysis/application/__init__.py",
+    "/tools/scaffolding/generate_context_skeleton.py",
+    "/tools/scaffolding/tests/test_generate_context_skeleton.py",
+    "/10-audit/evidence/FOUND-0005/A0.1/review.json",
+    "/contexts/README.md",
+    "/08-delivery/issues/FOUND-0005.md",
+    "/08-delivery/file-plans/FOUND-0005.md",
+    "/08-delivery/test-plans/FOUND-0005.md",
+    "/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+    "/10-audit/phase-f-validation.json",
+    "/10-audit/final-readiness-validation.json"
+  ],
+  "implementation": {
+    "summary": "Regular, non-symlink, zero-byte Python package markers plus a deterministic standard-library generator and structural tests; no product behavior.",
+    "package_markers": 31,
+    "marker_content": "ZERO_BYTES",
+    "marker_filesystem_type": "REGULAR_FILE_NOT_SYMLINK",
+    "canonical_contexts": 10,
+    "public_generator_symbol": "main",
+    "product_surfaces": {
+      "api": "N/A",
+      "database": "N/A",
+      "frontend": "N/A",
+      "geospatial": "N/A",
+      "ai_ml": "N/A"
+    },
+    "contracts": "N/A_NO_PUBLIC_CONTRACT_CHANGE",
+    "migrations": "N/A",
+    "product_behavior": "NONE"
+  },
+  "file_plan_execution": {
+    "authorized": 42,
+    "created": 34,
+    "modified": 8,
+    "unchanged": 0,
+    "extras": 0,
+    "missing": 0,
+    "package_markers": 31,
+    "nonempty_package_markers": 0
+  },
+  "administrative_evidence_execution": {
+    "authorized_path": "/10-audit/evidence/FOUND-0005/A0.1/review.json",
+    "modified_paths": 1,
+    "created_paths": 0,
+    "deleted_paths": 0,
+    "extra_paths": 0,
+    "code_changed": 0,
+    "tests_changed": 0,
+    "package_markers_changed": 0,
+    "local_validation_status": "PASS_COMMIT_VERIFICATION_PENDING"
+  },
+  "round_1_review": {
+    "status": "CODEX_REVIEW_ROUND_1_COMPLETE",
+    "reviewed_head_sha": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
+    "broad_round": "ROUND_1_OF_2",
+    "finding": {
+      "id": "FOUND-0005-R1-001",
+      "severity": "HIGH",
+      "gate": "AC-FOUND-0005-GATE-04",
+      "title": "Generator aprova markers não vazios ou não regulares",
+      "probes": [
+        {
+          "case": "marker content b\\n",
+          "observed_before_correction": "FALSE_POSITIVE_ACCEPTED"
+        },
+        {
+          "case": "canonical marker path is a directory named __init__.py",
+          "observed_before_correction": "FALSE_POSITIVE_WRITE_SUCCESS_WITH_30_REGULAR_FILES"
+        }
+      ]
+    }
+  },
+  "round_2_review": {
+    "review_round": 2,
+    "review_round_limit": 2,
+    "status": "COMPLETE",
+    "verdict": "FOUND_0005_REVIEW_ROUND_2_PASS",
+    "started_at": "2026-08-01T20:03:02.233-03:00",
+    "finished_at": "2026-08-01T20:07:13.723-03:00",
+    "duration": "00:04:11.490",
+    "previous_reviewed_head": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
+    "reviewed_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "scope": "FOUND-0005-R1-001_AND_CORRECTION_LINES_AND_DIRECTLY_AFFECTED_EVIDENCE",
+    "broad_review_rounds_exhausted": true,
+    "third_broad_review_allowed": false,
+    "material_regression": false,
+    "human_independent_review": false,
+    "owner_review": "PENDING"
+  },
+  "correction": {
+    "status": "CLOSED_VERIFIED_IN_CODEX_REVIEW_ROUND_2",
+    "finding": "FOUND-0005-R1-001",
+    "original_severity": "HIGH",
+    "round_1_status": "OPEN",
+    "correction_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+    "verified_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "modified_paths": [
+      "/tools/scaffolding/generate_context_skeleton.py",
+      "/tools/scaffolding/tests/test_generate_context_skeleton.py",
+      "/08-delivery/test-plans/FOUND-0005.md",
+      "/10-audit/evidence/FOUND-0005/A0.1/review.json"
+    ],
+    "conditional_projection_paths_modified": [],
+    "root_cause": "Validation allowed b\\n and --write used Path.exists(), which does not establish a regular, non-symlink file.",
+    "change": "Marker inspection now uses lstat, rejects symlinks and non-regular paths, requires b\"\", performs write preflight, creates with exclusive mode, and validates all markers before reporting the factual count.",
+    "tests_before": 8,
+    "tests_added": 2,
+    "tests_after": 10,
+    "round_2": "VERIFIED_IN_CODEX_REVIEW_ROUND_2",
+    "verification": {
+      "newline_and_other_nonempty_content_rejected": true,
+      "non_regular_path_rejected": true,
+      "symlink_rejected_by_lstat_logic": true,
+      "preflight_before_write": true,
+      "exclusive_creation": true,
+      "final_validation": true,
+      "factual_marker_count": true,
+      "negative_probes": "PASS",
+      "generator_tests": "10_PASS",
+      "material_regression": false
+    }
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "uv": "0.11.29",
+    "pnpm": "11.15.0",
+    "ruff": "0.15.22",
+    "mypy": "2.3.0"
+  },
+  "commands": [
+    {
+      "id": "generator-write",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B tools/scaffolding/generate_context_skeleton.py --write",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "markers=31 created=31"
+    },
+    {
+      "id": "generator-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest tools.scaffolding.tests.test_generate_context_skeleton",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "8 tests passed"
+    },
+    {
+      "id": "generator-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B tools/scaffolding/generate_context_skeleton.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "markers=31 created=0"
+    },
+    {
+      "id": "dependency-tests-sandbox-attempt",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest tools.architecture.tests.test_check_dependencies",
+      "exit_code": 1,
+      "result": "ENVIRONMENT_BLOCKED_RETRIED",
+      "detail": "Sandbox denied _rustgrimp DLL and worktree lacked local node_modules resolution."
+    },
+    {
+      "id": "dependency-tests-final",
+      "command": "NODE_PATH=../geo_simulation/node_modules ../geo_simulation/.venv/Scripts/python.exe -B -m unittest tools.architecture.tests.test_check_dependencies",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "41 tests passed outside the sandbox with the installed toolchain."
+    },
+    {
+      "id": "dependency-check-final",
+      "command": "NODE_PATH=../geo_simulation/node_modules ../geo_simulation/.venv/Scripts/python.exe -B tools/architecture/check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "import_linter_packages=10; import_linter_executed=true; violations=0"
+    },
+    {
+      "id": "targeted-ruff-lint",
+      "command": "../geo_simulation/.venv/Scripts/ruff.exe check --no-cache <two new Python paths>",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "targeted-ruff-format-check",
+      "command": "../geo_simulation/.venv/Scripts/ruff.exe format --check --no-cache <two new Python paths>",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "targeted-mypy",
+      "command": "../geo_simulation/.venv/Scripts/mypy.exe --strict --no-incremental --explicit-package-bases <two new Python paths>",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "general-lint",
+      "command": "corepack pnpm@11.15.0 run lint",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "general-format-check",
+      "command": "corepack pnpm@11.15.0 run format-check",
+      "exit_code": 1,
+      "result": "PREEXISTING_TOOLCHAIN_FAILURE_ISOLATED",
+      "detail": "Reproduced on clean main at tools/toolchain/fixtures/valid.ts; changed Python paths pass targeted Ruff format-check."
+    },
+    {
+      "id": "general-typecheck",
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "general-modularity-main",
+      "command": "corepack pnpm@11.15.0 run modularity",
+      "exit_code": 0,
+      "result": "PASS_WITH_LEGACY_WARNINGS",
+      "detail": "errors=0; files=8; warnings=24"
+    },
+    {
+      "id": "worktree-modularity-direct-attempt",
+      "command": "check_modularity.py --root <FOUND-0005 worktree>",
+      "exit_code": 2,
+      "result": "ENVIRONMENT_BLOCKED_RETRIED",
+      "detail": "ESLint ESM resolution requires node_modules beside the worktree config; no unauthorized junction was created."
+    },
+    {
+      "id": "worktree-python-modularity-composite",
+      "command": "official checker local, Ruff and duplication functions over the worktree; ESLint covered by unchanged-main full gate",
+      "exit_code": 0,
+      "result": "PASS_WITH_LEGACY_WARNINGS",
+      "detail": "no changed JS/TS targets; errors=0; files=41; warnings=24"
+    },
+    {
+      "id": "general-doctor",
+      "command": "corepack pnpm@11.15.0 run doctor",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "81/81 checks passed"
+    },
+    {
+      "id": "phase-f-final",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_phase_f.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "file_plan_rows=1953; errors=[]"
+    },
+    {
+      "id": "final-readiness-update",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --update",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "final-readiness-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS_BYTE_STABLE",
+      "detail": "SHA-256 216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6"
+    },
+    {
+      "id": "audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed in 173.226 seconds"
+    },
+    {
+      "id": "scope-reconciliation",
+      "command": "union of git diff main and untracked paths compared with exact authorized list",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "authorized=42; actual=42; missing=0; extras=0; markers=31; nonempty_markers=0"
+    },
+    {
+      "id": "diff-check",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "final-read-only-batch",
+      "command": "generator tests/check; dependency tests/check; targeted Ruff; evidence JSON; Phase F; Final Readiness check; git diff --check",
+      "started_at": "2026-08-01T21:04:13.1682541Z",
+      "finished_at": "2026-08-01T21:04:19.6622561Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "8 generator tests; 41 dependency tests; 10 Import Linter packages; tracked_sources=32; violations=0; all remaining subcommands exit 0."
+    },
+    {
+      "id": "round-1-correction-preflight",
+      "command": "git fetch --prune origin; branch, status, operation state, worktrees, related branches and gh pr view 42",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Local, remote and PR head matched f828ee7db7d404cf758f470ff4d5749e16acc76b; PR #42 open and draft; clean worktree; no concurrent writer or incomplete Git operation."
+    },
+    {
+      "id": "round-1-correction-generator-tests",
+      "command": "PYTHONDONTWRITEBYTECODE=1 ../geo_simulation/.venv/Scripts/python.exe -B -m unittest tools.scaffolding.tests.test_generate_context_skeleton",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "10 tests passed."
+    },
+    {
+      "id": "round-1-correction-generator-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B tools/scaffolding/generate_context_skeleton.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "markers=31; all regular, non-symlink and zero-byte; created=0."
+    },
+    {
+      "id": "round-1-negative-probes",
+      "command": "unittest selectors for whitespace content and non-regular marker path using TemporaryDirectory",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "2 probes passed: newline content and a directory named __init__.py were rejected by check/write; conforming count was 30; sentinel content was preserved."
+    },
+    {
+      "id": "round-1-targeted-ruff-lint",
+      "command": "../geo_simulation/.venv/Scripts/ruff.exe check --no-cache <generator and generator tests>",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "round-1-targeted-ruff-format-check",
+      "command": "../geo_simulation/.venv/Scripts/ruff.exe format --check --no-cache <generator and generator tests>",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "2 files already formatted; no autofix executed."
+    },
+    {
+      "id": "round-1-targeted-mypy",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m mypy --strict --no-incremental --explicit-package-bases --cache-dir <TemporaryDirectory> <generator and generator tests>",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "No issues found in 2 source files; cache isolated outside the repository."
+    },
+    {
+      "id": "round-1-dependency-regression",
+      "command": "NODE_PATH=../geo_simulation/node_modules ../geo_simulation/.venv/Scripts/python.exe -B -m unittest tools.architecture.tests.test_check_dependencies; then check_dependencies.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "41 tests; tracked_sources=32; python_files=32; Import Linter packages=10; executed=true; violations=0; cycles=0."
+    },
+    {
+      "id": "round-1-modularity",
+      "command": "corepack pnpm@11.15.0 run modularity on clean main plus official local/Ruff/duplication routines over the correction worktree",
+      "exit_code": 0,
+      "result": "PASS_WITH_LEGACY_WARNINGS",
+      "detail": "main errors=0 files=8 warnings=24; correction worktree errors=0 files=41 warnings=24 changed_script=0. Direct worktree ESLint remained environment-blocked because node_modules is intentionally not materialized there."
+    },
+    {
+      "id": "round-1-phase-f-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_phase_f.py",
+      "exit_code": 0,
+      "result": "PASS_BYTE_STABLE",
+      "detail": "errors=[]; no conditional projection changed."
+    },
+    {
+      "id": "round-1-final-readiness-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "id": "round-1-audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed; final post-evidence rerun completed in 226.151 seconds (earlier pre-evidence run: 241.266 seconds)."
+    },
+    {
+      "id": "round-1-preexisting-format-check",
+      "command": "corepack pnpm@11.15.0 run format-check on clean main",
+      "exit_code": 1,
+      "result": "PREEXISTING_FOLLOW_UP_NON_BLOCKING",
+      "detail": "Failure remains isolated to unchanged tools/toolchain/fixtures/valid.ts; no file was modified and issue #36 was not reopened."
+    },
+    {
+      "id": "round-1-scope-reconciliation",
+      "command": "git diff --check and path-exact comparison against reviewed head f828ee7",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "Functional correction commit changed 3 authorized paths; evidence is the fourth authorized path; package markers modified=0; conditional projections modified=0; extras=0; product behavior=0."
+    },
+    {
+      "id": "post-round-2-administrative-preflight",
+      "command": "git fetch --prune origin; verify branch, local/tracking/ls-remote/PR heads, status, operations, worktrees, branches, PR #42, issue #12 and check runs",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "All heads matched reviewed head 27d9f11922fef7b2f53083fdb34d416905a5139b; worktree clean; no incomplete Git operation or concurrent writer; PR open/draft; issue open; 3 remote checks successful."
+    },
+    {
+      "id": "post-round-2-evidence-invariants",
+      "command": "parse review.json and compare schema, authorized paths, criteria, Round 1, historical commands and artifact hashes against reviewed head",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "schema=2.0; authorized_paths=42 preserved; criteria=6 preserved; Round 1 unchanged; 37 historical commands and artifact hashes preserved; finding closed; Owner review pending."
+    },
+    {
+      "id": "post-round-2-final-readiness-check",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS_BYTE_STABLE",
+      "detail": "final-readiness-validation.json SHA-256 remained 216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6."
+    },
+    {
+      "id": "post-round-2-audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed in 227.000 seconds."
+    },
+    {
+      "id": "post-round-2-administrative-scope",
+      "command": "git diff --check; git diff --name-status 27d9f11922fef7b2f53083fdb34d416905a5139b; inspect staged, unstaged and untracked",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "modified_paths=1; created_paths=0; deleted_paths=0; extra_paths=0; only review.json changed; code=0; tests=0; package markers=0."
+    },
+    {
+      "id": "owner-integration-preflight",
+      "command": "git fetch; verify main and feature worktrees, local/tracking/remote/PR heads, PR files/commits/mergeability/checks, issues 8/10/12, worktrees, branches and open PRs",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "main remained 54dfaed with divergence 0/0; PR head ffb1db2 matched local/tracking/remote, 42 files and 7 known commits; PR open/draft/clean; 3 checks successful; issue 12 open in A0.1; dependencies 8 and 10 closed; both worktrees clean; no concurrent writer."
+    },
+    {
+      "id": "owner-approval-evidence-validation",
+      "command": "parse review.json against prior head; validate schema, paths, review history, findings, hashes, Owner decision and no pre-merge merge claim; Final Readiness --check; git diff --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "schema=2.0; authorized paths=42; criteria=6; historical reviews/findings/hashes preserved; Final Readiness PASS; only review.json modified."
+    },
+    {
+      "id": "owner-approval-audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed in 225.066 seconds."
+    }
+  ],
+  "criteria": {
+    "AC-FOUND-0005-GATE-01": {
+      "status": "PASS",
+      "evidence": "Exact reconciliation: authorized=42, actual=42, missing=0 and extras=0."
+    },
+    "AC-FOUND-0005-GATE-02": {
+      "status": "PASS_OR_NA_FUNCTIONAL",
+      "evidence": "All 31 markers are zero-byte files; no product, API, database, frontend, geospatial or AI behavior was introduced."
+    },
+    "AC-FOUND-0005-GATE-03": {
+      "status": "PASS",
+      "evidence": "41 dependency tests pass; real tree reports 10 Import Linter packages, execution=true and violations=0; changed-scope modularity errors=0."
+    },
+    "AC-FOUND-0005-GATE-04": {
+      "status": "PASS_CODEX_REVIEW_ROUND_2",
+      "evidence": "FOUND-0005-R1-001 was corrected at 411c4fd and verified at reviewed head 27d9f119 in Codex Review Round 2. Ten generator tests and both negative probes pass; no material regression was found. The general format-check failure remains isolated to unchanged tools/toolchain/fixtures/valid.ts."
+    },
+    "AC-FOUND-0005-GATE-05": {
+      "status": "OWNER_REVIEW_APPROVED_SINGLE_OWNER_WAIVER_RECORDED",
+      "evidence": "Owner review approved integration into main at 2026-08-01T23:40:48.5605358Z. HUMAN_INDEPENDENT_REVIEW_WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION; the waiver is not PASS, does not represent human-independent review and is not replaced by Codex or Owner review."
+    },
+    "AC-FOUND-0005-GATE-06": {
+      "status": "PRE_MERGE_EVIDENCE_COMPLETE",
+      "evidence": "This single physical bundle records Round 1, Round 2, the closed finding, Owner approval, single-owner waiver, scope, lineage, commands, results, limitations and rollback without claiming that merge has occurred."
+    }
+  },
+  "findings": {
+    "counts": {
+      "blocker": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "blocker": [],
+    "high": [],
+    "medium": [],
+    "low": [],
+    "closed": [
+      {
+        "id": "FOUND-0005-R1-001",
+        "original_severity": "HIGH",
+        "gate": "AC-FOUND-0005-GATE-04",
+        "round_1_status": "OPEN",
+        "status": "CLOSED",
+        "verification": "VERIFIED_IN_CODEX_REVIEW_ROUND_2",
+        "previous_reviewed_head": "f828ee7db7d404cf758f470ff4d5749e16acc76b",
+        "correction_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+        "verified_head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+        "negative_probes": "PASS",
+        "generator_tests": "10_PASS",
+        "material_regression": false
+      }
+    ],
+    "preexisting": [
+      {
+        "id": "PREEXISTING-FORMAT-01",
+        "severity": "FOLLOW_UP",
+        "classification": "PREEXISTING / FOLLOW_UP / NON_BLOCKING",
+        "path": "tools/toolchain/fixtures/valid.ts",
+        "status": "PREEXISTING_FOLLOW_UP_NON_BLOCKING",
+        "evidence": "corepack pnpm@11.15.0 run format-check exits 1 on clean main; the path is unchanged and unauthorized for FOUND-0005."
+      }
+    ],
+    "follow_up": [
+      "Reconcile the preexisting Prettier result for tools/toolchain/fixtures/valid.ts in its owning issue."
+    ]
+  },
+  "limitations": [
+    "At the prior evidence cutoff, Round 2 was pending; Round 2 is now complete and the administrative evidence commit remains to be verified.",
+    "Human-independent review is unavailable in current single-owner mode and the waiver is not PASS.",
+    "The dedicated worktree reuses the installed Python environment and node_modules from the clean primary worktree without modifying them.",
+    "The general format-check is not green because of an isolated preexisting failure on an unchanged path; changed Python formatting is green.",
+    "Earlier commands use aggregate generated_at/last_updated_at bounds; the final read-only validation batch records exact start and finish timestamps.",
+    "Direct full modularity execution against the dedicated worktree cannot resolve ESM packages without adjacent node_modules; the clean-main full gate and official changed-worktree Python/local/duplication routines passed, with no changed JS/TS target."
+  ],
+  "artifact_hashes_sha256": {
+    "empty_marker_content": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "tools/scaffolding/generate_context_skeleton.py": "73AB9F4AABACBDC61E6914CC2DBB8F191581B4D7C59B97D218764579E24BA3A9",
+    "tools/scaffolding/tests/test_generate_context_skeleton.py": "36F92FF350384FDE4B843E5B1BB65905B351E4F02B34E8D7365FD66929E66B94",
+    "contexts/README.md": "6287E5A402FAF1271A828AADC2421E3A6101392DE743929F6B99F1E7D6978B73",
+    "08-delivery/issues/FOUND-0005.md": "00E9920F2C9F9C23B48B711758EE91224F50C3292008D2832FF9902056E0D20E",
+    "08-delivery/file-plans/FOUND-0005.md": "712EAD3C351CF9A205C55A26B82A965D09F501CD01138BAB00F0B099F8101E5B",
+    "08-delivery/test-plans/FOUND-0005.md": "672E1CA5E521055714FA7913C330CEDE6B990F7C03A87C104E4D0EEA8A67322A",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "F93C7C5DC79030D5601498A03013931D5EBE31D16BB45B41A3C7404CD08ECEE7",
+    "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "68C26984DF10EA5ADC360811D3F056F911E4CF286376745293A9E474F927BEC3",
+    "10-audit/phase-f-validation.json": "BB7054E92C5CBF2836E85E5BBB51D8C04CBABA1D049E6525071BB5459E4FDAC5",
+    "10-audit/final-readiness-validation.json": "216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6"
+  },
+  "review_policy": {
+    "next_session": "INTEGRATION / POST_MERGE_VALIDATION",
+    "reuse_existing_review_session": true,
+    "scope": "FOUND_0005_SQUASH_MERGE_AND_POST_MERGE_VALIDATION_ONLY",
+    "round_1": "CODEX_REVIEW_ROUND_1_COMPLETE",
+    "round_2": "FOUND_0005_REVIEW_ROUND_2_PASS",
+    "maximum_broad_rounds": 2,
+    "broad_review_rounds_exhausted": true,
+    "third_broad_review_allowed": false,
+    "maximum_minutes_per_broad_round": 90,
+    "after_second_round": "RE_REVIEW_PRIOR_FINDINGS_AND_CORRECTION_LINES_ONLY",
+    "merge_requires": "BLOCKER=0 AND HIGH=0"
+  },
+  "readiness": {
+    "code_correction_required": false,
+    "round_2_complete": true,
+    "third_broad_review_allowed": false,
+    "post_round_2_evidence_verified": true,
+    "owner_review": "APPROVED",
+    "owner_integration_decision": "APPROVE_SQUASH_MERGE",
+    "ready_for_owner_review_after_administrative_verification": true,
+    "ready_for_squash_merge": true,
+    "pull_request": "OPEN_DRAFT",
+    "merged": false,
+    "issue": "OPEN",
+    "integration_authorized_in_this_stage": true,
+    "a0_exit_executed": false,
+    "product_promoted": false,
+    "pilot_promoted": false,
+    "production_promoted": false,
+    "next_steps": [
+      "PUBLISH_OWNER_APPROVAL_EVIDENCE",
+      "MARK_PR_READY_FOR_REVIEW",
+      "SQUASH_MERGE",
+      "POST_MERGE_VALIDATION"
+    ]
+  },
+  "rollback": {
+    "before_merge": "Revert only the isolated FOUND-0005 commits or abandon the dedicated worktree without changing main.",
+    "after_merge": "Create a dedicated rollback branch and reviewed PR using git revert of the squash/merge SHA; preserve evidence and rerun affected checks."
+  },
+  "evidence_cutoff": {
+    "timestamp": "2026-08-01T23:46:27.3670508Z",
+    "implementation_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
+    "round_2_reviewed_head": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "post_round_2_evidence_verified_head": "ffb1db27150c4a530ea41b75c63e3cfb0b8e3264",
+    "evidence_commit_sha": null,
+    "reason": "The Round 2 reviewed head is 27d9f11922fef7b2f53083fdb34d416905a5139b and post-Round 2 evidence was verified at ffb1db27150c4a530ea41b75c63e3cfb0b8e3264. The Owner approval commit cannot embed its own SHA without self-reference; identify it externally from the PR head before merge."
+  }
+}
