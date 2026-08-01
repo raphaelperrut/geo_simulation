@@ -4,17 +4,17 @@
   "occurrence": "FOUND-0005@A0.1",
   "github_issue": 12,
   "milestone": "A0.1",
-  "status": "FOUND_0005_ROUND_2_EVIDENCE_RECORDED_ADMIN_VERIFICATION_PENDING",
+  "status": "OWNER_REVIEW_APPROVED_SQUASH_MERGE_AUTHORIZED",
   "generated_at": "2026-08-01T20:49:01.6311948Z",
-  "last_updated_at": "2026-08-01T23:19:36.2599280Z",
+  "last_updated_at": "2026-08-01T23:46:27.3670508Z",
   "repository": {
     "name": "raphaelperrut/geo_simulation",
     "base_branch": "main",
     "base_sha": "54dfaed327466d0db162b29b960b84b163afb9c1",
     "origin_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
     "remote_main_sha_at_preflight": "54dfaed327466d0db162b29b960b84b163afb9c1",
-    "head_sha": "27d9f11922fef7b2f53083fdb34d416905a5139b",
-    "head_sha_state": "ROUND_2_REVIEWED_HEAD_BEFORE_ADMINISTRATIVE_EVIDENCE_COMMIT",
+    "head_sha": "ffb1db27150c4a530ea41b75c63e3cfb0b8e3264",
+    "head_sha_state": "POST_ROUND_2_EVIDENCE_VERIFIED_HEAD_BEFORE_OWNER_APPROVAL_COMMIT",
     "branch": "foundation/FOUND-0005-domain-application-skeleton",
     "worktree": "C:\\Users\\DGEO2CGEO\\Documents\\GitHub\\geo_simulation-found-0005",
     "pull_request": 42,
@@ -33,7 +33,10 @@
       "OD-F5-B1": "APPROVED_EXACTLY_42_PATHS",
       "OD-F5-B2": "APPROVED_SINGLE_PHYSICAL_REVIEW_JSON_WITHOUT_UNSUPPORTED_FRAGMENTS"
     },
-    "owner_review": "PENDING",
+    "owner_review": "APPROVED",
+    "owner_review_at": "2026-08-01T23:40:48.5605358Z",
+    "owner_integration_decision": "APPROVE_SQUASH_MERGE",
+    "owner_approval_scope": "FOUND_0005_INTEGRATION_INTO_MAIN_ONLY",
     "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
     "codex_review_is_human_independent_review": false,
     "waiver_is_pass": false,
@@ -497,6 +500,27 @@
       "exit_code": 0,
       "result": "PASS",
       "detail": "modified_paths=1; created_paths=0; deleted_paths=0; extra_paths=0; only review.json changed; code=0; tests=0; package markers=0."
+    },
+    {
+      "id": "owner-integration-preflight",
+      "command": "git fetch; verify main and feature worktrees, local/tracking/remote/PR heads, PR files/commits/mergeability/checks, issues 8/10/12, worktrees, branches and open PRs",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "main remained 54dfaed with divergence 0/0; PR head ffb1db2 matched local/tracking/remote, 42 files and 7 known commits; PR open/draft/clean; 3 checks successful; issue 12 open in A0.1; dependencies 8 and 10 closed; both worktrees clean; no concurrent writer."
+    },
+    {
+      "id": "owner-approval-evidence-validation",
+      "command": "parse review.json against prior head; validate schema, paths, review history, findings, hashes, Owner decision and no pre-merge merge claim; Final Readiness --check; git diff --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "schema=2.0; authorized paths=42; criteria=6; historical reviews/findings/hashes preserved; Final Readiness PASS; only review.json modified."
+    },
+    {
+      "id": "owner-approval-audit-tests",
+      "command": "../geo_simulation/.venv/Scripts/python.exe -B -m unittest discover -s 10-audit/tests -p test_*.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "detail": "57 tests passed in 225.066 seconds."
     }
   ],
   "criteria": {
@@ -517,12 +541,12 @@
       "evidence": "FOUND-0005-R1-001 was corrected at 411c4fd and verified at reviewed head 27d9f119 in Codex Review Round 2. Ten generator tests and both negative probes pass; no material regression was found. The general format-check failure remains isolated to unchanged tools/toolchain/fixtures/valid.ts."
     },
     "AC-FOUND-0005-GATE-05": {
-      "status": "CODEX_REVIEW_ROUND_2_COMPLETE_OWNER_REVIEW_PENDING",
-      "evidence": "Codex Review Round 2 is complete. OWNER_REVIEW_PENDING. HUMAN_INDEPENDENT_REVIEW_WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION; the waiver is not PASS, does not represent human-independent review and is not replaced by Codex review."
+      "status": "OWNER_REVIEW_APPROVED_SINGLE_OWNER_WAIVER_RECORDED",
+      "evidence": "Owner review approved integration into main at 2026-08-01T23:40:48.5605358Z. HUMAN_INDEPENDENT_REVIEW_WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION; the waiver is not PASS, does not represent human-independent review and is not replaced by Codex or Owner review."
     },
     "AC-FOUND-0005-GATE-06": {
-      "status": "EVIDENCE_UPDATED_ADMINISTRATIVE_VERIFICATION_PENDING",
-      "evidence": "This single physical bundle records Round 2, the closed finding, scope, lineage, commands, results, limitations and rollback. Its containing administrative commit must be verified externally without a self-referential SHA."
+      "status": "PRE_MERGE_EVIDENCE_COMPLETE",
+      "evidence": "This single physical bundle records Round 1, Round 2, the closed finding, Owner approval, single-owner waiver, scope, lineage, commands, results, limitations and rollback without claiming that merge has occurred."
     }
   },
   "findings": {
@@ -588,9 +612,9 @@
     "10-audit/final-readiness-validation.json": "216A303F3C6ADC39270D8C5A60071062C6F33FBAD2579AD212E13F1709E4D4D6"
   },
   "review_policy": {
-    "next_session": "REVIEW_ONLY / READ_ONLY_ADMINISTRATIVE_EVIDENCE_COMMIT_VERIFICATION",
+    "next_session": "INTEGRATION / POST_MERGE_VALIDATION",
     "reuse_existing_review_session": true,
-    "scope": "ADMINISTRATIVE_EVIDENCE_COMMIT_ONLY",
+    "scope": "FOUND_0005_SQUASH_MERGE_AND_POST_MERGE_VALIDATION_ONLY",
     "round_1": "CODEX_REVIEW_ROUND_1_COMPLETE",
     "round_2": "FOUND_0005_REVIEW_ROUND_2_PASS",
     "maximum_broad_rounds": 2,
@@ -604,18 +628,24 @@
     "code_correction_required": false,
     "round_2_complete": true,
     "third_broad_review_allowed": false,
+    "post_round_2_evidence_verified": true,
+    "owner_review": "APPROVED",
+    "owner_integration_decision": "APPROVE_SQUASH_MERGE",
     "ready_for_owner_review_after_administrative_verification": true,
+    "ready_for_squash_merge": true,
     "pull_request": "OPEN_DRAFT",
     "merged": false,
     "issue": "OPEN",
-    "integration_authorized_in_this_stage": false,
+    "integration_authorized_in_this_stage": true,
     "a0_exit_executed": false,
     "product_promoted": false,
     "pilot_promoted": false,
     "production_promoted": false,
     "next_steps": [
-      "ADMINISTRATIVE_EVIDENCE_COMMIT_VERIFICATION",
-      "OWNER_REVIEW_AND_INTEGRATION_DECISION"
+      "PUBLISH_OWNER_APPROVAL_EVIDENCE",
+      "MARK_PR_READY_FOR_REVIEW",
+      "SQUASH_MERGE",
+      "POST_MERGE_VALIDATION"
     ]
   },
   "rollback": {
@@ -623,10 +653,11 @@
     "after_merge": "Create a dedicated rollback branch and reviewed PR using git revert of the squash/merge SHA; preserve evidence and rerun affected checks."
   },
   "evidence_cutoff": {
-    "timestamp": "2026-08-01T23:19:36.2599280Z",
+    "timestamp": "2026-08-01T23:46:27.3670508Z",
     "implementation_commit_sha": "411c4fd48e8b5ac482ef65fdb38a62fbdc86ea8e",
     "round_2_reviewed_head": "27d9f11922fef7b2f53083fdb34d416905a5139b",
+    "post_round_2_evidence_verified_head": "ffb1db27150c4a530ea41b75c63e3cfb0b8e3264",
     "evidence_commit_sha": null,
-    "reason": "The Round 2 reviewed head is 27d9f11922fef7b2f53083fdb34d416905a5139b. The administrative commit that versions this bundle cannot embed its own SHA without self-reference; identify it externally from the branch and PR head after push."
+    "reason": "The Round 2 reviewed head is 27d9f11922fef7b2f53083fdb34d416905a5139b and post-Round 2 evidence was verified at ffb1db27150c4a530ea41b75c63e3cfb0b8e3264. The Owner approval commit cannot embed its own SHA without self-reference; identify it externally from the PR head before merge."
   }
 }
