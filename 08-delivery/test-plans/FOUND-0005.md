@@ -1,12 +1,12 @@
 # Plano de testes e critérios — FOUND-0005
 
 - **Issue:** Gerar skeleton de domain e application
-- **Status de execução:** `IMPLEMENTATION_VALIDATED_REVIEW_PENDING`
+- **Status de execução:** `CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 - **Decisões do Owner:** `OD-F5-B1` autoriza exatamente 42 paths; `OD-F5-B2` substitui os seis JSONs separados pelo bundle físico único `/10-audit/evidence/FOUND-0005/A0.1/review.json`.
 - **Compatibilidade do validator:** não há resolução explícita de fragmento/JSON Pointer em `planned_evidence`; usar somente o path físico nas matrizes e manter os criterion IDs dentro do JSON.
-- **Governança:** `CURRENT_SINGLE_OWNER_MODE`, review formal posterior em sessão separada, no máximo duas rodadas amplas de até 90 minutos.
+- **Governança:** `CURRENT_SINGLE_OWNER_MODE`; `CODEX_REVIEW_ROUND_1_COMPLETE`; correção do finding `FOUND-0005-R1-001` validada pelo autor; Round 2 pendente como segunda e última rodada ampla, limitada ao finding, às linhas corrigidas e às evidências diretamente afetadas.
 
 ## Escopo exato sob teste — 42 paths
 
@@ -75,7 +75,9 @@
 
 `make test` não existe nesta baseline e não deve ser usado.
 
-## Casos estruturais mínimos
+## Casos estruturais implementados
+
+Os oito casos originais são:
 
 1. o plano canônico contém exatamente os 31 package markers;
 2. `--check` detecta marker ausente;
@@ -83,7 +85,15 @@
 4. a segunda execução de `--write` é idempotente;
 5. o generator recusa sobrescrever marker com conteúdo;
 6. o generator falha quando o root ou uma layer obrigatória está ausente;
-7. os packages reais podem ser importados e não expõem símbolos prematuros.
+7. os packages reais podem ser importados, não expõem símbolos prematuros e cada marker tem exatamente zero bytes;
+8. `--check` rejeita marker inesperado no escopo canônico.
+
+Os dois casos adicionados para corrigir `FOUND-0005-R1-001` são:
+
+9. conteúdo whitespace, inclusive `b"\n"`, é conteúdo não autorizado e não é contabilizado como marker conforme;
+10. path canônico com nome `__init__.py` que não seja arquivo regular é rejeitado por `--check` e `--write`, sem destruição do conteúdo preexistente e sem sucesso falso com apenas 30 arquivos regulares.
+
+Um marker conforme é um arquivo regular, não symlink e com exatamente zero bytes. Diretório, symlink — inclusive quebrado —, FIFO, socket, device ou qualquer outro path não regular é inválido. A contagem reportada deve refletir somente markers factualmente conformes. A suíte não depende da criação de symlink no Windows.
 
 ## Critérios canônicos e oráculos
 
@@ -92,8 +102,8 @@
 | `AC-FOUND-0005-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
 | `AC-FOUND-0005-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
 | `AC-FOUND-0005-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
-| `AC-FOUND-0005-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos reais documentados neste plano; retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_CHANGED_SCOPE_WITH_PREEXISTING_FORMAT_FAILURE` |
-| `AC-FOUND-0005-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Nesta sessão, registrar `IMPLEMENTATION_COMPLETE_REVIEW_PENDING`; waiver single-owner não é PASS e a review formal fica para sessão separada. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `IMPLEMENTATION_COMPLETE_REVIEW_PENDING` |
+| `AC-FOUND-0005-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos reais documentados neste plano; retorno zero, sem skip não justificado. O finding `FOUND-0005-R1-001` permanece associado a este gate até a Round 2. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_CORRECTION_VALIDATION_ROUND_2_PENDING` |
+| `AC-FOUND-0005-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Nesta sessão, registrar `CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING`; waiver single-owner não é PASS e a Round 2 fica para a sessão de review existente. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `CORRECTION_COMPLETE_REVIEW_ROUND_2_PENDING` |
 | `AC-FOUND-0005-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e bundle único: ids, hashes, lineage, comandos e resultados registrados sem alegar encerramento. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
 
 ## Gate por ocorrência

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse as _argparse
+import stat as _stat
 import sys as _sys
 from collections.abc import Sequence as _Sequence
 from pathlib import Path as _Path
@@ -18,7 +19,6 @@ _CONTEXTS = (
     "analysis",
 )
 _LAYERS = ("domain", "application")
-_ALLOWED_CONTENT = (b"", b"\n")
 _MARKER_PATHS = (
     _Path("contexts/__init__.py"),
     *(
@@ -59,13 +59,42 @@ def _structural_errors(root: _Path) -> list[str]:
     ]
 
 
-def _content_errors(root: _Path) -> list[str]:
+def _inspect_marker(root: _Path, relative: _Path) -> tuple[str, str | None]:
+    marker = root / relative
+    try:
+        mode = marker.lstat().st_mode
+    except FileNotFoundError:
+        return "missing", None
+    except OSError as error:
+        return "invalid", (
+            f"marker cannot be inspected: {relative.as_posix()} ({type(error).__name__})"
+        )
+    if _stat.S_ISLNK(mode):
+        return "invalid", f"marker must not be a symlink: {relative.as_posix()}"
+    if not _stat.S_ISREG(mode):
+        return "invalid", f"marker path is not a regular file: {relative.as_posix()}"
+    try:
+        content = marker.read_bytes()
+    except OSError as error:
+        return "invalid", (f"marker cannot be read: {relative.as_posix()} ({type(error).__name__})")
+    if content != b"":
+        return "invalid", f"marker contains unauthorized content: {relative.as_posix()}"
+    return "conforming", None
+
+
+def _inspect_markers(root: _Path) -> tuple[list[str], list[_Path], int]:
     errors: list[str] = []
+    missing: list[_Path] = []
+    conforming = 0
     for relative in _MARKER_PATHS:
-        marker = root / relative
-        if marker.is_file() and marker.read_bytes() not in _ALLOWED_CONTENT:
-            errors.append(f"marker contains unauthorized content: {relative.as_posix()}")
-    return errors
+        state, error = _inspect_marker(root, relative)
+        if state == "missing":
+            missing.append(relative)
+        elif error is not None:
+            errors.append(error)
+        else:
+            conforming += 1
+    return errors, missing, conforming
 
 
 def _unexpected_errors(root: _Path) -> list[str]:
@@ -76,33 +105,47 @@ def _unexpected_errors(root: _Path) -> list[str]:
     ]
 
 
-def _check(root: _Path) -> list[str]:
+def _validate(root: _Path) -> tuple[list[str], int]:
     errors = _structural_errors(root)
-    if errors:
-        return errors
-    errors.extend(
-        f"marker missing: {relative.as_posix()}"
-        for relative in _MARKER_PATHS
-        if not (root / relative).is_file()
-    )
-    errors.extend(_content_errors(root))
-    errors.extend(_unexpected_errors(root))
-    return errors
-
-
-def _write(root: _Path) -> tuple[list[str], int]:
-    errors = _structural_errors(root)
-    errors.extend(_content_errors(root))
-    errors.extend(_unexpected_errors(root))
     if errors:
         return errors, 0
+    marker_errors, missing, conforming = _inspect_markers(root)
+    errors.extend(f"marker missing: {relative.as_posix()}" for relative in missing)
+    errors.extend(marker_errors)
+    errors.extend(_unexpected_errors(root))
+    return errors, conforming
+
+
+def _check(root: _Path) -> list[str]:
+    return _validate(root)[0]
+
+
+def _write(root: _Path) -> tuple[list[str], int, int]:
+    errors = _structural_errors(root)
+    if errors:
+        return errors, 0, 0
+    marker_errors, missing, conforming = _inspect_markers(root)
+    errors.extend(marker_errors)
+    errors.extend(_unexpected_errors(root))
+    if errors:
+        return errors, conforming, 0
     created = 0
-    for relative in _MARKER_PATHS:
+    for relative in missing:
         marker = root / relative
-        if not marker.exists():
-            marker.write_bytes(b"")
+        try:
+            with marker.open("xb"):
+                pass
+        except OSError as error:
+            final_errors, final_count = _validate(root)
+            creation_error = (
+                f"marker could not be created exclusively: {relative.as_posix()} "
+                f"({type(error).__name__})"
+            )
+            return [creation_error, *final_errors], final_count, created
+        else:
             created += 1
-    return [], created
+    final_errors, final_count = _validate(root)
+    return final_errors, final_count, created
 
 
 def _build_parser() -> _argparse.ArgumentParser:
@@ -119,14 +162,14 @@ def main(argv: _Sequence[str] | None = None, *, root: _Path | None = None) -> in
     args = _build_parser().parse_args(argv)
     target_root = _repository_root() if root is None else root.resolve()
     if args.write:
-        errors, created = _write(target_root)
+        errors, marker_count, created = _write(target_root)
         if not errors:
-            print(f"context skeleton conforms: markers=31 created={created}")
+            print(f"context skeleton conforms: markers={marker_count} created={created}")
             return 0
     else:
-        errors = _check(target_root)
+        errors, marker_count = _validate(target_root)
         if not errors:
-            print("context skeleton conforms: markers=31 created=0")
+            print(f"context skeleton conforms: markers={marker_count} created=0")
             return 0
     for error in errors:
         print(f"ERROR {error}", file=_sys.stderr)

@@ -114,7 +114,7 @@ class ContextSkeletonGeneratorTests(unittest.TestCase):
                 if not name.startswith("_") and not isinstance(value, types.ModuleType)
             }
             self.assertEqual(set(), public, module_name)
-            self.assertIn((repository_root / relative).read_bytes(), (b"", b"\n"))
+            self.assertEqual(b"", (repository_root / relative).read_bytes())
 
     def test_check_rejects_unexpected_marker_in_canonical_scope(self) -> None:
         self._create_structure()
@@ -125,6 +125,44 @@ class ContextSkeletonGeneratorTests(unittest.TestCase):
         result, _, stderr = self._run("--check")
         self.assertEqual(1, result)
         self.assertIn("unexpected marker in canonical scope", stderr)
+
+    def test_whitespace_content_is_never_conforming(self) -> None:
+        self._create_structure()
+        self.assertEqual(0, self._run("--write")[0])
+        marker = self.root / "contexts/identity/domain/__init__.py"
+        for content in (b"\n", b" \t"):
+            with self.subTest(content=content):
+                marker.write_bytes(content)
+                result, _, stderr = self._run("--check")
+                self.assertEqual(1, result)
+                self.assertIn("marker contains unauthorized content", stderr)
+                errors, conforming, created = generator._write(self.root)
+                self.assertTrue(errors)
+                self.assertEqual(30, conforming)
+                self.assertEqual(0, created)
+
+    def test_non_regular_marker_path_is_rejected_without_destruction(self) -> None:
+        self._create_structure()
+        self.assertEqual(0, self._run("--write")[0])
+        marker = self.root / "contexts/identity/domain/__init__.py"
+        marker.unlink()
+        marker.mkdir()
+        sentinel = marker / "preserve.txt"
+        sentinel.write_bytes(b"preserve")
+
+        check_result, _, check_stderr = self._run("--check")
+        write_result, _, write_stderr = self._run("--write")
+        errors, conforming, created = generator._write(self.root)
+
+        self.assertEqual(1, check_result)
+        self.assertIn("marker path is not a regular file", check_stderr)
+        self.assertEqual(1, write_result)
+        self.assertIn("marker path is not a regular file", write_stderr)
+        self.assertTrue(errors)
+        self.assertEqual(30, conforming)
+        self.assertEqual(0, created)
+        self.assertTrue(marker.is_dir())
+        self.assertEqual(b"preserve", sentinel.read_bytes())
 
 
 if __name__ == "__main__":
