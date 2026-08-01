@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `IN_PROGRESS`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -21,6 +21,62 @@ FOUND-0001, FOUND-0003
 
 - **ADRs:** ADR-012
 - **Contratos:** Nenhum contrato específico; atualizar documentação afetada.
+
+## Decisões do Owner e modo operacional
+
+- `OD-F5-B1`: expansão aprovada para exatamente 42 paths (31 package markers e 11 paths de tooling, teste, documentação, evidência e projeções).
+- `OD-F5-B2`: o único evidence bundle físico é `/10-audit/evidence/FOUND-0005/A0.1/review.json`.
+- O validator vigente não resolve explicitamente fragmentos/JSON Pointer em `planned_evidence`; as projeções devem apontar somente para o arquivo físico `review.json`, com os seis IDs mantidos dentro do JSON e nas colunas próprias das matrizes.
+- Modo: `IMPLEMENTATION / SINGLE_WRITER / DEDICATED_WORKTREE / AUTHORIZED_PATHS_ONLY / FAIL_CLOSED`.
+- Governança: `CURRENT_SINGLE_OWNER_MODE`; `HUMAN_INDEPENDENT_REVIEW` permanece `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` ou `NOT_EXECUTED`, nunca `PASS`.
+- Review posterior: no máximo duas rodadas amplas, no fluxo implementação → review → correção → re-review; depois disso, somente os achados anteriores e as linhas corrigidas.
+
+## File plan autorizado — 42 paths
+
+```text
+/contexts/__init__.py
+/contexts/identity/__init__.py
+/contexts/identity/domain/__init__.py
+/contexts/identity/application/__init__.py
+/contexts/projects/__init__.py
+/contexts/projects/domain/__init__.py
+/contexts/projects/application/__init__.py
+/contexts/catalog/__init__.py
+/contexts/catalog/domain/__init__.py
+/contexts/catalog/application/__init__.py
+/contexts/raster/__init__.py
+/contexts/raster/domain/__init__.py
+/contexts/raster/application/__init__.py
+/contexts/editing/__init__.py
+/contexts/editing/domain/__init__.py
+/contexts/editing/application/__init__.py
+/contexts/segmentation/__init__.py
+/contexts/segmentation/domain/__init__.py
+/contexts/segmentation/application/__init__.py
+/contexts/ai/__init__.py
+/contexts/ai/domain/__init__.py
+/contexts/ai/application/__init__.py
+/contexts/storage/__init__.py
+/contexts/storage/domain/__init__.py
+/contexts/storage/application/__init__.py
+/contexts/processing/__init__.py
+/contexts/processing/domain/__init__.py
+/contexts/processing/application/__init__.py
+/contexts/analysis/__init__.py
+/contexts/analysis/domain/__init__.py
+/contexts/analysis/application/__init__.py
+/tools/scaffolding/generate_context_skeleton.py
+/tools/scaffolding/tests/test_generate_context_skeleton.py
+/10-audit/evidence/FOUND-0005/A0.1/review.json
+/contexts/README.md
+/08-delivery/issues/FOUND-0005.md
+/08-delivery/file-plans/FOUND-0005.md
+/08-delivery/test-plans/FOUND-0005.md
+/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv
+/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv
+/10-audit/phase-f-validation.json
+/10-audit/final-readiness-validation.json
+```
 
 ## Entregáveis mínimos
 
@@ -84,7 +140,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0005.md`](../file-plans/FOUND-0005.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** implementação autorizada em andamento; os outputs só podem ser materializados depois do commit local que reconcilia este documento, o file plan e o test plan.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -105,7 +161,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Artefatos
 
-- `AUDIT`: `/10-audit/evidence/FOUND-0005/<sprint>/review.json`;
+- `AUDIT`: `/10-audit/evidence/FOUND-0005/A0.1/review.json`;
 - `REPORT`: resultados de testes por `criterion_id`;
 - `FILE_PLAN`: `/08-delivery/file-plans/FOUND-0005.md`;
 - `TEST_PLAN`: `/08-delivery/test-plans/FOUND-0005.md`;
@@ -121,8 +177,13 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `IN_PROGRESS`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Segregação:** a implementação e a review Codex ocorrerão em sessões separadas; a review Codex não equivale a review humana independente; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Timebox:** até 90 minutos por rodada ampla e no máximo duas rodadas amplas por issue.
+
+### Rollback
+
+Antes do merge, reverter somente os commits isolados desta branch ou abandonar a worktree dedicada. Depois do merge, criar branch própria e PR revisada com `git revert` do squash/merge SHA; nunca reescrever histórico nem apagar evidência.
 
 <!-- PHASE_F_REVIEW_END -->
