@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0005
 
 - **Issue:** Gerar skeleton de domain e application
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `IMPLEMENTATION_VALIDATED_REVIEW_PENDING`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 - **Decisões do Owner:** `OD-F5-B1` autoriza exatamente 42 paths; `OD-F5-B2` substitui os seis JSONs separados pelo bundle físico único `/10-audit/evidence/FOUND-0005/A0.1/review.json`.
@@ -89,12 +89,12 @@
 
 | ID | Tipo | Critério | Oráculo canônico | Teste Fase F | Evidência planejada | Estado |
 |---|---|---|---|---|---|---|
-| `AC-FOUND-0005-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0005-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0005-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0005-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos reais documentados neste plano; retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0005-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Nesta sessão, registrar `IMPLEMENTATION_COMPLETE_REVIEW_PENDING`; waiver single-owner não é PASS e a review formal fica para sessão separada. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0005-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e bundle único: ids, hashes, lineage, comandos e resultados registrados sem alegar encerramento. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `NOT_EXECUTED` |
+| `AC-FOUND-0005-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
+| `AC-FOUND-0005-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
+| `AC-FOUND-0005-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
+| `AC-FOUND-0005-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos reais documentados neste plano; retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_CHANGED_SCOPE_WITH_PREEXISTING_FORMAT_FAILURE` |
+| `AC-FOUND-0005-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Nesta sessão, registrar `IMPLEMENTATION_COMPLETE_REVIEW_PENDING`; waiver single-owner não é PASS e a review formal fica para sessão separada. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `IMPLEMENTATION_COMPLETE_REVIEW_PENDING` |
+| `AC-FOUND-0005-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e bundle único: ids, hashes, lineage, comandos e resultados registrados sem alegar encerramento. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0005/A0.1/review.json` | `PASS_AUTHOR_VALIDATION` |
 
 ## Gate por ocorrência
 

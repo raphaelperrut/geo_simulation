@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `IN_PROGRESS`
+- **Status de implementação:** `IMPLEMENTATION_COMPLETE_REVIEW_PENDING`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
@@ -30,6 +30,15 @@ FOUND-0001, FOUND-0003
 - Modo: `IMPLEMENTATION / SINGLE_WRITER / DEDICATED_WORKTREE / AUTHORIZED_PATHS_ONLY / FAIL_CLOSED`.
 - Governança: `CURRENT_SINGLE_OWNER_MODE`; `HUMAN_INDEPENDENT_REVIEW` permanece `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` ou `NOT_EXECUTED`, nunca `PASS`.
 - Review posterior: no máximo duas rodadas amplas, no fluxo implementação → review → correção → re-review; depois disso, somente os achados anteriores e as linhas corrigidas.
+
+### Resultado da implementação
+
+- os 31 markers vazios foram materializados;
+- generator e oito testes estruturais foram implementados;
+- dez packages foram exercitados pelo Import Linter, sem ciclos ou imports proibidos;
+- Fase F e Final Readiness permanecem `PASS`;
+- review formal e review humana independente permanecem pendentes; nenhum estado de merge/encerramento é alegado;
+- o `format-check` geral mantém uma falha preexistente isolada em `tools/toolchain/fixtures/valid.ts`; os dois novos módulos passam no Ruff format-check direcionado.
 
 ## File plan autorizado — 42 paths
 
@@ -140,7 +149,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0005.md`](../file-plans/FOUND-0005.md)
-- **Estado:** implementação autorizada em andamento; os outputs só podem ser materializados depois do commit local que reconcilia este documento, o file plan e o test plan.
+- **Estado:** outputs materializados e validações de implementação concluídas; review formal permanece pendente.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -177,7 +186,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `IN_PROGRESS`.
+- **Implementação:** `IMPLEMENTATION_COMPLETE_REVIEW_PENDING`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** a implementação e a review Codex ocorrerão em sessões separadas; a review Codex não equivale a review humana independente; `BLOCKER/HIGH` impede merge ou encerramento.
 - **Timebox:** até 90 minutos por rodada ampla e no máximo duas rodadas amplas por issue.

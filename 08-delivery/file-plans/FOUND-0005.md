@@ -2,7 +2,7 @@
 
 - **Issue:** Gerar skeleton de domain e application
 - **Owner primário:** `PLATFORM`
-- **Status:** `AUTHORIZED_IN_PROGRESS`
+- **Status:** `EXECUTED_REVIEW_PENDING`
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 - **Decisões do Owner:** `OD-F5-B1` autoriza exatamente os 42 paths enumerados; `OD-F5-B2` define `/10-audit/evidence/FOUND-0005/A0.1/review.json` como o único bundle físico.
 - **Modo:** `SINGLE_OWNER / SINGLE_WRITER / DEDICATED_WORKTREE / AUTHORIZED_PATHS_ONLY / FAIL_CLOSED`.
@@ -63,6 +63,8 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA | `EXISTS` | DOCUMENT_ONLY |
 
 Total autorizado: `42` paths (`34 CREATE`, incluindo 31 markers, e `8 MODIFY_EXISTING`). Nenhum path adicional está implicitamente autorizado.
+
+Estado operacional após a implementação: `42/42` paths materializados ou modificados conforme a operação autorizada; `0` extras. Os valores `PLANNED_NOT_CREATED` da tabela preservam o estado de autorização anterior à materialização; o estado físico reproduzível está em `PHASE_F_FILE_PLAN_MATRIX.csv` (`EXISTS`) e no evidence bundle.
 
 ## Review, evidência e rollback
 
