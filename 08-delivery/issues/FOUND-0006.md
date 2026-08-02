@@ -2,9 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação material:** `NOT_STARTED`
+- **Status de implementação material:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION`
 - **Estado do planejamento original:** `COMPLETED_DOCUMENTALLY / SUPERSEDED_BEFORE_IMPLEMENTATION`
-- **Estado da remediação do file plan:** `REVIEW_FINDINGS_REMEDIATED_LOCALLY`
+- **Estado da remediação do file plan:** `MERGED_IN_BASELINE_C24734E`
 - **Estado remoto observado do Project em 2026-08-01:** `In progress` — compatível com trabalho administrativo ativo; não declara implementação material iniciada
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint / ocorrência:** `A0.1` / `FOUND-0006@A0.1`
@@ -96,6 +96,12 @@ produtoras.
 - **Relatório da tentativa bloqueada:** `CORRECTION_REQUIRED`. RR-001 e RR-002
   permaneceram abertos naquela execução, nenhum arquivo foi modificado e a
   declaração correta era que a remediação havia sido bloqueada antes da escrita.
+- **Correção nominal RR-N001:**
+  `FOUND_0006_REVIEW_FINDINGS_FIX_BLOCKED_PROJECTION_CHAIN`. A execução original
+  foi bloqueada antes de qualquer escrita enquanto `RR-001` e `RR-002` ainda
+  estavam abertos. Nenhum arquivo havia sido modificado, e a declaração final
+  contraditória daquela execução estava incorreta. A correção factual foi
+  registrada posteriormente, sem reescrita de histórico. `RR-N001=RESOLVED`.
 
 ## Dependências
 
@@ -113,23 +119,24 @@ produtoras.
 - **Planos:** `08-delivery/file-plans/FOUND-0006.md` e
   `08-delivery/test-plans/FOUND-0006.md`.
 
-## Entregáveis mínimos futuros
+## Entregáveis mínimos da implementação
 
-- [ ] manifesto central versionado e validado;
-- [ ] ownership, boundaries e source-of-truth explícitos;
-- [ ] sincronização determinística com detecção de drift e falha fechada;
-- [ ] testes positivos e negativos do manifesto e do registry;
-- [ ] integração apenas com gates já materializados;
-- [ ] evidence bundle único, handoff e rollback registrados.
+- [x] manifesto central versionado com 120 entradas producer-owned;
+- [x] ownership, boundaries e source-of-truth explícitos;
+- [x] sincronização determinística com detecção de drift e falha fechada;
+- [x] testes positivos e negativos do manifesto e do registry;
+- [x] validações locais e projeções administrativas reconciliadas;
+- [x] evidence bundle único, handoff e rollback finalizados.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [ ] revisão humana independente concluída — `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem classificação `PASS`;
+- [x] evidências anexadas ao handoff.
 
 <!-- PHASE_C_DDD_START -->
 ## Enquadramento DDD — Fase C revalidada
@@ -174,7 +181,7 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Implementação material |
 |---|---|---|---:|---|
-| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Manifesto, boundaries, registry, sincronização, testes e evidência administrativa. | YES | `NOT_STARTED` |
+| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Manifesto, boundaries, registry, sincronização, testes e evidência administrativa. | YES | `OWNER_APPROVED_FOR_INTEGRATION` |
 
 ### Dependências
 
@@ -185,8 +192,8 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 ### Arquivos
 
 - **File plan path-exact:** [`../file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md).
-- **Estado:** arquivos futuros permanecem `PLANNED_NOT_CREATED`; runtime
-  material continua `NOT_STARTED`.
+- **Estado:** manifesto, teste do registry, evidence bundle e projeções
+  administrativas foram materializados, reconciliados e validados.
 - **Cobertura:** `14` paths exatos — oito paths de fonte/entrega/técnica e seis
   projeções administrativas; nenhuma autorização implícita.
 - **Mudança fora do plano:** exige `OWNER_APPROVAL_REQUIRED` antes da escrita.
@@ -206,16 +213,19 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 - **Test plan reconciliado:** [`../test-plans/FOUND-0006.md`](../test-plans/FOUND-0006.md).
 - **Critérios canônicos:** `6` (`0` requisitos funcionais + `6` issue gates),
   preservados literalmente.
-- **Estado:** `NOT_EXECUTED`; esta remediação não executa a futura suíte do
-  manifesto/registry nem converte plano em evidência.
+- **Estado:** `FINAL_ASSURANCE_COMPLETE`; registry `120/120`, suíte focada
+  `20` descobertos (`19` executados e `1` skip ambiental de symlink), audit
+  tests `77` descobertos (`76` executados e o mesmo skip), dependências `59/59`,
+  checks diretos e globais, Fase F e Final Readiness passaram. `GATE-01..04=PASS`,
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` e `GATE-06=PASS`.
 
 ### Artefatos
 
-- **Evidence bundle futuro único:**
+- **Evidence bundle factual único:**
   `/10-audit/evidence/FOUND-0006/A0.1/review.json`, com resultados separados por
   `criterion_id`.
-- **Manifesto futuro:** `/platform/contracts-kernel/contracts-manifest.json`.
-- **Registry futuro:** `/10-audit/sync_contract_registry.py`.
+- **Manifesto:** `/platform/contracts-kernel/contracts-manifest.json`.
+- **Registry:** `/10-audit/sync_contract_registry.py`.
 
 ### Critérios
 
@@ -227,19 +237,24 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 ### Review
 
-- autoria, automação, `CODEX_REVIEW`, decisão do Owner, eventual waiver e
-  `HUMAN_INDEPENDENT_REVIEW` devem ser registrados separadamente;
-- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` enquanto não existir revisor humano
-  independente elegível;
-- Owner review e Codex review não equivalem a revisão humana independente;
-- waiver não é `PASS`; `BLOCKER/HIGH` aberto impede integração.
+- `CODEX_REVIEW=EXECUTED` e `CODEX_REREVIEW=EXECUTED` em sessão separada do writer;
+- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED`;
+- `OWNER_DECISION=APPROVE_IMPLEMENTATION_INTEGRATION`;
+- `WAIVER_STATUS=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` e
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`;
+- o waiver não equivale a revisão humana independente nem a `PASS`; a re-review
+  encerrou os dois findings `HIGH`, mantendo `BLOCKER=0` e `HIGH=0`.
 
 ### Estado administrativo
 
 - **Planejamento original:** concluído documentalmente, porém substituído antes
   de implementação.
-- **File plan:** remediado nesta branch local e sujeito a review/integração.
+- **File plan:** implementação reconciliada nos 14 paths autorizados e aprovada
+  pelo Owner para integração.
 - **Project remoto:** `In progress`, sem mutação nesta sessão.
-- **Implementação material:** `NOT_STARTED`.
+- **Implementação material:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION`;
+  nenhum OpenAPI, endpoint, cliente, SDK, gerador ou package publicável foi
+  criado. `GATE-01..04` e `GATE-06` estão em `PASS`; `GATE-05` permanece waiver,
+  nunca `PASS`.
 
 <!-- PHASE_F_REVIEW_END -->

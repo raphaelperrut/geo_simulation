@@ -1,0 +1,564 @@
+{
+  "schema": "geo-simulation.issue-review",
+  "schema_version": "2.0",
+  "issue": {
+    "id": "FOUND-0006",
+    "github_number": 13,
+    "state": "OPEN",
+    "milestone": "A0.1",
+    "project_status": "In progress"
+  },
+  "occurrence": "FOUND-0006@A0.1",
+  "sprint": "A0.1",
+  "status": "FINAL_ASSURANCE_OWNER_APPROVED_FOR_INTEGRATION",
+  "repository": "raphaelperrut/geo_simulation",
+  "branch": "foundation/FOUND-0006-centralizar-contratos-implementation",
+  "base_branch": "main",
+  "baseline": {
+    "commit": "c24734e710255d36228be8be531511993cbcec18",
+    "tree": "546c241ff7e20287198bb1b0b4d630f32e1d6b68",
+    "remote_verified": true
+  },
+  "head": {
+    "state": "REVIEWED_IMPLEMENTATION_HEAD",
+    "commit": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+    "evidence_cutoff": "FINAL_ASSURANCE_PRE_COMMIT_REVIEWED_HEAD",
+    "final_assurance_commit": "GIT_COMMIT_CONTAINING_THIS_BUNDLE"
+  },
+  "session": {
+    "mode": "IMPLEMENTATION_ASSURANCE_AND_INTEGRATION",
+    "single_writer": true,
+    "authorized_paths_only": true,
+    "no_merge": false
+  },
+  "environment": {
+    "os": "Windows",
+    "shell": "PowerShell",
+    "timezone": "America/Sao_Paulo",
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "ruff": "0.15.22",
+    "mypy": "2.3.0",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "owner_decision": {
+    "applied": true,
+    "phase_f_planning_projection": {
+      "implementation_status": "NOT_STARTED",
+      "execution_status": "NOT_EXECUTED"
+    },
+    "interpretation": "Canonical planning states are preserved and are not the local branch ledger.",
+    "integration": "APPROVE_IMPLEMENTATION_INTEGRATION",
+    "single_owner_waiver": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "gate_05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "independent_human_review": "NOT_EXECUTED",
+    "waiver_is_pass": false
+  },
+  "dependencies": {
+    "normative": [
+      "FOUND-0001"
+    ],
+    "sprint_gate": "A0.1<-ENTRY",
+    "status": "SATISFIED"
+  },
+  "file_plan": {
+    "authorized_count": 14,
+    "authorized_paths": [
+      "08-delivery/issues/FOUND-0006.md",
+      "08-delivery/file-plans/FOUND-0006.md",
+      "08-delivery/test-plans/FOUND-0006.md",
+      "10-audit/evidence/FOUND-0006/A0.1/review.json",
+      "platform/contracts-kernel/README.md",
+      "platform/contracts-kernel/contracts-manifest.json",
+      "10-audit/sync_contract_registry.py",
+      "10-audit/tests/test_sync_contract_registry.py",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+      "10-audit/phase-f-validation.json",
+      "10-audit/final-readiness-validation.json"
+    ],
+    "unexpected_paths": []
+  },
+  "changed_paths": {
+    "expected_final": [
+      "08-delivery/issues/FOUND-0006.md",
+      "08-delivery/file-plans/FOUND-0006.md",
+      "08-delivery/test-plans/FOUND-0006.md",
+      "10-audit/evidence/FOUND-0006/A0.1/review.json",
+      "platform/contracts-kernel/README.md",
+      "platform/contracts-kernel/contracts-manifest.json",
+      "10-audit/sync_contract_registry.py",
+      "10-audit/tests/test_sync_contract_registry.py",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+      "10-audit/phase-f-validation.json",
+      "10-audit/final-readiness-validation.json"
+    ],
+    "current_at_creation": [
+      "08-delivery/issues/FOUND-0006.md",
+      "08-delivery/file-plans/FOUND-0006.md",
+      "08-delivery/test-plans/FOUND-0006.md",
+      "platform/contracts-kernel/README.md",
+      "platform/contracts-kernel/contracts-manifest.json",
+      "10-audit/sync_contract_registry.py",
+      "10-audit/tests/test_sync_contract_registry.py",
+      "10-audit/evidence/FOUND-0006/A0.1/review.json"
+    ],
+    "status": "AUTHORIZED_SCOPE_CONFIRMED"
+  },
+  "manifest": {
+    "path": "platform/contracts-kernel/contracts-manifest.json",
+    "schema_version": "1.0.0",
+    "status": "PASS_FINAL_ASSURANCE",
+    "entries": 120,
+    "sources": 120,
+    "projections": 120,
+    "synchronized": 120,
+    "owners": {
+      "AI": 36,
+      "Analysis": 4,
+      "Catalog": 20,
+      "Editing": 4,
+      "Identity": 4,
+      "PLATFORM": 6,
+      "Processing": 13,
+      "Projects": 4,
+      "Raster": 5,
+      "Segmentation": 4,
+      "Storage": 20
+    }
+  },
+  "registry": {
+    "status": "PASS_FINAL_ASSURANCE",
+    "errors": [],
+    "counts": {
+      "entries": 120,
+      "sources": 120,
+      "projections": 120,
+      "synchronized": 120
+    },
+    "check_mode": "STRICTLY_READ_ONLY",
+    "update_mode": "ATOMIC_MANIFEST_LISTED_PROJECTIONS_ONLY"
+  },
+  "tests": {
+    "status": "PASS_FINAL_ASSURANCE_COMPLETE",
+    "commands": [
+      {
+        "id": "registry_check",
+        "command": "python 10-audit/sync_contract_registry.py --check",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "focused_tests",
+        "command": "python -m unittest discover -s 10-audit/tests -p test_sync_contract_registry.py -v",
+        "recorded_at": "2026-08-02T03:18:33.1749731-03:00",
+        "exit_code": 0,
+        "result": "PASS_20_DISCOVERED_19_EXECUTED_1_ENVIRONMENT_SKIP"
+      },
+      {
+        "id": "audit_tests_final",
+        "command": "python -m unittest discover -s 10-audit/tests -p test_*.py -v",
+        "recorded_at": "2026-08-02T03:18:33.1749731-03:00",
+        "exit_code": 0,
+        "result": "PASS_77_DISCOVERED_76_EXECUTED_1_ENVIRONMENT_SKIP"
+      },
+      {
+        "id": "dependency_tests",
+        "command": "python -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS_59_OF_59"
+      },
+      {
+        "id": "dependency_checker",
+        "command": "python tools/architecture/check_dependencies.py --root .",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS_ZERO_VIOLATIONS_IMPORT_LINTER_EXECUTED"
+      },
+      {
+        "id": "phase_b",
+        "command": "python 10-audit/validate_phase_b.py in disposable copy",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "phase_c",
+        "command": "python 10-audit/validate_phase_c.py in disposable copy",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "phase_f",
+        "command": "python 10-audit/validate_phase_f.py",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_ZERO"
+      },
+      {
+        "id": "final_readiness_update",
+        "command": "python 10-audit/validate_final_readiness.py --update",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS_A_THROUGH_G_ERRORS_ZERO"
+      },
+      {
+        "id": "final_readiness_check",
+        "command": "python 10-audit/validate_final_readiness.py --check",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS_REPRODUCIBLE"
+      },
+      {
+        "id": "ruff_direct",
+        "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "ruff_format_direct",
+        "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "mypy_direct",
+        "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "format_global",
+        "command": "corepack pnpm@11.15.0 run format-check",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "lint_global",
+        "command": "corepack pnpm@11.15.0 run lint",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "typecheck_global",
+        "command": "corepack pnpm@11.15.0 run typecheck",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "modularity",
+        "command": "corepack pnpm@11.15.0 run modularity",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS_ZERO_ERRORS_24_LEGACY_WARNINGS"
+      },
+      {
+        "id": "doctor",
+        "command": "corepack pnpm@11.15.0 run doctor",
+        "recorded_at": "2026-08-02T02:20:05.3738142-03:00",
+        "exit_code": 0,
+        "result": "PASS_81_OF_81"
+      },
+      {
+        "id": "diff_check",
+        "command": "git diff --check",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "scope_check",
+        "command": "compare changed paths with the 14-path authorized file plan",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS_10_CHANGED_WITHIN_14_AUTHORIZED_ZERO_UNEXPECTED"
+      },
+      {
+        "id": "eol_check",
+        "command": "inspect changed bytes for UTF-8 BOM, CRLF and final LF",
+        "recorded_at": "2026-08-02T02:27:02.3442205-03:00",
+        "exit_code": 0,
+        "result": "PASS_LF_NO_BOM_FINAL_LF"
+      }
+    ]
+  },
+  "modularity": {
+    "status": "PASS_FINAL_ASSURANCE",
+    "registry_lines": 396,
+    "test_lines": 349,
+    "max_function_lines": 33,
+    "max_complexity": 10,
+    "violations": []
+  },
+  "rr_n001": {
+    "id": "FOUND_0006_REVIEW_FINDINGS_FIX_BLOCKED_PROJECTION_CHAIN",
+    "status": "RESOLVED",
+    "history_rewritten": false
+  },
+  "pr_44_high_remediation": {
+    "parent_commit": "a68608d43875307a067eab1728c56943f8ec8bd6",
+    "authorized_paths": [
+      "10-audit/sync_contract_registry.py",
+      "10-audit/tests/test_sync_contract_registry.py",
+      "10-audit/evidence/FOUND-0006/A0.1/review.json"
+    ],
+    "findings": [
+      {
+        "id": "HIGH-01",
+        "status": "RESOLVED",
+        "cause": "Invalid manifest paths were reported but still materialized as entries, allowing later filesystem checks and byte reads.",
+        "correction": "Reject absolute and traversal paths before resolution; resolve once under repository root; reject escape and symlink escape; store only validated resolved paths in entries used by I/O."
+      },
+      {
+        "id": "HIGH-02",
+        "status": "RESOLVED",
+        "cause": "Coverage was checked only from producer sources to manifest entries; files present in 05-contracts were not inventoried inversely.",
+        "correction": "Inventory every file under 05-contracts and compare it with declared projections, excluding only three exact administrative documents."
+      }
+    ],
+    "projection_administrative_exclusions": [
+      "05-contracts/CONTEXT_OWNERSHIP.md",
+      "05-contracts/PHASE_E_SPECIFICATION_SUITE.md",
+      "05-contracts/README.md"
+    ],
+    "new_tests": [
+      "traversal and absolute source/projection paths cannot reach external read_bytes",
+      "source/projection symlink escape cannot reach external read_bytes when symlinks are supported",
+      "05-contracts/SHADOW.md fails as an undeclared eligible projection"
+    ],
+    "symlink_test_environment": "SKIPPED_ON_WINDOWS_ERROR_1314; TEST_EXECUTES_WHEN_FILE_SYMLINKS_ARE_SUPPORTED",
+    "commands": [
+      {
+        "command": "python -m unittest discover -s 10-audit/tests -p test_sync_contract_registry.py -v",
+        "exit_code": 0,
+        "result": "PASS_20_DISCOVERED_19_EXECUTED_1_ENVIRONMENT_SKIP"
+      },
+      {
+        "command": "python 10-audit/sync_contract_registry.py --check",
+        "exit_code": 0,
+        "result": "PASS_120_OF_120"
+      },
+      {
+        "command": "python -m unittest discover -s 10-audit/tests -p test_*.py -v",
+        "exit_code": 0,
+        "result": "PASS_77_DISCOVERED_76_EXECUTED_1_ENVIRONMENT_SKIP"
+      },
+      {
+        "command": "ruff check + ruff format --check + mypy --strict on the two Python paths",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "pnpm format-check + lint + typecheck + modularity + doctor",
+        "exit_code": 0,
+        "result": "PASS_MODULARITY_0_ERRORS_24_LEGACY_WARNINGS_DOCTOR_81_OF_81"
+      },
+      {
+        "command": "python 10-audit/validate_phase_f.py",
+        "exit_code": 0,
+        "result": "PASS_OUTPUT_BYTES_UNCHANGED"
+      },
+      {
+        "command": "python 10-audit/validate_final_readiness.py --check",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "command": "compare changed paths with the three-path remediation authorization",
+        "exit_code": 0,
+        "result": "PASS_3_OF_3_ZERO_UNEXPECTED"
+      }
+    ],
+    "validated_at": "2026-08-02T03:18:33.1749731-03:00",
+    "rereview_verdict": "FOUND_0006_IMPLEMENTATION_REREVIEW_APPROVED"
+  },
+  "final_assurance": {
+    "reviewed_head": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+    "validated_at": "2026-08-02T03:44:17.0309028-03:00",
+    "results": {
+      "registry": "PASS_120_OF_120",
+      "focused_tests": "PASS_20_DISCOVERED_19_EXECUTED_1_ENVIRONMENT_SKIP",
+      "audit_tests": "PASS_77_DISCOVERED_76_EXECUTED_1_ENVIRONMENT_SKIP",
+      "dependency_tests": "PASS_59_OF_59",
+      "dependency_checker": "PASS_ZERO_VIOLATIONS_IMPORT_LINTER_EXECUTED",
+      "ruff_direct": "PASS",
+      "ruff_format_direct": "PASS_2_FILES_ALREADY_FORMATTED",
+      "mypy_direct": "PASS_ZERO_ISSUES_2_FILES",
+      "format_global": "PASS",
+      "lint_global": "PASS",
+      "typecheck_global": "PASS",
+      "modularity": "PASS_ZERO_ERRORS_24_LEGACY_WARNINGS",
+      "doctor": "PASS_81_OF_81",
+      "phase_b": "PASS_ERRORS_ZERO",
+      "phase_c": "PASS_ERRORS_ZERO",
+      "phase_f": "PASS_ERRORS_ZERO_OUTPUT_BYTES_STABLE",
+      "final_readiness_update": "PASS_A_THROUGH_G_ERRORS_ZERO_OUTPUT_BYTES_STABLE",
+      "final_readiness_check": "PASS_A_THROUGH_G_ERRORS_ZERO",
+      "markdown_links_checked": 2414
+    },
+    "toolchain_reuse": {
+      "mechanism": "LOCAL_IGNORED_JUNCTIONS_TO_PINNED_MAIN_WORKTREE_INSTALLATION",
+      "dependency_installation": false,
+      "manifests_or_locks_changed": false
+    },
+    "ci_at_reviewed_head": {
+      "head": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+      "pr-title": "SUCCESS",
+      "architecture-boundaries / validate": "SUCCESS",
+      "repository-governance / validate": "SUCCESS"
+    }
+  },
+  "criteria": {
+    "AC-FOUND-0006-GATE-01": {
+      "status": "PASS",
+      "formal_pass": true,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-01",
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
+    },
+    "AC-FOUND-0006-GATE-02": {
+      "status": "PASS",
+      "formal_pass": true,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-02",
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
+    },
+    "AC-FOUND-0006-GATE-03": {
+      "status": "PASS",
+      "formal_pass": true,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-03",
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
+    },
+    "AC-FOUND-0006-GATE-04": {
+      "status": "PASS",
+      "formal_pass": true,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-04",
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
+    },
+    "AC-FOUND-0006-GATE-05": {
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "formal_pass": false,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-05",
+      "assurance": "HUMAN_INDEPENDENT_REVIEW_NOT_EXECUTED_WAIVER_NOT_PASS"
+    },
+    "AC-FOUND-0006-GATE-06": {
+      "status": "PASS",
+      "formal_pass": true,
+      "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-06",
+      "assurance": "COMPLETE_REPRODUCIBLE_BUNDLE_AND_HANDOFF"
+    }
+  },
+  "reviews": {
+    "CODEX_REVIEW": "EXECUTED",
+    "CODEX_REREVIEW": "EXECUTED",
+    "CODEX_REREVIEW_RESULT": "FOUND_0006_IMPLEMENTATION_REREVIEW_APPROVED",
+    "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED",
+    "OWNER_DECISION": "APPROVE_IMPLEMENTATION_INTEGRATION",
+    "WAIVER_STATUS": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+  },
+  "gates": {
+    "GATE-01": "PASS",
+    "GATE-02": "PASS",
+    "GATE-03": "PASS",
+    "GATE-04": "PASS",
+    "GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "GATE-06": "PASS"
+  },
+  "matrix_control": {
+    "file_plan_transitions": [
+      "10-audit/evidence/FOUND-0006/A0.1/review.json: PLANNED_NOT_CREATED -> EXISTS",
+      "platform/contracts-kernel/contracts-manifest.json: PLANNED_NOT_CREATED -> EXISTS",
+      "10-audit/tests/test_sync_contract_registry.py: PLANNED_NOT_CREATED -> EXISTS"
+    ],
+    "criteria_matrix": "BYTE_IDENTICAL_REQUIRED",
+    "occurrence_matrix": "BYTE_IDENTICAL_REQUIRED",
+    "issue_matrix": "BYTE_IDENTICAL_REQUIRED",
+    "collision_register": "BYTE_IDENTICAL_REQUIRED"
+  },
+  "hashes": {
+    "algorithm": "SHA-256",
+    "normalization": "raw bytes",
+    "artifacts": {
+      "08-delivery/issues/FOUND-0006.md": "9ddadc3043a6105e0500e852e4522e9925dbfdbb17de5367c61634644d2deb66",
+      "08-delivery/file-plans/FOUND-0006.md": "5205e742bd3aed34e2fdefe4e088f26e48921f97edeedb8a21c1b0d457071b81",
+      "08-delivery/test-plans/FOUND-0006.md": "e8ebbf15e75cce70c59f89bf9ce2c5dd8e5e40892a8ecd95d9a32bb8e0028d3b",
+      "platform/contracts-kernel/README.md": "f55d8a79c0554e805802b6cf035c0ef18cdadfa3314e911ab8e6c22eda23d8ea",
+      "platform/contracts-kernel/contracts-manifest.json": "40615dad9fdaa50ebaf5c1ea779a921a99585c5a94d07cb06ff09159edf4c616",
+      "10-audit/sync_contract_registry.py": "c7d9b50d34d7467bf78010a155de265901297f81e351fc1b2c5d21f9a1e5ca4e",
+      "10-audit/tests/test_sync_contract_registry.py": "129b38d5807ec1ca09f0730ec91dad595053c440bade3588e73dd1272b381106",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "1d62c52e57bbd2fcd8d9f51d030b7bb941102b06a2c432de747074eed051278c",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "d048890b83fe8d24d9cae6cf1a161f7738a36154ed7952cf57c60c25d7dcd503",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "828f39eacd337787cdf4ee160a6952b920ddb3a7b51811bba6781c9d20d887cc",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "d156e1e975698395a574c8b21c9b982e870f2c7a4a1bd6823e5b46e8ec23749b",
+      "10-audit/phase-f-validation.json": "ce1b228f42daf54f352e14b1906bda982ab41d3693fa9990de275a466ee16d99",
+      "10-audit/final-readiness-validation.json": "03b128ecf6d1037dd3e8c470929eb76797228dce93c0bf6f87711d87ec94bb80"
+    },
+    "self_hash": "NOT_RECORDED_SELF_REFERENTIAL"
+  },
+  "boundaries": {
+    "platform_is_bounded_context": false,
+    "producer_owned_sources_preserved": true,
+    "projection_root": "05-contracts",
+    "openapi": false,
+    "endpoints": false,
+    "clients": false,
+    "sdk": false,
+    "generator": false,
+    "dependency_manifests_changed": false,
+    "lockfiles_changed": false,
+    "workflows_changed": false
+  },
+  "findings": {
+    "BLOCKER": 0,
+    "HIGH": 0,
+    "MEDIUM": 0,
+    "LOW": 0,
+    "note": "Re-review resolved both HIGH findings; no BLOCKER or HIGH remains. GATE-05 is waived by the Owner and is not PASS."
+  },
+  "limitations": [
+    "Direct Python checks are LOCAL_REQUIRED and NOT_COVERED by current CI.",
+    "Current-head CI can only be observed after push and is not embedded recursively.",
+    "The Windows symlink-escape test is skipped when privilege error 1314 prevents file symlink creation; all other 19 focused tests execute."
+  ],
+  "rollback": {
+    "before_merge": "Revert/discard only the dedicated FOUND-0006 branch changes.",
+    "after_merge": "Use a dedicated reviewed git revert; restore only the three FOUND-0006 existence rows and regenerate authorized projections; preserve evidence."
+  },
+  "handoff": {
+    "summary": "120-entry contracts manifest, fail-closed registry, positive/negative tests, kernel policy and controlled administrative reconciliation.",
+    "next": "Create the final assurance commit, confirm CI, squash merge, run post-merge validation and reconcile issue and Project state.",
+    "pending": [
+      "final assurance commit",
+      "push",
+      "CI",
+      "squash merge",
+      "post-merge validation",
+      "issue and Project reconciliation"
+    ]
+  },
+  "timestamps": {
+    "bundle_created_at": "2026-08-02T02:20:05.3738142-03:00",
+    "validation_completed_at": "2026-08-02T03:44:17.0309028-03:00",
+    "commit_created_at": null,
+    "push_completed_at": null,
+    "pull_request_created_at": "2026-08-02T05:32:04Z"
+  }
+}
