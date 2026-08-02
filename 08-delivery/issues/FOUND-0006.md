@@ -2,34 +2,98 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
-- **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
+- **Status de implementação material:** `NOT_STARTED`
+- **Estado do planejamento original:** `COMPLETED_DOCUMENTALLY / SUPERSEDED_BEFORE_IMPLEMENTATION`
+- **Estado da remediação do file plan:** `PLANNING_REMEDIATION_COMPLETED_LOCALLY`
+- **Estado remoto observado do Project em 2026-08-01:** `In progress` — compatível com trabalho administrativo ativo; não declara implementação material iniciada
 - **Etapa:** A0 — Fundação arquitetural
-- **Sprint:** A0.1
-- **Fonte:** Fase A consolidada, aprovada em 2026-07-15
-- **Autoridade:** ADRs aceitos, contratos da Fase A e revisão de requisitos da Fase B
+- **Sprint / ocorrência:** `A0.1` / `FOUND-0006@A0.1`
+- **Fonte:** Fase A consolidada, Fase B aprovada e decisões explícitas do Owner `OD-FOUND-0006-01..10`
+- **Autoridade:** ADR-037, contratos públicos vigentes, matrizes canônicas e decisões do Owner registradas nesta remediação
 
-## Objetivo
+## Objetivo remediado
 
-Preparar package de contracts e geração de cliente.
+Definir boundaries contratuais executáveis, manifesto central, registro de
+source/owner/versão/projeção e sincronização determinística entre fontes
+producer-owned e a projeção documental, sem implementar OpenAPI, clientes,
+geradores, SDKs, endpoints ou publicação de package.
+
+## Fronteira vinculante FOUND-0006 × FOUND-0051
+
+### FOUND-0006 entrega
+
+- boundaries contratuais executáveis;
+- manifesto central e política de source-of-truth;
+- ownership, versão, formato, status, consumers e projeção;
+- validações de ownership, duplicidade, inversão source/projection e drift;
+- sincronização determinística e falha fechada;
+- documentação, testes e evidência administrativa em bundle único.
+
+### FOUND-0006 não entrega
+
+- endpoints, OpenAPI concreto ou placeholder;
+- clientes TypeScript/Python, SDK ou integração funcional com frontend;
+- gerador ou compatibility checker de API;
+- package npm/Python/publicável;
+- schemas funcionais novos, códigos concretos de erro ou payloads concretos de eventos.
+
+OpenAPI, compatibilidade e geração de clientes pertencem principalmente à
+`FOUND-0051`. Códigos executáveis de erro permanecem destinados à `FOUND-0044`;
+payloads e semântica de contratos concretos permanecem com as futuras issues
+produtoras.
+
+## Decisões do Owner aplicadas
+
+- `OD-FOUND-0006-01`: escopo reduzido a boundaries, manifesto, registry,
+  sincronização, política, testes e evidência administrativa.
+- `OD-FOUND-0006-02`: reutilizar exclusivamente `/platform/contracts-kernel/`;
+  nenhum package genérico paralelo.
+- `OD-FOUND-0006-03`: sources canônicos em
+  `/contexts/<context>/contracts-public/` e
+  `/platform/contracts-kernel/contracts-public/`; `/05-contracts/` é projeção
+  derivada e não recebe edição manual.
+- `OD-FOUND-0006-04`: OpenAPI futuro deriva da borda FastAPI; nenhuma decisão
+  de endpoint, Pydantic, FastAPI ou gerador nesta issue.
+- `OD-FOUND-0006-05`: envelope/convenções de erro pertencem a `PLATFORM`;
+  códigos concretos pertencem ao produtor; exceptions internas não são
+  contratos públicos.
+- `OD-FOUND-0006-06`: envelope de eventos pertence ao kernel; payload, tipo e
+  semântica pertencem ao produtor; evento interno não é automaticamente evento
+  de integração.
+- `OD-FOUND-0006-07`: `platform/contracts-kernel` é package arquitetural e
+  superfície governada, não package distribuível.
+- `OD-FOUND-0006-08`: evidência futura única em
+  `/10-audit/evidence/FOUND-0006/A0.1/review.json`.
+- `OD-FOUND-0006-09`: autoria, automação, Codex review, decisão do Owner,
+  waiver e revisão humana independente são estados distintos; waiver nunca é
+  `PASS`.
+- `OD-FOUND-0006-10`: as cinco duplicatas da matriz C ficam fora do escopo e
+  exigem follow-up próprio.
 
 ## Dependências
 
-FOUND-0001
+- **Normativa:** `FOUND-0001` — satisfeita na baseline reconciliada.
+- **Gate de sprint:** `A0.1<-ENTRY`.
+- **Derivadas da Fase F:** nenhuma adicional.
 
 ## Referências obrigatórias
 
-- **ADRs:** ADR-037
-- **Contratos:** `05-contracts/API.md`, `05-contracts/ERRORS.md`, `05-contracts/EVENTS.md`
+- **ADR:** ADR-037.
+- **Contratos:** `05-contracts/API.md`, `05-contracts/ERRORS.md`,
+  `05-contracts/EVENTS.md`.
+- **Autoridades de source:** `05-contracts/README.md` e
+  `03-architecture/MONOREPO_LAYOUT.md`.
+- **Planos:** `08-delivery/file-plans/FOUND-0006.md` e
+  `08-delivery/test-plans/FOUND-0006.md`.
 
-## Entregáveis mínimos
+## Entregáveis mínimos futuros
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [ ] manifesto central versionado e validado;
+- [ ] ownership, boundaries e source-of-truth explícitos;
+- [ ] sincronização determinística com detecção de drift e falha fechada;
+- [ ] testes positivos e negativos do manifesto e do registry;
+- [ ] integração apenas com gates já materializados;
+- [ ] evidence bundle único, handoff e rollback registrados.
 
 ## Critérios de aceite
 
@@ -40,89 +104,113 @@ FOUND-0001
 - [ ] revisão independente concluída;
 - [ ] evidências anexadas ao handoff.
 
-
 <!-- PHASE_C_DDD_START -->
 ## Enquadramento DDD — Fase C revalidada
 
-- **Status da correção Fase C:** `IMPLEMENTED_IN_REPOSITORY` — enquadramento, destinos e slices aplicados; implementação funcional da issue segue o status documental próprio.
-- **Bounded Context primário:** `N/A`
-- **Escopo transversal:** `PLATFORM` — explicitamente não é um Bounded Context
-- **Bounded Contexts impactados:** Nenhum
-- **Classificação:** `cross_context_foundation`
-- **Aggregates/conceitos:** ArchitecturePolicy
-- **Regra de ownership:** Estrutura e gates que governam todos os contextos; não possui dados de negócio.
-- **Integração:** domínio/aplicação não importam outro contexto; usar port local, contrato publicado, evento versionado e outbox.
-- **Destinos normativos:** `/platform/architecture`.
+- **Bounded Context primário:** `N/A`.
+- **Escopo transversal:** `PLATFORM` — explicitamente não é Bounded Context.
+- **Bounded Contexts impactados:** nenhum com write ownership de negócio.
+- **Classificação:** `cross_context_foundation`.
+- **Conceito:** `ArchitecturePolicy` / contract governance.
+- **Regra de ownership:** cada producer context conserva ownership semântico;
+  o kernel possui apenas convenções, envelopes e primitives transversais.
+- **Integração:** consumidores usam contratos publicados; domínio/aplicação não
+  importam internals de outro contexto.
+- **Destino normativo desta ocorrência:** `/platform/contracts-kernel/` e o
+  registry administrativo em `/10-audit/`.
 
-### Slices de implementação
+### Slice de implementação futura
 
 | Escopo | Papel | Destino |
 |---|---|---|
-| PLATFORM | governança/adapters/harness sem write ownership de negócio | `/platform/architecture` |
+| PLATFORM | governança contratual, manifesto, sincronização e testes sem write ownership de negócio | `/platform/contracts-kernel/`; `/10-audit/` |
+
+### Follow-up fora do escopo
+
+As duplicatas `IDENTITY_PUBLIC.md`, `PROJECTS_PUBLIC.md`, `EDITING_PUBLIC.md`,
+`SEGMENTATION_PUBLIC.md` e `ANALYSIS_PUBLIC.md` em
+`10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv` permanecem inalteradas e devem
+ser tratadas por ocorrência própria. A FOUND-0006 não as corrige incidentalmente.
 
 <!-- PHASE_C_DDD_END -->
+
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+A issue somente pode ser marcada `DONE` após implementação futura integrada,
+evidência factual e gates aplicáveis. A remediação do planejamento não inicia
+runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 <!-- PHASE_F_REVIEW_START -->
-## Plano executável e revisão — Fase F revalidada
+## Plano executável e revisão — Fase F revalidada e remediada
 
 ### Sprint e ocorrências
 
-| Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
+| Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Implementação material |
 |---|---|---|---:|---|
-| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Preparar package de contracts e geração de cliente. | YES | `NOT_STARTED` |
+| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Manifesto, boundaries, registry, sincronização, testes e evidência administrativa. | YES | `NOT_STARTED` |
 
 ### Dependências
 
-- **Dependências normativas da Fase B:** `FOUND-0001`.
-- **Dependências de execução derivadas na Fase F:** nenhuma adicional.
-- **Gate(s) de sprint:** `A0.1<-ENTRY`.
-- **Regra:** dependência derivada organiza execução técnica; não amplia requisito funcional nem substitui a autoridade da Fase B.
+- **Dependência normativa:** `FOUND-0001`, satisfeita na baseline.
+- **Dependências derivadas da Fase F:** nenhuma adicional.
+- **Gate do sprint:** `A0.1<-ENTRY`.
 
 ### Arquivos
 
-- **Plano completo:** [`08-delivery/file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
-- **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
+- **File plan path-exact:** [`../file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md).
+- **Estado:** arquivos futuros permanecem `PLANNED_NOT_CREATED`; runtime
+  material continua `NOT_STARTED`.
+- **Mudança fora do plano:** exige `OWNER_APPROVAL_REQUIRED` antes da escrita.
 
 ### API, Banco, Frontend, Geo e IA
 
 | Superfície | Modo | Justificativa semântica |
 |---|---|---|
-| API | `CONTRACT` | define ou altera contrato/política desta superfície sem declarar runtime concluído; decisão baseada em “Centralizar contratos compartilhados” e no objetivo: Preparar package de contracts e geração de cliente. |
-| Banco | `N/A` | não há mudança nem obrigação específica nesta superfície; decisão baseada em “Centralizar contratos compartilhados” e no objetivo: Preparar package de contracts e geração de cliente. |
-| Frontend | `CONSUMER` | consome ou impacta esta superfície, mas não é seu write owner; decisão baseada em “Centralizar contratos compartilhados” e no objetivo: Preparar package de contracts e geração de cliente. |
-| Geo | `N/A` | não há mudança nem obrigação específica nesta superfície; decisão baseada em “Centralizar contratos compartilhados” e no objetivo: Preparar package de contracts e geração de cliente. |
-| IA | `N/A` | não há mudança nem obrigação específica nesta superfície; decisão baseada em “Centralizar contratos compartilhados” e no objetivo: Preparar package de contracts e geração de cliente. |
+| API | `CONTRACT` | governa boundary e source-of-truth, sem criar OpenAPI, endpoint, modelo ou cliente |
+| Banco | `N/A` | nenhuma migration, schema ou persistência |
+| Frontend | `N/A` | nenhum cliente ou integração funcional |
+| Geo | `N/A` | nenhum contrato geoespacial funcional novo |
+| IA | `N/A` | nenhum contrato de modelo ou runtime novo |
 
 ### Testes
 
-- **Plano completo:** [`08-delivery/test-plans/FOUND-0006.md`](../test-plans/FOUND-0006.md)
-- **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Test plan reconciliado:** [`../test-plans/FOUND-0006.md`](../test-plans/FOUND-0006.md).
+- **Critérios canônicos:** `6` (`0` requisitos funcionais + `6` issue gates),
+  preservados literalmente.
+- **Estado:** `NOT_EXECUTED`; esta remediação não executa a futura suíte do
+  manifesto/registry nem converte plano em evidência.
 
 ### Artefatos
 
-- `AUDIT`: `/10-audit/evidence/FOUND-0006/<sprint>/review.json`;
-- `REPORT`: resultados de testes por `criterion_id`;
-- `FILE_PLAN`: `/08-delivery/file-plans/FOUND-0006.md`;
-- `TEST_PLAN`: `/08-delivery/test-plans/FOUND-0006.md`;
-- artefatos técnicos adicionais conforme os modos de superfície, sempre com hash, lineage, versão, ambiente e owner.
+- **Evidence bundle futuro único:**
+  `/10-audit/evidence/FOUND-0006/A0.1/review.json`, com resultados separados por
+  `criterion_id`.
+- **Manifesto futuro:** `/platform/contracts-kernel/contracts-manifest.json`.
+- **Registry futuro:** `/10-audit/sync_contract_registry.py`.
 
 ### Critérios
 
-- A fonte canônica é `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`; checkboxes auxiliares não são recontados como critérios de aceite.
-- Cada critério possui `criterion_id`, oráculo canônico, tipo de teste, evidência planejada e estado de execução.
-- Issues multi-sprint somente podem ser encerradas pela ocorrência com `closure_authority=YES`, após validar evidências das ocorrências anteriores.
+- a fonte canônica permanece
+  `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`;
+- os seis textos canônicos não foram reescritos;
+- PASS, FAIL e NOT_EXECUTED são definidos no test plan por `criterion_id`;
+- waiver nunca é `PASS`.
 
 ### Review
 
-- **Reviewers mínimos:** Tech Lead + QA independente + API Contract Owner.
-- **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
-- **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- autoria, automação, `CODEX_REVIEW`, decisão do Owner, eventual waiver e
+  `HUMAN_INDEPENDENT_REVIEW` devem ser registrados separadamente;
+- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` enquanto não existir revisor humano
+  independente elegível;
+- Owner review e Codex review não equivalem a revisão humana independente;
+- waiver não é `PASS`; `BLOCKER/HIGH` aberto impede integração.
+
+### Estado administrativo
+
+- **Planejamento original:** concluído documentalmente, porém substituído antes
+  de implementação.
+- **File plan:** remediado nesta branch local e sujeito a review/integração.
+- **Project remoto:** `In progress`, sem mutação nesta sessão.
+- **Implementação material:** `NOT_STARTED`.
 
 <!-- PHASE_F_REVIEW_END -->
