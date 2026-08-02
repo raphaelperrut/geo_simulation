@@ -54,6 +54,11 @@ SUPPLEMENTAL_PREFIXES = (
     "examples/yaml/",
     "reference/",
 )
+PROJECTION_ADMINISTRATIVE_DOCUMENTS = {
+    "05-contracts/CONTEXT_OWNERSHIP.md",
+    "05-contracts/PHASE_E_SPECIFICATION_SUITE.md",
+    "05-contracts/README.md",
+}
 
 
 @dataclass(frozen=True)
@@ -62,6 +67,8 @@ class Entry:
     owner: str
     source: str
     projection: str
+    source_path: Path
+    projection_path: Path
 
 
 def add_error(errors: list[str], message: str) -> None:
@@ -69,39 +76,48 @@ def add_error(errors: list[str], message: str) -> None:
         errors.append(message)
 
 
-def relative_file(path: str) -> Path:
-    return ROOT.joinpath(*PurePosixPath(path).parts)
-
-
-def path_error(value: object, field: str) -> str | None:
+def repository_file(value: object, field: str) -> tuple[Path | None, str | None]:
     if not isinstance(value, str) or not value:
-        return f"{field} must be a non-empty string"
+        return None, f"{field} must be a non-empty string"
     if "\\" in value or PurePosixPath(value).is_absolute() or re.match(r"^[A-Za-z]:", value):
-        return f"{field} must be a relative POSIX path: {value!r}"
+        return None, f"{field} must be a relative POSIX path: {value!r}"
     if any(part in {"", ".", ".."} for part in value.split("/")):
-        return f"{field} is not normalized: {value!r}"
+        return None, f"{field} is not normalized: {value!r}"
+    candidate = ROOT.joinpath(*PurePosixPath(value).parts)
     try:
-        relative_file(value).resolve().relative_to(ROOT.resolve())
-    except ValueError:
-        return f"{field} escapes repository root: {value!r}"
-    return None
+        root = ROOT.resolve(strict=True)
+        resolved = candidate.resolve(strict=False)
+        resolved.relative_to(root)
+    except (OSError, RuntimeError, ValueError):
+        return None, f"{field} escapes repository root: {value!r}"
+    return resolved, None
 
 
-def eligible_relative_paths(owner_root: str) -> set[str]:
-    base = relative_file(owner_root)
+def eligible_relative_paths(owner_root: str, errors: list[str]) -> set[str]:
+    base = ROOT.joinpath(*PurePosixPath(owner_root).parts)
     schemas = {
         path.name.removesuffix(".schema.json") for path in (base / "schemas").glob("*.schema.json")
     }
     eligible: set[str] = set()
-    for path in base.rglob("*"):
-        if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
+    for candidate in base.rglob("*"):
+        relative = candidate.relative_to(base).as_posix()
+        relative_to_root = candidate.relative_to(ROOT).as_posix()
+        path, message = repository_file(relative_to_root, "eligible source path")
+        if message:
+            add_error(errors, message)
             continue
-        relative = path.relative_to(base).as_posix()
+        if (
+            path is None
+            or not path.is_file()
+            or "__pycache__" in path.parts
+            or path.suffix == ".pyc"
+        ):
+            continue
         is_fixture = (
             relative.startswith(("examples/valid/", "examples/invalid/")) and path.stem in schemas
         )
         if (
-            (path.parent == base and path.name != "README.md")
+            (candidate.parent == base and path.name != "README.md")
             or relative.startswith("schemas/")
             or any(relative.startswith(prefix) for prefix in SUPPLEMENTAL_PREFIXES)
             or is_fixture
@@ -110,12 +126,28 @@ def eligible_relative_paths(owner_root: str) -> set[str]:
     return eligible
 
 
-def discover_sources() -> set[str]:
+def discover_sources(errors: list[str]) -> set[str]:
     return {
         f"{root}/{relative}"
         for root in OWNERS.values()
-        for relative in eligible_relative_paths(root)
+        for relative in eligible_relative_paths(root, errors)
     }
+
+
+def discover_projections(errors: list[str]) -> set[str]:
+    base = ROOT / PROJECTION_ROOT
+    eligible: set[str] = set()
+    for candidate in base.rglob("*"):
+        relative = candidate.relative_to(ROOT).as_posix()
+        path, message = repository_file(relative, "eligible projection path")
+        if message:
+            add_error(errors, message)
+            continue
+        if path is None or not path.is_file():
+            continue
+        if relative not in PROJECTION_ADMINISTRATIVE_DOCUMENTS:
+            eligible.add(relative)
+    return eligible
 
 
 def parse_manifest(errors: list[str]) -> JsonObject | None:
@@ -196,19 +228,32 @@ def build_entry(raw_value: object, index: int, errors: list[str]) -> Entry | Non
         add_error(errors, f"entry[{index}] must be an object")
         return None
     raw = cast(JsonObject, raw_value)
+    previous_error_count = len(errors)
     if set(raw) != ENTRY_FIELDS:
         add_error(errors, f"entry[{index}] fields must be {sorted(ENTRY_FIELDS)}")
     validate_scalar_fields(raw, index, errors)
     validate_policy_fields(raw, index, errors)
-    for field in ("source", "projection"):
-        message = path_error(raw.get(field), f"entry[{index}].{field}")
-        if message:
+    source_path, source_error = repository_file(raw.get("source"), f"entry[{index}].source")
+    projection_path, projection_error = repository_file(
+        raw.get("projection"), f"entry[{index}].projection"
+    )
+    for message in (source_error, projection_error):
+        if message is not None:
             add_error(errors, message)
     validate_direction(raw, index, errors)
     values = (raw.get("id"), raw.get("owner"), raw.get("source"), raw.get("projection"))
-    if not all(isinstance(value, str) for value in values):
+    if (
+        len(errors) != previous_error_count
+        or not all(isinstance(value, str) for value in values)
+        or source_path is None
+        or projection_path is None
+    ):
         return None
-    return Entry(*cast(tuple[str, str, str, str], values))
+    return Entry(
+        *cast(tuple[str, str, str, str], values),
+        source_path=source_path,
+        projection_path=projection_path,
+    )
 
 
 def duplicate_errors(entries: list[Entry], errors: list[str]) -> None:
@@ -219,7 +264,7 @@ def duplicate_errors(entries: list[Entry], errors: list[str]) -> None:
 
 
 def validate_coverage(entries: list[Entry], errors: list[str]) -> set[str]:
-    eligible = discover_sources()
+    eligible = discover_sources(errors)
     registered = {entry.source for entry in entries}
     for source in sorted(eligible - registered):
         add_error(errors, f"eligible public contract missing from manifest: {source}")
@@ -228,10 +273,20 @@ def validate_coverage(entries: list[Entry], errors: list[str]) -> set[str]:
     return eligible
 
 
+def validate_projection_coverage(entries: list[Entry], errors: list[str]) -> set[str]:
+    eligible = discover_projections(errors)
+    registered = {entry.projection for entry in entries}
+    for projection in sorted(eligible - registered):
+        add_error(errors, f"eligible projection missing from manifest: {projection}")
+    for projection in sorted(registered - eligible):
+        add_error(errors, f"manifest projection is not an eligible projection: {projection}")
+    return eligible
+
+
 def validate_files(entries: list[Entry], check: bool, errors: list[str]) -> int:
     synchronized = 0
     for entry in entries:
-        source, projection = relative_file(entry.source), relative_file(entry.projection)
+        source, projection = entry.source_path, entry.projection_path
         if not source.is_file():
             add_error(errors, f"missing source: {entry.source}")
             continue
@@ -281,7 +336,7 @@ def atomic_copy(source: Path, projection: Path) -> None:
 def update_projections(entries: list[Entry], errors: list[str]) -> int:
     updated = 0
     for entry in entries:
-        source, projection = relative_file(entry.source), relative_file(entry.projection)
+        source, projection = entry.source_path, entry.projection_path
         if not source.is_file():
             add_error(errors, f"missing source: {entry.source}")
             continue
@@ -314,13 +369,14 @@ def run_registry(check: bool = True) -> JsonObject:
     ]
     duplicate_errors(entries, errors)
     sources = validate_coverage(entries, errors)
+    projections = validate_projection_coverage(entries, errors)
     validate_order(payload, entries, errors)
     updated = 0 if check or errors else update_projections(entries, errors)
     synchronized = validate_files(entries, True, errors)
     counts = {
         "entries": len(entries),
         "sources": len(sources),
-        "projections": len({entry.projection for entry in entries}),
+        "projections": len(projections),
         "synchronized": synchronized,
         "updated": updated,
     }

@@ -10,6 +10,7 @@ import unittest
 from collections.abc import Callable
 from pathlib import Path
 from typing import cast
+from unittest import mock
 
 AUDIT_DIR = Path(__file__).resolve().parents[1]
 ROOT = AUDIT_DIR.parent
@@ -117,6 +118,20 @@ class RegistryFixtureTests(unittest.TestCase):
         self.assertTrue(any(fragment in error for error in errors))
         return result
 
+    def guarded_read_bytes(self) -> tuple[list[Path], Callable[[Path], bytes]]:
+        repository_root = self.root.resolve()
+        external_reads: list[Path] = []
+        original = Path.read_bytes
+
+        def read_bytes(path: Path) -> bytes:
+            resolved = path.resolve()
+            if not resolved.is_relative_to(repository_root):
+                external_reads.append(resolved)
+                raise AssertionError(f"external read attempted: {resolved}")
+            return original(path)
+
+        return external_reads, read_bytes
+
     def mutate(self, mutation: Mutation) -> None:
         payload = copy.deepcopy(self.payload)
         mutation(payload)
@@ -215,6 +230,47 @@ class RegistryFixtureTests(unittest.TestCase):
                 )
                 self.assert_failure(fragment)
 
+    def test_traversal_and_absolute_paths_never_read_outside_repository(self) -> None:
+        outside = self.root.parent / "outside-secret"
+        outside.write_bytes(b"secret\n")
+        cases = (
+            ("source", "../outside-secret", "source is not normalized"),
+            ("projection", "../outside-secret", "projection is not normalized"),
+            ("source", outside.as_posix(), "source must be a relative POSIX path"),
+            ("projection", outside.as_posix(), "projection must be a relative POSIX path"),
+        )
+        for field, value, fragment in cases:
+            with self.subTest(field=field, value=value):
+                self.write_manifest(
+                    {"schema_version": "1.0.0", "entries": [self.entry(**{field: value})]}
+                )
+                external_reads, guarded = self.guarded_read_bytes()
+                with mock.patch.object(Path, "read_bytes", guarded):
+                    self.assert_failure(fragment)
+                self.assertEqual(external_reads, [])
+
+    def test_symlink_escape_never_reads_outside_repository(self) -> None:
+        outside = self.root.parent / "outside-secret"
+        outside.write_bytes(b"secret\n")
+        try:
+            self.source.unlink()
+            self.source.symlink_to(outside)
+        except OSError as exc:
+            self.skipTest(f"file symlinks are not supported: {exc}")
+
+        for field, path in (("source", self.source), ("projection", self.projection)):
+            with self.subTest(field=field):
+                if not path.is_symlink():
+                    path.unlink()
+                    path.symlink_to(outside)
+                self.write_manifest(self.payload)
+                external_reads, guarded = self.guarded_read_bytes()
+                with mock.patch.object(Path, "read_bytes", guarded):
+                    self.assert_failure(f"entry[0].{field} escapes repository root")
+                self.assertEqual(external_reads, [])
+                path.unlink()
+                path.write_bytes(b"contract\n")
+
     def test_source_projection_inversion_fails_closed(self) -> None:
         cases = (
             (self.entry(source="05-contracts/API.md"), "source is in derived area"),
@@ -237,6 +293,10 @@ class RegistryFixtureTests(unittest.TestCase):
     def test_unregistered_eligible_contract_fails_closed(self) -> None:
         (self.source.parent / "ERRORS.md").write_bytes(b"errors\n")
         self.assert_failure("eligible public contract missing from manifest")
+
+    def test_unregistered_eligible_projection_fails_closed(self) -> None:
+        (self.projection.parent / "SHADOW.md").write_bytes(b"shadow\n")
+        self.assert_failure("eligible projection missing from manifest: 05-contracts/SHADOW.md")
 
     def test_orphan_and_private_entries_fail_closed(self) -> None:
         readme = self.source.parent / "README.md"
