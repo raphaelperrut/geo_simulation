@@ -2,7 +2,7 @@
 
 - **Issue / ocorrência:** `FOUND-0006` / `FOUND-0006@A0.1`.
 - **Owner primário:** `PLATFORM`.
-- **Status:** `FILE_PLAN_REMEDIATED / PLANNED_NOT_IMPLEMENTED`.
+- **Status:** `FILE_PLAN_REMEDIATED / REVIEW_FINDINGS_RECONCILED / PLANNED_NOT_IMPLEMENTED`.
 - **Baseline da remediação:** `001171074649c6605cff3085e12315c1d2588e9a`.
 - **Modo futuro:** `AUTHORIZED_PATHS_ONLY / SINGLE_WRITER / FAIL_CLOSED`.
 - **Regra:** as linhas abaixo autorizam apenas uma implementação futura; não
@@ -37,9 +37,54 @@ projeção derivada, nunca fonte de edição manual.
 | `DELIVERY` | `CREATE` | `/platform/contracts-kernel/contracts-manifest.json` | PLATFORM | `PLANNED_NOT_CREATED` | `NO` | manifesto central; validação JSON, schema/policy, unicidade e determinismo |
 | `DELIVERY` | `MODIFY_EXISTING` | `/10-audit/sync_contract_registry.py` | PLATFORM | `EXISTS` | `NO` | validar manifesto, sources, projections e drift em fail-closed; unit tests e `--check` |
 | `DELIVERY` | `CREATE` | `/10-audit/tests/test_sync_contract_registry.py` | QA | `PLANNED_NOT_CREATED` | `NO` | suíte canônica positiva/negativa do manifesto e registry; `unittest discover` |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | PLATFORM | `EXISTS` | `DOCUMENT_ONLY` | reconciliar as 14 linhas da ocorrência por manutenção manual controlada; Phase F |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv` | QA | `EXISTS` | `DOCUMENT_ONLY` | preservar os seis critérios/oráculos canônicos e reconciliar o perfil de execução; Phase F |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv` | PLATFORM | `EXISTS` | `DOCUMENT_ONLY` | reconciliar escopo e review da ocorrência sem alterar outra linha; Phase F |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv` | QA/Platform | `EXISTS` | `DOCUMENT_ONLY` | reconciliar review agregado da issue sem alteração lateral; Phase F |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | `DOCUMENT_ONLY` | projeção derivada pelo writer `validate_phase_f.py`; execução repetida e diff estável |
+| `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | `DOCUMENT_ONLY` | projeção derivada por `validate_final_readiness.py --update`; `--check` subsequente |
 
-Mudança fora dessas oito linhas exige parada, análise de impacto, novo file
+Mudança fora dessas quatorze linhas exige parada, análise de impacto, novo file
 plan, teste e justificativa, além de `OWNER_APPROVAL_REQUIRED` antes de escrita.
+
+## Cadeia administrativa e manutenção das projeções
+
+O histórico Git e a toolchain vigente confirmam que os quatro CSVs são matrizes
+canônicas versionadas sem writer materializado. Até existir writer aprovado,
+`OD-FOUND-0006-14` autoriza `CONTROLLED_MANUAL_MATRIX_UPDATE`, sempre por chave
+estável da FOUND-0006, com schema, header, ordenação, quoting, encoding e LF
+preservados. Os validators são os oráculos; edição lateral é proibida.
+
+| Projeção | Fonte canônica | Mecanismo | Condição, risco e rollback |
+|---|---|---|---|
+| `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | este file plan e existência física dos paths | manutenção manual restrita a `FOUND-0006@A0.1`; `validate_phase_f.py` valida | alterar somente ao mudar autorização/estado; risco de drift lateral; reverter exatamente as linhas `occurrence_id+path` |
+| `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv` | matriz B e test plan da ocorrência | manutenção manual restrita a `AC-FOUND-0006-*`; `validate_phase_f.py` valida | preservar texto/oráculo da matriz B; alterar somente perfil/evidência projetados; reverter as seis linhas pelos `criterion_id` |
+| `/10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv` | issue, file plan e test plan | manutenção manual da única linha `FOUND-0006@A0.1`; `validate_phase_f.py` valida | alterar somente escopo/review da ocorrência; reverter a linha exata |
+| `/10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv` | issue e projeção da ocorrência | manutenção manual da única linha `FOUND-0006`; `validate_phase_f.py` valida | alterar somente review agregado da issue; reverter a linha exata |
+| `/10-audit/phase-f-validation.json` | documentos e matrizes da Fase F | writer existente `validate_phase_f.py`; edição manual proibida | atualizar após os CSVs; repetir o validator e reverter o JSON junto da unidade administrativa |
+| `/10-audit/final-readiness-validation.json` | projeções A–G e árvore factual | writer existente `validate_final_readiness.py --update`; edição manual proibida | atualizar após Phase F; exigir `--check` e reverter junto da unidade administrativa |
+
+### Transição de existência futura
+
+1. preservar `PLANNED_NOT_CREATED` durante o planejamento;
+2. criar o manifesto, o teste do registry e o evidence bundle autorizados;
+3. reconciliar manualmente somente as linhas da FOUND-0006 nos quatro CSVs;
+4. mudar os três estados correspondentes para `EXISTS` conforme o schema;
+5. executar o writer de `phase-f-validation.json`;
+6. executar o writer de Final Readiness e depois `--check`;
+7. executar todos os checks e provar que nenhuma outra ocorrência mudou.
+
+A implementação não pode ser declarada pronta enquanto um artefato existente
+continuar falsamente projetado como `PLANNED_NOT_CREATED`.
+
+### Atomicidade futura
+
+Artefatos técnicos, evidence bundle, quatro matrizes e dois JSONs formam uma
+única reconciliação administrativa. A ordem obrigatória é implementar os
+artefatos autorizados, produzir evidência factual, atualizar as quatro matrizes,
+inspecionar o diff por chave, confirmar ausência de drift lateral, executar
+Phase F, executar Final Readiness `--update` e `--check` e confirmar a árvore
+coerente. Falha em qualquer parte impede PASS da Fase F.
 
 ## Conteúdo mínimo futuro do manifesto
 
@@ -113,6 +158,12 @@ da `PHASE_F_FILE_PLAN_MATRIX.csv`.
 | `/platform/contracts-kernel/contracts-manifest.json` | `NO_COLLISION` | nenhuma outra ocorrência reserva o path |
 | `/10-audit/sync_contract_registry.py` | `NO_COLLISION` | nenhuma outra ocorrência reserva o path |
 | `/10-audit/tests/test_sync_contract_registry.py` | `NO_COLLISION` | nenhuma outra ocorrência reserva o path |
+| `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | `SERIALIZE` | matriz central; delta manual limitado às linhas da ocorrência |
+| `/10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv` | `SERIALIZE` | matriz central; delta manual limitado aos seis critérios |
+| `/10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv` | `SERIALIZE` | matriz central; delta manual limitado à ocorrência |
+| `/10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv` | `SERIALIZE` | matriz central; delta manual limitado à issue |
+| `/10-audit/phase-f-validation.json` | `SERIALIZE` | projeção compartilhada atualizada somente pelo writer existente |
+| `/10-audit/final-readiness-validation.json` | `SERIALIZE` | projeção compartilhada atualizada somente pelo writer existente |
 
 O collision register canônico contém somente paths compartilhados por mais de
 uma ocorrência. Portanto, `NO_COLLISION` é representado pela ausência de linha;
@@ -142,6 +193,9 @@ a `PASS`.
 
 Antes da integração, reverter somente os arquivos autorizados da branch
 dedicada. Depois da integração, usar branch e PR próprios com `git revert`,
-preservar evidence histórica e regenerar projeções apenas pelos writers
-canônicos. Nenhum rollback pode editar manualmente `/05-contracts/`, apagar
-lineage ou reintroduzir o YAML superseded.
+preservar evidence histórica e reconciliar projeções pelos mecanismos
+autorizados. Nenhum rollback pode editar manualmente `/05-contracts/`, apagar
+lineage ou reintroduzir o YAML superseded. Para os quatro CSVs sem writer,
+rollback significa reversão exata das linhas da FOUND-0006 sob
+`CONTROLLED_MANUAL_MATRIX_UPDATE`; os dois JSONs devem ser regenerados por seus
+writers após a reversão.

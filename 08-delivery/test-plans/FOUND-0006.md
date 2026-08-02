@@ -17,20 +17,41 @@
 | Testes de audit | `python -m unittest discover -s 10-audit/tests -p "test_*.py" -v` | suíte canônica, incluindo `test_sync_contract_registry.py` |
 | Testes de dependency checker | `python -m unittest discover -s tools/architecture/tests -p "test_*.py" -v` | unit tests dos boundaries |
 | Dependency checker | `python tools/architecture/check_dependencies.py --root .` | direção de dependências e imports publicados |
-| Lint | `corepack pnpm@11.15.0 run lint` | lint unificado existente |
-| Format check | `corepack pnpm@11.15.0 run format-check` | formatação sem escrita |
-| Typecheck | `corepack pnpm@11.15.0 run typecheck` | mypy strict e TypeScript noEmit |
+| Lint global complementar | `corepack pnpm@11.15.0 run lint` | superfícies globais configuradas; não cobre os dois arquivos da FOUND-0006 |
+| Format check global complementar | `corepack pnpm@11.15.0 run format-check` | superfícies globais configuradas; não cobre os dois arquivos da FOUND-0006 |
+| Typecheck global complementar | `corepack pnpm@11.15.0 run typecheck` | alvos Python/TypeScript configurados; não cobre os dois arquivos da FOUND-0006 |
 | Modularity | `corepack pnpm@11.15.0 run modularity` | duplicidade, nomes genéricos e limites arquiteturais |
 | Doctor | `corepack pnpm@11.15.0 run doctor` | conformance da toolchain |
-| Phase F | `python 10-audit/validate_phase_f.py` | validação e writer canônico de `phase-f-validation.json`; diff deve permanecer vazio na implementação futura |
+| Phase F | `python 10-audit/validate_phase_f.py` | validação e writer canônico de `phase-f-validation.json`; segunda execução deve produzir bytes estáveis |
 | Final Readiness | `python 10-audit/validate_final_readiness.py --check` | freshness e coerência A–G em read-only |
 | Whitespace | `git diff --check` | integridade do diff |
 | Escopo | `git diff --name-only <BASE_SHA>...HEAD` | somente paths autorizados |
 | Árvore final | `git status --short --branch --untracked-files=all` | árvore limpa após o commit futuro |
 
-`lint`, `format-check`, `typecheck`, `modularity` e `Doctor` são aplicáveis à
-implementação Python e à integração administrativa. O workflow existente já
-executa o registry check e os validators; nenhum workflow novo é planejado.
+Os checks globais, `modularity` e Doctor são complementares. Eles não substituem
+as três verificações Python localizadas abaixo. O workflow existente executa o
+registry check e os validators, mas não os três comandos diretos; nenhum
+workflow novo é planejado.
+
+## Verificações Python localizadas — RR-002
+
+Os pins foram confirmados em `pyproject.toml`, `uv.lock`, `.python-version`,
+`package.json` e Doctor: Python `3.12.10`, Ruff `0.15.22` e mypy `2.3.0`.
+`uv run --no-sync` reutiliza o ambiente vigente sem sincronizar dependências,
+instalar pacotes ou alterar manifests/locks. Os comandos permanecem
+`NOT_EXECUTED` nesta remediação porque o teste futuro ainda não existe.
+
+| Test ID | Objetivo e paths | Ferramenta/pin | Comando local futuro | Esperado | Evidência futura | Requisito | CI atual |
+|---|---|---|---|---|---|---|---|
+| `TC-FOUND-0006-RUFF-LINT` | lint direto de `10-audit/sync_contract_registry.py` e `10-audit/tests/test_sync_contract_registry.py` | Ruff `0.15.22`; `pyproject.toml` + `uv.lock` + Doctor | `uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py` | exit code `0` | `review.json#/tests/TC-FOUND-0006-RUFF-LINT` | `LOCAL_REQUIRED` | `NOT_COVERED` |
+| `TC-FOUND-0006-RUFF-FORMAT` | format-check sem escrita dos mesmos dois paths | Ruff `0.15.22`; `pyproject.toml` + `uv.lock` + Doctor | `uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py` | exit code `0` e nenhum diff | `review.json#/tests/TC-FOUND-0006-RUFF-FORMAT` | `LOCAL_REQUIRED` | `NOT_COVERED` |
+| `TC-FOUND-0006-MYPY` | typecheck direto dos mesmos dois paths | mypy `2.3.0`; `pyproject.toml` + `uv.lock` + Doctor | `uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict 10-audit/sync_contract_registry.py 10-audit/tests/test_sync_contract_registry.py` | exit code `0` | `review.json#/tests/TC-FOUND-0006-MYPY` | `LOCAL_REQUIRED` | `NOT_COVERED` |
+
+`EXECUTION_REQUIREMENT=LOCAL_REQUIRED` e
+`CURRENT_CI_COVERAGE=NOT_COVERED` aplicam-se às três linhas. A implementação
+futura deve registrar comando, versão, ambiente, timestamp, exit code e saída
+no bundle; sucesso de `pnpm lint`, `pnpm format-check` ou `pnpm typecheck` não é
+evidência substituta.
 
 ## Testes do manifesto
 
@@ -79,7 +100,7 @@ entrada separada dentro do mesmo `review.json`.
 | `AC-FOUND-0006-GATE-01` | não inventa requisito de produto ainda não aprovado na Fase B; | diff path-exact; issue/ADR/contratos; ausência de OpenAPI, cliente, gerador e runtime funcional | `review.json#/criteria/AC-FOUND-0006-GATE-01` | diff limitado e fronteira FOUND-0006×FOUND-0051 respeitada | capacidade/path não autorizado ou fonte conflitante | review de escopo não executado |
 | `AC-FOUND-0006-GATE-02` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | manifesto preserva owner, source, versão, hash/lineage e consumers; registry não inverte authority | `review.json#/criteria/AC-FOUND-0006-GATE-02` | invariantes aplicáveis demonstradas; itens N/A justificados | perda/inversão de ownership, provenance, immutability ou scope aplicável | checks/review não executados |
 | `AC-FOUND-0006-GATE-03` | não cria dependência circular, função redundante ou módulo genérico sem owner; | dependency checker, modularity, IDs/sources/projections únicos e ausência de package paralelo | `review.json#/criteria/AC-FOUND-0006-GATE-03` | todos os checkers e casos de duplicidade passam | ciclo, duplicata, owner inválido ou módulo genérico | suíte/checkers não executados |
-| `AC-FOUND-0006-GATE-04` | lint/typecheck/test/doctor aplicáveis passam; | registry check; unittest audit/architecture; lint; format-check; typecheck; modularity; Doctor; Phase F; Final Readiness; `git diff --check` | `review.json#/criteria/AC-FOUND-0006-GATE-04` | todos os comandos aplicáveis retornam zero sem skip indevido | qualquer comando aplicável falha ou é omitido sem justificativa | um ou mais comandos ainda não executados |
+| `AC-FOUND-0006-GATE-04` | lint/typecheck/test/doctor aplicáveis passam; | testes funcionais do registry; Ruff lint direto; Ruff format-check direto; mypy direto; checks globais aplicáveis; modularity; Doctor; Phase F; Final Readiness; `git diff --check` | `review.json#/criteria/AC-FOUND-0006-GATE-04` | todos os comandos cumulativos retornam zero, sem skip indevido, com evidência factual no bundle | qualquer comando aplicável falha, fica sem evidência ou é omitido sem justificativa | um ou mais comandos ainda não executados |
 | `AC-FOUND-0006-GATE-05` | revisão independente concluída; | autoria, automação, Codex review, Owner decision, waiver e human independent review separados | `review.json#/criteria/AC-FOUND-0006-GATE-05` | somente humano independente elegível aprova sem `BLOCKER/HIGH` | finding impeditivo ou declaração falsa de independência | `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED`; estado planejado no modo single-owner |
 | `AC-FOUND-0006-GATE-06` | evidências anexadas ao handoff. | bundle parseável; comandos/exit codes/timestamps/hashes/lineage/findings/riscos/rollback; handoff aponta para o bundle | `review.json#/criteria/AC-FOUND-0006-GATE-06` | bundle único e handoff completos, reproduzíveis e vinculados aos seis IDs | evidência ausente, fragmentada, fabricada ou não reproduzível | bundle/handoff futuros ainda não produzidos |
 

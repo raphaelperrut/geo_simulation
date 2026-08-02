@@ -4,11 +4,11 @@
 
 - **Status de implementação material:** `NOT_STARTED`
 - **Estado do planejamento original:** `COMPLETED_DOCUMENTALLY / SUPERSEDED_BEFORE_IMPLEMENTATION`
-- **Estado da remediação do file plan:** `PLANNING_REMEDIATION_COMPLETED_LOCALLY`
+- **Estado da remediação do file plan:** `REVIEW_FINDINGS_REMEDIATED_LOCALLY`
 - **Estado remoto observado do Project em 2026-08-01:** `In progress` — compatível com trabalho administrativo ativo; não declara implementação material iniciada
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint / ocorrência:** `A0.1` / `FOUND-0006@A0.1`
-- **Fonte:** Fase A consolidada, Fase B aprovada e decisões explícitas do Owner `OD-FOUND-0006-01..10`
+- **Fonte:** Fase A consolidada, Fase B aprovada e decisões explícitas do Owner `OD-FOUND-0006-01..14`
 - **Autoridade:** ADR-037, contratos públicos vigentes, matrizes canônicas e decisões do Owner registradas nesta remediação
 
 ## Objetivo remediado
@@ -69,6 +69,33 @@ produtoras.
   `PASS`.
 - `OD-FOUND-0006-10`: as cinco duplicatas da matriz C ficam fora do escopo e
   exigem follow-up próprio.
+- `OD-FOUND-0006-11`: o file plan futuro inclui seis projeções administrativas
+  e totaliza quatorze paths, sem ampliar a implementação técnica.
+- `OD-FOUND-0006-12`: Ruff lint, Ruff format-check e mypy devem executar
+  diretamente sobre registry e teste, como `LOCAL_REQUIRED` não coberto pela CI.
+- `OD-FOUND-0006-13`: RR-003 é reconhecido como não bloqueante e não autoriza
+  reescrita do histórico.
+- `OD-FOUND-0006-14`: enquanto não existir writer versionado, os quatro CSVs
+  canônicos usam manutenção manual controlada, limitada às chaves da
+  FOUND-0006; os validators permanecem os oráculos.
+
+## Findings e correção factual de handoff
+
+- `RR-001 — BLOCKER`: `RESOLVED_IN_PLANNING` pelo file plan de 14 paths,
+  transição explícita `PLANNED_NOT_CREATED → EXISTS` e reconciliação atômica
+  dos quatro CSVs e dois JSONs administrativos.
+- `RR-002 — HIGH`: `RESOLVED_IN_PLANNING` por três comandos Python diretos e
+  pinados, classificados `LOCAL_REQUIRED / NOT_COVERED_BY_CURRENT_CI`; checks
+  globais são apenas complementares.
+- `RR-003 — LOW`: `ACKNOWLEDGED_NON_BLOCKING`; o commit
+  `d0bdd1dd52f795a304e50c37313f686b69f20541` restaurou os dois marcadores da
+  Fase C e também refinou a descrição do slice, dentro da boundary aprovada,
+  sem alterar file plan nem iniciar implementação. Correção histórica é
+  `NOT_REQUIRED`; futuras correções de parser devem manter delta estritamente
+  mecânico sempre que possível.
+- **Relatório da tentativa bloqueada:** `CORRECTION_REQUIRED`. RR-001 e RR-002
+  permaneceram abertos naquela execução, nenhum arquivo foi modificado e a
+  declaração correta era que a remediação havia sido bloqueada antes da escrita.
 
 ## Dependências
 
@@ -160,6 +187,8 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 - **File plan path-exact:** [`../file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md).
 - **Estado:** arquivos futuros permanecem `PLANNED_NOT_CREATED`; runtime
   material continua `NOT_STARTED`.
+- **Cobertura:** `14` paths exatos — oito paths de fonte/entrega/técnica e seis
+  projeções administrativas; nenhuma autorização implícita.
 - **Mudança fora do plano:** exige `OWNER_APPROVAL_REQUIRED` antes da escrita.
 
 ### API, Banco, Frontend, Geo e IA
