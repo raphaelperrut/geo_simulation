@@ -10,7 +10,7 @@
   },
   "occurrence": "FOUND-0006@A0.1",
   "sprint": "A0.1",
-  "status": "IMPLEMENTATION_FINDINGS_REMEDIATED_READY_FOR_REVIEW",
+  "status": "FINAL_ASSURANCE_OWNER_APPROVED_FOR_INTEGRATION",
   "repository": "raphaelperrut/geo_simulation",
   "branch": "foundation/FOUND-0006-centralizar-contratos-implementation",
   "base_branch": "main",
@@ -20,15 +20,16 @@
     "remote_verified": true
   },
   "head": {
-    "state": "UNCOMMITTED_WORKTREE",
-    "commit": null,
-    "evidence_cutoff": "PRE_COMMIT_LOCAL"
+    "state": "REVIEWED_IMPLEMENTATION_HEAD",
+    "commit": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+    "evidence_cutoff": "FINAL_ASSURANCE_PRE_COMMIT_REVIEWED_HEAD",
+    "final_assurance_commit": "GIT_COMMIT_CONTAINING_THIS_BUNDLE"
   },
   "session": {
-    "mode": "IMPLEMENTATION",
+    "mode": "IMPLEMENTATION_ASSURANCE_AND_INTEGRATION",
     "single_writer": true,
     "authorized_paths_only": true,
-    "no_merge": true
+    "no_merge": false
   },
   "environment": {
     "os": "Windows",
@@ -47,7 +48,12 @@
       "implementation_status": "NOT_STARTED",
       "execution_status": "NOT_EXECUTED"
     },
-    "interpretation": "Canonical planning states are preserved and are not the local branch ledger."
+    "interpretation": "Canonical planning states are preserved and are not the local branch ledger.",
+    "integration": "APPROVE_IMPLEMENTATION_INTEGRATION",
+    "single_owner_waiver": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "gate_05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "independent_human_review": "NOT_EXECUTED",
+    "waiver_is_pass": false
   },
   "dependencies": {
     "normative": [
@@ -108,7 +114,7 @@
   "manifest": {
     "path": "platform/contracts-kernel/contracts-manifest.json",
     "schema_version": "1.0.0",
-    "status": "PASS_AUTHOR_CHECK",
+    "status": "PASS_FINAL_ASSURANCE",
     "entries": 120,
     "sources": 120,
     "projections": 120,
@@ -128,7 +134,7 @@
     }
   },
   "registry": {
-    "status": "PASS_AUTHOR_CHECK",
+    "status": "PASS_FINAL_ASSURANCE",
     "errors": [],
     "counts": {
       "entries": 120,
@@ -140,7 +146,7 @@
     "update_mode": "ATOMIC_MANIFEST_LISTED_PROJECTIONS_ONLY"
   },
   "tests": {
-    "status": "PASS_AUTHOR_CHECKS_COMPLETE",
+    "status": "PASS_FINAL_ASSURANCE_COMPLETE",
     "commands": [
       {
         "id": "registry_check",
@@ -292,7 +298,7 @@
     ]
   },
   "modularity": {
-    "status": "PASS_AUTHOR_CHECK",
+    "status": "PASS_FINAL_ASSURANCE",
     "registry_lines": 396,
     "test_lines": 349,
     "max_function_lines": 33,
@@ -314,13 +320,13 @@
     "findings": [
       {
         "id": "HIGH-01",
-        "status": "REMEDIATED_AUTHOR_CHECK",
+        "status": "RESOLVED",
         "cause": "Invalid manifest paths were reported but still materialized as entries, allowing later filesystem checks and byte reads.",
         "correction": "Reject absolute and traversal paths before resolution; resolve once under repository root; reject escape and symlink escape; store only validated resolved paths in entries used by I/O."
       },
       {
         "id": "HIGH-02",
-        "status": "REMEDIATED_AUTHOR_CHECK",
+        "status": "RESOLVED",
         "cause": "Coverage was checked only from producer sources to manifest entries; files present in 05-contracts were not inventoried inversely.",
         "correction": "Inventory every file under 05-contracts and compare it with declared projections, excluding only three exact administrative documents."
       }
@@ -383,59 +389,98 @@
         "result": "PASS_3_OF_3_ZERO_UNEXPECTED"
       }
     ],
-    "validated_at": "2026-08-02T03:18:33.1749731-03:00"
+    "validated_at": "2026-08-02T03:18:33.1749731-03:00",
+    "rereview_verdict": "FOUND_0006_IMPLEMENTATION_REREVIEW_APPROVED"
+  },
+  "final_assurance": {
+    "reviewed_head": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+    "validated_at": "2026-08-02T03:44:17.0309028-03:00",
+    "results": {
+      "registry": "PASS_120_OF_120",
+      "focused_tests": "PASS_20_DISCOVERED_19_EXECUTED_1_ENVIRONMENT_SKIP",
+      "audit_tests": "PASS_77_DISCOVERED_76_EXECUTED_1_ENVIRONMENT_SKIP",
+      "dependency_tests": "PASS_59_OF_59",
+      "dependency_checker": "PASS_ZERO_VIOLATIONS_IMPORT_LINTER_EXECUTED",
+      "ruff_direct": "PASS",
+      "ruff_format_direct": "PASS_2_FILES_ALREADY_FORMATTED",
+      "mypy_direct": "PASS_ZERO_ISSUES_2_FILES",
+      "format_global": "PASS",
+      "lint_global": "PASS",
+      "typecheck_global": "PASS",
+      "modularity": "PASS_ZERO_ERRORS_24_LEGACY_WARNINGS",
+      "doctor": "PASS_81_OF_81",
+      "phase_b": "PASS_ERRORS_ZERO",
+      "phase_c": "PASS_ERRORS_ZERO",
+      "phase_f": "PASS_ERRORS_ZERO_OUTPUT_BYTES_STABLE",
+      "final_readiness_update": "PASS_A_THROUGH_G_ERRORS_ZERO_OUTPUT_BYTES_STABLE",
+      "final_readiness_check": "PASS_A_THROUGH_G_ERRORS_ZERO",
+      "markdown_links_checked": 2414
+    },
+    "toolchain_reuse": {
+      "mechanism": "LOCAL_IGNORED_JUNCTIONS_TO_PINNED_MAIN_WORKTREE_INSTALLATION",
+      "dependency_installation": false,
+      "manifests_or_locks_changed": false
+    },
+    "ci_at_reviewed_head": {
+      "head": "2e696c84893b3b86ab535b91d3d6b471d443502a",
+      "pr-title": "SUCCESS",
+      "architecture-boundaries / validate": "SUCCESS",
+      "repository-governance / validate": "SUCCESS"
+    }
   },
   "criteria": {
     "AC-FOUND-0006-GATE-01": {
-      "status": "NOT_EXECUTED",
-      "formal_pass": false,
+      "status": "PASS",
+      "formal_pass": true,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-01",
-      "author_checks": "RECORDED_SEPARATELY_NOT_FORMAL_PASS"
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
     },
     "AC-FOUND-0006-GATE-02": {
-      "status": "NOT_EXECUTED",
-      "formal_pass": false,
+      "status": "PASS",
+      "formal_pass": true,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-02",
-      "author_checks": "RECORDED_SEPARATELY_NOT_FORMAL_PASS"
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
     },
     "AC-FOUND-0006-GATE-03": {
-      "status": "NOT_EXECUTED",
-      "formal_pass": false,
+      "status": "PASS",
+      "formal_pass": true,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-03",
-      "author_checks": "RECORDED_SEPARATELY_NOT_FORMAL_PASS"
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
     },
     "AC-FOUND-0006-GATE-04": {
-      "status": "NOT_EXECUTED",
-      "formal_pass": false,
+      "status": "PASS",
+      "formal_pass": true,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-04",
-      "author_checks": "RECORDED_SEPARATELY_NOT_FORMAL_PASS"
+      "assurance": "REVIEW_AND_EXISTING_EVIDENCE_CONFIRMED"
     },
     "AC-FOUND-0006-GATE-05": {
-      "status": "NOT_EXECUTED",
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
       "formal_pass": false,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-05",
-      "author_checks": "NOT_APPLICABLE_TO_INDEPENDENT_REVIEW"
+      "assurance": "HUMAN_INDEPENDENT_REVIEW_NOT_EXECUTED_WAIVER_NOT_PASS"
     },
     "AC-FOUND-0006-GATE-06": {
-      "status": "NOT_EXECUTED",
-      "formal_pass": false,
+      "status": "PASS",
+      "formal_pass": true,
       "pointer": "review.json#/criteria/AC-FOUND-0006-GATE-06",
-      "author_checks": "RECORDED_SEPARATELY_NOT_FORMAL_PASS"
+      "assurance": "COMPLETE_REPRODUCIBLE_BUNDLE_AND_HANDOFF"
     }
   },
   "reviews": {
-    "CODEX_REVIEW": "NOT_EXECUTED",
+    "CODEX_REVIEW": "EXECUTED",
+    "CODEX_REREVIEW": "EXECUTED",
+    "CODEX_REREVIEW_RESULT": "FOUND_0006_IMPLEMENTATION_REREVIEW_APPROVED",
     "HUMAN_INDEPENDENT_REVIEW": "NOT_EXECUTED",
-    "OWNER_DECISION": "APPLIED_SCOPE_AND_CANONICAL_STATE_DECISION_ONLY",
-    "WAIVER_STATUS": "NOT_APPLIED"
+    "OWNER_DECISION": "APPROVE_IMPLEMENTATION_INTEGRATION",
+    "WAIVER_STATUS": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
   },
   "gates": {
-    "GATE-01": "NOT_EXECUTED",
-    "GATE-02": "NOT_EXECUTED",
-    "GATE-03": "NOT_EXECUTED",
-    "GATE-04": "NOT_EXECUTED",
-    "GATE-05": "NOT_EXECUTED",
-    "GATE-06": "NOT_EXECUTED"
+    "GATE-01": "PASS",
+    "GATE-02": "PASS",
+    "GATE-03": "PASS",
+    "GATE-04": "PASS",
+    "GATE-05": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "GATE-06": "PASS"
   },
   "matrix_control": {
     "file_plan_transitions": [
@@ -452,9 +497,9 @@
     "algorithm": "SHA-256",
     "normalization": "raw bytes",
     "artifacts": {
-      "08-delivery/issues/FOUND-0006.md": "c6812394ddea69116907e4fc6c7ab48488288ab910802ec977e5de6c88cfa670",
-      "08-delivery/file-plans/FOUND-0006.md": "7a608da97ac15c7102931f68c6492ce1f3b17ce2e4e5d17e6d609b74a9c135f2",
-      "08-delivery/test-plans/FOUND-0006.md": "5e50b9f922fee99376874d5ccc7e56133cd6c90949476b4392ceeafceb2474d9",
+      "08-delivery/issues/FOUND-0006.md": "9ddadc3043a6105e0500e852e4522e9925dbfdbb17de5367c61634644d2deb66",
+      "08-delivery/file-plans/FOUND-0006.md": "5205e742bd3aed34e2fdefe4e088f26e48921f97edeedb8a21c1b0d457071b81",
+      "08-delivery/test-plans/FOUND-0006.md": "e8ebbf15e75cce70c59f89bf9ce2c5dd8e5e40892a8ecd95d9a32bb8e0028d3b",
       "platform/contracts-kernel/README.md": "f55d8a79c0554e805802b6cf035c0ef18cdadfa3314e911ab8e6c22eda23d8ea",
       "platform/contracts-kernel/contracts-manifest.json": "40615dad9fdaa50ebaf5c1ea779a921a99585c5a94d07cb06ff09159edf4c616",
       "10-audit/sync_contract_registry.py": "c7d9b50d34d7467bf78010a155de265901297f81e351fc1b2c5d21f9a1e5ca4e",
@@ -486,11 +531,12 @@
     "HIGH": 0,
     "MEDIUM": 0,
     "LOW": 0,
-    "note": "Formal gates remain NOT_EXECUTED until separate review and Owner decision."
+    "note": "Re-review resolved both HIGH findings; no BLOCKER or HIGH remains. GATE-05 is waived by the Owner and is not PASS."
   },
   "limitations": [
     "Direct Python checks are LOCAL_REQUIRED and NOT_COVERED by current CI.",
-    "Current-head CI can only be observed after push and is not embedded recursively."
+    "Current-head CI can only be observed after push and is not embedded recursively.",
+    "The Windows symlink-escape test is skipped when privilege error 1314 prevents file symlink creation; all other 19 focused tests execute."
   ],
   "rollback": {
     "before_merge": "Revert/discard only the dedicated FOUND-0006 branch changes.",
@@ -498,18 +544,21 @@
   },
   "handoff": {
     "summary": "120-entry contracts manifest, fail-closed registry, positive/negative tests, kernel policy and controlled administrative reconciliation.",
-    "next": "Separate Codex review followed by Owner and eligible human review.",
+    "next": "Create the final assurance commit, confirm CI, squash merge, run post-merge validation and reconcile issue and Project state.",
     "pending": [
-      "remediation commit",
+      "final assurance commit",
       "push",
-      "CI"
+      "CI",
+      "squash merge",
+      "post-merge validation",
+      "issue and Project reconciliation"
     ]
   },
   "timestamps": {
     "bundle_created_at": "2026-08-02T02:20:05.3738142-03:00",
-    "validation_completed_at": "2026-08-02T02:27:02.3442205-03:00",
+    "validation_completed_at": "2026-08-02T03:44:17.0309028-03:00",
     "commit_created_at": null,
     "push_completed_at": null,
-    "pull_request_created_at": null
+    "pull_request_created_at": "2026-08-02T05:32:04Z"
   }
 }

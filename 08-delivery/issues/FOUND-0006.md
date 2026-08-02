@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação material:** `READY_FOR_REVIEW / AUTHOR_VALIDATION_COMPLETE`
+- **Status de implementação material:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION`
 - **Estado do planejamento original:** `COMPLETED_DOCUMENTALLY / SUPERSEDED_BEFORE_IMPLEMENTATION`
 - **Estado da remediação do file plan:** `MERGED_IN_BASELINE_C24734E`
 - **Estado remoto observado do Project em 2026-08-01:** `In progress` — compatível com trabalho administrativo ativo; não declara implementação material iniciada
@@ -125,17 +125,18 @@ produtoras.
 - [x] ownership, boundaries e source-of-truth explícitos;
 - [x] sincronização determinística com detecção de drift e falha fechada;
 - [x] testes positivos e negativos do manifesto e do registry;
-- [ ] validações locais e projeções administrativas reconciliadas;
-- [ ] evidence bundle único, handoff e rollback finalizados.
+- [x] validações locais e projeções administrativas reconciliadas;
+- [x] evidence bundle único, handoff e rollback finalizados.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [ ] revisão humana independente concluída — `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem classificação `PASS`;
+- [x] evidências anexadas ao handoff.
 
 <!-- PHASE_C_DDD_START -->
 ## Enquadramento DDD — Fase C revalidada
@@ -180,7 +181,7 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Implementação material |
 |---|---|---|---:|---|
-| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Manifesto, boundaries, registry, sincronização, testes e evidência administrativa. | YES | `NOT_STARTED` |
+| `FOUND-0006@A0.1` | `IMPLEMENTATION_OWNER` | Manifesto, boundaries, registry, sincronização, testes e evidência administrativa. | YES | `OWNER_APPROVED_FOR_INTEGRATION` |
 
 ### Dependências
 
@@ -191,9 +192,8 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 ### Arquivos
 
 - **File plan path-exact:** [`../file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md).
-- **Estado:** manifesto e teste do registry foram materializados; o evidence
-  bundle e as projeções administrativas permanecem em reconciliação nesta
-  sessão de implementação.
+- **Estado:** manifesto, teste do registry, evidence bundle e projeções
+  administrativas foram materializados, reconciliados e validados.
 - **Cobertura:** `14` paths exatos — oito paths de fonte/entrega/técnica e seis
   projeções administrativas; nenhuma autorização implícita.
 - **Mudança fora do plano:** exige `OWNER_APPROVAL_REQUIRED` antes da escrita.
@@ -213,10 +213,11 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 - **Test plan reconciliado:** [`../test-plans/FOUND-0006.md`](../test-plans/FOUND-0006.md).
 - **Critérios canônicos:** `6` (`0` requisitos funcionais + `6` issue gates),
   preservados literalmente.
-- **Estado:** `AUTHOR_VALIDATION_COMPLETE`; registry `120/120`, suíte focada
-  `17/17`, audit tests `74/74`, dependências `59/59`, checks diretos e globais,
-  Fase F e Final Readiness passaram. Os seis gates formais permanecem
-  `NOT_EXECUTED` até review e decisão posteriores.
+- **Estado:** `FINAL_ASSURANCE_COMPLETE`; registry `120/120`, suíte focada
+  `20` descobertos (`19` executados e `1` skip ambiental de symlink), audit
+  tests `77` descobertos (`76` executados e o mesmo skip), dependências `59/59`,
+  checks diretos e globais, Fase F e Final Readiness passaram. `GATE-01..04=PASS`,
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` e `GATE-06=PASS`.
 
 ### Artefatos
 
@@ -236,22 +237,24 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 ### Review
 
-- autoria, automação, `CODEX_REVIEW`, decisão do Owner, eventual waiver e
-  `HUMAN_INDEPENDENT_REVIEW` devem ser registrados separadamente;
-- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` enquanto não existir revisor humano
-  independente elegível;
-- Owner review e Codex review não equivalem a revisão humana independente;
-- waiver não é `PASS`; `BLOCKER/HIGH` aberto impede integração.
+- `CODEX_REVIEW=EXECUTED` e `CODEX_REREVIEW=EXECUTED` em sessão separada do writer;
+- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED`;
+- `OWNER_DECISION=APPROVE_IMPLEMENTATION_INTEGRATION`;
+- `WAIVER_STATUS=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` e
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`;
+- o waiver não equivale a revisão humana independente nem a `PASS`; a re-review
+  encerrou os dois findings `HIGH`, mantendo `BLOCKER=0` e `HIGH=0`.
 
 ### Estado administrativo
 
 - **Planejamento original:** concluído documentalmente, porém substituído antes
   de implementação.
-- **File plan:** implementação reconciliada nos 14 paths autorizados e sujeita
-  a review/integração.
+- **File plan:** implementação reconciliada nos 14 paths autorizados e aprovada
+  pelo Owner para integração.
 - **Project remoto:** `In progress`, sem mutação nesta sessão.
-- **Implementação material:** `READY_FOR_REVIEW / AUTHOR_VALIDATION_COMPLETE`;
+- **Implementação material:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION`;
   nenhum OpenAPI, endpoint, cliente, SDK, gerador ou package publicável foi
-  criado. Os seis gates continuam `NOT_EXECUTED`.
+  criado. `GATE-01..04` e `GATE-06` estão em `PASS`; `GATE-05` permanece waiver,
+  nunca `PASS`.
 
 <!-- PHASE_F_REVIEW_END -->

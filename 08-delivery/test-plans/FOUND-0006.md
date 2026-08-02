@@ -1,26 +1,27 @@
 # Plano de testes e critérios — FOUND-0006
 
 - **Issue / ocorrência:** `FOUND-0006` / `FOUND-0006@A0.1`.
-- **Status de execução:** `AUTHOR_VALIDATION_COMPLETE / FORMAL_GATES_NOT_EXECUTED`.
+- **Status de execução:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION`.
 - **Fonte canônica dos critérios:**
   `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`.
 - **Evidence bundle factual único:**
   `/10-audit/evidence/FOUND-0006/A0.1/review.json`.
-- **Regra:** resultados técnicos locais são registrados como author checks no
-  bundle, sem promover gates formais. Os seis gates, inclusive `GATE-05`,
-  permanecem `NOT_EXECUTED` até review e decisão posteriores.
+- **Regra:** resultados técnicos, review Codex, re-review e decisão do Owner são
+  registrados separadamente no bundle. `GATE-01..04=PASS` e `GATE-06=PASS`
+  possuem evidência factual; `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
+  não equivale a revisão humana independente nem a `PASS`.
 
 ## Perfil implementado
 
 - manifesto real com 120 fontes e 120 projeções registradas;
 - `--check` read-only e modo de atualização com replace atômico;
-- 17 testes focados cobrindo casos positivos, negativos, drift, direção,
+- 20 testes focados cobrindo casos positivos, negativos, drift, direção,
   ownership, paths, cobertura, determinismo e fail-closed;
 - Ruff lint, Ruff format-check e mypy continuam `LOCAL_REQUIRED` e
   `CURRENT_CI_COVERAGE=NOT_COVERED`;
 - os resultados cumulativos estão registrados em
-  `review.json#/tests/commands`; os seis objetos de critério permanecem
-  `NOT_EXECUTED`.
+  `review.json#/tests/commands`; os critérios 01..04 e 06 estão em `PASS`, e o
+  critério 05 registra o waiver do Owner com `formal_pass=false`.
 
 ## Superfícies e comandos reais
 
@@ -52,7 +53,8 @@ Os pins foram confirmados em `pyproject.toml`, `uv.lock`, `.python-version`,
 `package.json` e Doctor: Python `3.12.10`, Ruff `0.15.22` e mypy `2.3.0`.
 `uv run --no-sync` reutiliza o ambiente vigente sem sincronizar dependências,
 instalar pacotes ou alterar manifests/locks. Os três comandos foram executados
-com exit code `0`; isso constitui author check, não `PASS` formal de gate.
+com exit code `0`; em conjunto com review, re-review e decisão do Owner, essa
+evidência suporta o `PASS` formal de `GATE-04`.
 
 | Test ID | Objetivo e paths | Ferramenta/pin | Comando local executado | Esperado | Evidência | Requisito | CI atual |
 |---|---|---|---|---|---|---|---|
@@ -119,6 +121,18 @@ entrada separada dentro do mesmo `review.json`.
 Waiver nunca é `PASS`. `CODEX_REVIEW` e decisão do Owner não equivalem a
 `HUMAN_INDEPENDENT_REVIEW`. `BLOCKER` ou `HIGH` aberto impede integração.
 
+### Estado formal final
+
+- `GATE-01=PASS`, `GATE-02=PASS`, `GATE-03=PASS` e `GATE-04=PASS` com os
+  oráculos e resultados factuais registrados no bundle;
+- `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`,
+  `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e `formal_pass=false`;
+- `GATE-06=PASS` após completar o bundle único, hashes, lineage, findings,
+  handoff e rollback;
+- `CODEX_REVIEW=EXECUTED`, `CODEX_REREVIEW=EXECUTED` e
+  `OWNER_DECISION=APPROVE_IMPLEMENTATION_INTEGRATION` permanecem estados
+  distintos do waiver e da revisão humana independente.
+
 ## Evidence model materializado
 
 O bundle único registra:
@@ -127,7 +141,8 @@ O bundle único registra:
 - autoria e writer;
 - comandos, argumentos, exit codes e resultados brutos/resumidos;
 - arquivos alterados e hashes sem self-hash autorreferente;
-- seis objetos de critério com `PASS`, `FAIL` ou `NOT_EXECUTED`;
+- seis objetos de critério com `PASS`, `FAIL`, `NOT_EXECUTED` ou waiver explícito
+  do Owner, sem converter waiver em `formal_pass`;
 - automação, Codex review, decisão do Owner, eventual waiver e revisão humana
   independente em campos distintos;
 - findings, limitações, riscos, pendências, handoff e rollback.

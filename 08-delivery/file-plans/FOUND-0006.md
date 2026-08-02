@@ -2,7 +2,7 @@
 
 - **Issue / ocorrência:** `FOUND-0006` / `FOUND-0006@A0.1`.
 - **Owner primário:** `PLATFORM`.
-- **Status:** `IMPLEMENTATION_READY_FOR_REVIEW / 14_PATHS_ONLY`.
+- **Status:** `FINAL_ASSURANCE_COMPLETE / OWNER_APPROVED_FOR_INTEGRATION / 14_PATHS_ONLY`.
 - **Baseline da remediação:** `001171074649c6605cff3085e12315c1d2588e9a`.
 - **Modo:** `AUTHORIZED_PATHS_ONLY / SINGLE_WRITER / FAIL_CLOSED`.
 - **Regra:** as linhas abaixo autorizam esta implementação material. A
@@ -16,13 +16,14 @@
 - manifesto e teste do registry: materializados nos paths autorizados;
 - evidence bundle e projeções administrativas: reconciliados e validados;
 - `LOCAL_REQUIRED` e `CURRENT_CI_COVERAGE=NOT_COVERED` preservados;
-- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e `GATE-05=NOT_EXECUTED`;
+- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e
+  `GATE-05=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`, sem promoção a `PASS`;
 - nenhum OpenAPI, cliente, SDK, gerador, dependency manifest, lockfile ou
   workflow foi criado ou alterado.
 
 ## Fronteira aprovada
 
-A implementação futura fica limitada a boundaries, manifesto, registry,
+A implementação material ficou limitada a boundaries, manifesto, registry,
 sincronização, testes e evidência administrativa no package arquitetural
 `/platform/contracts-kernel/`. Contratos concretos continuam producer-owned em
 `/contexts/<context>/contracts-public/`; envelopes e primitives transversais
@@ -197,9 +198,12 @@ seis gates, comandos, timestamps, ambiente, exit codes, hashes,
 lineage, arquivos, findings, autoria, automação, Codex review, decisão do Owner,
 waiver e `HUMAN_INDEPENDENT_REVIEW`.
 
-Em modo single-owner, `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` até revisão por
-humano elegível. Codex review, Owner review e waiver não podem promover GATE-05
-a `PASS`.
+No fechamento single-owner A0.1, `CODEX_REVIEW=EXECUTED`,
+`CODEX_REREVIEW=EXECUTED`, `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED`,
+`OWNER_DECISION=APPROVE_IMPLEMENTATION_INTEGRATION` e
+`WAIVER_STATUS=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`. O waiver aplica-se à
+integração desta implementação, não equivale a revisão humana independente e
+não promove `GATE-05` a `PASS`.
 
 ## Rollback futuro
 
