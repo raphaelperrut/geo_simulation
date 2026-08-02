@@ -1,0 +1,1805 @@
+{
+  "schema_version": "1.0.0",
+  "entries": [
+    {
+      "id": "ai-ai-backend-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/AI_BACKEND.md",
+      "projection": "05-contracts/AI_BACKEND.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-capability-registry-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md",
+      "projection": "05-contracts/CAPABILITY_REGISTRY.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-conformance-prompt-bundle-hash-vector-json",
+      "category": "conformance",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/conformance/prompt-bundle-hash-vector.json",
+      "projection": "05-contracts/examples/conformance/prompt-bundle-hash-vector.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-ai-backend-invocation-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/ai-backend-invocation.json",
+      "projection": "05-contracts/examples/invalid/ai-backend-invocation.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-ai-backend-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/ai-backend.json",
+      "projection": "05-contracts/examples/invalid/ai-backend.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-capability-registry-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/capability-registry.json",
+      "projection": "05-contracts/examples/invalid/capability-registry.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-model-manifest-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/model-manifest.json",
+      "projection": "05-contracts/examples/invalid/model-manifest.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-prompt-bundle-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/prompt-bundle.json",
+      "projection": "05-contracts/examples/invalid/prompt-bundle.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-routing-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/routing.json",
+      "projection": "05-contracts/examples/invalid/routing.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-estimate-request-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/estimate-request.json",
+      "projection": "05-contracts/examples/scenarios/estimate-request.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-estimate-response-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/estimate-response.json",
+      "projection": "05-contracts/examples/scenarios/estimate-response.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-execute-request-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/execute-request.json",
+      "projection": "05-contracts/examples/scenarios/execute-request.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-execute-response-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/execute-response.json",
+      "projection": "05-contracts/examples/scenarios/execute-response.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-publish-request-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/publish-request.json",
+      "projection": "05-contracts/examples/scenarios/publish-request.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-publish-response-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/publish-response.json",
+      "projection": "05-contracts/examples/scenarios/publish-response.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-supports-request-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/supports-request.json",
+      "projection": "05-contracts/examples/scenarios/supports-request.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-supports-response-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/supports-response.json",
+      "projection": "05-contracts/examples/scenarios/supports-response.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-validate-request-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/validate-request.json",
+      "projection": "05-contracts/examples/scenarios/validate-request.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-scenarios-validate-response-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/scenarios/validate-response.json",
+      "projection": "05-contracts/examples/scenarios/validate-response.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-ai-backend-invocation-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/ai-backend-invocation.json",
+      "projection": "05-contracts/examples/valid/ai-backend-invocation.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-ai-backend-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/ai-backend.json",
+      "projection": "05-contracts/examples/valid/ai-backend.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-capability-registry-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/capability-registry.json",
+      "projection": "05-contracts/examples/valid/capability-registry.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-model-manifest-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/model-manifest.json",
+      "projection": "05-contracts/examples/valid/model-manifest.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-prompt-bundle-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/prompt-bundle.json",
+      "projection": "05-contracts/examples/valid/prompt-bundle.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-routing-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/routing.json",
+      "projection": "05-contracts/examples/valid/routing.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-yaml-prompt-bundle-yaml",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/yaml/prompt-bundle.yaml",
+      "projection": "05-contracts/examples/yaml/prompt-bundle.yaml",
+      "version": "2.0.0",
+      "format": "yaml",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-model-manifest-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/MODEL_MANIFEST.md",
+      "projection": "05-contracts/MODEL_MANIFEST.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-prompt-bundle-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/PROMPT_BUNDLE.md",
+      "projection": "05-contracts/PROMPT_BUNDLE.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-reference-ai-backend-protocol-py",
+      "category": "reference",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/reference/ai_backend_protocol.py",
+      "projection": "05-contracts/reference/ai_backend_protocol.py",
+      "version": "2.0.0",
+      "format": "python",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-routing-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/ROUTING.md",
+      "projection": "05-contracts/ROUTING.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-ai-backend-invocation-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/ai-backend-invocation.schema.json",
+      "projection": "05-contracts/schemas/ai-backend-invocation.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-ai-backend-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/ai-backend.schema.json",
+      "projection": "05-contracts/schemas/ai-backend.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-capability-registry-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/capability-registry.schema.json",
+      "projection": "05-contracts/schemas/capability-registry.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-model-manifest-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/model-manifest.schema.json",
+      "projection": "05-contracts/schemas/model-manifest.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-prompt-bundle-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/prompt-bundle.schema.json",
+      "projection": "05-contracts/schemas/prompt-bundle.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-routing-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/routing.schema.json",
+      "projection": "05-contracts/schemas/routing.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "analysis-analysis-public-md",
+      "category": "document",
+      "owner": "Analysis",
+      "source": "contexts/analysis/contracts-public/ANALYSIS_PUBLIC.md",
+      "projection": "05-contracts/ANALYSIS_PUBLIC.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "analysis-examples-invalid-analysis-public-json",
+      "category": "example",
+      "owner": "Analysis",
+      "source": "contexts/analysis/contracts-public/examples/invalid/analysis-public.json",
+      "projection": "05-contracts/examples/invalid/analysis-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "analysis-examples-valid-analysis-public-json",
+      "category": "example",
+      "owner": "Analysis",
+      "source": "contexts/analysis/contracts-public/examples/valid/analysis-public.json",
+      "projection": "05-contracts/examples/valid/analysis-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "analysis-schemas-analysis-public-schema-json",
+      "category": "schema",
+      "owner": "Analysis",
+      "source": "contexts/analysis/contracts-public/schemas/analysis-public.schema.json",
+      "projection": "05-contracts/schemas/analysis-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-edit-case-registry-md",
+      "category": "document",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/EDIT_CASE_REGISTRY.md",
+      "projection": "05-contracts/EDIT_CASE_REGISTRY.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-invalid-edit-case-registry-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/invalid/edit-case-registry.json",
+      "projection": "05-contracts/examples/invalid/edit-case-registry.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-invalid-provider-policy-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/invalid/provider-policy.json",
+      "projection": "05-contracts/examples/invalid/provider-policy.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-invalid-remote-source-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/invalid/remote-source.json",
+      "projection": "05-contracts/examples/invalid/remote-source.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-invalid-template-contract-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/invalid/template-contract.json",
+      "projection": "05-contracts/examples/invalid/template-contract.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-invalid-template-lifecycle-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/invalid/template-lifecycle.json",
+      "projection": "05-contracts/examples/invalid/template-lifecycle.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-valid-edit-case-registry-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/valid/edit-case-registry.json",
+      "projection": "05-contracts/examples/valid/edit-case-registry.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-valid-provider-policy-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/valid/provider-policy.json",
+      "projection": "05-contracts/examples/valid/provider-policy.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-valid-remote-source-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/valid/remote-source.json",
+      "projection": "05-contracts/examples/valid/remote-source.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-valid-template-contract-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/valid/template-contract.json",
+      "projection": "05-contracts/examples/valid/template-contract.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-examples-valid-template-lifecycle-json",
+      "category": "example",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/examples/valid/template-lifecycle.json",
+      "projection": "05-contracts/examples/valid/template-lifecycle.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-provider-policy-md",
+      "category": "document",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/PROVIDER_POLICY.md",
+      "projection": "05-contracts/PROVIDER_POLICY.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-remote-source-md",
+      "category": "document",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/REMOTE_SOURCE.md",
+      "projection": "05-contracts/REMOTE_SOURCE.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-schemas-edit-case-registry-schema-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/schemas/edit-case-registry.schema.json",
+      "projection": "05-contracts/schemas/edit-case-registry.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-schemas-provider-policy-schema-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/schemas/provider-policy.schema.json",
+      "projection": "05-contracts/schemas/provider-policy.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-schemas-remote-source-schema-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/schemas/remote-source.schema.json",
+      "projection": "05-contracts/schemas/remote-source.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-schemas-template-contract-schema-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/schemas/template-contract.schema.json",
+      "projection": "05-contracts/schemas/template-contract.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-schemas-template-lifecycle-schema-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/schemas/template-lifecycle.schema.json",
+      "projection": "05-contracts/schemas/template-lifecycle.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-template-contract-md",
+      "category": "document",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/TEMPLATE_CONTRACT.md",
+      "projection": "05-contracts/TEMPLATE_CONTRACT.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "catalog-template-lifecycle-md",
+      "category": "document",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/TEMPLATE_LIFECYCLE.md",
+      "projection": "05-contracts/TEMPLATE_LIFECYCLE.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "editing-editing-public-md",
+      "category": "document",
+      "owner": "Editing",
+      "source": "contexts/editing/contracts-public/EDITING_PUBLIC.md",
+      "projection": "05-contracts/EDITING_PUBLIC.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "editing-examples-invalid-editing-public-json",
+      "category": "example",
+      "owner": "Editing",
+      "source": "contexts/editing/contracts-public/examples/invalid/editing-public.json",
+      "projection": "05-contracts/examples/invalid/editing-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "editing-examples-valid-editing-public-json",
+      "category": "example",
+      "owner": "Editing",
+      "source": "contexts/editing/contracts-public/examples/valid/editing-public.json",
+      "projection": "05-contracts/examples/valid/editing-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "editing-schemas-editing-public-schema-json",
+      "category": "schema",
+      "owner": "Editing",
+      "source": "contexts/editing/contracts-public/schemas/editing-public.schema.json",
+      "projection": "05-contracts/schemas/editing-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-examples-invalid-identity-public-json",
+      "category": "example",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/examples/invalid/identity-public.json",
+      "projection": "05-contracts/examples/invalid/identity-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-examples-valid-identity-public-json",
+      "category": "example",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/examples/valid/identity-public.json",
+      "projection": "05-contracts/examples/valid/identity-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-identity-public-md",
+      "category": "document",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/IDENTITY_PUBLIC.md",
+      "projection": "05-contracts/IDENTITY_PUBLIC.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-schemas-identity-public-schema-json",
+      "category": "schema",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/schemas/identity-public.schema.json",
+      "projection": "05-contracts/schemas/identity-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-api-md",
+      "category": "document",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/API.md",
+      "projection": "05-contracts/API.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-errors-md",
+      "category": "document",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/ERRORS.md",
+      "projection": "05-contracts/ERRORS.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-events-md",
+      "category": "document",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/EVENTS.md",
+      "projection": "05-contracts/EVENTS.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-examples-invalid-event-envelope-json",
+      "category": "example",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/examples/invalid/event-envelope.json",
+      "projection": "05-contracts/examples/invalid/event-envelope.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-examples-valid-event-envelope-json",
+      "category": "example",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/examples/valid/event-envelope.json",
+      "projection": "05-contracts/examples/valid/event-envelope.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "platform-schemas-event-envelope-schema-json",
+      "category": "schema",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/schemas/event-envelope.schema.json",
+      "projection": "05-contracts/schemas/event-envelope.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-invalid-execution-plan-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/invalid/execution-plan.json",
+      "projection": "05-contracts/examples/invalid/execution-plan.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-invalid-quality-gate-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/invalid/quality-gate.json",
+      "projection": "05-contracts/examples/invalid/quality-gate.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-invalid-workflow-execution-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/invalid/workflow-execution.json",
+      "projection": "05-contracts/examples/invalid/workflow-execution.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-valid-execution-plan-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/valid/execution-plan.json",
+      "projection": "05-contracts/examples/valid/execution-plan.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-valid-quality-gate-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/valid/quality-gate.json",
+      "projection": "05-contracts/examples/valid/quality-gate.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-valid-workflow-execution-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/valid/workflow-execution.json",
+      "projection": "05-contracts/examples/valid/workflow-execution.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-execution-plan-md",
+      "category": "document",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/EXECUTION_PLAN.md",
+      "projection": "05-contracts/EXECUTION_PLAN.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-jobs-md",
+      "category": "document",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/JOBS.md",
+      "projection": "05-contracts/JOBS.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-quality-gate-md",
+      "category": "document",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/QUALITY_GATE.md",
+      "projection": "05-contracts/QUALITY_GATE.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-schemas-execution-plan-schema-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/schemas/execution-plan.schema.json",
+      "projection": "05-contracts/schemas/execution-plan.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-schemas-quality-gate-schema-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/schemas/quality-gate.schema.json",
+      "projection": "05-contracts/schemas/quality-gate.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-schemas-workflow-execution-schema-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/schemas/workflow-execution.schema.json",
+      "projection": "05-contracts/schemas/workflow-execution.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-workflow-execution-md",
+      "category": "document",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/WORKFLOW_EXECUTION.md",
+      "projection": "05-contracts/WORKFLOW_EXECUTION.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "projects-examples-invalid-projects-public-json",
+      "category": "example",
+      "owner": "Projects",
+      "source": "contexts/projects/contracts-public/examples/invalid/projects-public.json",
+      "projection": "05-contracts/examples/invalid/projects-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "projects-examples-valid-projects-public-json",
+      "category": "example",
+      "owner": "Projects",
+      "source": "contexts/projects/contracts-public/examples/valid/projects-public.json",
+      "projection": "05-contracts/examples/valid/projects-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "projects-projects-public-md",
+      "category": "document",
+      "owner": "Projects",
+      "source": "contexts/projects/contracts-public/PROJECTS_PUBLIC.md",
+      "projection": "05-contracts/PROJECTS_PUBLIC.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "projects-schemas-projects-public-schema-json",
+      "category": "schema",
+      "owner": "Projects",
+      "source": "contexts/projects/contracts-public/schemas/projects-public.schema.json",
+      "projection": "05-contracts/schemas/projects-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "raster-examples-invalid-geospatial-reference-json",
+      "category": "example",
+      "owner": "Raster",
+      "source": "contexts/raster/contracts-public/examples/invalid/geospatial-reference.json",
+      "projection": "05-contracts/examples/invalid/geospatial-reference.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "raster-examples-valid-geospatial-reference-json",
+      "category": "example",
+      "owner": "Raster",
+      "source": "contexts/raster/contracts-public/examples/valid/geospatial-reference.json",
+      "projection": "05-contracts/examples/valid/geospatial-reference.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "raster-geospatial-metadata-md",
+      "category": "document",
+      "owner": "Raster",
+      "source": "contexts/raster/contracts-public/GEOSPATIAL_METADATA.md",
+      "projection": "05-contracts/GEOSPATIAL_METADATA.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "raster-geospatial-reference-md",
+      "category": "document",
+      "owner": "Raster",
+      "source": "contexts/raster/contracts-public/GEOSPATIAL_REFERENCE.md",
+      "projection": "05-contracts/GEOSPATIAL_REFERENCE.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "raster-schemas-geospatial-reference-schema-json",
+      "category": "schema",
+      "owner": "Raster",
+      "source": "contexts/raster/contracts-public/schemas/geospatial-reference.schema.json",
+      "projection": "05-contracts/schemas/geospatial-reference.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "segmentation-examples-invalid-segmentation-public-json",
+      "category": "example",
+      "owner": "Segmentation",
+      "source": "contexts/segmentation/contracts-public/examples/invalid/segmentation-public.json",
+      "projection": "05-contracts/examples/invalid/segmentation-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "segmentation-examples-valid-segmentation-public-json",
+      "category": "example",
+      "owner": "Segmentation",
+      "source": "contexts/segmentation/contracts-public/examples/valid/segmentation-public.json",
+      "projection": "05-contracts/examples/valid/segmentation-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "segmentation-schemas-segmentation-public-schema-json",
+      "category": "schema",
+      "owner": "Segmentation",
+      "source": "contexts/segmentation/contracts-public/schemas/segmentation-public.schema.json",
+      "projection": "05-contracts/schemas/segmentation-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "segmentation-segmentation-public-md",
+      "category": "document",
+      "owner": "Segmentation",
+      "source": "contexts/segmentation/contracts-public/SEGMENTATION_PUBLIC.md",
+      "projection": "05-contracts/SEGMENTATION_PUBLIC.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-artifacts-md",
+      "category": "document",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/ARTIFACTS.md",
+      "projection": "05-contracts/ARTIFACTS.md",
+      "version": "2.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-invalid-artifact-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/invalid/artifact.json",
+      "projection": "05-contracts/examples/invalid/artifact.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-audit-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/audit.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/audit.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-cog-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/cog.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/cog.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-geotiff-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/geotiff.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/geotiff.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-mask-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/mask.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/mask.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-preview-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/preview.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/preview.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-report-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/report.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/report.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-thumbnail-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/thumbnail.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/thumbnail.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-invalid-vector-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/vector.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/vector.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-audit-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/audit.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/audit.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-cog-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/cog.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/cog.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-geotiff-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/geotiff.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/geotiff.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-mask-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/mask.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/mask.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-preview-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/preview.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/preview.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-report-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/report.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/report.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-thumbnail-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/thumbnail.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/thumbnail.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-scenarios-artifact-profiles-valid-vector-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/vector.json",
+      "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/vector.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-examples-valid-artifact-json",
+      "category": "example",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/examples/valid/artifact.json",
+      "projection": "05-contracts/examples/valid/artifact.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "storage-schemas-artifact-schema-json",
+      "category": "schema",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/schemas/artifact.schema.json",
+      "projection": "05-contracts/schemas/artifact.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    }
+  ]
+}

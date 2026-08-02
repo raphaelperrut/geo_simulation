@@ -2,11 +2,23 @@
 
 - **Issue / ocorrência:** `FOUND-0006` / `FOUND-0006@A0.1`.
 - **Owner primário:** `PLATFORM`.
-- **Status:** `FILE_PLAN_REMEDIATED / REVIEW_FINDINGS_RECONCILED / PLANNED_NOT_IMPLEMENTED`.
+- **Status:** `IMPLEMENTATION_READY_FOR_REVIEW / 14_PATHS_ONLY`.
 - **Baseline da remediação:** `001171074649c6605cff3085e12315c1d2588e9a`.
-- **Modo futuro:** `AUTHORIZED_PATHS_ONLY / SINGLE_WRITER / FAIL_CLOSED`.
-- **Regra:** as linhas abaixo autorizam apenas uma implementação futura; não
-  declaram os arquivos planejados como criados nem runtime iniciado.
+- **Modo:** `AUTHORIZED_PATHS_ONLY / SINGLE_WRITER / FAIL_CLOSED`.
+- **Regra:** as linhas abaixo autorizam esta implementação material. A
+  existência factual dos três artefatos criados foi projetada como `EXISTS`
+  após bundle, matriz e validators serem reconciliados atomicamente.
+
+## Estado factual da implementação
+
+- branch: `foundation/FOUND-0006-centralizar-contratos-implementation`;
+- baseline: `c24734e710255d36228be8be531511993cbcec18`;
+- manifesto e teste do registry: materializados nos paths autorizados;
+- evidence bundle e projeções administrativas: reconciliados e validados;
+- `LOCAL_REQUIRED` e `CURRENT_CI_COVERAGE=NOT_COVERED` preservados;
+- `HUMAN_INDEPENDENT_REVIEW=NOT_EXECUTED` e `GATE-05=NOT_EXECUTED`;
+- nenhum OpenAPI, cliente, SDK, gerador, dependency manifest, lockfile ou
+  workflow foi criado ou alterado.
 
 ## Fronteira aprovada
 
@@ -178,10 +190,10 @@ As duplicatas de `IDENTITY_PUBLIC.md`, `PROJECTS_PUBLIC.md`,
 `10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv` estão fora do escopo. Nenhuma
 linha da matriz C é reservada ou alterada por este plano.
 
-## Evidência e review futuros
+## Evidência e review
 
-O único bundle será `/10-audit/evidence/FOUND-0006/A0.1/review.json`. Ele deverá
-separar os seis gates, comandos, timestamps, ambiente, exit codes, hashes,
+O único bundle é `/10-audit/evidence/FOUND-0006/A0.1/review.json`. Ele separa os
+seis gates, comandos, timestamps, ambiente, exit codes, hashes,
 lineage, arquivos, findings, autoria, automação, Codex review, decisão do Owner,
 waiver e `HUMAN_INDEPENDENT_REVIEW`.
 

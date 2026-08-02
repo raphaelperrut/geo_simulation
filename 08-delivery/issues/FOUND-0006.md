@@ -2,9 +2,9 @@
 
 ## Estado documental
 
-- **Status de implementação material:** `NOT_STARTED`
+- **Status de implementação material:** `READY_FOR_REVIEW / AUTHOR_VALIDATION_COMPLETE`
 - **Estado do planejamento original:** `COMPLETED_DOCUMENTALLY / SUPERSEDED_BEFORE_IMPLEMENTATION`
-- **Estado da remediação do file plan:** `REVIEW_FINDINGS_REMEDIATED_LOCALLY`
+- **Estado da remediação do file plan:** `MERGED_IN_BASELINE_C24734E`
 - **Estado remoto observado do Project em 2026-08-01:** `In progress` — compatível com trabalho administrativo ativo; não declara implementação material iniciada
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint / ocorrência:** `A0.1` / `FOUND-0006@A0.1`
@@ -96,6 +96,12 @@ produtoras.
 - **Relatório da tentativa bloqueada:** `CORRECTION_REQUIRED`. RR-001 e RR-002
   permaneceram abertos naquela execução, nenhum arquivo foi modificado e a
   declaração correta era que a remediação havia sido bloqueada antes da escrita.
+- **Correção nominal RR-N001:**
+  `FOUND_0006_REVIEW_FINDINGS_FIX_BLOCKED_PROJECTION_CHAIN`. A execução original
+  foi bloqueada antes de qualquer escrita enquanto `RR-001` e `RR-002` ainda
+  estavam abertos. Nenhum arquivo havia sido modificado, e a declaração final
+  contraditória daquela execução estava incorreta. A correção factual foi
+  registrada posteriormente, sem reescrita de histórico. `RR-N001=RESOLVED`.
 
 ## Dependências
 
@@ -113,14 +119,14 @@ produtoras.
 - **Planos:** `08-delivery/file-plans/FOUND-0006.md` e
   `08-delivery/test-plans/FOUND-0006.md`.
 
-## Entregáveis mínimos futuros
+## Entregáveis mínimos da implementação
 
-- [ ] manifesto central versionado e validado;
-- [ ] ownership, boundaries e source-of-truth explícitos;
-- [ ] sincronização determinística com detecção de drift e falha fechada;
-- [ ] testes positivos e negativos do manifesto e do registry;
-- [ ] integração apenas com gates já materializados;
-- [ ] evidence bundle único, handoff e rollback registrados.
+- [x] manifesto central versionado com 120 entradas producer-owned;
+- [x] ownership, boundaries e source-of-truth explícitos;
+- [x] sincronização determinística com detecção de drift e falha fechada;
+- [x] testes positivos e negativos do manifesto e do registry;
+- [ ] validações locais e projeções administrativas reconciliadas;
+- [ ] evidence bundle único, handoff e rollback finalizados.
 
 ## Critérios de aceite
 
@@ -185,8 +191,9 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 ### Arquivos
 
 - **File plan path-exact:** [`../file-plans/FOUND-0006.md`](../file-plans/FOUND-0006.md).
-- **Estado:** arquivos futuros permanecem `PLANNED_NOT_CREATED`; runtime
-  material continua `NOT_STARTED`.
+- **Estado:** manifesto e teste do registry foram materializados; o evidence
+  bundle e as projeções administrativas permanecem em reconciliação nesta
+  sessão de implementação.
 - **Cobertura:** `14` paths exatos — oito paths de fonte/entrega/técnica e seis
   projeções administrativas; nenhuma autorização implícita.
 - **Mudança fora do plano:** exige `OWNER_APPROVAL_REQUIRED` antes da escrita.
@@ -206,16 +213,18 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 - **Test plan reconciliado:** [`../test-plans/FOUND-0006.md`](../test-plans/FOUND-0006.md).
 - **Critérios canônicos:** `6` (`0` requisitos funcionais + `6` issue gates),
   preservados literalmente.
-- **Estado:** `NOT_EXECUTED`; esta remediação não executa a futura suíte do
-  manifesto/registry nem converte plano em evidência.
+- **Estado:** `AUTHOR_VALIDATION_COMPLETE`; registry `120/120`, suíte focada
+  `17/17`, audit tests `74/74`, dependências `59/59`, checks diretos e globais,
+  Fase F e Final Readiness passaram. Os seis gates formais permanecem
+  `NOT_EXECUTED` até review e decisão posteriores.
 
 ### Artefatos
 
-- **Evidence bundle futuro único:**
+- **Evidence bundle factual único:**
   `/10-audit/evidence/FOUND-0006/A0.1/review.json`, com resultados separados por
   `criterion_id`.
-- **Manifesto futuro:** `/platform/contracts-kernel/contracts-manifest.json`.
-- **Registry futuro:** `/10-audit/sync_contract_registry.py`.
+- **Manifesto:** `/platform/contracts-kernel/contracts-manifest.json`.
+- **Registry:** `/10-audit/sync_contract_registry.py`.
 
 ### Critérios
 
@@ -238,8 +247,11 @@ runtime, não encerra a issue e não promove A0, piloto ou produção.
 
 - **Planejamento original:** concluído documentalmente, porém substituído antes
   de implementação.
-- **File plan:** remediado nesta branch local e sujeito a review/integração.
+- **File plan:** implementação reconciliada nos 14 paths autorizados e sujeita
+  a review/integração.
 - **Project remoto:** `In progress`, sem mutação nesta sessão.
-- **Implementação material:** `NOT_STARTED`.
+- **Implementação material:** `READY_FOR_REVIEW / AUTHOR_VALIDATION_COMPLETE`;
+  nenhum OpenAPI, endpoint, cliente, SDK, gerador ou package publicável foi
+  criado. Os seis gates continuam `NOT_EXECUTED`.
 
 <!-- PHASE_F_REVIEW_END -->
