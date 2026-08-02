@@ -116,14 +116,14 @@ produtoras.
   o kernel possui apenas convenções, envelopes e primitives transversais.
 - **Integração:** consumidores usam contratos publicados; domínio/aplicação não
   importam internals de outro contexto.
-- **Destino normativo desta ocorrência:** `/platform/contracts-kernel/` e o
+- **Destinos normativos:** `/platform/contracts-kernel/` e o
   registry administrativo em `/10-audit/`.
 
-### Slice de implementação futura
+### Slices de implementação
 
 | Escopo | Papel | Destino |
 |---|---|---|
-| PLATFORM | governança contratual, manifesto, sincronização e testes sem write ownership de negócio | `/platform/contracts-kernel/`; `/10-audit/` |
+| PLATFORM | boundary, manifesto, registry, sincronização, ownership, detecção de drift, testes e evidence bundle sem write ownership de negócio | `/platform/contracts-kernel/`; `/10-audit/` |
 
 ### Follow-up fora do escopo
 
