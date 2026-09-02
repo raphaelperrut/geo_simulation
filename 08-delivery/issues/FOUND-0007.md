@@ -116,8 +116,10 @@ Os dez contextos canônicos são `identity`, `projects`, `catalog`, `raster`, `e
 - **Classificação:** `cross_context_foundation`.
 - **Conceito:** `ArchitecturePolicy`.
 - **Regra de ownership:** a policy governa os contextos sem possuir dados de negócio; cada schema e objeto conserva seu contexto owner.
-- **Destino normativo:** `/platform/architecture/policies/`.
+- **Destinos normativos:** `/platform/architecture/policies/`; `/tools/architecture/`.
 - **Integração:** nenhum import interno, transação, FK ou write cross-schema é autorizado.
+
+### Slices de implementação
 
 | Escopo | Papel | Destino |
 |---|---|---|

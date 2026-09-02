@@ -10,7 +10,7 @@
   },
   "occurrence": "FOUND-0007@A0.1",
   "sprint": "A0.1",
-  "status": "TARGETED_FIXES_LOCAL_PASS_CI_PENDING",
+  "status": "TARGETED_FIXES_LOCAL_PASS_CI_RETRY_PENDING",
   "repository": "raphaelperrut/geo_simulation",
   "branch": "foundation/FOUND-0007-migration-ownership",
   "base_branch": "main",
@@ -148,7 +148,7 @@
       "platform/architecture/policies/migration-ownership.schema.json": "679e185fad862b138d1edb3aec090c6dbb3b37a26f4bbaa176d267339d38ea7a",
       "tools/architecture/check_migration_ownership.py": "440b52496bda702a6a623ae086bd9903d5536870bcb1ebd52a90dcee618645a5",
       "tools/architecture/tests/test_check_migration_ownership.py": "93de6d449866ea212e9a634fb864a50b996f62cd92c9de974bd5a76d738fc194",
-      "08-delivery/issues/FOUND-0007.md": "75d61ece3ed352c01113f649986457c0b77059108719efed61a607b91276783e",
+      "08-delivery/issues/FOUND-0007.md": "b74e084ba31a86f062feabde77a2efe0b9fc4e3cdc879545e9fdc1d3806b930d",
       "08-delivery/file-plans/FOUND-0007.md": "4e118558c5fa064a32c71fff046fd0c8cee12dc23137eba914ac752882c9deb6",
       "08-delivery/test-plans/FOUND-0007.md": "ea47d28d17e71614102c7cbb5c80ed4e19b22fa9b1a04749460db30be41f0ee7",
       "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6cc15326eefd6aaa6508d34a88e071535db01f48a06beeded42991e07da68e68",
@@ -374,6 +374,27 @@
         "recorded_at_utc": "2026-09-02T04:02:44.8658936Z",
         "exit_code": 0,
         "result": "PASS"
+      },
+      {
+        "id": "repository_governance_ci_after_targeted_fix",
+        "command": "GitHub Actions repository-governance run 33589525994",
+        "recorded_at_utc": "2026-09-02T04:06:44.0684307Z",
+        "exit_code": 1,
+        "result": "PHASE_B_PASS_208_1201_179_EDGES_76_THEN_PHASE_C_FAIL_MISSING_DESTINOS_NORMATIVOS_AND_SLICES_DE_IMPLEMENTACAO"
+      },
+      {
+        "id": "phase_c_ci_sentinel_correction",
+        "command": "restore canonical Phase C tokens in 08-delivery/issues/FOUND-0007.md",
+        "recorded_at_utc": "2026-09-02T04:07:53.9740212Z",
+        "exit_code": 0,
+        "result": "FIXED_PENDING_CI_RETRY_NO_ADDITIONAL_PATH"
+      },
+      {
+        "id": "pr_title_ci_correction",
+        "command": "gh pr edit 45 --title feat(platform): define migration ownership policy [FOUND-0007]",
+        "recorded_at_utc": "2026-09-02T04:06:45Z",
+        "exit_code": 0,
+        "result": "UPDATED_TO_CANONICAL_PATTERN_PENDING_CI_RETRY"
       }
     ],
     "counts": {
