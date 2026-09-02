@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "migration-ownership.schema.json",
+  "title": "Geo Simulation migration ownership policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_version", "authority", "scope", "roles", "contexts", "ownership", "graph", "revision_conventions", "cross_context", "immutability", "migration_classes", "data_changes", "security", "geospatial", "evidence", "gates", "deferred"],
+  "properties": {
+    "policy_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "authority": {"$ref": "#/$defs/authority"},
+    "scope": {"$ref": "#/$defs/scope"},
+    "roles": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/role_assignment"}},
+    "contexts": {"type": "array", "minItems": 10, "maxItems": 10, "uniqueItems": true, "items": {"$ref": "#/$defs/context"}},
+    "ownership": {"$ref": "#/$defs/ownership"},
+    "graph": {"$ref": "#/$defs/graph"},
+    "revision_conventions": {"$ref": "#/$defs/revision_conventions"},
+    "cross_context": {"$ref": "#/$defs/cross_context"},
+    "immutability": {"$ref": "#/$defs/immutability"},
+    "migration_classes": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/migration_class"}},
+    "data_changes": {"$ref": "#/$defs/data_changes"},
+    "security": {"$ref": "#/$defs/security"},
+    "geospatial": {"$ref": "#/$defs/geospatial"},
+    "evidence": {"$ref": "#/$defs/evidence"},
+    "gates": {"$ref": "#/$defs/gates"},
+    "deferred": {"$ref": "#/$defs/deferred"}
+  },
+  "$defs": {
+    "context_id": {"type": "string", "enum": ["identity", "projects", "catalog", "raster", "editing", "segmentation", "ai", "storage", "processing", "analysis"]},
+    "logical_role": {"type": "string", "enum": ["PLATFORM_DATABASE_MIGRATION_MAINTAINER", "BOUNDED_CONTEXT_OWNER", "APPLICATION_FEATURE_OWNER", "OPERATIONS_DEPLOYMENT_OWNER", "SECURITY_TENANT_GOVERNANCE"]},
+    "ownership_role": {"type": "string", "enum": ["migration_file_owner", "database_object_owner", "data_content_owner", "deployment_execution_owner", "graph_maintainer", "security_gate_owner"]},
+    "immutability_state": {"type": "string", "enum": ["EDIT_ALLOWED", "REGENERATE_ALLOWED", "APPEND_ONLY", "FORWARD_FIX_ONLY"]},
+    "migration_class_id": {"type": "string", "enum": ["ADDITIVE_SAFE", "COMPATIBILITY_SENSITIVE", "DATA_BACKFILL", "DESTRUCTIVE", "OPERATIONALLY_RISKY", "IRREVERSIBLE", "SECURITY_SENSITIVE", "GEOSPATIAL_SENSITIVE"]},
+    "recovery_strategy": {"type": "string", "enum": ["COMPATIBLE_DOWNGRADE", "EXPAND_CONTRACT", "FORWARD_FIX", "BACKUP_AND_FORWARD_FIX", "RESTORE_OR_PITR"]},
+    "metadata_id": {"type": "string", "enum": ["revision_id", "down_revision", "context", "schema", "migration_class", "owners", "risk", "recovery_strategy", "expand_backfill_contract_phase", "ticket", "created_at_utc", "evidence_refs"]},
+    "security_control_id": {"type": "string", "enum": ["RLS", "ROLES", "GRANTS", "SECURITY_DEFINER", "TENANT_ISOLATION", "AUDIT_TABLES"]},
+    "geospatial_control_id": {"type": "string", "enum": ["POSTGIS_EXTENSION", "GEOMETRY", "SRID_CHANGE", "GIST_INDEX", "SPGIST_INDEX"]},
+    "data_change_id": {"type": "string", "enum": ["SCHEMA_MIGRATION", "SMALL_DATA_MIGRATION", "OPERATIONAL_BACKFILL", "STRUCTURAL_SEED", "ENVIRONMENT_SEED", "TEST_FIXTURE", "DATA_CORRECTION", "ASYNC_JOB_OR_ONE_SHOT"]},
+    "deferred_id": {"type": "string", "enum": ["ALEMBIC_RUNTIME", "DATABASE_PROVISIONING", "FUNCTIONAL_REVISIONS", "UPGRADE_DOWNGRADE_EXECUTION", "ORM_DATABASE_DRIFT"]},
+    "string_list": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["primary_adr", "related_adrs", "canonical_sources", "effective_human_owner", "single_owner_exception"],
+      "properties": {
+        "primary_adr": {"const": "ADR-038"},
+        "related_adrs": {"type": "array", "minItems": 3, "uniqueItems": true, "items": {"type": "string", "pattern": "^ADR-[0-9]{3}$"}},
+        "canonical_sources": {"$ref": "#/$defs/string_list"},
+        "effective_human_owner": {"type": "string", "pattern": "^@[A-Za-z0-9-]+$"},
+        "single_owner_exception": {
+          "type": "object", "additionalProperties": false,
+          "required": ["active", "status", "expires_at_gate", "logical_separation_preserved"],
+          "properties": {
+            "active": {"const": true}, "status": {"const": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"},
+            "expires_at_gate": {"const": "A0_1_EXIT"}, "logical_separation_preserved": {"const": true}
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["deployment", "database", "approved_framework", "global_version_table", "runtime_materialized", "revision_count", "head_count"],
+      "properties": {
+        "deployment": {"const": "SINGLE_POSTGRESQL_DEPLOYMENT"}, "database": {"const": "ONE_LOGICAL_DATABASE"},
+        "approved_framework": {"type": "object", "additionalProperties": false, "required": ["name", "approved", "materialized"], "properties": {"name": {"const": "Alembic"}, "approved": {"const": true}, "materialized": {"const": false}}},
+        "global_version_table": {"const": "alembic_version"}, "runtime_materialized": {"const": false},
+        "revision_count": {"type": "integer", "minimum": 0}, "head_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "role_assignment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "effective_human_owner", "responsibilities"],
+      "properties": {"role": {"$ref": "#/$defs/logical_role"}, "effective_human_owner": {"type": "string", "pattern": "^@[A-Za-z0-9-]+$"}, "responsibilities": {"$ref": "#/$defs/string_list"}}
+    },
+    "context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "schema", "migration_path", "semantic_owner", "migration_file_owner", "database_object_owner", "data_content_owner", "deployment_execution_owner", "graph_maintainer", "security_gate_owner", "effective_human_owner"],
+      "properties": {
+        "id": {"$ref": "#/$defs/context_id"}, "schema": {"$ref": "#/$defs/context_id"},
+        "migration_path": {"type": "string", "pattern": "^migrations/[a-z][a-z0-9-]*$"}, "semantic_owner": {"$ref": "#/$defs/context_id"},
+        "migration_file_owner": {"const": "PLATFORM_DATABASE_MIGRATION_MAINTAINER"}, "database_object_owner": {"const": "BOUNDED_CONTEXT_OWNER"},
+        "data_content_owner": {"const": "BOUNDED_CONTEXT_OWNER"}, "deployment_execution_owner": {"const": "OPERATIONS_DEPLOYMENT_OWNER"},
+        "graph_maintainer": {"const": "PLATFORM_DATABASE_MIGRATION_MAINTAINER"}, "security_gate_owner": {"const": "SECURITY_TENANT_GOVERNANCE"},
+        "effective_human_owner": {"type": "string", "pattern": "^@[A-Za-z0-9-]+$"}
+      }
+    },
+    "ownership": {
+      "type": "object", "additionalProperties": false,
+      "required": ["roles_required", "separated_responsibilities", "single_writer"],
+      "properties": {
+        "roles_required": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/logical_role"}},
+        "separated_responsibilities": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/ownership_role"}},
+        "single_writer": {"const": true}
+      }
+    },
+    "graph": {
+      "type": "object", "additionalProperties": false,
+      "required": ["topology", "version_table_global", "high_collision_resource", "single_writer", "writer_lease", "revision_ids_globally_unique", "multiple_heads", "parallel_revisions_same_head", "merge_revisions", "stale_branch", "integrated_or_shared_environment"],
+      "properties": {
+        "topology": {"const": "GLOBAL_SINGLE_DAG"}, "version_table_global": {"const": true}, "high_collision_resource": {"const": true}, "single_writer": {"const": true},
+        "writer_lease": {
+          "type": "object", "additionalProperties": false, "required": ["acquire", "release", "lease_scope"],
+          "properties": {
+            "acquire": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["REFRESH_MAIN", "CHECK_OPEN_PRS_AND_WORKTREES", "CONFIRM_CURRENT_HEAD", "RECORD_WRITER"]}},
+            "release": {"type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true, "items": {"enum": ["PUBLISH_OR_ABANDON_REVISION", "RECORD_FINAL_HEAD", "CLEAN_HANDOFF"]}},
+            "lease_scope": {"const": "ENTIRE_GLOBAL_GRAPH"}
+          }
+        },
+        "revision_ids_globally_unique": {"const": true}, "multiple_heads": {"const": "BLOCK"}, "parallel_revisions_same_head": {"const": "PROHIBITED"},
+        "merge_revisions": {"const": "EXCEPTION_ONLY"}, "stale_branch": {"const": "RECONCILE_HEAD_BEFORE_INTEGRATION"}, "integrated_or_shared_environment": {"const": "APPEND_ONLY"}
+      }
+    },
+    "revision_conventions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["revision_id_regex", "filename_regex", "required_metadata", "ownership_metadata_required", "path_normalization"],
+      "properties": {
+        "revision_id_regex": {"const": "^[0-9]{12}_[a-z][a-z0-9_]{2,47}$"}, "filename_regex": {"const": "^[0-9]{12}_[a-z][a-z0-9_]{2,47}\\.py$"},
+        "required_metadata": {"type": "array", "minItems": 12, "maxItems": 12, "uniqueItems": true, "items": {"$ref": "#/$defs/metadata_id"}},
+        "ownership_metadata_required": {"const": true}, "path_normalization": {"const": "POSIX_LOWERCASE_RELATIVE"}
+      }
+    },
+    "cross_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["one_semantic_owner_per_object", "cross_schema_write_default", "cross_context_fk_default", "cross_context_triggers", "cross_context_cascades", "coordinated_changes", "maintainer_becomes_universal_owner", "exception_authority"],
+      "properties": {
+        "one_semantic_owner_per_object": {"const": true}, "cross_schema_write_default": {"const": "PROHIBITED"}, "cross_context_fk_default": {"const": "PROHIBITED"},
+        "cross_context_triggers": {"const": "PROHIBITED"}, "cross_context_cascades": {"const": "PROHIBITED"}, "coordinated_changes": {"const": "OWNER_SPECIFIC_REVISIONS"},
+        "maintainer_becomes_universal_owner": {"const": false}, "exception_authority": {"const": "EXPLICIT_OWNER_DECISION"}
+      }
+    },
+    "immutability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["states", "first_lock_event", "draft_state", "regenerated_state", "integrated_state", "corrective_state"],
+      "properties": {
+        "states": {"type": "array", "minItems": 4, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/immutability_state"}},
+        "first_lock_event": {"type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true, "items": {"enum": ["INTEGRATED_TO_MAIN", "APPLIED_TO_SHARED_OR_NON_EPHEMERAL_ENVIRONMENT"]}},
+        "draft_state": {"const": "EDIT_ALLOWED"}, "regenerated_state": {"const": "REGENERATE_ALLOWED"}, "integrated_state": {"const": "APPEND_ONLY"}, "corrective_state": {"const": "FORWARD_FIX_ONLY"}
+      }
+    },
+    "migration_class": {
+      "type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"],
+      "properties": {"id": {"$ref": "#/$defs/migration_class_id"}, "minimum_gates": {"$ref": "#/$defs/string_list"}, "recovery_strategy": {"$ref": "#/$defs/recovery_strategy"}}
+    },
+    "data_changes": {
+      "type": "object", "additionalProperties": false,
+      "required": ["categories", "expand_backfill_contract_required", "large_backfill_inside_deploy_migration", "small_data_migration", "backfill", "seeds", "destructive", "downgrade_policy", "forward_fix_policy", "restore_policy"],
+      "properties": {
+        "categories": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/data_change_id"}},
+        "expand_backfill_contract_required": {"const": true}, "large_backfill_inside_deploy_migration": {"const": false},
+        "small_data_migration": {"const": "BOUNDED_AND_TRANSACTIONAL_WITH_VERIFICATION"}, "backfill": {"const": "ASYNC_OR_ONE_SHOT_WITH_CHECKPOINTS_AND_EVIDENCE"},
+        "seeds": {"const": "STRUCTURAL_ONLY_IN_MIGRATION_ENVIRONMENT_SEEDS_EXTERNAL"}, "destructive": {"const": "EXPAND_BACKFILL_CONTRACT_WITH_BACKUP"},
+        "downgrade_policy": {"const": "ONLY_WHEN_SAFE_AND_TESTED"}, "forward_fix_policy": {"const": "DEFAULT_AFTER_IMMUTABILITY"}, "restore_policy": {"const": "BACKUP_AND_PITR_FOR_IRREVERSIBLE_CHANGE"}
+      }
+    },
+    "elevated_control": {
+      "type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"],
+      "properties": {"id": {"type": "string", "minLength": 1}, "elevated_gate": {"const": true}, "required_gates": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}}
+    },
+    "security": {
+      "type": "object", "additionalProperties": false, "required": ["controls", "server_side_tenant_scope", "security_definer_search_path_locked", "role_and_grant_least_privilege"],
+      "properties": {
+        "controls": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/elevated_control"}},
+        "server_side_tenant_scope": {"const": true}, "security_definer_search_path_locked": {"const": true}, "role_and_grant_least_privilege": {"const": true}
+      }
+    },
+    "geospatial": {
+      "type": "object", "additionalProperties": false, "required": ["controls", "geometry_metadata_required", "srid_change_requires_transform_plan", "spatial_index_requires_query_plan"],
+      "properties": {
+        "controls": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/elevated_control"}},
+        "geometry_metadata_required": {"const": true}, "srid_change_requires_transform_plan": {"const": true}, "spatial_index_requires_query_plan": {"const": true}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false, "required": ["required_records", "hashes_required", "lineage_required", "restore_evidence_for_irreversible"],
+      "properties": {
+        "required_records": {"type": "array", "minItems": 8, "maxItems": 8, "uniqueItems": true, "items": {"enum": ["COMMAND", "ENVIRONMENT", "TIMESTAMP_UTC", "EXIT_CODE", "RESULT", "CRITERION_ID", "HASH", "OWNER"]}},
+        "hashes_required": {"const": true}, "lineage_required": {"const": true}, "restore_evidence_for_irreversible": {"const": true}
+      }
+    },
+    "gates": {
+      "type": "object", "additionalProperties": false, "required": ["local", "ci", "merge_threshold"],
+      "properties": {"local": {"$ref": "#/$defs/string_list"}, "ci": {"$ref": "#/$defs/string_list"}, "merge_threshold": {"const": "ZERO_BLOCKER_ZERO_HIGH"}}
+    },
+    "deferred_item": {
+      "type": "object", "additionalProperties": false, "required": ["id", "status", "reason"],
+      "properties": {"id": {"$ref": "#/$defs/deferred_id"}, "status": {"const": "DEFERRED"}, "reason": {"type": "string", "minLength": 1}}
+    },
+    "deferred": {
+      "type": "object", "additionalProperties": false, "required": ["items"],
+      "properties": {"items": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/deferred_item"}}}
+    }
+  }
+}

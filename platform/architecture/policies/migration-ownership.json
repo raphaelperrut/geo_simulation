@@ -1,0 +1,229 @@
+{
+  "policy_version": "1.0.0",
+  "authority": {
+    "primary_adr": "ADR-038",
+    "related_adrs": ["ADR-014", "ADR-041", "ADR-064"],
+    "canonical_sources": [
+      "03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md",
+      "03-architecture/ddd/CONTEXT_OWNERSHIP_MATRIX.csv",
+      "08-delivery/issues/FOUND-0007.md"
+    ],
+    "effective_human_owner": "@raphaelperrut",
+    "single_owner_exception": {
+      "active": true,
+      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "expires_at_gate": "A0_1_EXIT",
+      "logical_separation_preserved": true
+    }
+  },
+  "scope": {
+    "deployment": "SINGLE_POSTGRESQL_DEPLOYMENT",
+    "database": "ONE_LOGICAL_DATABASE",
+    "approved_framework": {"name": "Alembic", "approved": true, "materialized": false},
+    "global_version_table": "alembic_version",
+    "runtime_materialized": false,
+    "revision_count": 0,
+    "head_count": 0
+  },
+  "roles": [
+    {
+      "role": "PLATFORM_DATABASE_MIGRATION_MAINTAINER",
+      "effective_human_owner": "@raphaelperrut",
+      "responsibilities": ["maintain global DAG", "allocate writer lease", "verify heads"]
+    },
+    {
+      "role": "BOUNDED_CONTEXT_OWNER",
+      "effective_human_owner": "@raphaelperrut",
+      "responsibilities": ["own schema objects", "own invariants", "approve context revision content"]
+    },
+    {
+      "role": "APPLICATION_FEATURE_OWNER",
+      "effective_human_owner": "@raphaelperrut",
+      "responsibilities": ["plan compatibility window", "verify application rollout"]
+    },
+    {
+      "role": "OPERATIONS_DEPLOYMENT_OWNER",
+      "effective_human_owner": "@raphaelperrut",
+      "responsibilities": ["execute controlled deployment", "monitor locks", "coordinate recovery"]
+    },
+    {
+      "role": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut",
+      "responsibilities": ["gate tenant isolation", "review privileges", "review security-sensitive changes"]
+    }
+  ],
+  "contexts": [
+    {
+      "id": "identity", "schema": "identity", "migration_path": "migrations/identity", "semantic_owner": "identity",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "projects", "schema": "projects", "migration_path": "migrations/projects", "semantic_owner": "projects",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "catalog", "schema": "catalog", "migration_path": "migrations/catalog", "semantic_owner": "catalog",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "raster", "schema": "raster", "migration_path": "migrations/raster", "semantic_owner": "raster",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "editing", "schema": "editing", "migration_path": "migrations/editing", "semantic_owner": "editing",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "segmentation", "schema": "segmentation", "migration_path": "migrations/segmentation", "semantic_owner": "segmentation",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "ai", "schema": "ai", "migration_path": "migrations/ai", "semantic_owner": "ai",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "storage", "schema": "storage", "migration_path": "migrations/storage", "semantic_owner": "storage",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "processing", "schema": "processing", "migration_path": "migrations/processing", "semantic_owner": "processing",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    },
+    {
+      "id": "analysis", "schema": "analysis", "migration_path": "migrations/analysis", "semantic_owner": "analysis",
+      "migration_file_owner": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "database_object_owner": "BOUNDED_CONTEXT_OWNER",
+      "data_content_owner": "BOUNDED_CONTEXT_OWNER", "deployment_execution_owner": "OPERATIONS_DEPLOYMENT_OWNER",
+      "graph_maintainer": "PLATFORM_DATABASE_MIGRATION_MAINTAINER", "security_gate_owner": "SECURITY_TENANT_GOVERNANCE",
+      "effective_human_owner": "@raphaelperrut"
+    }
+  ],
+  "ownership": {
+    "roles_required": ["PLATFORM_DATABASE_MIGRATION_MAINTAINER", "BOUNDED_CONTEXT_OWNER", "APPLICATION_FEATURE_OWNER", "OPERATIONS_DEPLOYMENT_OWNER", "SECURITY_TENANT_GOVERNANCE"],
+    "separated_responsibilities": ["migration_file_owner", "database_object_owner", "data_content_owner", "deployment_execution_owner", "graph_maintainer", "security_gate_owner"],
+    "single_writer": true
+  },
+  "graph": {
+    "topology": "GLOBAL_SINGLE_DAG", "version_table_global": true, "high_collision_resource": true, "single_writer": true,
+    "writer_lease": {
+      "acquire": ["REFRESH_MAIN", "CHECK_OPEN_PRS_AND_WORKTREES", "CONFIRM_CURRENT_HEAD", "RECORD_WRITER"],
+      "release": ["PUBLISH_OR_ABANDON_REVISION", "RECORD_FINAL_HEAD", "CLEAN_HANDOFF"],
+      "lease_scope": "ENTIRE_GLOBAL_GRAPH"
+    },
+    "revision_ids_globally_unique": true, "multiple_heads": "BLOCK", "parallel_revisions_same_head": "PROHIBITED",
+    "merge_revisions": "EXCEPTION_ONLY", "stale_branch": "RECONCILE_HEAD_BEFORE_INTEGRATION",
+    "integrated_or_shared_environment": "APPEND_ONLY"
+  },
+  "revision_conventions": {
+    "revision_id_regex": "^[0-9]{12}_[a-z][a-z0-9_]{2,47}$",
+    "filename_regex": "^[0-9]{12}_[a-z][a-z0-9_]{2,47}\\.py$",
+    "required_metadata": ["revision_id", "down_revision", "context", "schema", "migration_class", "owners", "risk", "recovery_strategy", "expand_backfill_contract_phase", "ticket", "created_at_utc", "evidence_refs"],
+    "ownership_metadata_required": true,
+    "path_normalization": "POSIX_LOWERCASE_RELATIVE"
+  },
+  "cross_context": {
+    "one_semantic_owner_per_object": true, "cross_schema_write_default": "PROHIBITED",
+    "cross_context_fk_default": "PROHIBITED", "cross_context_triggers": "PROHIBITED",
+    "cross_context_cascades": "PROHIBITED", "coordinated_changes": "OWNER_SPECIFIC_REVISIONS",
+    "maintainer_becomes_universal_owner": false, "exception_authority": "EXPLICIT_OWNER_DECISION"
+  },
+  "immutability": {
+    "states": ["EDIT_ALLOWED", "REGENERATE_ALLOWED", "APPEND_ONLY", "FORWARD_FIX_ONLY"],
+    "first_lock_event": ["INTEGRATED_TO_MAIN", "APPLIED_TO_SHARED_OR_NON_EPHEMERAL_ENVIRONMENT"],
+    "draft_state": "EDIT_ALLOWED", "regenerated_state": "REGENERATE_ALLOWED",
+    "integrated_state": "APPEND_ONLY", "corrective_state": "FORWARD_FIX_ONLY"
+  },
+  "migration_classes": [
+    {"id": "ADDITIVE_SAFE", "minimum_gates": ["OWNER_REVIEW", "SCHEMA_CHECK"], "recovery_strategy": "COMPATIBLE_DOWNGRADE"},
+    {"id": "COMPATIBILITY_SENSITIVE", "minimum_gates": ["EXPAND_CONTRACT_PLAN", "CONSUMER_COMPATIBILITY", "ROLLBACK_PLAN"], "recovery_strategy": "EXPAND_CONTRACT"},
+    {"id": "DATA_BACKFILL", "minimum_gates": ["VOLUME_PLAN", "CHECKPOINTS", "RECONCILIATION"], "recovery_strategy": "FORWARD_FIX"},
+    {"id": "DESTRUCTIVE", "minimum_gates": ["EXPAND_BACKFILL_CONTRACT", "BACKUP", "RESTORE_TEST", "EXPLICIT_OWNER_APPROVAL"], "recovery_strategy": "BACKUP_AND_FORWARD_FIX"},
+    {"id": "OPERATIONALLY_RISKY", "minimum_gates": ["LOCK_TIMEOUT_PLAN", "MAINTENANCE_PLAN", "MONITORING"], "recovery_strategy": "FORWARD_FIX"},
+    {"id": "IRREVERSIBLE", "minimum_gates": ["BACKUP", "PITR_REHEARSAL", "EXPLICIT_OWNER_APPROVAL"], "recovery_strategy": "RESTORE_OR_PITR"},
+    {"id": "SECURITY_SENSITIVE", "minimum_gates": ["SECURITY_REVIEW", "TENANT_ISOLATION_TEST", "LEAST_PRIVILEGE_REVIEW"], "recovery_strategy": "FORWARD_FIX"},
+    {"id": "GEOSPATIAL_SENSITIVE", "minimum_gates": ["GEOMETRY_METADATA", "SRID_TRANSFORM_PLAN", "QUERY_PLAN", "SAMPLE_VALIDATION"], "recovery_strategy": "BACKUP_AND_FORWARD_FIX"}
+  ],
+  "data_changes": {
+    "categories": ["SCHEMA_MIGRATION", "SMALL_DATA_MIGRATION", "OPERATIONAL_BACKFILL", "STRUCTURAL_SEED", "ENVIRONMENT_SEED", "TEST_FIXTURE", "DATA_CORRECTION", "ASYNC_JOB_OR_ONE_SHOT"],
+    "expand_backfill_contract_required": true,
+    "large_backfill_inside_deploy_migration": false,
+    "small_data_migration": "BOUNDED_AND_TRANSACTIONAL_WITH_VERIFICATION",
+    "backfill": "ASYNC_OR_ONE_SHOT_WITH_CHECKPOINTS_AND_EVIDENCE",
+    "seeds": "STRUCTURAL_ONLY_IN_MIGRATION_ENVIRONMENT_SEEDS_EXTERNAL",
+    "destructive": "EXPAND_BACKFILL_CONTRACT_WITH_BACKUP",
+    "downgrade_policy": "ONLY_WHEN_SAFE_AND_TESTED",
+    "forward_fix_policy": "DEFAULT_AFTER_IMMUTABILITY",
+    "restore_policy": "BACKUP_AND_PITR_FOR_IRREVERSIBLE_CHANGE"
+  },
+  "security": {
+    "controls": [
+      {"id": "RLS", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "TENANT_ISOLATION_TEST"]},
+      {"id": "ROLES", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "LEAST_PRIVILEGE_REVIEW"]},
+      {"id": "GRANTS", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "PRIVILEGE_DIFF"]},
+      {"id": "SECURITY_DEFINER", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "SEARCH_PATH_TEST"]},
+      {"id": "TENANT_ISOLATION", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "CROSS_TENANT_NEGATIVE_TEST"]},
+      {"id": "AUDIT_TABLES", "elevated_gate": true, "required_gates": ["SECURITY_REVIEW", "APPEND_ONLY_TEST"]}
+    ],
+    "server_side_tenant_scope": true,
+    "security_definer_search_path_locked": true,
+    "role_and_grant_least_privilege": true
+  },
+  "geospatial": {
+    "controls": [
+      {"id": "POSTGIS_EXTENSION", "elevated_gate": true, "required_gates": ["EXTENSION_VERSION_REVIEW", "RESTORE_COMPATIBILITY"]},
+      {"id": "GEOMETRY", "elevated_gate": true, "required_gates": ["GEOMETRY_TYPE_REVIEW", "SAMPLE_VALIDATION"]},
+      {"id": "SRID_CHANGE", "elevated_gate": true, "required_gates": ["TRANSFORM_PLAN", "ROUND_TRIP_VALIDATION"]},
+      {"id": "GIST_INDEX", "elevated_gate": true, "required_gates": ["QUERY_PLAN", "LOCK_IMPACT_REVIEW"]},
+      {"id": "SPGIST_INDEX", "elevated_gate": true, "required_gates": ["QUERY_PLAN", "OPERATOR_CLASS_REVIEW"]}
+    ],
+    "geometry_metadata_required": true,
+    "srid_change_requires_transform_plan": true,
+    "spatial_index_requires_query_plan": true
+  },
+  "evidence": {
+    "required_records": ["COMMAND", "ENVIRONMENT", "TIMESTAMP_UTC", "EXIT_CODE", "RESULT", "CRITERION_ID", "HASH", "OWNER"],
+    "hashes_required": true,
+    "lineage_required": true,
+    "restore_evidence_for_irreversible": true
+  },
+  "gates": {
+    "local": ["POLICY_CHECK", "FOCUSED_UNIT_TESTS", "ARCHITECTURE_REGRESSION", "MODULARITY", "PHASE_F", "FINAL_READINESS", "DIFF_CHECK"],
+    "ci": ["ARCHITECTURE_TEST_DISCOVERY", "POLICY_CHECK", "ZERO_BLOCKER_ZERO_HIGH"],
+    "merge_threshold": "ZERO_BLOCKER_ZERO_HIGH"
+  },
+  "deferred": {
+    "items": [
+      {"id": "ALEMBIC_RUNTIME", "status": "DEFERRED", "reason": "FOUND-0007 defines policy only; framework files and dependencies are out of scope."},
+      {"id": "DATABASE_PROVISIONING", "status": "DEFERRED", "reason": "No PostgreSQL or PostGIS instance is provisioned by this occurrence."},
+      {"id": "FUNCTIONAL_REVISIONS", "status": "DEFERRED", "reason": "Revision files belong to later database implementation occurrences."},
+      {"id": "UPGRADE_DOWNGRADE_EXECUTION", "status": "DEFERRED", "reason": "There is no migration runtime or database target in this occurrence."},
+      {"id": "ORM_DATABASE_DRIFT", "status": "DEFERRED", "reason": "ORM and physical database schemas are not materialized yet."}
+    ]
+  }
+}
