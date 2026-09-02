@@ -108,6 +108,9 @@ def _validate_node(
     value: Any, rule: dict[str, Any], schema: dict[str, Any], path: str
 ) -> list[str]:
     rule = _resolve(rule, schema)
+    alternatives = rule.get("oneOf")
+    if alternatives is not None:
+        return _validate_one_of(value, alternatives, schema, path)
     errors: list[str] = []
     if "const" in rule and value != rule["const"]:
         errors.append(f"SCHEMA {path}: expected constant {rule['const']!r}")
@@ -125,6 +128,17 @@ def _validate_node(
     else:
         errors.extend(_validate_scalar(value, rule, path))
     return errors
+
+
+def _validate_one_of(
+    value: Any, alternatives: Any, schema: dict[str, Any], path: str
+) -> list[str]:
+    if not isinstance(alternatives, list) or not all(isinstance(item, dict) for item in alternatives):
+        raise ConfigurationError(f"invalid oneOf schema at {path}")
+    matches = sum(not _validate_node(value, item, schema, path) for item in alternatives)
+    if matches != 1:
+        return [f"SCHEMA {path}: expected exactly one semantic variant"]
+    return []
 
 
 def _validate_scalar(value: Any, rule: dict[str, Any], path: str) -> list[str]:
@@ -226,6 +240,10 @@ def _check_policy_sets(policy: dict[str, Any], schema: dict[str, Any]) -> list[s
     roles = policy.get("roles", [])
     role_ids = [item.get("role") for item in roles if isinstance(item, dict)]
     errors.extend(_check_closed_set(role_ids, _enum(schema, "logical_role"), "roles"))
+    human_owner = policy.get("authority", {}).get("effective_human_owner")
+    for item in roles:
+        if isinstance(item, dict) and item.get("effective_human_owner") != human_owner:
+            errors.append(f"OWNER {item.get('role')}: effective owner differs from policy authority")
     ownership = policy.get("ownership", {})
     errors.extend(_check_closed_set(ownership.get("roles_required", []), _enum(schema, "logical_role"), "required roles"))
     errors.extend(_check_closed_set(ownership.get("separated_responsibilities", []), _enum(schema, "ownership_role"), "ownership responsibilities"))
@@ -271,6 +289,12 @@ def _check_invariants(policy: dict[str, Any]) -> list[str]:
         errors.append("CROSS cross-schema writes must be prohibited by default")
     if cross.get("cross_context_fk_default") != "PROHIBITED":
         errors.append("CROSS cross-context foreign keys must be prohibited by default")
+    if (
+        cross.get("cross_context_write") != "PROHIBITED_BY_DEFAULT"
+        or cross.get("exception_requires") != "ACCEPTED_SUCCESSOR_ADR"
+        or cross.get("owner_decision_alone") != "INSUFFICIENT"
+    ):
+        errors.append("CROSS cross-context writes require an accepted successor ADR; owner decision alone is insufficient")
     data = policy.get("data_changes", {})
     if data.get("large_backfill_inside_deploy_migration") is not False:
         errors.append("DATA large backfills must remain outside deploy migrations")

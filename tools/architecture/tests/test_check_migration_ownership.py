@@ -118,6 +118,12 @@ class MigrationOwnershipTests(unittest.TestCase):
     def test_missing_required_role(self) -> None:
         self.assert_invalid(lambda policy: policy["roles"].pop(), "SET roles")
 
+    def test_role_effective_owner_must_match_authority(self) -> None:
+        self.assert_invalid(
+            lambda policy: policy["roles"][0].update({"effective_human_owner": "@other"}),
+            "effective owner differs from policy authority",
+        )
+
     def test_single_writer_disabled(self) -> None:
         self.assert_invalid(lambda policy: policy["graph"].update({"single_writer": False}), "single-writer")
 
@@ -130,6 +136,13 @@ class MigrationOwnershipTests(unittest.TestCase):
     def test_missing_migration_class(self) -> None:
         self.assert_invalid(lambda policy: policy["migration_classes"].pop(), "migration classes")
 
+    def test_destructive_class_rejects_compatible_downgrade_and_owner_review(self) -> None:
+        def mutate(policy: dict[str, Any]) -> None:
+            destructive = next(item for item in policy["migration_classes"] if item["id"] == "DESTRUCTIVE")
+            destructive.update({"minimum_gates": ["OWNER_REVIEW"], "recovery_strategy": "COMPATIBLE_DOWNGRADE"})
+
+        self.assert_invalid(mutate, "semantic variant")
+
     def test_missing_immutability_state(self) -> None:
         self.assert_invalid(lambda policy: policy["immutability"]["states"].pop(), "immutability states")
 
@@ -139,8 +152,22 @@ class MigrationOwnershipTests(unittest.TestCase):
     def test_cross_context_foreign_key_allowed(self) -> None:
         self.assert_invalid(lambda policy: policy["cross_context"].update({"cross_context_fk_default": "ALLOWED"}), "foreign keys")
 
+    def test_cross_context_owner_decision_cannot_replace_successor_adr(self) -> None:
+        self.assert_invalid(
+            lambda policy: policy["cross_context"].update(
+                {"exception_requires": "EXPLICIT_OWNER_DECISION", "owner_decision_alone": "SUFFICIENT"}
+            ),
+            "successor ADR",
+        )
+
     def test_rls_without_elevated_gate(self) -> None:
         self.assert_invalid(lambda policy: policy["security"]["controls"][0].update({"elevated_gate": False}), "security.RLS")
+
+    def test_rls_rejects_fictitious_required_gates(self) -> None:
+        self.assert_invalid(
+            lambda policy: policy["security"]["controls"][0].update({"required_gates": ["FICTIONAL_A", "FICTIONAL_B"]}),
+            "semantic variant",
+        )
 
     def test_postgis_without_elevated_gate(self) -> None:
         self.assert_invalid(lambda policy: policy["geospatial"]["controls"][0].update({"elevated_gate": False}), "geospatial.POSTGIS_EXTENSION")

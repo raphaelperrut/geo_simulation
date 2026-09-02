@@ -119,11 +119,12 @@
     },
     "cross_context": {
       "type": "object", "additionalProperties": false,
-      "required": ["one_semantic_owner_per_object", "cross_schema_write_default", "cross_context_fk_default", "cross_context_triggers", "cross_context_cascades", "coordinated_changes", "maintainer_becomes_universal_owner", "exception_authority"],
+      "required": ["one_semantic_owner_per_object", "cross_schema_write_default", "cross_context_fk_default", "cross_context_triggers", "cross_context_cascades", "coordinated_changes", "maintainer_becomes_universal_owner", "cross_context_write", "exception_requires", "owner_decision_alone"],
       "properties": {
         "one_semantic_owner_per_object": {"const": true}, "cross_schema_write_default": {"const": "PROHIBITED"}, "cross_context_fk_default": {"const": "PROHIBITED"},
         "cross_context_triggers": {"const": "PROHIBITED"}, "cross_context_cascades": {"const": "PROHIBITED"}, "coordinated_changes": {"const": "OWNER_SPECIFIC_REVISIONS"},
-        "maintainer_becomes_universal_owner": {"const": false}, "exception_authority": {"const": "EXPLICIT_OWNER_DECISION"}
+        "maintainer_becomes_universal_owner": {"const": false}, "cross_context_write": {"const": "PROHIBITED_BY_DEFAULT"},
+        "exception_requires": {"const": "ACCEPTED_SUCCESSOR_ADR"}, "owner_decision_alone": {"const": "INSUFFICIENT"}
       }
     },
     "immutability": {
@@ -136,8 +137,16 @@
       }
     },
     "migration_class": {
-      "type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"],
-      "properties": {"id": {"$ref": "#/$defs/migration_class_id"}, "minimum_gates": {"$ref": "#/$defs/string_list"}, "recovery_strategy": {"$ref": "#/$defs/recovery_strategy"}}
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "ADDITIVE_SAFE"}, "minimum_gates": {"const": ["OWNER_REVIEW", "SCHEMA_CHECK"]}, "recovery_strategy": {"const": "COMPATIBLE_DOWNGRADE"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "COMPATIBILITY_SENSITIVE"}, "minimum_gates": {"const": ["EXPAND_CONTRACT_PLAN", "CONSUMER_COMPATIBILITY", "ROLLBACK_PLAN"]}, "recovery_strategy": {"const": "EXPAND_CONTRACT"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "DATA_BACKFILL"}, "minimum_gates": {"const": ["VOLUME_PLAN", "CHECKPOINTS", "RECONCILIATION"]}, "recovery_strategy": {"const": "FORWARD_FIX"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "DESTRUCTIVE"}, "minimum_gates": {"const": ["EXPAND_BACKFILL_CONTRACT", "BACKUP", "RESTORE_TEST", "EXPLICIT_OWNER_APPROVAL"]}, "recovery_strategy": {"const": "BACKUP_AND_FORWARD_FIX"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "OPERATIONALLY_RISKY"}, "minimum_gates": {"const": ["LOCK_TIMEOUT_PLAN", "MAINTENANCE_PLAN", "MONITORING"]}, "recovery_strategy": {"const": "FORWARD_FIX"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "IRREVERSIBLE"}, "minimum_gates": {"const": ["BACKUP", "PITR_REHEARSAL", "EXPLICIT_OWNER_APPROVAL"]}, "recovery_strategy": {"const": "RESTORE_OR_PITR"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "SECURITY_SENSITIVE"}, "minimum_gates": {"const": ["SECURITY_REVIEW", "TENANT_ISOLATION_TEST", "LEAST_PRIVILEGE_REVIEW"]}, "recovery_strategy": {"const": "FORWARD_FIX"}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "minimum_gates", "recovery_strategy"], "properties": {"id": {"const": "GEOSPATIAL_SENSITIVE"}, "minimum_gates": {"const": ["GEOMETRY_METADATA", "SRID_TRANSFORM_PLAN", "QUERY_PLAN", "SAMPLE_VALIDATION"]}, "recovery_strategy": {"const": "BACKUP_AND_FORWARD_FIX"}}}
+      ]
     },
     "data_changes": {
       "type": "object", "additionalProperties": false,
@@ -150,21 +159,36 @@
         "downgrade_policy": {"const": "ONLY_WHEN_SAFE_AND_TESTED"}, "forward_fix_policy": {"const": "DEFAULT_AFTER_IMMUTABILITY"}, "restore_policy": {"const": "BACKUP_AND_PITR_FOR_IRREVERSIBLE_CHANGE"}
       }
     },
-    "elevated_control": {
-      "type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"],
-      "properties": {"id": {"type": "string", "minLength": 1}, "elevated_gate": {"const": true}, "required_gates": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}}
+    "security_control": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "RLS"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "TENANT_ISOLATION_TEST"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "ROLES"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "LEAST_PRIVILEGE_REVIEW"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "GRANTS"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "PRIVILEGE_DIFF"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "SECURITY_DEFINER"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "SEARCH_PATH_TEST"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "TENANT_ISOLATION"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "CROSS_TENANT_NEGATIVE_TEST"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "AUDIT_TABLES"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["SECURITY_REVIEW", "APPEND_ONLY_TEST"]}}}
+      ]
+    },
+    "geospatial_control": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "POSTGIS_EXTENSION"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["EXTENSION_VERSION_REVIEW", "RESTORE_COMPATIBILITY"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "GEOMETRY"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["GEOMETRY_TYPE_REVIEW", "SAMPLE_VALIDATION"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "SRID_CHANGE"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["TRANSFORM_PLAN", "ROUND_TRIP_VALIDATION"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "GIST_INDEX"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["QUERY_PLAN", "LOCK_IMPACT_REVIEW"]}}},
+        {"type": "object", "additionalProperties": false, "required": ["id", "elevated_gate", "required_gates"], "properties": {"id": {"const": "SPGIST_INDEX"}, "elevated_gate": {"const": true}, "required_gates": {"const": ["QUERY_PLAN", "OPERATOR_CLASS_REVIEW"]}}}
+      ]
     },
     "security": {
       "type": "object", "additionalProperties": false, "required": ["controls", "server_side_tenant_scope", "security_definer_search_path_locked", "role_and_grant_least_privilege"],
       "properties": {
-        "controls": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/elevated_control"}},
+        "controls": {"type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true, "items": {"$ref": "#/$defs/security_control"}},
         "server_side_tenant_scope": {"const": true}, "security_definer_search_path_locked": {"const": true}, "role_and_grant_least_privilege": {"const": true}
       }
     },
     "geospatial": {
       "type": "object", "additionalProperties": false, "required": ["controls", "geometry_metadata_required", "srid_change_requires_transform_plan", "spatial_index_requires_query_plan"],
       "properties": {
-        "controls": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/elevated_control"}},
+        "controls": {"type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": {"$ref": "#/$defs/geospatial_control"}},
         "geometry_metadata_required": {"const": true}, "srid_change_requires_transform_plan": {"const": true}, "spatial_index_requires_query_plan": {"const": true}
       }
     },

@@ -1,5 +1,5 @@
 {
-  "policy_version": "1.0.0",
+  "policy_version": "1.0.1",
   "authority": {
     "primary_adr": "ADR-038",
     "related_adrs": ["ADR-014", "ADR-041", "ADR-064"],
@@ -151,7 +151,8 @@
     "one_semantic_owner_per_object": true, "cross_schema_write_default": "PROHIBITED",
     "cross_context_fk_default": "PROHIBITED", "cross_context_triggers": "PROHIBITED",
     "cross_context_cascades": "PROHIBITED", "coordinated_changes": "OWNER_SPECIFIC_REVISIONS",
-    "maintainer_becomes_universal_owner": false, "exception_authority": "EXPLICIT_OWNER_DECISION"
+    "maintainer_becomes_universal_owner": false, "cross_context_write": "PROHIBITED_BY_DEFAULT",
+    "exception_requires": "ACCEPTED_SUCCESSOR_ADR", "owner_decision_alone": "INSUFFICIENT"
   },
   "immutability": {
     "states": ["EDIT_ALLOWED", "REGENERATE_ALLOWED", "APPEND_ONLY", "FORWARD_FIX_ONLY"],

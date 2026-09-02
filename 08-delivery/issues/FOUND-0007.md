@@ -20,10 +20,13 @@ Materializar uma política machine-readable e executável de ownership de migrat
 
 - **ADR primário:** ADR-038.
 - **ADRs relacionados:** ADR-014, ADR-041 e ADR-064.
-- **Dependência normativa:** FOUND-0003 — satisfeita pela issue #10 e PR #38 integradas.
 - **Contrato específico:** `N/A`, conforme a issue canônica; policy e JSON Schema são artefatos de governança, não contrato público de produto.
 - **Decisão do Owner de 2026-08-02:** expansão path-exact de cinco para 12 paths graváveis, registrada em [`../file-plans/FOUND-0007.md`](../file-plans/FOUND-0007.md).
 - **Owner humano efetivo:** `@raphaelperrut` em modo single-owner, sem colapsar os papéis lógicos.
+
+## Dependências
+
+- `FOUND-0003` é a única dependência normativa e está satisfeita pela issue #10 e PR #38 integradas.
 
 ## Decisões materializadas
 
@@ -57,7 +60,7 @@ Os dez contextos canônicos são `identity`, `projects`, `catalog`, `raster`, `e
 - write, FK, trigger e cascade cross-context são proibidos por padrão;
 - mudanças coordenadas usam revisions owner-specific;
 - o maintainer coordena o grafo sem se tornar owner universal;
-- exceção exige decisão explícita do Owner.
+- escrita cross-context permanece proibida por padrão; qualquer mudança material do boundary exige ADR sucessor aceito, e decisão isolada do Owner é insuficiente.
 
 ### Convenções, classes e recuperação
 
@@ -87,7 +90,14 @@ Os dez contextos canônicos são `identity`, `projects`, `catalog`, `raster`, `e
 - [ ] commit, push e PR draft;
 - [ ] review Codex segregado.
 
-## Critérios canônicos
+## Critérios de aceite
+
+- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
+- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [ ] lint/typecheck/test/doctor aplicáveis passam;
+- [ ] revisão independente concluída;
+- [ ] evidências anexadas ao handoff.
 
 | ID | Critério | Estado nesta sessão de implementação |
 |---|---|---|
