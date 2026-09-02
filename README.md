@@ -16,10 +16,10 @@ Repositório documental para execução controlada do SaaS geoespacial de ediç�
 - `NEXT_STAGE: A0.1`
 - `FOUNDATION_IMPLEMENTATION: READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - `PRODUCT_IMPLEMENTATION: BLOCKED_UNTIL_A0_EXIT_PASS`
-- ADRs atuais: **80 registros / 79 Accepted / 1 Superseded**
-- contratos arquiteturais núcleo: **15**
+- ADRs atuais: **81 registros / 80 Accepted / 1 Superseded**
+- contratos arquiteturais núcleo: **16**
 - etapa A0: **4 sprints / 56 issues FOUND**
-- roadmap v1.7 preservado: **31 sprints / 173 issues GEO**
+- roadmap v1.7 preservado: **31 sprints / 174 issues GEO**
 - código do produto: **ainda não implementado**
 
 ## Início
@@ -71,7 +71,7 @@ Relatório vigente da Fase C: [`10-audit/PHASE_C_REVALIDATION_REPORT_V2.md`](10-
 
 ## Fase D concluída e revalidada
 
-A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–080 preserva os IDs históricos, resolve 35 lacunas arquiteturais e está integralmente normalizada no template definitivo. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
+A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–081 preserva os IDs históricos e incorpora planejamento semântico antes da edição por imagem. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
 
 
 Relatório de revalidação: [`10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_D_REVALIDATION_REPORT_V2.md).

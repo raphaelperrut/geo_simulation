@@ -22,7 +22,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md",
       "projection": "05-contracts/CAPABILITY_REGISTRY.md",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "format": "markdown",
       "status": "APPROVED",
       "consumers": [
@@ -82,7 +82,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/examples/invalid/capability-registry.json",
       "projection": "05-contracts/examples/invalid/capability-registry.json",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -97,6 +97,21 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/examples/invalid/model-manifest.json",
       "projection": "05-contracts/examples/invalid/model-manifest.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-invalid-planner-result-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/invalid/planner-result.json",
+      "projection": "05-contracts/examples/invalid/planner-result.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",
@@ -322,7 +337,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/examples/valid/capability-registry.json",
       "projection": "05-contracts/examples/valid/capability-registry.json",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -337,6 +352,21 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/examples/valid/model-manifest.json",
       "projection": "05-contracts/examples/valid/model-manifest.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-examples-valid-planner-result-json",
+      "category": "example",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/examples/valid/planner-result.json",
+      "projection": "05-contracts/examples/valid/planner-result.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",
@@ -397,6 +427,21 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/MODEL_MANIFEST.md",
       "projection": "05-contracts/MODEL_MANIFEST.md",
+      "version": "2.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-planner-result-md",
+      "category": "document",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/PLANNER_RESULT.md",
+      "projection": "05-contracts/PLANNER_RESULT.md",
       "version": "1.0.0",
       "format": "markdown",
       "status": "APPROVED",
@@ -487,7 +532,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/schemas/capability-registry.schema.json",
       "projection": "05-contracts/schemas/capability-registry.schema.json",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -502,6 +547,21 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/schemas/model-manifest.schema.json",
       "projection": "05-contracts/schemas/model-manifest.schema.json",
+      "version": "2.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-schemas-planner-result-schema-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/schemas/planner-result.schema.json",
+      "projection": "05-contracts/schemas/planner-result.schema.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",

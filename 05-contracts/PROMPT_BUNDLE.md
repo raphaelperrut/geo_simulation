@@ -6,10 +6,14 @@
 - **JSON Schema:** [`schemas/prompt-bundle.schema.json`](schemas/prompt-bundle.schema.json)
 - **Exemplo JSON:** [`examples/valid/prompt-bundle.json`](examples/valid/prompt-bundle.json)
 - **Exemplo YAML:** [`examples/yaml/prompt-bundle.yaml`](examples/yaml/prompt-bundle.yaml)
-- **ADRs:** ADR-025, ADR-027, ADR-030, ADR-031, ADR-048 e ADR-070
+- **ADRs:** ADR-025, ADR-027, ADR-030, ADR-031, ADR-048, ADR-070 e ADR-081
 - **Issues:** FOUND-0034, GEO-0107, GEO-0209, GEO-1005, GEO-1006 e GEO-1607
 
 ## 1. Propósito e escopo
+
+`PromptPlan` validado dentro de `PlannerResult.v1` é entrada do compilador, não
+do backend de pixels. Somente Template/Prompt Compiler produz o PromptBundle
+versionado; texto livre do planner nunca substitui este contrato.
 
 `PromptBundle` é o envelope imutável, reproduzível e verificável que descreve **o que será solicitado a uma capacidade de IA**, **com quais entradas**, **sob quais políticas**, **com quais parâmetros**, **como a saída será validada** e **qual conteúdo exato foi assinado e roteado**. Ele é o limite entre a compilação de um template e a criação de um `ExecutionPlan` pelo AI Router.
 

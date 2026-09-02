@@ -22,5 +22,6 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0034.md` | AI | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0034/A0.3/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0034_materializar_prompt_bundle_contract.json` | AI Contract Owner | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/PROMPT_BUNDLE.md` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.

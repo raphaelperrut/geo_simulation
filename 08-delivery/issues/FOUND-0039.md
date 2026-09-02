@@ -133,3 +133,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+Router admite separadamente planner, segmentador e editor. Qwen só executa após
+todos os contratos e artefatos intermediários válidos; fallback nunca é
+silencioso. Status/evidência histórica não são alterados.

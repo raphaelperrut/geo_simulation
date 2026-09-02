@@ -22,5 +22,8 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0041.md` | AI | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0041/A0.3/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0041_materializar_model_manifest_contract.json` | AI Contract Owner | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/MODEL_MANIFEST.md` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/schemas/model-manifest.schema.json` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/examples/valid/model-manifest.json` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.

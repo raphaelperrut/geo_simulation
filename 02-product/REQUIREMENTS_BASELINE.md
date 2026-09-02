@@ -8,7 +8,7 @@
 
 O produto é um SaaS API-first para visualizar fontes geoespaciais permitidas, selecionar AOI, executar edição/simulação assistida por IA, produzir overlays reversíveis e sintéticos, segmentar, vetorizar, analisar e exportar artefatos auditáveis quando a política da fonte permitir.
 
-Requisitos funcionais são as 229 issues aprovadas, com as emendas da Fase B e a matriz `10-audit/PHASE_B_ISSUE_MATRIX.csv`. A rastreabilidade critério por critério está em `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`; as dependências por issue estão em `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv`.
+O catálogo possui 230 issues canônicas aprovadas, com as emendas da Fase B e a matriz `10-audit/PHASE_B_ISSUE_MATRIX.csv`. A rastreabilidade critério por critério está em `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`; as dependências por issue estão em `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv`.
 
 ## 2. Prioridades e releases
 
@@ -66,3 +66,11 @@ Fase B aprovada libera apenas o planejamento/execução A0. A implementação de
 ## 9. Enquadramento DDD aprovado
 
 Os requisitos permanecem os mesmos, mas ownership e linguagem seguem os dez Bounded Contexts da Fase C. A matriz `10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv` resolve as issues que atravessam contextos sem criar aggregates compartilhados.
+
+## 10. Emenda Kimi Planner — ADR-081
+
+GEO-1003 materializa `KIMI-FR-01` a `KIMI-FR-07` e `KIMI-NFR-01`.
+PlannerResult validado precede ExecutionPlan; MaskPlan não é Mask Artifact;
+PromptPlan deve ser compilado em PromptBundle; Qwen só executa após todos os
+gates. Falta de contexto visual retorna `VISUAL_CONTEXT_REQUIRED`, e fallback
+nunca é silencioso.

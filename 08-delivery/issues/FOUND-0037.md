@@ -140,3 +140,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+AIBackend passa a enquadrar também o estágio independente de planning. O modelo
+concreto permanece atrás do contrato; Planner publica PlannerResult validado e
+não pixels. `kimi-k3-in-c` é textual/local e não recebe imagem diretamente.
+Status e evidência histórica desta FOUND permanecem inalterados.

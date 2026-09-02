@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "planner_result_id": "planres_01KIMI0001",
+  "status": "READY",
+  "intent": {
+    "operation": "replace",
+    "targets": ["solo exposto dentro da AOI"],
+    "preserve": ["edificações", "vias", "fora da AOI"],
+    "constraints": ["preservar CRS, grid, nodata e resolução"]
+  },
+  "mask_plan": {
+    "semantic_targets": ["solo exposto"],
+    "positive_hints": ["região central da AOI"],
+    "negative_hints": ["telhados", "asfalto"],
+    "spatial_hints": ["intersectar a AOI selecionada"],
+    "confidence": 0.82
+  },
+  "prompt_plan": {
+    "instruction": "transformar o solo exposto em pátio pavimentado",
+    "positive_directives": ["pavimento coerente com a perspectiva"],
+    "negative_directives": ["não alterar edificações ou vias"],
+    "references": []
+  },
+  "execution_preferences": {"quality_profile": "interactive-edit-v1"},
+  "warnings": [],
+  "provenance": {
+    "request_id": "req_01KIMI000001",
+    "planner_backend_id": "backend_kimi_k3_c",
+    "model_manifest_id": "model_kimi_k3_c_117e9d29",
+    "generated_at": "2026-09-02T12:00:00Z",
+    "fallback_used": false,
+    "fallback_reason": null
+  }
+}

@@ -2,7 +2,7 @@
 
 - **Produto:** GeoSaaS de edição, simulação e análise geoespacial assistida por IA
 - **Data:** 2026-07-15
-- **Escopo:** 35 sprints; 229 issues únicas; 243 ocorrências de issue
+- **Escopo corrente:** 35 sprints; 230 issues únicas; 245 ocorrências de issue
 - **Parecer:** APROVADA DOCUMENTALMENTE APÓS CORREÇÕES
 - **Implementação funcional:** NÃO INICIADA; bloqueada até Gate A0 PASS e autorização do Owner
 
@@ -19,34 +19,35 @@ A cadeia normativa agora é:
 | Item | Resultado |
 |---|---:|
 | Sprints revisados | 35/35 |
-| Issues únicas revisadas | 229/229 |
-| Ocorrências sprint×issue | 243/243 |
-| Issues multi-sprint | 12 |
+| Issues únicas revisadas | 230/230 |
+| Ocorrências sprint×issue | 245/245 |
+| Issues multi-sprint | 13 |
 | Dossiês de sprint | 35 |
-| Planos de arquivos | 229 |
-| Planos de testes | 229 |
-| Linhas de plano de arquivo | 1855 |
-| Itens `DELIVERY` específicos | 853 |
+| Planos de arquivos | 230 |
+| Planos de testes | 230 |
+| Linhas de plano de arquivo | 1997 |
+| Itens `DELIVERY` específicos | 945 |
 | Ocorrências sem `DELIVERY` | 0 |
-| Critérios canônicos totais | 1588 |
-| Critérios de issue | 1409 |
-| Requisitos funcionais atômicos | 208 |
-| Gates agregados de issue | 1201 |
+| Critérios canônicos totais | 1601 |
+| Critérios de issue | 1422 |
+| Requisitos funcionais atômicos | 215 |
+| Requisitos não funcionais atômicos | 1 |
+| Gates agregados de issue | 1206 |
 | Gates de sprint | 179 |
-| Dependências normativas Fase B | 76 |
-| Dependências de execução derivadas Fase F | 304 |
+| Dependências normativas Fase B | 79 |
+| Dependências de execução derivadas Fase F | 307 |
 | Issues com classificação binária amendada | 107 |
 | Células de superfície amendadas | 162 |
 
 ## 3. Correções materiais
 
-1. **Ocorrência, não apenas issue:** as 12 issues multi-sprint foram desagregadas em papéis como scaffold, validação, baseline MVP/RC, extensão compatível e escala.
+1. **Ocorrência, não apenas issue:** as 13 issues multi-sprint foram desagregadas em papéis como scaffold, validação, baseline MVP/RC, extensão compatível e escala.
 2. **Autoridade única de encerramento:** cada issue possui exatamente uma ocorrência com `closure_authority=YES`.
 3. **Superfícies semânticas:** `DIRECT`, `CONTRACT`, `TEST_ONLY`, `CONSUMER` e `N/A` substituem a classificação binária ambígua.
 4. **Arquivos verificáveis:** cada ocorrência possui operação, caminho concreto planejado, owner e estado `EXISTS` ou `PLANNED_NOT_CREATED`.
-5. **Critérios canônicos:** a contagem de 4204 checkboxes foi removida. A Fase F usa os 1588 registros aprovados na matriz da Fase B.
+5. **Critérios canônicos:** a Fase F usa os 1601 registros aprovados na matriz da Fase B; os 13 novos registros pertencem a GEO-1003.
 6. **Teste por critério:** cada `criterion_id` aponta para oráculo canônico, tipo de teste e evidência planejada, sem declarar execução.
-7. **Dependências em camadas:** as 76 arestas normativas da Fase B permanecem intactas; dependências técnicas derivadas são registradas separadamente.
+7. **Dependências em camadas:** as 79 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
 8. **Review especializado:** reviewers são derivados do modo de impacto e incluem API, dados, frontend/acessibilidade, Geo, IA, segurança/legal e SRE quando aplicável.
 9. **Entrega transversal obrigatória:** issue fora das cinco superfícies deve apontar para artefato concreto de plataforma, governança, CI, observabilidade, segurança, deploy ou suporte.
 10. **Regressão atestada:** validators A–E são executados separadamente e seus scripts/resultados são protegidos por SHA-256 na atestação da Fase F.
@@ -89,7 +90,11 @@ A cadeia normativa agora é:
 
 ## 6. Gate de execução
 
-A aprovação continua estritamente documental. Nenhum plano de arquivo, comando, teste ou evidência futura é apresentado como implementação existente. O status das 229 issues e 243 ocorrências permanece `NOT_STARTED`. A execução começa em A0.1 somente após autorização e deve seguir a ocorrência correta, especialmente nas 12 issues multi-sprint.
+A aprovação continua estritamente documental. Nenhum plano de arquivo, comando,
+teste ou evidência futura é apresentado como implementação existente. O status
+das 230 issues e 245 ocorrências permanece `NOT_STARTED`. A execução deve seguir
+a ocorrência correta, especialmente nas 13 issues multi-sprint. As linhas de
+finding acima preservam as contagens históricas da revalidação original.
 
 ## 7. Evidências normativas
 

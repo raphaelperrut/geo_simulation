@@ -140,3 +140,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+PromptPlan validado em PlannerResult passa pelo Template/Prompt Compiler e
+produz PromptBundle versionado antes de qualquer edição. Saída livre do planner
+nunca é PromptBundle nem entrada executável. Status e evidência histórica desta
+FOUND permanecem inalterados.

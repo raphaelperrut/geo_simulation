@@ -15,6 +15,7 @@
 | Edit Bundle | ADR-046 |
 | Edit history/undo/redo | ADR-047 |
 | Prompt Bundle | ADR-025 |
+| Planejamento semântico de edição | ADR-081 |
 | AI Router | ADR-030 |
 | Inference Engine | ADR-010, ADR-028, ADR-033, ADR-070 |
 | Versioning | ADR-048 |

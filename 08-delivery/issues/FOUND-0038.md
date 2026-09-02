@@ -133,3 +133,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+O registry publica as capabilities estáveis de planning, segmentação e edição
+definidas pela ADR-081, sem nomes de modelos e sem ampliar modalidade do runtime.
+`kimi-k3-in-c` permanece `EXPERIMENTAL`. Status/evidência não são reabertos.

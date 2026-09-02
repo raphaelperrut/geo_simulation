@@ -32,6 +32,9 @@ Carga de referência: 25 usuários concorrentes no piloto e 100 em produção, s
 - baseline semântica: ≥ 80% das avaliações cegas como “aceitável sem retrabalho crítico” e zero falha crítica de política/lineage;
 - output reprovado não é publicado automaticamente; revisão humana permanece disponível;
 - experimental não entra no release gate do núcleo.
+- **KIMI-NFR-01:** `kimi-k3-in-c` permanece `EXPERIMENTAL` até benchmark real
+  do projeto medir latência, throughput, RAM, storage, cold start e custo
+  operacional; medições upstream isoladas não promovem o backend.
 
 ## UX e erros
 

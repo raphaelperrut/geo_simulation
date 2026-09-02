@@ -1,9 +1,9 @@
 # Architecture Decision Records — catálogo definitivo
 
 **Status:** APPROVED / REVALIDATED — Fase D concluída em 2026-07-15  
-**Série vigente:** ADR-001 a ADR-080  
-**Registros:** 80; 79 Accepted; 1 Superseded (ADR-013 por ADR-041).  
-**Nota:** ADR-077–080 foram adicionados pela Fase G após o fechamento histórico da Fase D.
+**Série vigente:** ADR-001 a ADR-081
+**Registros:** 81; 80 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Nota:** ADR-077–080 foram adicionados pela Fase G; ADR-081 é emenda controlada de 2026-09-02.
 
 ## Regras
 

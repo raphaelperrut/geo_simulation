@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.geosaas.local/v1/model-manifest.schema.json",
-  "title": "Immutable Model Manifest v1",
+  "$id": "https://schemas.geosaas.local/v2/model-manifest.schema.json",
+  "title": "Immutable Model Manifest v2",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -10,6 +10,7 @@
     "model_id",
     "revision",
     "checkpoint_hash",
+    "checkpoint_hash_attestation",
     "license",
     "framework_version",
     "torch_version",
@@ -18,11 +19,23 @@
     "minimum_vram_mb",
     "tested_hardware",
     "status",
-    "created_at"
+    "created_at",
+    "upstream_model",
+    "runtime_engine",
+    "platform_requirements",
+    "precision",
+    "storage_footprint_bytes",
+    "memory_preset",
+    "context_limits",
+    "capability_maturity",
+    "benchmark",
+    "limitations",
+    "fallback_policy",
+    "execution_eligible"
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "2.0.0"
     },
     "provider": {
       "type": "string"
@@ -43,9 +56,10 @@
       }
     },
     "checkpoint_hash": {
-      "type": "string",
+      "type": ["string", "null"],
       "pattern": "^[a-f0-9]{64}$"
     },
+    "checkpoint_hash_attestation": {"enum": ["VERIFIED", "UNVERIFIED"]},
     "license": {
       "type": "string"
     },
@@ -121,9 +135,79 @@
         "null"
       ]
     },
+    "upstream_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "model", "official_modalities"],
+      "properties": {
+        "repository": {"type": "string", "format": "uri"},
+        "model": {"type": "string", "minLength": 1},
+        "official_modalities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["TEXT", "IMAGE", "AUDIO", "VIDEO"]}}
+      }
+    },
+    "runtime_engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "repository", "revision", "license", "input_modalities", "local"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "repository": {"type": "string", "format": "uri"},
+        "revision": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+        "license": {"type": "string", "minLength": 1},
+        "input_modalities": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["TEXT", "IMAGE", "STRUCTURED_CONTEXT"]}},
+        "local": {"type": "boolean"}
+      }
+    },
+    "platform_requirements": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "precision": {"type": "string", "minLength": 1},
+    "storage_footprint_bytes": {"type": "integer", "minimum": 0},
+    "memory_preset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "minimum_ram_bytes", "measured_peak_ram_bytes", "source"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "minimum_ram_bytes": {"type": "integer", "minimum": 0},
+        "measured_peak_ram_bytes": {"type": ["integer", "null"], "minimum": 0},
+        "source": {"type": "string", "minLength": 1}
+      }
+    },
+    "context_limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["official_tokens", "runtime_admitted_tokens", "basis"],
+      "properties": {
+        "official_tokens": {"type": "integer", "minimum": 1},
+        "runtime_admitted_tokens": {"type": ["integer", "null"], "minimum": 1},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    },
+    "capability_maturity": {"enum": ["EXPERIMENTAL", "CANARY", "PRODUCTION", "DEPRECATED", "BLOCKED"]},
+    "benchmark": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "required_dimensions", "promotion_eligible"],
+      "properties": {
+        "status": {"enum": ["NOT_EXECUTED", "UPSTREAM_MEASUREMENTS_ONLY", "PROJECT_VERIFIED"]},
+        "required_dimensions": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"enum": ["latency", "throughput", "ram", "storage", "cold_start", "operational_cost"]}},
+        "promotion_eligible": {"type": "boolean"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "fallback_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["silent", "on_unavailable", "on_visual_context_required"],
+      "properties": {
+        "silent": {"const": false},
+        "on_unavailable": {"enum": ["REJECT", "EXPLICIT_ALTERNATIVE"]},
+        "on_visual_context_required": {"const": "VISUAL_CONTEXT_REQUIRED"}
+      }
+    },
+    "execution_eligible": {"type": "boolean"},
     "created_at": {
       "type": "string",
       "format": "date-time"
     }
-  }
+  },
+  "allOf": [
+    {"if": {"properties": {"checkpoint_hash_attestation": {"const": "UNVERIFIED"}}}, "then": {"properties": {"checkpoint_hash": {"const": null}, "execution_eligible": {"const": false}, "capability_maturity": {"enum": ["EXPERIMENTAL", "BLOCKED"]}}}},
+    {"if": {"properties": {"capability_maturity": {"enum": ["CANARY", "PRODUCTION"]}}}, "then": {"properties": {"benchmark": {"properties": {"status": {"const": "PROJECT_VERIFIED"}, "promotion_eligible": {"const": true}}}}}}
+  ]
 }

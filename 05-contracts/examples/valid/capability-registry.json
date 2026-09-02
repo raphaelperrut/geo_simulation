@@ -1,29 +1,31 @@
 {
-  "schema_version": "1.0.0",
-  "capability_manifest_id": "cap_01HXYZ123456",
-  "backend_id": "backend_lama_01HXYZ",
-  "model_manifest_id": "model_01HXYZ12345",
+  "schema_version": "1.1.0",
+  "capability_manifest_id": "cap_kimi_k3_planner_v1",
+  "backend_id": "backend_kimi_k3_c",
+  "model_manifest_id": "model_kimi_k3_c_117e9d29",
   "supported_operations": [
-    "image_edit.remove"
+    "edit.intent.interpret.v1",
+    "edit.plan.generate.v1",
+    "mask.plan.generate.v1",
+    "prompt.plan.generate.v1"
   ],
   "supported_modalities": [
     "TEXT",
-    "MASK",
-    "RASTER"
+    "STRUCTURED_CONTEXT"
   ],
-  "supports_mask": true,
+  "supports_mask": false,
   "supports_scribble": false,
   "supports_reference_images": false,
-  "maximum_pixels": 1048576,
-  "required_vram_mb": 4096,
+  "maximum_pixels": 1,
+  "required_vram_mb": 0,
   "supported_dtypes": [
-    "float16"
+    "runtime-defined"
   ],
   "license_status": "APPROVED",
-  "production_status": "PRODUCTION",
-  "quality_profile": "cleanup-v1",
-  "timeout_profile": "gpu-medium",
+  "production_status": "EXPERIMENTAL",
+  "quality_profile": "planner-unbenchmarked-v1",
+  "timeout_profile": "local-text-experimental",
   "tenant_allowlist": [],
-  "cost_profile": "local-gpu",
+  "cost_profile": "project-benchmark-required",
   "published_at": "2026-07-15T18:00:00Z"
 }

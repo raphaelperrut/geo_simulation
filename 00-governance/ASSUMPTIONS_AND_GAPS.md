@@ -2,7 +2,7 @@
 
 ## Decidido na Fase A
 
-- baseline atual: 80 ADRs registrados (79 `Accepted`, 1 `Superseded`) e 15 contratos arquiteturais núcleo;
+- baseline atual: 81 ADRs registrados (80 `Accepted`, 1 `Superseded`) e 16 contratos arquiteturais núcleo;
 - bounded contexts, monorepo, dependency direction e ownership;
 - multi-tenancy desde a primeira migration e Keycloak;
 - UoW + Transactional Outbox;

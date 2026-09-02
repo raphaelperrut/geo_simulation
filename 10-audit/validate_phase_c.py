@@ -10,10 +10,10 @@ def rows(path):
  with (ROOT/path).open(encoding='utf-8',newline='') as f:return list(csv.DictReader(f))
 issues=rows('10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv'); sprints=rows('10-audit/PHASE_C_SPRINT_CONTEXT_MATRIX.csv'); adrs=rows('10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv'); contracts=rows('10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv')
 file_plan_rows=rows('10-audit/PHASE_F_FILE_PLAN_MATRIX.csv') if (ROOT/'10-audit/PHASE_F_FILE_PLAN_MATRIX.csv').exists() else []
-if len(issues)!=229:errors.append(f'issue rows={len(issues)}')
-if len({r['issue'] for r in issues})!=229:errors.append('duplicate issue mapping')
+if len(issues)!=230:errors.append(f'issue rows={len(issues)}')
+if len({r['issue'] for r in issues})!=230:errors.append('duplicate issue mapping')
 if len(sprints)!=35:errors.append(f'sprint rows={len(sprints)}')
-if len(adrs)!=41:errors.append(f'adr rows={len(adrs)}')
+if len(adrs)!=42:errors.append(f'adr rows={len(adrs)}')
 for r in adrs:
  if r.get('scope')=='PLATFORM' and r.get('is_bounded_context')!='NO':errors.append(f'platform ADR mislabeled {r["adr"]}')
  if r.get('scope') not in CANON|{'PLATFORM'}:errors.append(f'invalid ADR scope {r["adr"]}:{r.get("scope")}')

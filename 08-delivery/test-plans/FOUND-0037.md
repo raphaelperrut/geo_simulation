@@ -31,6 +31,8 @@
 
 ## Evidências mínimas
 
+- conformance PlannerResult.v1, `VISUAL_CONTEXT_REQUIRED` e separação planning/pixels;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

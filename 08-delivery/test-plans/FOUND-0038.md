@@ -32,6 +32,8 @@
 
 ## Evidências mínimas
 
+- IDs de capability estáveis, sem nomes de modelos, e maturidade EXPERIMENTAL;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

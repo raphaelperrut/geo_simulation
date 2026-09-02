@@ -1,10 +1,10 @@
 {
   "status": "PASS",
   "checks": {
-    "schemas": 22,
-    "valid_examples": 22,
-    "invalid_examples": 22,
-    "adrs": 80,
+    "schemas": 23,
+    "valid_examples": 23,
+    "invalid_examples": 23,
+    "adrs": 81,
     "found_issues": 56,
     "broken_or_other_errors": 0
   },

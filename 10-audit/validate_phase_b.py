@@ -72,8 +72,8 @@ sprint_files = sorted((ROOT / "08-delivery/sprints").glob("*.md"))
 adr_files_all = sorted((ROOT / "03-architecture/adrs").glob("ADR-[0-9][0-9][0-9]-*.md"))
 adr_files = [p for p in adr_files_all if int(re.search(r"ADR-(\d{3})", p.name).group(1)) <= 40]
 
-if len(issue_files) != 229:
-    errors.append(f"issue file count {len(issue_files)} != 229")
+if len(issue_files) != 230:
+    errors.append(f"issue file count {len(issue_files)} != 230")
 if len(sprint_files) != 35:
     errors.append(f"sprint file count {len(sprint_files)} != 35")
 if len(adr_files) != 40:
@@ -109,11 +109,11 @@ _, criterion_matrix = read_csv("PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv")
 _, dependency_matrix = read_csv("PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv")
 
 for name, rows, expected in [
-    ("issue", issue_matrix, 229),
+    ("issue", issue_matrix, 230),
     ("sprint", sprint_matrix, 35),
     ("ADR", adr_matrix, 40),
-    ("criterion", criterion_matrix, 1588),
-    ("issue dependency", dependency_matrix, 229),
+    ("criterion", criterion_matrix, 1601),
+    ("issue dependency", dependency_matrix, 230),
 ]:
     if len(rows) != expected:
         errors.append(f"{name} matrix rows {len(rows)} != {expected}")
@@ -221,6 +221,7 @@ for aid, row in adr_by_id.items():
 
 # Normative scope and criterion extraction counts
 functional_count = 0
+nonfunctional_count = 0
 issue_gate_count = 0
 clarified = {
     "GEO-0001", "GEO-0003", "GEO-0005", "GEO-0106", "GEO-0107", "GEO-0208",
@@ -230,6 +231,7 @@ for path in issue_files:
     text = path.read_text(encoding="utf-8")
     scope = checklist(section(text, "Escopo funcional verificável"))
     functional_count += len(scope)
+    nonfunctional_count += len(checklist(section(text, "Requisito não funcional verificável")))
     if any("…" in item or item.rstrip().endswith("...") for item in scope):
         errors.append(f"normative scope still truncated {path.name}")
     gates = checklist(section(text, "Critérios de aceite") if path.stem.startswith("FOUND-") else section(text, "Critérios de aceite herdados dos sprints"))
@@ -240,15 +242,15 @@ for path in issue_files:
 sprint_gate_count = 0
 for path in sprint_files:
     sprint_gate_count += len(checklist(section(path.read_text(encoding="utf-8"), "Critérios de aceite do sprint")))
-if (functional_count, issue_gate_count, sprint_gate_count) != (208, 1201, 179):
-    errors.append(f"source criterion counts {(functional_count, issue_gate_count, sprint_gate_count)} != (208,1201,179)")
+if (functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count) != (215, 1, 1206, 179):
+    errors.append(f"source criterion counts {(functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count)} != (215,1,1206,179)")
 
 # Criterion matrix integrity
 criterion_ids = [row.get("criterion_id", "") for row in criterion_matrix]
 if len(criterion_ids) != len(set(criterion_ids)):
     errors.append("duplicate criterion IDs")
 kind_counts = Counter(row.get("kind") for row in criterion_matrix)
-if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 208, "ISSUE_GATE": 1201, "SPRINT_GATE": 179}):
+if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 215, "NON_FUNCTIONAL_REQUIREMENT": 1, "ISSUE_GATE": 1206, "SPRINT_GATE": 179}):
     errors.append(f"criterion kind counts invalid {dict(kind_counts)}")
 for row in criterion_matrix:
     cid = row.get("criterion_id", "")
@@ -257,7 +259,7 @@ for row in criterion_matrix:
             errors.append(f"criterion missing {field} {cid}")
     if "…" in row.get("criterion_text", ""):
         errors.append(f"truncated criterion {cid}")
-    if row.get("kind") == "FUNCTIONAL_REQUIREMENT":
+    if row.get("kind") in {"FUNCTIONAL_REQUIREMENT", "NON_FUNCTIONAL_REQUIREMENT"}:
         if row.get("atomicity") != "ATOMIC" or row.get("review_status") != "APPROVED":
             errors.append(f"functional criterion status invalid {cid}")
     else:
@@ -278,8 +280,8 @@ for path in issue_files:
 issue_cycles = detect_cycles(issue_graph, "issue")
 for cycle in issue_cycles:
     errors.append("issue cycle " + " -> ".join(cycle))
-if sum(len(v) for v in issue_graph.values()) != 76:
-    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 76")
+if sum(len(v) for v in issue_graph.values()) != 79:
+    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 79")
 
 dep_by_id = {row.get("issue_id", ""): row for row in dependency_matrix}
 if set(dep_by_id) != set(issue_graph):
@@ -331,7 +333,7 @@ for stale in [
 required_current = [
     "**REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`",
     "19/19 RESOLVED_DOCUMENTALLY",
-    "Acceptance rows reviewed:** `1588`",
+    "Acceptance rows reviewed:** `1601`",
 ]
 status_text = (ROOT / "09-status/PROJECT_STATUS.md").read_text(encoding="utf-8")
 for term in required_current:
@@ -364,6 +366,7 @@ result = {
         "adrs": len(adr_files_all),
         "phase_b_adr_baseline": len(adr_files),
         "functional_requirements": functional_count,
+        "nonfunctional_requirements": nonfunctional_count,
         "issue_acceptance_gates": issue_gate_count,
         "sprint_acceptance_gates": sprint_gate_count,
         "acceptance_matrix_rows": len(criterion_matrix),

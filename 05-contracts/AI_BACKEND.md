@@ -6,10 +6,17 @@
 - **Descriptor Schema:** [`schemas/ai-backend.schema.json`](schemas/ai-backend.schema.json)
 - **Invocation Schema:** [`schemas/ai-backend-invocation.schema.json`](schemas/ai-backend-invocation.schema.json)
 - **Reference Protocol:** [`reference/ai_backend_protocol.py`](reference/ai_backend_protocol.py)
-- **ADRs:** ADR-028, ADR-029, ADR-030, ADR-031, ADR-033, ADR-035 e ADR-070
+- **ADRs:** ADR-028, ADR-029, ADR-030, ADR-031, ADR-033, ADR-035, ADR-070 e ADR-081
 - **Issues:** FOUND-0037, FOUND-0038, FOUND-0039, FOUND-0040, GEO-1001, GEO-1002 e GEO-1004
 
 ## 1. Objetivo
+
+Planning e pixel execution são estágios independentes do mesmo boundary. Um
+planner recebe pedido e contexto estruturado, publica somente
+`PlannerResult.v1` validado e nunca pixels. O backend concreto é resolvido por
+capability/manifest. O Kimi K3 oficial é multimodal; o adapter planejado para
+`kimi-k3-in-c` é textual/local e não recebe imagem. Referência visual ausente
+produz `VISUAL_CONTEXT_REQUIRED`, e saída livre é não confiável até validar.
 
 `AIBackend` é o contrato uniforme entre AI Router/Inference Engine e qualquer implementação de capacidade de IA. Qwen, LaMa, SAM, ControlNet e futuros backends são adapters; nenhum deles define o contrato da aplicação. Todo backend implementa exatamente estas operações públicas:
 

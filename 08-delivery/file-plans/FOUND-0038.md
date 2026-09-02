@@ -23,5 +23,8 @@
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0038/A0.3/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json` | AI | `PLANNED_NOT_CREATED` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0038_materializar_capability_registry.json` | AI Contract Owner | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/CAPABILITY_REGISTRY.md` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/schemas/capability-registry.schema.json` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/examples/valid/capability-registry.json` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.

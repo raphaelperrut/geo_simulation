@@ -31,6 +31,8 @@
 
 ## Evidências mínimas
 
+- admission por estágio e fallback explícito;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

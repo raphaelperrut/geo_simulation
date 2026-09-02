@@ -22,7 +22,7 @@
 3. `03-architecture/DECISION_REGISTER.md` e ADRs aplicáveis;
 4. `03-architecture/baseline/REFERENCE_ARCHITECTURE.md`;
 5. ADR-041, `03-architecture/ddd/README.md` e `10-audit/PHASE_C_REVALIDATION_REPORT_V2.md`;
-6. `10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md` e os ADRs aplicáveis da série 001–080;
+6. `10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md` e os ADRs aplicáveis da série 001–081;
 7. `05-contracts/PHASE_E_SPECIFICATION_SUITE.md`, `10-audit/PHASE_E_SPECIFICATIONS_REPORT.md` e `10-audit/PHASE_E_REVALIDATION_REPORT_V2.md`;
 8. `06-quality/SPRINT_REVIEW_STANDARD.md`, `10-audit/PHASE_F_SPRINT_BY_SPRINT_REPORT.md` e o dossiê do sprint vigente;
 9. `06-quality/CTO_REVIEW_STANDARD.md` e `10-audit/PHASE_G_CTO_REVIEW_REPORT.md`;
@@ -53,7 +53,7 @@ Fase B `COMPLETE / APPROVED`. Próxima etapa: A0.1. Nenhuma feature antes de A0.
 
 ## Estado após Domain-Driven Design
 
-Fase C `COMPLETE / REVALIDATED / APPROVED`. Fase D `COMPLETE / REVALIDATED / APPROVED`, com ADR-001–080. Fase E `COMPLETE / REVALIDATED / APPROVED`, com seis especificações normativas e conformance executável ampliada. Fase F `COMPLETE / APPROVED_DOCUMENTALLY_REVALIDATED`, com 35 dossiês e 229 issues revisadas. Próxima etapa de implementação: A0.1, liberada para planejamento e execução após autorização explícita do Owner; funcionalidades de produto permanecem bloqueadas até `A0_EXIT PASS`.
+Fase C `COMPLETE / REVALIDATED / APPROVED`. Fase D `COMPLETE / REVALIDATED / APPROVED`, com ADR-001–081. Fase E `COMPLETE / REVALIDATED / APPROVED`, com seis especificações históricas e conformance executável ampliada por PlannerResult. Fase F `COMPLETE / APPROVED_DOCUMENTALLY_REVALIDATED`, com 35 dossiês, 230 issues e 245 ocorrências revisadas. Próxima etapa de implementação: A0.1, liberada para planejamento e execução após autorização explícita do Owner; funcionalidades de produto permanecem bloqueadas até `A0_EXIT PASS`.
 
 ## Gate adicional da Fase G
 

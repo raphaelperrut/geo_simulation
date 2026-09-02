@@ -39,7 +39,7 @@ As fronteiras canônicas, linguagem, aggregates, eventos e owners estão em `03-
 
 ## ADR definitivo
 
-A baseline vigente de decisões está em `03-architecture/DECISION_REGISTER.md`, ADR-001–080 e `10-audit/PHASE_D_ADR_MATRIX.csv`. Matrizes ADR das Fases B/C são snapshots históricos; em conflito de status ou escopo, prevalece o registro atual, incluindo as emendas da Fase G sem alterar requisitos ou ownership DDD.
+A baseline vigente de decisões está em `03-architecture/DECISION_REGISTER.md`, ADR-001–081 e `10-audit/PHASE_D_ADR_MATRIX.csv`. Matrizes ADR históricas permanecem preservadas quando declarado; em conflito de status ou escopo, prevalece o registro atual, incluindo ADR-081 sem alterar ownership DDD.
 
 ## Sprint Review — Fase F
 

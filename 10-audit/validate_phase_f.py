@@ -15,10 +15,10 @@ from repository_scan import sha256_portable_text
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT_DIRECTORY = '10-audit'
 EXPECTED_COUNTS = {
-    'issues': 229,
+    'issues': 230,
     'sprints': 35,
-    'occurrences': 243,
-    'criteria': 1588,
+    'occurrences': 245,
+    'criteria': 1601,
 }
 CANONICAL_DEPENDENCY_TYPES = {
     'PHASE_B_NORMATIVE',
@@ -1421,7 +1421,7 @@ def validate_repository(root: Path) -> dict[str, object]:
         for issue_id, issue_occurrences in occurrences_by_issue.items()
         if len(issue_occurrences) > 1
     }
-    if len(multi) != 12:
+    if len(multi) != 13:
         fail(f'multi-sprint issues={len(multi)}')
     for issue_id in multi:
         closers = [
@@ -1456,10 +1456,10 @@ def validate_repository(root: Path) -> dict[str, object]:
         fail('criteria/oracle set differs from Phase B canonical matrix')
     levels = Counter(row['level'] for row in criteria)
     kinds = Counter(row['kind'] for row in criteria)
-    if levels != Counter({'ISSUE': 1409, 'SPRINT': 179}):
+    if levels != Counter({'ISSUE': 1422, 'SPRINT': 179}):
         fail(f'criterion levels={levels}')
     if kinds != Counter(
-        {'ISSUE_GATE': 1201, 'FUNCTIONAL_REQUIREMENT': 208, 'SPRINT_GATE': 179}
+        {'ISSUE_GATE': 1206, 'FUNCTIONAL_REQUIREMENT': 215, 'NON_FUNCTIONAL_REQUIREMENT': 1, 'SPRINT_GATE': 179}
     ):
         fail(f'criterion kinds={kinds}')
     if any(row['execution_status'] != 'NOT_EXECUTED' for row in criteria):
@@ -1789,6 +1789,7 @@ def validate_repository(root: Path) -> dict[str, object]:
         'issue_criteria': levels['ISSUE'],
         'sprint_criteria': levels['SPRINT'],
         'functional_requirements': kinds['FUNCTIONAL_REQUIREMENT'],
+        'nonfunctional_requirements': kinds['NON_FUNCTIONAL_REQUIREMENT'],
         'issue_gates': kinds['ISSUE_GATE'],
         'dependency_edges': len(dependency_rows),
         'derived_dependency_edges': sum(

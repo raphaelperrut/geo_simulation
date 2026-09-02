@@ -6,7 +6,7 @@
 
 ## Gate A0 — Architecture conformance
 
-A0.1–A0.4 PASS; 80 ADRs vigentes (79 Accepted, 1 Superseded), 15 contratos arquiteturais núcleo e schemas sem órfãos; boundaries, tenancy, ProviderPolicy, artifacts, jobs e templates verificados.
+A0.1–A0.4 PASS; 81 ADRs vigentes (80 Accepted, 1 Superseded), 16 contratos arquiteturais núcleo e schemas sem órfãos; boundaries, tenancy, ProviderPolicy, artifacts, jobs, templates e planning semântico verificados.
 
 ## Gate A — Dependências
 

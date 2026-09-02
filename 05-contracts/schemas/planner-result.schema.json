@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/planner-result.schema.json",
+  "title": "PlannerResult v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "planner_result_id", "status", "intent", "mask_plan", "prompt_plan", "execution_preferences", "warnings", "provenance"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "planner_result_id": {"type": "string", "minLength": 8, "maxLength": 128},
+    "status": {"enum": ["READY", "VISUAL_CONTEXT_REQUIRED", "REJECTED"]},
+    "intent": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operation", "targets", "preserve", "constraints"],
+      "properties": {
+        "operation": {"type": "string", "minLength": 1},
+        "targets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "preserve": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "constraints": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "mask_plan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["semantic_targets", "positive_hints", "negative_hints", "spatial_hints", "confidence"],
+      "properties": {
+        "semantic_targets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "positive_hints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "negative_hints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "spatial_hints": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "prompt_plan": {
+      "type": "object", "additionalProperties": false,
+      "required": ["instruction", "positive_directives", "negative_directives", "references"],
+      "properties": {
+        "instruction": {"type": "string", "minLength": 1},
+        "positive_directives": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "negative_directives": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "references": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "execution_preferences": {"type": "object", "additionalProperties": {"type": ["string", "number", "integer", "boolean", "null"]}},
+    "warnings": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["request_id", "planner_backend_id", "model_manifest_id", "generated_at", "fallback_used"],
+      "properties": {
+        "request_id": {"type": "string", "minLength": 8},
+        "planner_backend_id": {"type": "string", "minLength": 8},
+        "model_manifest_id": {"type": "string", "minLength": 8},
+        "generated_at": {"type": "string", "format": "date-time"},
+        "fallback_used": {"type": "boolean"},
+        "fallback_reason": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "READY"}}},
+      "then": {"properties": {"intent": {"properties": {"targets": {"minItems": 1}}}}}
+    }
+  ]
+}

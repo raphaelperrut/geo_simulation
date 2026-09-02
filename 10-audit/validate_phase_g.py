@@ -50,7 +50,7 @@ for rel in required_files:
 # ADR baseline remains continuous and Phase G ADRs remain accepted.
 adrs=sorted((ROOT/'03-architecture/adrs').glob('ADR-[0-9][0-9][0-9]-*.md'))
 ids=[int(re.search(r'ADR-(\d{3})',p.name).group(1)) for p in adrs]
-if ids!=list(range(1,81)): fail(f'ADR sequence/count invalid: {len(ids)}')
+if ids!=list(range(1,82)): fail(f'ADR sequence/count invalid: {len(ids)}')
 for n in range(77,81):
     p=next((x for x in adrs if x.name.startswith(f'ADR-{n:03d}-')),None)
     if not p: fail(f'missing ADR-{n:03d}'); continue
@@ -161,7 +161,7 @@ for rel in ['README.md','00-governance/START_HERE.md','09-status/PROJECT_STATUS.
         fail(rel+' missing product implementation gate')
 release=(ROOT/'06-quality/RELEASE_GATES.md').read_text(encoding='utf-8')
 if '40 ADRs, 14 contratos' in release: fail('stale active ADR/contract baseline')
-if '80 ADRs' not in release or '15 contratos' not in release: fail('current ADR/contract baseline missing')
+if '81 ADRs' not in release or '16 contratos' not in release: fail('current ADR/contract baseline missing')
 found56=(ROOT/'08-delivery/issues/FOUND-0056.md').read_text(encoding='utf-8')
 if 'não autoriza lançamento do piloto' not in found56.lower(): fail('FOUND-0056 pilot limitation missing')
 report=(A/'PHASE_G_CTO_REVIEW_REPORT.md').read_text(encoding='utf-8')

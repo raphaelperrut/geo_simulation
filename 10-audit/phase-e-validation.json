@@ -3,9 +3,9 @@
   "review": "SPECIFICATIONS_REVALIDATION_V2",
   "status": "PASS",
   "specifications": 6,
-  "schema_count": 22,
-  "valid_fixtures": 22,
-  "invalid_fixtures": 22,
+  "schema_count": 23,
+  "valid_fixtures": 23,
+  "invalid_fixtures": 23,
   "yaml_examples": 1,
   "hash_golden_vectors": 1,
   "ai_backend_methods": [
