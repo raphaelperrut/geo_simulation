@@ -14,3 +14,8 @@ O fixture de `kimi-k3-in-c` distingue o Kimi K3 oficial multimodal do runtime
 textual/local. O SHA-256 agregado ainda não verificado impede execução apesar da
 revisão imutável registrada. O backend permanece `EXPERIMENTAL` até benchmark
 real do projeto cobrir latência, throughput, RAM, storage, cold start e custo.
+
+O estado é fail-closed: `VERIFIED` exige SHA-256 factual não nulo;
+`execution_eligible=true` exige cumulativamente hash verificado e benchmark
+`PROJECT_VERIFIED` com `promotion_eligible=true`. `UNVERIFIED` exige hash nulo,
+execução inelegível e proíbe alegação de benchmark verificado pelo projeto.

@@ -17,6 +17,7 @@
 | `AI_BACKEND.md` | `AI` | `contexts/ai/contracts-public/AI_BACKEND.md` |
 | `CAPABILITY_REGISTRY.md` | `AI` | `contexts/ai/contracts-public/CAPABILITY_REGISTRY.md` |
 | `MODEL_MANIFEST.md` | `AI` | `contexts/ai/contracts-public/MODEL_MANIFEST.md` |
+| `PLANNER_RESULT.md` | `AI` | `contexts/ai/contracts-public/PLANNER_RESULT.md` |
 | `PROMPT_BUNDLE.md` | `AI` | `contexts/ai/contracts-public/PROMPT_BUNDLE.md` |
 | `ROUTING.md` | `AI` | `contexts/ai/contracts-public/ROUTING.md` |
 | `ARTIFACTS.md` | `Storage` | `contexts/storage/contracts-public/ARTIFACTS.md` |

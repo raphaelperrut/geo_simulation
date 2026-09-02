@@ -148,7 +148,7 @@ significa somente a linguagem pública producer-owned já registrada pela Fase C
   `PromptBundle`; backend descriptor, model manifest, capability, route
   decision e prompt bundle.
 - **Contratos públicos:** `AI_BACKEND.md`, `CAPABILITY_REGISTRY.md`,
-  `MODEL_MANIFEST.md`, `PROMPT_BUNDLE.md`, `ROUTING.md`.
+  `MODEL_MANIFEST.md`, `PLANNER_RESULT.md`, `PROMPT_BUNDLE.md`, `ROUTING.md`.
 - **Eventos:** `ModelApproved`, `CapabilityPublished`, `RouteDecided`,
   `ModelInvocationRequested`, `ModelInvocationCompleted`.
 - **Paths/packages:** `/contexts/ai/{domain,application,adapters,contracts-public,tests}/`;

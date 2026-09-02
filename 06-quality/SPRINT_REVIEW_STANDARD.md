@@ -3,7 +3,7 @@
 - **Versão:** 2.0.0
 - **Data:** 2026-07-15
 - **Status:** APPROVED_REVALIDATED
-- **Escopo:** 35 sprints, 229 issues únicas e 243 ocorrências sprint×issue
+- **Escopo:** 35 sprints, 230 issues únicas e 245 ocorrências sprint×issue
 
 ## Objetivo
 

@@ -35,7 +35,9 @@ produzir um `PromptBundle` versionado e validado.
 Quando uma referência visual não puder ser resolvida pelo contexto estruturado,
 `status` deve ser `VISUAL_CONTEXT_REQUIRED`; o planner não pode inventar a
 referência. Fallback, replanejamento e troca de backend são sempre explícitos em
-`warnings` e `provenance`.
+`warnings` e `provenance`. Quando `fallback_used=true`, `fallback_reason` é uma
+string não vazia e `warnings` contém ao menos um item; sem fallback, warning não
+é artificialmente obrigatório.
 
 Capabilities estáveis, independentes de modelo:
 

@@ -59,6 +59,10 @@
     {
       "if": {"properties": {"status": {"const": "READY"}}},
       "then": {"properties": {"intent": {"properties": {"targets": {"minItems": 1}}}}}
+    },
+    {
+      "if": {"properties": {"provenance": {"properties": {"fallback_used": {"const": true}}}}},
+      "then": {"properties": {"warnings": {"minItems": 1}, "provenance": {"required": ["fallback_reason"], "properties": {"fallback_reason": {"type": "string", "minLength": 1}}}}}
     }
   ]
 }

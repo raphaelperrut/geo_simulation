@@ -13,6 +13,7 @@ SEGMENTATION_PUBLIC.md,Segmentation Public,Segmentation,contexts/segmentation/co
 AI_BACKEND.md,Ai Backend,AI,contexts/ai/contracts-public/AI_BACKEND.md,producer-owned
 CAPABILITY_REGISTRY.md,Capability Registry,AI,contexts/ai/contracts-public/CAPABILITY_REGISTRY.md,producer-owned
 MODEL_MANIFEST.md,Model Manifest,AI,contexts/ai/contracts-public/MODEL_MANIFEST.md,producer-owned
+PLANNER_RESULT.md,Planner Result,AI,contexts/ai/contracts-public/PLANNER_RESULT.md,producer-owned
 PROMPT_BUNDLE.md,Prompt Bundle,AI,contexts/ai/contracts-public/PROMPT_BUNDLE.md,producer-owned
 ROUTING.md,Routing,AI,contexts/ai/contracts-public/ROUTING.md,producer-owned
 ARTIFACTS.md,Artifacts,Storage,contexts/storage/contracts-public/ARTIFACTS.md,producer-owned

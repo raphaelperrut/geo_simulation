@@ -207,7 +207,9 @@
     }
   },
   "allOf": [
-    {"if": {"properties": {"checkpoint_hash_attestation": {"const": "UNVERIFIED"}}}, "then": {"properties": {"checkpoint_hash": {"const": null}, "execution_eligible": {"const": false}, "capability_maturity": {"enum": ["EXPERIMENTAL", "BLOCKED"]}}}},
+    {"if": {"properties": {"checkpoint_hash_attestation": {"const": "VERIFIED"}}}, "then": {"properties": {"checkpoint_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}},
+    {"if": {"properties": {"checkpoint_hash_attestation": {"const": "UNVERIFIED"}}}, "then": {"properties": {"checkpoint_hash": {"const": null}, "execution_eligible": {"const": false}, "capability_maturity": {"enum": ["EXPERIMENTAL", "BLOCKED"]}, "benchmark": {"properties": {"status": {"enum": ["NOT_EXECUTED", "UPSTREAM_MEASUREMENTS_ONLY"]}, "promotion_eligible": {"const": false}}}}}},
+    {"if": {"properties": {"execution_eligible": {"const": true}}}, "then": {"properties": {"checkpoint_hash_attestation": {"const": "VERIFIED"}, "checkpoint_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "benchmark": {"properties": {"status": {"const": "PROJECT_VERIFIED"}, "promotion_eligible": {"const": true}}}}}},
     {"if": {"properties": {"capability_maturity": {"enum": ["CANARY", "PRODUCTION"]}}}, "then": {"properties": {"benchmark": {"properties": {"status": {"const": "PROJECT_VERIFIED"}, "promotion_eligible": {"const": true}}}}}}
   ]
 }

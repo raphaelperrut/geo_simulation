@@ -21,7 +21,7 @@
 - **FOUNDATION_IMPLEMENTATION:** `READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - **PRODUCT_IMPLEMENTATION:** `BLOCKED_UNTIL_A0_EXIT_PASS`
 - **Etapa A0:** 4 sprints / 56 issues, `READY_FOR_PLANNING`
-- **Roadmap de produto:** 31 sprints / 174 issues, `DDD_MAPPED / NOT_STARTED`
+- **Roadmap histórico:** 31 sprints / 173 issues GEO; **baseline canônica:** 174 GEO, `DDD_MAPPED / NOT_STARTED`
 - **Código do produto:** inexistente
 
 ## Regra de liberação

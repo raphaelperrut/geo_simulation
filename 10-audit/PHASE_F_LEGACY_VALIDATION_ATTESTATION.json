@@ -1,6 +1,6 @@
 {
   "phase": "F",
-  "review": "LEGACY_VALIDATION_ATTESTATION_FINAL_A_G_V3",
+  "review": "LEGACY_VALIDATION_ATTESTATION_FINAL_A_G_V4",
   "generated_on": "2026-09-02",
   "execution_mode": "independent_processes",
   "validators": {
@@ -21,9 +21,9 @@
     "validate_phase_c.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_c.py",
-      "script_sha256": "5517b8089ee4648305088e0c6803c994ebbd21cca40f88650507a8fd3de16262",
+      "script_sha256": "b255b4a1d77ecad1042c1bada40f81a661eb5a99920357595d88d40edce36453",
       "result": "10-audit/phase-c-validation.json",
-      "result_sha256": "a7bf5394d41494144d261d80cebfd0fab8ca7927ff71806ff6d7d52ae8317d8c"
+      "result_sha256": "f46c63f578d5fbcb39b34a1fdab921d46b8daca500d33212aec74121ad8ce069"
     },
     "validate_phase_d.py": {
       "status": "PASS",

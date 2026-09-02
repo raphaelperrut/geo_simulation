@@ -2,11 +2,12 @@
 
 ## Mapeamento DDD — Fase C
 
-As 229 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv`. Issues de domínio têm um Bounded Context primário; issues transversais usam `delivery_scope=PLATFORM` e não recebem owner de domínio. O enquadramento, os destinos e os slices também estão materializados em cada arquivo.
+As 230 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv`. Issues de domínio têm um Bounded Context primário; issues transversais usam `delivery_scope=PLATFORM` e não recebem owner de domínio. O enquadramento, os destinos e os slices também estão materializados em cada arquivo.
 
-- Total geral: **229**
+- Total geral: **230**
 - Issues fundacionais da etapa A0: **56** (`FOUND-0001`–`FOUND-0056`)
-- Issues de produto preservadas do roadmap v1.7: **173** (`GEO-*`)
+- Issues GEO da fonte histórica roadmap v1.7: **173**
+- Issues GEO canônicas atuais: **174** (`GEO-*`), incluindo `GEO-1003` do rebaseline atual
 - Fase B aprovada; implementação de produto permanece bloqueada até Gate A0 PASS.
 - **Visão por contexto:** [`contexts/`](contexts/).
 
@@ -132,6 +133,7 @@ As 229 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CON
 | GEO-0904 | Progresso em tempo real | 1.8 | Não | [issues/GEO-0904.md](issues/GEO-0904.md) |
 | GEO-1001 | Implementar EditRouter | 1.9 | Não | [issues/GEO-1001.md](issues/GEO-1001.md) |
 | GEO-1002 | Matriz operação × backend | 1.9 | Não | [issues/GEO-1002.md](issues/GEO-1002.md) |
+| GEO-1003 | Integrar AI Planner Kimi K3 ao fluxo de edição antes do Qwen Image Edit | 1.9 | Não | [issues/GEO-1003.md](issues/GEO-1003.md) |
 | GEO-1004 | Router audit | 1.9 | Não | [issues/GEO-1004.md](issues/GEO-1004.md) |
 | GEO-1005 | Roteamento com hints de template | 2.2 | Não | [issues/GEO-1005.md](issues/GEO-1005.md) |
 | GEO-1006 | Roteamento dirigido por template | 2.2 | Sim | [issues/GEO-1006.md](issues/GEO-1006.md) |

@@ -52,6 +52,8 @@ for r in own:
 # contract coverage and schemas
 owners={r['owner_context'] for r in contracts if r['owner_context']!='PLATFORM'}
 if owners!=CANON:errors.append(f'contract owner coverage {sorted(owners)}')
+planner_rows=[r for r in contracts if r.get('file')=='PLANNER_RESULT.md']
+if len(planner_rows)!=1 or planner_rows[0].get('owner_context')!='AI' or planner_rows[0].get('source_path')!='contexts/ai/contracts-public/PLANNER_RESULT.md' or planner_rows[0].get('related_event')!='producer-owned':errors.append('PlannerResult ownership must be producer-owned by AI')
 for p in (ROOT/'05-contracts/schemas').glob('*.schema.json'):
  try:Draft202012Validator.check_schema(json.loads(p.read_text(encoding='utf-8')))
  except Exception as e:errors.append(f'invalid schema {p.name}:{e}')
@@ -68,6 +70,6 @@ if r.returncode:errors.append('contract registry out of sync: '+r.stdout.strip()
 required=['02-product/ROADMAP_BY_BOUNDED_CONTEXT.md','03-architecture/ddd/COMMANDS_AND_USE_CASES.md','03-architecture/ddd/PROCESS_MANAGERS.md','03-architecture/ddd/CONTEXT_DATA_OWNERSHIP.md','03-architecture/ddd/BOUNDARY_CONFORMANCE_CHECKLIST.md','10-audit/PHASE_C_REVALIDATION_REPORT_V2.md']
 for x in required:
  if not (ROOT/x).exists():errors.append(f'missing {x}')
-result={'phase':'C','review':'REVALIDATION_V2','status':'PASS' if not errors else 'FAIL','issue_rows':len(issues),'sprint_rows':len(sprints),'adr_rows':len(adrs),'canonical_contexts':10,'platform_is_bounded_context':False,'errors':errors}
+result={'phase':'C','review':'REVALIDATION_V2','status':'PASS' if not errors else 'FAIL','issue_rows':len(issues),'sprint_rows':len(sprints),'adr_rows':len(adrs),'contract_rows':len(contracts),'canonical_contexts':10,'platform_is_bounded_context':False,'errors':errors}
 (ROOT/'10-audit/phase-c-validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False,indent=2));sys.exit(1 if errors else 0)
