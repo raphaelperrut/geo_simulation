@@ -1,0 +1,497 @@
+{
+  "schema": "geo-simulation.issue-review",
+  "schema_version": "2.0",
+  "issue": {
+    "id": "FOUND-0007",
+    "github_number": 14,
+    "state": "OPEN",
+    "milestone": "A0.1",
+    "project_status": "In progress"
+  },
+  "occurrence": "FOUND-0007@A0.1",
+  "sprint": "A0.1",
+  "status": "TARGETED_FIXES_LOCAL_PASS_CI_RETRY_PENDING",
+  "repository": "raphaelperrut/geo_simulation",
+  "branch": "foundation/FOUND-0007-migration-ownership",
+  "base_branch": "main",
+  "baseline": {
+    "commit": "364201e4bfd6272bcdbab9c7c812a892f41c2ad1",
+    "origin_main": "364201e4bfd6272bcdbab9c7c812a892f41c2ad1",
+    "remote_verified_at_preflight": true,
+    "resume_verified_at_utc": "2026-09-02T03:15:41.2471928Z",
+    "remote_drift_verified_at_utc": "2026-09-02T03:29:13.4875898Z",
+    "remote_commits_since_base": 0,
+    "authorized_path_overlap_with_remote_drift": 0
+  },
+  "head": {
+    "state": "UNCOMMITTED_WORKTREE",
+    "implementation_head": "fa57b028a486f96bbfde4cb743010a1848157f40",
+    "targeted_fix_candidate": "WORKTREE_UNCOMMITTED",
+    "evidence_cutoff": "TARGETED_FIXES_LOCAL_VALIDATION_COMPLETE_PRE_COMMIT"
+  },
+  "session": {
+    "mode": "TARGETED_IMPLEMENTATION_FIX",
+    "single_writer": true,
+    "authorized_paths_only": true,
+    "database_changes_prohibited": true,
+    "runtime_migrations_out_of_scope": true,
+    "merge_authorized": false
+  },
+  "environment": {
+    "os": "Windows",
+    "shell": "PowerShell",
+    "timezone": "America/Sao_Paulo",
+    "python": ".venv/Scripts/python.exe",
+    "python_version": "3.12.10",
+    "pyyaml_version": "6.0.3",
+    "import_linter_version": "2.13",
+    "typescript_version": "6.0.3",
+    "runtime_source": "ignored junctions to the existing main-worktree runtime",
+    "canonical_runtime_validation": "PASS"
+  },
+  "dependencies": {
+    "normative": ["FOUND-0003"],
+    "informative": ["FOUND-0002"],
+    "sprint_gate": "A0.1<-ENTRY",
+    "status": "SATISFIED"
+  },
+  "file_plan": {
+    "authorized_count": 12,
+    "authorized_paths": [
+      "platform/architecture/policies/migration-ownership.json",
+      "platform/architecture/policies/migration-ownership.schema.json",
+      "tools/architecture/check_migration_ownership.py",
+      "tools/architecture/tests/test_check_migration_ownership.py",
+      "08-delivery/issues/FOUND-0007.md",
+      "08-delivery/file-plans/FOUND-0007.md",
+      "08-delivery/test-plans/FOUND-0007.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/phase-f-validation.json",
+      "10-audit/final-readiness-validation.json",
+      "10-audit/evidence/FOUND-0007/A0.1/review.json"
+    ],
+    "no_change_paths": [
+      ".github/workflows/architecture-boundaries.yml",
+      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+      "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv"
+    ],
+    "current_paths_at_resume": [
+      "08-delivery/file-plans/FOUND-0007.md",
+      "08-delivery/issues/FOUND-0007.md",
+      "08-delivery/test-plans/FOUND-0007.md",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "platform/architecture/policies/migration-ownership.json",
+      "platform/architecture/policies/migration-ownership.schema.json",
+      "tools/architecture/check_migration_ownership.py",
+      "tools/architecture/tests/test_check_migration_ownership.py"
+    ],
+    "pending_at_resume": [
+      "10-audit/evidence/FOUND-0007/A0.1/review.json",
+      "10-audit/phase-f-validation.json",
+      "10-audit/final-readiness-validation.json"
+    ],
+    "final_changed_paths": [
+      "08-delivery/file-plans/FOUND-0007.md",
+      "08-delivery/issues/FOUND-0007.md",
+      "08-delivery/test-plans/FOUND-0007.md",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/evidence/FOUND-0007/A0.1/review.json",
+      "10-audit/final-readiness-validation.json",
+      "10-audit/phase-f-validation.json",
+      "platform/architecture/policies/migration-ownership.json",
+      "platform/architecture/policies/migration-ownership.schema.json",
+      "tools/architecture/check_migration_ownership.py",
+      "tools/architecture/tests/test_check_migration_ownership.py"
+    ],
+    "unexpected_paths": []
+  },
+  "path_enforcement": {
+    "recorded_at_utc": "2026-09-02T03:28:11.3136010Z",
+    "total_changed_paths": 12,
+    "unexpected_paths": 0,
+    "missing_authorized_paths": 0,
+    "no_change_paths_in_diff": 0,
+    "alembic_runtime_files": 0,
+    "migration_revision_files": 0,
+    "dependency_changes": 0,
+    "workflow_changes": 0,
+    "git_diff_check": "PASS",
+    "local_runtime_junctions": [".venv", "node_modules"],
+    "runtime_junctions_versioned": false
+  },
+  "targeted_fix_path_enforcement": {
+    "recorded_at_utc": "2026-09-02T04:02:44.8658936Z",
+    "changed_paths": 6,
+    "additional_phase_b_paths": 0,
+    "unexpected_paths": 0,
+    "no_change_paths_in_diff": 0,
+    "git_diff_check": "PASS"
+  },
+  "implementation": {
+    "policy": "MATERIALIZED",
+    "schema": "MATERIALIZED_CLOSED_DRAFT_2020_12",
+    "checker": "MATERIALIZED_STDLIB_READ_ONLY",
+    "focused_tests": "MATERIALIZED_29_CASES",
+    "runtime_alembic": "DEFERRED",
+    "database_changes": "NONE",
+    "revision_files": 0
+  },
+  "hashes": {
+    "algorithm": "sha256",
+    "files": {
+      "platform/architecture/policies/migration-ownership.json": "ca989ae4bd78a7905711f3160570e9899d1133c52a5f05c0c3fd8b6caccaf52b",
+      "platform/architecture/policies/migration-ownership.schema.json": "679e185fad862b138d1edb3aec090c6dbb3b37a26f4bbaa176d267339d38ea7a",
+      "tools/architecture/check_migration_ownership.py": "440b52496bda702a6a623ae086bd9903d5536870bcb1ebd52a90dcee618645a5",
+      "tools/architecture/tests/test_check_migration_ownership.py": "93de6d449866ea212e9a634fb864a50b996f62cd92c9de974bd5a76d738fc194",
+      "08-delivery/issues/FOUND-0007.md": "b74e084ba31a86f062feabde77a2efe0b9fc4e3cdc879545e9fdc1d3806b930d",
+      "08-delivery/file-plans/FOUND-0007.md": "4e118558c5fa064a32c71fff046fd0c8cee12dc23137eba914ac752882c9deb6",
+      "08-delivery/test-plans/FOUND-0007.md": "ea47d28d17e71614102c7cbb5c80ed4e19b22fa9b1a04749460db30be41f0ee7",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6cc15326eefd6aaa6508d34a88e071535db01f48a06beeded42991e07da68e68",
+      "10-audit/PHASE_F_CRITERIA_TEST_MATRIX.csv": "5489694190bd974db3292ebb7d9d4d8cbec1ccd82048e72c8223f255fd207e03",
+      "10-audit/phase-f-validation.json": "57b41decda084a181cd22902479c3fb9bc5e68533ab214bb18bdffce23103b84",
+      "10-audit/final-readiness-validation.json": "5d48465f4774454e610c3f2d21477381ad7239a77ff79cf011e11f09835ec3eb"
+    }
+  },
+  "tests": {
+    "status": "TARGETED_FIX_TECHNICAL_VALIDATION_PASS_PHASE_F_PENDING",
+    "commands": [
+      {
+        "id": "checker_direct_previous",
+        "command": "python tools/architecture/check_migration_ownership.py --root .",
+        "recorded_at_utc": "2026-08-02T15:26:23.8931856Z",
+        "exit_code": 0,
+        "result": "PASS_CONTEXTS_10_REVISIONS_0_HEADS_0",
+        "runtime": "GLOBAL_PYTHON_PREVIOUS_SESSION"
+      },
+      {
+        "id": "focused_tests_previous",
+        "command": "python -m unittest discover -s tools/architecture/tests -p test_check_migration_ownership.py -v",
+        "recorded_at_utc": "2026-08-02T15:26:25.0989845Z",
+        "exit_code": 0,
+        "result": "PASS_25_OF_25",
+        "runtime": "GLOBAL_PYTHON_PREVIOUS_SESSION"
+      },
+      {
+        "id": "git_diff_check_resume",
+        "command": "git diff --check",
+        "recorded_at_utc": "2026-09-02T03:15:41.2471928Z",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "checker_direct_canonical",
+        "command": ".venv/Scripts/python.exe tools/architecture/check_migration_ownership.py --root .",
+        "recorded_at_utc": "2026-09-02T03:19:59.6477328Z",
+        "exit_code": 0,
+        "result": "PASS_CONTEXTS_10_REVISIONS_0_HEADS_0"
+      },
+      {
+        "id": "focused_tests_canonical",
+        "command": ".venv/Scripts/python.exe -m unittest discover -s tools/architecture/tests -p test_check_migration_ownership.py -v",
+        "recorded_at_utc": "2026-09-02T03:20:00.4117429Z",
+        "exit_code": 0,
+        "result": "PASS_25_OF_25"
+      },
+      {
+        "id": "architecture_regression_canonical",
+        "command": ".venv/Scripts/python.exe -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+        "recorded_at_utc": "2026-09-02T03:20:08.4554552Z",
+        "exit_code": 0,
+        "duration_seconds": 8.744,
+        "result": "PASS_84_OF_84_NO_FAILURE_ERROR_OR_SKIP"
+      },
+      {
+        "id": "modularity_initial_canonical_command",
+        "command": "corepack pnpm@11.15.0 run modularity",
+        "recorded_at_utc": "2026-09-02T03:18:23.6726402Z",
+        "exit_code": 1,
+        "result": "ENVIRONMENTAL_ERR_PNPM_VERIFY_DEPS_BEFORE_RUN_DUE_TO_IGNORED_JUNCTIONS"
+      },
+      {
+        "id": "modularity_after_correction",
+        "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false run modularity",
+        "recorded_at_utc": "2026-09-02T03:20:01.8468566Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0_FILES_43_WARNINGS_24_PREEXISTING",
+        "metrics": {
+          "checker_file_lines": 329,
+          "test_file_lines": 181,
+          "maximum_function_lines": "LESS_THAN_50_CONFIRMED_BY_GATE",
+          "maximum_cyclomatic_complexity": "AT_MOST_10_CONFIRMED_BY_GATE"
+        }
+      },
+      {
+        "id": "phase_f_initial",
+        "command": ".venv/Scripts/python.exe 10-audit/validate_phase_f.py",
+        "recorded_at_utc": "2026-09-02T03:21:36.3358327Z",
+        "exit_code": 1,
+        "result": "FAIL_ISSUE_PHASE_F_REVIEW_STRUCTURE_INCOMPLETE"
+      },
+      {
+        "id": "phase_f_after_correction",
+        "command": ".venv/Scripts/python.exe 10-audit/validate_phase_f.py",
+        "recorded_at_utc": "2026-09-02T03:23:52.3958103Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0_SPRINTS_35_ISSUE_OCCURRENCES_243_FILE_PLAN_ROWS_1969_CRITERIA_1588_PROJECTION_STABLE"
+      },
+      {
+        "id": "final_readiness_update",
+        "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --update",
+        "recorded_at_utc": "2026-09-02T03:25:04.4444149Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0_REPOSITORY_FILES_1530_JSON_226_CSV_41_MARKDOWN_LINKS_2414"
+      },
+      {
+        "id": "final_readiness_check",
+        "command": ".venv/Scripts/python.exe 10-audit/validate_final_readiness.py --check",
+        "recorded_at_utc": "2026-09-02T03:25:11.1216141Z",
+        "exit_code": 0,
+        "result": "PASS_PROJECTION_CURRENT_ERRORS_0"
+      },
+      {
+        "id": "path_enforcement_final",
+        "command": "git status --porcelain=v1 --untracked-files=all; authorized/no-change path set comparison; git diff --check",
+        "recorded_at_utc": "2026-09-02T03:28:11.3136010Z",
+        "exit_code": 0,
+        "result": "PASS_CHANGED_12_UNEXPECTED_0_NO_CHANGE_0_RUNTIME_0_REVISIONS_0_DEPENDENCIES_0_WORKFLOWS_0"
+      },
+      {
+        "id": "remote_drift_pre_commit",
+        "command": "git fetch --prune origin; compare base to origin/main",
+        "recorded_at_utc": "2026-09-02T03:29:13.4875898Z",
+        "exit_code": 0,
+        "result": "PASS_ORIGIN_MAIN_EQUALS_BASE_REMOTE_COMMITS_0_AUTHORIZED_PATH_OVERLAP_0"
+      },
+      {
+        "id": "review_round_1_mutation_reproduction",
+        "command": "segregated Codex review mutation checks against fa57b028",
+        "recorded_at_utc": "2026-09-02T03:43:50Z",
+        "exit_code": 1,
+        "result": "FAIL_FALSE_PASS_ROLE_OWNER_DESTRUCTIVE_CLASS_AND_RLS_GATES"
+      },
+      {
+        "id": "phase_b_ci_failure",
+        "command": "GitHub Actions validate reviewed baseline run 33587334964 job 100114112345",
+        "recorded_at_utc": "2026-09-02T03:31:18Z",
+        "exit_code": 1,
+        "result": "FAIL_CRITERIA_208_1195_179_EXPECTED_208_1201_179_DEPENDENCY_EDGES_75_EXPECTED_76_FOUND_0007_MATRIX_FOUND_0003_VS_EMPTY"
+      },
+      {
+        "id": "checker_direct_targeted_fix",
+        "command": ".venv/Scripts/python.exe -B tools/architecture/check_migration_ownership.py --root .",
+        "recorded_at_utc": "2026-09-02T04:00:35.3783893Z",
+        "exit_code": 0,
+        "result": "PASS_CONTEXTS_10_REVISIONS_0_HEADS_0"
+      },
+      {
+        "id": "draft_2020_12_schema_targeted_fix",
+        "command": "jsonschema.Draft202012Validator.check_schema and iter_errors(policy)",
+        "recorded_at_utc": "2026-09-02T04:05:05.0069824Z",
+        "exit_code": 0,
+        "result": "PASS_SCHEMA_VALID_POLICY_ERRORS_0"
+      },
+      {
+        "id": "focused_tests_targeted_fix",
+        "command": ".venv/Scripts/python.exe -B -m unittest discover -s tools/architecture/tests -p test_check_migration_ownership.py -v",
+        "recorded_at_utc": "2026-09-02T04:00:36.8624218Z",
+        "exit_code": 0,
+        "duration_seconds": 1.380,
+        "result": "PASS_29_OF_29"
+      },
+      {
+        "id": "architecture_regression_targeted_fix_sandboxed",
+        "command": ".venv/Scripts/python.exe -B -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+        "recorded_at_utc": "2026-09-02T03:58:37.0089227Z",
+        "exit_code": 1,
+        "result": "ENVIRONMENTAL_FAIL_68_PASS_18_FAIL_2_ERROR_EPERN_DLL_AND_NODE_MODULE_ACCESS"
+      },
+      {
+        "id": "architecture_regression_targeted_fix_canonical",
+        "command": ".venv/Scripts/python.exe -B -m unittest discover -s tools/architecture/tests -p test_*.py -v",
+        "recorded_at_utc": "2026-09-02T03:58:58.6599791Z",
+        "exit_code": 0,
+        "duration_seconds": 9.341,
+        "result": "PASS_88_OF_88_NO_FAILURE_ERROR_OR_SKIP"
+      },
+      {
+        "id": "modularity_targeted_fix_literal",
+        "command": "corepack pnpm@11.15.0 run modularity",
+        "recorded_at_utc": "2026-09-02T04:02:30.0148109Z",
+        "exit_code": 1,
+        "result": "ENVIRONMENTAL_ERR_PNPM_VERIFY_DEPS_BEFORE_RUN_DUE_TO_IGNORED_JUNCTIONS"
+      },
+      {
+        "id": "modularity_targeted_fix_canonical_runtime",
+        "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false run modularity",
+        "recorded_at_utc": "2026-09-02T04:02:32.2973152Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0_FILES_43_WARNINGS_25",
+        "limitations": "24 legacy tooling warnings plus one non-blocking MODULE_DEPOT_REVIEW warning for the checker"
+      },
+      {
+        "id": "phase_b_targeted_fix_initial",
+        "command": ".venv/Scripts/python.exe -B 10-audit/validate_phase_b.py",
+        "recorded_at_utc": "2026-09-02T03:57:00Z",
+        "exit_code": 1,
+        "result": "FAIL_DEPENDENCY_FIXED_76_OF_76_CRITERIA_STILL_208_1195_179"
+      },
+      {
+        "id": "phase_b_targeted_fix_corrected",
+        "command": ".venv/Scripts/python.exe -B 10-audit/validate_phase_b.py",
+        "recorded_at_utc": "2026-09-02T03:58:11.2504065Z",
+        "exit_code": 0,
+        "result": "PASS_CRITERIA_208_1201_179_DEPENDENCY_EDGES_76_PROJECTION_MATCHES_HEAD"
+      },
+      {
+        "id": "phase_f_targeted_fix",
+        "command": ".venv/Scripts/python.exe -B 10-audit/validate_phase_f.py",
+        "recorded_at_utc": "2026-09-02T04:01:56.0495563Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0_PROJECTION_STABLE"
+      },
+      {
+        "id": "final_readiness_targeted_fix_update",
+        "command": ".venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --update",
+        "recorded_at_utc": "2026-09-02T04:02:16.8356947Z",
+        "exit_code": 0,
+        "result": "PASS_ERRORS_0"
+      },
+      {
+        "id": "final_readiness_targeted_fix_check",
+        "command": ".venv/Scripts/python.exe -B 10-audit/validate_final_readiness.py --check",
+        "recorded_at_utc": "2026-09-02T04:02:17.4779482Z",
+        "exit_code": 0,
+        "result": "PASS_PROJECTION_CURRENT_ERRORS_0"
+      },
+      {
+        "id": "git_diff_check_targeted_fix",
+        "command": "git diff --check",
+        "recorded_at_utc": "2026-09-02T04:02:44.8658936Z",
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "repository_governance_ci_after_targeted_fix",
+        "command": "GitHub Actions repository-governance run 33589525994",
+        "recorded_at_utc": "2026-09-02T04:06:44.0684307Z",
+        "exit_code": 1,
+        "result": "PHASE_B_PASS_208_1201_179_EDGES_76_THEN_PHASE_C_FAIL_MISSING_DESTINOS_NORMATIVOS_AND_SLICES_DE_IMPLEMENTACAO"
+      },
+      {
+        "id": "phase_c_ci_sentinel_correction",
+        "command": "restore canonical Phase C tokens in 08-delivery/issues/FOUND-0007.md",
+        "recorded_at_utc": "2026-09-02T04:07:53.9740212Z",
+        "exit_code": 0,
+        "result": "FIXED_PENDING_CI_RETRY_NO_ADDITIONAL_PATH"
+      },
+      {
+        "id": "pr_title_ci_correction",
+        "command": "gh pr edit 45 --title feat(platform): define migration ownership policy [FOUND-0007]",
+        "recorded_at_utc": "2026-09-02T04:06:45Z",
+        "exit_code": 0,
+        "result": "UPDATED_TO_CANONICAL_PATTERN_PENDING_CI_RETRY"
+      }
+    ],
+    "counts": {
+      "focused": {"discovered": 29, "passed": 29, "failed": 0, "errors": 0, "skipped": 0},
+      "architecture_regression": {"discovered": 88, "passed": 88, "failed": 0, "errors": 0, "skipped": 0}
+    },
+    "non_mutation": "PASS_FOCUSED_TEST_AND_CHECKER_READ_ONLY"
+  },
+  "criteria": {
+    "AC-FOUND-0007-GATE-01": {"status": "PASS_AUTHOR_VALIDATION", "evidence": ["file_plan", "implementation"]},
+    "AC-FOUND-0007-GATE-02": {"status": "PASS_AUTHOR_VALIDATION", "evidence": ["implementation.policy", "tests.commands"]},
+    "AC-FOUND-0007-GATE-03": {"status": "PASS_AUTHOR_VALIDATION", "evidence": ["tests.commands", "tests.counts"]},
+    "AC-FOUND-0007-GATE-04": {"status": "PASS_AUTHOR_VALIDATION", "evidence": ["tests.commands"]},
+    "AC-FOUND-0007-GATE-05": {"status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION", "waiver_is_pass": false},
+    "AC-FOUND-0007-GATE-06": {"status": "PASS_AUTHOR_VALIDATION", "evidence": ["this bundle"]}
+  },
+  "review": {
+    "codex_review": "EXECUTED",
+    "independent_human_review": "NOT_AVAILABLE",
+    "round_1_result": "FOUND_0007_REVIEW_ROUND_1_FINDINGS",
+    "round_1_counts": {"blocker": 0, "high": 2, "medium": 2, "low": 0},
+    "owner_waiver": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+    "review_timebox_minutes": 90,
+    "max_broad_review_rounds": 2,
+    "after_round_2": "FINDINGS_ONLY",
+    "merge_threshold": "ZERO_BLOCKER_ZERO_HIGH",
+    "merge_authorized": false
+  },
+  "findings": [
+    {
+      "id": "FOUND-0007-IMPL-001",
+      "severity": "HIGH",
+      "status": "RESOLVED_BY_WRITER",
+      "summary": "Two checker functions exceeded the cyclomatic complexity limit by one.",
+      "resolution": "Extracted scalar and per-context validation helpers; focused tests, architecture regression and modularity pass."
+    },
+    {
+      "id": "FOUND-0007-IMPL-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED_BY_WRITER",
+      "summary": "The first Phase F run found the canonical review headings missing from the issue block.",
+      "resolution": "Completed the authorized Phase F block with all required sections; the canonical validator then passed with zero errors."
+    },
+    {
+      "id": "R1-F001",
+      "severity": "HIGH",
+      "status": "FIXED_PENDING_REREVIEW",
+      "summary": "Schema and checker allowed false PASS for role owner drift, destructive recovery/gate mismatch and fictitious RLS gates.",
+      "resolution": "All role owners now match authority; schema oneOf variants bind migration classes and elevated controls to their canonical gates and recovery; three focused negative tests pass."
+    },
+    {
+      "id": "R1-F002",
+      "severity": "HIGH",
+      "status": "FIXED_PENDING_REREVIEW",
+      "summary": "An explicit Owner decision alone could be interpreted as authority for cross-context writes.",
+      "resolution": "Policy and schema now require ACCEPTED_SUCCESSOR_ADR and declare owner decision alone INSUFFICIENT; checker and a focused negative test enforce the rule."
+    },
+    {
+      "id": "R1-F003",
+      "severity": "MEDIUM",
+      "status": "FOLLOW_UP",
+      "summary": "The literal modularity command fails dependency verification in the junction-backed worktree.",
+      "resolution": "Not changed in this targeted pass; the existing no-install runtime mechanism passes and the documentation improvement remains deferred."
+    },
+    {
+      "id": "R1-F004",
+      "severity": "MEDIUM",
+      "status": "FOLLOW_UP",
+      "summary": "ADR-043 is absent from related_adrs despite the PostgreSQL/PostGIS controls.",
+      "resolution": "Not changed in this targeted pass, per Owner direction."
+    }
+  ],
+  "limitations": [
+    "No independent human reviewer is available; the A0.1 owner waiver is not PASS.",
+    "No database, Alembic runtime, functional revision, upgrade or downgrade exists in this occurrence."
+  ],
+  "deferred": [
+    "ALEMBIC_RUNTIME",
+    "POSTGRESQL_POSTGIS_PROVISIONING",
+    "FUNCTIONAL_REVISIONS",
+    "UPGRADE_DOWNGRADE_EXECUTION",
+    "ORM_DATABASE_DRIFT"
+  ],
+  "not_triggered": {
+    "validate_phase_a": "NOT_TRIGGERED",
+    "validate_phase_b": "EXECUTED_PASS",
+    "validate_phase_c": "NOT_TRIGGERED",
+    "validate_phase_d": "NOT_TRIGGERED",
+    "validate_phase_e": "NOT_TRIGGERED",
+    "validate_phase_g": "NOT_TRIGGERED",
+    "format_check": "NOT_TRIGGERED",
+    "lint": "NOT_TRIGGERED",
+    "typecheck": "NOT_TRIGGERED",
+    "doctor": "NOT_TRIGGERED"
+  },
+  "rollback": {
+    "before_integration": "Discard or revert only the isolated FOUND-0007 branch changes after inspecting untracked files.",
+    "after_integration": "Use a dedicated reviewed branch and git revert; preserve evidence and use forward-fix or restore for future applied migrations."
+  }
+}
