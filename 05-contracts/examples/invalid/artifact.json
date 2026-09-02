@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "kind": "ARTIFACT",
   "artifact_id": "artifact_cog_output_001",
   "tenant_id": "tenant_demo_001",
@@ -29,6 +29,8 @@
   "lifecycle": "AVAILABLE",
   "retention_class": "project",
   "synthetic_status": "MIXED",
+  "content_provenance_class": "AI_MODIFIED_VISUAL_IMAGE",
+  "synthetic_provenance": null,
   "classification": "INTERNAL",
   "lineage": [
     {
@@ -49,7 +51,7 @@
   ],
   "created_at": "2026-07-15T18:05:00Z",
   "created_by": "principal_worker_gpu_001",
-  "metadata_schema_version": "2.0.0",
+  "metadata_schema_version": "2.1.0",
   "geospatial": {
     "crs": "EPSG:31983",
     "axis_order": "xy",
@@ -87,7 +89,7 @@
       8,
       16
     ],
-    "cog_validated": false,
+    "cog_validated": true,
     "alpha_policy": "ALPHA_BAND"
   },
   "validation": {

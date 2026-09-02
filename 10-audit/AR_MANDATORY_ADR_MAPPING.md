@@ -25,6 +25,7 @@
 | Vetor/precisão/topologia/formatos | ADR-053, ADR-075 |
 | Tiles/previews | ADR-022, ADR-052 |
 | Publicação/exportação | ADR-076, ADR-020, ADR-062 |
+| Proveniência sintética detectável na exportação | ADR-082, ADR-076, ADR-020, ADR-061 |
 | Jobs/workflows | ADR-002, ADR-017, ADR-018, ADR-019, ADR-056, ADR-066 |
 | Authentication/authorization | ADR-007, ADR-014, ADR-015 |
 | Events/outbox | ADR-016, ADR-055 |

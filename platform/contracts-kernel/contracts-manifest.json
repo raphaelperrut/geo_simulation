@@ -1567,7 +1567,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/ARTIFACTS.md",
       "projection": "05-contracts/ARTIFACTS.md",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "markdown",
       "status": "APPROVED",
       "consumers": [
@@ -1582,7 +1582,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/invalid/artifact.json",
       "projection": "05-contracts/examples/invalid/artifact.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1597,7 +1597,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/audit.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/audit.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1612,7 +1612,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/cog.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/cog.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1627,7 +1627,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/geotiff.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/geotiff.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1642,7 +1642,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/mask.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/mask.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1657,7 +1657,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/preview.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/preview.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1672,7 +1672,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/report.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/report.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1687,7 +1687,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/thumbnail.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/thumbnail.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1702,7 +1702,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/invalid/vector.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/invalid/vector.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1717,7 +1717,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/audit.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/audit.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1732,7 +1732,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/cog.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/cog.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1747,7 +1747,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/geotiff.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/geotiff.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1762,7 +1762,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/mask.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/mask.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1777,7 +1777,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/preview.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/preview.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1792,7 +1792,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/report.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/report.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1807,7 +1807,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/thumbnail.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/thumbnail.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1822,7 +1822,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/scenarios/artifact-profiles/valid/vector.json",
       "projection": "05-contracts/examples/scenarios/artifact-profiles/valid/vector.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1837,7 +1837,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/examples/valid/artifact.json",
       "projection": "05-contracts/examples/valid/artifact.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -1852,7 +1852,7 @@
       "owner": "Storage",
       "source": "contexts/storage/contracts-public/schemas/artifact.schema.json",
       "projection": "05-contracts/schemas/artifact.schema.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [

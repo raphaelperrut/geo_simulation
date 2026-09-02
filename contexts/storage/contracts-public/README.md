@@ -4,6 +4,6 @@ Producer-owned contracts for Storage. Contract changes follow semantic versionin
 
 Declared artifacts:
 
-- `ARTIFACTS.md` + `artifact.schema.json` — Artifact Contract v2.0.0, including COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail and Preview.
+- `ARTIFACTS.md` + `artifact.schema.json` — Artifact Contract v2.1.0, including the eight existing profiles and fail-closed synthetic provenance for AI-modified visual exports.
 
 - `examples/scenarios/artifact-profiles/` — corpus positivo/negativo dos oito perfis normativos.

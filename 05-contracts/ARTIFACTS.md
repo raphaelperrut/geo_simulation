@@ -1,11 +1,11 @@
-# Artifact Contract v2
+# Artifact Contract v2.1
 
 - **Status:** `APPROVED — PHASE E`
-- **Versão normativa:** `2.0.0`
+- **Versão normativa:** `2.1.0`
 - **Owner semântico:** Bounded Context `Storage`
 - **JSON Schema:** [`schemas/artifact.schema.json`](schemas/artifact.schema.json)
-- **ADRs:** ADR-003, ADR-020, ADR-021, ADR-022, ADR-023, ADR-071, ADR-075 e ADR-076
-- **Issues:** FOUND-0024, FOUND-0025, FOUND-0026, FOUND-0027 e GEO-0903
+- **ADRs:** ADR-003, ADR-020, ADR-021, ADR-022, ADR-023, ADR-071, ADR-075, ADR-076 e ADR-082
+- **Issues:** FOUND-0024, FOUND-0025, FOUND-0026, FOUND-0027, GEO-0903 e GEO-2304
 
 ## 1. Propósito
 
@@ -24,6 +24,7 @@ Campos mínimos:
 - integrity: SHA-256, optional chunk hashes/signature;
 - lifecycle e retention;
 - synthetic status e classification;
+- classe explícita de provenance do conteúdo e attestation sintética quando aplicável;
 - lineage relations;
 - creator/timestamps;
 - metadata schema version;
@@ -193,6 +194,70 @@ Publicação usa staging + validation + compare-and-set:
 
 Falha após staging não deixa produto oficial. Retry por idempotency key retorna o mesmo artifact ou detecta conflito.
 
+### 8.1 Proveniência de export visual criada ou modificada por IA
+
+`content_provenance_class` distingue `AI_MODIFIED_VISUAL_IMAGE`,
+`AI_GENERATED_VISUAL_IMAGE`, visual observado/derivado, raster
+analítico/científico e artifact não visual. Para
+`AI_MODIFIED_VISUAL_IMAGE` e `AI_GENERATED_VISUAL_IMAGE`,
+`synthetic_provenance` é obrigatório e referencia, sem duplicar dados
+autoritativos:
+
+- profile e status de marcação;
+- Content Credential C2PA, versão/profile e modo de embedding por formato;
+- claim, assinatura e hard binding;
+- `c2pa.watermarked.bound`, soft-binding assertion e resolução do manifest;
+- invisible watermark, algoritmo/profile/version, opaque soft-binding ID e
+  self-verification;
+- action `compositeWithTrainedAlgorithmicMedia` e source type `AI_EDITED` para
+  inpainting/composição parcial;
+- action `createdWithTrainedAlgorithmicMedia` e source type `AI_GENERATED` para
+  geração integral, sem confundi-la com edição parcial;
+- lineage de regiões/máscara quando disponível e referências de workflow/modelo;
+- referência e SHA-256 do DeliveryManifest;
+- status/version do verifier e warnings/degradações.
+
+O payload da watermark é `OPAQUE_ID_ONLY`. O schema não oferece campos para
+user ID, e-mail, nome, IP, prompt, segredo, chave ou payload livre; propriedades
+extras são rejeitadas. O algoritmo concreto permanece fora deste contrato até
+seleção e benchmark próprios.
+
+Um Artifact `AVAILABLE` classificado como `AI_MODIFIED_VISUAL_IMAGE` ou
+`AI_GENERATED_VISUAL_IMAGE` somente é válido quando marking, claim, assinatura,
+hard binding, soft binding, self-verification, verifier e attestation do
+DeliveryManifest estão válidos. Action, source type e resultado do verifier
+precisam corresponder a edição ou geração integral. Os códigos
+`SYNTHETIC_PROVENANCE_REQUIRED`, `SYNTHETIC_MARKING_FAILED` e
+`PROVENANCE_VERIFICATION_FAILED` são falhas bloqueantes, nunca warning-only.
+
+### 8.2 Ordem de hash e DeliveryManifest
+
+A ordem normativa é watermark → C2PA/signing/hard binding → bytes finais →
+Artifact/SHA-256 → DeliveryManifest → entrega. `integrity.sha256` representa os
+bytes finais efetivamente entregues. Qualquer mudança posterior de watermark,
+C2PA, encoding ou profile cria novo ExportRun, Artifact/hash e DeliveryManifest.
+
+DeliveryManifest referencia `artifact_id` e `integrity.sha256` e registra a
+attestation de classificação, marcação, C2PA/hard binding, soft binding,
+modified-region lineage, verifier e warnings. Campos autoritativos do Artifact
+não são copiados de forma divergente: são resolvidos por referência versionada
+e hash.
+
+### 8.3 Compatibilidade de formato e integridade geoespacial
+
+O profile C2PA é capability por formato. Embedding nativo só é declarado quando
+validado; do contrário, usa-se manifest externo/sideload permitido, com
+referência/resolução coerente, soft binding preservado e situação registrada no
+DeliveryManifest. Profile não validado nunca declara `C2PA_VALID`.
+
+Watermark em pixels só se aplica a `AI_MODIFIED_VISUAL_IMAGE`. É proibida em
+DEM/DTM/DSM, índices espectrais, rasters classificados, máscaras, probability
+rasters e bandas científicas/quantitativas. Esses artifacts usam
+`ANALYTICAL_OR_SCIENTIFIC_RASTER`, preservam valores e ainda mantêm
+provenance machine-readable, classificação, C2PA/metadata quando aplicável,
+hash e DeliveryManifest. Em todos os casos permanecem exatos CRS, transform,
+dimensions, band semantics, nodata, alpha e footprint.
+
 ## 9. Retenção e exclusão
 
 Classes: `ephemeral`, `project`, `audit`, `legal_hold`, `benchmark`, `model_cache`.
@@ -222,6 +287,12 @@ Migração v1→v2:
 - novos type profiles são obrigatórios para publicação, opcionais apenas em import legado quarantined.
 
 Artifact v1 disponível pode permanecer legível. Para nova publicação, deve ser enriquecido/validado e registrado como nova revisão/artifact v2 quando faltar metadata normativa. Bytes idênticos podem ser referenciados por deduplicação autorizada, mas o novo registro possui identidade própria.
+
+Migração v2.0→v2.1 adiciona `content_provenance_class` e
+`synthetic_provenance`. Artifacts v2.0 permanecem históricos; nova publicação
+de imagem visual AI-modified exige enriquecimento/reexportação e nova identidade
+se os bytes finais mudarem. Nenhuma attestation C2PA/watermark é inferida
+retroativamente.
 
 ## 11. Validação por tipo
 
@@ -264,7 +335,7 @@ Eventos carregam IDs/hashes/roles, não bytes nem signed URLs.
 
 ## 14. Conformance
 
-Conformance exige schema/fixtures, media detection, hashing, profile validators, lineage DAG, lifecycle, idempotent publication, compare-and-set, quarantine, retention/legal hold e testes específicos para os oito tipos solicitados.
+Conformance exige schema/fixtures, media detection, hashing, profile validators, lineage DAG, lifecycle, idempotent publication, compare-and-set, quarantine, retention/legal hold e testes específicos para os oito tipos solicitados. A suíte dirigida também prova: visual AI-modified válido; ausência de marcação obrigatória rejeitada; campo de PII/payload livre na watermark rejeitado; raster analítico válido sem watermark em pixels.
 
 
 ## 15. Corpus de conformidade por perfil

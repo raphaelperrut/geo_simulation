@@ -47,6 +47,11 @@ O Template Contract permanece separado do lifecycle. Slots, fragments, herança,
 
 COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail e Preview estão discriminados no schema e agora possuem conformance individual. `AVAILABLE` exige validação `PASSED`; COG exige media type canônico; Mask exige referência geoespacial; assinatura requerida exige referência.
 
+Emenda vigente ADR-082: Artifact Contract v2.1 mantém os oito perfis e adiciona
+conformance de provenance sintética. Visual AI-modified publicável exige
+marking/C2PA/hard binding/soft binding/self-verification/DeliveryManifest
+válidos; raster analítico é aceito sem watermark em pixels.
+
 ## 4. Evidências executáveis
 
 - `05-contracts/schemas/ai-backend-invocation.schema.json`;

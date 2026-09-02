@@ -13,7 +13,7 @@ file_plan_rows=rows('10-audit/PHASE_F_FILE_PLAN_MATRIX.csv') if (ROOT/'10-audit/
 if len(issues)!=230:errors.append(f'issue rows={len(issues)}')
 if len({r['issue'] for r in issues})!=230:errors.append('duplicate issue mapping')
 if len(sprints)!=35:errors.append(f'sprint rows={len(sprints)}')
-if len(adrs)!=42:errors.append(f'adr rows={len(adrs)}')
+if len(adrs)!=43:errors.append(f'adr rows={len(adrs)}')
 for r in adrs:
  if r.get('scope')=='PLATFORM' and r.get('is_bounded_context')!='NO':errors.append(f'platform ADR mislabeled {r["adr"]}')
  if r.get('scope') not in CANON|{'PLATFORM'}:errors.append(f'invalid ADR scope {r["adr"]}:{r.get("scope")}')

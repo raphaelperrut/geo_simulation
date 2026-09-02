@@ -34,3 +34,9 @@
 | `API.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/API.md` |
 | `EVENTS.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/EVENTS.md` |
 | `ERRORS.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/ERRORS.md` |
+
+`ARTIFACTS.md` v2.1 continua `producer-owned` por `Storage`: classificação e
+attestations de provenance sintética integram a identidade/lineage do
+`Artifact`. `Processing` coordena o `ExportRun`/`PublicationRun` e aplica o
+export gate consumindo esse contrato; isso não transfere ownership nem cria
+categoria contratual adicional.

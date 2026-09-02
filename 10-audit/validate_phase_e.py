@@ -151,7 +151,7 @@ expected = {
     "TEMPLATE_LIFECYCLE.md": ("2.0.0", 250, [
         "Estados", "Gates", "Rollback",
     ]),
-    "ARTIFACTS.md": ("2.0.0", 1200, [
+    "ARTIFACTS.md": ("2.1.0", 1200, [
         "COG", "GeoTIFF", "Mask", "Vector", "Audit", "Report", "Thumbnail", "Preview",
     ]),
 }
@@ -180,7 +180,7 @@ schema_versions = {
     "model-manifest.schema.json": "2.0.0",
     "template-contract.schema.json": "1.0.0",
     "template-lifecycle.schema.json": "2.0.0",
-    "artifact.schema.json": "2.0.0",
+    "artifact.schema.json": "2.1.0",
 }
 for filename, version in schema_versions.items():
     data = json.loads((schema_dir / filename).read_text(encoding="utf-8"))

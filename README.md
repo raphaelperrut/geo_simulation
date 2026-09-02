@@ -16,7 +16,7 @@ Repositório documental para execução controlada do SaaS geoespacial de ediç�
 - `NEXT_STAGE: A0.1`
 - `FOUNDATION_IMPLEMENTATION: READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - `PRODUCT_IMPLEMENTATION: BLOCKED_UNTIL_A0_EXIT_PASS`
-- ADRs atuais: **81 registros / 80 Accepted / 1 Superseded**
+- ADRs atuais: **82 registros / 81 Accepted / 1 Superseded**
 - contratos arquiteturais núcleo: **16**
 - etapa A0: **4 sprints / 56 issues FOUND**
 - roadmap v1.7 preservado: **31 sprints / 173 issues GEO históricas**; baseline atual: **174 GEO canônicas**
@@ -36,7 +36,7 @@ Repositório documental para execução controlada do SaaS geoespacial de ediç�
 - `00-governance`: verdade, gates, DoD e início;
 - `01-orchestration`: operação de agentes;
 - `02-product`: visão e roadmap consolidado;
-- `03-architecture`: baseline, DDD canônico, boundaries e ADRs 001–081;
+- `03-architecture`: baseline, DDD canônico, boundaries e ADRs 001–082;
 - `04-engineering`: guias por disciplina;
 - `05-contracts`: contratos arquiteturais e de suporte;
 - `06-quality`: testes, riscos, CTO controls, capacidade/custo, resiliência, portabilidade, LGPD e release gates;
@@ -71,7 +71,7 @@ Relatório vigente da Fase C: [`10-audit/PHASE_C_REVALIDATION_REPORT_V2.md`](10-
 
 ## Fase D concluída e revalidada
 
-A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–081 preserva os IDs históricos e incorpora planejamento semântico antes da edição por imagem. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
+A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–082 preserva os IDs históricos e incorpora planejamento semântico e provenance sintética detectável na exportação. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
 
 
 Relatório de revalidação: [`10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_D_REVALIDATION_REPORT_V2.md).
@@ -79,7 +79,7 @@ Relatório de revalidação: [`10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](10-a
 
 ## Fase E concluída e revalidada
 
-A suíte normativa está em [`05-contracts/PHASE_E_SPECIFICATION_SUITE.md`](05-contracts/PHASE_E_SPECIFICATION_SUITE.md), com PromptBundle v2, Edit Case Registry v2, AIBackend v2, Template Contract v1, Template Lifecycle v2 e Artifact Contract v2, além do contrato de suporte PlannerResult v1. Os contratos possuem 23 schemas, fixtures positivos/negativos, YAML seguro com hash verificado, dez mensagens wire do AIBackend, corpus dos oito perfis de artifact, binding de referência e validator próprio.
+A suíte normativa está em [`05-contracts/PHASE_E_SPECIFICATION_SUITE.md`](05-contracts/PHASE_E_SPECIFICATION_SUITE.md), com PromptBundle v2, Edit Case Registry v2, AIBackend v2, Template Contract v1, Template Lifecycle v2 e Artifact Contract v2.1, além do contrato de suporte PlannerResult v1. Os contratos possuem 23 schemas, fixtures positivos/negativos, YAML seguro com hash verificado, dez mensagens wire do AIBackend, corpus dos oito perfis de artifact, binding de referência e validator próprio.
 
 Relatório-base: [`10-audit/PHASE_E_SPECIFICATIONS_REPORT.md`](10-audit/PHASE_E_SPECIFICATIONS_REPORT.md). Revalidação: [`10-audit/PHASE_E_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_E_REVALIDATION_REPORT_V2.md). Validator: `10-audit/validate_phase_e.py`. A aprovação é documental; implementação funcional permanece bloqueada até A0 PASS.
 

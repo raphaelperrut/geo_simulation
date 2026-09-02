@@ -13,7 +13,7 @@ A Fase E transforma conceitos arquiteturais em contratos implementáveis e test�
 | [AI Backend](AI_BACKEND.md) | AI | 2.0.0 | `schemas/ai-backend.schema.json` + `schemas/ai-backend-invocation.schema.json` | `supports() → estimate() → execute() → validate() → publish()` |
 | [Template Contract](TEMPLATE_CONTRACT.md) | Catalog | 1.0.0 | `schemas/template-contract.schema.json` | slots, fragments, inheritance, composition, hints, outputs, policy e compiler |
 | [Template Lifecycle](TEMPLATE_LIFECYCLE.md) | Catalog | 2.0.0 | `schemas/template-lifecycle.schema.json` | estados, gates, depreciação, bloqueio e rollback |
-| [Artifact Contract](ARTIFACTS.md) | Storage | 2.0.0 | `schemas/artifact.schema.json` | COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail e Preview |
+| [Artifact Contract](ARTIFACTS.md) | Storage | 2.1.0 | `schemas/artifact.schema.json` | oito perfis existentes + provenance sintética fail-closed para visual AI-modified |
 
 ## Recursos executáveis
 
@@ -33,6 +33,14 @@ A Fase E transforma conceitos arquiteturais em contratos implementáveis e test�
 canônico como contrato de suporte ao planning. A matriz histórica das seis
 especificações da Fase E é preservada; a validação geral inclui PlannerResult,
 Capability Registry v1.1 e Model Manifest v2.
+
+### Emenda ADR-082
+
+Artifact Contract v2.1 adiciona classificação explícita do conteúdo e
+`synthetic_provenance`. `AI_MODIFIED_VISUAL_IMAGE` publicável exige C2PA/hard
+binding, invisible-watermark soft binding, self-verification e referência
+verificada ao DeliveryManifest; raster analítico/científico permanece sem
+watermark em pixels. Não foi criado segundo sistema de contratos.
 
 ## Regra de autoridade
 

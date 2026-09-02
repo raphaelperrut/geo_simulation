@@ -25,6 +25,11 @@ Artifact ──derived_from/uses/replaces/publishes──> Artifact
 4. Cancelamento é cooperativo e não apaga evidências já produzidas.
 5. Transição de estado e evento correspondente pertencem ao mesmo UoW/outbox.
 6. Lineage nunca depende apenas do nome de arquivo.
+7. Em `AI_MODIFIED_VISUAL_IMAGE`, watermark e C2PA precedem os bytes finais;
+   Artifact SHA-256 e DeliveryManifest são produzidos depois e precisam
+   reconciliar exatamente o asset verificado.
+8. Alterar marca, profile ou encoding depois do hash cria novo ExportRun e
+   Artifact; falha de marking/provenance obrigatório bloqueia publicação.
 
 
 ## Ownership DDD

@@ -191,7 +191,7 @@ expected_manifest = {
     'pilot_launch':'NO_GO_CURRENTLY',
     'production_readiness':'NO_GO_CURRENTLY',
     'phase_d_new_adrs':35,
-    'new_adrs_since_baseline_41':40,
+    'new_adrs_since_baseline_41':41,
 }
 for key, expected in expected_manifest.items():
     if manifest.get(key) != expected:

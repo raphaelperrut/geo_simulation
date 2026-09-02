@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "kind": "ARTIFACT",
   "artifact_id": "artifact_cog_output_001",
   "tenant_id": "tenant_demo_001",
@@ -29,6 +29,59 @@
   "lifecycle": "AVAILABLE",
   "retention_class": "project",
   "synthetic_status": "MIXED",
+  "content_provenance_class": "AI_MODIFIED_VISUAL_IMAGE",
+  "synthetic_provenance": {
+    "profile_version": "1.0.0",
+    "marking_status": "VERIFIED_REQUIRED_MARKING",
+    "opaque_provenance_id": "prov_content_demo_001",
+    "c2pa": {
+      "manifest_version": "2.4.0",
+      "profile": "c2pa-cog-test-fixture-v1",
+      "profile_status": "VALIDATED",
+      "embedding_mode": "EMBEDDED",
+      "manifest_ref": "c2pa_manifest_demo_001",
+      "claim_status": "VALID",
+      "signature_status": "VALID",
+      "hard_binding_status": "VALID",
+      "hard_binding_profile": "c2pa-hard-binding-test-v1",
+      "action": "compositeWithTrainedAlgorithmicMedia",
+      "source_type": "AI_EDITED",
+      "watermarked_bound": true,
+      "soft_binding_assertion": "c2pa.watermarked.bound",
+      "manifest_resolution": "EMBEDDED",
+      "timestamp": "2026-09-02T12:00:00Z"
+    },
+    "invisible_watermark": {
+      "status": "EMBEDDED_AND_VERIFIED",
+      "algorithm_profile": "TEST_ONLY_NOT_FOR_PRODUCTION",
+      "algorithm_version": "0.0.0-test",
+      "soft_binding_identifier": "prov_content_demo_001",
+      "payload_class": "OPAQUE_ID_ONLY",
+      "self_verification": "PASS"
+    },
+    "modified_region_lineage": [
+      {
+        "artifact_id": "artifact_mask_001",
+        "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "model_workflow_lineage_refs": [
+      "workflow_run_demo_001",
+      "model_manifest_editor_001"
+    ],
+    "delivery_manifest": {
+      "manifest_id": "delivery_manifest_demo_001",
+      "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "attestation_status": "VERIFIED"
+    },
+    "verifier": {
+      "status": "VERIFIED_AI_MODIFIED",
+      "version": "0.0.0-test"
+    },
+    "warnings": [
+      "TEST_FIXTURE_CRYPTOGRAPHIC_MATERIAL_ONLY"
+    ]
+  },
   "classification": "INTERNAL",
   "lineage": [
     {
@@ -49,7 +102,7 @@
   ],
   "created_at": "2026-07-15T18:05:00Z",
   "created_by": "principal_worker_gpu_001",
-  "metadata_schema_version": "2.0.0",
+  "metadata_schema_version": "2.1.0",
   "geospatial": {
     "crs": "EPSG:31983",
     "axis_order": "xy",

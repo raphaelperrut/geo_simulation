@@ -21,7 +21,7 @@
 |---|---:|---:|---:|---:|---:|
 | API | 0 | 0 | 0 | 0 | 6 |
 | Banco | 0 | 0 | 0 | 2 | 4 |
-| Frontend | 2 | 0 | 0 | 3 | 1 |
+| Frontend | 3 | 0 | 0 | 2 | 1 |
 | Geo | 5 | 0 | 0 | 1 | 0 |
 | IA | 0 | 0 | 0 | 4 | 2 |
 
@@ -60,3 +60,7 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+A demo de GEO-2304@2.8 exige DeliveryManifest completo, interoperability e
+manifest recovery C2PA, benchmark de robustez/profiles por formato, verificação
+após transformações suportadas e casos negativos/tamper, sem duplicar o MVP.

@@ -1,8 +1,8 @@
 # Registro definitivo de decisões arquiteturais
 
-**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pela ADR-081 em 2026-09-02.
-**Série:** ADR-001 a ADR-081, sem lacunas.
-**Contagem:** 81 registros; 80 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pelas ADR-081–082 em 2026-09-02.
+**Série:** ADR-001 a ADR-082, sem lacunas.
+**Contagem:** 82 registros; 81 Accepted; 1 Superseded (ADR-013 por ADR-041).
 
 IDs históricos foram preservados para não quebrar links, matrizes ou evidências. ADRs 042–072 explicitam decisões dispersas identificadas na primeira execução da Fase D; ADRs 073–076 fecham lacunas adicionais encontradas na revalidação. Todos os ADRs, inclusive 001–041, seguem o template definitivo. ADR-077–080 formalizam as correções do CTO Review.
 
@@ -90,6 +90,7 @@ IDs históricos foram preservados para não quebrar links, matrizes ou evidênci
 | [ADR-079](adrs/ADR-079-classes-de-deploy-sre-capacidade-e-error-budget.md) | Accepted | PLATFORM | Classes de deploy, SRE, capacidade e error budget | Separar piloto single-host de produção resiliente e ligar SLO a capacidade, DR e error budget. |
 | [ADR-080](adrs/ADR-080-privacy-engineering-lgpd-ripd-e-incidentes.md) | Accepted | PLATFORM | Privacy engineering, LGPD, RIPD e incidentes | Tornar inventário, papéis, RIPD, titulares, incidentes e fornecedores gates por deployment. |
 | [ADR-081](adrs/ADR-081-planejamento-semantico-de-edicao-por-ia-antes-da-execucao-de-imagem.md) | Accepted | AI | Planejamento semântico antes da execução de imagem | Separar PlannerResult, máscara, PromptBundle e execução Qwen por contracts/capabilities. |
+| [ADR-082](adrs/ADR-082-proveniencia-detectavel-e-marcacao-invisivel-de-imagens-sinteticas-exportadas.md) | Accepted | Processing | Proveniência detectável e marcação invisível de imagens sintéticas exportadas | Export visual AI-modified exige C2PA hard binding, watermark soft binding, Artifact/DeliveryManifest e verificação fail-closed. |
 
 ## Política de alteração
 

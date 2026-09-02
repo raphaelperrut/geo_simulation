@@ -112,7 +112,7 @@ for name, rows, expected in [
     ("issue", issue_matrix, 230),
     ("sprint", sprint_matrix, 35),
     ("ADR", adr_matrix, 40),
-    ("criterion", criterion_matrix, 1601),
+    ("criterion", criterion_matrix, 1611),
     ("issue dependency", dependency_matrix, 230),
 ]:
     if len(rows) != expected:
@@ -242,15 +242,15 @@ for path in issue_files:
 sprint_gate_count = 0
 for path in sprint_files:
     sprint_gate_count += len(checklist(section(path.read_text(encoding="utf-8"), "Critérios de aceite do sprint")))
-if (functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count) != (215, 1, 1206, 179):
-    errors.append(f"source criterion counts {(functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count)} != (215,1,1206,179)")
+if (functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count) != (222, 4, 1206, 179):
+    errors.append(f"source criterion counts {(functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count)} != (222,4,1206,179)")
 
 # Criterion matrix integrity
 criterion_ids = [row.get("criterion_id", "") for row in criterion_matrix]
 if len(criterion_ids) != len(set(criterion_ids)):
     errors.append("duplicate criterion IDs")
 kind_counts = Counter(row.get("kind") for row in criterion_matrix)
-if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 215, "NON_FUNCTIONAL_REQUIREMENT": 1, "ISSUE_GATE": 1206, "SPRINT_GATE": 179}):
+if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 222, "NON_FUNCTIONAL_REQUIREMENT": 4, "ISSUE_GATE": 1206, "SPRINT_GATE": 179}):
     errors.append(f"criterion kind counts invalid {dict(kind_counts)}")
 for row in criterion_matrix:
     cid = row.get("criterion_id", "")
@@ -333,7 +333,7 @@ for stale in [
 required_current = [
     "**REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`",
     "19/19 RESOLVED_DOCUMENTALLY",
-    "Acceptance rows reviewed:** `1601`",
+    "Acceptance rows reviewed:** `1611`",
 ]
 status_text = (ROOT / "09-status/PROJECT_STATUS.md").read_text(encoding="utf-8")
 for term in required_current:

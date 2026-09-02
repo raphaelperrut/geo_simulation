@@ -74,3 +74,17 @@ PlannerResult validado precede ExecutionPlan; MaskPlan não é Mask Artifact;
 PromptPlan deve ser compilado em PromptBundle; Qwen só executa após todos os
 gates. Falta de contexto visual retorna `VISUAL_CONTEXT_REQUIRED`, e fallback
 nunca é silencioso.
+
+## 11. Emenda de provenance sintética — ADR-082
+
+GEO-2304 materializa `PROV-FR-01` a `PROV-FR-07` e `PROV-NFR-01` a
+`PROV-NFR-03`. Export de `AI_MODIFIED_VISUAL_IMAGE` exige provenance
+machine-readable, C2PA/profile, hard binding e invisible-watermark soft binding
+antes da publicação; falha é bloqueante. Artifact SHA-256 cobre os bytes finais
+e DeliveryManifest referencia a attestation sem duplicação divergente.
+
+AI-edited é distinto de fully AI-generated e preserva modified-region/mask
+lineage quando disponível. O verificador oferece estados explícitos e tutorial;
+`PROVENANCE_NOT_DETECTED` ou `UNVERIFIED` nunca prova autenticidade. Watermark
+em pixels é proibida em raster analítico/científico e todo retorno segue
+privacy/retention vigentes.

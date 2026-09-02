@@ -18,7 +18,7 @@ EXPECTED_COUNTS = {
     'issues': 230,
     'sprints': 35,
     'occurrences': 245,
-    'criteria': 1601,
+    'criteria': 1611,
 }
 CANONICAL_DEPENDENCY_TYPES = {
     'PHASE_B_NORMATIVE',
@@ -1456,10 +1456,10 @@ def validate_repository(root: Path) -> dict[str, object]:
         fail('criteria/oracle set differs from Phase B canonical matrix')
     levels = Counter(row['level'] for row in criteria)
     kinds = Counter(row['kind'] for row in criteria)
-    if levels != Counter({'ISSUE': 1422, 'SPRINT': 179}):
+    if levels != Counter({'ISSUE': 1432, 'SPRINT': 179}):
         fail(f'criterion levels={levels}')
     if kinds != Counter(
-        {'ISSUE_GATE': 1206, 'FUNCTIONAL_REQUIREMENT': 215, 'NON_FUNCTIONAL_REQUIREMENT': 1, 'SPRINT_GATE': 179}
+        {'ISSUE_GATE': 1206, 'FUNCTIONAL_REQUIREMENT': 222, 'NON_FUNCTIONAL_REQUIREMENT': 4, 'SPRINT_GATE': 179}
     ):
         fail(f'criterion kinds={kinds}')
     if any(row['execution_status'] != 'NOT_EXECUTED' for row in criteria):

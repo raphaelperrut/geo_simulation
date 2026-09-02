@@ -25,13 +25,13 @@ A cadeia normativa agora é:
 | Dossiês de sprint | 35 |
 | Planos de arquivos | 230 |
 | Planos de testes | 230 |
-| Linhas de plano de arquivo | 1997 |
-| Itens `DELIVERY` específicos | 945 |
+| Linhas de plano de arquivo | 2007 |
+| Itens `DELIVERY` específicos | 955 |
 | Ocorrências sem `DELIVERY` | 0 |
-| Critérios canônicos totais | 1601 |
-| Critérios de issue | 1422 |
-| Requisitos funcionais atômicos | 215 |
-| Requisitos não funcionais atômicos | 1 |
+| Critérios canônicos totais | 1611 |
+| Critérios de issue | 1432 |
+| Requisitos funcionais atômicos | 222 |
+| Requisitos não funcionais atômicos | 4 |
 | Gates agregados de issue | 1206 |
 | Gates de sprint | 179 |
 | Dependências normativas Fase B | 79 |
@@ -45,7 +45,7 @@ A cadeia normativa agora é:
 2. **Autoridade única de encerramento:** cada issue possui exatamente uma ocorrência com `closure_authority=YES`.
 3. **Superfícies semânticas:** `DIRECT`, `CONTRACT`, `TEST_ONLY`, `CONSUMER` e `N/A` substituem a classificação binária ambígua.
 4. **Arquivos verificáveis:** cada ocorrência possui operação, caminho concreto planejado, owner e estado `EXISTS` ou `PLANNED_NOT_CREATED`.
-5. **Critérios canônicos:** a Fase F usa os 1601 registros aprovados na matriz da Fase B; os 13 novos registros pertencem a GEO-1003.
+5. **Critérios canônicos:** a Fase F usa os 1611 registros aprovados na matriz da Fase B; 13 registros pertencem à emenda GEO-1003/ADR-081 e 10 à emenda GEO-2304/ADR-082.
 6. **Teste por critério:** cada `criterion_id` aponta para oráculo canônico, tipo de teste e evidência planejada, sem declarar execução.
 7. **Dependências em camadas:** as 79 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
 8. **Review especializado:** reviewers são derivados do modo de impacto e incluem API, dados, frontend/acessibilidade, Geo, IA, segurança/legal e SRE quando aplicável.

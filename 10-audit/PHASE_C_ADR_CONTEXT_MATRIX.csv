@@ -41,3 +41,4 @@ ADR-039,"Backup, disaster recovery e objetivos de recuperação",Storage,YES,Acc
 ADR-040,Cliente GIS opcional e fronteiras de integração,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-040-cliente-gis-opcional-e-fronteiras-de-integracao.md
 ADR-041,Context-first Domain-Driven Design,PLATFORM,NO,Accepted,03-architecture/adrs/ADR-041-context-first-domain-driven-design.md
 ADR-081,Planejamento semântico de edição por IA antes da execução de imagem,AI,YES,Accepted,03-architecture/adrs/ADR-081-planejamento-semantico-de-edicao-por-ia-antes-da-execucao-de-imagem.md
+ADR-082,Proveniência detectável e marcação invisível de imagens sintéticas exportadas,Processing,YES,Accepted,03-architecture/adrs/ADR-082-proveniencia-detectavel-e-marcacao-invisivel-de-imagens-sinteticas-exportadas.md
