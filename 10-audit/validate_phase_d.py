@@ -14,8 +14,8 @@ from repository_scan import iter_repository_files
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "10-audit"
 ADR_DIR = ROOT / "03-architecture" / "adrs"
-EXPECTED_IDS = list(range(1, 81))
-EXPECTED_ACCEPTED = 79
+EXPECTED_IDS = list(range(1, 83))
+EXPECTED_ACCEPTED = 81
 EXPECTED_SUPERSEDED = 1
 EXPECTED_GAPS = 35
 EXPECTED_REVALIDATION_FINDINGS = 9
@@ -169,7 +169,7 @@ register = (ROOT / "03-architecture" / "DECISION_REGISTER.md").read_text(encodin
 register_ids = [int(x) for x in re.findall(r"\[ADR-(\d{3})\]\(adrs/ADR-", register)]
 if register_ids != EXPECTED_IDS:
     fail(f"decision register sequence invalid: count={len(register_ids)}")
-if "80 registros; 79 Accepted; 1 Superseded" not in register:
+if "82 registros; 81 Accepted; 1 Superseded" not in register:
     fail("decision register summary is stale")
 
 # ADR matrix

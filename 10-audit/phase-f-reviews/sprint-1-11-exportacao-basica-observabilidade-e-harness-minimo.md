@@ -21,7 +21,7 @@
 |---|---:|---:|---:|---:|---:|
 | API | 1 | 1 | 0 | 0 | 7 |
 | Banco | 0 | 0 | 0 | 2 | 7 |
-| Frontend | 0 | 1 | 0 | 7 | 1 |
+| Frontend | 1 | 1 | 0 | 6 | 1 |
 | Geo | 2 | 0 | 4 | 1 | 2 |
 | IA | 0 | 0 | 3 | 2 | 4 |
 
@@ -63,3 +63,7 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+A demo de GEO-2304@1.11 exige que imagem visual AI-modified falhe fechada sem
+marcação, seja detectável/verificável, preserve validade geoespacial e exponha
+o tutorial mínimo. Interoperabilidade/recovery/robustez avançados ficam em 2.8.

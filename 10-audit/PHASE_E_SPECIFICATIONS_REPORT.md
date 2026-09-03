@@ -78,7 +78,7 @@ Foi criado documento autônomo, separado do lifecycle, com:
 
 O Template Lifecycle foi elevado à v2 e permanece responsável por estados, gates, depreciação, bloqueio e rollback.
 
-### 2.5 Artifact Contract v2
+### 2.5 Artifact Contract v2 / emenda vigente v2.1
 
 O contrato foi ampliado para perfis explícitos de:
 
@@ -92,6 +92,11 @@ O contrato foi ampliado para perfis explícitos de:
 - Preview.
 
 Também define envelope comum, storage URI opaca, integridade, metadata geoespacial, lineage tipado, lifecycle, staging/validation/publication, compare-and-set, retenção, exclusão, segurança e migração v1→v2.
+
+A ADR-082 evolui o contrato vigente para v2.1 sem criar nova especificação:
+`content_provenance_class` e `synthetic_provenance` tornam marcação C2PA/hard
+binding/watermark soft binding fail-closed para visual AI-modified, preservando
+raster analítico sem perturbação de pixels e ligando Artifact ao DeliveryManifest.
 
 ## 3. Achados e resoluções
 

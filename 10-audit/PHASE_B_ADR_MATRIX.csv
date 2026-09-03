@@ -23,15 +23,15 @@ ADR-021,"Retenção, expiração e coleta de artefatos",Accepted,COMPATIBLE,25,N
 ADR-022,COG como formato raster canônico de publicação,Accepted,COMPATIBLE,39,NONE,03-architecture/adrs/ADR-022-cog-como-formato-raster-canonico-de-publicacao.md
 ADR-023,Contrato de referência geoespacial e semântica de grade,Accepted,COMPATIBLE,69,NONE,03-architecture/adrs/ADR-023-contrato-de-referencia-geoespacial-e-semantica-de-grade.md
 ADR-024,Remote Source Gateway,Accepted,COMPATIBLE,43,NONE,03-architecture/adrs/ADR-024-remote-source-gateway.md
-ADR-025,Prompt Bundle como entrada reproduzível,Accepted,COMPATIBLE,31,NONE,03-architecture/adrs/ADR-025-prompt-bundle-como-entrada-reproduzivel.md
+ADR-025,Prompt Bundle como entrada reproduzível,Accepted,COMPATIBLE,32,NONE,03-architecture/adrs/ADR-025-prompt-bundle-como-entrada-reproduzivel.md
 ADR-026,Edit Case Registry,Accepted,COMPATIBLE,11,NONE,03-architecture/adrs/ADR-026-edit-case-registry.md
 ADR-027,Ciclo de vida e compilação de templates,Accepted,COMPATIBLE,16,NONE,03-architecture/adrs/ADR-027-ciclo-de-vida-e-compilacao-de-templates.md
-ADR-028,AI Backend Contract,Accepted,COMPATIBLE,49,NONE,03-architecture/adrs/ADR-028-ai-backend-contract.md
-ADR-029,Capability Registry,Accepted,COMPATIBLE,31,NONE,03-architecture/adrs/ADR-029-capability-registry.md
-ADR-030,Política de roteamento de IA,Accepted,COMPATIBLE,7,NONE,03-architecture/adrs/ADR-030-politica-de-roteamento-de-ia.md
-ADR-031,Execution Plan imutável,Accepted,COMPATIBLE,31,NONE,03-architecture/adrs/ADR-031-execution-plan-imutavel.md
-ADR-032,Quality Gate Contract,Accepted,COMPATIBLE,91,NONE,03-architecture/adrs/ADR-032-quality-gate-contract.md
-ADR-033,Model Manifest e imutabilidade de checkpoints,Accepted,COMPATIBLE,53,NONE,03-architecture/adrs/ADR-033-model-manifest-e-imutabilidade-de-checkpoints.md
+ADR-028,AI Backend Contract,Accepted,COMPATIBLE,50,NONE,03-architecture/adrs/ADR-028-ai-backend-contract.md
+ADR-029,Capability Registry,Accepted,COMPATIBLE,32,NONE,03-architecture/adrs/ADR-029-capability-registry.md
+ADR-030,Política de roteamento de IA,Accepted,COMPATIBLE,8,NONE,03-architecture/adrs/ADR-030-politica-de-roteamento-de-ia.md
+ADR-031,Execution Plan imutável,Accepted,COMPATIBLE,32,NONE,03-architecture/adrs/ADR-031-execution-plan-imutavel.md
+ADR-032,Quality Gate Contract,Accepted,COMPATIBLE,92,NONE,03-architecture/adrs/ADR-032-quality-gate-contract.md
+ADR-033,Model Manifest e imutabilidade de checkpoints,Accepted,COMPATIBLE,54,NONE,03-architecture/adrs/ADR-033-model-manifest-e-imutabilidade-de-checkpoints.md
 ADR-034,Observabilidade ponta a ponta,Accepted,COMPATIBLE,46,NONE,03-architecture/adrs/ADR-034-observabilidade-ponta-a-ponta.md
 ADR-035,Taxonomia de erros e pacote de diagnóstico,Accepted,COMPATIBLE,30,NONE,03-architecture/adrs/ADR-035-taxonomia-de-erros-e-pacote-de-diagnostico.md
 ADR-036,"Segurança, segredos e cadeia de suprimentos",Accepted,COMPATIBLE,36,NONE,03-architecture/adrs/ADR-036-seguranca-segredos-e-cadeia-de-suprimentos.md

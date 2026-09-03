@@ -17,6 +17,7 @@
 | `AI_BACKEND.md` | `AI` | `contexts/ai/contracts-public/AI_BACKEND.md` |
 | `CAPABILITY_REGISTRY.md` | `AI` | `contexts/ai/contracts-public/CAPABILITY_REGISTRY.md` |
 | `MODEL_MANIFEST.md` | `AI` | `contexts/ai/contracts-public/MODEL_MANIFEST.md` |
+| `PLANNER_RESULT.md` | `AI` | `contexts/ai/contracts-public/PLANNER_RESULT.md` |
 | `PROMPT_BUNDLE.md` | `AI` | `contexts/ai/contracts-public/PROMPT_BUNDLE.md` |
 | `ROUTING.md` | `AI` | `contexts/ai/contracts-public/ROUTING.md` |
 | `ARTIFACTS.md` | `Storage` | `contexts/storage/contracts-public/ARTIFACTS.md` |
@@ -33,3 +34,9 @@
 | `API.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/API.md` |
 | `EVENTS.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/EVENTS.md` |
 | `ERRORS.md` | `PLATFORM` | `platform/contracts-kernel/contracts-public/ERRORS.md` |
+
+`ARTIFACTS.md` v2.1 continua `producer-owned` por `Storage`: classificação e
+attestations de provenance sintética integram a identidade/lineage do
+`Artifact`. `Processing` coordena o `ExportRun`/`PublicationRun` e aplica o
+export gate consumindo esse contrato; isso não transfere ownership nem cria
+categoria contratual adicional.

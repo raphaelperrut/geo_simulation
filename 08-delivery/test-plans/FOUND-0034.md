@@ -31,6 +31,8 @@
 
 ## Evidências mínimas
 
+- conformance PromptPlan → PromptBundle e rejeição de texto livre segundo ADR-081;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

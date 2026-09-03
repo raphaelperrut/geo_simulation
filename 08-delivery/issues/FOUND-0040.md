@@ -128,3 +128,9 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+ExecutionPlan referencia PlannerResult/hash e ordena MaskPlan → segmentação →
+Mask Artifact e PromptPlan → compiler → PromptBundle antes da execução Qwen.
+MaskPlan não é Artifact. Status/evidência histórica não são alterados.

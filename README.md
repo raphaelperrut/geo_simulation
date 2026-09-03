@@ -16,10 +16,10 @@ Repositório documental para execução controlada do SaaS geoespacial de ediç�
 - `NEXT_STAGE: A0.1`
 - `FOUNDATION_IMPLEMENTATION: READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - `PRODUCT_IMPLEMENTATION: BLOCKED_UNTIL_A0_EXIT_PASS`
-- ADRs atuais: **80 registros / 79 Accepted / 1 Superseded**
-- contratos arquiteturais núcleo: **15**
+- ADRs atuais: **82 registros / 81 Accepted / 1 Superseded**
+- contratos arquiteturais núcleo: **16**
 - etapa A0: **4 sprints / 56 issues FOUND**
-- roadmap v1.7 preservado: **31 sprints / 173 issues GEO**
+- roadmap v1.7 preservado: **31 sprints / 173 issues GEO históricas**; baseline atual: **174 GEO canônicas**
 - código do produto: **ainda não implementado**
 
 ## Início
@@ -36,7 +36,7 @@ Repositório documental para execução controlada do SaaS geoespacial de ediç�
 - `00-governance`: verdade, gates, DoD e início;
 - `01-orchestration`: operação de agentes;
 - `02-product`: visão e roadmap consolidado;
-- `03-architecture`: baseline, DDD canônico, boundaries e ADRs 001–080;
+- `03-architecture`: baseline, DDD canônico, boundaries e ADRs 001–082;
 - `04-engineering`: guias por disciplina;
 - `05-contracts`: contratos arquiteturais e de suporte;
 - `06-quality`: testes, riscos, CTO controls, capacidade/custo, resiliência, portabilidade, LGPD e release gates;
@@ -61,7 +61,7 @@ Consulte `10-audit/PHASE_B_REQUIREMENTS_REVIEW_REPORT.md`, `10-audit/PHASE_B_ACC
 
 ## Fase C concluída
 
-Consulte `10-audit/PHASE_C_DOMAIN_DRIVEN_DESIGN_REPORT.md`, `03-architecture/ddd/` e as matrizes `PHASE_C_*`. Todas as 229 issues e 35 sprints foram enquadrados nos dez Bounded Contexts canônicos.
+Consulte `10-audit/PHASE_C_DOMAIN_DRIVEN_DESIGN_REPORT.md`, `03-architecture/ddd/` e as matrizes `PHASE_C_*`. Todas as 230 issues e 35 sprints foram enquadrados nos dez Bounded Contexts canônicos.
 
 ## Fase C revalidada
 
@@ -71,7 +71,7 @@ Relatório vigente da Fase C: [`10-audit/PHASE_C_REVALIDATION_REPORT_V2.md`](10-
 
 ## Fase D concluída e revalidada
 
-A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–080 preserva os IDs históricos, resolve 35 lacunas arquiteturais e está integralmente normalizada no template definitivo. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
+A baseline definitiva está em [`03-architecture/DECISION_REGISTER.md`](03-architecture/DECISION_REGISTER.md) e no relatório [`10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md`](10-audit/PHASE_D_ADR_DEFINITIVE_REPORT.md). A série contínua ADR-001–082 preserva os IDs históricos e incorpora planejamento semântico e provenance sintética detectável na exportação. A revalidação também eliminou quatro ciclos de dependência e fortaleceu o validator para conferir todos os ADRs.
 
 
 Relatório de revalidação: [`10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_D_REVALIDATION_REPORT_V2.md).
@@ -79,18 +79,18 @@ Relatório de revalidação: [`10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](10-a
 
 ## Fase E concluída e revalidada
 
-A suíte normativa está em [`05-contracts/PHASE_E_SPECIFICATION_SUITE.md`](05-contracts/PHASE_E_SPECIFICATION_SUITE.md), com PromptBundle v2, Edit Case Registry v2, AIBackend v2, Template Contract v1, Template Lifecycle v2 e Artifact Contract v2. Os contratos possuem 22 schemas, fixtures positivos/negativos, YAML seguro com hash verificado, dez mensagens wire do AIBackend, corpus dos oito perfis de artifact, binding de referência e validator próprio.
+A suíte normativa está em [`05-contracts/PHASE_E_SPECIFICATION_SUITE.md`](05-contracts/PHASE_E_SPECIFICATION_SUITE.md), com PromptBundle v2, Edit Case Registry v2, AIBackend v2, Template Contract v1, Template Lifecycle v2 e Artifact Contract v2.1, além do contrato de suporte PlannerResult v1. Os contratos possuem 23 schemas, fixtures positivos/negativos, YAML seguro com hash verificado, dez mensagens wire do AIBackend, corpus dos oito perfis de artifact, binding de referência e validator próprio.
 
 Relatório-base: [`10-audit/PHASE_E_SPECIFICATIONS_REPORT.md`](10-audit/PHASE_E_SPECIFICATIONS_REPORT.md). Revalidação: [`10-audit/PHASE_E_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_E_REVALIDATION_REPORT_V2.md). Validator: `10-audit/validate_phase_e.py`. A aprovação é documental; implementação funcional permanece bloqueada até A0 PASS.
 
 
 ## Fase F concluída e revalidada
 
-A revisão cobre **35 sprints, 229 issues únicas e 243 ocorrências sprint×issue**, inclusive 12 issues reutilizadas em mais de um sprint com papel e autoridade de encerramento definidos por ocorrência. A cadeia normativa é: Sprint → ocorrência da Issue → Dependências → Arquivos → API → Banco → Frontend → Geo → IA → Testes → Artefatos → Critérios → Review.
+A revisão cobre **35 sprints, 230 issues únicas e 245 ocorrências sprint×issue**, inclusive 13 issues reutilizadas em mais de um sprint com papel e autoridade de encerramento definidos por ocorrência. A cadeia normativa é: Sprint → ocorrência da Issue → Dependências → Arquivos → API → Banco → Frontend → Geo → IA → Testes → Artefatos → Critérios → Review.
 
-Foram consolidados **1.855 registros de plano de arquivo**, **853 entregas específicas**, nenhum plano vazio, **1.588 critérios canônicos** e **380 dependências** (76 normativas e 304 derivadas). As superfícies técnicas usam os modos `DIRECT`, `CONTRACT`, `TEST_ONLY`, `CONSUMER` e `N/A`, com justificativa e reviewers especializados. Consulte [`10-audit/PHASE_F_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_F_REVALIDATION_REPORT_V2.md), as matrizes `PHASE_F_*`, os dossiês em `10-audit/phase-f-reviews/` e a atestação [`10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json`](10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json).
+Foram consolidados **2.007 registros de plano de arquivo**, **955 entregas específicas**, nenhum plano vazio, **1.611 critérios canônicos** e **386 dependências** (79 diretas e 307 derivadas). As superfícies técnicas usam os modos `DIRECT`, `CONTRACT`, `TEST_ONLY`, `CONSUMER` e `N/A`, com justificativa e reviewers especializados. Consulte [`10-audit/PHASE_F_REVALIDATION_REPORT_V2.md`](10-audit/PHASE_F_REVALIDATION_REPORT_V2.md), as matrizes `PHASE_F_*`, os dossiês em `10-audit/phase-f-reviews/` e a atestação [`10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json`](10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json).
 
-Os validators das Fases A–F estão em `PASS`. A aprovação é documental: as 229 issues permanecem `NOT_STARTED`. A implementação fundacional pode começar pelo A0.1 mediante autorização do Owner; funcionalidades de produto continuam bloqueadas até `A0_EXIT PASS`.
+Os validators das Fases A–F estão em `PASS`. A aprovação é documental: as 230 issues permanecem `NOT_STARTED`. A implementação fundacional pode começar pelo A0.1 mediante autorização do Owner; funcionalidades de produto continuam bloqueadas até `A0_EXIT PASS`.
 
 ## Fase G concluída
 

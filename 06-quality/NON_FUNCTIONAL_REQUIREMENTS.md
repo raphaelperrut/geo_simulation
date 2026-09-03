@@ -32,6 +32,17 @@ Carga de referência: 25 usuários concorrentes no piloto e 100 em produção, s
 - baseline semântica: ≥ 80% das avaliações cegas como “aceitável sem retrabalho crítico” e zero falha crítica de política/lineage;
 - output reprovado não é publicado automaticamente; revisão humana permanece disponível;
 - experimental não entra no release gate do núcleo.
+- **KIMI-NFR-01:** `kimi-k3-in-c` permanece `EXPERIMENTAL` até benchmark real
+  do projeto medir latência, throughput, RAM, storage, cold start e custo
+  operacional; medições upstream isoladas não promovem o backend.
+- **PROV-NFR-01:** watermark em visual imagery preserva CRS, transform,
+  dimensions, band semantics, nodata, alpha e footprint; algoritmo/profile só
+  é promovido após benchmark real de imperceptibilidade e qualidade.
+- **PROV-NFR-02:** robustez do detector/soft binding é benchmarkada contra
+  recompressão/re-encoding, resize e crop no profile declarado; thresholds não
+  são definidos sem medição factual.
+- **PROV-NFR-03:** verificação aplica privacy/retention vigentes, minimiza system
+  provenance retornada e não expõe personal provenance data desnecessária.
 
 ## UX e erros
 

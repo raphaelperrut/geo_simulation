@@ -44,4 +44,4 @@ A dependência é um gate mínimo; não impede paralelismo dentro de um sprint q
 
 ## Regra para issues
 
-Cada issue herda as dependências do sprint e adiciona dependências explícitas do próprio arquivo. A matriz normativa `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv` registra as 229 issues, as 76 arestas explícitas das issues `FOUND-*` e os gates herdados pelas issues `GEO-*`. Ocorrências repetidas seguem a alocação da Fase B; a segunda ocorrência nunca cria novo owner de implementação. O validator verifica referências inexistentes e ciclos tanto no DAG de sprints quanto no grafo explícito de issues.
+Cada issue herda as dependências do sprint e adiciona dependências explícitas do próprio arquivo. A matriz normativa `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv` registra as 230 issues canônicas e 79 arestas diretas explícitas, além dos gates herdados por sprint. Ocorrências repetidas seguem a alocação da Fase B; uma ocorrência adicional nunca cria novo owner de implementação. O validator verifica referências inexistentes e ciclos tanto no DAG de sprints quanto no grafo explícito de issues.

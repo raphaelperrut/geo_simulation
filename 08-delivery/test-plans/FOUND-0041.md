@@ -31,6 +31,8 @@
 
 ## Evidências mínimas
 
+- manifesto Kimi completo, hash não inventado e benchmark bloqueando promoção;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

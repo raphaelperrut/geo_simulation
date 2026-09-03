@@ -133,3 +133,10 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Emenda arquitetural — ADR-081
+
+Model Manifest passa a exigir upstream/model, checkpoint revision/hash,
+licenças, engine revision, plataforma, precisão, storage, memória, contexto,
+maturidade, benchmark, limitações e fallback. Kimi C permanece `EXPERIMENTAL`
+e não elegível sem hash e benchmark factual. Status/evidência não são reabertos.

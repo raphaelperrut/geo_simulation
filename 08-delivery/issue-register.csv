@@ -108,7 +108,7 @@ GEO-0705,Ferramentas de markup assistido,2.1,no,issues/GEO-0705.md
 GEO-0706,Separação clean base/guidance,2.1,no,issues/GEO-0706.md
 GEO-0707,Reference assets na UI,2.1,no,issues/GEO-0707.md
 GEO-0708,Rasterização segura de marcações,2.1,no,issues/GEO-0708.md
-GEO-0801,SegmentationService,2.3,no,issues/GEO-0801.md
+GEO-0801,SegmentationService,1.9;2.3,no,issues/GEO-0801.md
 GEO-0802,SAM 3 por ponto/box,2.3,no,issues/GEO-0802.md
 GEO-0803,SAM 3 por texto/conceito,2.3,no,issues/GEO-0803.md
 GEO-0804,SAM 3 por exemplar,2.3,no,issues/GEO-0804.md
@@ -119,6 +119,7 @@ GEO-0903,Persistir artefatos de job,1.8,no,issues/GEO-0903.md
 GEO-0904,Progresso em tempo real,1.8,no,issues/GEO-0904.md
 GEO-1001,Implementar EditRouter,1.9,no,issues/GEO-1001.md
 GEO-1002,Matriz operação × backend,1.9,no,issues/GEO-1002.md
+GEO-1003,Integrar AI Planner Kimi K3 ao fluxo de edição antes do Qwen Image Edit,1.9,no,issues/GEO-1003.md
 GEO-1004,Router audit,1.9,no,issues/GEO-1004.md
 GEO-1005,Roteamento com hints de template,2.2,no,issues/GEO-1005.md
 GEO-1006,Roteamento dirigido por template,2.2,yes,issues/GEO-1006.md

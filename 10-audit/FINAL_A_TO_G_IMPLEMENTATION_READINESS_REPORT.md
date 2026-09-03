@@ -1,8 +1,9 @@
 # Relatório final completo — Revisão transversal das Fases A–G
 
 **Projeto:** SaaS de Simulação, Edição e Análise Geoespacial Assistida por IA  
-**Revisão:** `FINAL_A_TO_G_IMPLEMENTATION_READINESS_V3`  
-**Data:** 2026-07-16  
+**Revisão:** `FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4`
+**Data da revisão original:** 2026-07-16
+**Projeção ativa reconciliada:** 2026-09-02, incluindo ADR-081 e ADR-082 sem reescrever os achados históricos.
 **Escopo:** Fases A, B, C, D, E, F e G; roadmap, issues, ADRs, contratos, planos de arquivos, testes, evidências, gates e validadores.  
 **Fonte avaliada:** repositório consolidado após a Fase G revalidada v2.
 
@@ -75,24 +76,24 @@ Todos foram corrigidos documentalmente e estão marcados `RESOLVED_IN_REPOSITORY
 | Elemento | Quantidade/estado |
 |---|---:|
 | Sprints | 35 |
-| Issues únicas | 229 |
-| Ocorrências de issues | 243 |
+| Issues únicas | 230 |
+| Ocorrências de issues | 245 |
 | Issues fundacionais `FOUND-*` | 56 |
 | Bounded Contexts canônicos | 10 |
-| ADRs | 80 |
-| ADRs Accepted | 79 |
+| ADRs | 82 |
+| ADRs Accepted | 81 |
 | ADRs Superseded | 1 |
-| Contratos centrais | 15 |
-| JSON Schemas | 22 |
-| Fixtures válidas | 22 |
-| Fixtures inválidas | 22 |
-| Critérios rastreados | 1.588 |
-| Dependências totais da Fase F | 381 |
-| Dependências derivadas pela Fase F | 305 |
-| Linhas de plano de arquivos | 1870 |
-| Entregáveis planejados | 868 |
-| Caminhos DELIVERY compartilhados | 59 |
-| Colisões registradas e resolvidas | 59 |
+| Contratos centrais | 16 |
+| JSON Schemas | 23 |
+| Fixtures válidas | 23 |
+| Fixtures inválidas | 23 |
+| Critérios rastreados | 1.611 |
+| Dependências totais da Fase F | 386 |
+| Dependências derivadas pela Fase F | 307 |
+| Linhas de plano de arquivos | 2007 |
+| Entregáveis planejados | 955 |
+| Caminhos DELIVERY compartilhados | 69 |
+| Colisões registradas e resolvidas | 69 |
 | Work packages CTO | 22 |
 | Evidências CTO ainda não executadas | 22 |
 | Gates de investimento/promoção | 17 |
@@ -108,10 +109,10 @@ Todos foram corrigidos documentalmente e estão marcados `RESOLVED_IN_REPOSITORY
 
 ### Cobertura validada
 
-- 80 ADRs presentes e rastreáveis;
+- 82 ADRs presentes e rastreáveis;
 - 56 issues fundacionais A0;
-- 22 schemas JSON;
-- 22 fixtures válidas e 22 inválidas;
+- 23 schemas JSON;
+- 23 fixtures válidas e 23 inválidas;
 - zero erro estrutural reportado pelo validador.
 
 ### Parecer arquitetural
@@ -147,13 +148,14 @@ A arquitetura consegue sustentar os requisitos planejados, incluindo:
 
 ### Cobertura validada
 
-- 229 issues;
+- 230 issues;
 - 35 sprints;
-- 208 requisitos funcionais;
-- 1.201 gates de aceitação por issue;
+- 222 requisitos funcionais;
+- 4 requisitos não funcionais;
+- 1.206 gates de aceitação por issue;
 - 179 gates de aceitação por sprint;
-- 1.588 linhas de critérios;
-- 76 dependências explícitas da baseline;
+- 1.611 linhas de critérios;
+- 79 dependências explícitas da baseline;
 - zero ciclo entre issues;
 - zero ciclo entre sprints;
 - zero requisito impossível;
@@ -212,21 +214,21 @@ O validador da Fase C agora rejeita automaticamente qualquer `/contexts/<slug>` 
 
 ### Estado
 
-- 80 ADRs no total;
-- 79 `Accepted`;
+- 82 ADRs no total;
+- 81 `Accepted`;
 - 1 `Superseded`;
 - 35 ADRs adicionados pela Fase D;
 - 4 ADRs CTO adicionados posteriormente na Fase G;
-- 39 ADRs desde a baseline de 41;
+- 41 ADRs desde a baseline de 41;
 - zero ciclo de dependência entre ADRs;
-- 80 registros conformes ao template.
+- 82 registros conformes ao template.
 
 ### Correção final
 
-O manifesto rotulava os 39 ADRs posteriores à baseline como se todos fossem “novos da Fase D”. A semântica foi corrigida:
+O manifesto separa os ADRs da Fase D, os ADRs CTO e as emendas arquiteturais posteriores. A semântica vigente é:
 
 - `phase_d_new_adrs = 35`;
-- `new_adrs_since_baseline_41 = 39`;
+- `new_adrs_since_baseline_41 = 41`;
 - `post_phase_d_cto_adrs = 4`.
 
 ---
@@ -247,12 +249,12 @@ O manifesto rotulava os 39 ADRs posteriores à baseline como se todos fossem “
 ### Evidências estruturais
 
 - 6 especificações na matriz;
-- 22 schemas;
-- 22 pares de fixtures válidas/inválidas;
+- 23 schemas;
+- 23 pares de fixtures válidas/inválidas;
 - 10 mensagens wire do AI Backend;
 - métodos exatos: `supports()`, `estimate()`, `execute()`, `validate()`, `publish()`;
 - 8 perfis de artefato: COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail e Preview;
-- 8 mutações semânticas negativas;
+- 16 mutações semânticas negativas;
 - vetor dourado de hash/canonicalização.
 
 ### Correção final
@@ -271,14 +273,14 @@ O validador da Fase E ainda exigia o antigo estado “toda implementação bloqu
 ### Cobertura
 
 - 35 sprints;
-- 229 issues;
-- 243 ocorrências;
-- 229 planos de arquivos;
-- 229 planos de teste;
-- 1870 linhas de arquivos;
-- 868 entregáveis planejados;
-- 1.588 critérios;
-- 381 dependências totais;
+- 230 issues;
+- 245 ocorrências;
+- 230 planos de arquivos;
+- 230 planos de teste;
+- 2007 linhas de arquivos;
+- 955 entregáveis planejados;
+- 1.611 critérios;
+- 386 dependências totais, sendo 79 diretas e 307 derivadas;
 - zero ocorrência sem entregável específico.
 
 ### Colisões de arquivos
@@ -295,7 +297,7 @@ Foram adicionadas ou confirmadas dependências diretas de serialização:
 - `FOUND-0008 -> FOUND-0001`;
 - `GEO-0004 -> GEO-0001`.
 
-O registro [`PHASE_F_FILE_COLLISION_REGISTER.csv`](PHASE_F_FILE_COLLISION_REGISTER.csv) cobre todos os 59 caminhos DELIVERY repetidos, incluindo reutilização sequencial em sprints posteriores e ocorrências repetidas da mesma issue.
+O registro [`PHASE_F_FILE_COLLISION_REGISTER.csv`](PHASE_F_FILE_COLLISION_REGISTER.csv) cobre todos os 69 caminhos DELIVERY repetidos, incluindo reutilização sequencial em sprints posteriores e ocorrências repetidas da mesma issue.
 
 ### Endurecimento do gate
 
@@ -460,11 +462,11 @@ Qualquer alteração em validator A–E exige reexecução e regeneração de `P
 O validador `validate_final_readiness.py` concluiu `PASS` e verificou:
 
 - Fases A–G em `PASS`;
-- 210 arquivos JSON legíveis;
+- 232 arquivos JSON legíveis;
 - 41 arquivos CSV estruturalmente válidos;
-- 2388 links Markdown locais resolvidos;
-- 1870 linhas de planos de arquivo;
-- 59 caminhos DELIVERY compartilhados, todos registrados;
+- 2432 links Markdown locais resolvidos;
+- 2007 linhas de planos de arquivo;
+- 69 caminhos DELIVERY compartilhados, todos registrados;
 - zero pseudo-contexto em destinos executáveis;
 - 16 achados finais resolvidos no repositório.
 

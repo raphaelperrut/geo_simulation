@@ -31,6 +31,8 @@
 
 ## Evidências mínimas
 
+- DAG ordena PlannerResult, máscara, compiler e execução sem confundir MaskPlan/Artifact;
+
 - resultado bruto e resumo dos testes;
 - versão/commit/ambiente;
 - fixtures e hashes aplicáveis;

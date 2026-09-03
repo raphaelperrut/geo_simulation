@@ -119,6 +119,7 @@ GEO-0903,Persistir artefatos de job,Storage,DOMAIN,YES,Processing,bounded_contex
 GEO-0904,Progresso em tempo real,Processing,DOMAIN,YES,,bounded_context,"WorkflowRun, JobProgress",Progresso de execução.,08-delivery/issues/GEO-0904.md
 GEO-1001,Implementar EditRouter,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1001.md
 GEO-1002,Matriz operação × backend,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1002.md
+GEO-1003,Integrar AI Planner Kimi K3 ao fluxo de edição antes do Qwen Image Edit,AI,DOMAIN,YES,Processing;Segmentation;Editing;Raster;Storage,bounded_context,"ModelRegistration, Capability, RoutingPolicy, PromptBundle","Planning semântico publicado por contrato; execução coordenada sem importar internals.",08-delivery/issues/GEO-1003.md
 GEO-1004,Router audit,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1004.md
 GEO-1005,Roteamento com hints de template,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1005.md
 GEO-1006,Roteamento dirigido por template,AI,DOMAIN,YES,Catalog;Processing;Editing,bounded_context,"RoutingPolicy, Capability, ModelRegistration",Roteamento e gestão de capacidades e modelos.,08-delivery/issues/GEO-1006.md
@@ -169,7 +170,7 @@ GEO-2203,Relatório de cenário,Analysis,DOMAIN,YES,Editing;Segmentation;Storage
 GEO-2301,Export PNG composto,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2301.md
 GEO-2302,Export GeoTIFF composto,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2302.md
 GEO-2303,Export COG,Processing,DOMAIN,YES,Raster;Storage,cross_context_process,ExportRequest,Processing coordena export; Raster formata; Storage registra saída.,08-delivery/issues/GEO-2303.md
-GEO-2304,Pacote de auditoria,Storage,DOMAIN,YES,Processing;Catalog;Identity,bounded_context,AuditPackageArtifact,Pacote imutável de evidências e lineage.,08-delivery/issues/GEO-2304.md
+GEO-2304,Pacote de auditoria,Storage,DOMAIN,YES,Processing;Catalog;Identity;Raster,bounded_context,AuditPackageArtifact,"Pacote imutável de evidências e lineage; Processing coordena o export gate, Raster preserva validade geoespacial e UI permanece adapter.",08-delivery/issues/GEO-2304.md
 GEO-2305,Metadados de proveniência em GeoTIFF/COG,Storage,DOMAIN,YES,Raster;Processing,bounded_context,ArtifactMetadata,Proveniência de artifact publicada.,08-delivery/issues/GEO-2305.md
 GEO-2401,Onboarding,Identity,DOMAIN,YES,Projects;Catalog,application_experience,OrganizationMembership,Onboarding cria vínculo e primeiro projeto.,08-delivery/issues/GEO-2401.md
 GEO-2402,Painel simplificado,Projects,DOMAIN,YES,Processing,presentation_adapter,ProjectDashboard,Painel centrado no projeto.,08-delivery/issues/GEO-2402.md

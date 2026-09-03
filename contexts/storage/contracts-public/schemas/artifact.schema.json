@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schemas.geosaas.local/v2/artifact.schema.json",
-  "title": "Artifact Contract v2",
+  "$id": "https://schemas.geosaas.local/v2.1/artifact.schema.json",
+  "title": "Artifact Contract v2.1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,6 +23,8 @@
     "lifecycle",
     "retention_class",
     "synthetic_status",
+    "content_provenance_class",
+    "synthetic_provenance",
     "classification",
     "lineage",
     "created_at",
@@ -34,7 +36,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "2.0.0"
+      "const": "2.1.0"
     },
     "kind": {
       "const": "ARTIFACT"
@@ -267,6 +269,25 @@
         "MIXED"
       ]
     },
+    "content_provenance_class": {
+      "enum": [
+        "AI_MODIFIED_VISUAL_IMAGE",
+        "AI_GENERATED_VISUAL_IMAGE",
+        "OBSERVED_OR_DERIVED_VISUAL_IMAGE",
+        "ANALYTICAL_OR_SCIENTIFIC_RASTER",
+        "NON_VISUAL_ARTIFACT"
+      ]
+    },
+    "synthetic_provenance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/syntheticProvenance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "classification": {
       "enum": [
         "PUBLIC",
@@ -408,6 +429,345 @@
     }
   },
   "$defs": {
+    "opaqueId": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "nullableVersion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "c2paSoftBindingAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "algorithm_profile",
+        "algorithm_version",
+        "opaque_provenance_id"
+      ],
+      "properties": {
+        "label": {
+          "const": "c2pa.soft-binding"
+        },
+        "algorithm_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "opaque_provenance_id": {
+          "$ref": "#/$defs/opaqueId"
+        }
+      }
+    },
+    "c2paWatermarkAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "soft_binding_assertion"
+      ],
+      "properties": {
+        "label": {
+          "const": "c2pa.watermarked.bound"
+        },
+        "soft_binding_assertion": {
+          "$ref": "#/$defs/c2paSoftBindingAssertion"
+        }
+      }
+    },
+    "syntheticProvenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_version",
+        "marking_status",
+        "opaque_provenance_id",
+        "c2pa",
+        "invisible_watermark",
+        "modified_region_lineage",
+        "model_workflow_lineage_refs",
+        "delivery_manifest",
+        "verifier",
+        "warnings"
+      ],
+      "properties": {
+        "profile_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "marking_status": {
+          "enum": [
+            "VERIFIED_REQUIRED_MARKING",
+            "MACHINE_READABLE_ONLY",
+            "FAILED",
+            "UNVERIFIED"
+          ]
+        },
+        "opaque_provenance_id": {
+          "$ref": "#/$defs/opaqueId"
+        },
+        "c2pa": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest_version",
+            "profile",
+            "profile_status",
+            "embedding_mode",
+            "manifest_ref",
+            "claim_status",
+            "signature_status",
+            "hard_binding_status",
+            "hard_binding_profile",
+            "action",
+            "source_type",
+            "watermark_action",
+            "manifest_resolution",
+            "timestamp"
+          ],
+          "properties": {
+            "manifest_version": {
+              "$ref": "#/$defs/nullableVersion"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1
+            },
+            "profile_status": {
+              "enum": [
+                "VALIDATED",
+                "NOT_VALIDATED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "embedding_mode": {
+              "enum": [
+                "EMBEDDED",
+                "EXTERNAL_SIDELOAD",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "manifest_ref": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/opaqueId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "claim_status": {
+              "enum": [
+                "VALID",
+                "INVALID",
+                "NOT_CREATED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "signature_status": {
+              "enum": [
+                "VALID",
+                "INVALID",
+                "NOT_SIGNED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "hard_binding_status": {
+              "enum": [
+                "VALID",
+                "INVALID",
+                "NOT_CREATED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "hard_binding_profile": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "action": {
+              "enum": [
+                "compositeWithTrainedAlgorithmicMedia",
+                "createdWithTrainedAlgorithmicMedia",
+                "other"
+              ]
+            },
+            "source_type": {
+              "enum": [
+                "AI_EDITED",
+                "AI_GENERATED",
+                "NON_VISUAL_OR_ANALYTICAL"
+              ]
+            },
+            "watermark_action": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/c2paWatermarkAction"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "manifest_resolution": {
+              "enum": [
+                "EMBEDDED",
+                "MANIFEST_REPOSITORY",
+                "SIDELOAD_REFERENCE",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "timestamp": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "invisible_watermark": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "payload_class",
+            "self_verification"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "EMBEDDED_AND_VERIFIED",
+                "EMBEDDING_FAILED",
+                "VERIFICATION_FAILED",
+                "NOT_APPLICABLE"
+              ]
+            },
+            "payload_class": {
+              "const": "OPAQUE_ID_ONLY"
+            },
+            "self_verification": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "NOT_EXECUTED",
+                "NOT_APPLICABLE"
+              ]
+            }
+          }
+        },
+        "modified_region_lineage": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifact_id",
+              "sha256"
+            ],
+            "properties": {
+              "artifact_id": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        },
+        "model_workflow_lineage_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/opaqueId"
+          }
+        },
+        "delivery_manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "manifest_id",
+            "manifest_sha256",
+            "attestation_status"
+          ],
+          "properties": {
+            "manifest_id": {
+              "$ref": "#/$defs/opaqueId"
+            },
+            "manifest_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "attestation_status": {
+              "enum": [
+                "VERIFIED",
+                "MISSING",
+                "INCONSISTENT"
+              ]
+            }
+          }
+        },
+        "verifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "version"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "VERIFIED_AI_MODIFIED",
+                "VERIFIED_AI_GENERATED",
+                "RECOVERED_BY_SOFT_BINDING",
+                "PROVENANCE_INVALID",
+                "PROVENANCE_NOT_DETECTED",
+                "UNVERIFIED"
+              ]
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+            }
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
     "geospatial": {
       "type": "object",
       "additionalProperties": false,
@@ -700,6 +1060,372 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "content_provenance_class": {
+            "enum": [
+              "AI_MODIFIED_VISUAL_IMAGE",
+              "AI_GENERATED_VISUAL_IMAGE"
+            ]
+          }
+        },
+        "required": [
+          "content_provenance_class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_status": {
+            "enum": [
+              "SYNTHETIC",
+              "MIXED"
+            ]
+          },
+          "synthetic_provenance": {
+            "$ref": "#/$defs/syntheticProvenance"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "content_provenance_class": {
+                "const": "ANALYTICAL_OR_SCIENTIFIC_RASTER"
+              }
+            },
+            "required": [
+              "content_provenance_class"
+            ]
+          },
+          {
+            "properties": {
+              "artifact_type": {
+                "const": "MASK"
+              }
+            },
+            "required": [
+              "artifact_type"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/syntheticProvenance"
+                  },
+                  {
+                    "properties": {
+                      "c2pa": {
+                        "properties": {
+                          "watermark_action": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "invisible_watermark": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_APPLICABLE"
+                          },
+                          "self_verification": {
+                            "const": "NOT_APPLICABLE"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content_provenance_class": {
+            "enum": [
+              "AI_MODIFIED_VISUAL_IMAGE",
+              "AI_GENERATED_VISUAL_IMAGE"
+            ]
+          },
+          "lifecycle": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "content_provenance_class",
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/syntheticProvenance"
+              },
+              {
+                "properties": {
+                  "c2pa": {
+                    "allOf": [
+                      {
+                        "properties": {
+                          "manifest_version": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+                          },
+                          "manifest_ref": {
+                            "$ref": "#/$defs/opaqueId"
+                          },
+                          "embedding_mode": {
+                            "enum": [
+                              "EMBEDDED",
+                              "EXTERNAL_SIDELOAD"
+                            ]
+                          },
+                          "manifest_resolution": {
+                            "enum": [
+                              "EMBEDDED",
+                              "MANIFEST_REPOSITORY",
+                              "SIDELOAD_REFERENCE"
+                            ]
+                          },
+                          "watermark_action": {
+                            "$ref": "#/$defs/c2paWatermarkAction"
+                          }
+                        },
+                        "required": [
+                          "manifest_version",
+                          "manifest_ref",
+                          "embedding_mode",
+                          "manifest_resolution",
+                          "watermark_action"
+                        ]
+                      },
+                      {
+                        "oneOf": [
+                          {
+                            "properties": {
+                              "embedding_mode": {
+                                "const": "EMBEDDED"
+                              },
+                              "manifest_resolution": {
+                                "const": "EMBEDDED"
+                              }
+                            },
+                            "required": [
+                              "embedding_mode",
+                              "manifest_resolution"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "embedding_mode": {
+                                "const": "EXTERNAL_SIDELOAD"
+                              },
+                              "manifest_resolution": {
+                                "enum": [
+                                  "MANIFEST_REPOSITORY",
+                                  "SIDELOAD_REFERENCE"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "embedding_mode",
+                              "manifest_resolution"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content_provenance_class": {
+            "const": "AI_GENERATED_VISUAL_IMAGE"
+          },
+          "lifecycle": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "content_provenance_class",
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/syntheticProvenance"
+              },
+              {
+                "properties": {
+                  "marking_status": {
+                    "const": "VERIFIED_REQUIRED_MARKING"
+                  },
+                  "c2pa": {
+                    "properties": {
+                      "profile_status": {
+                        "const": "VALIDATED"
+                      },
+                      "claim_status": {
+                        "const": "VALID"
+                      },
+                      "signature_status": {
+                        "const": "VALID"
+                      },
+                      "hard_binding_status": {
+                        "const": "VALID"
+                      },
+                      "action": {
+                        "const": "createdWithTrainedAlgorithmicMedia"
+                      },
+                      "source_type": {
+                        "const": "AI_GENERATED"
+                      },
+                      "watermark_action": {
+                        "$ref": "#/$defs/c2paWatermarkAction"
+                      }
+                    }
+                  },
+                  "invisible_watermark": {
+                    "properties": {
+                      "status": {
+                        "const": "EMBEDDED_AND_VERIFIED"
+                      },
+                      "self_verification": {
+                        "const": "PASS"
+                      }
+                    }
+                  },
+                  "delivery_manifest": {
+                    "properties": {
+                      "attestation_status": {
+                        "const": "VERIFIED"
+                      }
+                    }
+                  },
+                  "verifier": {
+                    "properties": {
+                      "status": {
+                        "const": "VERIFIED_AI_GENERATED"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content_provenance_class": {
+            "const": "AI_MODIFIED_VISUAL_IMAGE"
+          },
+          "lifecycle": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "content_provenance_class",
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/syntheticProvenance"
+              },
+              {
+                "properties": {
+                  "marking_status": {
+                    "const": "VERIFIED_REQUIRED_MARKING"
+                  },
+                  "c2pa": {
+                    "properties": {
+                      "profile_status": {
+                        "const": "VALIDATED"
+                      },
+                      "claim_status": {
+                        "const": "VALID"
+                      },
+                      "signature_status": {
+                        "const": "VALID"
+                      },
+                      "hard_binding_status": {
+                        "const": "VALID"
+                      },
+                      "action": {
+                        "const": "compositeWithTrainedAlgorithmicMedia"
+                      },
+                      "source_type": {
+                        "const": "AI_EDITED"
+                      },
+                      "watermark_action": {
+                        "$ref": "#/$defs/c2paWatermarkAction"
+                      }
+                    }
+                  },
+                  "invisible_watermark": {
+                    "properties": {
+                      "status": {
+                        "const": "EMBEDDED_AND_VERIFIED"
+                      },
+                      "self_verification": {
+                        "const": "PASS"
+                      }
+                    }
+                  },
+                  "delivery_manifest": {
+                    "properties": {
+                      "attestation_status": {
+                        "const": "VERIFIED"
+                      }
+                    }
+                  },
+                  "verifier": {
+                    "properties": {
+                      "status": {
+                        "const": "VERIFIED_AI_MODIFIED"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {

@@ -1,18 +1,18 @@
 # Estado do projeto
 
-- **Data:** 2026-07-16
+- **Data:** 2026-09-02
 - **ARCHITECTURE_REVIEW:** `COMPLETE / APPROVED`
 - **REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`
 - **DOMAIN_DRIVEN_DESIGN:** `COMPLETE / APPROVED`
 - **ADR_DEFINITIVE:** `COMPLETE / REVALIDATED / APPROVED`
 - **SPECIFICATIONS:** `COMPLETE / REVALIDATED / APPROVED`
 - **Requirement findings:** `19/19 RESOLVED_DOCUMENTALLY`
-- **Acceptance rows reviewed:** `1588`
+- **Acceptance rows reviewed:** `1611`
 - **Phase C findings:** `22/22 RESOLVED_IN_REPOSITORY`
 - **Canonical bounded contexts:** 10
-- **Issues mapped to context:** 229/229
+- **Issues mapped to context:** 230/230
 - **Sprints mapped to context:** 35/35
-- **ADRs atuais:** 80 registros / 79 Accepted / 1 Superseded
+- **ADRs atuais:** 82 registros / 81 Accepted / 1 Superseded
 - **Dependency cycles:** 0 na matriz da Fase B; imports de código ainda inexistentes
 - **CTO_REVIEW:** `COMPLETE / GO_WITH_CONDITIONS`
 - **PRODUCTION_READINESS:** `NO_GO_UNTIL_EVIDENCE_GATES`
@@ -21,7 +21,7 @@
 - **FOUNDATION_IMPLEMENTATION:** `READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - **PRODUCT_IMPLEMENTATION:** `BLOCKED_UNTIL_A0_EXIT_PASS`
 - **Etapa A0:** 4 sprints / 56 issues, `READY_FOR_PLANNING`
-- **Roadmap de produto:** 31 sprints / 173 issues, `DDD_MAPPED / NOT_STARTED`
+- **Roadmap histórico:** 31 sprints / 173 issues GEO; **baseline canônica:** 174 GEO, `DDD_MAPPED / NOT_STARTED`
 - **Código do produto:** inexistente
 
 ## Regra de liberação
@@ -33,18 +33,18 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 - **DDD:** `COMPLETE / REVALIDATED / APPROVED`
 - **Bounded Contexts:** `10`
 - **PLATFORM:** `NON_BOUNDED_CONTEXT`
-- **Issues reanotadas:** `229/229`
+- **Issues reanotadas:** `230/230`
 - **Sprints reanotados:** `35/35`
 - **Achados:** `22/22 RESOLVED_IN_REPOSITORY`
 - **Layout context-first:** `MATERIALIZED AS ARCHITECTURE SKELETON`
 
 ## Fase D — ADR definitivo revalidada v2
 
-- **Série na conclusão da Fase D:** ADR-001–076; série atual após Fase G: ADR-001–080;
+- **Série na conclusão da Fase D:** ADR-001–076; série atual após ADR-082: ADR-001–082;
 - **Status:** `COMPLETE / REVALIDATED / APPROVED`;
-- **Accepted na Fase D:** 75; atuais após Fase G: 79;
+- **Accepted na Fase D:** 75; atuais após ADR-082: 81;
 - **Superseded:** 1 — ADR-013 por ADR-041;
-- **ADRs normalizados no template definitivo:** 80/80 (76 da Fase D + 4 da Fase G);
+- **ADRs normalizados no template definitivo:** 82/82 (76 da Fase D + 4 da Fase G + ADR-081 + ADR-082);
 - **Novos ADRs após a baseline de 41:** 35 — ADR-042 a ADR-076;
 - **Lacunas arquiteturais:** 35/35 `RESOLVED_IN_REPOSITORY`;
 - **Achados da revalidação:** 9/9 `RESOLVED`;
@@ -58,14 +58,14 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 
 - **Status:** `COMPLETE / REVALIDATED / APPROVED`;
 - **Especificações:** 6 — PromptBundle, Edit Case Registry, AIBackend, Template Contract, Template Lifecycle e Artifact Contract;
-- **Contratos núcleo:** 15;
-- **Schemas/fixtures:** 22 schemas, 22 fixtures válidos e 22 inválidos;
+- **Contratos núcleo:** 16;
+- **Schemas/fixtures:** 23 schemas, 23 fixtures válidos e 23 inválidos;
 - **AIBackend:** `supports() → estimate() → execute() → validate() → publish()`, com 10 mensagens request/response validadas;
 - **Artifact profiles:** COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail e Preview, todos com fixtures positivo/negativo;
 - **Validator:** `10-audit/validate_phase_e.py`;
 - **Relatório-base:** `10-audit/PHASE_E_SPECIFICATIONS_REPORT.md`;
 - **Revalidação:** `10-audit/PHASE_E_REVALIDATION_REPORT_V2.md`, 8/8 achados resolvidos;
-- **Conformance adicional:** hash JSON/YAML, golden vector, FormatChecker, duplicate-key rejection e 8 negative mutations;
+- **Conformance adicional:** hash JSON/YAML, golden vector, FormatChecker, duplicate-key rejection e 16 negative mutations;
 - **Implementação:** permanece `NOT_STARTED` e bloqueada até A0 PASS.
 
 
@@ -73,7 +73,7 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 
 - status: `COMPLETE / APPROVED_DOCUMENTALLY`;
 - sprints revisados: 35/35;
-- issues revisadas: 229/229;
+- issues revisadas: 230/230;
 - dossiês: 35;
 - validator: `10-audit/validate_phase_f.py`;
 - implementação: `NOT_STARTED / BLOCKED_UNTIL_A0_PASS`.
@@ -81,9 +81,9 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 ## Fase F — Revalidação V2
 
 - status: `PASS_DOCUMENTAL_REVALIDATED`;
-- 35 sprints, 229 issues únicas e 243 ocorrências revisadas;
-- 12 issues multi-sprint possuem papel por ocorrência e autoridade única de encerramento;
-- 1588 critérios canônicos mapeados a testes/evidências;
+- 35 sprints, 230 issues únicas e 245 ocorrências revisadas;
+- 13 issues multi-sprint possuem papel por ocorrência e autoridade única de encerramento;
+- 1611 critérios canônicos mapeados a testes/evidências;
 - toda ocorrência possui artefato `DELIVERY` específico, além de administração e evidência;
 - runtime permanece `NOT_STARTED`; próximo gate operacional: A0.1.
 
@@ -92,7 +92,7 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 - status documental: `COMPLETE / GO_WITH_CONDITIONS`;
 - construção do piloto: somente após `A0_EXIT PASS` e decisão do Owner; lançamento a usuários: `NO_GO_CURRENTLY` até Sprint 1.12 e gate `PILOT_LAUNCH`;
 - produção: `NO_GO CURRENTLY`;
-- ADRs atuais: 80/79 Accepted/1 Superseded;
+- ADRs atuais: 82/81 Accepted/1 Superseded;
 - 18 achados tratados documentalmente;
 - custo/GPU: `UNPRICED / UNBENCHMARKED`;
 - restore, game day, rollback, security/privacy e exit rehearsal: `NOT_EXECUTED`;

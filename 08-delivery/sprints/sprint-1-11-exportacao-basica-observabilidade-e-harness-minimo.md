@@ -13,7 +13,8 @@
 
 ## Resultado do sprint
 
-MVP exportável, observável e minimamente validado.
+MVP exportável, observável e minimamente validado, com provenance detectável e
+fail-closed para imagem visual modificada por IA.
 
 ## Contexto de produto
 
@@ -31,11 +32,15 @@ O MVP precisa demonstrar uso prático: exportar e provar rastreabilidade/qualida
 
 ### Caso de uso
 
-Usuário exporta PNG e GeoTIFF permitido; suporte técnico consulta logs e qualidade do run.
+Usuário exporta PNG e GeoTIFF permitido; uma imagem visual AI-modified recebe
+provenance C2PA-compatible e watermark invisível, pode ser verificada sem perder
+validade geoespacial e oferece tutorial de interpretação.
 
 ## Escopo de execução
 
-Implementar export PNG/GeoTIFF, pacote de auditoria mínimo, logs estruturados, taxonomia de erros e harness com poucos cenários.
+Implementar export PNG/GeoTIFF, pacote de auditoria mínimo, marking/provenance
+fail-closed para visual AI-modified, verificador/tutorial mínimos, logs
+estruturados, taxonomia de erros e harness com poucos cenários.
 
 ## Issues do sprint
 
@@ -121,6 +126,14 @@ Antes de abrir tarefas de implementação:
 
 - GEO-2304 entrega baseline do pacote de auditoria; 2.8 somente estende.
 - GEO-2705 completa o harness iniciado parcialmente em 0.2.
+
+### Emenda ADR-082 — demo de fechamento
+
+O fechamento demonstra que `AI_MODIFIED_VISUAL_IMAGE` não é exportada sem
+marcação, recebe provenance detectável, pode ser verificada, preserva CRS,
+transform, dimensions, bands, nodata, alpha e footprint e apresenta o tutorial
+**Como verificar se uma imagem contém modificações sintéticas**. Interoperability,
+recovery e robustness avançados permanecem em 2.8.
 
 ## Checklist de encerramento
 

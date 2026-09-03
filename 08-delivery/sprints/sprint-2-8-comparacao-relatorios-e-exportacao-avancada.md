@@ -14,7 +14,8 @@
 
 ## Resultado do sprint
 
-Entregáveis geoespaciais auditáveis para uso técnico/gerencial.
+Entregáveis geoespaciais auditáveis para uso técnico/gerencial, com provenance
+sintética interoperável, recuperação e verificação endurecidas.
 
 ## Contexto de produto
 
@@ -32,11 +33,16 @@ SaaS operacional precisa gerar produto final auditável, não apenas preview vis
 
 ### Caso de uso
 
-Usuário aceita uma simulação, gera relatório de cenário, exporta COG/GeoTIFF e pacote de auditoria com metadados de IA.
+Usuário aceita uma simulação, gera relatório de cenário, exporta COG/GeoTIFF e
+pacote de auditoria com DeliveryManifest completo, valida C2PA e recupera
+provenance por soft binding após transformações suportadas.
 
 ## Escopo de execução
 
-Implementar diferença visual/por classe, relatório de cenário, export COG, pacote de auditoria completo, metadados de proveniência e GeoTIFF writer resiliente.
+Implementar diferença visual/por classe, relatório de cenário, export COG,
+pacote de auditoria completo, C2PA interoperability/recovery, robustness e
+profiles por formato, verificação de assets re-encoded, negative/tamper cases,
+metadados de proveniência e GeoTIFF writer resiliente.
 
 ## Issues do sprint
 
@@ -118,6 +124,13 @@ Antes de abrir tarefas de implementação:
 ## Emenda normativa — Fase B Requirements Review
 
 - GEO-2304 é extensão compatível do pacote mínimo já entregue em 1.11.
+
+### Emenda ADR-082 — demo de fechamento
+
+O fechamento demonstra DeliveryManifest completo, interoperabilidade C2PA,
+robustez/recovery, verificação após recompressão/re-encoding, resize e crop
+dentro dos profiles suportados e evidência negativa/tamper. Signing/key
+hardening aplicável usa secret manager/KMS; não duplica o MVP de 1.11.
 
 ## Checklist de encerramento
 

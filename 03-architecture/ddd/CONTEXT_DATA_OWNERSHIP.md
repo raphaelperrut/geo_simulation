@@ -148,7 +148,7 @@ significa somente a linguagem pública producer-owned já registrada pela Fase C
   `PromptBundle`; backend descriptor, model manifest, capability, route
   decision e prompt bundle.
 - **Contratos públicos:** `AI_BACKEND.md`, `CAPABILITY_REGISTRY.md`,
-  `MODEL_MANIFEST.md`, `PROMPT_BUNDLE.md`, `ROUTING.md`.
+  `MODEL_MANIFEST.md`, `PLANNER_RESULT.md`, `PROMPT_BUNDLE.md`, `ROUTING.md`.
 - **Eventos:** `ModelApproved`, `CapabilityPublished`, `RouteDecided`,
   `ModelInvocationRequested`, `ModelInvocationCompleted`.
 - **Paths/packages:** `/contexts/ai/{domain,application,adapters,contracts-public,tests}/`;
@@ -159,7 +159,9 @@ significa somente a linguagem pública producer-owned já registrada pela Fase C
 ### Storage
 
 - **Aggregates/dados:** `Artifact`, `ArtifactRelation`, `RetentionPolicy`;
-  object reference, hash, media type, lineage relation e retention state.
+  object reference, hash dos bytes finais, media type, lineage relation,
+  retention state, classificação sintética e attestations versionadas de
+  C2PA/hard binding/soft binding referenciadas pelo `DeliveryManifest`.
 - **Contratos públicos:** `ARTIFACTS.md`.
 - **Eventos:** `ArtifactRegistered`, `ArtifactLinked`,
   `ArtifactPublished`, `ArtifactExpired`, `ArtifactDeleted`.
@@ -172,7 +174,8 @@ significa somente a linguagem pública producer-owned já registrada pela Fase C
 
 - **Aggregates/dados:** `WorkflowRun`, `ExecutionPlan`, `Operation`, `Job`,
   `ComputeBudget`; workflow/job/task-attempt state, reservations, usage ledger
-  e export/publication request.
+  e export/publication request. `ExportRun`/`PublicationRun` coordenam o gate
+  fail-closed de provenance sintética sem assumir ownership do `Artifact`.
 - **Contratos públicos:** `WORKFLOW_EXECUTION.md`, `EXECUTION_PLAN.md`,
   `JOBS.md`, `QUALITY_GATE.md`.
 - **Eventos:** `WorkflowPlanned`, `JobQueued`, `JobStarted`,

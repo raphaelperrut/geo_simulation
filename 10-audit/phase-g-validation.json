@@ -2,7 +2,7 @@
   "phase": "G",
   "review": "CTO_REVIEW_REVALIDATION_V2",
   "status": "PASS",
-  "current_adr_records": 80,
+  "current_adr_records": 82,
   "phase_g_adrs": 4,
   "findings": 18,
   "controls": 17,

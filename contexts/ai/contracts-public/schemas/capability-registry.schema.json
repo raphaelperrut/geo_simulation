@@ -25,7 +25,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "capability_manifest_id": {
       "type": "string",
@@ -45,9 +45,8 @@
     "supported_operations": {
       "type": "array",
       "minItems": 1,
-      "items": {
-        "type": "string"
-      }
+      "uniqueItems": true,
+      "items": {"enum": ["edit.intent.interpret.v1", "edit.plan.generate.v1", "mask.plan.generate.v1", "prompt.plan.generate.v1", "mask.segment.v1", "image.edit.v1"]}
     },
     "supported_modalities": {
       "type": "array",
@@ -59,7 +58,8 @@
           "SCRIBBLE",
           "REFERENCE_IMAGE",
           "RASTER",
-          "VECTOR"
+          "VECTOR",
+          "STRUCTURED_CONTEXT"
         ]
       }
     },

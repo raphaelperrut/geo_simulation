@@ -19,13 +19,16 @@ A Fase E está consolidada em [`PHASE_E_SPECIFICATION_SUITE.md`](PHASE_E_SPECIFI
 8. [`TEMPLATE_CONTRACT.md`](TEMPLATE_CONTRACT.md) — v1.0.0;
 9. [`TEMPLATE_LIFECYCLE.md`](TEMPLATE_LIFECYCLE.md) — v2.0.0;
 10. [`AI_BACKEND.md`](AI_BACKEND.md) — v2.0.0, com schemas de descriptor e invocation;
-11. [`CAPABILITY_REGISTRY.md`](CAPABILITY_REGISTRY.md) — v1.0.0;
+11. [`CAPABILITY_REGISTRY.md`](CAPABILITY_REGISTRY.md) — v1.1.0;
 12. [`ROUTING.md`](ROUTING.md) — v1.0.0;
 13. [`EXECUTION_PLAN.md`](EXECUTION_PLAN.md) — v1.0.0;
 14. [`QUALITY_GATE.md`](QUALITY_GATE.md) — v1.0.0;
-15. [`MODEL_MANIFEST.md`](MODEL_MANIFEST.md) — v1.0.0.
+15. [`MODEL_MANIFEST.md`](MODEL_MANIFEST.md) — v2.0.0;
+16. [`PLANNER_RESULT.md`](PLANNER_RESULT.md) — v1.0.0.
 
 Contratos de suporte: `API.md`, `ERRORS.md`, `EVENTS.md`, `JOBS.md` e `GEOSPATIAL_METADATA.md`.
+PlannerResult foi incorporado pela ADR-081 no mesmo registry producer-owned; não
+constitui um segundo sistema de contratos.
 
 ## Versionamento
 
