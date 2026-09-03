@@ -254,7 +254,7 @@ O manifesto separa os ADRs da Fase D, os ADRs CTO e as emendas arquiteturais pos
 - 10 mensagens wire do AI Backend;
 - métodos exatos: `supports()`, `estimate()`, `execute()`, `validate()`, `publish()`;
 - 8 perfis de artefato: COG, GeoTIFF, Mask, Vector, Audit, Report, Thumbnail e Preview;
-- 8 mutações semânticas negativas;
+- 16 mutações semânticas negativas;
 - vetor dourado de hash/canonicalização.
 
 ### Correção final

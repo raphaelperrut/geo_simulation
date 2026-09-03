@@ -446,6 +446,48 @@
         }
       ]
     },
+    "c2paSoftBindingAssertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "algorithm_profile",
+        "algorithm_version",
+        "opaque_provenance_id"
+      ],
+      "properties": {
+        "label": {
+          "const": "c2pa.soft-binding"
+        },
+        "algorithm_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+        },
+        "opaque_provenance_id": {
+          "$ref": "#/$defs/opaqueId"
+        }
+      }
+    },
+    "c2paWatermarkAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "soft_binding_assertion"
+      ],
+      "properties": {
+        "label": {
+          "const": "c2pa.watermarked.bound"
+        },
+        "soft_binding_assertion": {
+          "$ref": "#/$defs/c2paSoftBindingAssertion"
+        }
+      }
+    },
     "syntheticProvenance": {
       "type": "object",
       "additionalProperties": false,
@@ -492,8 +534,7 @@
             "hard_binding_profile",
             "action",
             "source_type",
-            "watermarked_bound",
-            "soft_binding_assertion",
+            "watermark_action",
             "manifest_resolution",
             "timestamp"
           ],
@@ -578,14 +619,10 @@
                 "NON_VISUAL_OR_ANALYTICAL"
               ]
             },
-            "watermarked_bound": {
-              "type": "boolean"
-            },
-            "soft_binding_assertion": {
+            "watermark_action": {
               "anyOf": [
                 {
-                  "type": "string",
-                  "minLength": 1
+                  "$ref": "#/$defs/c2paWatermarkAction"
                 },
                 {
                   "type": "null"
@@ -618,9 +655,6 @@
           "additionalProperties": false,
           "required": [
             "status",
-            "algorithm_profile",
-            "algorithm_version",
-            "soft_binding_identifier",
             "payload_class",
             "self_verification"
           ],
@@ -631,30 +665,6 @@
                 "EMBEDDING_FAILED",
                 "VERIFICATION_FAILED",
                 "NOT_APPLICABLE"
-              ]
-            },
-            "algorithm_profile": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "minLength": 1
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "algorithm_version": {
-              "$ref": "#/$defs/nullableVersion"
-            },
-            "soft_binding_identifier": {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/opaqueId"
-                },
-                {
-                  "type": "null"
-                }
               ]
             },
             "payload_class": {
@@ -1080,6 +1090,178 @@
     },
     {
       "if": {
+        "anyOf": [
+          {
+            "properties": {
+              "content_provenance_class": {
+                "const": "ANALYTICAL_OR_SCIENTIFIC_RASTER"
+              }
+            },
+            "required": [
+              "content_provenance_class"
+            ]
+          },
+          {
+            "properties": {
+              "artifact_type": {
+                "const": "MASK"
+              }
+            },
+            "required": [
+              "artifact_type"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/syntheticProvenance"
+                  },
+                  {
+                    "properties": {
+                      "c2pa": {
+                        "properties": {
+                          "watermark_action": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "invisible_watermark": {
+                        "properties": {
+                          "status": {
+                            "const": "NOT_APPLICABLE"
+                          },
+                          "self_verification": {
+                            "const": "NOT_APPLICABLE"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "content_provenance_class": {
+            "enum": [
+              "AI_MODIFIED_VISUAL_IMAGE",
+              "AI_GENERATED_VISUAL_IMAGE"
+            ]
+          },
+          "lifecycle": {
+            "const": "AVAILABLE"
+          }
+        },
+        "required": [
+          "content_provenance_class",
+          "lifecycle"
+        ]
+      },
+      "then": {
+        "properties": {
+          "synthetic_provenance": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/syntheticProvenance"
+              },
+              {
+                "properties": {
+                  "c2pa": {
+                    "allOf": [
+                      {
+                        "properties": {
+                          "manifest_version": {
+                            "type": "string",
+                            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+                          },
+                          "manifest_ref": {
+                            "$ref": "#/$defs/opaqueId"
+                          },
+                          "embedding_mode": {
+                            "enum": [
+                              "EMBEDDED",
+                              "EXTERNAL_SIDELOAD"
+                            ]
+                          },
+                          "manifest_resolution": {
+                            "enum": [
+                              "EMBEDDED",
+                              "MANIFEST_REPOSITORY",
+                              "SIDELOAD_REFERENCE"
+                            ]
+                          },
+                          "watermark_action": {
+                            "$ref": "#/$defs/c2paWatermarkAction"
+                          }
+                        },
+                        "required": [
+                          "manifest_version",
+                          "manifest_ref",
+                          "embedding_mode",
+                          "manifest_resolution",
+                          "watermark_action"
+                        ]
+                      },
+                      {
+                        "oneOf": [
+                          {
+                            "properties": {
+                              "embedding_mode": {
+                                "const": "EMBEDDED"
+                              },
+                              "manifest_resolution": {
+                                "const": "EMBEDDED"
+                              }
+                            },
+                            "required": [
+                              "embedding_mode",
+                              "manifest_resolution"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "embedding_mode": {
+                                "const": "EXTERNAL_SIDELOAD"
+                              },
+                              "manifest_resolution": {
+                                "enum": [
+                                  "MANIFEST_REPOSITORY",
+                                  "SIDELOAD_REFERENCE"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "embedding_mode",
+                              "manifest_resolution"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
         "properties": {
           "content_provenance_class": {
             "const": "AI_GENERATED_VISUAL_IMAGE"
@@ -1125,12 +1307,8 @@
                       "source_type": {
                         "const": "AI_GENERATED"
                       },
-                      "watermarked_bound": {
-                        "const": true
-                      },
-                      "soft_binding_assertion": {
-                        "type": "string",
-                        "minLength": 1
+                      "watermark_action": {
+                        "$ref": "#/$defs/c2paWatermarkAction"
                       }
                     }
                   },
@@ -1138,17 +1316,6 @@
                     "properties": {
                       "status": {
                         "const": "EMBEDDED_AND_VERIFIED"
-                      },
-                      "algorithm_profile": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "algorithm_version": {
-                        "type": "string",
-                        "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
-                      },
-                      "soft_binding_identifier": {
-                        "$ref": "#/$defs/opaqueId"
                       },
                       "self_verification": {
                         "const": "PASS"
@@ -1223,12 +1390,8 @@
                       "source_type": {
                         "const": "AI_EDITED"
                       },
-                      "watermarked_bound": {
-                        "const": true
-                      },
-                      "soft_binding_assertion": {
-                        "type": "string",
-                        "minLength": 1
+                      "watermark_action": {
+                        "$ref": "#/$defs/c2paWatermarkAction"
                       }
                     }
                   },
@@ -1236,17 +1399,6 @@
                     "properties": {
                       "status": {
                         "const": "EMBEDDED_AND_VERIFIED"
-                      },
-                      "algorithm_profile": {
-                        "type": "string",
-                        "minLength": 1
-                      },
-                      "algorithm_version": {
-                        "type": "string",
-                        "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
-                      },
-                      "soft_binding_identifier": {
-                        "$ref": "#/$defs/opaqueId"
                       },
                       "self_verification": {
                         "const": "PASS"

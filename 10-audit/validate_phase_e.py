@@ -323,6 +323,99 @@ must_reject("template-lifecycle.schema.json", "template-lifecycle.json", lambda 
 must_reject("edit-case-registry.schema.json", "edit-case-registry.json", lambda d: d["lifecycle"].update(state="BLOCKED", blocked_reason=None), "EditCase BLOCKED reason")
 must_reject("artifact.schema.json", "artifact.json", lambda d: d["validation"].update(status="FAILED"), "Artifact AVAILABLE validation")
 
+# 6.3 Directed Artifact v2.1 synthetic-provenance conformance.
+def clone_json(value):
+    return json.loads(json.dumps(value))
+
+
+def artifact_must_accept(instance, label: str) -> None:
+    instance_errors = list(artifact_validator.iter_errors(instance))
+    if instance_errors:
+        fail(
+            f"valid synthetic-provenance case failed: {label}: "
+            f"{instance_errors[0].json_path} {instance_errors[0].message}"
+        )
+
+
+def artifact_must_reject(instance, label: str) -> None:
+    if not list(artifact_validator.iter_errors(instance)):
+        fail(f"synthetic-provenance negative mutation passed: {label}")
+
+
+artifact_base = json.loads((valid_dir / "artifact.json").read_text(encoding="utf-8"))
+artifact_must_accept(clone_json(artifact_base), "embedded AI-modified visual")
+
+generated = clone_json(artifact_base)
+generated["content_provenance_class"] = "AI_GENERATED_VISUAL_IMAGE"
+generated["synthetic_status"] = "SYNTHETIC"
+generated["synthetic_provenance"]["c2pa"]["action"] = "createdWithTrainedAlgorithmicMedia"
+generated["synthetic_provenance"]["c2pa"]["source_type"] = "AI_GENERATED"
+generated["synthetic_provenance"]["verifier"]["status"] = "VERIFIED_AI_GENERATED"
+artifact_must_accept(generated, "embedded AI-generated visual")
+
+external = clone_json(artifact_base)
+external["synthetic_provenance"]["c2pa"]["embedding_mode"] = "EXTERNAL_SIDELOAD"
+external["synthetic_provenance"]["c2pa"]["manifest_resolution"] = "SIDELOAD_REFERENCE"
+artifact_must_accept(external, "external/sideload AI-modified visual")
+
+missing_manifest = clone_json(artifact_base)
+missing_manifest["synthetic_provenance"]["c2pa"].update(
+    manifest_version=None,
+    manifest_ref=None,
+)
+artifact_must_reject(missing_manifest, "valid C2PA statuses without material manifest")
+
+crossed_resolution = clone_json(artifact_base)
+crossed_resolution["synthetic_provenance"]["c2pa"].update(
+    embedding_mode="EXTERNAL_SIDELOAD",
+    manifest_resolution="EMBEDDED",
+)
+artifact_must_reject(crossed_resolution, "external embedding with embedded resolution")
+
+action_as_assertion = clone_json(artifact_base)
+action_as_assertion["synthetic_provenance"]["c2pa"]["watermark_action"][
+    "soft_binding_assertion"
+] = "c2pa.watermarked.bound"
+artifact_must_reject(action_as_assertion, "watermark action used as soft-binding assertion")
+
+missing_assertion = clone_json(artifact_base)
+missing_assertion["synthetic_provenance"]["c2pa"]["watermark_action"].pop(
+    "soft_binding_assertion"
+)
+artifact_must_reject(missing_assertion, "bound watermark action without assertion")
+
+incompatible_assertion = clone_json(artifact_base)
+incompatible_assertion["synthetic_provenance"]["c2pa"]["watermark_action"][
+    "soft_binding_assertion"
+]["label"] = "c2pa.watermarked.bound"
+artifact_must_reject(incompatible_assertion, "incompatible soft-binding assertion label")
+
+missing_visual_marking = clone_json(artifact_base)
+missing_visual_marking["synthetic_provenance"] = None
+artifact_must_reject(missing_visual_marking, "final synthetic visual without marking")
+
+analytical = json.loads(
+    (profile_root / "valid" / "geotiff.json").read_text(encoding="utf-8")
+)
+artifact_must_accept(clone_json(analytical), "analytical raster with non-destructive C2PA")
+analytical_watermarked = clone_json(analytical)
+analytical_watermarked["synthetic_provenance"]["c2pa"]["watermark_action"] = clone_json(
+    artifact_base["synthetic_provenance"]["c2pa"]["watermark_action"]
+)
+analytical_watermarked["synthetic_provenance"]["invisible_watermark"].update(
+    status="EMBEDDED_AND_VERIFIED",
+    self_verification="PASS",
+)
+artifact_must_reject(analytical_watermarked, "analytical raster with pixel watermark")
+
+mask_watermarked = json.loads(
+    (profile_root / "valid" / "mask.json").read_text(encoding="utf-8")
+)
+mask_watermarked["synthetic_provenance"] = clone_json(
+    artifact_base["synthetic_provenance"]
+)
+artifact_must_reject(mask_watermarked, "mask with pixel watermark")
+
 # 7. Matrix completeness and traceability.
 matrix_path = AUDIT / "PHASE_E_SPECIFICATION_MATRIX.csv"
 if not matrix_path.exists():
@@ -419,7 +512,7 @@ result = {
     "artifact_profiles": sorted(required_artifact_types),
     "artifact_profile_valid_fixtures": len(valid_profiles),
     "artifact_profile_invalid_fixtures": len(invalid_profiles),
-    "semantic_negative_mutations": 8,
+    "semantic_negative_mutations": 16,
     "matrix_rows": len(matrix_rows),
     "legacy_validators": legacy,
     "errors": errors,

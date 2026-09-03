@@ -30,7 +30,46 @@
   "retention_class": "project",
   "synthetic_status": "MIXED",
   "content_provenance_class": "ANALYTICAL_OR_SCIENTIFIC_RASTER",
-  "synthetic_provenance": null,
+  "synthetic_provenance": {
+    "profile_version": "1.0.0",
+    "marking_status": "MACHINE_READABLE_ONLY",
+    "opaque_provenance_id": "prov_analytical_demo_001",
+    "c2pa": {
+      "manifest_version": "2.4.0",
+      "profile": "c2pa-geotiff-analytical-test-v1",
+      "profile_status": "VALIDATED",
+      "embedding_mode": "EMBEDDED",
+      "manifest_ref": "c2pa_manifest_analytical_001",
+      "claim_status": "VALID",
+      "signature_status": "VALID",
+      "hard_binding_status": "VALID",
+      "hard_binding_profile": "c2pa-hard-binding-test-v1",
+      "action": "other",
+      "source_type": "NON_VISUAL_OR_ANALYTICAL",
+      "watermark_action": null,
+      "manifest_resolution": "EMBEDDED",
+      "timestamp": "2026-09-02T12:00:00Z"
+    },
+    "invisible_watermark": {
+      "status": "NOT_APPLICABLE",
+      "payload_class": "OPAQUE_ID_ONLY",
+      "self_verification": "NOT_APPLICABLE"
+    },
+    "modified_region_lineage": [],
+    "model_workflow_lineage_refs": [
+      "workflow_run_demo_001"
+    ],
+    "delivery_manifest": {
+      "manifest_id": "delivery_manifest_analytical_001",
+      "manifest_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "attestation_status": "VERIFIED"
+    },
+    "verifier": {
+      "status": "UNVERIFIED",
+      "version": "0.0.0-test"
+    },
+    "warnings": []
+  },
   "classification": "INTERNAL",
   "lineage": [
     {

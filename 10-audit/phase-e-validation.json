@@ -28,7 +28,7 @@
   ],
   "artifact_profile_valid_fixtures": 8,
   "artifact_profile_invalid_fixtures": 8,
-  "semantic_negative_mutations": 8,
+  "semantic_negative_mutations": 16,
   "matrix_rows": 6,
   "legacy_validators": {
     "validate_phase_a.py": "PASS",

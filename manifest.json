@@ -116,7 +116,7 @@
   "phase_e_ai_backend_wire_messages": 10,
   "phase_e_artifact_profile_valid_fixtures": 8,
   "phase_e_artifact_profile_invalid_fixtures": 8,
-  "phase_e_semantic_negative_mutations": 8,
+  "phase_e_semantic_negative_mutations": 16,
   "phase_e_hash_golden_vectors": 1,
   "phase_f": "complete-revalidated",
   "phase_f_status": "approved-documentally-revalidated",

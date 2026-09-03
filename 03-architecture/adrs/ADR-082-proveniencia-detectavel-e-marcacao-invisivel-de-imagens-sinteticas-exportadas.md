@@ -98,12 +98,20 @@ permitido pelo padrão e pela arquitetura preserva referência/resolução, soft
 binding e registra a degradação no DeliveryManifest. Um formato nunca declara
 `C2PA_VALID` sem conformance real do profile.
 
-O registro de provenance inclui, quando aplicável: versão do manifest C2PA;
+O registro de provenance inclui, quando aplicável: versão e referência materiais
+do manifest C2PA;
 status de claim e assinatura; hard-binding status/profile; algoritmo,
-profile/version e identificador do soft binding; `c2pa.watermarked.bound` e a
-soft-binding assertion correspondente; mecanismo de manifest
+profile/version e identificador do soft binding; action
+`c2pa.watermarked.bound` e a assertion correspondente com label
+`c2pa.soft-binding`, ligadas estruturalmente; mecanismo de manifest
 repository/resolution; action/source type; região/change; software/model
 permitido; timestamp e opaque content/provenance ID.
+
+Para visual synthetic final, manifest version/ref não são nulos;
+`EMBEDDED` resolve como `EMBEDDED`, enquanto `EXTERNAL_SIDELOAD` resolve por
+`SIDELOAD_REFERENCE` ou `MANIFEST_REPOSITORY`. Estados `NOT_APPLICABLE` e
+combinações cruzadas não podem coexistir com claim, assinatura ou hard binding
+declarados válidos.
 
 Edição parcial, inpainting ou composição sintética de uma imagem existente usa
 semanticamente `compositeWithTrainedAlgorithmicMedia`, com regiões/changes e
@@ -128,11 +136,14 @@ inventados antecipadamente.
 
 ### Regra geoespacial
 
-Watermark em pixels é obrigatória somente para
-`AI_MODIFIED_VISUAL_IMAGE`: RGB/RGBA editada, ortoimagem ou satellite imagery
-visual modificada, PNG/JPEG/WebP visual e GeoTIFF/COG visual cujo profile tenha
-sido validado. CRS, transform, dimensions, band semantics, nodata, alpha e
-footprint são preservados exatamente.
+Watermark em pixels é obrigatória para `AI_MODIFIED_VISUAL_IMAGE` e
+`AI_GENERATED_VISUAL_IMAGE` finais quando o profile/formato suporta a capability
+exigida: RGB/RGBA sintética, ortoimagem ou satellite imagery visual sintética,
+PNG/JPEG/WebP visual e GeoTIFF/COG visual cujo profile tenha sido validado. A
+primeira classe identifica edição de visual preexistente e a segunda geração
+integral; C2PA action/source type preservam a distinção. CRS, transform,
+dimensions, band semantics, nodata, alpha e footprint são preservados
+exatamente.
 
 DEM/DTM/DSM numérico, NDVI/índice espectral, raster classificado, máscara,
 probability raster e qualquer banda científica/quantitativa nunca recebem
@@ -185,7 +196,7 @@ material criptográfico de teste explicitamente não produtivo.
 - Artifact Contract evolui de forma versionada para representar classificação
   de conteúdo e attestation sintética ligada ao DeliveryManifest;
 - GEO-2304 absorve MVP em 1.11 e hardening em 2.8 com uma única closure authority;
-- exportação visual AI-modified ganha custo de embedding, signing,
+- exportação visual AI-generated ou AI-modified ganha custo de embedding, signing,
   self-verification e detecção;
 - rasters analíticos preservam valores científicos sem perder provenance;
 - não são criados contexto, registry horizontal, Story ou pipeline paralelos;
@@ -204,8 +215,8 @@ material criptográfico de teste explicitamente não produtivo.
   sem duplicação divergente;
 - identifier de soft binding é opaco, resolvível e livre de personal provenance
   data, prompt ou segredo;
-- `c2pa.watermarked.bound` somente é verdadeiro quando existe soft-binding
-  assertion coerente;
+- a action `c2pa.watermarked.bound` somente existe quando contém a assertion
+  correspondente com label `c2pa.soft-binding` e seus dados de linkage;
 - assinatura e hard binding não substituem watermark, classificação, hash ou
   policy gate;
 - valores quantitativos/analíticos nunca são alterados para inserir watermark;
@@ -216,8 +227,9 @@ material criptográfico de teste explicitamente não produtivo.
 A migração é documental e aditiva no pipeline existente. Artifacts legados não
 ganham alegação retroativa de marcação; precisam ser reexportados como novo
 Artifact/ExportRun para satisfazer o profile. Antes da integração, rollback
-reverte apenas este terceiro commit. Depois da integração, usar branch dedicada
-e `git revert`, sem apagar manifests, lineage ou evidência histórica.
+reverte os commits documentais isolados da ADR-082. Depois da integração, usar
+branch dedicada e `git revert`, sem apagar manifests, lineage ou evidência
+histórica.
 
 ## Evidências e validação
 

@@ -206,9 +206,10 @@ autoritativos:
 - profile e status de marcação;
 - Content Credential C2PA, versão/profile e modo de embedding por formato;
 - claim, assinatura e hard binding;
-- `c2pa.watermarked.bound`, soft-binding assertion e resolução do manifest;
-- invisible watermark, algoritmo/profile/version, opaque soft-binding ID e
-  self-verification;
+- action `c2pa.watermarked.bound` contendo a assertion correspondente, cujo
+  label é `c2pa.soft-binding`; a associação é estrutural e a assertion registra
+  algoritmo/profile/version e opaque provenance ID;
+- invisible watermark com status de embedding e self-verification;
 - action `compositeWithTrainedAlgorithmicMedia` e source type `AI_EDITED` para
   inpainting/composição parcial;
 - action `createdWithTrainedAlgorithmicMedia` e source type `AI_GENERATED` para
@@ -230,6 +231,12 @@ precisam corresponder a edição ou geração integral. Os códigos
 `SYNTHETIC_PROVENANCE_REQUIRED`, `SYNTHETIC_MARKING_FAILED` e
 `PROVENANCE_VERIFICATION_FAILED` são falhas bloqueantes, nunca warning-only.
 
+Nesse estado final, `manifest_version` e `manifest_ref` são materiais e não
+nulos. `EMBEDDED` exige `manifest_resolution=EMBEDDED`;
+`EXTERNAL_SIDELOAD` exige `SIDELOAD_REFERENCE` ou `MANIFEST_REPOSITORY`.
+`NOT_APPLICABLE` e combinações cruzadas são inválidos quando C2PA é obrigatório.
+Claim, assinatura ou hard binding `VALID` nunca compensam manifest ausente.
+
 ### 8.2 Ordem de hash e DeliveryManifest
 
 A ordem normativa é watermark → C2PA/signing/hard binding → bytes finais →
@@ -250,13 +257,19 @@ validado; do contrário, usa-se manifest externo/sideload permitido, com
 referência/resolução coerente, soft binding preservado e situação registrada no
 DeliveryManifest. Profile não validado nunca declara `C2PA_VALID`.
 
-Watermark em pixels só se aplica a `AI_MODIFIED_VISUAL_IMAGE`. É proibida em
-DEM/DTM/DSM, índices espectrais, rasters classificados, máscaras, probability
-rasters e bandas científicas/quantitativas. Esses artifacts usam
-`ANALYTICAL_OR_SCIENTIFIC_RASTER`, preservam valores e ainda mantêm
-provenance machine-readable, classificação, C2PA/metadata quando aplicável,
-hash e DeliveryManifest. Em todos os casos permanecem exatos CRS, transform,
-dimensions, band semantics, nodata, alpha e footprint.
+Watermark em pixels é obrigatória para `AI_MODIFIED_VISUAL_IMAGE` e
+`AI_GENERATED_VISUAL_IMAGE` finais quando o profile/formato suporta a capability
+exigida. As classes permanecem distintas por classification, AI action,
+source type e verifier.
+
+Watermark em pixels é proibida em `ANALYTICAL_OR_SCIENTIFIC_RASTER` e
+`artifact_type=MASK`, incluindo DEM/DTM/DSM, índices espectrais, rasters
+classificados, probability rasters e bandas científicas/quantitativas. Nesses
+casos, `watermark_action=null`, status e self-verification da pixel watermark
+são `NOT_APPLICABLE`; provenance machine-readable, C2PA/metadata não destrutiva,
+classificação, hash e DeliveryManifest continuam permitidos. Em todos os casos
+permanecem exatos CRS, transform, dimensions, band semantics, nodata, alpha e
+footprint.
 
 ## 9. Retenção e exclusão
 
@@ -290,9 +303,9 @@ Artifact v1 disponível pode permanecer legível. Para nova publicação, deve s
 
 Migração v2.0→v2.1 adiciona `content_provenance_class` e
 `synthetic_provenance`. Artifacts v2.0 permanecem históricos; nova publicação
-de imagem visual AI-modified exige enriquecimento/reexportação e nova identidade
-se os bytes finais mudarem. Nenhuma attestation C2PA/watermark é inferida
-retroativamente.
+de imagem visual AI-generated ou AI-modified exige enriquecimento/reexportação
+e nova identidade se os bytes finais mudarem. Nenhuma attestation
+C2PA/watermark é inferida retroativamente.
 
 ## 11. Validação por tipo
 
@@ -335,7 +348,7 @@ Eventos carregam IDs/hashes/roles, não bytes nem signed URLs.
 
 ## 14. Conformance
 
-Conformance exige schema/fixtures, media detection, hashing, profile validators, lineage DAG, lifecycle, idempotent publication, compare-and-set, quarantine, retention/legal hold e testes específicos para os oito tipos solicitados. A suíte dirigida também prova: visual AI-modified válido; ausência de marcação obrigatória rejeitada; campo de PII/payload livre na watermark rejeitado; raster analítico válido sem watermark em pixels.
+Conformance exige schema/fixtures, media detection, hashing, profile validators, lineage DAG, lifecycle, idempotent publication, compare-and-set, quarantine, retention/legal hold e testes específicos para os oito tipos solicitados. A suíte dirigida também prova: visuais AI-modified e AI-generated válidos nos profiles coerentes; manifest C2PA material; embedded e external/sideload coerentes; action `c2pa.watermarked.bound` ligada à assertion `c2pa.soft-binding`; ausência de marcação, troca action/assertion e combinações embedding/resolution cruzadas rejeitadas; analytical raster e Mask rejeitam pixel watermark; analytical raster preserva C2PA não destrutiva.
 
 
 ## 15. Corpus de conformidade por perfil
