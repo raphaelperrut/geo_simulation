@@ -65,7 +65,7 @@ A Fase C aprova o desenho, não a implementação. A0.1 materializa layout conte
 - **Validator:** `10-audit/validate_phase_e.py`;
 - **Relatório-base:** `10-audit/PHASE_E_SPECIFICATIONS_REPORT.md`;
 - **Revalidação:** `10-audit/PHASE_E_REVALIDATION_REPORT_V2.md`, 8/8 achados resolvidos;
-- **Conformance adicional:** hash JSON/YAML, golden vector, FormatChecker, duplicate-key rejection e 8 negative mutations;
+- **Conformance adicional:** hash JSON/YAML, golden vector, FormatChecker, duplicate-key rejection e 16 negative mutations;
 - **Implementação:** permanece `NOT_STARTED` e bloqueada até A0 PASS.
 
 
