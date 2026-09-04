@@ -136,7 +136,7 @@ GEO-1303,2.5,,0,"2.5<-2.1,1.9",SPRINT_GATE,NO,NO,[]
 GEO-1304,2.5,,0,"2.5<-2.1,1.9",SPRINT_GATE,NO,NO,[]
 GEO-1401,2.6,,0,"2.6<-1.9,1.10",SPRINT_GATE,NO,NO,[]
 GEO-1402,2.6,,0,"2.6<-1.9,1.10",SPRINT_GATE,NO,NO,[]
-GEO-1403,2.6,,0,"2.6<-1.9,1.10",SPRINT_GATE,NO,NO,[]
+GEO-1403,2.6,GEO-2702,1,"2.6<-1.9,1.10",EXPLICIT_AND_SPRINT_GATE,NO,NO,"[{""depends_on"": ""GEO-2702"", ""blocked_occurrence"": ""GEO-1403@2.6"", ""required_blocker_occurrence"": ""GEO-2702@1.11"", ""dependency_mode"": ""ISSUE_CLOSURE"", ""required_capability"": ""executa backends, salva outputs e registra métricas."", ""required_artifact"": [""/tests/geo/test_geo_2702_runner_de_benchmark.py"", ""/tests/ai/test_geo_2702_runner_de_benchmark.py""], ""satisfaction_evidence"": [""/10-audit/evidence/GEO-2702/1.11/review.json""], ""native_projectable"": ""YES""}]"
 GEO-1501,3.1,,0,3.1<-2.11,SPRINT_GATE,NO,NO,[]
 GEO-1502,3.1,,0,3.1<-2.11,SPRINT_GATE,NO,NO,[]
 GEO-1503,3.1,,0,3.1<-2.11,SPRINT_GATE,NO,NO,[]
