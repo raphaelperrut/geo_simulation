@@ -27,15 +27,17 @@
 
 ## Issues revisadas por ocorrência
 
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_START -->
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
-| `GEO-0401@1.4` | [GEO-0401](../../08-delivery/issues/GEO-0401.md) — Modal de responsabilidade | `IMPLEMENTATION_OWNER` | GEO-0301 | [plano](../../08-delivery/file-plans/GEO-0401.md) | [plano](../../08-delivery/test-plans/GEO-0401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-0402@1.4` | [GEO-0402](../../08-delivery/issues/GEO-0402.md) — Persistir LicenseAttestation | `IMPLEMENTATION_OWNER` | GEO-0103;GEO-0203 | [plano](../../08-delivery/file-plans/GEO-0402.md) | [plano](../../08-delivery/test-plans/GEO-0402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-0403@1.4` | [GEO-0403](../../08-delivery/issues/GEO-0403.md) — Bloqueio server-side | `IMPLEMENTATION_OWNER` | GEO-0402;GEO-0205;GEO-0201 | [plano](../../08-delivery/file-plans/GEO-0403.md) | [plano](../../08-delivery/test-plans/GEO-0403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-0404@1.4` | [GEO-0404](../../08-delivery/issues/GEO-0404.md) — Audit log de fonte externa | `IMPLEMENTATION_OWNER` | GEO-0402;GEO-0203 | [plano](../../08-delivery/file-plans/GEO-0404.md) | [plano](../../08-delivery/test-plans/GEO-0404.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2801@1.4` | [GEO-2801](../../08-delivery/issues/GEO-2801.md) — Revisar políticas por fonte | `POLICY_OWNER` | GEO-0102;GEO-0404 | [plano](../../08-delivery/file-plans/GEO-2801.md) | [plano](../../08-delivery/test-plans/GEO-2801.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2803@1.4` | [GEO-2803](../../08-delivery/issues/GEO-2803.md) — Metadados de simulação | `POLICY_OWNER` | GEO-2304 | [plano](../../08-delivery/file-plans/GEO-2803.md) | [plano](../../08-delivery/test-plans/GEO-2803.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2804@1.4` | [GEO-2804](../../08-delivery/issues/GEO-2804.md) — Termos internos | `POLICY_OWNER` | GEO-0401;GEO-0402 | [plano](../../08-delivery/file-plans/GEO-2804.md) | [plano](../../08-delivery/test-plans/GEO-2804.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-0401@1.4` | [GEO-0401](../../08-delivery/issues/GEO-0401.md) — Modal de responsabilidade | `IMPLEMENTATION_OWNER` | GEO-0301@1.3 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-0401.md) | [plano](../../08-delivery/test-plans/GEO-0401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-0402@1.4` | [GEO-0402](../../08-delivery/issues/GEO-0402.md) — Persistir LicenseAttestation | `IMPLEMENTATION_OWNER` | GEO-0103@1.1 [ISSUE_CLOSURE];GEO-0203@1.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-0402.md) | [plano](../../08-delivery/test-plans/GEO-0402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-0403@1.4` | [GEO-0403](../../08-delivery/issues/GEO-0403.md) — Bloqueio server-side | `IMPLEMENTATION_OWNER` | GEO-0402@1.4 [ISSUE_CLOSURE];GEO-0205@1.2 [ISSUE_CLOSURE];GEO-0201@1.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-0403.md) | [plano](../../08-delivery/test-plans/GEO-0403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-0404@1.4` | [GEO-0404](../../08-delivery/issues/GEO-0404.md) — Audit log de fonte externa | `IMPLEMENTATION_OWNER` | GEO-0402@1.4 [ISSUE_CLOSURE];GEO-0203@1.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-0404.md) | [plano](../../08-delivery/test-plans/GEO-0404.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2801@1.4` | [GEO-2801](../../08-delivery/issues/GEO-2801.md) — Revisar políticas por fonte | `POLICY_OWNER` | GEO-0102@1.1 [ISSUE_CLOSURE];GEO-0404@1.4 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2801.md) | [plano](../../08-delivery/test-plans/GEO-2801.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2803@1.4` | [GEO-2803](../../08-delivery/issues/GEO-2803.md) — Metadados de simulação | `POLICY_OWNER` | — | [plano](../../08-delivery/file-plans/GEO-2803.md) | [plano](../../08-delivery/test-plans/GEO-2803.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2804@1.4` | [GEO-2804](../../08-delivery/issues/GEO-2804.md) — Termos internos | `POLICY_OWNER` | GEO-0401@1.4 [ISSUE_CLOSURE];GEO-0402@1.4 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2804.md) | [plano](../../08-delivery/test-plans/GEO-2804.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint
 
@@ -61,3 +63,7 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+## Satisfação occurrence-aware
+
+Tabela derivada dos bindings da matriz de occurrences; B/F mantém a proveniência nas matrizes. OCCURRENCE_EVIDENCE exige somente a evidence da slice, não closure posterior. ISSUE_CLOSURE exige evidence da autoridade de encerramento. Pares não native-projectable continuam obrigatórios quando aplicáveis. Dependency-unblocked não promove Sprint futuro a Ready.

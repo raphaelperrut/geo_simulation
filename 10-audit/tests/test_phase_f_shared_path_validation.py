@@ -686,7 +686,12 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
     def test_baseline_and_original_false_positive_regression_pass(self) -> None:
         completed, removed = self.run_repository()
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
-        self.assertEqual(json.loads(completed.stdout)["status"], "PASS")
+        payload = json.loads(completed.stdout)
+        self.assertEqual(payload["status"], "PASS")
+        self.assertEqual(payload["physical_file_plans"], 231)
+        self.assertEqual(payload["canonical_file_plans"], 230)
+        self.assertEqual(payload["supplemental_plans"], 1)
+        self.assertEqual(payload["dependency_model"]["combined_cyclic_components"], 0)
         self.assertTrue(removed)
         phase_b_rows, _ = self.read_csv(ROOT / PHASE_B_DEPENDENCY_MATRIX)
         self.assertEqual(
@@ -702,7 +707,7 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
                 )
                 for row in phase_b_rows
             ),
-            76,
+            80,
         )
 
         def materialized_codeowners(root: Path) -> None:
@@ -978,37 +983,47 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
 
     def test_additional_nonconflicting_derived_dependency_passes(self) -> None:
         def add_derived_dependency(root: Path) -> None:
+            edges, _ = self.read_csv(root / DEPENDENCY_MATRIX)
+            donor = next(row for row in edges if row["issue_id"] == "FOUND-0011"
+                         and row["depends_on"] == "FOUND-0001")
+            requirements = json.loads(donor["requirements"])
+            for binding in requirements:
+                binding["blocked_occurrence"] = "FOUND-0012@A0.1"
+            encoded = json.dumps(requirements, ensure_ascii=False, separators=(",", ":"))
+
             def projection_transform(
                 data: list[dict[str, str]], _: list[str]
             ) -> None:
-                next(
-                    row for row in data if row["issue_id"] == "FOUND-0012"
-                )["phase_f_derived_dependencies"] = "FOUND-0001"
+                row = next(row for row in data if row["issue_id"] == "FOUND-0012")
+                row["phase_f_derived_dependencies"] = "FOUND-0001"
+                if "derived_dependency_requirements" in row:
+                    row["derived_dependency_requirements"] = encoded
+                else:
+                    previous = json.loads(row["dependency_requirements"])
+                    row["dependency_requirements"] = json.dumps(
+                        previous + requirements, ensure_ascii=False, separators=(",", ":")
+                    )
 
             def dependency_transform(
                 data: list[dict[str, str]], _: list[str]
             ) -> None:
-                data.append(
-                    {
-                        "issue_id": "FOUND-0012",
-                        "depends_on": "FOUND-0001",
-                        "dependency_type": "PHASE_F_DERIVED_EXECUTION",
-                        "basis": "additional non-conflicting test edge",
-                        "blocking": "YES",
-                    }
-                )
+                data.append({
+                    "issue_id": "FOUND-0012", "depends_on": "FOUND-0001",
+                    "dependency_type": "PHASE_F_DERIVED_EXECUTION",
+                    "basis": "additional non-conflicting test edge", "blocking": "YES",
+                    "requirements": encoded, "native_projectable": "YES",
+                })
 
             self.transform_csv_at_root(root, ISSUE_MATRIX, projection_transform)
-            self.transform_csv_at_root(
-                root,
-                OCCURRENCE_MATRIX,
-                projection_transform,
-            )
-            self.transform_csv_at_root(
-                root,
-                DEPENDENCY_MATRIX,
-                dependency_transform,
-            )
+            self.transform_csv_at_root(root, OCCURRENCE_MATRIX, projection_transform)
+            self.transform_csv_at_root(root, DEPENDENCY_MATRIX, dependency_transform)
+            manifest_path = root / "manifest.json"
+            self.detach(manifest_path)
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for key in ("phase_f_derived_dependency_edges", "phase_f_dependency_edges",
+                        "dependency_total_bindings"):
+                manifest[key] += 1
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
 
         completed, removed = self.run_repository(add_derived_dependency)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
@@ -1707,12 +1722,35 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
                     diagnostic,
                 )
 
-        def valid_equivalent(data: list[dict[str, str]], _: list[str]) -> None:
-            self.unique_delivery_row(data)["path"] = "/safe/context.txt"
+        def valid_equivalent(root: Path) -> None:
+            data, _ = self.read_csv(root / FILE_MATRIX)
+            previous_path = self.unique_delivery_row(data)["path"]
+            replacement = "/safe/context.txt"
 
-        completed, removed = self.run_repository(
-            self.csv_transform(FILE_MATRIX, valid_equivalent)
-        )
+            def rename_file(data: list[dict[str, str]], _: list[str]) -> None:
+                self.unique_delivery_row(data)["path"] = replacement
+
+            def rename_binding(data: list[dict[str, str]], _: list[str]) -> None:
+                for row in data:
+                    for field in ("dependency_requirements",
+                                  "derived_dependency_requirements", "requirements"):
+                        if field not in row:
+                            continue
+                        bindings = json.loads(row[field])
+                        for binding in bindings:
+                            binding["required_artifact"] = [
+                                replacement if path == previous_path else path
+                                for path in binding["required_artifact"]
+                            ]
+                        row[field] = json.dumps(bindings, ensure_ascii=False,
+                                                separators=(",", ":"))
+
+            self.transform_csv_at_root(root, FILE_MATRIX, rename_file)
+            for matrix in (PHASE_B_DEPENDENCY_MATRIX, ISSUE_MATRIX,
+                           OCCURRENCE_MATRIX, DEPENDENCY_MATRIX):
+                self.transform_csv_at_root(root, matrix, rename_binding)
+
+        completed, removed = self.run_repository(valid_equivalent)
         self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
         self.assertEqual(json.loads(completed.stdout)["status"], "PASS")
         self.assertTrue(removed)
@@ -2200,6 +2238,23 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
             DEPENDENCY_MATRIX,
             remove_direct_edge,
             "non-direct",
+        )
+
+    def test_occurrence_requirements_projection_cannot_be_removed(self) -> None:
+        def remove_binding(data: list[dict[str, str]], _: list[str]) -> None:
+            row = next(r for r in data if r["occurrence_id"] == "GEO-1003@1.9")
+            row["dependency_requirements"] = "[]"
+        self.assert_mutation_fails(
+            OCCURRENCE_MATRIX, remove_binding, "occurrence requirements projection drift"
+        )
+
+    def test_native_projection_cannot_force_later_closure(self) -> None:
+        def force_native(data: list[dict[str, str]], _: list[str]) -> None:
+            row = next(r for r in data if r["issue_id"] == "GEO-1003"
+                       and r["depends_on"] == "GEO-0801")
+            row["native_projectable"] = "YES"
+        self.assert_mutation_fails(
+            DEPENDENCY_MATRIX, force_native, "dependency requirements projection drift"
         )
 
     def test_cli_import_and_projection_contract(self) -> None:

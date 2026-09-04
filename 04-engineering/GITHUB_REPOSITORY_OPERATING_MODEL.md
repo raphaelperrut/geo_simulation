@@ -274,3 +274,30 @@ Esses arquivos profissionalizam o repositório documental. Eles não marcam `FOU
 - [GitHub — workflow token permissions](https://docs.github.com/actions/reference/authentication-in-a-workflow)
 - [GitHub — environments](https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment)
 - [GitHub — signed commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification)
+
+## 14. Projeção de dependencies por ocorrência
+
+A fonte de verdade permanece nas matrizes B/F e no
+[modelo de dependências](../03-architecture/REQUIREMENT_DEPENDENCY_DAG.md).
+ISSUE_CLOSURE pode ser projetada como native blocked by somente quando
+native_projectable=YES para o par inteiro. OCCURRENCE_EVIDENCE não deve
+manter blocker nativo que aguarde o encerramento posterior do produtor.
+O mesmo vale para prerequisite de closure aplicável somente a ocorrência
+tardia do consumidor: ela não bloqueia seu trabalho inicial.
+
+Relações NO continuam visíveis pelo binding (IDs, occurrence, capability,
+artifact e evidence), usando Gate/Evidence status e referência à matriz,
+sem simular satisfação por fechamento de Issue. Distinguir sempre total
+normativo, derivado, bindings e pares native-projectable. Os 80 pares
+normativos incluem somente 79 elegíveis a native blocked by; 304 derivados
+permanecem em camada distinta. Elegibilidade não autoriza sincronização.
+
+Dependency-unblocked != Ready: além de prerequisites satisfeitas, exigir
+Issue OPEN, occurrence no Sprint autorizado, gates satisfeitos, nenhuma
+condição explícita Blocked/In Review e autorização de execução. Issue futura
+desbloqueada continua Backlog, sem blocker artificial para serializar Sprints.
+
+IDs internos legados permanecem canônicos. Em sincronização futura autorizada,
+GEO-3205@3.2 corresponde a Sprint 32 — Índices espectrais e estatísticas zonais,
+não mais Sprint 30. Esta alteração local não modifica milestones, dependencies
+ou Project Status remotos.

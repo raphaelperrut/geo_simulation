@@ -23,7 +23,9 @@ A cadeia normativa agora é:
 | Ocorrências sprint×issue | 245/245 |
 | Issues multi-sprint | 13 |
 | Dossiês de sprint | 35 |
-| Planos de arquivos | 230 |
+| Planos canônicos de arquivos | 230 |
+| Arquivos físicos de file plan | 231 |
+| Planos suplementares | 1 |
 | Planos de testes | 230 |
 | Linhas de plano de arquivo | 2007 |
 | Itens `DELIVERY` específicos | 955 |
@@ -34,8 +36,12 @@ A cadeia normativa agora é:
 | Requisitos não funcionais atômicos | 4 |
 | Gates agregados de issue | 1206 |
 | Gates de sprint | 179 |
-| Dependências normativas Fase B | 79 |
-| Dependências de execução derivadas Fase F | 307 |
+| Dependências normativas Fase B | 80 |
+| Normativas ISSUE_CLOSURE / OCCURRENCE_EVIDENCE | 79 / 1 |
+| Normativas native-projectable | 79 |
+| Pares B/F totais | 384 |
+| Bindings closure / occurrence-evidence | 402 / 6 |
+| Dependências de execução derivadas Fase F | 304 |
 | Issues com classificação binária amendada | 107 |
 | Células de superfície amendadas | 162 |
 
@@ -47,7 +53,7 @@ A cadeia normativa agora é:
 4. **Arquivos verificáveis:** cada ocorrência possui operação, caminho concreto planejado, owner e estado `EXISTS` ou `PLANNED_NOT_CREATED`.
 5. **Critérios canônicos:** a Fase F usa os 1611 registros aprovados na matriz da Fase B; 13 registros pertencem à emenda GEO-1003/ADR-081 e 10 à emenda GEO-2304/ADR-082.
 6. **Teste por critério:** cada `criterion_id` aponta para oráculo canônico, tipo de teste e evidência planejada, sem declarar execução.
-7. **Dependências em camadas:** as 79 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
+7. **Dependências em camadas:** as 80 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
 8. **Review especializado:** reviewers são derivados do modo de impacto e incluem API, dados, frontend/acessibilidade, Geo, IA, segurança/legal e SRE quando aplicável.
 9. **Entrega transversal obrigatória:** issue fora das cinco superfícies deve apontar para artefato concreto de plataforma, governança, CI, observabilidade, segurança, deploy ou suporte.
 10. **Regressão atestada:** validators A–E são executados separadamente e seus scripts/resultados são protegidos por SHA-256 na atestação da Fase F.
@@ -112,3 +118,7 @@ finding acima preservam as contagens históricas da revalidação original.
 - `validate_phase_f.py`;
 - `PHASE_F_LEGACY_VALIDATION_ATTESTATION.json`;
 - `phase-f-validation.json`.
+
+## Emenda occurrence-aware
+
+GEO-3205 é movida de 2.11 para 3.2 após GEO-2002. GEO-1003 usa evidence de GEO-0801@1.9 sem closure @2.3. Quatro pares derivados indevidos são removidos e GEO-2805 é ligado à evidence do export gate GEO-2304@1.11; os demais bindings são aplicados somente às occurrences consumidoras declaradas. O checker compartilhado verifica validade, closure, native-projectability e ciclos compostos. Satisfação documental não é evidence runtime nem Ready. A atualização de atestação desta emenda se limita à execução B; A/C/D/E históricos são preservados.

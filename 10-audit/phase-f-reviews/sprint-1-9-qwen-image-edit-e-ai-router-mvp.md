@@ -27,16 +27,18 @@
 
 ## Issues revisadas por ocorrência
 
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_START -->
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
-| `GEO-0801@1.9` | [GEO-0801](../../08-delivery/issues/GEO-0801.md) — SegmentationService | `ENABLING_SLICE` | GEO-0703;GEO-0105 | [plano](../../08-delivery/file-plans/GEO-0801.md) | [plano](../../08-delivery/test-plans/GEO-0801.md) | NO | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1001@1.9` | [GEO-1001](../../08-delivery/issues/GEO-1001.md) — Implementar EditRouter | `IMPLEMENTATION_OWNER` | gate do sprint | [plano](../../08-delivery/file-plans/GEO-1001.md) | [plano](../../08-delivery/test-plans/GEO-1001.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1002@1.9` | [GEO-1002](../../08-delivery/issues/GEO-1002.md) — Matriz operação × backend | `IMPLEMENTATION_OWNER` | GEO-1001 | [plano](../../08-delivery/file-plans/GEO-1002.md) | [plano](../../08-delivery/test-plans/GEO-1002.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1003@1.9` | [GEO-1003](../../08-delivery/issues/GEO-1003.md) — Integrar AI Planner Kimi K3 | `IMPLEMENTATION_OWNER` | GEO-0801;GEO-1001;GEO-1202 | [plano](../../08-delivery/file-plans/GEO-1003.md) | [plano](../../08-delivery/test-plans/GEO-1003.md) | YES | `PASS_DOCUMENTAL_PLANNED` |
-| `GEO-1004@1.9` | [GEO-1004](../../08-delivery/issues/GEO-1004.md) — Router audit | `IMPLEMENTATION_OWNER` | GEO-1001;GEO-0902 | [plano](../../08-delivery/file-plans/GEO-1004.md) | [plano](../../08-delivery/test-plans/GEO-1004.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1201@1.9` | [GEO-1201](../../08-delivery/issues/GEO-1201.md) — Selecionar versão e licença | `POLICY_OWNER` | GEO-0105;GEO-1007 | [plano](../../08-delivery/file-plans/GEO-1201.md) | [plano](../../08-delivery/test-plans/GEO-1201.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1202@1.9` | [GEO-1202](../../08-delivery/issues/GEO-1202.md) — Adapter QwenImageEditBackend | `IMPLEMENTATION_OWNER` | GEO-1201;GEO-1001 | [plano](../../08-delivery/file-plans/GEO-1202.md) | [plano](../../08-delivery/test-plans/GEO-1202.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1203@1.9` | [GEO-1203](../../08-delivery/issues/GEO-1203.md) — Quick Edit | `IMPLEMENTATION_OWNER` | GEO-1202;GEO-0703;GEO-0902 | [plano](../../08-delivery/file-plans/GEO-1203.md) | [plano](../../08-delivery/test-plans/GEO-1203.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-0801@1.9` | [GEO-0801](../../08-delivery/issues/GEO-0801.md) — SegmentationService — integração antecipada | `ENABLING_SLICE` | GEO-0703@1.7 [ISSUE_CLOSURE];GEO-0105@1.1 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-0801.md) | [plano](../../08-delivery/test-plans/GEO-0801.md) | NO | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1001@1.9` | [GEO-1001](../../08-delivery/issues/GEO-1001.md) — Implementar EditRouter | `IMPLEMENTATION_OWNER` | — | [plano](../../08-delivery/file-plans/GEO-1001.md) | [plano](../../08-delivery/test-plans/GEO-1001.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1002@1.9` | [GEO-1002](../../08-delivery/issues/GEO-1002.md) — Matriz operação × backend | `IMPLEMENTATION_OWNER` | GEO-1001@1.9 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1002.md) | [plano](../../08-delivery/test-plans/GEO-1002.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1003@1.9` | [GEO-1003](../../08-delivery/issues/GEO-1003.md) — Integrar AI Planner Kimi K3 ao fluxo de edição antes do Qwen Image Edit | `IMPLEMENTATION_OWNER` | GEO-0801@1.9 [OCCURRENCE_EVIDENCE];GEO-1001@1.9 [ISSUE_CLOSURE];GEO-1202@1.9 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1003.md) | [plano](../../08-delivery/test-plans/GEO-1003.md) | YES | `PASS_DOCUMENTAL_PLANNED` |
+| `GEO-1004@1.9` | [GEO-1004](../../08-delivery/issues/GEO-1004.md) — Router audit | `IMPLEMENTATION_OWNER` | GEO-1001@1.9 [ISSUE_CLOSURE];GEO-0902@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1004.md) | [plano](../../08-delivery/test-plans/GEO-1004.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1201@1.9` | [GEO-1201](../../08-delivery/issues/GEO-1201.md) — Selecionar versão e licença | `POLICY_OWNER` | GEO-0105@1.1 [ISSUE_CLOSURE];GEO-1007@0.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1201.md) | [plano](../../08-delivery/test-plans/GEO-1201.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1202@1.9` | [GEO-1202](../../08-delivery/issues/GEO-1202.md) — Adapter QwenImageEditBackend | `IMPLEMENTATION_OWNER` | GEO-1201@1.9 [ISSUE_CLOSURE];GEO-1001@1.9 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1202.md) | [plano](../../08-delivery/test-plans/GEO-1202.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1203@1.9` | [GEO-1203](../../08-delivery/issues/GEO-1203.md) — Quick Edit | `IMPLEMENTATION_OWNER` | GEO-1202@1.9 [ISSUE_CLOSURE];GEO-0703@1.7 [ISSUE_CLOSURE];GEO-0902@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1203.md) | [plano](../../08-delivery/test-plans/GEO-1203.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint
 
@@ -62,3 +64,7 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+## Satisfação occurrence-aware
+
+Tabela derivada dos bindings da matriz de occurrences; B/F mantém a proveniência nas matrizes. OCCURRENCE_EVIDENCE exige somente a evidence da slice, não closure posterior. ISSUE_CLOSURE exige evidence da autoridade de encerramento. Pares não native-projectable continuam obrigatórios quando aplicáveis. Dependency-unblocked não promove Sprint futuro a Ready.
