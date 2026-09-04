@@ -27,7 +27,7 @@ A cadeia normativa agora é:
 | Arquivos físicos de file plan | 231 |
 | Planos suplementares | 1 |
 | Planos de testes | 230 |
-| Linhas de plano de arquivo | 2007 |
+| Linhas de plano de arquivo | 2029 |
 | Itens `DELIVERY` específicos | 955 |
 | Ocorrências sem `DELIVERY` | 0 |
 | Critérios canônicos totais | 1611 |
@@ -36,11 +36,11 @@ A cadeia normativa agora é:
 | Requisitos não funcionais atômicos | 4 |
 | Gates agregados de issue | 1206 |
 | Gates de sprint | 179 |
-| Dependências normativas Fase B | 80 |
-| Normativas ISSUE_CLOSURE / OCCURRENCE_EVIDENCE | 79 / 1 |
-| Normativas native-projectable | 79 |
-| Pares B/F totais | 384 |
-| Bindings closure / occurrence-evidence | 402 / 6 |
+| Dependências normativas Fase B | 81 |
+| Normativas ISSUE_CLOSURE / OCCURRENCE_EVIDENCE | 80 / 1 |
+| Normativas native-projectable | 80 |
+| Pares B/F totais | 385 |
+| Bindings closure / occurrence-evidence | 403 / 6 |
 | Dependências de execução derivadas Fase F | 304 |
 | Issues com classificação binária amendada | 107 |
 | Células de superfície amendadas | 162 |
@@ -53,7 +53,7 @@ A cadeia normativa agora é:
 4. **Arquivos verificáveis:** cada ocorrência possui operação, caminho concreto planejado, owner e estado `EXISTS` ou `PLANNED_NOT_CREATED`.
 5. **Critérios canônicos:** a Fase F usa os 1611 registros aprovados na matriz da Fase B; 13 registros pertencem à emenda GEO-1003/ADR-081 e 10 à emenda GEO-2304/ADR-082.
 6. **Teste por critério:** cada `criterion_id` aponta para oráculo canônico, tipo de teste e evidência planejada, sem declarar execução.
-7. **Dependências em camadas:** as 80 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
+7. **Dependências em camadas:** as 81 arestas diretas da Fase B permanecem separadas das dependências técnicas derivadas da Fase F.
 8. **Review especializado:** reviewers são derivados do modo de impacto e incluem API, dados, frontend/acessibilidade, Geo, IA, segurança/legal e SRE quando aplicável.
 9. **Entrega transversal obrigatória:** issue fora das cinco superfícies deve apontar para artefato concreto de plataforma, governança, CI, observabilidade, segurança, deploy ou suporte.
 10. **Regressão atestada:** validators A–E são executados separadamente e seus scripts/resultados são protegidos por SHA-256 na atestação da Fase F.
@@ -122,3 +122,21 @@ finding acima preservam as contagens históricas da revalidação original.
 ## Emenda occurrence-aware
 
 GEO-3205 é movida de 2.11 para 3.2 após GEO-2002. GEO-1003 usa evidence de GEO-0801@1.9 sem closure @2.3. Quatro pares derivados indevidos são removidos e GEO-2805 é ligado à evidence do export gate GEO-2304@1.11; os demais bindings são aplicados somente às occurrences consumidoras declaradas. O checker compartilhado verifica validade, closure, native-projectability e ciclos compostos. Satisfação documental não é evidence runtime nem Ready. A atualização de atestação desta emenda se limita à execução B; A/C/D/E históricos são preservados.
+
+## Correção beta e benchmark — 2026-09-04
+
+GEO-2702@1.11 fornece o runner real mínimo para executar backends comparáveis, persistir outputs e registrar métricas para o relatório no harness de GEO-1403@2.6. Os adapters e o fluxo Replace não fornecem esse runner; não há cobertura transitiva equivalente.
+
+Nenhuma capability incluída no escopo funcional declarado do beta pode ser falsamente satisfeita por mock, fake ou fixture em substituição à implementação real. Capabilities futuras fora desse escopo não bloqueiam o beta, não recebem implementação falsa nem PASS e permanecem explicitamente futuras.
+
+F-02 = RESOLVED_BY_OWNER_PRODUCT_SCOPE: C2 em GEO-3002 e GEO-3102, occurrences 1.12 preservadas, sem enabling slice ou dependency adicional. Ownership futuro preservado: GEO-0805@2.3 (máscara georreferenciada/GeoJSON), GEO-1901/GEO-1903@2.7 (pipeline de vetorização), GEO-2202@2.8 (Analysis concreta), GEO-2203@2.8 (relatório), GEO-2002/GEO-2004@3.2 e GEO-2101/GEO-2102/GEO-2103@3.3 (evoluções de Analysis). Sem antecipação, enabling slice ou nova dependência beta.
+
+31 paths MODIFY; CREATE=0; DELETE=0. Linhas: 2029, PHASE_F_ADMIN=797, DELIVERY=955, EVIDENCE=277. Os 22 itens administrativos são autorizados no file plan canônico GEO-3002.
+
+A classificação semântica anterior de 176 clean, F-01=1 e F-02=2 é preservada conforme baseline auditada do Owner. O delta fecha os três casos; remaining ambiguity=0; FULL_REAUDIT_REQUIRED=NO; DELTA_ONLY_REVIEW_SUFFICIENT=YES. A recomputação global dos grafos é estrutural, sem nova auditoria semântica das 230 issues.
+
+### Resultado factual da correção
+
+Validado em 2026-09-04T07:33:15+00:00: 30 testes focados PASS; Phase B/F PASS; occurrence checker e cinco grafos PASS; identidade 231/230/1 PASS; Final Readiness --update e --check PASS; diff check PASS. Normativas=81 (80 ISSUE_CLOSURE, 1 OCCURRENCE_EVIDENCE), native-projectable=80, derived=304, pares=385, bindings=409 (403/6). Todos os ciclos e producer-later=0; source_projection_drift=0.
+
+F-01 RESOLVED_IN_REPOSITORY; F-02 RESOLVED_BY_OWNER_PRODUCT_SCOPE / IMPLEMENTED_DOCUMENTALLY para ambas as issues. BLOCKER/HIGH/MEDIUM/LOW abertos=0. Os comandos, limitações, preflight e hashes portáteis do cutoff estão registrados no Decision Log, seção de 2026-09-04. A evidência é documental; não declara PASS de capability futura nem implementação funcional.

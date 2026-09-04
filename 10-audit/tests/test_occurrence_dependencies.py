@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "10-audit"))
 from occurrence_dependencies import (
     ISSUE_CLOSURE, OCCURRENCE_EVIDENCE, dependency_satisfied, native_projectable,
-    plan_identity, ready, repository_model, validate_model,
+    plan_identity, ready, repository_model, validate_model, validate_beta_scope,
+    BETA_ACCEPTANCE, BETA_ORACLES,
 )
 
 
@@ -224,10 +225,10 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
     def test_counts_and_temporal_graphs(self):
         result = repository_model(ROOT)
         self.assertEqual(result["errors"], [])
-        expected = dict(normative_relations=80, issue_closure_relations=79,
-                        occurrence_evidence_relations=1, native_projectable_normative=79,
-                        derived_relations=304, total_pairs=384, total_bindings=408,
-                        issue_closure_bindings=402, occurrence_evidence_bindings=6)
+        expected = dict(normative_relations=81, issue_closure_relations=80,
+                        occurrence_evidence_relations=1, native_projectable_normative=80,
+                        derived_relations=304, total_pairs=385, total_bindings=409,
+                        issue_closure_bindings=403, occurrence_evidence_bindings=6)
         for key, count in expected.items():
             self.assertEqual(result[key], count, key)
         for key in ("issue_cycles", "all_pair_cycles", "occurrence_cycles", "sprint_cycles",
@@ -318,6 +319,111 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
         result = plan_identity(plans, {r["issue_id"] for r in self.occurrences})
         self.assertEqual(result, dict(physical_file_plans=231, canonical_file_plans=230,
                                     supplemental_plans=1, errors=[]))
+
+
+class BetaCorrectionRegressionTests(unittest.TestCase):
+    setUpClass = classmethod(ApprovedRepositoryBindingsTests.setUpClass.__func__)
+
+    def beta_inputs(self):
+        def rows(name):
+            with (ROOT / "10-audit" / name).open(encoding="utf-8-sig", newline="") as stream:
+                return list(csv.DictReader(stream))
+        paths = [
+            *[f"08-delivery/{kind}/{issue}.md" for issue in BETA_ACCEPTANCE
+              for kind in ("issues", "file-plans", "test-plans")],
+            "08-delivery/sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md",
+            "10-audit/phase-f-reviews/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md",
+        ]
+        return (copy.deepcopy(self.occurrences), copy.deepcopy(self.relations),
+                rows("PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv"),
+                rows("PHASE_F_CRITERIA_TEST_MATRIX.csv"),
+                {p: (ROOT / p).read_text(encoding="utf-8") for p in paths})
+
+    def test_approved_scope_and_data_fixtures(self):
+        inputs = self.beta_inputs()
+        self.assertEqual(validate_beta_scope(*inputs), [])
+        for oracle in BETA_ORACLES.values():
+            self.assertIn("fixtures são somente dados de teste", oracle)
+
+    def test_benchmark_missing_binding_mode_occurrence_and_native(self):
+        for mutation in ("missing", "mode", "occurrence", "native"):
+            with self.subTest(mutation=mutation):
+                relations = copy.deepcopy(self.relations)
+                r = next(r for r in relations if (r["issue_id"], r["depends_on"]) == ("GEO-1403", "GEO-2702"))
+                if mutation == "missing":
+                    relations.remove(r)
+                elif mutation == "mode":
+                    r["requirements"][0]["dependency_mode"] = OCCURRENCE_EVIDENCE
+                    r["native_projectable"] = r["requirements"][0]["native_projectable"] = "NO"
+                elif mutation == "occurrence":
+                    r["requirements"][0]["required_blocker_occurrence"] = "GEO-2702@2.6"
+                else:
+                    r["native_projectable"] = r["requirements"][0]["native_projectable"] = "NO"
+                errors = validate_model(self.occurrences, self.sprints, relations, self.files)["errors"]
+                self.assertIn("F-01:", "\n".join(errors))
+
+    def test_beta_cannot_restore_vectorization_or_analysis(self):
+        for issue, criterion in (
+            ("GEO-3002", "edição, segmentação, vetorização, análise e exportação testadas."),
+            ("GEO-3102", "IA real, storage real, banco real, tiles reais, export real e análise real."),
+        ):
+            for source_index in (2, 3):
+                with self.subTest(issue=issue, source=source_index):
+                    inputs = self.beta_inputs()
+                    row = next(r for r in inputs[source_index] if r["criterion_id"] == "AC-" + issue + "-FR-01")
+                    row["criterion_text"] = criterion
+                    self.assertIn("acceptance/oracle scope regression", "\n".join(validate_beta_scope(*inputs)))
+            inputs = self.beta_inputs()
+            path = "08-delivery/issues/" + issue + ".md"
+            inputs[4][path] = inputs[4][path].replace("- [ ] " + BETA_ACCEPTANCE[issue], "- [ ] " + criterion)
+            self.assertIn("canonical beta scope regression", "\n".join(validate_beta_scope(*inputs)))
+
+    def test_each_derived_binding_cannot_restore_future_obligation(self):
+        for consumer, producer in (("GEO-3004", "GEO-3002"), ("GEO-3101", "GEO-3002"),
+                                   ("GEO-3103", "GEO-3102"), ("GEO-3104", "GEO-3102")):
+            with self.subTest(consumer=consumer):
+                inputs = self.beta_inputs()
+                row = next(r for r in inputs[1] if (r["issue_id"], r["depends_on"]) == (consumer, producer))
+                row["requirements"][0]["required_capability"] = "vetorização e Analysis real obrigatórias no beta"
+                self.assertIn("derived beta scope regression", "\n".join(validate_beta_scope(*inputs)))
+
+    def test_mock_fake_fixture_substitution_and_future_pass_are_rejected(self):
+        # These mutate the documentary oracle; they are not runtime test evidence.
+        for issue in BETA_ACCEPTANCE:
+            for bad in ("mock satisfaz capability beta real", "fake satisfaz capability beta real",
+                        "fixture substitui implementação beta", "Analysis futura fora do beta recebe PASS"):
+                for source_index, field in ((2, "oracle"), (3, "canonical_oracle")):
+                    with self.subTest(issue=issue, bad=bad, source=source_index):
+                        inputs = self.beta_inputs()
+                        row = next(r for r in inputs[source_index] if r["criterion_id"] == "AC-" + issue + "-FR-01")
+                        row[field] += " " + bad
+                        self.assertIn("acceptance/oracle scope regression", "\n".join(validate_beta_scope(*inputs)))
+
+    def test_no_critical_mocks_rule_cannot_be_removed(self):
+        inputs = self.beta_inputs()
+        for path in inputs[4]:
+            if "/sprint-1-12-" in path:
+                inputs[4][path] = inputs[4][path].replace("não recebem implementação falsa nem PASS", "recebem PASS")
+        self.assertIn("Sprint beta scope/mocks rule drift", "\n".join(validate_beta_scope(*inputs)))
+
+    def test_forbidden_beta_reverse_dependency_creates_cycle(self):
+        relations = copy.deepcopy(self.relations)
+        producer = "GEO-3102@1.12"
+        q = dict(depends_on="GEO-3102", blocked_occurrence="GEO-3002@1.12",
+                 required_blocker_occurrence=producer, dependency_mode=ISSUE_CLOSURE,
+                 required_capability=BETA_ACCEPTANCE["GEO-3102"],
+                 required_artifact=[r["path"] for r in self.files if r["occurrence_id"] == producer and r["plan_category"] == "DELIVERY"],
+                 satisfaction_evidence=[r["path"] for r in self.files if r["occurrence_id"] == producer and r["plan_category"] == "EVIDENCE"],
+                 native_projectable="YES")
+        relations.append(dict(issue_id="GEO-3002", depends_on="GEO-3102",
+                              dependency_type="PHASE_B_NORMATIVE",
+                              requirements=[q], native_projectable="YES"))
+        result = validate_model(self.occurrences, self.sprints, relations, self.files)
+        for key in ("all_pair_cycles", "occurrence_cycles", "combined_cyclic_components"):
+            self.assertGreater(result[key], 0, key)
+        inputs = self.beta_inputs()
+        inputs[1].append(relations[-1])
+        self.assertIn("unapproved beta prerequisite", "\n".join(validate_beta_scope(*inputs)))
 
 
 if __name__ == "__main__":

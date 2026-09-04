@@ -27,11 +27,13 @@
 
 ## Issues revisadas por ocorrência
 
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_START -->
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
-| `GEO-1401@2.6` | [GEO-1401](../../08-delivery/issues/GEO-1401.md) — Adapter PowerPaint | `IMPLEMENTATION_OWNER` | GEO-1001;GEO-1007 | [plano](../../08-delivery/file-plans/GEO-1401.md) | [plano](../../08-delivery/test-plans/GEO-1401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1402@2.6` | [GEO-1402](../../08-delivery/issues/GEO-1402.md) — Replace Feature | `IMPLEMENTATION_OWNER` | GEO-1401;GEO-0703;GEO-0902 | [plano](../../08-delivery/file-plans/GEO-1402.md) | [plano](../../08-delivery/test-plans/GEO-1402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-1403@2.6` | [GEO-1403](../../08-delivery/issues/GEO-1403.md) — Benchmark PowerPaint vs Qwen | `VALIDATION_OWNER` | GEO-1401;GEO-1402;GEO-1202 | [plano](../../08-delivery/file-plans/GEO-1403.md) | [plano](../../08-delivery/test-plans/GEO-1403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1401@2.6` | [GEO-1401](../../08-delivery/issues/GEO-1401.md) — Adapter PowerPaint | `IMPLEMENTATION_OWNER` | GEO-1001@1.9 [ISSUE_CLOSURE];GEO-1007@0.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1401.md) | [plano](../../08-delivery/test-plans/GEO-1401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1402@2.6` | [GEO-1402](../../08-delivery/issues/GEO-1402.md) — Replace Feature | `IMPLEMENTATION_OWNER` | GEO-1401@2.6 [ISSUE_CLOSURE];GEO-0703@1.7 [ISSUE_CLOSURE];GEO-0902@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1402.md) | [plano](../../08-delivery/test-plans/GEO-1402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-1403@2.6` | [GEO-1403](../../08-delivery/issues/GEO-1403.md) — Benchmark PowerPaint vs Qwen | `VALIDATION_OWNER` | GEO-2702@1.11 [ISSUE_CLOSURE];GEO-1401@2.6 [ISSUE_CLOSURE];GEO-1402@2.6 [ISSUE_CLOSURE];GEO-1202@1.9 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-1403.md) | [plano](../../08-delivery/test-plans/GEO-1403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint
 
@@ -57,3 +59,9 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+## Emenda Owner — runner de benchmark
+
+GEO-2702@1.11 fornece o runner real mínimo para executar backends comparáveis, persistir outputs e registrar métricas para o relatório no harness de GEO-1403@2.6. Os adapters e o fluxo Replace não fornecem esse runner; não há cobertura transitiva equivalente.
+
+Prerequisite: GEO-2702@1.11 [ISSUE_CLOSURE], NORMATIVE, native-projectable=YES.

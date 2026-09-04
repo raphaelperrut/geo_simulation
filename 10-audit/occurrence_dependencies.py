@@ -21,6 +21,100 @@ FIELDS = {
 }
 
 
+
+# Approved Owner C2 acceptance, pinned to preserve scope until another explicit amendment.
+BETA_ACCEPTANCE = {'GEO-3002': 'Executar e registrar o roteiro beta ponta a ponta do MVP acumulado até 1.11, '
+             'demonstrando edição real, segmentação mínima real, revisão, reversibilidade e '
+             'publicação aplicáveis ao roteiro, e exportação básica rastreável. Nenhuma capability '
+             'incluída nesse roteiro pode ser satisfeita por mock, fake ou fixture em substituição '
+             'à implementação real. Vetorização, Analysis e analytics avançado são '
+             'OUT_OF_SCOPE_FOR_BETA_1_12.',
+ 'GEO-3102': 'Compor e inicializar, nos pontos de integração API/worker aplicáveis, as integrações '
+             'de IA, storage, banco, tiles e exportação pertencentes ao MVP acumulado até 1.11, '
+             'utilizando configuração real e adapters/ports ligados às implementações reais '
+             'disponíveis. Demonstrar o wiring e a inicialização sem substituição dessas '
+             'integrações por mocks, fakes ou fixtures. Analysis é OUT_OF_SCOPE_FOR_BETA_1_12; a '
+             'existência de sua interface ou contrato não comprova cálculo executado.'}
+BETA_ORACLES = {'GEO-3002': 'Registrar execução E2E por cenário e criterion_id, com implementações reais de '
+             'edição, segmentação mínima, revisão/reversibilidade/publicação aplicáveis e '
+             'exportação básica; vincular entradas, máscaras, outputs e hashes/lineage, '
+             'verificando invariantes geoespaciais e caminhos permitido, bloqueado e erro. '
+             'Ausência de implementação real do roteiro impede PASS. Mock, fake ou fixture não '
+             'substitui implementação; fixtures são somente dados de teste. Capabilities futuras '
+             'fora do beta não recebem PASS.',
+ 'GEO-3102': 'Testes de integração devem registrar os pontos API/worker aplicáveis, configuração '
+             'utilizada, resolução de adapters/ports, inicialização e chamadas às implementações '
+             'reais de IA, storage, banco, tiles e exportação disponíveis no MVP até 1.11. Mock, '
+             'fake ou fixture substituindo integração impede PASS; fixtures são somente dados de '
+             'teste. Interface de Analysis não comprova cálculo. Analysis futura permanece '
+             'indisponível, não anunciada ou protegida pela admissão vigente, sem PASS.'}
+BETA_MOCK_RULE = 'Nenhuma capability incluída no escopo funcional declarado do beta pode ser falsamente satisfeita por mock, fake ou fixture em substituição à implementação real. Capabilities futuras fora desse escopo não bloqueiam o beta, não recebem implementação falsa nem PASS e permanecem explicitamente futuras.'
+
+
+def validate_benchmark_prerequisite(relations):
+    candidates = [r for r in relations if (r["issue_id"], r["depends_on"]) == ("GEO-1403", "GEO-2702")]
+    if len(candidates) != 1:
+        return ["F-01: missing/duplicate normative benchmark runner prerequisite"]
+    relation = candidates[0]
+    expected = dict(depends_on="GEO-2702", blocked_occurrence="GEO-1403@2.6",
+                    required_blocker_occurrence="GEO-2702@1.11",
+                    dependency_mode=ISSUE_CLOSURE, native_projectable="YES")
+    if relation["dependency_type"] != "PHASE_B_NORMATIVE" or relation["native_projectable"] != "YES":
+        return ["F-01: provenance/native-projectability regression"]
+    requirements = relation["requirements"]
+    if len(requirements) != 1 or any(requirements[0].get(k) != v for k, v in expected.items()):
+        return ["F-01: occurrence/mode/native binding regression"]
+    return []
+
+
+def validate_beta_scope(occurrences, relations, b_criteria, f_criteria, documents):
+    """Validate documentary obligations, never certify product execution.
+
+    Exact approved criterion/oracle equality rejects mock substitution or future
+    PASS introduced into acceptance. Fixtures used as test data remain permitted.
+    """
+    errors = []
+    for issue, acceptance in BETA_ACCEPTANCE.items():
+        scoped = [r for r in occurrences if r["issue_id"] == issue]
+        if len(scoped) != 1 or scoped[0]["occurrence_id"] != issue + "@1.12":
+            errors.append("F-02: beta occurrence moved: " + issue)
+        elif scoped[0]["occurrence_scope"] != acceptance:
+            errors.append("F-02: occurrence scope drift: " + issue)
+        cid = "AC-" + issue + "-FR-01"
+        for source, oracle_field in ((b_criteria, "oracle"), (f_criteria, "canonical_oracle")):
+            selected = [r for r in source if r["criterion_id"] == cid]
+            if len(selected) != 1 or selected[0]["criterion_text"] != acceptance or selected[0][oracle_field] != BETA_ORACLES[issue] or selected[0]["sprint_ids"] != "1.12":
+                errors.append("F-02: acceptance/oracle scope regression: " + cid)
+        spec = documents["08-delivery/issues/" + issue + ".md"]
+        section = re.search(r"^## Escopo funcional verificável\n(.*?)(?=^## )", spec, re.M | re.S)
+        checklist = re.findall(r"^- \[ \] (.+)$", section[1], re.M) if section else []
+        if checklist != [acceptance]:
+            errors.append("F-02: canonical beta scope regression: " + issue)
+        for kind in ("file-plans", "test-plans"):
+            text = documents["08-delivery/" + kind + "/" + issue + ".md"]
+            if acceptance not in text or (kind == "test-plans" and BETA_ORACLES[issue] not in text):
+                errors.append("F-02: plan scope/oracle drift: " + issue + "/" + kind)
+        # Preserve the existing integration/E2E ordering. No convenience dependency.
+        expected_producer = "GEO-3001" if issue == "GEO-3002" else "GEO-3101"
+        outgoing = [r for r in relations if r["issue_id"] == issue]
+        if len(outgoing) != 1 or outgoing[0]["depends_on"] != expected_producer or outgoing[0]["dependency_type"] != "PHASE_F_DERIVED_EXECUTION":
+            errors.append("F-02: unapproved beta prerequisite: " + issue)
+    for consumer, producer in (("GEO-3004", "GEO-3002"), ("GEO-3101", "GEO-3002"),
+                               ("GEO-3103", "GEO-3102"), ("GEO-3104", "GEO-3102")):
+        selected = [r for r in relations if (r["issue_id"], r["depends_on"]) == (consumer, producer)]
+        if len(selected) != 1 or selected[0]["dependency_type"] != "PHASE_F_DERIVED_EXECUTION":
+            errors.append("F-02: missing/changed derived beta pair: " + consumer)
+            continue
+        requirements = selected[0]["requirements"]
+        if len(requirements) != 1 or requirements[0]["required_capability"] != BETA_ACCEPTANCE[producer]:
+            errors.append("F-02: derived beta scope regression: " + consumer)
+    for path, text in documents.items():
+        if "/sprint-1-12-" in path:
+            if BETA_MOCK_RULE not in text or "OUT_OF_SCOPE_FOR_BETA_1_12" not in text:
+                errors.append("F-02: Sprint beta scope/mocks rule drift: " + path)
+    return errors
+
+
 def decode(value, label, errors):
     try:
         records = json.loads(value)
@@ -256,6 +350,9 @@ def validate_model(occurrences, sprints, relations, file_rows):
                 errors.append(f"producer later than consumer: {b}->{p}")
             temporal.append((b, p))
 
+    if "GEO-1403" in by_issue:
+        errors.extend(validate_benchmark_prerequisite(relations))
+
     # Canonical closure includes all its earlier occurrence evidence.
     for issue, final in closure.items():
         temporal.extend((final, r["occurrence_id"]) for r in by_issue[issue] if r["occurrence_id"] != final)
@@ -340,6 +437,19 @@ def repository_model(root):
             decode(row.get("requirements"), "dependency projection", errors) != expected["requirements"]
         ) or row.get("native_projectable") != expected["native_projectable"]:
             errors.append("dependency requirements projection drift: " + row["issue_id"] + "->" + row["depends_on"])
+    documents = {
+        path: (root / path).read_text(encoding="utf-8")
+        for path in [
+            *[f"08-delivery/{kind}/{issue}.md" for issue in BETA_ACCEPTANCE
+              for kind in ("issues", "file-plans", "test-plans")],
+            "08-delivery/sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md",
+            "10-audit/phase-f-reviews/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md",
+        ]
+    }
+    errors.extend(validate_beta_scope(
+        occurrences, relations, rows("PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv"),
+        rows("PHASE_F_CRITERIA_TEST_MATRIX.csv"), documents,
+    ))
     metrics = validate_model(occurrences, rows("PHASE_B_SPRINT_MATRIX.csv"), relations,
                              rows("PHASE_F_FILE_PLAN_MATRIX.csv"))
     if not errors and not metrics["errors"]:
@@ -375,7 +485,7 @@ def validate_current_projections(root, read_rows, occurrences, metrics):
     """Check projections affected by this amendment, not archived evidence."""
     errors = []
     sprint_sources = {r["sprint"]: r for r in read_rows("PHASE_B_SPRINT_MATRIX.csv")}
-    affected = {"0.1", "0.2", "1.4", "1.9", "1.11", "2.2", "2.9", "2.11", "3.2"}
+    affected = {"0.1", "0.2", "1.4", "1.9", "1.11", "1.12", "2.2", "2.6", "2.9", "2.11", "3.2"}
     for row in read_rows("PHASE_F_SPRINT_REVIEW_MATRIX.csv"):
         source = sprint_sources.get(row["sprint"])
         if not source or row["depends_on"] != source["depends_on"]:
@@ -419,6 +529,22 @@ def validate_current_projections(root, read_rows, occurrences, metrics):
         projected = next((r for r in f_criteria if r["criterion_id"] == row["criterion_id"]), {})
         if row["sprint_ids"] != "3.2" or projected.get("sprint_ids") != "3.2":
             errors.append("GEO-3205 criterion occurrence drift: " + row["criterion_id"])
+    for row in read_rows("PHASE_B_ISSUE_MATRIX.csv"):
+        if row["issue_id"] in BETA_ACCEPTANCE and row["objective"] != BETA_ACCEPTANCE[row["issue_id"]]:
+            errors.append("beta objective projection drift: " + row["issue_id"])
+    for row in read_rows("PHASE_F_TECHNICAL_SURFACE_MATRIX.csv"):
+        issue = row["issue_id"]
+        if issue in BETA_ACCEPTANCE:
+            spec = (root / "08-delivery/issues" / (issue + ".md")).read_text(encoding="utf-8")
+            for field in ("api", "database", "frontend", "geo", "ai"):
+                rationale = row[field + "_rationale"]
+                if BETA_ACCEPTANCE[issue] not in rationale or rationale not in spec:
+                    errors.append("beta technical surface drift: " + issue + "/" + field)
+    file_rows = read_rows("PHASE_F_FILE_PLAN_MATRIX.csv")
+    if len(file_rows) != 2029 or Counter(r["plan_category"] for r in file_rows) != Counter(
+        PHASE_F_ADMIN=797, DELIVERY=955, EVIDENCE=277
+    ):
+        errors.append("beta administrative file-plan count drift")
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
     for field, metric in (
         ("phase_b_explicit_issue_dependency_edges", "normative_relations"),

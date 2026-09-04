@@ -42,11 +42,11 @@ Preparar ambiente beta, roteiro de validação, coleta de feedback, correção d
 | Issue | Cobertura | Título | Detalhamento literal do roadmap |
 |---|---|---|---|
 | [GEO-3001](../issues/GEO-3001.md) | INTEGRAL | Ambiente beta | deploy estável, backup, monitoramento e rollback. |
-| [GEO-3002](../issues/GEO-3002.md) | INTEGRAL | Tarefas de validação | edição, segmentação, vetorização, análise e exportação testadas. |
+| [GEO-3002](../issues/GEO-3002.md) | INTEGRAL | Tarefas de validação | Executar e registrar o roteiro beta ponta a ponta do MVP acumulado até 1.11, demonstrando edição real, segmentação mínima real, revisão, reversibilidade e publicação aplicáveis ao roteiro, e exportação básica rastreável. Nenhuma capability incluída nesse roteiro pode ser satisfeita por mock, fake ou fixture em substituição à implementação real. Vetorização, Analysis e analytics avançado são OUT_OF_SCOPE_FOR_BETA_1_12. |
 | [GEO-3003](../issues/GEO-3003.md) | INTEGRAL | Feedback UX | eventos de uso, entrevistas, pontos de atrito e backlog priorizado. |
 | [GEO-3004](../issues/GEO-3004.md) | INTEGRAL | Correção de blockers | bugs críticos resolvidos e fluxos ajustados. |
 | [GEO-3101](../issues/GEO-3101.md) | INTEGRAL | Inventariar mocks/stubs/fixtures | lista completa, proprietário, motivo e plano de remoção. |
-| [GEO-3102](../issues/GEO-3102.md) | INTEGRAL | Substituir por integrações reais | IA real, storage real, banco real, tiles reais, export real e análise real. |
+| [GEO-3102](../issues/GEO-3102.md) | INTEGRAL | Substituir por integrações reais | Compor e inicializar, nos pontos de integração API/worker aplicáveis, as integrações de IA, storage, banco, tiles e exportação pertencentes ao MVP acumulado até 1.11, utilizando configuração real e adapters/ports ligados às implementações reais disponíveis. Demonstrar o wiring e a inicialização sem substituição dessas integrações por mocks, fakes ou fixtures. Analysis é OUT_OF_SCOPE_FOR_BETA_1_12; a existência de sua interface ou contrato não comprova cálculo executado. |
 | [GEO-3103](../issues/GEO-3103.md) | INTEGRAL | Bloquear mocks em produção | feature flag impede mock em prod, CI detecta adapter fake e ambiente prod falha se mock habilitado. |
 | [GEO-3104](../issues/GEO-3104.md) | INTEGRAL | Revisar modularização | sem god services, funções pequenas, adapters isolados e domínio limpo. |
 
@@ -155,7 +155,7 @@ Antes de abrir tarefas de implementação:
 
 - **GEO-3001 — Ambiente beta:** deploy estável, backup, monitoramento e rollback.
 
-- **GEO-3002 — Tarefas de validação:** edição, segmentação, vetorização, análise e exportação testadas.
+- **GEO-3002 — Tarefas de validação:** Executar e registrar o roteiro beta ponta a ponta do MVP acumulado até 1.11, demonstrando edição real, segmentação mínima real, revisão, reversibilidade e publicação aplicáveis ao roteiro, e exportação básica rastreável. Nenhuma capability incluída nesse roteiro pode ser satisfeita por mock, fake ou fixture em substituição à implementação real. Vetorização, Analysis e analytics avançado são OUT_OF_SCOPE_FOR_BETA_1_12.
 
 - **GEO-3003 — Feedback UX:** eventos de uso, entrevistas, pontos de atrito e backlog priorizado.
 
@@ -163,7 +163,7 @@ Antes de abrir tarefas de implementação:
 
 - **GEO-3101 — Inventariar mocks/stubs/fixtures:** lista completa, proprietário, motivo e plano de remoção.
 
-- **GEO-3102 — Substituir por integrações reais:** IA real, storage real, banco real, tiles reais, export real e análise real.
+- **GEO-3102 — Substituir por integrações reais:** Compor e inicializar, nos pontos de integração API/worker aplicáveis, as integrações de IA, storage, banco, tiles e exportação pertencentes ao MVP acumulado até 1.11, utilizando configuração real e adapters/ports ligados às implementações reais disponíveis. Demonstrar o wiring e a inicialização sem substituição dessas integrações por mocks, fakes ou fixtures. Analysis é OUT_OF_SCOPE_FOR_BETA_1_12; a existência de sua interface ou contrato não comprova cálculo executado.
 
 - **GEO-3103 — Bloquear mocks em produção:** feature flag impede mock em prod, CI detecta adapter fake e ambiente prod falha se mock habilitado.
 
@@ -222,3 +222,9 @@ Antes de abrir tarefas de implementação:
 - `PRODUCTION` exige Sprint 3.5, todos os gates aplicáveis `PASS` e aprovação executiva.
 - Evidência `NOT_EXECUTED`, `FAIL` ou `EXPIRED` mantém o gate bloqueado.
 <!-- PHASE_G_V2_GATE_END -->
+
+## Emenda Owner — escopo beta 1.12
+
+Nenhuma capability incluída no escopo funcional declarado do beta pode ser falsamente satisfeita por mock, fake ou fixture em substituição à implementação real. Capabilities futuras fora desse escopo não bloqueiam o beta, não recebem implementação falsa nem PASS e permanecem explicitamente futuras.
+
+Beta = MVP acumulado até 1.11. Vetorização, Analysis e analytics avançado são OUT_OF_SCOPE_FOR_BETA_1_12. Fixtures continuam válidas como dados de teste. Blockers fechados ou NO-GO explícito. Sprint Catalog e requirements baseline permanecem inalterados; ADVANCED não bloqueia MVP/RC.
