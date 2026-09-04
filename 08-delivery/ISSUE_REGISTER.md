@@ -236,7 +236,7 @@ As 230 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CON
 | GEO-3202 | E2E sobre WMS/WMTS/XYZ custom | 2.11 | Não | [issues/GEO-3202.md](issues/GEO-3202.md) |
 | GEO-3203 | E2E sobre Google Satellite | 2.11 | Não | [issues/GEO-3203.md](issues/GEO-3203.md) |
 | GEO-3204 | E2E múltiplos backends | 2.11 | Não | [issues/GEO-3204.md](issues/GEO-3204.md) |
-| GEO-3205 | E2E análise | 2.11 | Não | [issues/GEO-3205.md](issues/GEO-3205.md) |
+| GEO-3205 | E2E análise | 3.2 | Não | [issues/GEO-3205.md](issues/GEO-3205.md) |
 | GEO-3206 | E2E exportação e auditoria | 2.11 | Não | [issues/GEO-3206.md](issues/GEO-3206.md) |
 | GEO-3301 | Deploy produção | 3.5 | Não | [issues/GEO-3301.md](issues/GEO-3301.md) |
 | GEO-3302 | Backup e disaster recovery | 3.5 | Não | [issues/GEO-3302.md](issues/GEO-3302.md) |

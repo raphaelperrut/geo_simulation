@@ -27,18 +27,20 @@
 
 ## Issues revisadas por ocorrência
 
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_START -->
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
-| `GEO-2401@2.9` | [GEO-2401](../../08-delivery/issues/GEO-2401.md) — Onboarding | `IMPLEMENTATION_OWNER` | GEO-0301;GEO-2502 | [plano](../../08-delivery/file-plans/GEO-2401.md) | [plano](../../08-delivery/test-plans/GEO-2401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2402@2.9` | [GEO-2402](../../08-delivery/issues/GEO-2402.md) — Painel simplificado | `IMPLEMENTATION_OWNER` | GEO-0301 | [plano](../../08-delivery/file-plans/GEO-2402.md) | [plano](../../08-delivery/test-plans/GEO-2402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2403@2.9` | [GEO-2403](../../08-delivery/issues/GEO-2403.md) — Prompt assistant local | `IMPLEMENTATION_OWNER` | GEO-0107;GEO-2406 | [plano](../../08-delivery/file-plans/GEO-2403.md) | [plano](../../08-delivery/test-plans/GEO-2403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2404@2.9` | [GEO-2404](../../08-delivery/issues/GEO-2404.md) — Variações e escolha | `IMPLEMENTATION_OWNER` | GEO-1203;GEO-1604 | [plano](../../08-delivery/file-plans/GEO-2404.md) | [plano](../../08-delivery/test-plans/GEO-2404.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2405@2.9` | [GEO-2405](../../08-delivery/issues/GEO-2405.md) — Erros amigáveis | `IMPLEMENTATION_OWNER` | GEO-2606 | [plano](../../08-delivery/file-plans/GEO-2405.md) | [plano](../../08-delivery/test-plans/GEO-2405.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2406@2.9` | [GEO-2406](../../08-delivery/issues/GEO-2406.md) — Biblioteca de prompts | `FRONTEND_EXTENSION` | GEO-0107;GEO-0208 | [plano](../../08-delivery/file-plans/GEO-2406.md) | [plano](../../08-delivery/test-plans/GEO-2406.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2407@2.9` | [GEO-2407](../../08-delivery/issues/GEO-2407.md) — Painel de referências | `IMPLEMENTATION_OWNER` | GEO-0707;GEO-0903 | [plano](../../08-delivery/file-plans/GEO-2407.md) | [plano](../../08-delivery/test-plans/GEO-2407.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2408@2.9` | [GEO-2408](../../08-delivery/issues/GEO-2408.md) — Microinterações de geração | `IMPLEMENTATION_OWNER` | GEO-0904 | [plano](../../08-delivery/file-plans/GEO-2408.md) | [plano](../../08-delivery/test-plans/GEO-2408.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2502@2.9` | [GEO-2502](../../08-delivery/issues/GEO-2502.md) — Organizações e permissões | `IMPLEMENTATION_OWNER` | GEO-0202;FOUND-0015;FOUND-0016 | [plano](../../08-delivery/file-plans/GEO-2502.md) | [plano](../../08-delivery/test-plans/GEO-2502.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2503@2.9` | [GEO-2503](../../08-delivery/issues/GEO-2503.md) — Quotas | `IMPLEMENTATION_OWNER` | GEO-2502;GEO-0902 | [plano](../../08-delivery/file-plans/GEO-2503.md) | [plano](../../08-delivery/test-plans/GEO-2503.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2401@2.9` | [GEO-2401](../../08-delivery/issues/GEO-2401.md) — Onboarding | `IMPLEMENTATION_OWNER` | GEO-0301@1.3 [ISSUE_CLOSURE];GEO-2502@2.9 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2401.md) | [plano](../../08-delivery/test-plans/GEO-2401.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2402@2.9` | [GEO-2402](../../08-delivery/issues/GEO-2402.md) — Painel simplificado | `IMPLEMENTATION_OWNER` | GEO-0301@1.3 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2402.md) | [plano](../../08-delivery/test-plans/GEO-2402.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2403@2.9` | [GEO-2403](../../08-delivery/issues/GEO-2403.md) — Prompt assistant local | `IMPLEMENTATION_OWNER` | GEO-0107@2.2 [ISSUE_CLOSURE];GEO-2406@2.2 [OCCURRENCE_EVIDENCE] | [plano](../../08-delivery/file-plans/GEO-2403.md) | [plano](../../08-delivery/test-plans/GEO-2403.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2404@2.9` | [GEO-2404](../../08-delivery/issues/GEO-2404.md) — Variações e escolha | `IMPLEMENTATION_OWNER` | GEO-1203@1.9 [ISSUE_CLOSURE];GEO-1604@1.10 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2404.md) | [plano](../../08-delivery/test-plans/GEO-2404.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2405@2.9` | [GEO-2405](../../08-delivery/issues/GEO-2405.md) — Erros amigáveis | `IMPLEMENTATION_OWNER` | GEO-2606@1.11 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2405.md) | [plano](../../08-delivery/test-plans/GEO-2405.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2406@2.9` | [GEO-2406](../../08-delivery/issues/GEO-2406.md) — Biblioteca de prompts | `FRONTEND_EXTENSION` | GEO-0107@2.2 [ISSUE_CLOSURE];GEO-0208@2.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2406.md) | [plano](../../08-delivery/test-plans/GEO-2406.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2407@2.9` | [GEO-2407](../../08-delivery/issues/GEO-2407.md) — Painel de referências | `IMPLEMENTATION_OWNER` | GEO-0707@2.1 [ISSUE_CLOSURE];GEO-0903@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2407.md) | [plano](../../08-delivery/test-plans/GEO-2407.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2408@2.9` | [GEO-2408](../../08-delivery/issues/GEO-2408.md) — Microinterações de geração | `IMPLEMENTATION_OWNER` | GEO-0904@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2408.md) | [plano](../../08-delivery/test-plans/GEO-2408.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2502@2.9` | [GEO-2502](../../08-delivery/issues/GEO-2502.md) — Organizações e permissões | `IMPLEMENTATION_OWNER` | GEO-0202@1.2 [ISSUE_CLOSURE];FOUND-0015@A0.2 [ISSUE_CLOSURE];FOUND-0016@A0.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2502.md) | [plano](../../08-delivery/test-plans/GEO-2502.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2503@2.9` | [GEO-2503](../../08-delivery/issues/GEO-2503.md) — Quotas | `IMPLEMENTATION_OWNER` | GEO-2502@2.9 [ISSUE_CLOSURE];GEO-0902@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2503.md) | [plano](../../08-delivery/test-plans/GEO-2503.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint
 
@@ -64,3 +66,7 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+## Satisfação occurrence-aware
+
+Tabela derivada dos bindings da matriz de occurrences; B/F mantém a proveniência nas matrizes. OCCURRENCE_EVIDENCE exige somente a evidence da slice, não closure posterior. ISSUE_CLOSURE exige evidence da autoridade de encerramento. Pares não native-projectable continuam obrigatórios quando aplicáveis. Dependency-unblocked não promove Sprint futuro a Ready.

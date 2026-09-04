@@ -28,9 +28,9 @@ A0.4,"Qualidade, observabilidade, segurança e conformance gate",14,A0.2;A0.3,AP
 2.8,"Comparação, relatórios e exportação avançada",6,1.11;2.7,APPROVED_WITH_AMENDMENTS,2,NO,sprint-2-8-comparacao-relatorios-e-exportacao-avancada.md
 2.9,"UX SaaS completa, multi-tenant e quotas",10,1.12;2.2,APPROVED_WITH_AMENDMENTS,4,NO,sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md
 2.10,"Observabilidade, diagnóstico, harness e governança operacional",8,2.8;2.9,APPROVED_WITH_AMENDMENTS,1,NO,sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md
-2.11,"Performance operacional, registros avançados e Release Candidate",11,2.3;2.4;2.5;2.7;2.8;2.9;2.10,APPROVED_WITH_AMENDMENTS,7,NO,sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md
+2.11,"Performance operacional, registros avançados e Release Candidate",10,2.3;2.4;2.5;2.7;2.8;2.9;2.10,APPROVED_WITH_AMENDMENTS,7,NO,sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md
 3.1,Text2Earth-inpainting experimental,3,2.11,APPROVED,0,NO,sprint-3-1-text2earth-inpainting-experimental.md
-3.2,Índices espectrais e estatísticas zonais,4,2.11;1.5,APPROVED,0,NO,sprint-3-2-indices-espectrais-e-estatisticas-zonais.md
+3.2,Índices espectrais e estatísticas zonais,5,2.11;1.5,APPROVED,0,NO,sprint-3-2-indices-espectrais-e-estatisticas-zonais.md
 3.3,Motor geoespacial analítico e relatórios,3,3.2;2.7,APPROVED,0,NO,sprint-3-3-motor-geoespacial-analitico-e-relatorios.md
 3.4,"Escala, tiling avançado, overlap e mosaicagem",7,2.11,APPROVED_WITH_AMENDMENTS,6,NO,sprint-3-4-escala-tiling-avancado-overlap-e-mosaicagem.md
 3.5,"Produção, disaster recovery, suporte e cliente GIS opcional",5,2.11;3.4,APPROVED_WITH_AMENDMENTS,1,NO,sprint-3-5-producao-disaster-recovery-suporte-e-cliente-gis-opcional.md

@@ -8,12 +8,12 @@
 - **Status da fonte:** Não feito
 - **Fonte primária:** roadmap v1.7
 - **Trecho truncado na própria fonte:** NÃO
-- **Issues relacionadas:** GEO-2902, GEO-2903, GEO-2905, GEO-2906, GEO-2907, GEO-3201, GEO-3202, GEO-3203, GEO-3204, GEO-3205, GEO-3206
+- **Issues relacionadas:** GEO-2902, GEO-2903, GEO-2905, GEO-2906, GEO-2907, GEO-3201, GEO-3202, GEO-3203, GEO-3204, GEO-3206
 - **Autoridade tecnológica:** `03-architecture/baseline/TECHNOLOGY_BASELINE.md` e ADRs aceitos prevalecem sobre alternativas históricas listadas no roadmap.
 
 ## Resultado do sprint
 
-Release Candidate funcional e validado em cenários reais.
+Release Candidate dos fluxos disponíveis até 2.11, sem o E2E de índice espectral posterior.
 
 ## Contexto de produto
 
@@ -27,7 +27,7 @@ Como gestor de release, quero validar fluxos E2E com fontes reais/licenciadas, m
 
 ### Contexto
 
-O RC deve provar que o produto funciona ponta a ponta em mosaico local, WMS/XYZ, Google Satellite como referência, múltiplos backends, análise e exportação.
+O RC deve provar que o produto funciona ponta a ponta em mosaico local, WMS/XYZ, Google Satellite como referência, múltiplos backends e exportação, sem cálculo de índices ainda não entregue.
 
 ### Caso de uso
 
@@ -35,7 +35,7 @@ Equipe executa suíte E2E completa em staging, corrige regressões e congela RC 
 
 ## Escopo de execução
 
-Otimizar overlay tiling/fila GPU, registro local de arquivo grande, registro operacional WMS/XYZ, tiling com overlap/mosaicagem e E2E completo do RC.
+Otimizar overlay tiling/fila GPU, registro local de arquivo grande, registro operacional WMS/XYZ, tiling com overlap/mosaicagem e E2E dos fluxos disponíveis do RC, excluído GEO-3205 até 3.2.
 
 ## Issues do sprint
 
@@ -50,7 +50,6 @@ Otimizar overlay tiling/fila GPU, registro local de arquivo grande, registro ope
 | [GEO-3202](../issues/GEO-3202.md) | INTEGRAL | E2E sobre WMS/WMTS/XYZ custom | cadastrar fonte, visualizar, aceitar responsabilidade, editar ROI, overlay e audit log. |
 | [GEO-3203](../issues/GEO-3203.md) | INTEGRAL | E2E sobre Google Satellite | camada abre, tentativa de edição exige aceite, backend bloqueia sem aceite, audit log registra e overlay aparece por cima. |
 | [GEO-3204](../issues/GEO-3204.md) | INTEGRAL | E2E múltiplos backends | LaMa remove, Qwen edita por instrução, SDXL+ControlNet edita por path, PowerPaint substitui e outputs viram overlays. |
-| [GEO-3205](../issues/GEO-3205.md) | INTEGRAL | E2E análise | segmenta, vetoriza, calcula índice quando bandas existem e gera relatório. |
 | [GEO-3206](../issues/GEO-3206.md) | INTEGRAL | E2E exportação e auditoria | exporta artefatos permitidos, bloqueia artefatos não permitidos e gera pacote completo. |
 
 > `PARCIAL` significa que o roadmap atribui somente parte da issue a este sprint. O agente deve implementar apenas a responsabilidade descrita nesta ocorrência.
@@ -60,14 +59,13 @@ Otimizar overlay tiling/fila GPU, registro local de arquivo grande, registro ope
 ## Enquadramento DDD — Fase C revalidada
 
 - **Contexto dominante de entrega:** `Catalog`
-- **Bounded Contexts envolvidos:** `Catalog`, `Raster`, `Processing`, `AI`, `Analysis`
+- **Bounded Contexts envolvidos:** `Catalog`, `Raster`, `Processing`, `AI`
 - **Escopo:** `DOMAIN`
-- **Issues cross-context:** GEO-2902;GEO-2903;GEO-2905;GEO-2906;GEO-2907;GEO-3201;GEO-3202;GEO-3203;GEO-3204;GEO-3205;GEO-3206
+- **Issues cross-context:** GEO-2902;GEO-2903;GEO-2905;GEO-2906;GEO-2907;GEO-3201;GEO-3202;GEO-3203;GEO-3204;GEO-3206
 
 | Partição | Issues |
 |---|---:|
 | AI | 1 |
-| Analysis | 1 |
 | Catalog | 4 |
 | Processing | 2 |
 | Raster | 3 |
@@ -85,7 +83,7 @@ A organização temporal do sprint não autoriza aggregate compartilhado. Cada i
 
 ## Entregáveis e destinos normativos — Fase C
 
-`/contexts/catalog`, `/contexts/raster`, `/contexts/processing`, `/contexts/ai`, `/contexts/analysis`, `/apps/web`, `/apps/api`, `/apps/worker-cpu`, `/apps/worker-gpu`.
+`/contexts/catalog`, `/contexts/raster`, `/contexts/processing`, `/contexts/ai`, `/apps/web`, `/apps/api`, `/apps/worker-cpu`, `/apps/worker-gpu`.
 
 > Os destinos históricos do roadmap permanecem apenas no trecho-fonte integral e não autorizam pacotes horizontais de domínio/aplicação.
 ## Tecnologias mencionadas na fonte
@@ -135,6 +133,10 @@ Antes de abrir tarefas de implementação:
 - [ ] revisão independente concluída;
 - [ ] rollback demonstrado ou documentado;
 - [ ] status do sprint atualizado somente após integração.
+
+## Emenda corrente de alocação
+
+GEO-3205 foi movida para 3.2: o RC não exige nem declara concluído seu E2E com índice real. O trecho-fonte abaixo é histórico e não restabelece essa alocação ou gate. Demais critérios e predecessores permanecem.
 
 ## Trecho-fonte integral
 
@@ -219,7 +221,7 @@ Antes de abrir tarefas de implementação:
 ## Revisão Sprint por Sprint — Fase F revalidada
 
 - **Dossiê completo:** [`10-audit/phase-f-reviews/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md`](../../10-audit/phase-f-reviews/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md)
-- **Ocorrências revisadas:** `11`.
+- **Ocorrências revisadas:** `10`.
 - **Critérios canônicos do sprint:** `5`.
 - **Status documental:** `PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`.
 - **Implementação:** não inferida; prevalece o status de cada ocorrência.

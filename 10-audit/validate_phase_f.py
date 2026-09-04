@@ -10,6 +10,7 @@ from itertools import combinations
 from pathlib import Path
 
 from repository_scan import sha256_portable_text
+from occurrence_dependencies import decode, plan_identity, repository_model
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,8 @@ DEPENDENCY_FIELDS = (
     'dependency_type',
     'basis',
     'blocking',
+    'requirements',
+    'native_projectable',
 )
 PHASE_B_DEPENDENCY_FIELDS = (
     'issue_id',
@@ -47,6 +50,7 @@ PHASE_B_DEPENDENCY_FIELDS = (
     'dependency_basis',
     'unknown_dependency',
     'cycle_status',
+    'dependency_requirements',
 )
 PHASE_B_NORMATIVE_TYPE = 'PHASE_B_NORMATIVE'
 PHASE_B_NORMATIVE_BASIS = 'PHASE_B_ISSUE_DEPENDENCY_MATRIX'
@@ -651,6 +655,20 @@ def validate_phase_f_dependency_projections(
                 f'dependency projection'
             )
             continue
+        # Applicability is explicit in the canonical B/F binding sources.
+        source_row = next((item for item in issue_rows if item.get('issue_id') == issue_id), {})
+        scoped_lists = []
+        for binding_field, aggregate in zip(
+            ('dependency_requirements', 'derived_dependency_requirements'), expected_lists
+        ):
+            binding_errors = []
+            bindings = decode(source_row.get(binding_field), occurrence_id, binding_errors)
+            for message in binding_errors:
+                reject(message)
+            applicable = {item.get('depends_on') for item in bindings
+                          if item.get('blocked_occurrence') == occurrence_id}
+            scoped_lists.append(tuple(dep for dep in aggregate if dep in applicable))
+        expected_lists = tuple(scoped_lists)
         for field, expected_dependencies in zip(
             (
                 'phase_b_explicit_dependencies',
@@ -1355,8 +1373,15 @@ def validate_repository(root: Path) -> dict[str, object]:
 
     if len(issue_files) != EXPECTED_COUNTS['issues']:
         fail(f'issue files={len(issue_files)}')
-    if len(file_plans) != EXPECTED_COUNTS['issues']:
-        fail(f'file plans={len(file_plans)}')
+    identity = plan_identity(
+        {path.name: path.read_text(encoding='utf-8') for path in file_plans},
+        {path.stem for path in issue_files},
+    )
+    for message in identity['errors']:
+        fail(message)
+    dependency_model = repository_model(root)
+    for message in dependency_model['errors']:
+        fail(message)
     if len(test_plans) != EXPECTED_COUNTS['issues']:
         fail(f'test plans={len(test_plans)}')
     if len(issue_matrix) != EXPECTED_COUNTS['issues']:
@@ -1763,6 +1788,15 @@ def validate_repository(root: Path) -> dict[str, object]:
                 fail(f'{script_name} changed after legacy validation')
             if sha256_portable_text(result_path) != item.get('result_sha256'):
                 fail(f'{script_name} result changed after legacy validation')
+            if script_name == 'validate_phase_b.py':
+                dependencies = item.get('dependency_scripts', {})
+                if set(dependencies) != {'10-audit/occurrence_dependencies.py'}:
+                    fail('Phase B occurrence checker attestation is missing')
+                for dependency, expected_hash in dependencies.items():
+                    if dependency != '10-audit/occurrence_dependencies.py':
+                        continue
+                    if sha256_portable_text(root / dependency) != expected_hash:
+                        fail('Phase B occurrence checker changed after validation')
             result_payload = json.loads(result_path.read_text(encoding='utf-8'))
             if result_payload.get('status') != 'PASS' or result_payload.get('errors'):
                 fail(f'{script_name} result payload is not PASS')
@@ -1775,7 +1809,9 @@ def validate_repository(root: Path) -> dict[str, object]:
         'unique_issues': len(issue_files),
         'issue_occurrences': len(occurrence_matrix),
         'multi_sprint_issues': len(multi),
-        'file_plans': len(file_plans),
+        'file_plans': identity['canonical_file_plans'],
+        **{key: value for key, value in identity.items() if key != 'errors'},
+        'dependency_model': {key: value for key, value in dependency_model.items() if key != 'errors'},
         'test_plans': len(test_plans),
         'file_plan_rows': len(file_matrix),
         'delivery_items': sum(

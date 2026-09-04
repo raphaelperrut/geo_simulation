@@ -14,9 +14,13 @@
     "validate_phase_b.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_b.py",
-      "script_sha256": "1175e75780002932f7527d0ef55fa6583e9a439be452b0b735996e167e154f41",
+      "script_sha256": "77ef87291d68ccf3d910f7da4905609d7771afdb306ed345086cd34ca360f0c9",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "f054c3296e6c3ce67a1b640303090d8cfc92a4687ed670ffde71a2fc769bcace"
+      "result_sha256": "1fa8657ef4a9cf6d676861c76016fb0efb9e27dbb9d3edf87ba37f89183ab777",
+      "verified_on": "2026-09-03",
+      "dependency_scripts": {
+        "10-audit/occurrence_dependencies.py": "d956ce6eceb0bc8192848404ec2dcc02d13ce8b641bb7cafb6b99a2cfef2ce12"
+      }
     },
     "validate_phase_c.py": {
       "status": "PASS",

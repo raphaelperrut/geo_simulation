@@ -4,7 +4,7 @@
 - **Status Fase F revalidada:** `PASS_DOCUMENTAL_REVALIDATED`
 - **Implementação:** `NOT_STARTED_OR_PER_OCCURRENCE`
 - **Predecessores:** `2.11;1.5`
-- **Ocorrências de issue:** `4`; issues únicas: `4`
+- **Ocorrências de issue:** `5`; issues únicas: `5`
 
 ## Gate de entrada
 
@@ -19,20 +19,23 @@
 
 | Superfície | DIRECT | CONTRACT | TEST_ONLY | CONSUMER | N/A |
 |---|---:|---:|---:|---:|---:|
-| API | 0 | 0 | 0 | 0 | 4 |
-| Banco | 0 | 0 | 0 | 0 | 4 |
-| Frontend | 0 | 0 | 0 | 4 | 0 |
-| Geo | 4 | 0 | 0 | 0 | 0 |
-| IA | 0 | 0 | 0 | 0 | 4 |
+| API | 0 | 0 | 1 | 0 | 4 |
+| Banco | 0 | 0 | 0 | 0 | 5 |
+| Frontend | 0 | 0 | 1 | 4 | 0 |
+| Geo | 4 | 0 | 1 | 0 | 0 |
+| IA | 0 | 0 | 1 | 0 | 4 |
 
 ## Issues revisadas por ocorrência
 
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_START -->
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
-| `GEO-2001@3.2` | [GEO-2001](../../08-delivery/issues/GEO-2001.md) — Band mapping | `IMPLEMENTATION_OWNER` | GEO-0501 | [plano](../../08-delivery/file-plans/GEO-2001.md) | [plano](../../08-delivery/test-plans/GEO-2001.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2002@3.2` | [GEO-2002](../../08-delivery/issues/GEO-2002.md) — Calcular índices | `IMPLEMENTATION_OWNER` | GEO-2001 | [plano](../../08-delivery/file-plans/GEO-2002.md) | [plano](../../08-delivery/test-plans/GEO-2002.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2003@3.2` | [GEO-2003](../../08-delivery/issues/GEO-2003.md) — Índices RGB aproximados | `IMPLEMENTATION_OWNER` | GEO-2001 | [plano](../../08-delivery/file-plans/GEO-2003.md) | [plano](../../08-delivery/test-plans/GEO-2003.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2004@3.2` | [GEO-2004](../../08-delivery/issues/GEO-2004.md) — Estatísticas zonais | `IMPLEMENTATION_OWNER` | GEO-2001;GEO-0703 | [plano](../../08-delivery/file-plans/GEO-2004.md) | [plano](../../08-delivery/test-plans/GEO-2004.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2001@3.2` | [GEO-2001](../../08-delivery/issues/GEO-2001.md) — Band mapping | `IMPLEMENTATION_OWNER` | GEO-0501@1.5 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2001.md) | [plano](../../08-delivery/test-plans/GEO-2001.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2002@3.2` | [GEO-2002](../../08-delivery/issues/GEO-2002.md) — Calcular índices | `IMPLEMENTATION_OWNER` | GEO-2001@3.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2002.md) | [plano](../../08-delivery/test-plans/GEO-2002.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2003@3.2` | [GEO-2003](../../08-delivery/issues/GEO-2003.md) — Índices RGB aproximados | `IMPLEMENTATION_OWNER` | GEO-2001@3.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2003.md) | [plano](../../08-delivery/test-plans/GEO-2003.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2004@3.2` | [GEO-2004](../../08-delivery/issues/GEO-2004.md) — Estatísticas zonais | `IMPLEMENTATION_OWNER` | GEO-2001@3.2 [ISSUE_CLOSURE];GEO-0703@1.7 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2004.md) | [plano](../../08-delivery/test-plans/GEO-2004.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-3205@3.2` | [GEO-3205](../../08-delivery/issues/GEO-3205.md) — E2E análise | `VALIDATION_OWNER` | GEO-2002@3.2 [ISSUE_CLOSURE];GEO-2704@2.10 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-3205.md) | [plano](../../08-delivery/test-plans/GEO-3205.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+<!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint
 
@@ -58,3 +61,9 @@
 ## Parecer da Fase F
 
 O sprint possui revisão documental revalidada (`PASS_DOCUMENTAL_REVALIDATED`), mas não está concluído. O status operacional permanece condicionado à execução, às evidências por `criterion_id` e ao encerramento correto das ocorrências multi-sprint.
+
+## Satisfação occurrence-aware
+
+Tabela derivada dos bindings da matriz de occurrences; B/F mantém a proveniência nas matrizes. OCCURRENCE_EVIDENCE exige somente a evidence da slice, não closure posterior. ISSUE_CLOSURE exige evidence da autoridade de encerramento. Pares não native-projectable continuam obrigatórios quando aplicáveis. Dependency-unblocked não promove Sprint futuro a Ready.
+
+GEO-3205 executa o E2E somente após GEO-2002@3.2 e band mapping de GEO-2001, preservando os seis critérios canônicos.

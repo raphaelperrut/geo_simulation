@@ -9,6 +9,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from occurrence_dependencies import repository_model
 from jsonschema import Draft202012Validator
 from repository_scan import iter_repository_files
 
@@ -280,8 +281,8 @@ for path in issue_files:
 issue_cycles = detect_cycles(issue_graph, "issue")
 for cycle in issue_cycles:
     errors.append("issue cycle " + " -> ".join(cycle))
-if sum(len(v) for v in issue_graph.values()) != 79:
-    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 79")
+if sum(len(v) for v in issue_graph.values()) != 80:
+    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 80")
 
 dep_by_id = {row.get("issue_id", ""): row for row in dependency_matrix}
 if set(dep_by_id) != set(issue_graph):
@@ -356,10 +357,14 @@ for path in iter_repository_files(ROOT, "*.md"):
         if not resolved.exists():
             errors.append(f"broken link {path.relative_to(ROOT)} -> {target}")
 
+dependency_model = repository_model(ROOT)
+errors.extend(dependency_model["errors"])
+
 result = {
-    "date": "2026-07-15",
+    "date": "2026-09-03",
     "review": "PHASE_B_REQUIREMENTS_REVALIDATION_V2",
     "status": "PASS" if not errors else "FAIL",
+    "dependency_model": {key: value for key, value in dependency_model.items() if key != "errors"},
     "checks": {
         "issues": len(issue_files),
         "sprints": len(sprint_files),

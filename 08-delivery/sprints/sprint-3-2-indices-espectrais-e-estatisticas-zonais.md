@@ -8,12 +8,12 @@
 - **Status da fonte:** Não feito
 - **Fonte primária:** roadmap v1.7
 - **Trecho truncado na própria fonte:** NÃO
-- **Issues relacionadas:** GEO-2001, GEO-2002, GEO-2003, GEO-2004
+- **Issues relacionadas:** GEO-2001, GEO-2002, GEO-2003, GEO-2004, GEO-3205
 - **Autoridade tecnológica:** `03-architecture/baseline/TECHNOLOGY_BASELINE.md` e ADRs aceitos prevalecem sobre alternativas históricas listadas no roadmap.
 
 ## Resultado do sprint
 
-Análise espectral e zonal incorporada à plataforma.
+Análise espectral e zonal incorporada à plataforma, com E2E de segmentação, vetorização, índice real e relatório após GEO-2002.
 
 ## Contexto de produto
 
@@ -45,6 +45,7 @@ Implementar band mapping, cálculo de índices, índices RGB aproximados e estat
 | [GEO-2002](../issues/GEO-2002.md) | INTEGRAL | Calcular índices | NDVI, NDWI, NDMI, NDBI, SAVI, EVI e BSI quando bandas existirem. |
 | [GEO-2003](../issues/GEO-2003.md) | INTEGRAL | Índices RGB aproximados | VARI, GLI, ExG, ExR e TGI com aviso de limitação. |
 | [GEO-2004](../issues/GEO-2004.md) | INTEGRAL | Estatísticas zonais | estatísticas por ROI, classe, polígono ou camada vetorial. |
+| [GEO-3205](../issues/GEO-3205.md) | INTEGRAL | E2E análise | segmenta, vetoriza, calcula índice quando bandas existem e gera relatório. |
 
 > `PARCIAL` significa que o roadmap atribui somente parte da issue a este sprint. O agente deve implementar apenas a responsabilidade descrita nesta ocorrência.
 
@@ -55,11 +56,11 @@ Implementar band mapping, cálculo de índices, índices RGB aproximados e estat
 - **Contexto dominante de entrega:** `Analysis`
 - **Bounded Contexts envolvidos:** `Analysis`
 - **Escopo:** `DOMAIN`
-- **Issues cross-context:** GEO-2001;GEO-2002;GEO-2003;GEO-2004
+- **Issues cross-context:** GEO-2001;GEO-2002;GEO-2003;GEO-2004;GEO-3205
 
 | Partição | Issues |
 |---|---:|
-| Analysis | 4 |
+| Analysis | 5 |
 
 A organização temporal do sprint não autoriza aggregate compartilhado. Cada issue é implementada no módulo do owner indicado em sua ficha; apps/workers apenas compõem use cases e adapters.
 
@@ -119,6 +120,10 @@ Antes de abrir tarefas de implementação:
 - [ ] revisão independente concluída;
 - [ ] rollback demonstrado ou documentado;
 - [ ] status do sprint atualizado somente após integração.
+
+## Emenda corrente de alocação
+
+GEO-3205@3.2 requer ISSUE_CLOSURE de GEO-2002@3.2 e band mapping GEO-2001. É a única occurrence, movida de 2.11, com os seis critérios preservados. A validação E2E ocorre depois do cálculo real; o trecho-fonte histórico abaixo não limita a composição corrente.
 
 ## Trecho-fonte integral
 
@@ -186,7 +191,7 @@ Antes de abrir tarefas de implementação:
 ## Revisão Sprint por Sprint — Fase F revalidada
 
 - **Dossiê completo:** [`10-audit/phase-f-reviews/sprint-3-2-indices-espectrais-e-estatisticas-zonais.md`](../../10-audit/phase-f-reviews/sprint-3-2-indices-espectrais-e-estatisticas-zonais.md)
-- **Ocorrências revisadas:** `4`.
+- **Ocorrências revisadas:** `5`.
 - **Critérios canônicos do sprint:** `5`.
 - **Status documental:** `PASS_DOCUMENTAL_REVALIDATED`.
 - **Implementação:** não inferida; prevalece o status de cada ocorrência.

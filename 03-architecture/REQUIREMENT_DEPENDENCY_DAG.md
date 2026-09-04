@@ -44,4 +44,63 @@ A dependência é um gate mínimo; não impede paralelismo dentro de um sprint q
 
 ## Regra para issues
 
-Cada issue herda as dependências do sprint e adiciona dependências explícitas do próprio arquivo. A matriz normativa `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv` registra as 230 issues canônicas e 79 arestas diretas explícitas, além dos gates herdados por sprint. Ocorrências repetidas seguem a alocação da Fase B; uma ocorrência adicional nunca cria novo owner de implementação. O validator verifica referências inexistentes e ciclos tanto no DAG de sprints quanto no grafo explícito de issues.
+Cada issue herda as dependências do sprint e adiciona dependências explícitas do próprio arquivo. A matriz normativa `10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv` registra as 230 issues canônicas e 80 arestas diretas explícitas, além dos gates herdados por sprint. Ocorrências repetidas seguem a alocação da Fase B; uma ocorrência adicional nunca cria novo owner de implementação. O validator verifica referências inexistentes e ciclos tanto no DAG de sprints quanto no grafo explícito de issues.
+
+## Dependency requirements por ocorrência
+
+A relação direta conserva sua proveniência: PHASE_B_NORMATIVE (fonte em
+PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv) ou PHASE_F_DERIVED_EXECUTION (fonte em
+PHASE_F_ISSUE_REVIEW_MATRIX.csv). Uma relação pode ter vários bindings e não
+é recontada por occurrence. Fase F projeta, não promove, relações derivadas.
+
+Cada binding JSON registra blocked Canonical ID pela coluna issue_id;
+depends_on (blocker); blocked_occurrence; required_blocker_occurrence;
+dependency_mode; required_capability; required_artifact (lista de paths);
+satisfaction_evidence (lista de paths) e native_projectable (YES/NO).
+As occurrences usam IDs canônicos issue@sprint legado. Seu sprint_gate contém
+somente o gate do próprio Sprint; sprint_gates na Issue agregada preserva o
+catálogo das suas occurrences sem bloquear retroativamente a primeira.
+
+- ISSUE_CLOSURE: required_blocker_occurrence é a única closure_authority=YES;
+  a evidência de closure inclui validação das ocorrências anteriores e o
+  encerramento factual da canonical Issue. Uma enabling slice não é closure.
+- OCCURRENCE_EVIDENCE: evidence aceita da ocorrência e capability/artifacts
+  específicos satisfazem a prerequisite mesmo com a Issue produtora OPEN.
+  Não se exige closure posterior. Caminho planejado não comprova satisfação.
+- Não há modalidade implícita: todos os pares declaram seus bindings. Uma
+  prerequisite tardia não se aplica retroativamente a ocorrências iniciais.
+- Evidence aceita requer identidade, resultado/oráculo, hashes e lineage
+  reconciliados com artifact e escopo; o checker de satisfação recebe somente
+  o mapa de evidências previamente verificadas, nunca apenas filenames.
+- native_projectable é calculado para o par inteiro: YES somente se todos os
+  bindings exigem closure e cobrem todas as ocorrências consumidoras. OE e
+  pares de aplicabilidade somente tardia são NO. Isso não remove a obrigação
+  documental/operacional de um binding derivado.
+- O grafo composto inclui occurrence → producer occurrence, closure →
+  occurrences anteriores, occurrence → início do Sprint e início → conclusão
+  de predecessores. A conclusão do Sprint requer todas as suas occurrences.
+  Ciclos em qualquer nível ou producer posterior incompatível são inválidos.
+
+Contagens correntes: 80 normativas (79 ISSUE_CLOSURE, 1 OCCURRENCE_EVIDENCE,
+79 native-projectable); 304 derivadas; 384 pares B/F; 408 bindings (402 closure,
+6 occurrence-evidence). 230 identidades e closure authorities; 245 occurrences.
+
+GEO-3205 é movida de 2.11 para 3.2, após GEO-2002 e seu band mapping GEO-2001,
+sem alterar a ordem dos Sprints. O RC 2.11 não exige o E2E espectral posterior.
+GEO-1003@1.9 usa a evidence habilitadora GEO-0801@1.9; closure @2.3 é separada.
+
+## Ready não é sinônimo de dependency-unblocked
+
+Dependency satisfied significa que todas as prerequisites aplicáveis têm
+closure/evidence correspondente. Ready exige também Issue OPEN, occurrence
+no Sprint atualmente autorizado, gates satisfeitos, ausência de condição
+explícita Blocked/In Review e autorização operacional. Uma Issue futura sem
+blockers continua Backlog. Gates de Sprint não viram blockers artificiais.
+
+## Identidade dos file plans
+
+Nome exato FOUND-NNNN.md ou GEO-NNNN.md e H1 correspondente identificam
+o único plano canônico de cada Issue. Suplementos usam nome ID-sufixo.md e
+frontmatter plan_kind: SUPPLEMENTAL / canonical_owner_issue: ID, sem H1
+canônico duplicado. Há 231 arquivos físicos, 230 planos canônicos e 1
+suplementar. O glob físico não define a contagem de Issues.
