@@ -22,11 +22,11 @@ O índice atual define 35 sprints (A0.1–A0.4 e 31 de produto), 230 IDs canôni
 | 011 | 3.1–3.3 | Experimentos IA e análises geoespaciais |
 | 012 | 3.4–3.5 | Escala, recuperação e operação de produção |
 
-## Épicos funcionais candidatos (26)
+## Épicos funcionais candidatos (30)
 
 | Sprint | Resultados funcionais (cada entrada é épico candidato) |
 |---|---|
-| 001 | Fundação modular e ambiente (histórico; sem reabrir) |
+| 001 | Fundação modular e governança; Tenancy, transações e artefatos; Contratos geoespaciais e IA; Qualidade, segurança e A0_EXIT; Ambiente de desenvolvimento e prontidão |
 | 002 | Domínio/identidades/projetos; API/persistência transacional |
 | 003 | Visualização de mapas e camadas; Governança de fontes e auditoria |
 | 004 | GeoRaster e serviços de tiles; Canvas, AOI e máscaras manuais |
@@ -39,7 +39,7 @@ O índice atual define 35 sprints (A0.1–A0.4 e 31 de produto), 230 IDs canôni
 | 011 | Modelos experimentais e benchmarks; Índices/estatísticas; Operações espaciais |
 | 012 | Tiling/mosaicagem em escala; Operação de produção e resiliência |
 
-> A decomposição ainda exige associação por issue, inclusive em sprints com múltiplos épicos. Não criar 26 issues novas automaticamente.
+> A decomposição ainda exige associação por issue, inclusive em sprints com múltiplos épicos. Não criar 30 issues novas automaticamente.
 
 ## Migração segura
 1. Preservar todos os IDs GEO/FOUND, identificadores de ocorrência, autoridade de fechamento, estado dos itens e evidências históricas.
@@ -57,3 +57,9 @@ O índice atual define 35 sprints (A0.1–A0.4 e 31 de produto), 230 IDs canôni
 - Aprovação expressa do Owner para migração dos metadados do GitHub Projects e milestones.
 
 Este PR apresenta a proposta documental para revisão; não autoriza migração remota.
+
+## Simulador offline integrado
+
+O planejador e simulador sem rede estão versionados em `tools/roadmap_cutover/build_and_simulate.py`, com testes em `tools/roadmap_cutover/test_simulator.py`. Dados reais de Project e snapshots não são versionados; parâmetros locais opcionais `GEO_PROJECT_INVENTORY` e `GEO_SEMANTIC_MAPPING` habilitam teste de integração. Sem API GitHub, tokens ou caminho de escrita.
+
+O mapeamento candidato de 230 IDs em `10-audit/ROADMAP_CONSOLIDATION_ISSUE_MAPPING_PROPOSAL_2026-10.csv` contém 30 épicos identificáveis e permanece sujeito a revisão por AC.
