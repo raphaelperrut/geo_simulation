@@ -115,7 +115,7 @@ def simulate(items, plan):
     rollback_plan(state, journal)
     if state != original:
         raise AssertionError("Rollback did not restore original state")
-    original_canon = [v for v in original.values() if re.fullmatch(r"(FOUND|GEO)-\\d{4}", v.get("canonical ID", ""))]
+    original_canon = [v for v in original.values() if re.fullmatch(r"(FOUND|GEO)-\d{4}", v.get("canonical ID", ""))]
     return {"project_items": len(items), "planned_items": len(plan),
             "distinct_sprints": len({p["delivery_sprint_proposed"] for p in plan}),
             "distinct_epics": len({p["functional_epic_proposed"] for p in plan}),
