@@ -36,6 +36,17 @@ def build(inventory, mapping):
         rows = list(csv.DictReader(stream))
     if len(canonical) != len(indexed) or len(rows) != len({r["canonical_id"] for r in rows}) or set(indexed) != {r["canonical_id"] for r in rows} or len(rows) != 230:
         raise ValueError("Canonical identity mismatch")
+    if "proposed_primary_epic" in rows[0]:
+        # Convert the tracked normative candidate matrix to the same read-only plan.
+        # CSV DictReader preserves quoted legacy occurrence lists.
+        rows = [{
+            "canonical_id": r["canonical_id"],
+            "project_item_id": indexed[r["canonical_id"]]["id"],
+            "closure_sprint_immutable": indexed[r["canonical_id"]]["closure Sprint"],
+            "current_status": indexed[r["canonical_id"]]["status"],
+            "delivery_sprint_candidate": r["proposed_primary_epic"].removeprefix("EPIC-CAND-")[:3],
+            "functional_epic_candidate": r["proposed_primary_epic"],
+        } for r in rows]
     plan = []
     for row in rows:
         item = indexed[row["canonical_id"]]
@@ -55,35 +66,56 @@ def build(inventory, mapping):
     return project, items, plan
 
 
-def simulate(items, plan):
-    """Apply/verify idempotence/reverse in isolated memory; no caller-side mutations."""
-    state = {item["id"]: dict(item) for item in items}
-    if len(state) != len(items):
-        raise ValueError("Duplicate Project item IDs")
-    original = {key: dict(value) for key, value in state.items()}
+def apply_plan(state, plan):
+    """Idempotent in-memory application. Return a journal of actual changes only."""
     journal = []
     for change in plan:
-        item = state.get(change["project_item_id"])
+        key = change["project_item_id"]
+        item = state.get(key)
         if item is None:
             raise ValueError("Unknown Project item")
         if item.get("closure Sprint") != change["expected_closure_sprint"] or item.get("status") != change["expected_status"]:
             raise ValueError("Stale Project item state")
-        if "delivery Sprint" in item or "functional Epic" in item:
-            raise ValueError("Unexpected preexisting target field")
-        written = {"delivery Sprint": change["delivery_sprint_proposed"], "functional Epic": change["functional_epic_proposed"]}
-        item.update(written)
-        journal.append((change["project_item_id"], written))
-    if not all(all(state[key].get(field) == val for field, val in written.items()) for key, written in journal):
-        raise AssertionError("Idempotent reapplication check failed")
+        expected = {"delivery Sprint": change["delivery_sprint_proposed"],
+                    "functional Epic": change["functional_epic_proposed"]}
+        present = [field in item for field in expected]
+        if all(present):
+            if any(item[field] != val for field, val in expected.items()):
+                raise ValueError("Conflicting preexisting target field")
+            continue  # a genuine second application performs no writes
+        if any(present):
+            raise ValueError("Partially populated target fields")
+        item.update(expected)
+        journal.append((key, expected))
+    return journal
+
+
+def rollback_plan(state, journal):
+    """Reverse only our exact values; stop on concurrent edits, never clobber."""
     for key, written in reversed(journal):
-        item = state[key]
-        if any(item[field] != value for field, value in written.items()):
+        item = state.get(key)
+        if item is None or any(item.get(field) != val for field, val in written.items()):
             raise ValueError("Rollback conflict")
         for field in written:
             del item[field]
+
+
+def simulate(items, plan):
+    """Apply twice and roll back the first application in isolated memory."""
+    state = {item["id"]: dict(item) for item in items}
+    if len(state) != len(items):
+        raise ValueError("Duplicate Project item IDs")
+    original = {key: dict(value) for key, value in state.items()}
+    journal = apply_plan(state, plan)
+    if len(journal) != len(plan):
+        raise AssertionError("First application did not write all planned items")
+    second_journal = apply_plan(state, plan)
+    if second_journal:
+        raise AssertionError("Second application was not a no-op")
+    rollback_plan(state, journal)
     if state != original:
         raise AssertionError("Rollback did not restore original state")
-    original_canon = [v for v in original.values() if re.fullmatch(r"(FOUND|GEO)-\d{4}", v.get("canonical ID", ""))]
+    original_canon = [v for v in original.values() if re.fullmatch(r"(FOUND|GEO)-\\d{4}", v.get("canonical ID", ""))]
     return {"project_items": len(items), "planned_items": len(plan),
             "distinct_sprints": len({p["delivery_sprint_proposed"] for p in plan}),
             "distinct_epics": len({p["functional_epic_proposed"] for p in plan}),
