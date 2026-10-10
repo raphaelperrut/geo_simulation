@@ -2,7 +2,7 @@
 import copy
 import os
 import unittest
-from build_and_simulate import build, simulate
+from build_and_simulate import apply_plan, rollback_plan, build, simulate
 
 
 def fixture():
@@ -25,6 +25,33 @@ class SimulatorTests(unittest.TestCase):
         self.assertTrue(result["idempotent_second_apply_noop"])
         self.assertTrue(result["rollback_exact_state_restored"])
         self.assertEqual(result["github_write_operations"], 0)
+
+    def test_actual_second_application_is_noop(self):
+        items, plan = fixture()
+        state = {x["id"]: dict(x) for x in items}
+        original = copy.deepcopy(state)
+        first = apply_plan(state, plan)
+        self.assertEqual(len(first), 2)
+        self.assertEqual(apply_plan(state, plan), [])
+        rollback_plan(state, first)
+        self.assertEqual(state, original)
+
+    def test_rollback_conflict_refuses_overwrite(self):
+        items, plan = fixture()
+        state = {x["id"]: dict(x) for x in items}
+        journal = apply_plan(state, plan)
+        state["PVTI_1"]["delivery Sprint"] = "SPRINT-999"
+        with self.assertRaisesRegex(ValueError, "Rollback conflict"):
+            rollback_plan(state, journal)
+        self.assertEqual(state["PVTI_1"]["delivery Sprint"], "SPRINT-999")
+
+    def test_conflicting_preexisting_value_rejected(self):
+        items, plan = fixture()
+        state = {x["id"]: dict(x) for x in items}
+        apply_plan(state, plan)
+        state["PVTI_1"]["functional Epic"] = "EPIC-OTHER"
+        with self.assertRaises(ValueError):
+            apply_plan(state, plan)
 
     def test_stale_closure(self):
         items, plan = fixture()
