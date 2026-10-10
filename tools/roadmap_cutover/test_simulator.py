@@ -1,7 +1,12 @@
 """Pure unit tests; an optional integration test uses local, untracked snapshots."""
 import copy
+import csv
+import json
 import os
+import tempfile
 import unittest
+import zipfile
+from pathlib import Path
 from build_and_simulate import apply_plan, rollback_plan, build, simulate
 
 
@@ -82,6 +87,27 @@ class SimulatorTests(unittest.TestCase):
         before = copy.deepcopy(items)
         simulate(items, plan)
         self.assertEqual(items, before)
+
+    def test_tracked_mapping_adapter_without_private_snapshot(self):
+        # Synthetic Project inventory generated from the committed CSV.
+        mapping = Path(__file__).resolve().parents[2] / "10-audit" / "ROADMAP_CONSOLIDATION_ISSUE_MAPPING_PROPOSAL_2026-10.csv"
+        with mapping.open(encoding="utf-8-sig", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 230)
+        fake_items = []
+        for n, row in enumerate(rows):
+            closure = row["closure_authority"].split("@")[1].split(" -> ")[0] if "@" in row["closure_authority"] else row["legacy_sprints"].split(";")[-1]
+            fake_items.append({"id": f"PVTI_FAKE_{n}", "canonical ID": row["canonical_id"],
+                               "status": "Backlog", "closure Sprint": closure})
+        with tempfile.TemporaryDirectory() as temp:
+            snapshot = Path(temp) / "inventory.zip"
+            with zipfile.ZipFile(snapshot, "w") as archive:
+                archive.writestr("project.json", json.dumps({"number": 2, "title": "Geo Simulation — Delivery"}))
+                archive.writestr("items.json", json.dumps({"items": fake_items}))
+            _, items, plan = build(snapshot, mapping)
+            result = simulate(items, plan)
+            self.assertEqual((result["planned_items"], result["distinct_epics"], result["distinct_sprints"]), (230, 30, 12))
+            self.assertEqual(result["github_write_operations"], 0)
 
     @unittest.skipUnless(os.getenv("GEO_PROJECT_INVENTORY") and os.getenv("GEO_SEMANTIC_MAPPING"), "no local Project snapshot provided")
     def test_snapshot(self):
