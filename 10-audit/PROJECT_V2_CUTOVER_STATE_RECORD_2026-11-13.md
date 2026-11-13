@@ -113,6 +113,18 @@ exclusão não altera itens, campos, status ou labels.
 
 ## 8. Pendências
 
-- `OD-012` e `OD-013` em `09-status/OPEN_DECISIONS_AND_BLOCKERS.md`.
-- Inclusão de #312 no Project: decisão do Owner.
-- View `Current Sprint` ainda filtra o milestone legado `Sprint 01`.
+- `OD-012` decidido (waiver A0.2–A0.4 até A0_EXIT); `OD-013` aguarda ação do Owner, ambos em `09-status/OPEN_DECISIONS_AND_BLOCKERS.md`.
+- `CI`: `architecture-boundaries` falhava por infraestrutura (`ubuntu-latest` →
+  26.04 sem Python 3.12.10); correção autorizada pelo Owner na PR #315.
+
+## 9. Ajustes aplicados após este registro (2026-11-13)
+
+- #312 (FOUND-0057) incluída no Project por decisão do Owner, com
+  `Delivery Sprint=SPRINT-001`, `Work Type=Foundation`,
+  `Canonical ID=FOUND-0057`, `Status=Backlog`; o Project passa a ter 264
+  itens. A decisão do Owner prevalece sobre a restrição "não atribuir GitHub
+  Project" do corpo da issue; demais restrições da issue (sprint de fechamento,
+  milestone, épico, file plan) permanecem.
+- View `Current Sprint` (2): filtro alterado de
+  `milestone:"Sprint 01 — Fundação modular, boundaries e governança de código"`
+  para `delivery-sprint:SPRINT-001`.
