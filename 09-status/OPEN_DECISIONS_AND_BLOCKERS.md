@@ -1,6 +1,6 @@
 # Decisões abertas e bloqueadores de promoção
 
-**Atualizado em:** 2026-07-16  
+**Atualizado em:** 2026-11-13  
 **Situação documental:** nenhuma pendência bloqueia o início do A0.1 após autorização explícita do Owner.
 
 ## Distinção obrigatória
@@ -22,6 +22,8 @@
 | OD-009 | Segurança ofensiva e supply chain | `NOT_EXECUTED_BLOCKER_TO_PILOT_LAUNCH` | Security | Antes de piloto | Threat model, SAST/DAST/SCA, SBOM, secrets, SSRF e arquivos hostis. |
 | OD-010 | Restore, rollback e migração | `NOT_EXECUTED_BLOCKER_TO_PILOT_LAUNCH` | Data/SRE | Antes de piloto | Restore real, expand/contract, rollback e reconciliação auditável. |
 | OD-011 | Modelo de suporte e plantão | `NOT_EXECUTED_BLOCKER_TO_PRODUCTION` | Operations Owner | Antes de produção | RACI, escala, runbooks, incidentes, bus factor e capacidade humana. |
+| OD-012 | Modelo de review após A0_1_EXIT | `DECIDED_WAIVER_REDUCED_ASSURANCE` | Owner | Vigente de A0_1_EXIT até A0_EXIT | Decidido em 2026-11-13: [A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md](gates/A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md). Waiver não é PASS; A0_EXIT exige review independente ou aceitação formal de risco. |
+| OD-013 | Proteção remota da `main` | `DECIDED_RISK_ACCEPTED` | Owner | Revisar antes de piloto | Decidido em 2026-11-13: sem plano pago; proteção remota não será ativada. Compensação: integração somente por PR com CI verde e squash merge, conforme `00-governance/BRANCH_AND_WORKTREE_POLICY.md`; não declarar proteção remota ativa. |
 
 ## Parecer
 

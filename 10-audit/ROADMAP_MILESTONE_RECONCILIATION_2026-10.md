@@ -1,5 +1,7 @@
 # Reconciliação remota de milestones e encerramento — 2026-10-10
 
+> Atualização 2026-11-13: o Project v2 remoto já reflete a consolidação; estado observado e decisões do Owner em [PROJECT_V2_CUTOVER_STATE_RECORD_2026-11-13.md](PROJECT_V2_CUTOVER_STATE_RECORD_2026-11-13.md). Este documento permanece como registro histórico da proposta.
+
 > Status: RELATÓRIO DE AUDITORIA, sem atualização dos dados remotos e sem cutover autorizado.
 
 ## Inventário

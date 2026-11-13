@@ -170,3 +170,19 @@ Registro consolidado em UTC: `2026-09-04T07:33:15+00:00`.
 | `10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json` | MODIFY | `2e6f36e4b9eb2820a859a43dac16e3ab6d974d4e6c18e9f2e8a33e8dfc20f7e9` |
 | `manifest.json` | MODIFY | `ce2d0f5f947254101bf62801b0722839839ef4f3bce935d418406c424ca0168a` |
 | `10-audit/final-readiness-validation.json` | MODIFY | `911cd60cbbe64219fee347f9c2342b5e505c58e95839723237486bab691c7888` |
+
+## 2026-11-13 — Owner: estado pós-cutover, CI de rotina e rota do A0_1_EXIT
+
+Baseline: `42ecfe91c9161870fc49b51622f8a176b8e1a89a`. Registro factual em `10-audit/PROJECT_V2_CUTOVER_STATE_RECORD_2026-11-13.md`.
+
+- O Project v2 nº 2 já reflete a consolidação ADR-081 (12 macro-sprints em `Delivery Sprint`, 30 épicos funcionais); milestones nativos permanecem na escala legada de 35 sprints e passam a ser histórico.
+- Fonte única de cronograma de execução: campo `Delivery Sprint` e view `12 Macro-sprints — Operacional`.
+- A execução dos validadores A–G pelo CI em PR/push é checagem de regressão e não constitui a auditoria global A–G/Final Readiness reservada à etapa final.
+- A0_1_EXIT seguirá a opção 2 de `09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md`: aceitação formal de risco do Owner, a ser assinada no gate dentro de FOUND-0014. Esta decisão antecipada não é PASS e não autoriza A0.2, piloto ou produção.
+- Views removidas do Project: Backlog, Current iteration, My items, Blocked, Needs Evidence, In Review e Foundation History; snapshot e rollback no registro factual.
+- OD-012 decidido: waiver de review solo com garantia reduzida para A0.2–A0.4, aplicável após A0_1_EXIT e expirando no A0_EXIT ([gate](gates/A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md)); não é PASS.
+- OD-013 decidido: sem plano pago, proteção remota da `main` não será ativada; risco aceito, com integração somente por PR, CI verde e squash merge.
+- #312 incluída no Project (SPRINT-001) e view Current Sprint refiltrada por `delivery-sprint:SPRINT-001`.
+- CI: pin do runner do `architecture-boundaries` em `ubuntu-24.04` autorizado (PR #315).
+
+Sem alteração de matrizes canônicas, dependências, issues, milestones, CI ou proteção remota. Sessão writer; não constitui review independente.
