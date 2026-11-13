@@ -181,7 +181,7 @@ Baseline: `42ecfe91c9161870fc49b51622f8a176b8e1a89a`. Registro factual em `10-au
 - A0_1_EXIT seguirá a opção 2 de `09-status/gates/A0_1_SOLO_REVIEW_GOVERNANCE_2026-07-18.md`: aceitação formal de risco do Owner, a ser assinada no gate dentro de FOUND-0014. Esta decisão antecipada não é PASS e não autoriza A0.2, piloto ou produção.
 - Views removidas do Project: Backlog, Current iteration, My items, Blocked, Needs Evidence, In Review e Foundation History; snapshot e rollback no registro factual.
 - OD-012 decidido: waiver de review solo com garantia reduzida para A0.2–A0.4, aplicável após A0_1_EXIT e expirando no A0_EXIT ([gate](gates/A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md)); não é PASS.
-- OD-013: branch protection exige GitHub Pro neste repositório privado; aguarda ação do Owner.
+- OD-013 decidido: sem plano pago, proteção remota da `main` não será ativada; risco aceito, com integração somente por PR, CI verde e squash merge.
 - #312 incluída no Project (SPRINT-001) e view Current Sprint refiltrada por `delivery-sprint:SPRINT-001`.
 - CI: pin do runner do `architecture-boundaries` em `ubuntu-24.04` autorizado (PR #315).
 

@@ -23,7 +23,7 @@
 | OD-010 | Restore, rollback e migração | `NOT_EXECUTED_BLOCKER_TO_PILOT_LAUNCH` | Data/SRE | Antes de piloto | Restore real, expand/contract, rollback e reconciliação auditável. |
 | OD-011 | Modelo de suporte e plantão | `NOT_EXECUTED_BLOCKER_TO_PRODUCTION` | Operations Owner | Antes de produção | RACI, escala, runbooks, incidentes, bus factor e capacidade humana. |
 | OD-012 | Modelo de review após A0_1_EXIT | `DECIDED_WAIVER_REDUCED_ASSURANCE` | Owner | Vigente de A0_1_EXIT até A0_EXIT | Decidido em 2026-11-13: [A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md](gates/A0_2_TO_A0_4_SOLO_REVIEW_GOVERNANCE_2026-11-13.md). Waiver não é PASS; A0_EXIT exige review independente ou aceitação formal de risco. |
-| OD-013 | Proteção remota da `main` | `OPEN_OWNER_ACTION` | Owner | Antes de piloto | API do GitHub (2026-11-13): branch protection em repositório privado exige GitHub Pro (`HTTP 403: Upgrade to GitHub Pro`); ruleset `main-protection` exige conta Team. Opções: assinar GitHub Pro e ativar proteção clássica com checks obrigatórios; ou manter disciplina de PR com risco aceito e documentado. |
+| OD-013 | Proteção remota da `main` | `DECIDED_RISK_ACCEPTED` | Owner | Revisar antes de piloto | Decidido em 2026-11-13: sem plano pago; proteção remota não será ativada. Compensação: integração somente por PR com CI verde e squash merge, conforme `00-governance/BRANCH_AND_WORKTREE_POLICY.md`; não declarar proteção remota ativa. |
 
 ## Parecer
 

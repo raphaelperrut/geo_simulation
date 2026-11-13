@@ -113,7 +113,7 @@ exclusão não altera itens, campos, status ou labels.
 
 ## 8. Pendências
 
-- `OD-012` decidido (waiver A0.2–A0.4 até A0_EXIT); `OD-013` aguarda ação do Owner, ambos em `09-status/OPEN_DECISIONS_AND_BLOCKERS.md`.
+- `OD-012` decidido (waiver A0.2–A0.4 até A0_EXIT); `OD-013` decidido (risco aceito, sem plano pago), ambos em `09-status/OPEN_DECISIONS_AND_BLOCKERS.md`.
 - `CI`: `architecture-boundaries` falhava por infraestrutura (`ubuntu-latest` →
   26.04 sem Python 3.12.10); correção autorizada pelo Owner na PR #315.
 
