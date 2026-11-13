@@ -1,6 +1,6 @@
 # Decisões abertas e bloqueadores de promoção
 
-**Atualizado em:** 2026-07-16  
+**Atualizado em:** 2026-11-13  
 **Situação documental:** nenhuma pendência bloqueia o início do A0.1 após autorização explícita do Owner.
 
 ## Distinção obrigatória
@@ -22,6 +22,8 @@
 | OD-009 | Segurança ofensiva e supply chain | `NOT_EXECUTED_BLOCKER_TO_PILOT_LAUNCH` | Security | Antes de piloto | Threat model, SAST/DAST/SCA, SBOM, secrets, SSRF e arquivos hostis. |
 | OD-010 | Restore, rollback e migração | `NOT_EXECUTED_BLOCKER_TO_PILOT_LAUNCH` | Data/SRE | Antes de piloto | Restore real, expand/contract, rollback e reconciliação auditável. |
 | OD-011 | Modelo de suporte e plantão | `NOT_EXECUTED_BLOCKER_TO_PRODUCTION` | Operations Owner | Antes de produção | RACI, escala, runbooks, incidentes, bus factor e capacidade humana. |
+| OD-012 | Modelo de review após A0_1_EXIT | `OPEN_BLOCKER_TO_A0.2` | Owner | Antes do primeiro merge A0.2 | O waiver solo de A0.1 expira no A0_1_EXIT; registrar revisor humano independente ou nova decisão de risco para A0.2+. |
+| OD-013 | Proteção remota da `main` | `OPEN_RISK_ACCEPTED_PENDING` | Owner | Antes de piloto | Ruleset `main-protection` não é aplicado em repositório privado de conta pessoal; decidir entre plano compatível, branch protection alternativa ou aceitação documentada. |
 
 ## Parecer
 

@@ -1,5 +1,7 @@
 # Proposta de consolidação do roadmap — revisão para aprovação
 
+> Atualização 2026-11-13: o Project v2 remoto já reflete a consolidação; estado observado e decisões do Owner em [PROJECT_V2_CUTOVER_STATE_RECORD_2026-11-13.md](../10-audit/PROJECT_V2_CUTOVER_STATE_RECORD_2026-11-13.md). Este documento permanece como registro histórico da proposta.
+
 > Status: PROPOSTA / NÃO NORMATIVO. Este documento não altera os 35 sprints, os marcos históricos, as issues, o GitHub Project nem a autoridade das matrizes Phase B/F.
 
 ## Motivação e baseline
