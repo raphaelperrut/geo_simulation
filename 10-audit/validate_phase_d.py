@@ -14,9 +14,11 @@ from repository_scan import iter_repository_files
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "10-audit"
 ADR_DIR = ROOT / "03-architecture" / "adrs"
-EXPECTED_IDS = list(range(1, 83))
-EXPECTED_ACCEPTED = 81
-EXPECTED_SUPERSEDED = 1
+with (AUDIT / "PHASE_D_ADR_MATRIX.csv").open(encoding="utf-8-sig", newline="") as f:
+    current_matrix = list(csv.DictReader(f))
+EXPECTED_IDS = list(range(1, len(current_matrix) + 1))
+EXPECTED_ACCEPTED = sum(row["status"] == "Accepted" for row in current_matrix)
+EXPECTED_SUPERSEDED = sum(row["status"].startswith("Superseded") for row in current_matrix)
 EXPECTED_GAPS = 35
 EXPECTED_REVALIDATION_FINDINGS = 9
 SCOPES = {
@@ -169,7 +171,7 @@ register = (ROOT / "03-architecture" / "DECISION_REGISTER.md").read_text(encodin
 register_ids = [int(x) for x in re.findall(r"\[ADR-(\d{3})\]\(adrs/ADR-", register)]
 if register_ids != EXPECTED_IDS:
     fail(f"decision register sequence invalid: count={len(register_ids)}")
-if "82 registros; 81 Accepted; 1 Superseded" not in register:
+if f"{len(current_matrix)} registros; {EXPECTED_ACCEPTED} Accepted; {EXPECTED_SUPERSEDED} Superseded" not in register:
     fail("decision register summary is stale")
 
 # ADR matrix
@@ -234,6 +236,7 @@ required = {
     "Authentication/authorization": "ADR-007",
     "Cliente web": "ADR-073",
     "Toolchain": "ADR-074",
+    "Governança proporcional/automação": "ADR-083",
     "Vetor/precisão/topologia/formatos": "ADR-075",
     "Publicação/exportação": "ADR-076",
 }

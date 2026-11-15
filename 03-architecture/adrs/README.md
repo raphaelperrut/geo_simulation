@@ -1,9 +1,9 @@
 # Architecture Decision Records — catálogo definitivo
 
 **Status:** APPROVED / REVALIDATED — Fase D concluída em 2026-07-15  
-**Série vigente:** ADR-001 a ADR-082
-**Registros:** 82; 81 Accepted; 1 Superseded (ADR-013 por ADR-041).
-**Nota:** ADR-077–080 foram adicionados pela Fase G; ADR-081 e ADR-082 são emendas controladas de 2026-09-02.
+**Série vigente:** ADR-001 a ADR-083
+**Registros:** 83; 82 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Nota:** ADR-077–080 foram adicionados pela Fase G; ADR-081 e ADR-082 são emendas controladas de 2026-09-02; ADR-083 registra a decisão do Owner de 2026-11-15.
 
 ## Regras
 
@@ -27,3 +27,5 @@ Não abrir ADR para refactor local, nome de variável, detalhe reversível de im
 `Proposed → review Owner/Tech Lead + owner do contexto → Accepted/Rejected → implementação → evidência → eventual successor`.
 
 O registro consolidado está em [`../DECISION_REGISTER.md`](../DECISION_REGISTER.md). A revalidação está em [`../../10-audit/PHASE_D_REVALIDATION_REPORT_V2.md`](../../10-audit/PHASE_D_REVALIDATION_REPORT_V2.md).
+
+- [ADR-083 — Governança proporcional para automação](ADR-083-governanca-proporcional-para-automacao.md) — Accepted, 2026-11-15; exceção vmpipe e contagens derivadas.

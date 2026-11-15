@@ -9,15 +9,16 @@
       "script": "10-audit/validate_phase_a.py",
       "script_sha256": "0525a930a7a92b1fec7c7fe95f50fbfb55f70d3f2a3b5bc4f9fa7d1cc049be58",
       "result": "10-audit/phase-a-validation.json",
-      "result_sha256": "a4e1a8330703808143df669d3977c764b93c3551ac089ae587092a867dfe3264"
+      "result_sha256": "23a5db8f1e7debef9b6e9bedc44fc188f93dfd7ac87080feb37699c4000be42f",
+      "verified_on": "2026-11-15"
     },
     "validate_phase_b.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_b.py",
       "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "fd8beb9e09dc06f52cc8eb165ccf4189daef7fbc5fd14e662194a17e58d5d6a7",
-      "verified_on": "2026-09-04",
+      "result_sha256": "6b541da2f0b40a60318b177628bdee0dfcaa90bce2e08b21eabda450b3af541b",
+      "verified_on": "2026-11-15",
       "dependency_scripts": {
         "10-audit/occurrence_dependencies.py": "b4d61b428022f389a1a4c22d2987d92d9b3c97473def3048815c773f5f9be836"
       }
@@ -25,23 +26,26 @@
     "validate_phase_c.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_c.py",
-      "script_sha256": "6940b07a26050823c32e2af6edcb4ef71c690c7be67ea9a673304fcfda9ed355",
+      "script_sha256": "42e827a5b6ab602be4fbe0f4b0578ea69892a99832ad11ac966d98c2f735ced6",
       "result": "10-audit/phase-c-validation.json",
-      "result_sha256": "1c0290c97234a13edb8cd8f631a8232fff21923c063f50fe5dadaf26a32a3227"
+      "result_sha256": "9f5fc089f7957521d3138d9b51ab8bedf1a5882411eb488c14b3bf7598356e49",
+      "verified_on": "2026-11-15"
     },
     "validate_phase_d.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_d.py",
-      "script_sha256": "374c8d67c45b81210f6bc73a82162dd3b8d2b949a720e5c999ab9575f13f7f3a",
+      "script_sha256": "79787afbdcadd47e23669f85521c6d1968760fe61cacde27d581ecc8d396bee6",
       "result": "10-audit/phase-d-validation.json",
-      "result_sha256": "3c138b83805e2eadbe1cbedbff5738f115f08b244773fd9245333d9b2f31aa5b"
+      "result_sha256": "6d4314837088c14f3b072b3461208bd5d0f88f3ffbd00c6e8bcaeddcb5d3e29d",
+      "verified_on": "2026-11-15"
     },
     "validate_phase_e.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_e.py",
       "script_sha256": "1e84433ff4e5c79b9db8d19c968f5ab68c4d0dda81d4861bb9fed03ba159ab29",
       "result": "10-audit/phase-e-validation.json",
-      "result_sha256": "558fcaa290cd767dfe2520d053f406ba6cff122781572a19d543914aa28cb17e"
+      "result_sha256": "558fcaa290cd767dfe2520d053f406ba6cff122781572a19d543914aa28cb17e",
+      "verified_on": "2026-11-15"
     }
   }
 }
