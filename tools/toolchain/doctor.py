@@ -262,6 +262,9 @@ def check_workspace_policy(package: dict[str, object]) -> list[Result]:
     except (OSError, ValueError, yaml.YAMLError) as exc:
         return [Result("workspace:yaml-structure", False, str(exc))]
     allowed_keys = {"packages", "verifyDepsBeforeRun"}
+    # Owner decision (2026-11-14): optional security overrides for transitive deps.
+    optional_keys = {"overrides"}
+    overrides = workspace.get("overrides", {})
     return [
         Result("workspace:yaml-structure", True, "mapping"),
         Result(
@@ -276,8 +279,14 @@ def check_workspace_policy(package: dict[str, object]) -> list[Result]:
         ),
         Result(
             "workspace:no-extra-config",
-            set(workspace) == allowed_keys,
+            set(workspace) - optional_keys == allowed_keys,
             ",".join(sorted(workspace)),
+        ),
+        Result(
+            "workspace:overrides-shape",
+            isinstance(overrides, dict)
+            and all(isinstance(k, str) and isinstance(v, str) for k, v in overrides.items()),
+            str(overrides),
         ),
         Result(
             "workspace:no-package-pnpm-config",
