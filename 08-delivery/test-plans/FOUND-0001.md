@@ -60,3 +60,16 @@ Todos os itens aplicáveis estão agregados em `/10-audit/evidence/FOUND-0001/A0
 - comando versionado, corpo exato e hash do `functional_scope_check`.
 
 `A0_EXIT` permanece `NOT_EXECUTED`; piloto e produção permanecem `NO_GO_CURRENTLY`.
+
+## Validação da correção documental #27
+
+- Conferir dois escopos independentes em `review.json#/rollback`: finalização documental restrita aos quatro paths do file plan, por `git revert` em branch e PR revisados, sem reverter automaticamente implementação ou file-state; implementação original pelo procedimento existente, com restauração de file-state da Fase F e todas as validações obrigatórias. Nenhum rollback é executado nesta correção.
+- Executar a suíte `10-audit/tests`, validadores A–G, `validate_final_readiness.py --check` e `git diff --check`, além do comando de testes fornecido na tarefa vmpipe. Falha não é `PASS`.
+- Preservar os comandos, hashes e resultados históricos da implementação; o cutoff dos artefatos em `review.json` é a finalização documental anterior à correção #27, não os bytes atuais dos documentos editados. O corpo e o hash de `functional_scope_check` permanecem inalterados e reproduzíveis contra os commits registrados.
+- Conferir ausência de mudanças de implementação, manifests e matrizes históricas; preservar `DONE` / `CLOSED`, controles solo-review A0.1, `A0_1_EXIT`, `A0_EXIT` e restrições de piloto/produção.
+
+### Resultado desta correção — 2026-11-15T19:40:58Z
+
+Ambiente Linux, Python `3.12.10`, baseline `0763cfbaca24c6e4c6b11634eda1346830feeb81` + diff documental #27. Comandos da tarefa vmpipe: pytest `233 passed, 1 skipped, 241 subtests passed`; architecture unittest/boundaries, Ruff check/format, mypy strict, pnpm typecheck, doctor (`82/82`), registry sync `--check`, fases A–G, final readiness `--check` e roadmap unittest: `PASS`, exit code `0`. Audit: `python -m unittest discover -s 10-audit/tests -p 'test_*.py' -v`, `109` testes, exit `0`. Reprodução de `functional_scope_check` com `.venv/bin/python -` e verificação de `stdin_sha256`: `PASS`, exit `0`. `git diff --check`: exit `0`.
+
+As tentativas iniciais via uv falharam com exit `2` por cache somente leitura; doctor falhou com exit `1` ao abrir o SQLite do store pnpm. Reexecuções passaram com `UV_CACHE_DIR=/tmp/vmpipe-3357415db863-uv` e, para doctor, `pnpm_config_store_dir=/tmp/vmpipe-3357415db863-pnpm` apontando para cópia do store existente. Nenhuma dependência foi adicionada. Estes resultados são da correção documental e não substituem os resultados históricos da implementação.
