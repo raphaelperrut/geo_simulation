@@ -26,3 +26,13 @@
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tests/README.md` | QA | `PLANNED_NOT_CREATED` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
+
+## Decisões do Dono aplicáveis a este plano
+
+Origem: pedido do Dono da tarefa vmpipe `eddbcb7c1d9a` (re-execução integral da FOUND-0009, issue #16). Estas decisões resolvem conflitos e têm autoridade sobre o plano; não há aprovação independente adicional registrada aqui, e o review independente (Tech Lead + QA) continua obrigatório antes do merge/DONE.
+
+1. **Reconciliação canônica:** autorizada apenas na medida necessária para criar `/10-audit/evidence/FOUND-0009/A0.1/review.json` (matriz de planejamento e demais registros exigidos pelo `AGENTS.md`). Nenhum registro canônico é alterado nesta parte; cada registro efetivamente alterado em parte posterior deve ser acrescentado à tabela de arquivos acima, com owner e justificativa, e passar por review.
+2. **Taxonomia de marcadores de `/pytest.ini`:** exatamente 6 marcadores — `unit`, `contract_api`, `integration_database`, `geo`, `ai_conformance`, `e2e`. O test plan da FOUND-0009 deve ficar coerente com essa taxonomia.
+3. **`/tests/README.md`:** deve refletir o `/pytest.ini` criado.
+
+Evidências por critério (`AC-FOUND-0009-GATE-01..06`) são geradas em `/10-audit/evidence/FOUND-0009/gates/` na etapa de handoff, não por este documento.
