@@ -23,9 +23,11 @@ Bounded Contexts or data ownership.
 
 The terms `MUST` and `MUST NOT` express mandatory requirements. `SHOULD` and
 `SHOULD NOT` express defaults that require a recorded reason when not followed.
-`MAY` expresses a permitted option. A failed `MUST` condition is fail-closed:
-writing MUST NOT start or continue until the condition is satisfied or an
-authorized waiver is recorded.
+`MAY` expresses a permitted option. Operational `FAIL_CLOSED` is limited to
+security/secrets/permissions, removal of functionality, `.github/workflows`,
+and new product or architecture decisions (ADR-083). Other documentary
+divergences MUST be corrected using issue > file plan > test plan; validation
+and integration gates still require factual passing evidence.
 
 ## 4. Definitions
 
@@ -195,7 +197,8 @@ represented as `PASS`.
 
 ## 14. Concurrent work preflight
 
-Before the first write, the implementation owner MUST:
+Except for the vmpipe automation class in section 19, before the first write,
+the implementation owner MUST:
 
 1. confirm the issue and occurrence;
 2. confirm the issue owner and writer;
@@ -282,11 +285,18 @@ authorize A0.2, pilot, or production.
 
 ## 19. Bot and automation exceptions
 
-Only branches matching `dependabot/**` are automatically exempt from the human
-branch-name grammar. Dependabot changes remain subject to applicable review,
-scope, validation, and merge gates. Every other bot or automation branch
-requires explicit Owner authorization recorded before writing; absence of a
-human writer is not an exemption.
+Dependabot (`dependabot/**`) and the vmpipe pipeline are recognized automation
+exception classes (ADR-083). Dependabot remains exempt from the human
+branch-name grammar. Vmpipe is exempt from the complete twelve-step preflight
+in section 14 and MAY clean up its own worktrees after inspecting their exact
+paths and preserving valuable files and evidence. This authorization does not
+extend to other writers' worktrees, forced removal, or automatic unlocking.
+
+Vmpipe publication MUST preserve the existing CI branch-name and PR-title
+formats; its transient execution branch is managed by the pipeline. These
+exceptions do not change security rules, `.github/workflows`, review,
+validation, or merge gates. Other automation requires explicit Owner
+authorization; absence of a human writer alone is not an exemption.
 
 ## 20. Hotfix handling
 
@@ -343,7 +353,8 @@ The same clean-main, one-writer, collision, evidence, and cleanup rules apply.
 
 ## 24. Cleanup procedures
 
-Cleanup MAY begin only after the merge is confirmed, the issue worktree is
+Except for cleanup of vmpipe-owned worktrees under section 19, cleanup MAY
+begin only after the merge is confirmed, the issue worktree is
 clean, and staged, unstaged, untracked, and relevant ignored files are
 inspected. The operator MUST confirm the exact branch, worktree path, merge
 commit, and recovery needs. Valuable local files MUST be copied to an approved

@@ -35,6 +35,7 @@
 | Security/data protection | ADR-036, ADR-061 |
 | Provider policy/licensing | ADR-009, ADR-024, ADR-062, ADR-069 |
 | CI/CD/release | ADR-064, ADR-074 |
+| Governança proporcional/automação | ADR-083 |
 | Testing/benchmarks | ADR-032, ADR-065 |
 | Deployment/DR | ADR-008, ADR-039, ADR-068 |
 | Tenant deletion/offboarding | ADR-021, ADR-072 |

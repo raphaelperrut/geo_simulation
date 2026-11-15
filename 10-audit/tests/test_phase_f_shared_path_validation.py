@@ -694,21 +694,20 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
         self.assertEqual(payload["dependency_model"]["combined_cyclic_components"], 0)
         self.assertTrue(removed)
         phase_b_rows, _ = self.read_csv(ROOT / PHASE_B_DEPENDENCY_MATRIX)
-        self.assertEqual(
-            sum(
-                len(
-                    [
-                        dependency
-                        for dependency in row[
-                            "explicit_issue_dependencies"
-                        ].split(";")
-                        if dependency
-                    ]
-                )
-                for row in phase_b_rows
-            ),
-            80,
-        )
+        dependency_rows, _ = self.read_csv(ROOT / DEPENDENCY_MATRIX)
+        expected_edges = {
+            (row["issue_id"], dependency)
+            for row in phase_b_rows
+            for dependency in row["explicit_issue_dependencies"].split(";")
+            if dependency
+        }
+        actual_edges = [
+            (row["issue_id"], row["depends_on"])
+            for row in dependency_rows
+            if row["dependency_type"] == "PHASE_B_NORMATIVE"
+        ]
+        self.assertEqual(set(actual_edges), expected_edges)
+        self.assertEqual(len(actual_edges), len(expected_edges))
 
         def materialized_codeowners(root: Path) -> None:
             matrix_path = root / FILE_MATRIX

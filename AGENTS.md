@@ -29,18 +29,22 @@ domínio e sem contrariar autoridade de outro domínio.
 | Testes e oráculos | critérios canônicos e test plan da ocorrência |
 | Operação do agente | este `AGENTS.md` e documentos operacionais aplicáveis |
 | Estado transitório | GitHub, `09-status/` e evidence bundle factual |
-| Conflito não resolvido | `FAIL_CLOSED` |
+| Conflito documental | issue > file plan > test plan; corrigir o divergente |
 
 `AGENTS.md` e file plan nunca substituem requisito, critério, dependência
 canônica, ADR vigente ou contrato vigente. O file plan autoriza escrita, mas
 não autoriza semântica incompatível. Decisão excepcional do Owner não cria
 review, evidência ou competência fora da autoridade do Owner.
 
-Em caso de conflito, ausência, staleness ou path necessário não autorizado:
+Em conflitos documentais, aplique issue > file plan > test plan e corrija o
+documento divergente, registrando as fontes. O file plan inclui configs,
+manifestos, lockfiles, Makefile e testes necessários aos critérios de aceite;
+registre a ampliação com paths exatos e owner. Contagens são derivadas das
+matrizes e registros correntes, nunca fixadas por conveniência.
 
-1. pare antes de escrever;
-2. registre as fontes e o conflito;
-3. consulte o Owner humano.
+Pare e consulte o Owner somente em segurança/segredos/permissões, remoção de
+funcionalidade, alterações em `.github/workflows` ou decisões novas de produto
+ou arquitetura. Esta regra operacional não altera controles de segurança.
 
 ## Seleção determinística de contexto
 
@@ -67,22 +71,16 @@ a justificativa da fonte; não invente contrato para preencher ausência.
 
 ### MANDATORY
 
-Leia integralmente, conforme aplicabilidade:
+Leia o essencial para a ocorrência:
 
-- `AGENTS.md`;
-- `00-governance/START_HERE.md` e estado aplicável em `09-status/`;
-- issue e ocorrência atribuídas;
-- dependências e critérios canônicos;
-- file plan e test plan;
-- `06-quality/SPRINT_REVIEW_STANDARD.md` e dossiê do sprint em
-  `10-audit/phase-f-reviews/`;
+- `AGENTS.md` e a issue com seus critérios de aceite;
+- file plan, test plan e dependências diretamente aplicáveis;
 - para escrita, `00-governance/BRANCH_AND_WORKTREE_POLICY.md`;
-- ADRs vigentes e contratos públicos aplicáveis;
-- evidência, handoff e rollback exigidos pelo modo.
+- ADRs e contratos rastreáveis aos paths e à semântica afetados.
 
-Documento obrigatório ausente ou link obrigatório quebrado causa parada.
-ADRs e contratos aplicáveis devem ser identificados por rastreabilidade,
-superfície e paths afetados, sem leitura indiscriminada.
+Consulte estado, dossiê, evidência, handoff e rollback somente conforme o modo
+ou critério exercitado. Ausências e links quebrados devem ser reconciliados
+com a issue, sem inventar requisitos ou evidência.
 
 ### CONDITIONAL
 
@@ -99,7 +97,7 @@ substituem fontes canônicas.
 - Guard DDD: `01-orchestration/context-packs/domain-contexts.md`.
 
 Papel e superfície podem exigir vários packs. Pack stale, contraditório ou com
-referência obrigatória quebrada causa parada.
+referência obrigatória quebrada exige correção conforme a issue.
 
 Para `PLATFORM`, security, privacy, data, devops ou docs sem pack físico, não
 crie pack automaticamente e não leia o repositório inteiro. Vá diretamente às
@@ -138,7 +136,7 @@ automaticamente permissões de outro modo.
   dedicadas, file plan exato, writer único e preflight de colisão aprovado.
 - **Permissões:** modificar somente paths e operações autorizados; executar
   testes; fazer commits e push; abrir PR sem merge.
-- **Proibições:** ampliar escopo, escrever path não listado, usar writer
+- **Proibições:** ampliar escopo sem registrar no file plan, usar writer
   concorrente, alterar semântica por conveniência ou declarar resultado não
   executado.
 - **Documentos:** todo o conjunto `MANDATORY`, inclusive política de
@@ -220,23 +218,20 @@ autorização específica.
 
 ## Preflight e critérios de parada
 
-Antes de escrever, confirme baseline local/remota, issue/ocorrência,
-dependências, gate de entrada, branch/worktree, writer, file plan, open PRs,
-branches/worktrees concorrentes, collision register e ownership dos paths.
+Antes de escrever, confirme ocorrência, branch/worktree, writer e file plan.
+A automação vmpipe é dispensada do preflight completo, conforme ADR-083 e a
+seção 19 da política de branch/worktree.
 
-Opere em `FAIL_CLOSED` quando houver:
+`FAIL_CLOSED` aplica-se somente a:
 
-- baseline divergente ou issue ambígua;
-- dependência bloqueante;
-- writer concorrente ou colisão não resolvida;
-- path necessário não autorizado;
-- documento obrigatório ausente ou link obrigatório quebrado;
-- ADR ou contrato aplicável não identificado;
-- conflito entre fontes ou pack stale;
-- evidência não factual;
-- validator com diff inesperado;
-- tentativa de ampliar escopo;
-- tentativa de declarar review independente inexistente.
+- segurança, segredos ou permissões;
+- remoção de funcionalidade existente;
+- alterações em `.github/workflows`;
+- decisões novas de produto ou arquitetura.
+
+Nas demais divergências, corrija as fontes pela precedência issue > file plan
+> test plan, execute novamente as validações e registre resultados factuais.
+Falhas de teste continuam impedindo declarar CI verde ou integrar sem os gates.
 
 ## Comandos e evidência
 
