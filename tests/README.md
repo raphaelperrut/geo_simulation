@@ -51,8 +51,9 @@ Na baseline desta parte, o [Makefile](../Makefile) materializa `make lint`,
 possui alvo e permanece pendente de implementação na issue; o comando pytest
 acima não comprova a existência desse alvo.
 
-`playwright.config.ts` está planejado, mas ausente nesta baseline. A suíte E2E
-TypeScript deverá ser delimitada por essa configuração quando materializada.
+`playwright.config.ts` delimita a suíte E2E TypeScript em `tests/e2e`,
+coletando somente arquivos `*.spec.ts`. A dependência `@playwright/test` e a
+execução dessa suíte permanecem pendentes nesta baseline.
 Embora a descrição de `e2e` no pytest.ini inclua Playwright conceitualmente,
 pytest não coleta nem executa testes TypeScript. Não contabilize execução
 Python como evidência de Playwright.

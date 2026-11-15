@@ -22,7 +22,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0009.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0009/A0.1/review.json` | QA | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/pytest.ini` | QA | `EXISTS` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/playwright.config.ts` | QA/Frontend | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/playwright.config.ts` | QA/Frontend | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tests/README.md` | QA | `EXISTS` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
@@ -66,3 +66,24 @@ este README); json_files_checked 232→233 e csv_files_checked 41→43
 parcialmente defasados na baseline; os novos são calculados pelo gerador,
 não representam 17 novos arquivos criados nesta parte. As 2029 linhas do
 file plan e os 69 paths compartilhados/colisões permanecem iguais.
+
+## Reconciliação da parte 6
+
+Autorização: decisão do Dono de 15/11, 04:12. Criação de
+`/playwright.config.ts` (QA/Frontend), com coleta restrita a `tests/e2e/**/*.spec.ts`.
+Sem servidor, URL, autenticação ou jornadas de produto configurados.
+A configuração exporta um objeto simples aceito pelo Playwright; não importa
+pacotes ausentes. A dependência e a execução E2E permanecem pendentes nas demais
+partes; ausência de testes não representa PASS.
+Paths adicionais MODIFY_EXISTING, DOCUMENT_ONLY: `/tests/README.md` (QA),
+`/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` (PLATFORM) e
+`/10-audit/final-readiness-validation.json` (PLATFORM, derivado).
+A matriz muda somente o estado do Playwright para EXISTS; mantém 2029 linhas.
+Na projeção derivada, repository_files aumenta de 1563 para 1564 pela criação
+da configuração; os demais totais permanecem iguais.
+Regenerar pelos comandos canônicos sync_contract_registry.py e
+validate_final_readiness.py --update. Não há mudança nas contagens esperadas
+dos testes: os registros não são adicionados ou removidos.
+Review Tech Lead + QA independente permanece pendente. Rollback pré-integração:
+remover somente a configuração e restaurar estas alterações documentais;
+após integração, usar revert revisado e preservar evidências.
