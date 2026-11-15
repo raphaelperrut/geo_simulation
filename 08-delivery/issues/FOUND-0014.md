@@ -2,8 +2,8 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
-- **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
+- **Status de implementação:** `DONE` — tarefa vmpipe f717f0bbc70c; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; waiver não é PASS; expiração `A0_1_EXIT`
+- **Prontidão documental:** `REQUIREMENTS_APPROVED` — execução documental concluída sob waiver; resultados factuais no bundle, sem promoção de sprint
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.1
 - **Fonte:** Fase A consolidada, aprovada em 2026-07-15
@@ -24,21 +24,21 @@ FOUND-0001, FOUND-0002, FOUND-0003, FOUND-0010
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [ ] lint/typecheck/test/doctor aplicáveis passam — GATE-04=`NOT_PASS_ENVIRONMENT`: doctor exit 1, única falha lock:pnpm-official-offline; não é PASS; DONE documental autorizado pelo Owner.
+- [ ] revisão independente — exceção registrada: `WAIVED_BY_OWNER_FOR_A0_1`, nunca PASS;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -63,7 +63,7 @@ FOUND-0001, FOUND-0002, FOUND-0003, FOUND-0010
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+DONE documental autorizado pelo Owner nesta tarefa; publicação e integração ficam a cargo do vmpipe. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0014@A0.1` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes de A0.2 e A0.3. | YES | `NOT_STARTED` |
+| `FOUND-0014@A0.1` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes de A0.2 e A0.3. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0014.md`](../file-plans/FOUND-0014.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** review e evidence bundle materializados; sem runtime nesta ocorrência.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0014.md`](../test-plans/FOUND-0014.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** resultados por critério no test plan e review.json; GATE-04 depende dos exits reais, GATE-05 WAIVED_BY_OWNER_FOR_A0_1.
 
 ### Artefatos
 
@@ -121,8 +121,12 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE`.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Segregação:** review produzida pelo agente sob waiver do Owner; Codex review != review humano independente; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Handoff
+
+Review, findings, controles solo-review, comandos, resultados e rollback: [review](../../10-audit/reviews/A0.1_MODULAR_FOUNDATION_REVIEW.md). Contratos específicos e migrations: N/A conforme referências obrigatórias; nenhuma mudança de produto. Sem autorização de A0_1_EXIT, A0_EXIT, piloto ou produção.

@@ -1,5 +1,17 @@
 # FOUND-0012 — Criar templates de handoff e rollback fundacional
 
+## Estado atual reconciliado — tarefa vmpipe f717f0bbc70c
+
+- **Status de implementação:** `DONE` — issue `CLOSED`, integrada pelos PRs [#320](https://github.com/raphaelperrut/geo_simulation/pull/320).
+- **Review humana:** `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; waiver não é PASS; expira em `A0_1_EXIT`.
+- **Continuidade:** integração concluída; nenhuma pendência histórica de merge, CI ou review abaixo representa estado atual. Checks desta tarefa constam no bundle FOUND-0014, sem atribuí-los aos heads históricos.
+- **Controles:** solo-review A0.1 preservado; Codex review != review humano independente; BLOCKER/HIGH aberto impede integração. Sem autorização de A0_1_EXIT, A0_EXIT, piloto ou produção.
+- **Evidência/handoff:** `10-audit/evidence/FOUND-0014/A0.1/review.json` e `10-audit/reviews/A0.1_MODULAR_FOUNDATION_REVIEW.md`.
+
+## Histórico, antes da integração
+
+> Todo o conteúdo abaixo é registro histórico preservado, inclusive checkboxes, tabelas, estados e pendências. Foi supersedido pelo estado atual acima; não constitui pendência atual nem aprovação independente.
+
 ## Estado documental
 
 - **Status de implementação:** `IMPLEMENTED_PENDING_INDEPENDENT_REVIEW`
