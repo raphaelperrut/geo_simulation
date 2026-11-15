@@ -1,0 +1,165 @@
+{
+  "schema": "geo-simulation.issue-review",
+  "schema_version": "2.0",
+  "repository": "raphaelperrut/geo_simulation",
+  "issue": {
+    "id": "FOUND-0010",
+    "github_number": 17,
+    "state": "OPEN"
+  },
+  "occurrence": "FOUND-0010@A0.1",
+  "sprint": "A0.1",
+  "status": "IMPLEMENTED_LOCAL_PASS_PENDING_INDEPENDENT_REVIEW",
+  "branch": "vmpipe/6ae977a0e086",
+  "scope": "Part 1: architecture harness tests/architecture/test_boundaries.py and test_dependency_direction.py (pytest, marker unit) driving tools/architecture/check_dependencies.py; plus Owner-authorized audit reconciliation.",
+  "related_adrs": [
+    "ADR-012"
+  ],
+  "contracts": {
+    "status": "N/A",
+    "source": "Nenhum contrato específico"
+  },
+  "criteria": {
+    "AC-FOUND-0010-GATE-01": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-01.json",
+      "reason": "Diff limited to tests/architecture + audit reconciliation; no product capability introduced."
+    },
+    "AC-FOUND-0010-GATE-02": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-02.json",
+      "reason": "Harness is tenant-agnostic, no business data; checks enforce published-contract-only cross-context access, no data access."
+    },
+    "AC-FOUND-0010-GATE-03": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-03.json",
+      "reason": "16 harness tests + real-tree check: no cycles (PY001/TS001), no cross-context core imports (DEP001), no core->adapter (DEP002), no framework in core (DEP003); violations=0."
+    },
+    "AC-FOUND-0010-GATE-04": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-04.json",
+      "reason": "Full pytest 233 passed/1 skipped; unittest arch 88 OK; checker violations=0; ruff/mypy --strict on new files; doctor 82/82; governance validators PASS. make test target does not exist (pre-existing, out of scope)."
+    },
+    "AC-FOUND-0010-GATE-05": {
+      "status": "NOT_EXECUTED",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-05.json",
+      "reason": "Independent human review pending."
+    },
+    "AC-FOUND-0010-GATE-06": {
+      "status": "PARTIAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0010/gates/AC-FOUND-0010-GATE-06.json",
+      "reason": "Commands, hashes and correlation recorded here; per-gate files under gates/ not generated."
+    }
+  },
+  "review": {
+    "independent_human_review": "NOT_EXECUTED",
+    "required_reviewers": [
+      "Tech Lead",
+      "QA independente"
+    ],
+    "approval": "NOT_EXECUTED",
+    "merge_authorized": false
+  },
+  "file_plan": {
+    "source": "08-delivery/file-plans/FOUND-0010.md",
+    "changed_paths": [
+      "08-delivery/file-plans/FOUND-0010.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/final-readiness-validation.json",
+      "10-audit/evidence/FOUND-0010/A0.1/review.json",
+      "tests/architecture/test_boundaries.py",
+      "tests/architecture/test_dependency_direction.py"
+    ],
+    "reconciliation": "3 rows PLANNED_NOT_CREATED->EXISTS; 2029 rows unchanged. final-readiness-validation.json regenerated: repository_files 1565->1568, json_files_checked 233->234."
+  },
+  "risks_gaps": [
+    "Harness reuses FOUND-0002 checker; only contexts/ai exists, so real-tree boundaries are lightly exercised",
+    "make test target absent (pre-existing)",
+    "Independent human review pending"
+  ],
+  "rollback": "git revert of part-1 changes (removes tests/architecture, restores matrix/plan/readiness JSON).",
+  "hashes": {
+    "algorithm": "sha256",
+    "files": {
+      "08-delivery/issues/FOUND-0010.md": "4ca47711358d7d0a801fe5c4fd510a846f68b9dc7bfc0502f485b3b7550a8a76",
+      "08-delivery/file-plans/FOUND-0010.md": "d9c1761fea5aead4a903ab9fe892ada63f7a7f328e5aa18045b9f471f5a9e52b",
+      "08-delivery/test-plans/FOUND-0010.md": "a71e1dac2673b9bfdddbb863df97cbf1f73ae02838649c9a8cdba47f61d53fd0",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "c40115e949fe629bfb6627d7b1d0a368a179ea5725685f890cc18d512ce629a5",
+      "tests/architecture/test_boundaries.py": "c7ef8b519588f1d82137785a78e464817dec1ddce42eb6d4dd8f54b731e9abc2",
+      "tests/architecture/test_dependency_direction.py": "d9a45b8cf3354595e663c1141265bacbc3a15e2c04f2c099c4390714c596bbee",
+      "03-architecture/adrs/ADR-012-direcao-de-dependencias-e-arquitetura-hexagonal.md": "3bedcc60765e296c2a713619c9f269afe036449a7d3747cdd94e5401a3b14fdc"
+    },
+    "self_hash": "EXCLUDED_TO_AVOID_SELF_REFERENCE"
+  },
+  "head": {
+    "state": "UNCOMMITTED_WORKTREE",
+    "correlation_id": "vmpipe-6ae977a0e086-part-1-FOUND-0010-A0.1"
+  },
+  "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00",
+  "baseline": {
+    "commit": "2661a0c63921563515d6d36c3d375baf5399fd00",
+    "remote_verified": false
+  },
+  "owner": "QA/Architect (PLATFORM scope)",
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "platform": "linux"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors (233 passed, 1 skipped)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/architecture (16 passed)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": "python -m unittest discover -s tools/architecture/tests (88 OK)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": "python tools/architecture/check_dependencies.py --root . (violations=0)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": "ruff check/format --check + mypy --strict tests/architecture",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": "python tools/toolchain/doctor.py (82/82)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    },
+    {
+      "command": "sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T16:46:22.175829+00:00"
+    }
+  ],
+  "limitations": [
+    "Local-only evidence; remote CI not verified"
+  ],
+  "handoff": {
+    "status": "READY_FOR_INDEPENDENT_REVIEW",
+    "required_reviewers": [
+      "Tech Lead",
+      "QA independente"
+    ]
+  }
+}
