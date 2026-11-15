@@ -40,6 +40,13 @@ FOUND-0001
 - [ ] revisão independente concluída;
 - [ ] evidências anexadas ao handoff.
 
+## Escopo de execução fundacional — FOUND-0009@A0.1
+
+- **Decisão do dono:** a taxonomia de marcadores do `/pytest.ini` tem exatamente 6 marcadores: `unit`, `contract_api`, `integration_database`, `geo`, `ai_conformance`, `e2e`. O test plan deve ser coerente com essa taxonomia.
+- **Perfis normativos:** `make lint`, `make typecheck`, `make test`.
+- **Arquivos do plano:** `/pytest.ini` (owner QA), `/playwright.config.ts` (owner QA/Frontend), `/tests/README.md` (owner QA, reflete o `/pytest.ini`), documentos `08-delivery/{issues,test-plans,file-plans}/FOUND-0009.md` e `/10-audit/evidence/FOUND-0009/A0.1/review.json`.
+- **Evidência por gate:** `/10-audit/evidence/FOUND-0009/gates/AC-FOUND-0009-GATE-0X.json` (X=01..06).
+- **Limite:** escopo estritamente fundacional; nenhuma funcionalidade de produto, e mudança fora do plano exige owner, justificativa e novo review.
 
 <!-- PHASE_C_DDD_START -->
 ## Enquadramento DDD — Fase C revalidada
