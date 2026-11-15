@@ -1,0 +1,164 @@
+{
+  "schema": "geo-simulation.issue-review",
+  "schema_version": "2.0",
+  "repository": "raphaelperrut/geo_simulation",
+  "issue": {
+    "id": "FOUND-0012",
+    "state": "OPEN"
+  },
+  "occurrence": "FOUND-0012@A0.1",
+  "sprint": "A0.1",
+  "status": "IMPLEMENTED_LOCAL_PASS_PENDING_INDEPENDENT_REVIEW",
+  "branch": "vmpipe/f94112e83df2",
+  "scope": "Part 1: HANDOFF.md and ROLLBACK.md foundational templates; make test target (CI unittest suites); Owner-authorized audit reconciliation.",
+  "related_adrs": [
+    "ADR-011"
+  ],
+  "contracts": {
+    "status": "N/A",
+    "source": "Nenhum contrato específico"
+  },
+  "criteria": {
+    "AC-FOUND-0012-GATE-01": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-01.json",
+      "reason": "Diff limited to templates, issue docs, Makefile test target and audit reconciliation; no product capability introduced."
+    },
+    "AC-FOUND-0012-GATE-02": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-02.json",
+      "reason": "Templates carry no business data; rollback template requires tenant/authorization impact and keeps immutable data/provenance untouched."
+    },
+    "AC-FOUND-0012-GATE-03": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-03.json",
+      "reason": "check_dependencies.py violations=0; no code module added; each new file has an owner in the file plan."
+    },
+    "AC-FOUND-0012-GATE-04": {
+      "status": "PASS_LOCAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-04.json",
+      "reason": "make lint, make typecheck, make doctor (82/82), make test (arch 88 OK; roadmap_cutover 11 OK, 1 skipped pre-existing) all exit 0; make test created without pytest or new dependency."
+    },
+    "AC-FOUND-0012-GATE-05": {
+      "status": "NOT_EXECUTED",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-05.json",
+      "reason": "Independent review (Tech Lead + QA independente + SRE/Operations) pending."
+    },
+    "AC-FOUND-0012-GATE-06": {
+      "status": "PARTIAL",
+      "planned_evidence": "/10-audit/evidence/FOUND-0012/gates/AC-FOUND-0012-GATE-06.json",
+      "reason": "Commands, hashes and correlation recorded here; per-gate files under gates/ not generated because neither the file plan nor the issue requires them."
+    }
+  },
+  "review": {
+    "independent_human_review": "NOT_EXECUTED",
+    "required_reviewers": [
+      "Tech Lead",
+      "QA independente",
+      "SRE/Operations"
+    ],
+    "approval": "NOT_EXECUTED",
+    "merge_authorized": false
+  },
+  "file_plan": {
+    "source": "08-delivery/file-plans/FOUND-0012.md",
+    "changed_paths": [
+      "07-templates/HANDOFF.md",
+      "07-templates/ROLLBACK.md",
+      "08-delivery/file-plans/FOUND-0012.md",
+      "08-delivery/issues/FOUND-0012.md",
+      "08-delivery/test-plans/FOUND-0012.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/evidence/FOUND-0012/A0.1/review.json",
+      "10-audit/final-readiness-validation.json",
+      "Makefile"
+    ],
+    "reconciliation": "2 rows PLANNED_NOT_CREATED->EXISTS (review.json, ROLLBACK.md); 2029 rows unchanged. final-readiness-validation.json regenerated: repository_files 1568->1570, json_files_checked 234->235, markdown_links_checked 2445->2447. Makefile added by Owner-authorized scope expansion."
+  },
+  "risks_gaps": [
+    "Templates are not validated automatically",
+    "make test mirrors CI suites only (no pytest suite under tests/)",
+    "Independent review pending",
+    "Per-gate evidence files not generated (GATE-06 PARTIAL)"
+  ],
+  "rollback": "git revert of part-1 changes (removes ROLLBACK.md and review.json; restores HANDOFF.md, Makefile, matrix, plans, readiness JSON).",
+  "hashes": {
+    "algorithm": "sha256",
+    "files": {
+      "08-delivery/issues/FOUND-0012.md": "57b661ea5d20d358aa559d80b0a9900e4d3ed0d2294251b1155162b9dcceef45",
+      "08-delivery/file-plans/FOUND-0012.md": "0fc348895b105f0fafb86be2d87bf58042b28ed03b7655a9129d71886afae989",
+      "08-delivery/test-plans/FOUND-0012.md": "3ccd09540cc8c2e851ae9f7cd9dcd2265f7ca2cb089968861caa7a77c1e0320a",
+      "07-templates/HANDOFF.md": "01acac1dde4be87f2a8eef686af24bd6bcac7f5dcd6c9b9d3c7fe9b1c88b99cf",
+      "07-templates/ROLLBACK.md": "c029e786e2843dd88291a90bb6061c041f64a1089d194e20e1dabe5443ffe2bc",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6e56f43fd42d05319b624f3eeeed8956d736938509af766c4b18b970c679474c",
+      "Makefile": "037c0aac51a8128acbae98ede7f52e521a5ca6fdf5b06c0af3ee282656ecfad7"
+    },
+    "self_hash": "EXCLUDED_TO_AVOID_SELF_REFERENCE"
+  },
+  "head": {
+    "state": "UNCOMMITTED_WORKTREE",
+    "correlation_id": "vmpipe-f94112e83df2-part-1-FOUND-0012-A0.1"
+  },
+  "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00",
+  "baseline": {
+    "commit": "50e6ce10fbb7a8f63e628d2c1bf4bcf001ea0f90",
+    "remote_verified": false
+  },
+  "owner": "QA (PLATFORM scope)",
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "platform": "linux"
+  },
+  "tests": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    },
+    {
+      "command": "make doctor (82/82)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    },
+    {
+      "command": "make test: uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py' (88 OK)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    },
+    {
+      "command": "make test: uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py' (11 OK, skipped=1)",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    },
+    {
+      "command": "sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --check",
+      "exit_code": 0,
+      "result": "PASS",
+      "recorded_at_utc": "2026-11-15T18:54:26.003502+00:00"
+    }
+  ],
+  "limitations": [
+    "Local-only evidence; remote CI not verified"
+  ],
+  "handoff": {
+    "status": "READY_FOR_INDEPENDENT_REVIEW",
+    "required_reviewers": [
+      "Tech Lead",
+      "QA independente",
+      "SRE/Operations"
+    ]
+  }
+}
