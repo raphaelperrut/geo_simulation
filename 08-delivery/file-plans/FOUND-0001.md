@@ -51,3 +51,18 @@ A expansão não autorizava, por si só, mudança de critérios, gates, review d
 - CI: `GREEN`;
 - evidência agregada: `/10-audit/evidence/FOUND-0001/A0.1/review.json`;
 - nenhuma autorização de `A0_EXIT`, piloto ou produção foi emitida.
+
+## Correção documental #27 — autorização restrita
+
+Fonte: Issue #27 e seção “Correção documental” da issue local. Writer único: agente vmpipe desta tarefa; operação `MODIFY_EXISTING` somente nos quatro paths abaixo, já existentes:
+
+| Caminho | Owner |
+|---|---|
+| `/08-delivery/issues/FOUND-0001.md` | PLATFORM |
+| `/08-delivery/file-plans/FOUND-0001.md` | PLATFORM |
+| `/08-delivery/test-plans/FOUND-0001.md` | QA |
+| `/10-audit/evidence/FOUND-0001/A0.1/review.json` | QA |
+
+Rollback da finalização documental: `git revert <commit-da-finalizacao-documental>` em branch dedicada e PR revisado, após confirmar o diff restrito a esses quatro paths; sem reescrever histórico, reverter automaticamente a implementação ou restaurar file-state da Fase F. Preservar evidência integrada por registro corretivo.
+
+Rollback da implementação original: operação independente conforme `review.json#/rollback/post_merge`, incluindo restauração de file-state da Fase F e todas as validações obrigatórias. A expansão administrativa histórica acima pertence somente a esse segundo escopo; não autoriza alterar matrizes ou manifests nesta correção. `DONE` / `CLOSED`, governança A0.1 e gates de promoção permanecem preservados.

@@ -131,3 +131,12 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 - **Segregação:** o waiver temporário não declara revisão humana independente; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Correção documental — Issue #27: escopos de rollback
+
+Esta correção somente-documentação distingue duas operações independentes; não executa rollback e preserva FOUND-0001 `DONE` / GitHub Issue #8 `CLOSED`.
+
+1. **Finalização de documentação/evidência:** em branch dedicada a partir de `main`, identificar e conferir o commit integrado do PR de finalização documental e usar `git revert <commit-da-finalizacao-documental>` em PR revisado, sem reescrever histórico compartilhado. O diff fica restrito a `08-delivery/issues/FOUND-0001.md`, `08-delivery/file-plans/FOUND-0001.md`, `08-delivery/test-plans/FOUND-0001.md` e `10-audit/evidence/FOUND-0001/A0.1/review.json`. Não reverte automaticamente a implementação original, manifests ou file-state da Fase F; preserva evidência integrada por registro corretivo e mantém `DONE` / `CLOSED` enquanto não houver rollback real da implementação.
+2. **Implementação original:** decisão separada, conforme `review.json#/rollback/post_merge`; usa `git revert c63ca81ea86e2473b839db930e170fcaa533f60e` em branch dedicada e PR revisado. Inclui a restauração das oito células de file-state da ocorrência na Fase F e todas as validações de `review.json#/rollback/mandatory_post_rollback_validation`, preservando linhas de outras issues e snapshots históricos de review.
+
+Os escopos não se acionam mutuamente. Esta correção não altera implementação, manifests ou matrizes históricas da Fase F. Permanecem os controles de solo-review A0.1, waiver sem equivalência a `PASS`, expiração em `A0_1_EXIT`, `A0_EXIT=NOT_EXECUTED` e bloqueios de piloto e produção.

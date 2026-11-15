@@ -240,6 +240,7 @@
       "stderr": "The first full-suite attempt reached the 120-second command limit while tests were still passing. The complete rerun with a larger timeout passed 57/57."
     }
   ],
+  "artifact_evidence_cutoff": "Historical hashes from documentation finalization before Issue #27; not hashes of the documents amended by #27. Historical commands, results and functional_scope_check stdin/hash are preserved.",
   "artifacts": [
     {
       "path": "08-delivery/issues/FOUND-0001.md",
@@ -385,6 +386,23 @@
     "ADR-041 includes Analysis while MONOREPO_LAYOUT.md omits an explicit contexts/analysis line; the directory exists in the baseline, and FOUND-0001 does not own the documentary correction."
   ],
   "rollback": {
+    "scope_distinction": "The existing post_merge, phase_f_file_plan_matrix_restoration and mandatory_post_rollback_validation entries apply exclusively to original FOUND-0001 implementation rollback. Documentation finalization rollback is independent and does not trigger them.",
+    "documentation_finalization": {
+      "scope": "Documentation/evidence finalization only; independent from original implementation rollback.",
+      "paths": [
+        "08-delivery/issues/FOUND-0001.md",
+        "08-delivery/file-plans/FOUND-0001.md",
+        "08-delivery/test-plans/FOUND-0001.md",
+        "10-audit/evidence/FOUND-0001/A0.1/review.json"
+      ],
+      "procedure": [
+        "Create a dedicated rollback branch from current main; identify the integrated documentation-finalization PR commit and verify its diff is restricted to these four paths.",
+        "Use git revert <documentation-finalization-commit> and open a reviewed rollback PR; do not rewrite shared history. Preserve integrated evidence through a corrective record.",
+        "Do not automatically revert c63ca81ea86e2473b839db930e170fcaa533f60e, implementation, manifests or Phase F file-state. Keep FOUND-0001 DONE and GitHub Issue #8 CLOSED unless an actual implementation rollback occurs.",
+        "Run the audit tests, Phase A-G validators, final readiness --check and git diff --check."
+      ],
+      "governance": "Preserve A0.1 solo-review controls and waiver expiry at A0_1_EXIT; waiver is not PASS. No A0_1_EXIT, A0_EXIT, pilot or production authorization."
+    },
     "post_merge": {
       "procedure": [
         "Create a dedicated rollback branch from current main.",
