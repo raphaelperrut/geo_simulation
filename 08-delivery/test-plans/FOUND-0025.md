@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0025
 
 - **Issue:** Definir adapter S3/MinIO e naming seguro
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe 2e06952cd435; teste MinIO real opt-in (`MINIO_TEST_ENDPOINT`), não executado no CI; GATE-05 `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 

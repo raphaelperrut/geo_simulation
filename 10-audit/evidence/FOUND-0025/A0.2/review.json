@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0025",
+  "github_issue": 93,
+  "occurrence": "FOUND-0025@A0.2",
+  "task": "2e06952cd435",
+  "lineage": "vmpipe:2e06952cd435",
+  "timestamp_utc": "2026-11-16T13:00:00+00:00",
+  "branch": "vmpipe/2e06952cd435",
+  "baseline_sha": "f22e3c1fdebcddb308341669772fd0e2004a09fb",
+  "writer": "Claude/vmpipe",
+  "owner": "Storage",
+  "implementation_status": "DONE",
+  "surface": "Banco/API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0023 DONE; no remote mutation",
+  "validation_status": "PASS_WITH_HONEST_SKIPS",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Key policy: tenant_id prefix + 128-bit random token, server-generated, fullmatch regex blocks traversal, '//' and foreign alphabet; URI coherent with Artifact storage_uri regex",
+    "Port in application/ without SDK types; adapter is the only SDK boundary with injected client, SDK errors translated to domain errors",
+    "SHA-256 computed server-side, magic-byte sniffing, metadata whitelist, staging->promote with hash check, new key per promotion, signed URL ttl capped, SSE by classification; limits are configuration",
+    "pytest unit with in-memory fake client; MinIO integration test opt-in",
+    "Owner solo-review before integration; no Processing/Raster write; ARTIFACTS.md unchanged"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-01",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-02",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-03",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-04",
+      "result": "PASS"
+    },
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+    },
+    {
+      "criterion_id": "AC-FOUND-0025-GATE-06",
+      "result": "PASS_SELF_CHECK"
+    }
+  ],
+  "integration_database": "NOT_APPLICABLE: Banco=N/A",
+  "count_changes": {
+    "registry": "137 unchanged: no new contract",
+    "file_plan_rows": "2160 -> 2170: +1 delivery row (ports.py) +9 admin rows",
+    "delivery": "995 -> 996",
+    "administrative": "891 from 882 (+9)",
+    "evidence": "283 unchanged",
+    "collision_register": "71 unchanged",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Adapter uses an injected boto3-compatible client; boto3 not declared as dependency yet (wiring belongs to the composition root).",
+    "MinIO integration test is opt-in via MINIO_TEST_* env and was not run here.",
+    "Quarantine implements magic-byte/structural checks (binary + JSON/CSV/text), zip entry/ratio/traversal guards and an injectable malware_scanner hook; the scanner engine, KMS rotation and dedup are out of scope, and promote relies on IfNoneMatch=* (MinIO/S3 support not exercised here). Idempotency cache is in-memory, bounded and per instance (durable idempotency belongs to the caller/persistence). GATE-04/06 are self-checks, not independent evidence.",
+    "No independent human review; explicit Owner waiver with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0025.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no pilot/production authorization"
+}
