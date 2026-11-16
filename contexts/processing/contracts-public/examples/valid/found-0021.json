@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "dedup_policy": {
+    "window_seconds": 86400,
+    "replay": "RETURN_ORIGINAL_NO_NEW_EFFECTS"
+  },
+  "dedup_record": {
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "organization_id": "00000000-0000-7000-8000-000000000003",
+    "project_id": "00000000-0000-7000-8000-000000000004",
+    "idempotency_key": "idem-key-0001",
+    "operation_fingerprint": "ffffffffffffffff0123456789abcdef",
+    "input_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "job_id": "00000000-0000-7000-8000-000000000010",
+    "task_attempt_id": "00000000-0000-7000-8000-000000000011",
+    "attempt_number": 1,
+    "first_seen_at": "2026-11-16T00:00:00+00:00",
+    "expires_at": "2026-11-17T00:00:00+00:00"
+  },
+  "output_publication": {
+    "job_id": "00000000-0000-7000-8000-000000000010",
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "official_output_artifact_id": "artifact-1",
+    "publication_version": 1
+  }
+}
