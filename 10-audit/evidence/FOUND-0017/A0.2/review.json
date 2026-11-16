@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0017",
+  "github_issue": 85,
+  "occurrence": "FOUND-0017@A0.2",
+  "task": "88107babc644",
+  "lineage": "vmpipe:88107babc644",
+  "timestamp_utc": "2026-11-16T02:21:52.727283+00:00",
+  "branch": "vmpipe/88107babc644",
+  "baseline_sha": "bbd8ca7748125a48dadeef4896b89c0d48a37698",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "surface": "Banco=CONTRACT; API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0005 per issue; no remote mutation",
+  "validation_status": "PASS_WITH_HONEST_SKIPS",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Frozen dataclass invariants and pytest jsonschema positive/negative tests",
+    "Ports without ORM; Processing-only writes; no Storage FK or write",
+    "Owner solo-review before integration; BLOCKER/HIGH prevents integration"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-01",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-02",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-03",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-04",
+      "result": "PASS"
+    },
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+    },
+    {
+      "criterion_id": "AC-FOUND-0017-GATE-06",
+      "result": "PASS_SELF_CHECK"
+    }
+  ],
+  "integration_database": "SKIPPED: no disposable PostgreSQL; no migration created (Banco=CONTRACT)",
+  "count_changes": {
+    "registry": "129 -> 130: processing outbox contract projection (05-contracts)",
+    "file_plan_rows": "2074 -> 2085: +4 delivery (unit_of_work.py, tests, valid/invalid examples) +7 admin paths",
+    "delivery": "965 -> 969",
+    "administrative": "826 -> 833",
+    "evidence": "283 unchanged (review.json was already planned)",
+    "acceptance_gates": "6 unchanged; waiver is not PASS",
+    "validator_expected_counts": "occurrence_dependencies.py and phase-f-validation.json reconciled to those counts"
+  },
+  "evidence_cutoff": "Final artifact hashes before writing this bundle; own hash excluded. Publication SHA assigned by vmpipe.",
+  "limitations": [
+    "Ports and contract only; no ORM adapter, table or migration. Dispatcher is domain logic over OutboxStore/OutboxPublisher ports.",
+    "No independent human review; explicit Owner waiver applied with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0017.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no pilot/production authorization",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "timestamp": "2026-11-16T02:21:40.388594+00:00",
+      "exit_code": 0,
+      "output": "....................................................... [ 18%]\n............................................. [ 34%]\n....................................................... [ 53%]\n.s...................................................................... [ 78%]\n................................................s..............                                              [100%]\n288 passed, 2 skipped, 241 subtests passed in 32.99s\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'",
+      "timestamp": "2026-11-16T02:21:44.603466+00:00",
+      "exit_code": 0,
+      "output": "........................................................................................\n----------------------------------------------------------------------\nRan 88 tests in 4.081s\n\nOK\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "timestamp": "2026-11-16T02:21:44.903201+00:00",
+      "exit_code": 0,
+      "output": "SUMMARY tracked_sources=34 python_files=34 typescript_files=0 import_linter_packages=10 import_linter_executed=true violations=0\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py contexts/processing",
+      "timestamp": "2026-11-16T02:21:44.923637+00:00",
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py contexts/processing",
+      "timestamp": "2026-11-16T02:21:44.941090+00:00",
+      "exit_code": 0,
+      "output": "8 files already formatted\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "timestamp": "2026-11-16T02:21:45.069043+00:00",
+      "exit_code": 0,
+      "output": "Success: no issues found in 3 source files\n"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "timestamp": "2026-11-16T02:21:45.749761+00:00",
+      "exit_code": 0,
+      "output": "Success: no issues found in 2 source files\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\n$ tsc --project tsconfig.base.json --noEmit\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
+      "timestamp": "2026-11-16T02:21:46.837912+00:00",
+      "exit_code": 0,
+      "output": "s: True\nPASS [CHECK] nonempty:python-type-targets: True\nPASS [CHECK] nonempty:typescript-lint-target: True\nPASS [CHECK] nonempty:typescript-format-target: True\nPASS [CHECK] nonempty:typescript-tsconfig-target: True\nPASS [CHECK] commands:python-flags: True\nPASS [CHECK] commands:no-sync-checks: True\nPASS [CHECK] commands:missing-venv-preflight: True\nPASS [CHECK] commands:setup-groups: uv sync --locked --group dev --group audit --python 3.12.10 --no-python-downloads --no-managed-python\nPASS [CHECK] commands:no-python-install: True\nPASS [CHECK] commands:corepack-frozen: corepack pnpm@11.15.0 install --frozen-lockfile\nPASS [CHECK] commands:checks-without-bootstrap-override: True\nPASS [CHECK] commands:setup-only-installs: True\nPASS [CHECK] lock:uv-structure: 22\nPASS [CHECK] lock:uv-python: ==3.12.*\nPASS [CHECK] lock:uv-metadata-dev: {'import-linter': '2.13', 'mypy': '2.3.0', 'ruff': '0.15.22'}\nPASS [CHECK] lock:uv-manifest-dev: {'import-linter': '2.13', 'mypy': '2.3.0', 'ruff': '0.15.22'}\nPASS [CHECK] lock:uv-metadata-audit: {'jsonschema': '4.26.0', 'pyyaml': '6.0.3'}\nPASS [CHECK] lock:uv-manifest-audit: {'jsonschema': '4.26.0', 'pyyaml': '6.0.3'}\nPASS [CHECK] lock:uv-official-offline: Resolved 22 packages in 0.57ms\nPASS [CHECK] lock:pnpm-official-offline: ✓ Lockfile passes supply-chain policies (verified 3m ago)\nPASS [CHECK] python:sys-executable: /opt/toolchains/python-3.12.10/bin/python3.12\nPASS [CHECK] python:prefix: /srv/vmpipe/projects/raphaelperrut__geo_simulation/tasks/88107babc644/repo/.venv\nPASS [CHECK] python:base-prefix: /opt/toolchains/python-3.12.10\nPASS [CHECK] python:known-uv-managed-paths: bounded known-path detection; no absolute provenance attestation\nPASS [CHECK] venv:active-prefix: /srv/vmpipe/projects/raphaelperrut__geo_simulation/tasks/88107babc644/repo/.venv\nPASS [CHECK] venv:base-distinct: /opt/toolchains/python-3.12.10\nPASS [CHECK] venv:pyvenv-cfg: /srv/vmpipe/projects/raphaelperrut__geo_simulation/tasks/88107babc644/repo/.venv/pyvenv.cfg\nPASS [CHECK] venv:known-uv-managed-origin: bounded known-path detection; pyvenv home/executable outside known uv roots\nPASS [CHECK] venv:audit-dependencies: jsonschema+PyYAML available\nPASS [CHECK] make:targets: doctor,format,format-check,help,lint,modularity,setup,test,typecheck\nPASS [CHECK] make:setup-bootstrap: ['corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup']\nPASS [CHECK] make:checks-without-bootstrap-override: 1\nPASS [INFO] make:host: available\nSUMMARY: 82/82 checks passed\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py --check",
+      "timestamp": "2026-11-16T02:21:46.974074+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"counts\": {\n    \"entries\": 130,\n    \"projections\": 130,\n    \"sources\": 130,\n    \"synchronized\": 130,\n    \"updated\": 0\n  },\n  \"errors\": [],\n  \"status\": \"PASS\"\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_a.py",
+      "timestamp": "2026-11-16T02:21:47.811568+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"PASS\",\n  \"checks\": {\n    \"schemas\": 24,\n    \"valid_examples\": 24,\n    \"invalid_examples\": 24,\n    \"adrs\": 83,\n    \"found_issues\": 56,\n    \"broken_or_other_errors\": 0\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_b.py",
+      "timestamp": "2026-11-16T02:21:48.305219+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"date\": \"2026-09-04\",\n  \"review\": \"PHASE_B_REQUIREMENTS_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"dependency_model\": {\n    \"normative_relations\": 81,\n    \"issue_closure_relations\": 80,\n    \"occurrence_evidence_relations\": 1,\n    \"native_projectable_normative\": 80,\n    \"derived_relations\": 304,\n    \"native_projectable_derived\": 294,\n    \"total_pairs\": 385,\n    \"total_bindings\": 409,\n    \"issue_closure_bindings\": 403,\n    \"occurrence_evidence_bindings\": 6,\n    \"producer_later_incompatible_bindings\": 0,\n    \"issue_cycles\": 0,\n    \"all_pair_cycles\": 0,\n    \"occurrence_cycles\": 0,\n    \"sprint_cycles\": 0,\n    \"combined_cyclic_components\": 0,\n    \"source_projection_drift\": 0\n  },\n  \"checks\": {\n    \"issues\": 230,\n    \"sprints\": 35,\n    \"adrs\": 83,\n    \"phase_b_adr_baseline\": 40,\n    \"functional_requirements\": 222,\n    \"nonfunctional_requirements\": 4,\n    \"issue_acceptance_gates\": 1206,\n    \"sprint_acceptance_gates\": 179,\n    \"acceptance_matrix_rows\": 1611,\n    \"issue_dependency_rows\": 230,\n    \"explicit_issue_dependency_edges\": 81,\n    \"sprint_dependency_cycles\": 0,\n    \"issue_dependency_cycles\": 0,\n    \"normative_truncations\": 0,\n    \"historical_source_truncations\": 23,\n    \"workflow_states_canonical\": true,\n    \"source_hash_preserved\": true,\n    \"findings_resolved\": 19,\n    \"errors\": 0\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_c.py",
+      "timestamp": "2026-11-16T02:21:48.895682+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"phase\": \"C\",\n  \"review\": \"REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"issue_rows\": 230,\n  \"sprint_rows\": 35,\n  \"adr_rows\": 44,\n  \"contract_rows\": 31,\n  \"canonical_contexts\": 10,\n  \"platform_is_bounded_context\": false,\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_d.py",
+      "timestamp": "2026-11-16T02:21:51.124112+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"phase\": \"D\",\n  \"review\": \"ADR_DEFINITIVE_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"adr_records\": 83,\n  \"accepted\": 82,\n  \"superseded\": 1,\n  \"new_adrs_from_baseline_41\": 42,\n  \"post_phase_d_cto_adrs\": 4,\n  \"gap_findings\": 35,\n  \"revalidation_findings\": 9,\n  \"template_conformance\": 83,\n  \"dependency_cycles\": 0,\n  \"markdown_link_errors\": 0,\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\"\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_e.py",
+      "timestamp": "2026-11-16T02:21:51.882235+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"phase\": \"E\",\n  \"review\": \"SPECIFICATIONS_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"specifications\": 6,\n  \"schema_count\": 24,\n  \"valid_fixtures\": 24,\n  \"invalid_fixtures\": 24,\n  \"yaml_examples\": 1,\n  \"hash_golden_vectors\": 1,\n  \"ai_backend_methods\": [\n    \"supports\",\n    \"estimate\",\n    \"execute\",\n    \"validate\",\n    \"publish\"\n  ],\n  \"ai_backend_wire_messages\": 10,\n  \"artifact_profiles\": [\n    \"AUDIT\",\n    \"COG\",\n    \"GEOTIFF\",\n    \"MASK\",\n    \"PREVIEW\",\n    \"REPORT\",\n    \"THUMBNAIL\",\n    \"VECTOR\"\n  ],\n  \"artifact_profile_valid_fixtures\": 8,\n  \"artifact_profile_invalid_fixtures\": 8,\n  \"semantic_negative_mutations\": 16,\n  \"matrix_rows\": 6,\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\"\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_f.py",
+      "timestamp": "2026-11-16T02:21:52.063744+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"phase\": \"F\",\n  \"review\": \"SPRINT_BY_SPRINT_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"sprints\": 35,\n  \"unique_issues\": 230,\n  \"issue_occurrences\": 245,\n  \"multi_sprint_issues\": 13,\n  \"file_plans\": 230,\n  \"physical_file_plans\": 231,\n  \"canonical_file_plans\": 230,\n  \"supplemental_plans\": 1,\n  \"dependency_model\": {\n    \"normative_relations\": 81,\n    \"issue_closure_relations\": 80,\n    \"occurrence_evidence_relations\": 1,\n    \"native_projectable_normative\": 80,\n    \"derived_relations\": 304,\n    \"native_projectable_derived\": 294,\n    \"total_pairs\": 385,\n    \"total_bindings\": 409,\n    \"issue_closure_bindings\": 403,\n    \"occurrence_evidence_bindings\": 6,\n    \"producer_later_incompatible_bindings\": 0,\n    \"issue_cycles\": 0,\n    \"all_pair_cycles\": 0,\n    \"occurrence_cycles\": 0,\n    \"sprint_cycles\": 0,\n    \"combined_cyclic_components\": 0,\n    \"source_projection_drift\": 0\n  },\n  \"test_plans\": 230,\n  \"file_plan_rows\": 2085,\n  \"delivery_items\": 969,\n  \"empty_delivery_occurrences\": 0,\n  \"criteria_total\": 1611,\n  \"issue_criteria\": 1432,\n  \"sprint_criteria\": 179,\n  \"functional_requirements\": 222,\n  \"nonfunctional_requirements\": 4,\n  \"issue_gates\": 1206,\n  \"dependency_edges\": 385,\n  \"derived_dependency_edges\": 304,\n  \"surface_rows\": 230,\n  \"file_collision_paths\": 69,\n  \"resolved_file_collisions\": 69,\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\",\n    \"validate_phase_e.py\": \"PASS\"\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_g.py",
+      "timestamp": "2026-11-16T02:21:52.277777+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"phase\": \"G\",\n  \"review\": \"CTO_REVIEW_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"current_adr_records\": 83,\n  \"phase_g_adrs\": 4,\n  \"findings\": 18,\n  \"controls\": 17,\n  \"work_packages\": 22,\n  \"evidence_not_executed\": 22,\n  \"critical_dependencies\": 16,\n  \"risks\": 18,\n  \"investment_gates\": 17,\n  \"decision\": \"GO_WITH_CONDITIONS\",\n  \"a0_start\": \"GO_WITH_OWNER_AUTHORIZATION\",\n  \"a0_exit\": \"NOT_EXECUTED\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\",\n    \"validate_phase_e.py\": \"PASS\",\n    \"validate_phase_f.py\": \"PASS\"\n  },\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --check",
+      "timestamp": "2026-11-16T02:21:52.674774+00:00",
+      "exit_code": 0,
+      "output": "{\n  \"review\": \"FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4\",\n  \"status\": \"PASS\",\n  \"phase_status\": {\n    \"A\": \"PASS\",\n    \"B\": \"PASS\",\n    \"C\": \"PASS\",\n    \"D\": \"PASS\",\n    \"E\": \"PASS\",\n    \"F\": \"PASS\",\n    \"G\": \"PASS\"\n  },\n  \"repository_files\": 1604,\n  \"json_files_checked\": 261,\n  \"csv_files_checked\": 43,\n  \"markdown_links_checked\": 2449,\n  \"planned_file_rows\": 2085,\n  \"duplicate_delivery_paths\": 69,\n  \"collision_register_rows\": 69,\n  \"pseudo_context_paths\": 0,\n  \"final_findings\": 16,\n  \"foundation_implementation\": \"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\n  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"errors\": []\n}\n"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'",
+      "timestamp": "2026-11-16T02:21:52.726801+00:00",
+      "exit_code": 0,
+      "output": "......s....\n----------------------------------------------------------------------\nRan 11 tests in 0.003s\n\nOK (skipped=1)\n"
+    }
+  ],
+  "files": [
+    {
+      "path": "05-contracts/found_0017_criar_abstracao_de_unit_of_work_persistence.json",
+      "sha256": "b77edf1fad8811c02f804ba5320e1817e648fedbd0bba5ea0c45c0e8fbaf4e9d"
+    },
+    {
+      "path": "08-delivery/file-plans/FOUND-0017.md",
+      "sha256": "521dce9c3b6f141b10a59eae31ca46ba914b53b6f021521272fe10764cdaf9c6"
+    },
+    {
+      "path": "08-delivery/issues/FOUND-0017.md",
+      "sha256": "cdd6e89b7f1080f786e166eafddb0140cacab43a6e911ded419d75098c37a5aa"
+    },
+    {
+      "path": "08-delivery/test-plans/FOUND-0017.md",
+      "sha256": "8ca65bf8570b52c059b662110ef0da8818d09fadf6b8b9a533ea119957fa486d"
+    },
+    {
+      "path": "contexts/processing/contracts-public/found_0017_criar_abstracao_de_unit_of_work_persistence.json",
+      "sha256": "b77edf1fad8811c02f804ba5320e1817e648fedbd0bba5ea0c45c0e8fbaf4e9d"
+    },
+    {
+      "path": "contexts/processing/contracts-public/examples/valid/found-0017.json",
+      "sha256": "00e77aaf232b67be1572de58b11e19611d318246a0b1968535c40eac992cd8ab"
+    },
+    {
+      "path": "contexts/processing/contracts-public/examples/invalid/found-0017.json",
+      "sha256": "e31f4b2b70fa5bf81b0c0aea90f9164b8cc2b428fe68eb754528038ca1c0192f"
+    },
+    {
+      "path": "contexts/processing/domain/unit_of_work.py",
+      "sha256": "baab422f1e79ca15221f70b12ba8f6c79ab39cf59437fb78885dd3c416e222f4"
+    },
+    {
+      "path": "contexts/processing/tests/test_unit_of_work.py",
+      "sha256": "1155e0e9988de48b41d55255216f37f150486543153b6c44343470ae0da4cead"
+    },
+    {
+      "path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "sha256": "047f721e51ef5533e2df3d6b112987d551f3650e58863fe3d8b84a3ce7fc5681"
+    },
+    {
+      "path": "10-audit/occurrence_dependencies.py",
+      "sha256": "e98ac09c11cf681cbc7734e6c769ac7ef31b92706022281ca6b54897d40faf5e"
+    },
+    {
+      "path": "platform/contracts-kernel/contracts-manifest.json",
+      "sha256": "dd07cbbd992fde164587426ab03f19d6b91ad01d848e836be4ca76609fe74d45"
+    }
+  ]
+}

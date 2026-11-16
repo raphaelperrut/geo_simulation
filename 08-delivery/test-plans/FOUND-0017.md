@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0017
 
 - **Issue:** Criar abstração de Unit of Work
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe 88107babc644; `pytest -m integration_database` SKIPPED (sem PostgreSQL descartável); GATE-05 `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
