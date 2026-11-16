@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "workflow_run": {
+    "workflow_run_id": "00000000-0000-7000-8000-000000000001",
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "organization_id": "00000000-0000-7000-8000-000000000003",
+    "project_id": "00000000-0000-7000-8000-000000000004",
+    "state": "PENDING",
+    "idempotency_key": "idem-1",
+    "correlation_id": "corr-1",
+    "created_by": "00000000-0000-7000-8000-000000000005",
+    "created_at": "2026-11-16T00:00:00+00:00",
+    "updated_at": "2026-11-16T00:00:00+00:00",
+    "version": 1
+  },
+  "operations": [
+    {
+      "operation_id": "00000000-0000-7000-8000-000000000006",
+      "workflow_run_id": "00000000-0000-7000-8000-000000000001",
+      "tenant_id": "00000000-0000-7000-8000-000000000002",
+      "organization_id": "00000000-0000-7000-8000-000000000003",
+      "project_id": "00000000-0000-7000-8000-000000000004",
+      "operation_type": "image_edit",
+      "sequence": 0,
+      "state": "PLANNED",
+      "input_artifact_ids": [
+        "art-1"
+      ],
+      "expected_output_types": [
+        "OVERLAY_COG"
+      ],
+      "created_at": "2026-11-16T00:00:00+00:00",
+      "updated_at": "2026-11-16T00:00:00+00:00",
+      "version": 1
+    }
+  ]
+}
