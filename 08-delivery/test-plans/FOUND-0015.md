@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0015
 
 - **Issue:** Definir schema base multi-tenant
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_ENVIRONMENT_LIMITATIONS`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -37,3 +37,28 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Execução — tarefa vmpipe 061600b5e840
+
+Fonte: issue #83 e decisões do Owner de 2026-11-16; projeto é ID opaco.
+Resultados reais, comandos, timestamps e exit codes: `../../10-audit/evidence/FOUND-0015/A0.2/review.json`.
+
+- Testes locais: `.venv/bin/python -m pytest -q contexts/identity/tests/test_tenancy.py`.
+- Banco real: `.venv/bin/python -m pytest -m integration_database -q`;
+  requer psql e IDENTITY_TEST_DATABASE_URL apontando para PostgreSQL descartável
+  vazio; sem esses recursos, SKIPPED/NOT_EXECUTED, nunca integração PASS.
+- Checks: make lint, make typecheck, make test, make doctor; suíte CI fornecida.
+- Novos arquivos Python: ruff check/format e mypy do domínio explicitamente,
+  pois seletores do Makefile não cobrem todo Python do contexto.
+- GATE-01: revisão do diff contra fontes e decisão do Owner.
+- GATE-02: registros imutáveis, intervalos de membership e FKs tenant-scoped;
+  teste PostgreSQL pendente quando ambiente indisponível.
+- GATE-03: architecture checker e suíte architecture.
+- GATE-04: NOT_PASS_ENVIRONMENT se doctor falhar só em lock:pnpm-official-offline;
+  não converter skip de banco em PASS.
+- GATE-05: WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION, expiração A0_1_EXIT,
+  nunca PASS; writer não é reviewer independente.
+- GATE-06: handoff na issue, hashes e lineage no review.json.
+
+As linhas de evidência planejada acima são históricas; o bundle desta ocorrência
+é review.json, sem alegar a existência dos arquivos por gate não gerados.
