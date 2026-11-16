@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0018",
+  "github_issue": 86,
+  "occurrence": "FOUND-0018@A0.2",
+  "task": "8c81c47e07d3",
+  "lineage": "vmpipe:8c81c47e07d3",
+  "timestamp_utc": "2026-11-16T03:15:20.560821+00:00",
+  "branch": "vmpipe/8c81c47e07d3",
+  "baseline_sha": "c28d714a34e0a5850af30918bae21615dc28acbc",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "surface": "Banco=CONTRACT; API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0017 DONE; no remote mutation",
+  "validation_status": "PASS_WITH_HONEST_SKIPS",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Frozen dataclass invariants, retry/dedup/status tests and pytest jsonschema positive/negative tests",
+    "OutboxMessage reused from FOUND-0017; no redundant enqueue/dispatch; no Storage FK or write",
+    "Owner solo-review before integration; BLOCKER/HIGH prevents integration"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-01",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-02",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-03",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-04",
+      "result": "PASS"
+    },
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+    },
+    {
+      "criterion_id": "AC-FOUND-0018-GATE-06",
+      "result": "PASS_SELF_CHECK"
+    }
+  ],
+  "integration_database": "SKIPPED: no disposable PostgreSQL; no migration created (Banco=CONTRACT)",
+  "count_changes": {
+    "registry": "130 -> 131: processing outbox record contract projection (05-contracts)",
+    "file_plan_rows": "2085 -> 2096: +2 shared-path modify rows (PLANNED_NOT_CREATED: single materializer rule, owned by FOUND-0017 rows) +2 example rows +7 admin rows",
+    "delivery": "969 -> 973",
+    "administrative": "833 -> 840",
+    "evidence": "283 unchanged (review.json already planned)",
+    "collision_register": "69 -> 71: unit_of_work.py and test_unit_of_work.py serialized FOUND-0017 -> FOUND-0018",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Contract and domain value objects only; no table, ORM, migration or dispatcher runtime changes (OutboxDispatcher unchanged).",
+    "No independent human review; explicit Owner waiver with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0018.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no pilot/production authorization"
+}

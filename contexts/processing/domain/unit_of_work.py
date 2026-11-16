@@ -1,15 +1,16 @@
 """FOUND-0017: transactional boundary ports for Processing, free of any ORM or driver."""
 
 from collections.abc import Sequence
-from dataclasses import dataclass
-from datetime import UTC, datetime
+from dataclasses import dataclass, replace
+from datetime import UTC, datetime, timedelta
 from types import TracebackType
 from typing import Literal, Protocol, Self
 from uuid import UUID
 
 AggregateType = Literal["WorkflowRun", "Operation", "Job", "TaskAttempt"]
 AGGREGATE_TYPES = frozenset({"WorkflowRun", "Operation", "Job", "TaskAttempt"})
-OutboxStatus = Literal["PENDING", "PUBLISHED"]
+OutboxStatus = Literal["PENDING", "PUBLISHED", "FAILED"]
+OUTBOX_STATUSES = frozenset({"PENDING", "PUBLISHED", "FAILED"})
 
 
 def _require_aware(value: datetime, name: str) -> None:
@@ -115,3 +116,96 @@ class OutboxDispatcher:
             self._store.mark_published(message.message_id, datetime.now(UTC))
             published += 1
         return published
+
+
+@dataclass(frozen=True)
+class RetryPolicy:
+    """FOUND-0018: exponential backoff, delay = min(base * exponent ** attempts, max)."""
+
+    max_attempts: int = 5
+    base_seconds: int = 1
+    exponent: int = 2
+    max_seconds: int = 300
+
+    def __post_init__(self) -> None:
+        if self.max_attempts < 1:
+            raise ValueError("max_attempts must be positive")
+        if self.base_seconds < 1 or self.exponent < 1:
+            raise ValueError("base_seconds and exponent must be positive")
+        if self.max_seconds < self.base_seconds:
+            raise ValueError("max_seconds must be >= base_seconds")
+
+    def delay_seconds(self, attempt_count: int) -> int:
+        if attempt_count < 0:
+            raise ValueError("attempt_count must not be negative")
+        return min(self.base_seconds * int(self.exponent**attempt_count), self.max_seconds)
+
+
+@dataclass(frozen=True)
+class OutboxRecord:
+    """FOUND-0018: persisted outbox row; the message is immutable, delivery state is replaced."""
+
+    message: OutboxMessage
+    status: OutboxStatus
+    attempt_count: int
+    max_attempts: int
+    next_attempt_at: datetime
+    correlation_id: str
+    trace_id: str
+    last_error: str | None = None
+    published_at: datetime | None = None
+
+    def __post_init__(self) -> None:
+        if self.status not in OUTBOX_STATUSES:
+            raise ValueError("status must be PENDING, PUBLISHED or FAILED")
+        if self.max_attempts < 1 or not 0 <= self.attempt_count <= self.max_attempts:
+            raise ValueError("attempt_count must be within 0..max_attempts")
+        for name in ("correlation_id", "trace_id"):
+            if not getattr(self, name).strip():
+                raise ValueError(f"{name} must not be blank")
+        _require_aware(self.next_attempt_at, "next_attempt_at")
+        if self.status == "PUBLISHED":
+            if self.published_at is None:
+                raise ValueError("PUBLISHED requires published_at")
+            _require_aware(self.published_at, "published_at")
+        elif self.published_at is not None:
+            raise ValueError("published_at only allowed when PUBLISHED")
+        if self.status == "FAILED" and (
+            self.attempt_count < self.max_attempts or not (self.last_error or "").strip()
+        ):
+            raise ValueError("FAILED requires exhausted attempts and last_error")
+
+    @property
+    def dedup_scope(self) -> tuple[UUID, str, UUID, str]:
+        m = self.message
+        return (m.tenant_id, m.aggregate_type, m.aggregate_id, m.idempotency_key)
+
+    def failed_attempt(self, error: str, now: datetime, policy: RetryPolicy) -> "OutboxRecord":
+        """Register a publish failure: retry with backoff, or FAILED when exhausted."""
+        if self.status != "PENDING":
+            raise ValueError("only PENDING records can fail an attempt")
+        attempts = self.attempt_count + 1
+        status: OutboxStatus = "FAILED" if attempts >= self.max_attempts else "PENDING"
+        return replace(
+            self,
+            status=status,
+            attempt_count=attempts,
+            last_error=error or "unknown error",
+            next_attempt_at=now + timedelta(seconds=policy.delay_seconds(attempts)),
+        )
+
+    def published(self, now: datetime) -> "OutboxRecord":
+        if self.status == "PUBLISHED":
+            return self  # idempotent: redelivery keeps the first published_at
+        if self.status != "PENDING":
+            raise ValueError("only PENDING records can be published")
+        return replace(self, status="PUBLISHED", published_at=now)
+
+
+def assert_unique_dedup_scope(records: Sequence[OutboxRecord]) -> None:
+    """idempotency_key is unique per (tenant, aggregate_type, aggregate_id)."""
+    seen: set[tuple[UUID, str, UUID, str]] = set()
+    for record in records:
+        if record.dedup_scope in seen:
+            raise ValueError("duplicate idempotency_key within tenant/aggregate scope")
+        seen.add(record.dedup_scope)

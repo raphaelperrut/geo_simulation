@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "message_id": "00000000-0000-0000-0000-000000000001",
+  "tenant_id": "00000000-0000-0000-0000-000000000002",
+  "aggregate_type": "Job",
+  "aggregate_id": "00000000-0000-0000-0000-000000000003",
+  "event_type": "processing.job.queued",
+  "payload": "{}",
+  "occurred_at": "2026-11-16T00:00:00+00:00",
+  "idempotency_key": "job-3-queued-1",
+  "status": "PUBLISHED",
+  "attempt_count": 1,
+  "max_attempts": 5,
+  "next_attempt_at": "2026-11-16T00:00:02+00:00",
+  "last_error": "broker down",
+  "published_at": null,
+  "correlation_id": "corr-1",
+  "retry_policy": {
+    "base_seconds": 1,
+    "exponent": 2,
+    "max_seconds": 300
+  }
+}
