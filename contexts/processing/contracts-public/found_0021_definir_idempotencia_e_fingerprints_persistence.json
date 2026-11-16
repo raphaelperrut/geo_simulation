@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0021-idempotency-fingerprints.schema.json",
+  "title": "Processing idempotency, fingerprints and official output CAS record v1",
+  "description": "Contract/policy for idempotency semantics over fields already declared by FOUND-0020 (not redeclared; workflow-execution.schema.json not redefined). The dedup identity is scope (tenant, organization, project) + normalized idempotency_key (canonical NFC, trimmed, no whitespace, minLength 8): the same key in another scope never collides (ADR-018). operation_fingerprint is canonical lowercase (minLength 16); input_hash is sha256 hex. The dedup window is the retention TTL of processed keys; a replay inside the window returns the original job and never duplicates external effects nor alters a published Artifact. The official output is promoted by compare-and-set inside the UnitOfWork guarded by a monotonic publication_version; official_output_artifact_id is unique and immutable once published. attempt_number is an integer >= 1 incremented per attempt, with provenance (task attempt). Contract only: no table, ORM or runtime is declared; state machine/cancellation: FOUND-0022.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dedup_policy",
+    "dedup_record",
+    "output_publication"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "dedup_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "window_seconds",
+        "replay"
+      ],
+      "properties": {
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replay": {
+          "const": "RETURN_ORIGINAL_NO_NEW_EFFECTS"
+        }
+      }
+    },
+    "dedup_record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "organization_id",
+        "project_id",
+        "idempotency_key",
+        "operation_fingerprint",
+        "input_hash",
+        "job_id",
+        "task_attempt_id",
+        "attempt_number",
+        "first_seen_at",
+        "expires_at"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "organization_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 255,
+          "pattern": "^\\S+$"
+        },
+        "operation_fingerprint": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 255,
+          "pattern": "^[^\\sA-Z]+$"
+        },
+        "input_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "job_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "task_attempt_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "attempt_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "first_seen_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "output_publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "job_id",
+        "tenant_id",
+        "official_output_artifact_id",
+        "publication_version"
+      ],
+      "properties": {
+        "job_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "official_output_artifact_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "publication_version": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
