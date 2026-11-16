@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0026-event-envelope-persistence.schema.json",
+  "title": "Processing event envelope and correlation persistence v1",
+  "description": "Persistence contract that materializes the shared Event Envelope (EVENTS.md v1.0.0) in Processing. The envelope is reused by $ref from event-envelope.schema.json and no envelope field is redefined: this contract only adds constraints (semver event_version, scope required for IntegrationEvent, AuditEvent retention) and the binding to the WorkflowRun scope and to the existing outbox (FOUND-0018) correlation_id/trace_id. causation_id is the event_id of the immediate predecessor (null only for chain roots); correlation_id is the chain id propagated unchanged. event_version is the semver of the event_type; payload_schema_version is independent. published_at is set by the outbox publisher, never by the domain. AuditEvent is immutable and redacted (no secrets). Contract only: no table, ORM, outbox, dispatcher or retry is created here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "envelope",
+    "workflow_scope"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "envelope": {
+      "$ref": "https://schemas.geosaas.local/v1/event-envelope.schema.json",
+      "properties": {
+        "event_version": {
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "payload_schema_version": {
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        }
+      },
+      "required": [
+        "retention_class",
+        "payload_schema_version"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_category": {
+                "const": "IntegrationEvent"
+              }
+            },
+            "required": [
+              "event_category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "organization_id": {
+                "type": "string",
+                "minLength": 8
+              },
+              "project_id": {
+                "type": "string",
+                "minLength": 8
+              }
+            },
+            "required": [
+              "organization_id",
+              "project_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_category": {
+                "const": "AuditEvent"
+              }
+            },
+            "required": [
+              "event_category"
+            ]
+          },
+          "then": {
+            "properties": {
+              "retention_class": {
+                "const": "audit"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workflow_scope": {
+      "type": "object",
+      "description": "Scope of the owning WorkflowRun; the domain checks it equals the envelope scope and correlation_id.",
+      "additionalProperties": false,
+      "required": [
+        "workflow_run_id",
+        "tenant_id",
+        "organization_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "workflow_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    },
+    "outbox_mapping": {
+      "type": "object",
+      "description": "Mapping onto the existing FOUND-0018 OutboxRecord; correlation_id equals the envelope correlation_id.",
+      "additionalProperties": false,
+      "required": [
+        "message_id",
+        "correlation_id",
+        "trace_id"
+      ],
+      "properties": {
+        "message_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "trace_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
