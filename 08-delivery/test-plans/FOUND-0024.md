@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0024
 
 - **Issue:** Definir política de retenção e garbage collection
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe f48675df61de; `pytest -m integration_database` não aplicável (Banco=CONTRACT, sem migration); GATE-05 `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 

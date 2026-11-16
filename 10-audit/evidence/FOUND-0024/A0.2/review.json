@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0024",
+  "github_issue": 92,
+  "occurrence": "FOUND-0024@A0.2",
+  "task": "f48675df61de",
+  "lineage": "vmpipe:f48675df61de",
+  "timestamp_utc": "2026-11-16T12:00:00+00:00",
+  "branch": "vmpipe/f48675df61de",
+  "baseline_sha": "1d505b0c828bc40c553472f2c085af490aca83a2",
+  "writer": "Claude/vmpipe",
+  "owner": "Storage",
+  "implementation_status": "DONE",
+  "surface": "Banco=CONTRACT; API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0023 DONE; no remote mutation",
+  "validation_status": "PASS_WITH_HONEST_SKIPS",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "RetentionPolicy/GcCandidate/Tombstone are frozen dataclasses (tenant + provenance); contract extends found_0023 by $ref and reuses artifact.schema.json retention_class/lifecycle without redefining",
+    "Schema if/then: legal_hold prevails over TTL/GC; GC candidate needs zero artifact/lineage/backup references + safety window; audit/legal_hold exempt; DELETED tombstone keeps hash, reason, timestamps, audit reference",
+    "TTL and windows are configuration parameters, no product value fixed; pytest + jsonschema Draft202012Validator + FormatChecker with valid/invalid fixtures",
+    "Owner solo-review before integration; BLOCKER/HIGH prevents integration; no Processing/Raster write"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-01",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-02",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-03",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-04",
+      "result": "PASS"
+    },
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+    },
+    {
+      "criterion_id": "AC-FOUND-0024-GATE-06",
+      "result": "PASS_SELF_CHECK"
+    }
+  ],
+  "integration_database": "NOT_APPLICABLE: Banco=CONTRACT; no migration created",
+  "count_changes": {
+    "registry": "136 -> 137: storage retention/GC contract projection (05-contracts)",
+    "file_plan_rows": "2149 -> 2160: +4 delivery rows (domain, test, 2 examples) +7 admin rows",
+    "delivery": "991 -> 995",
+    "administrative": "882 from 875 (+7)",
+    "evidence": "283 unchanged (review.json already planned)",
+    "collision_register": "71 unchanged: new files, no shared paths",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Contract and domain semantics only; no table, ORM, repository or GC runtime.",
+    "TTL/safety-window values are per-tenant configuration, not approved product values.",
+    "mypy --strict on the new test needs jsonschema stubs; not in CI scope.",
+    "No independent human review; explicit Owner waiver with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0024.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no pilot/production authorization"
+}

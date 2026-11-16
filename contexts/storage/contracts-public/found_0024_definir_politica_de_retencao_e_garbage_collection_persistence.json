@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0024-retention-gc.schema.json",
+  "title": "Storage retention policy and garbage collection persistence v1",
+  "description": "Persistence contract for RetentionPolicy, GcCandidate and Tombstone (ADR-021). EXTENDS FOUND-0023 by $ref: tenancy/UUIDv7 patterns come from found-0023 and retention_class/lifecycle vocabularies from the shared Artifact Contract v2.1 (artifact.schema.json); none is redefined. The policy is versioned and keyed by (retention_class, publication_state, tenant_id, legal_hold). Encoded rules: legal_hold prevails over TTL and GC (no ttl, gc_exempt); audit/legal_hold classes are GC-exempt; a GcCandidate needs proof of zero artifact references, zero lineage dependents and zero backup references plus a safety window; lineage and backups are never collected; DELETED keeps a Tombstone with hash, reason, timestamps and audit reference (ARTIFACTS.md section 9); retention is never an immediate hard delete. TTL and windows are configuration parameters per class/tenant, not constants. Contract only: no ORM, table or runtime is declared.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tenancy",
+    "policies",
+    "gc_candidates",
+    "tombstones",
+    "created_at",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tenancy": {
+      "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy"
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "policy_id",
+          "policy_version",
+          "retention_class",
+          "publication_state",
+          "tenant_id",
+          "legal_hold",
+          "gc_exempt",
+          "ttl_seconds",
+          "safety_window_seconds",
+          "effective_from",
+          "provenance"
+        ],
+        "properties": {
+          "policy_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "policy_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "retention_class": {
+            "$ref": "https://schemas.geosaas.local/v2.1/artifact.schema.json#/properties/retention_class"
+          },
+          "publication_state": {
+            "$ref": "https://schemas.geosaas.local/v2.1/artifact.schema.json#/properties/lifecycle"
+          },
+          "tenant_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "legal_hold": {
+            "type": "boolean"
+          },
+          "gc_exempt": {
+            "type": "boolean"
+          },
+          "ttl_seconds": {
+            "description": "Configuration parameter per class/tenant; no product value is fixed by this contract.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "safety_window_seconds": {
+            "description": "Configuration parameter per class/tenant.",
+            "type": "integer",
+            "minimum": 1
+          },
+          "effective_from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "source",
+              "recorded_at"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "legal_hold": {
+                  "const": true
+                }
+              },
+              "required": [
+                "legal_hold"
+              ]
+            },
+            "then": {
+              "properties": {
+                "gc_exempt": {
+                  "const": true
+                },
+                "ttl_seconds": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "retention_class": {
+                  "enum": [
+                    "audit",
+                    "legal_hold"
+                  ]
+                }
+              },
+              "required": [
+                "retention_class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "gc_exempt": {
+                  "const": true
+                },
+                "ttl_seconds": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "retention_class": {
+                  "const": "legal_hold"
+                }
+              },
+              "required": [
+                "retention_class"
+              ]
+            },
+            "then": {
+              "properties": {
+                "legal_hold": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "gc_exempt": {
+                  "const": false
+                }
+              },
+              "required": [
+                "gc_exempt"
+              ]
+            },
+            "then": {
+              "properties": {
+                "retention_class": {
+                  "enum": [
+                    "ephemeral",
+                    "project",
+                    "benchmark",
+                    "model_cache"
+                  ]
+                },
+                "legal_hold": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "gc_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "tenant_id",
+          "retention_class",
+          "lifecycle",
+          "legal_hold",
+          "reference_proof",
+          "safety_window_started_at",
+          "eligible_at",
+          "provenance"
+        ],
+        "properties": {
+          "artifact_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "tenant_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "retention_class": {
+            "enum": [
+              "ephemeral",
+              "project",
+              "benchmark",
+              "model_cache"
+            ]
+          },
+          "lifecycle": {
+            "const": "DELETION_PENDING"
+          },
+          "legal_hold": {
+            "const": false
+          },
+          "reference_proof": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "artifact_references",
+              "lineage_dependents",
+              "backup_references",
+              "checked_at"
+            ],
+            "properties": {
+              "artifact_references": {
+                "const": 0
+              },
+              "lineage_dependents": {
+                "const": 0
+              },
+              "backup_references": {
+                "const": 0
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          },
+          "safety_window_started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "eligible_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "source",
+              "recorded_at"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "tombstones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "artifact_id",
+          "tenant_id",
+          "sha256",
+          "metadata_hash",
+          "retention_class",
+          "lifecycle",
+          "reason",
+          "created_at",
+          "deleted_at",
+          "audit_reference",
+          "provenance"
+        ],
+        "properties": {
+          "artifact_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "tenant_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "metadata_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "retention_class": {
+            "$ref": "https://schemas.geosaas.local/v2.1/artifact.schema.json#/properties/retention_class"
+          },
+          "lifecycle": {
+            "const": "DELETED"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500,
+            "pattern": "\\S"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deleted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "audit_reference": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 160,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "source",
+              "recorded_at"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

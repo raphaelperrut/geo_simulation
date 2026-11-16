@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe f48675df61de; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (waiver expira em `A0_1_EXIT`); teste de banco não aplicável (Banco=CONTRACT)
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -67,17 +67,17 @@ FOUND-0023
 ## Especificação normativa — Fase E
 
 - Artifact Contract v2 define lifecycle, retention classes, tombstone, legal hold, lineage e validação por tipo.
-- A especificação documental está `APPROVED`; implementação e testes de garbage collection permanecem `NOT_STARTED`.
+- A especificação documental está `APPROVED`; contrato, domínio e testes de política de retenção/GC implementados em Storage (sem runtime de GC).
 - Evidência: `05-contracts/ARTIFACTS.md`, schema/fixtures e `10-audit/PHASE_E_SPECIFICATION_MATRIX.csv`.
 
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 ## Critérios específicos da revalidação
 
-- [ ] implementar classes ephemeral, project, audit, legal_hold, benchmark e model_cache;
-- [ ] garbage collection respeita lineage, legal hold e backups;
+- [x] implementar classes ephemeral, project, audit, legal_hold, benchmark e model_cache;
+- [x] garbage collection respeita lineage, legal hold e backups;
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -86,7 +86,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0024@A0.2` | `IMPLEMENTATION_OWNER` | Especificar classes, tombstones, referências e safety window. | YES | `NOT_STARTED` |
+| `FOUND-0024@A0.2` | `IMPLEMENTATION_OWNER` | Especificar classes, tombstones, referências e safety window. | YES | `DONE` |
 
 ### Dependências
 
@@ -98,7 +98,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0024.md`](../file-plans/FOUND-0024.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** `domain/retention.py` (RetentionPolicy versionada, GcCandidate, Tombstone; frozen, tenant + provenance) e contrato de persistência em Storage que estende FOUND-0023 por `$ref`, sem redefinir `retention_class`/`lifecycle` do `artifact.schema.json`; Processing e Raster não alterados; sem migration de runtime.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -115,7 +115,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0024.md`](../test-plans/FOUND-0024.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED_WITH_LIMITATIONS`; a revisão documental não converte plano em evidência.
 
 ### Artefatos
 
@@ -135,7 +135,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + Data/Migration Owner + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe f48675df61de; waiver do Owner para revisão independente.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
