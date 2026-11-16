@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe 0a0345830d34; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (waiver expira em `A0_1_EXIT`); gate A0.2 `PASS_WITH_LIMITATIONS`; Banco=TEST_ONLY (fakes in-memory)
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -63,7 +63,7 @@ FOUND-0015, FOUND-0016, FOUND-0027
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0028@A0.2` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes do A0.3. | YES | `NOT_STARTED` |
+| `FOUND-0028@A0.2` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes do A0.3. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0028.md`](../file-plans/FOUND-0028.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** review em [`10-audit/reviews/A0.2_TENANCY_EXECUTION_REVIEW.md`](../../10-audit/reviews/A0.2_TENANCY_EXECUTION_REVIEW.md) e bundle `10-audit/evidence/FOUND-0028/A0.2/review.json`. Caminho STALE `/tests/integration/database/...` reconciliado (issue de review, sem teste novo). Nenhuma escrita em Identity/Processing/Storage.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0028.md`](../test-plans/FOUND-0028.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED_WITH_LIMITATIONS`; a revisão documental não converte plano em evidência.
 
 ### Artefatos
 
@@ -121,7 +121,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 0a0345830d34; waiver do Owner para revisão independente.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

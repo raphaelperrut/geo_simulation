@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0028
 
 - **Issue:** Executar review independente de tenancy e execução
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe 0a0345830d34; GATE-05 `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -37,3 +37,16 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Resultado por critério (review `10-audit/reviews/A0.2_TENANCY_EXECUTION_REVIEW.md`; bundle único `10-audit/evidence/FOUND-0028/A0.2/review.json`)
+
+| Critério | Resultado |
+|---|---|
+| `AC-FOUND-0028-GATE-01` | PASS |
+| `AC-FOUND-0028-GATE-02` | PASS_WITH_LIMITATIONS (fakes in-memory, sem DB real) |
+| `AC-FOUND-0028-GATE-03` | PASS |
+| `AC-FOUND-0028-GATE-04` | PASS |
+| `AC-FOUND-0028-GATE-05` | WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION (não é PASS) |
+| `AC-FOUND-0028-GATE-06` | PASS |
+
+Evidência por gate consolidada no `review.json` (sem arquivos em `gates/`, como FOUND-0014/0027).

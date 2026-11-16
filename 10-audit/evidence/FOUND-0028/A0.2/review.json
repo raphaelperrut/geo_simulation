@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0028",
+  "github_issue": 96,
+  "occurrence": "FOUND-0028@A0.2",
+  "task": "0a0345830d34",
+  "lineage": "vmpipe:0a0345830d34",
+  "timestamp_utc": "2026-11-16T18:00:00+00:00",
+  "baseline_sha": "9529cfb",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "consumers": ["Identity", "Processing", "Storage"],
+  "implementation_status": "DONE",
+  "gate": "PASS_WITH_LIMITATIONS",
+  "surface": "Banco=TEST_ONLY; API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0015, FOUND-0016, FOUND-0027 CLOSED; no remote mutation",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "review": "10-audit/reviews/A0.2_TENANCY_EXECUTION_REVIEW.md",
+  "criteria": [
+    {"criterion_id": "AC-FOUND-0028-GATE-01", "result": "PASS"},
+    {"criterion_id": "AC-FOUND-0028-GATE-02", "result": "PASS_WITH_LIMITATIONS", "evidence": ["contexts/processing/tests/test_persistence_outbox_contract.py", "contexts/identity/tests/test_tenancy.py", "contexts/identity/tests/test_authorization.py", "contexts/storage/tests/test_artifact.py"]},
+    {"criterion_id": "AC-FOUND-0028-GATE-03", "result": "PASS", "evidence": ["tools/architecture/check_dependencies.py --root ."]},
+    {"criterion_id": "AC-FOUND-0028-GATE-04", "result": "PASS", "evidence": ["task test command"]},
+    {"criterion_id": "AC-FOUND-0028-GATE-05", "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"},
+    {"criterion_id": "AC-FOUND-0028-GATE-06", "result": "PASS"}
+  ],
+  "findings": [
+    {"id": "F-01", "severity": "MEDIUM", "status": "ACCEPTED_LIMITATION", "text": "Sem banco real; fakes in-memory e checagem estática da migration."},
+    {"id": "F-02", "severity": "LOW", "status": "ACCEPTED_LIMITATION", "text": "API=N/A; autorização server-side verificada no domínio de Identity, sem enforcement de borda."},
+    {"id": "F-03", "severity": "LOW", "status": "DOCUMENTED", "text": "GATE-05 renunciado pelo Owner; não é review humano independente."}
+  ],
+  "blocker_high_open": 0,
+  "count_changes": {
+    "file_plan_rows": "2186 -> 2191: +5 admin rows; stale test row replaced by review row",
+    "delivery": "1000 unchanged",
+    "administrative": "908 from 903 (+5)",
+    "evidence": "283 unchanged",
+    "registry": "unchanged: no contract created",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Fakes in-memory only; no real database.",
+    "No independent human review; explicit Owner waiver with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0028.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no A0.3, pilot or production authorization"
+}
