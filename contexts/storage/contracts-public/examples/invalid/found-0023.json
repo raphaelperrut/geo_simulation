@@ -1,0 +1,179 @@
+{
+  "schema_version": "2.0.0",
+  "artifact": {
+    "schema_version": "2.1.0",
+    "kind": "ARTIFACT",
+    "artifact_id": "0192f3a0-0000-7000-8000-000000000004",
+    "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+    "organization_id": "0192f3a0-0000-7000-8000-000000000002",
+    "project_id": "0192f3a0-0000-7000-8000-000000000003",
+    "workflow_run_id": "workflow_run_demo_001",
+    "job_id": "job_demo_001",
+    "operation_id": "operation_demo_001",
+    "artifact_type": "COG",
+    "role": "PRIMARY_EDIT",
+    "media_type": "image/tiff; application=geotiff; profile=cloud-optimized",
+    "format_profile": "cog-rgba-v1",
+    "storage": {
+      "storage_uri": "http://evil.example/x",
+      "object_version": "v1",
+      "size_bytes": 1048576,
+      "encryption_profile": "sse-kms-tenant-v1"
+    },
+    "integrity": {
+      "hash_algorithm": "SHA-256",
+      "sha256": "XYZ",
+      "metadata_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "chunk_hashes": [],
+      "signature_required": false,
+      "signature_ref": null
+    },
+    "lifecycle": "AVAILABLE",
+    "retention_class": "project",
+    "synthetic_status": "MIXED",
+    "content_provenance_class": "AI_MODIFIED_VISUAL_IMAGE",
+    "synthetic_provenance": {
+      "profile_version": "1.0.0",
+      "marking_status": "VERIFIED_REQUIRED_MARKING",
+      "opaque_provenance_id": "prov_content_demo_001",
+      "c2pa": {
+        "manifest_version": "2.4.0",
+        "profile": "c2pa-cog-test-fixture-v1",
+        "profile_status": "VALIDATED",
+        "embedding_mode": "EMBEDDED",
+        "manifest_ref": "c2pa_manifest_demo_001",
+        "claim_status": "VALID",
+        "signature_status": "VALID",
+        "hard_binding_status": "VALID",
+        "hard_binding_profile": "c2pa-hard-binding-test-v1",
+        "action": "compositeWithTrainedAlgorithmicMedia",
+        "source_type": "AI_EDITED",
+        "watermark_action": {
+          "label": "c2pa.watermarked.bound",
+          "soft_binding_assertion": {
+            "label": "c2pa.soft-binding",
+            "algorithm_profile": "TEST_ONLY_NOT_FOR_PRODUCTION",
+            "algorithm_version": "0.0.0-test",
+            "opaque_provenance_id": "prov_content_demo_001"
+          }
+        },
+        "manifest_resolution": "EMBEDDED",
+        "timestamp": "2026-09-02T12:00:00Z"
+      },
+      "invisible_watermark": {
+        "status": "EMBEDDED_AND_VERIFIED",
+        "payload_class": "OPAQUE_ID_ONLY",
+        "self_verification": "PASS"
+      },
+      "modified_region_lineage": [
+        {
+          "artifact_id": "artifact_mask_001",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "model_workflow_lineage_refs": [
+        "workflow_run_demo_001",
+        "model_manifest_editor_001"
+      ],
+      "delivery_manifest": {
+        "manifest_id": "delivery_manifest_demo_001",
+        "manifest_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "attestation_status": "VERIFIED"
+      },
+      "verifier": {
+        "status": "VERIFIED_AI_MODIFIED",
+        "version": "0.0.0-test"
+      },
+      "warnings": [
+        "TEST_FIXTURE_CRYPTOGRAPHIC_MATERIAL_ONLY"
+      ]
+    },
+    "classification": "INTERNAL",
+    "lineage": [
+      {
+        "relation": "DERIVED_FROM",
+        "artifact_id": "0192f3a0-0000-7000-8000-000000000005",
+        "sha256": null
+      }
+    ],
+    "created_at": "2026-07-15T18:05:00Z",
+    "created_by": "owner_demo_001",
+    "metadata_schema_version": "2.1.0",
+    "geospatial": {
+      "crs": "EPSG:31983",
+      "axis_order": "xy",
+      "bounds": [
+        500000.0,
+        7400000.0,
+        501024.0,
+        7401024.0
+      ],
+      "transform": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        7401024.0
+      ],
+      "resolution": [
+        1.0,
+        1.0
+      ],
+      "width": 1024,
+      "height": 1024,
+      "bands": 4,
+      "dtype": "uint8",
+      "nodata_policy": "ALPHA",
+      "grid_alignment": "source-grid-v1"
+    },
+    "type_profile": {
+      "tiled": true,
+      "compression": "DEFLATE",
+      "overviews": [
+        2,
+        4,
+        8,
+        16
+      ],
+      "cog_validated": true,
+      "alpha_policy": "ALPHA_BAND"
+    },
+    "validation": {
+      "status": "PASSED",
+      "validator_version": "2.0.0",
+      "checks": [
+        {
+          "check": "cog-layout",
+          "status": "PASS",
+          "details": {}
+        },
+        {
+          "check": "geospatial-grid",
+          "status": "PASS",
+          "details": {}
+        }
+      ],
+      "evidence_artifact_ids": [
+        "artifact_quality_report_001"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "source_artifact_id": "not-a-uuid",
+      "target_artifact_id": "0192f3a0-0000-7000-8000-000000000005",
+      "relation": "MUTATES",
+      "created_at": "2026-11-16T00:00:00Z"
+    }
+  ],
+  "tenancy": {
+    "tenant_id": "00000000-0000-4000-8000-000000000001",
+    "organization_id": "0192f3a0-0000-7000-8000-000000000002",
+    "project_id": "0192f3a0-0000-7000-8000-000000000003"
+  },
+  "created_at": "2026-11-16T00:00:00Z",
+  "updated_at": "2026-11-16T00:00:00Z",
+  "version": 0,
+  "extra": 1
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json",
+  "title": "Storage Artifact and lineage persistence v1",
+  "description": "Persistence contract for the immutable Artifact and its lineage (ADR-020). The Artifact itself REUSES the shared Artifact Contract v2.1 (artifact.schema.json) by $ref and does not redefine it, including integrity (sha256, metadata_hash), storage (storage_uri, size_bytes), media_type, classification and the per-type $defs (geospatial/raster/vector/...). This contract adds only persistence fields: schema_version, tenancy (UUIDv7), owner, created_at/updated_at, server-managed version, and relations (ArtifactRelation edges source relation target, reusing the shared lineage relation vocabulary). An Artifact is immutable: an update is a new Artifact plus a SUPERSEDES/DERIVED_FROM relation; the lineage is a DAG (cycles are rejected by the domain). Retention beyond the minimal retention_class/lifecycle of the shared contract (classes, tombstones, safety window, GC) is FOUND-0024. Contract only: no ORM, table or runtime is declared.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact",
+    "relations",
+    "tenancy",
+    "owner",
+    "created_at",
+    "updated_at",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "artifact": {
+      "$ref": "https://schemas.geosaas.local/v2.1/artifact.schema.json"
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_artifact_id",
+          "target_artifact_id",
+          "relation",
+          "created_at"
+        ],
+        "properties": {
+          "source_artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "target_artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "relation": {
+            "$ref": "https://schemas.geosaas.local/v2.1/artifact.schema.json#/properties/lineage/items/properties/relation"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "tenancy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tenant_id",
+        "organization_id",
+        "project_id"
+      ],
+      "properties": {
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "organization_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "project_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
