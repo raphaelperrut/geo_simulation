@@ -1427,6 +1427,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "processing-found-0022-state-machine-cancellation-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/found_0022_definir_maquina_de_estados_e_cancelamento_persistence.json",
+      "projection": "05-contracts/found_0022_definir_maquina_de_estados_e_cancelamento_persistence.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "processing-jobs-md",
       "category": "document",
       "owner": "Processing",

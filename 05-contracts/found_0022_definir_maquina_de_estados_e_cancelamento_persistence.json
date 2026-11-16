@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0022-state-machine-cancellation.schema.json",
+  "title": "Processing Job state machine, lease timeout and cooperative cancellation v1",
+  "description": "Contract/policy over the 9 canonical Job states of FOUND-0020 (not redeclared; workflow-execution.schema.json not redefined; FOUND-0021 compare-and-set not redefined). transition_map is the single exhaustive map of valid from/to pairs; any pair outside it is rejected AND audited, and terminal states (SUCCEEDED, FAILED, CANCELLED, TIMED_OUT) never re-enter. CANCELLING is a progress_phase, LEASED is derived from worker_id/lease_expires_at and COMPLETED_AFTER_CANCEL_REQUEST is a completion_disposition; none is a state. Timeout is derived from the clock (lease_expires_at, the single deadline source): QUEUED without worker and RUNNING with expired lease become TIMED_OUT; heartbeat is not the only signal. Cancellation is cooperative through a verifiable token checked at six checkpoints and never promises immediate interruption of a monolithic GPU inference. CANCEL_REQUESTED->CANCELLED only after executor confirmation; CANCEL_REQUESTED->SUCCEEDED only with completion_disposition=COMPLETED_AFTER_CANCEL_REQUEST. Declared premise (no approved product trigger invented): QUEUED<->BLOCKED and RUNNING->BLOCKED. Contract only: no table, ORM or runtime.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "transition_map",
+    "cancel_checkpoints",
+    "transition_audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "transition_map": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PENDING",
+        "QUEUED",
+        "RUNNING",
+        "SUCCEEDED",
+        "FAILED",
+        "CANCEL_REQUESTED",
+        "CANCELLED",
+        "TIMED_OUT",
+        "BLOCKED"
+      ],
+      "properties": {
+        "PENDING": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "QUEUED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "RUNNING": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "SUCCEEDED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "FAILED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "CANCEL_REQUESTED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "CANCELLED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "TIMED_OUT": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        },
+        "BLOCKED": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CANCELLED",
+              "TIMED_OUT",
+              "BLOCKED"
+            ]
+          }
+        }
+      }
+    },
+    "cancel_checkpoints": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "enum": [
+          "BEFORE_DOWNLOAD",
+          "BEFORE_MODEL_LOAD",
+          "BEFORE_INFERENCE",
+          "BETWEEN_TILES",
+          "BEFORE_COMPOSITION",
+          "BEFORE_PUBLICATION"
+        ]
+      }
+    },
+    "transition_audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "subject_id",
+        "tenant_id",
+        "from_state",
+        "to_state",
+        "accepted",
+        "reason",
+        "at"
+      ],
+      "properties": {
+        "subject": {
+          "enum": [
+            "Job",
+            "TaskAttempt"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "from_state": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "QUEUED",
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCEL_REQUESTED",
+            "CANCELLED",
+            "TIMED_OUT",
+            "BLOCKED"
+          ]
+        },
+        "to_state": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "QUEUED",
+            "RUNNING",
+            "SUCCEEDED",
+            "FAILED",
+            "CANCEL_REQUESTED",
+            "CANCELLED",
+            "TIMED_OUT",
+            "BLOCKED"
+          ]
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completion_disposition": {
+          "enum": [
+            "NORMAL",
+            "COMPLETED_AFTER_CANCEL_REQUEST",
+            null
+          ]
+        }
+      }
+    }
+  }
+}

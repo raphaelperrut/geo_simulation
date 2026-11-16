@@ -232,9 +232,8 @@ FOUND-0021@A0.2,FOUND-0021,A0.2,CREATE_OR_MODIFY,/contexts/processing/contracts-
 FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/08-delivery/issues/FOUND-0022.md,Processing,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/08-delivery/test-plans/FOUND-0022.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/08-delivery/file-plans/FOUND-0022.md,Processing,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
-FOUND-0022@A0.2,FOUND-0022,A0.2,GENERATE_EVIDENCE,/10-audit/evidence/FOUND-0022/A0.2/review.json,QA,PLANNED_NOT_CREATED,EVIDENCE,NO
-FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/platform/contracts-kernel/api/found_0022_definir_maquina_de_estados_e_cancelamento.yaml,API Contract Owner,PLANNED_NOT_CREATED,DELIVERY,NO
-FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/contracts-public/found_0022_definir_maquina_de_estados_e_cancelamento_persistence.json,Processing,PLANNED_NOT_CREATED,DELIVERY,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,GENERATE_EVIDENCE,/10-audit/evidence/FOUND-0022/A0.2/review.json,QA,EXISTS,EVIDENCE,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/contracts-public/found_0022_definir_maquina_de_estados_e_cancelamento_persistence.json,Processing,EXISTS,DELIVERY,NO
 FOUND-0023@A0.2,FOUND-0023,A0.2,MODIFY_EXISTING,/08-delivery/issues/FOUND-0023.md,Storage,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 FOUND-0023@A0.2,FOUND-0023,A0.2,MODIFY_EXISTING,/08-delivery/test-plans/FOUND-0023.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 FOUND-0023@A0.2,FOUND-0023,A0.2,MODIFY_EXISTING,/08-delivery/file-plans/FOUND-0023.md,Storage,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
@@ -2127,3 +2126,14 @@ FOUND-0021@A0.2,FOUND-0021,A0.2,CREATE_OR_MODIFY,/platform/contracts-kernel/cont
 FOUND-0021@A0.2,FOUND-0021,A0.2,CREATE_OR_MODIFY,/05-contracts/found_0021_definir_idempotencia_e_fingerprints_persistence.json,Processing,EXISTS,PHASE_F_ADMIN,NO
 FOUND-0021@A0.2,FOUND-0021,A0.2,MODIFY_EXISTING,/10-audit/occurrence_dependencies.py,Processing,EXISTS,PHASE_F_ADMIN,NO
 FOUND-0021@A0.2,FOUND-0021,A0.2,MODIFY_EXISTING,/10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/domain/job_state_machine.py,Processing,EXISTS,DELIVERY,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/tests/test_job_state_machine.py,Processing,EXISTS,DELIVERY,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/contracts-public/examples/valid/found-0022.json,Processing,EXISTS,DELIVERY,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/contexts/processing/contracts-public/examples/invalid/found-0022.json,Processing,EXISTS,DELIVERY,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/10-audit/phase-f-validation.json,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/10-audit/final-readiness-validation.json,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/platform/contracts-kernel/contracts-manifest.json,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,CREATE_OR_MODIFY,/05-contracts/found_0022_definir_maquina_de_estados_e_cancelamento_persistence.json,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/10-audit/occurrence_dependencies.py,Processing,EXISTS,PHASE_F_ADMIN,NO
+FOUND-0022@A0.2,FOUND-0022,A0.2,MODIFY_EXISTING,/10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json,Processing,EXISTS,PHASE_F_ADMIN,NO
