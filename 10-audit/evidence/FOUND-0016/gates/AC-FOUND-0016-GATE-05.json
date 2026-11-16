@@ -1,0 +1,9 @@
+{
+  "criterion_id": "AC-FOUND-0016-GATE-05",
+  "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "timestamp_utc": "2026-11-16T01:39:40.786590+00:00",
+  "lineage": "vmpipe:143ff3252da3",
+  "evidence": "10-audit/evidence/FOUND-0016/A0.2/review.json",
+  "method": "Explicit Owner waiver; no independent review",
+  "waiver_expiry": "A0_1_EXIT"
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "effect": "grant",
+  "reason": "policy_satisfied",
+  "evaluated_at": "2026-11-16T00:00:00Z",
+  "token_provenance": "validated_oidc",
+  "issuer_provenance": "keycloak",
+  "token": "forbidden"
+}
