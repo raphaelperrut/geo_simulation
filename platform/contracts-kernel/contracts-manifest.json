@@ -2012,6 +2012,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "storage-found-0023-artifact-lineage-json",
+      "category": "schema",
+      "owner": "Storage",
+      "source": "contexts/storage/contracts-public/found_0023_modelar_artifact_e_lineage_persistence.json",
+      "projection": "05-contracts/found_0023_modelar_artifact_e_lineage_persistence.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "storage-schemas-artifact-schema-json",
       "category": "schema",
       "owner": "Storage",
