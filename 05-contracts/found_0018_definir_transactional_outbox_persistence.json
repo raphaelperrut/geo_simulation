@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0018-outbox-record.schema.json",
+  "title": "Processing transactional outbox record v1",
+  "description": "Persistence, retry, deduplication and observability record of the Processing outbox (ADR-016/ADR-018). Contract only: no table, ORM or runtime. Dedup invariant: idempotency_key is unique per (tenant_id, aggregate_type, aggregate_id). Publication only after the authoritative commit; dispatcher and consumers are idempotent and reconcilable; state and publication never run in independent transactions without reconciliation. Retry backoff: delay = min(base_seconds * exponent ** attempt_count, max_seconds); status becomes FAILED when attempt_count reaches max_attempts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "message_id",
+    "tenant_id",
+    "aggregate_type",
+    "aggregate_id",
+    "event_type",
+    "payload",
+    "occurred_at",
+    "idempotency_key",
+    "status",
+    "attempt_count",
+    "max_attempts",
+    "next_attempt_at",
+    "correlation_id",
+    "trace_id",
+    "retry_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "message_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenant_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregate_type": {
+      "enum": [
+        "WorkflowRun",
+        "Operation",
+        "Job",
+        "TaskAttempt"
+      ]
+    },
+    "aggregate_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "PENDING",
+        "PUBLISHED",
+        "FAILED"
+      ]
+    },
+    "attempt_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "next_attempt_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_error": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retry_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_seconds",
+        "exponent",
+        "max_seconds"
+      ],
+      "properties": {
+        "base_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exponent": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "PUBLISHED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "published_at"
+        ],
+        "properties": {
+          "published_at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "FAILED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "last_error"
+        ],
+        "properties": {
+          "last_error": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

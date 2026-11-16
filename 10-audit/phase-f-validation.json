@@ -30,8 +30,8 @@
     "source_projection_drift": 0
   },
   "test_plans": 230,
-  "file_plan_rows": 2085,
-  "delivery_items": 969,
+  "file_plan_rows": 2096,
+  "delivery_items": 973,
   "empty_delivery_occurrences": 0,
   "criteria_total": 1611,
   "issue_criteria": 1432,
@@ -42,8 +42,8 @@
   "dependency_edges": 385,
   "derived_dependency_edges": 304,
   "surface_rows": 230,
-  "file_collision_paths": 69,
-  "resolved_file_collisions": 69,
+  "file_collision_paths": 71,
+  "resolved_file_collisions": 71,
   "legacy_validators": {
     "validate_phase_a.py": "PASS",
     "validate_phase_b.py": "PASS",
