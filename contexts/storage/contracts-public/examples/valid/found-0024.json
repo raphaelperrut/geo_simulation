@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "tenancy": {
+    "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+    "organization_id": "0192f3a0-0000-7000-8000-000000000002",
+    "project_id": "0192f3a0-0000-7000-8000-000000000003"
+  },
+  "policies": [
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000a",
+      "policy_version": 1,
+      "retention_class": "ephemeral",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": false,
+      "gc_exempt": false,
+      "ttl_seconds": 3600,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000b",
+      "policy_version": 1,
+      "retention_class": "project",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": false,
+      "gc_exempt": false,
+      "ttl_seconds": 86400,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000c",
+      "policy_version": 1,
+      "retention_class": "audit",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": false,
+      "gc_exempt": true,
+      "ttl_seconds": null,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000d",
+      "policy_version": 1,
+      "retention_class": "legal_hold",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": true,
+      "gc_exempt": true,
+      "ttl_seconds": null,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000e",
+      "policy_version": 1,
+      "retention_class": "benchmark",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": false,
+      "gc_exempt": false,
+      "ttl_seconds": 7200,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    },
+    {
+      "policy_id": "0192f3a0-0000-7000-8000-00000000000f",
+      "policy_version": 1,
+      "retention_class": "model_cache",
+      "publication_state": "AVAILABLE",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "legal_hold": false,
+      "gc_exempt": false,
+      "ttl_seconds": 7200,
+      "safety_window_seconds": 86400,
+      "effective_from": "2026-11-16T00:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    }
+  ],
+  "gc_candidates": [
+    {
+      "artifact_id": "0192f3a0-0000-7000-8000-000000000014",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "retention_class": "ephemeral",
+      "lifecycle": "DELETION_PENDING",
+      "legal_hold": false,
+      "reference_proof": {
+        "artifact_references": 0,
+        "lineage_dependents": 0,
+        "backup_references": 0,
+        "checked_at": "2026-11-16T01:00:00Z"
+      },
+      "safety_window_started_at": "2026-11-16T01:00:00Z",
+      "eligible_at": "2026-11-17T01:00:00Z",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    }
+  ],
+  "tombstones": [
+    {
+      "artifact_id": "0192f3a0-0000-7000-8000-000000000015",
+      "tenant_id": "0192f3a0-0000-7000-8000-000000000001",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "metadata_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retention_class": "ephemeral",
+      "lifecycle": "DELETED",
+      "reason": "ttl_expired_and_unreferenced",
+      "created_at": "2026-11-15T00:00:00Z",
+      "deleted_at": "2026-11-17T02:00:00Z",
+      "audit_reference": "audit_entry_demo_001",
+      "provenance": {
+        "actor": "owner_demo_001",
+        "source": "storage.retention",
+        "recorded_at": "2026-11-16T00:00:00Z"
+      }
+    }
+  ],
+  "created_at": "2026-11-16T00:00:00Z",
+  "version": 1
+}
