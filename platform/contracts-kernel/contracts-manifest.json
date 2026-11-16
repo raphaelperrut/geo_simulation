@@ -1052,6 +1052,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "identity-found-0015-scope-json",
+      "category": "schema",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/found_0015_definir_schema_base_multi_tenant_persistence.json",
+      "projection": "05-contracts/found_0015_definir_schema_base_multi_tenant_persistence.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "identity-identity-public-md",
       "category": "document",
       "owner": "Identity",

@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe 061600b5e840; validação de banco pendente e doctor NOT_PASS_ENVIRONMENT
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -64,11 +64,11 @@ FOUND-0007
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não promove sprint ou produto.
 
 ## Critérios específicos da revalidação
 
-- [ ] materializar Tenant, Organization, Principal, UserIdentity, OrganizationMembership e Project;
+- [ ] materializar Tenant, Organization, Principal, UserIdentity e OrganizationMembership; escopo de Project somente por project_id opaco (decisão do Owner de 2026-11-16);
 - [ ] garantir tenant_id/organization_id desde a primeira migration;
 
 <!-- PHASE_F_REVIEW_START -->
@@ -90,7 +90,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0015.md`](../file-plans/FOUND-0015.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** entidades Identity, migration SQL expand e contrato de IDs materializados; execução PostgreSQL não demonstrada.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -127,8 +127,75 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + Data/Migration Owner + Security/Legal.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 061600b5e840; gates operacionais abaixo.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Premissas e decisões do Owner — tarefa vmpipe 061600b5e840
+
+Decisões de 2026-11-16 00:20 e 00:39: somente Identity cria Tenant,
+Organization, Principal, UserIdentity e OrganizationMembership. Project pertence
+a Projects e nesta issue é apenas `project_id` opaco, sem FK nem aggregate.
+A ampliação exata do file plan e da matriz F foi autorizada para materializar
+entidades e migration; nenhuma escrita em contexts/projects.
+Dependência FOUND-0007: concluída conforme informação do Owner (issue CLOSED /
+Done, PR #45); issue #14 CLOSED/completed confirmada via GitHub nesta sessão; Project Done e PR #45 conforme informação do Owner. A divergência com o
+sprint documental NOT_STARTED não foi tratada como bloqueio nem como promoção.
+
+## Handoff — FOUND-0015@A0.2
+
+- Identificação: issue #83; branch `vmpipe/061600b5e840`; base
+  `c402f9c47dd2a170fb3c2088e7c05b229678df6d`; PR/commit de entrega a cargo do vmpipe.
+- Writer: Codex; owner técnico Identity; correlation/lineage `vmpipe:061600b5e840`.
+- Trabalho: registros runtime imutáveis, membership temporal, principal humano
+  ou service_account e vínculo OIDC issuer/subject; contrato público de IDs,
+  fixtures positiva/negativa e migration SQL aditiva, transacional.
+- Fontes: IDENTITY_MODEL.md, TENANCY_AND_AUTHORIZATION.md, ADR-014/038/041.
+- Arquivos: lista exata e hashes SHA-256 no evidence bundle
+  `10-audit/evidence/FOUND-0015/A0.2/review.json`.
+- Contrato: `found_0015_definir_schema_base_multi_tenant_persistence.json`, v1.0.0;
+  contém apenas identificadores; não concede autorização. Contrato
+  identity-public.schema.json existente permanece compatível.
+- Banco: migration `migrations/identity/202611160039_identity_tenancy.sql`;
+  FKs compostas tenant-scoped exclusivamente no schema identity. Tenant é raiz;
+  Principal e UserIdentity são tenant-scoped; membership carrega organization_id
+  obrigatório e project_id opcional. Nenhum Project local.
+- Serviço: service_account é um tipo de Principal; credenciais, rotação e auditoria
+  permanecem responsabilidade do provedor OIDC, sem armazenar segredos locais.
+  Papéis persistidos não substituem capacidades nem policy checks da FOUND-0016.
+- Evidências/comandos/ambiente/resultados por gate: review.json. GATE-04 não
+  demonstrado integralmente: doctor NOT_PASS_ENVIRONMENT e teste PostgreSQL
+  depende de psql + IDENTITY_TEST_DATABASE_URL de banco descartável vazio.
+- HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION;
+  expiração A0_1_EXIT, garantia reduzida; não é PASS nem revisão independente.
+  Controles compensatórios: writer único, self-check registrado como tal,
+  diff isolado, checks automáticos e gate de integração pelo Owner/vmpipe.
+- Riscos/lacunas: ALTO — execução real da migration e integração no DAG Alembic
+  ainda não demonstradas; SQL é artefato expand, não bootstrap de runner global.
+  Não aplicar manualmente em ambiente compartilhado. Não há evidência de RLS,
+  autorização runtime ou implantação; não constituem alegação desta entrega.
+- Contagens: registro público 124 → 125 (um contrato); matriz F 2029 → 2042
+  (cinco entregáveis + oito registros/configurações); DELIVERY 955 → 960,
+  PHASE_F_ADMIN 797 → 805, EVIDENCE 277 e seis gates inalterados.
+- Próximo responsável: Owner/vmpipe para review e integração; Data/Migration
+  Owner para execução PostgreSQL e incorporação controlada no DAG Alembic.
+- Rollback: antes da integração, reverter apenas o diff desta ocorrência.
+  Após integração, branch dedicada e git revert revisado preservando evidência.
+  Após aplicação SQL, manter tabelas/dados ao reverter aplicação; remoção exige
+  plano expand/contract e backup/restore verificado, nunca DROP automático.
+- Promoção: nenhuma; DONE registra implementação conforme decisão explícita
+  do Owner, não declara CI verde, merge, saída A0 ou deploy.
+
+### Resultado final dos checks
+
+- Pytest completo: 242 passed, 2 skipped, 241 subtests passed.
+- make lint/typecheck/test: PASS; architecture (88 testes), boundaries e
+  roadmap (11 testes, um skip existente) passam.
+- Governance A–G, registry --check e final-readiness --check: PASS documental.
+- Ruff/format e mypy do domínio novo: PASS.
+- Doctor: NOT_PASS_ENVIRONMENT, 81/82 checks; única falha
+  lock:pnpm-official-offline. CI agregado permanece não verde.
+- integration_database: um teste SKIPPED por ausência de psql/banco dedicado;
+  exit 0 do seletor não demonstra integração real.
