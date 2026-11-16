@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe bdc528ba74e8; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (waiver expira em `A0_1_EXIT`); testes `integration_database` com fakes in-memory (Banco=TEST_ONLY, sem DB/migration)
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -64,7 +64,7 @@ FOUND-0017, FOUND-0018, FOUND-0023
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -73,7 +73,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0027@A0.2` | `IMPLEMENTATION_OWNER` | Validar atomicidade, isolamento de tenant e replay. | YES | `NOT_STARTED` |
+| `FOUND-0027@A0.2` | `IMPLEMENTATION_OWNER` | Validar atomicidade, isolamento de tenant e replay. | YES | `DONE` |
 
 ### Dependências
 
@@ -85,7 +85,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0027.md`](../file-plans/FOUND-0027.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** `contexts/processing/tests/test_persistence_outbox_contract.py` (18 testes, atomicidade/isolamento de tenant/replay, fakes in-memory que honram as ports de `unit_of_work.py` e validação dos schemas found_0017/0018 contra os dataclasses frozen). Caminho STALE `/tests/integration/database/...` reconciliado. Sem DB, adapter ou migration; nenhuma escrita em Storage.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -102,7 +102,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0027.md`](../test-plans/FOUND-0027.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED_WITH_LIMITATIONS`; a revisão documental não converte plano em evidência.
 
 ### Artefatos
 
@@ -122,7 +122,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + Security/Legal + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe bdc528ba74e8; waiver do Owner para revisão independente.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

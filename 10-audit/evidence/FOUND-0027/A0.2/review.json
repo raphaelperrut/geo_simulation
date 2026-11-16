@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0027",
+  "github_issue": 95,
+  "occurrence": "FOUND-0027@A0.2",
+  "task": "bdc528ba74e8",
+  "lineage": "vmpipe:bdc528ba74e8",
+  "timestamp_utc": "2026-11-16T13:00:00+00:00",
+  "branch": "vmpipe/bdc528ba74e8",
+  "baseline_sha": "9f282b5",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "surface": "Banco=TEST_ONLY; API/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0017, FOUND-0018, FOUND-0023 DONE; no remote mutation",
+  "validation_status": "PASS_WITH_HONEST_SKIPS",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Fakes in-memory honram as ports de unit_of_work.py; 18 testes cobrem atomicidade, isolamento de tenant e replay (caminhos feliz e falha)",
+    "Schemas found_0017/0018 validados contra dataclasses frozen (tenant_id uuid required, additionalProperties:false)",
+    "Owner solo-review before integration; BLOCKER/HIGH prevents integration; no Storage write"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-01",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-02",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-03",
+      "result": "PASS_SELF_CHECK"
+    },
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-04",
+      "result": "PASS"
+    },
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"
+    },
+    {
+      "criterion_id": "AC-FOUND-0027-GATE-06",
+      "result": "PASS_SELF_CHECK"
+    }
+  ],
+  "integration_database": "EXECUTED_WITH_FAKES: pytest -m integration_database, no real DB/migration",
+  "count_changes": {
+    "file_plan_rows": "2181 -> 2186: +5 admin rows; stale test row replaced by Processing test row",
+    "delivery": "1000 unchanged",
+    "administrative": "903 from 898 (+5)",
+    "evidence": "283 unchanged (review.json already planned)",
+    "registry": "unchanged: no contract created",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Fakes in-memory only; no real database, adapter or migration.",
+    "No independent human review; explicit Owner waiver with A0_1_EXIT expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0027.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0_EXIT NOT_EXECUTED; no pilot/production authorization"
+}
