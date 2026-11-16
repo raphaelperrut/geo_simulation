@@ -1022,11 +1022,41 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "identity-examples-invalid-authorization-public-json",
+      "category": "example",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/examples/invalid/authorization-public.json",
+      "projection": "05-contracts/examples/invalid/authorization-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "identity-examples-invalid-identity-public-json",
       "category": "example",
       "owner": "Identity",
       "source": "contexts/identity/contracts-public/examples/invalid/identity-public.json",
       "projection": "05-contracts/examples/invalid/identity-public.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-examples-valid-authorization-public-json",
+      "category": "example",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/examples/valid/authorization-public.json",
+      "projection": "05-contracts/examples/valid/authorization-public.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",
@@ -1067,6 +1097,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "identity-found-0016-definir-autorizacao-contextual-server-side-json",
+      "category": "schema",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/found_0016_definir_autorizacao_contextual_server_side.json",
+      "projection": "05-contracts/found_0016_definir_autorizacao_contextual_server_side.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "identity-identity-public-md",
       "category": "document",
       "owner": "Identity",
@@ -1074,6 +1119,21 @@
       "projection": "05-contracts/IDENTITY_PUBLIC.md",
       "version": "1.0.0",
       "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "identity-schemas-authorization-public-schema-json",
+      "category": "schema",
+      "owner": "Identity",
+      "source": "contexts/identity/contracts-public/schemas/authorization-public.schema.json",
+      "projection": "05-contracts/schemas/authorization-public.schema.json",
+      "version": "1.0.0",
+      "format": "json",
       "status": "APPROVED",
       "consumers": [
         "PUBLIC_CONTRACT_CONSUMERS"

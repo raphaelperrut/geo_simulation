@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe 143ff3252da3; CONTRACT ONLY; HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION, expiração A0_1_EXIT
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -24,21 +24,21 @@ FOUND-0015
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
 - [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [ ] revisão independente — waiver do Owner, nunca PASS;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -64,7 +64,7 @@ FOUND-0015
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, `DONE` registra a implementação; publicação e integração ficam a cargo do vmpipe. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -73,7 +73,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0016@A0.2` | `IMPLEMENTATION_OWNER` | Especificar policy checks e matriz papel×escopo×capacidade. | YES | `NOT_STARTED` |
+| `FOUND-0016@A0.2` | `IMPLEMENTATION_OWNER` | Especificar policy checks e matriz papel×escopo×capacidade. | YES | `DONE` |
 
 ### Dependências
 
@@ -85,7 +85,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0016.md`](../file-plans/FOUND-0016.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** artefatos CONTRACT e testes existem; runtime de autenticação/API não é declarado.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -102,7 +102,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0016.md`](../test-plans/FOUND-0016.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** execução factual registrada no review.json; doctor permanece com falha de ambiente, sem CI verde.
 
 ### Artefatos
 
@@ -122,8 +122,28 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + API Contract Owner + Security/Legal + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 143ff3252da3; CONTRACT ONLY.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
-- **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+- **Segregação:** HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION por decisão explícita nesta tarefa; expira A0_1_EXIT, não equivale a PASS. BLOCKER/HIGH impede integração.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Handoff — tarefa vmpipe 143ff3252da3
+
+Writer: Codex/vmpipe; owner: Identity; ocorrência FOUND-0016@A0.2.
+Dependência: FOUND-0015, precedente integrado PR #323 conforme Owner.
+ADRs: ADR-007 e ADR-015. Contratos novos: policy/decisão de Identity v1,
+sem mudança de API runtime, banco, frontend, Geo ou IA. Migration/FK: N/A.
+Arquivos exatos, hashes SHA-256, ambiente, comandos e resultados: review.json
+em `10-audit/evidence/FOUND-0016/A0.2/`; gates no diretório irmão `gates`.
+A matriz é imutável; união mínima sem hierarquia; deny precede allow.
+FastAPI/OIDC e ProviderPolicy/quota/export são obrigações externas, sem integração
+runtime nesta entrega. A UI não concede autoridade. Nenhum registry de AI é criado.
+Revisão humana: HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION;
+expira em A0_1_EXIT; nunca PASS. Controles compensatórios: self-check, testes
+negativos, diff isolado e gates de CI; garantia reduzida por desenvolvedor solo.
+Próximo responsável: Owner/vmpipe para publicação e solo-review; sem promoção de sprint.
+Rollback: antes da integração, reverter somente o diff isolado; depois, git revert
+em branch dedicada e revisada, preservando evidência. Sem efeitos em dados.
+
+Solo-review: CODEX_REVIEW=NOT_EXECUTED_IN_SEPARATE_SESSION; OWNER_REVIEW=NOT_EXECUTED; deferred Owner re-review pendente na publicação. Self-check não é review independente. A0_EXIT=NOT_EXECUTED; piloto/produção não autorizados.

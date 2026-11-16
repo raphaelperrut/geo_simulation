@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0016-authorization.schema.json",
+  "title": "Identity AccessDecision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "effect",
+    "reason",
+    "evaluated_at",
+    "token_provenance",
+    "issuer_provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "effect": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "reason": {
+      "enum": [
+        "invalid_input",
+        "invalid_provenance",
+        "unknown_claim",
+        "invalid_scope",
+        "resource_mismatch",
+        "membership_scope_mismatch",
+        "inactive_membership",
+        "unknown_role",
+        "extension_denied",
+        "insufficient_capability",
+        "policy_satisfied",
+        "malformed_input"
+      ]
+    },
+    "evaluated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "token_provenance": {
+      "enum": [
+        "validated_oidc",
+        "unavailable"
+      ]
+    },
+    "issuer_provenance": {
+      "enum": [
+        "keycloak",
+        "unavailable"
+      ]
+    }
+  },
+  "$defs": {
+    "Capability": {
+      "enum": [
+        "analyses.run",
+        "configuration.manage",
+        "edits.create",
+        "lifecycle.manage",
+        "members.manage",
+        "ownership.delegate",
+        "platform.manage",
+        "projects.manage",
+        "resource.read",
+        "reviews.perform"
+      ]
+    },
+    "Role": {
+      "enum": [
+        "admin",
+        "analyst",
+        "editor",
+        "owner",
+        "platform_admin",
+        "project_manager",
+        "viewer"
+      ]
+    },
+    "AuthorizationPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluated_at",
+        "token_validated",
+        "token_provenance",
+        "issuer_provenance",
+        "platform_roles",
+        "extension_checks"
+      ],
+      "properties": {
+        "evaluated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "token_validated": {
+          "type": "boolean"
+        },
+        "token_provenance": {
+          "const": "validated_oidc"
+        },
+        "issuer_provenance": {
+          "const": "keycloak"
+        },
+        "platform_roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "const": "platform_admin"
+          }
+        },
+        "extension_checks": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "ScopeName": {
+      "enum": [
+        "platform",
+        "organization",
+        "project"
+      ]
+    },
+    "Scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "tenant_id",
+        "organization_id",
+        "resource_id"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/ScopeName"
+        },
+        "tenant_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "organization_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "resource_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "project_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "name": {
+                "const": "project"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "project_id"
+            ],
+            "properties": {
+              "project_id": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "project_id": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-role-scope-capabilities": [
+    {
+      "role": "platform_admin",
+      "scope": "platform",
+      "capabilities": [
+        "platform.manage"
+      ]
+    },
+    {
+      "role": "owner",
+      "scope": "organization",
+      "capabilities": [
+        "lifecycle.manage",
+        "ownership.delegate"
+      ]
+    },
+    {
+      "role": "admin",
+      "scope": "organization",
+      "capabilities": [
+        "configuration.manage",
+        "members.manage"
+      ]
+    },
+    {
+      "role": "project_manager",
+      "scope": "organization",
+      "capabilities": [
+        "projects.manage"
+      ]
+    },
+    {
+      "role": "editor",
+      "scope": "organization",
+      "capabilities": [
+        "edits.create"
+      ]
+    },
+    {
+      "role": "analyst",
+      "scope": "organization",
+      "capabilities": [
+        "analyses.run",
+        "reviews.perform"
+      ]
+    },
+    {
+      "role": "viewer",
+      "scope": "organization",
+      "capabilities": [
+        "resource.read"
+      ]
+    },
+    {
+      "role": "owner",
+      "scope": "project",
+      "capabilities": [
+        "lifecycle.manage",
+        "ownership.delegate"
+      ]
+    },
+    {
+      "role": "admin",
+      "scope": "project",
+      "capabilities": [
+        "configuration.manage",
+        "members.manage"
+      ]
+    },
+    {
+      "role": "project_manager",
+      "scope": "project",
+      "capabilities": [
+        "projects.manage"
+      ]
+    },
+    {
+      "role": "editor",
+      "scope": "project",
+      "capabilities": [
+        "edits.create"
+      ]
+    },
+    {
+      "role": "analyst",
+      "scope": "project",
+      "capabilities": [
+        "analyses.run",
+        "reviews.perform"
+      ]
+    },
+    {
+      "role": "viewer",
+      "scope": "project",
+      "capabilities": [
+        "resource.read"
+      ]
+    }
+  ],
+  "x-precedence": "deny overrides; minimal union of exact role+scope grants; no inheritance or scope promotion",
+  "x-extensions": [
+    "ProviderPolicy",
+    "quota/reservation when activated",
+    "classification/export policy"
+  ],
+  "x-boundary": "CONTRACT ONLY. FastAPI must validate Keycloak issuer/audience/signature/expiration/scopes before evaluate. Ignore UI roles/capabilities. Require active membership, matching tenant/org/project and resource. External applicable checks must all pass; pending checks deny. No runtime declared. Provenance markers never contain token/credentials/PII. Resource Scope must be resolved by trusted server-side code, not taken from client claims. Token provenance is a fixed validation marker, never a raw token or token identifier.",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "effect": {
+            "const": "allow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason": {
+            "const": "policy_satisfied"
+          },
+          "evaluated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "token_provenance": {
+            "const": "validated_oidc"
+          },
+          "issuer_provenance": {
+            "const": "keycloak"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "reason": {
+            "not": {
+              "const": "policy_satisfied"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
