@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "transition_map": {
+    "PENDING": [
+      "QUEUED",
+      "CANCEL_REQUESTED",
+      "FAILED"
+    ],
+    "QUEUED": [
+      "RUNNING",
+      "BLOCKED",
+      "CANCEL_REQUESTED",
+      "TIMED_OUT",
+      "FAILED"
+    ],
+    "RUNNING": [
+      "SUCCEEDED",
+      "FAILED",
+      "CANCEL_REQUESTED",
+      "TIMED_OUT",
+      "BLOCKED"
+    ],
+    "CANCEL_REQUESTED": [
+      "CANCELLED",
+      "SUCCEEDED",
+      "FAILED",
+      "TIMED_OUT"
+    ],
+    "SUCCEEDED": [],
+    "FAILED": [],
+    "CANCELLED": [
+      "QUEUED"
+    ],
+    "TIMED_OUT": []
+  },
+  "cancel_checkpoints": [
+    "BEFORE_DOWNLOAD",
+    "BEFORE_MODEL_LOAD",
+    "BEFORE_INFERENCE",
+    "BETWEEN_TILES",
+    "BEFORE_COMPOSITION",
+    "LEASED"
+  ],
+  "transition_audit": {
+    "subject": "Job",
+    "subject_id": "00000000-0000-7000-8000-000000000010",
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "from_state": "CANCELLING",
+    "to_state": "LEASED",
+    "accepted": "no",
+    "reason": " ",
+    "at": "2026-11-16T00:00:00+00:00",
+    "completion_disposition": "LEASED"
+  }
+}

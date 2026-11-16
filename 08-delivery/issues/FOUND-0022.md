@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe fc51c62fb5cf; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (waiver expira em `A0_1_EXIT`); teste de banco não aplicável (Banco=CONTRACT)
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.2
@@ -70,13 +70,13 @@ FOUND-0020
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 ## Critérios específicos da revalidação
 
-- [ ] implementar `PENDING`, `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCEL_REQUESTED`, `CANCELLED`, `TIMED_OUT` e `BLOCKED`;
-- [ ] modelar `CANCELLING` como fase, lease como metadado e `COMPLETED_AFTER_CANCEL_REQUEST` como disposição;
-- [ ] verificar cancel token nos seis checkpoints normativos;
+- [x] implementar `PENDING`, `QUEUED`, `RUNNING`, `SUCCEEDED`, `FAILED`, `CANCEL_REQUESTED`, `CANCELLED`, `TIMED_OUT` e `BLOCKED`;
+- [x] modelar `CANCELLING` como fase, lease como metadado e `COMPLETED_AFTER_CANCEL_REQUEST` como disposição;
+- [x] verificar cancel token nos seis checkpoints normativos;
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -85,7 +85,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0022@A0.2` | `IMPLEMENTATION_OWNER` | Codificar transições válidas, timeout e cancelamento cooperativo. | YES | `NOT_STARTED` |
+| `FOUND-0022@A0.2` | `IMPLEMENTATION_OWNER` | Codificar transições válidas, timeout e cancelamento cooperativo. | YES | `DONE` |
 
 ### Dependências
 
@@ -97,7 +97,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0022.md`](../file-plans/FOUND-0022.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** `domain/job_state_machine.py` (mapa único de transições, timeout por `lease_expires_at`, `CancelToken` nos 6 checkpoints, auditoria de transições rejeitadas) e contrato em Processing; Job/TaskAttempt/enum (FOUND-0020) e CAS/`publication_version` (FOUND-0021) reutilizados sem recriar; `QUEUED<->BLOCKED` e `RUNNING->BLOCKED` são premissa declarada; `workflow-execution.schema.json` não redefinido; Storage não alterado; sem migration de runtime.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -114,7 +114,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0022.md`](../test-plans/FOUND-0022.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED_WITH_LIMITATIONS`; a revisão documental não converte plano em evidência.
 
 ### Artefatos
 
@@ -134,7 +134,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + API Contract Owner + Data/Migration Owner.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe fc51c62fb5cf; waiver do Owner para revisão independente.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
