@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0026
 
 - **Issue:** Definir envelope de eventos e correlação
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe a2a19549ec53; `pytest -m integration_database` não aplicável (sem migration); GATE-05 `WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 

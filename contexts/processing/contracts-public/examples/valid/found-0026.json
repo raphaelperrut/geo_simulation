@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "envelope": {
+    "schema_version": "1.0.0",
+    "event_id": "evt-00000002",
+    "event_category": "IntegrationEvent",
+    "event_type": "workflow_run.succeeded",
+    "event_version": "1.2.0",
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "organization_id": "00000000-0000-7000-8000-000000000003",
+    "project_id": "00000000-0000-7000-8000-000000000004",
+    "aggregate_id": "00000000-0000-7000-8000-000000000001",
+    "aggregate_version": 2,
+    "occurred_at": "2026-11-16T00:00:00+00:00",
+    "published_at": null,
+    "correlation_id": "corr-00000001",
+    "causation_id": "evt-00000001",
+    "actor_id": "00000000-0000-7000-8000-000000000009",
+    "payload_schema_version": "1.0.0",
+    "payload": {
+      "state": "SUCCEEDED"
+    },
+    "retention_class": "project"
+  },
+  "workflow_scope": {
+    "workflow_run_id": "00000000-0000-7000-8000-000000000001",
+    "tenant_id": "00000000-0000-7000-8000-000000000002",
+    "organization_id": "00000000-0000-7000-8000-000000000003",
+    "project_id": "00000000-0000-7000-8000-000000000004",
+    "correlation_id": "corr-00000001"
+  },
+  "outbox_mapping": {
+    "message_id": "00000000-0000-7000-8000-000000000020",
+    "correlation_id": "corr-00000001",
+    "trace_id": "trace-1"
+  }
+}
