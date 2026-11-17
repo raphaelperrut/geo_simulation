@@ -405,7 +405,385 @@
             "REDACTED"
           ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "TEXT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "INTEGER"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer"
+              },
+              "normalized_value": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "NUMBER"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "normalized_value": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "BOOLEAN"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "normalized_value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "ENUM"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "GEOMETRY"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": [
+                  "object",
+                  "string"
+                ]
+              },
+              "normalized_value": {
+                "type": [
+                  "object",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "MASK_ARTIFACT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "RASTER_ARTIFACT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "VECTOR_ARTIFACT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "REFERENCE_IMAGE_ARTIFACT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "CRS"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "normalized_value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "COLOR"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+              },
+              "normalized_value": {
+                "type": "string",
+                "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "SEED"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              },
+              "normalized_value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9223372036854775807
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "DATETIME"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "normalized_value": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "BBOX"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "normalized_value": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "slot_type": {
+                "const": "JSON_OBJECT"
+              }
+            },
+            "required": [
+              "slot_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "object"
+              },
+              "normalized_value": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
     },
     "input": {
       "type": "object",

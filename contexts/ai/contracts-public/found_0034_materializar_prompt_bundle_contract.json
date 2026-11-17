@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/found-0034-prompt-bundle-persistence.schema.json",
+  "title": "AI PromptBundle persistence binding v2",
+  "description": "Immutable Artifact binding for PROMPT_BUNDLE.md section 24. Shared v2 owns all bundle vocabulary and validation. No storage, signing, compiler or outbox runtime is created. Scope and lineage equality are checked by AI before persistence; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bundle",
+    "artifact",
+    "lineage",
+    "outbox"
+  ],
+  "properties": {
+    "bundle": {
+      "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "media_type",
+        "storage_path"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "artifact_type": {
+          "const": "PROMPT_BUNDLE"
+        },
+        "media_type": {
+          "const": "application/vnd.geosaas.prompt-bundle+json"
+        },
+        "storage_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_snapshot_id",
+        "input_artifact_ids",
+        "source_request_id"
+      ],
+      "properties": {
+        "template_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "input_artifact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outbox": {
+      "type": "object",
+      "description": "Metadata-only event mapping; never embeds prompt text. No dispatcher implementation.",
+      "additionalProperties": false,
+      "required": [
+        "event_type",
+        "prompt_bundle_id",
+        "revision",
+        "payload_hash",
+        "tenant_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "PromptBundleCompiled",
+            "PromptBundleSigned",
+            "PromptBundleRejected",
+            "PromptBundleRevoked",
+            "PromptBundleMigrated"
+          ]
+        },
+        "prompt_bundle_id": {
+          "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json#/properties/prompt_bundle_id"
+        },
+        "revision": {
+          "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json#/properties/revision"
+        },
+        "payload_hash": {
+          "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json#/$defs/integrity/properties/payload_hash"
+        },
+        "tenant_id": {
+          "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json#/properties/tenant_id"
+        },
+        "correlation_id": {
+          "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json#/$defs/provenance/properties/correlation_id"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Sanitized reason; no prompt or secret."
+        }
+      }
+    }
+  }
+}
