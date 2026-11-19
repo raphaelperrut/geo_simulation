@@ -2,7 +2,7 @@
 
 - **Issue:** Materializar AI Backend Contract
 - **Owner primário:** `AI`
-- **Status:** `PLANNED_NOT_IMPLEMENTED`
+- **Status:** `IMPLEMENTED`
 - **Regra:** caminhos de runtime abaixo são planos autorizados; sua presença neste documento não declara que o arquivo ou a funcionalidade existe.
 
 ## Ocorrências
@@ -20,8 +20,8 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/issues/FOUND-0037.md` | AI | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/test-plans/FOUND-0037.md` | QA | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0037.md` | AI | `EXISTS` | DOCUMENT_ONLY |
-| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0037/A0.3/review.json` | QA | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0037_materializar_ai_backend_contract.json` | AI Contract Owner | `PLANNED_NOT_CREATED` | NO |
+| `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0037/A0.3/review.json` | QA | `EXISTS` | NO |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/found_0037_materializar_ai_backend_contract.json` | AI Contract Owner | `EXISTS` | NO |
 | `DELIVERY` | `MODIFY_EXISTING` | `/contexts/ai/contracts-public/AI_BACKEND.md` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
 | `DELIVERY` | `CREATE_NEW` | `/contexts/ai/contracts-public/PLANNER_RESULT.md` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
 | `DELIVERY` | `CREATE_NEW` | `/contexts/ai/contracts-public/schemas/planner-result.schema.json` | AI Contract Owner | `EXISTS` | DOCUMENT_ONLY |
@@ -37,12 +37,12 @@ Processing e Catalog permanecem consumidores read-only. Emenda ADR-081 aprovada,
 
 | Categoria | Operação | Caminho | Owner | Estado | Declara runtime? |
 |---|---|---|---|---|---|
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/domain/ai_backend.py` | `AI` | `PLANNED_NOT_CREATED` | `NO` |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/adapters/ai_backend.py` | `AI` | `PLANNED_NOT_CREATED` | `NO` |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/tests/test_ai_backend.py` | `AI` | `PLANNED_NOT_CREATED` | `NO` |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/examples/valid/found-0037.json` | `AI Contract Owner` | `PLANNED_NOT_CREATED` | `NO` |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/examples/invalid/found-0037.json` | `AI Contract Owner` | `PLANNED_NOT_CREATED` | `NO` |
-| `PHASE_F_ADMIN` | `CREATE_OR_MODIFY` | `/05-contracts/found_0037_materializar_ai_backend_contract.json` | `AI` | `PLANNED_NOT_CREATED` | `DOCUMENT_ONLY` |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/domain/ai_backend.py` | `AI` | `EXISTS` | `NO` |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/adapters/ai_backend.py` | `AI` | `EXISTS` | `NO` |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/tests/test_ai_backend.py` | `AI` | `EXISTS` | `NO` |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/examples/valid/found-0037.json` | `AI Contract Owner` | `EXISTS` | `NO` |
+| `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/ai/contracts-public/examples/invalid/found-0037.json` | `AI Contract Owner` | `EXISTS` | `NO` |
+| `PHASE_F_ADMIN` | `CREATE_OR_MODIFY` | `/05-contracts/found_0037_materializar_ai_backend_contract.json` | `AI` | `EXISTS` | `DOCUMENT_ONLY` |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/05-contracts/AI_BACKEND.md` | `AI` | `EXISTS` | `DOCUMENT_ONLY` |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/platform/contracts-kernel/contracts-manifest.json` | `AI` | `EXISTS` | `DOCUMENT_ONLY` |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | `AI` | `EXISTS` | `DOCUMENT_ONLY` |
