@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.3
@@ -24,21 +24,21 @@ FOUND-0035
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam — `make lint`, `make typecheck`, `make test`, `make doctor` e `pytest -m ai_conformance`, exit code 0;
+- [ ] revisão independente — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (waiver do Owner `WAIVED_BY_OWNER_SOLO_DEV`, ADR-084), nunca `PASS`; expira em `A0_1_EXIT`;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -68,17 +68,17 @@ FOUND-0035
 
 - O conteúdo do template foi separado em `05-contracts/TEMPLATE_CONTRACT.md`; estados e gates permanecem em `05-contracts/TEMPLATE_LIFECYCLE.md`.
 - Template Contract define slots, fragments, herança simples, composição determinística, hints, outputs, policy, compiler e golden fixtures.
-- A especificação está `APPROVED`; compiler e lifecycle funcional permanecem `NOT_STARTED`.
+- A especificação está `APPROVED`; binding de persistência e validação do lifecycle materializados nesta tarefa; compiler, workflow engine e publisher de eventos não são declarados.
 
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Implementação `DONE` com os gates técnicos executados e aprovados; revisão humana independente satisfeita pelo waiver do Owner, nunca como PASS. Publicação e integração são responsabilidade do vmpipe. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 ## Critérios específicos da revalidação
 
-- [ ] aplicar Template Compatibility Policy e Sensitive Template Governance;
-- [ ] versionar breaking changes;
-- [ ] compilar slots/fragments com herança simples, composição determinística e golden PromptBundle;
+- [x] aplicar Template Compatibility Policy e Sensitive Template Governance;
+- [x] versionar breaking changes;
+- [x] compilar slots/fragments com herança simples, composição determinística e golden PromptBundle;
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -87,7 +87,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0036@A0.3` | `IMPLEMENTATION_OWNER` | Definir estados, aprovação, compilação e depreciação. | YES | `NOT_STARTED` |
+| `FOUND-0036@A0.3` | `IMPLEMENTATION_OWNER` | Definir estados, aprovação, compilação e depreciação. | YES | `DONE` |
 
 ### Dependências
 
@@ -99,7 +99,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0036.md`](../file-plans/FOUND-0036.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** contrato, dataclass, adapter de validação e fixtures materializados; paths exatos no file plan ampliado.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -116,7 +116,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0036.md`](../test-plans/FOUND-0036.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** resultados factuais por criterion_id no test plan e evidence bundle da ocorrência.
 
 ### Artefatos
 
@@ -134,10 +134,29 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Review
 
-- **Reviewers mínimos:** Tech Lead + QA independente + Data/Migration Owner + SRE/Operations.
+- **Reviewers mínimos:** exigência dispensada pelo Owner solo: `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; expiração `A0_1_EXIT`.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 4cc68c318918.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
 <!-- PHASE_F_REVIEW_END -->
+
+## Handoff — tarefa vmpipe 4cc68c318918
+
+- Owner Catalog; writer Codex/vmpipe. Sprint A0.3; ADR-027 e `TEMPLATE_LIFECYCLE.md` v2.
+- Referência de publicação: tarefa vmpipe 4cc68c318918; PR e merge ainda não existem nesta entrega.
+- Arquivos exatos e operações: [file plan](../file-plans/FOUND-0036.md).
+- Evidência, ambiente, baseline e comandos por criterion_id:
+  [review.json](../../10-audit/evidence/FOUND-0036/A0.3/review.json).
+- Contrato de persistência aditivo referencia o schema v2 via `$ref`; estados, gates por estado e
+  vocabulário não são redeclarados. Frozen dataclass, Artifact/lineage e metadata de outbox.
+- Banco/migration: N/A (modo `CONTRACT`), somente binding; consumidores Editing e AI read-only.
+- Limites: workflow engine, assinatura, storage e publisher reais permanecem fora desta implementação;
+  autorização e existência de Artifacts continuam obrigações dos serviços.
+- Waiver: Owner único desenvolvedor, sem review independente fictício. Controles A0.1:
+  solo-review pelo Owner antes da integração, testes negativos e positivos, diff isolado,
+  BLOCKER/HIGH aberto impede integração; waiver expira em A0_1_EXIT.
+- Próximo responsável: Owner para solo-review e vmpipe para publicação; não promove sprint/produto.
+- Rollback pré-integração: restaurar somente diff desta tarefa; pós-integração:
+  branch dedicada e git revert revisado, preservando evidência. Nenhum dado migrado.

@@ -1,0 +1,64 @@
+{
+  "template_lifecycle": {
+    "schema_version": "2.0.0",
+    "template_id": "template_landcover_replace_001",
+    "template_version": "2.1.0",
+    "state": "APPROVED",
+    "state_revision": 4,
+    "owner": "principal_catalog_owner_001",
+    "approvers": [
+      "principal_ai_lead_001",
+      "principal_policy_001"
+    ],
+    "evidence_artifact_ids": [
+      "artifact_evidence_0001",
+      "artifact_evidence_0002"
+    ],
+    "compatibility_review": "PENDING",
+    "policy_review": "PASS",
+    "benchmark_review": "PASS",
+    "effective_from": null,
+    "blocked_reason": null,
+    "deprecation": {
+      "deprecated_at": null,
+      "retire_at": null,
+      "replacement_template_id": null,
+      "replacement_version": null
+    },
+    "rollback": {
+      "previous_approved_version": "2.0.0",
+      "block_on_regression": true,
+      "rehearsal_artifact_id": "artifact_rehearsal_0001"
+    }
+  },
+  "artifact": {
+    "artifact_id": "0190f3a0-7b1c-7d2e-8a4f-5c6d7e8f9a0b",
+    "artifact_type": "PROMPT_BUNDLE",
+    "media_type": "application/vnd.geosaas.template-lifecycle+json",
+    "storage_path": "catalog/templates/template_landcover_replace_001/2.1.0/lifecycle.json",
+    "content_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "lineage": {
+    "evidence_artifact_ids": [
+      "artifact_evidence_0001",
+      "artifact_evidence_0002"
+    ],
+    "source_request_id": "request_template_approval_001"
+  },
+  "outbox": {
+    "event_type": "TemplateDeleted",
+    "template_id": "template_landcover_replace_001",
+    "template_version": "2.1.0",
+    "state": "APPROVED",
+    "state_revision": 4,
+    "content_hash": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "actor_id": "principal_catalog_owner_001",
+    "correlation_id": "correlation_template_approval_001",
+    "tenant_id": null,
+    "previous_state": "REVIEW",
+    "evidence_artifact_ids": [
+      "artifact_evidence_0001",
+      "artifact_evidence_0002"
+    ]
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0036",
+  "github_issue": 104,
+  "occurrence": "FOUND-0036@A0.3",
+  "task": "4cc68c318918",
+  "lineage": "vmpipe:4cc68c318918",
+  "timestamp_utc": "2026-11-19T20:03:50Z",
+  "baseline_sha": "e82c0a6ba005ab61e512ca3a9744ed64f5c79eb7",
+  "branch": "vmpipe/4cc68c318918",
+  "writer": "Codex/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Editing or AI writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_template_lifecycle.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_template_lifecycle.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_template_lifecycle.py; tools/architecture/check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-04",
+      "result": "PASS",
+      "evidence": "commands: full CI command set (pytest suite, architecture unittest/boundaries, ruff, mypy, typecheck, doctor, governance validators, roadmap unittest); see commands[]"
+    },
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-05",
+      "result": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+      "evidence": "10-audit/evidence/FOUND-0036/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0036-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0036/A0.3/review.json"
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2219 -> 2232 (+13): five Catalog delivery paths; eight administrative paths for projection, manifest and audit",
+    "delivery": "1011 -> 1016: domain, adapter, tests, valid/invalid fixtures",
+    "administrative": "925 -> 933: projection, contracts manifest, file matrix, F/final attestations, dependency checker, legacy attestation, E result",
+    "evidence": "283 unchanged: occurrence evidence already planned",
+    "registry": "140 -> 141: new Catalog persistence contract",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "TEMPLATE_LIFECYCLE.md v2 sections 2,3,4,5,6,8",
+    "ADR-027"
+  ],
+  "dependency": "FOUND-0035 materialized and published (e82c0a6); no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "contract_diff": "Additive persistence wrapper via shared v2 $ref; shared schema unchanged; synchronized projection. No migration or new dependencies.",
+  "limitations": [
+    "No workflow engine, canonicalizer, signature verification, storage or outbox publisher implemented in this contract issue.",
+    "Authorization, Artifact existence, policy evaluation and sanitization remain application/service obligations.",
+    "Remote issue/dependency/PR state not independently queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "641 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "python -m unittest discover -s tools/architecture/tests",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python tools/architecture/check_dependencies.py --root .",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "ruff check",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "ruff format --check",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "mypy --strict",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python tools/toolchain/doctor.py",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "sync_contract_registry --check; validate_phase_a..g; validate_final_readiness --check",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "python -m unittest discover -s tools/roadmap_cutover",
+      "timestamp_utc": "2026-11-19T20:03:50Z",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "waiver_decision": "WAIVED_BY_OWNER_SOLO_DEV (ADR-084)"
+}
