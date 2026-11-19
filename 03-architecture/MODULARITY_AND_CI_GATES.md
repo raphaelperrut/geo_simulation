@@ -114,8 +114,9 @@ produto são `N/A` para a ocorrência.
 
 A revisão Codex é técnica automatizada, não humana independente. Em
 `CURRENT_SINGLE_OWNER_MODE`, o estado permitido é
-`WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION`; waiver nunca é `PASS` e expira em
-`A0_1_EXIT`.
+`WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (evidências A0.1, expira em
+`A0_1_EXIT`) ou `WAIVED_BY_OWNER_SOLO_DEV` (ADR-084, vigente até revogação do
+Owner ou segundo revisor humano); waiver nunca é `PASS`.
 
 Antes da integração, rollback remove/reverte apenas a branch da issue. Depois
 da integração, usar branch dedicada e `git revert` revisado; nunca reescrever

@@ -49,8 +49,8 @@
           "type": "object", "additionalProperties": false,
           "required": ["active", "status", "expires_at_gate", "logical_separation_preserved"],
           "properties": {
-            "active": {"const": true}, "status": {"const": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION"},
-            "expires_at_gate": {"const": "A0_1_EXIT"}, "logical_separation_preserved": {"const": true}
+            "active": {"const": true}, "status": {"enum": ["WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION", "WAIVED_BY_OWNER_SOLO_DEV"]},
+            "expires_at_gate": {"enum": ["A0_1_EXIT", "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER"]}, "logical_separation_preserved": {"const": true}
           }
         }
       }
