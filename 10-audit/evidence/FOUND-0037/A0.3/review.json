@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0037",
+  "github_issue": 105,
+  "occurrence": "FOUND-0037@A0.3",
+  "task": "801fec7a1eae",
+  "lineage": "vmpipe:801fec7a1eae",
+  "timestamp_utc": "2026-11-19T21:09:36.205499+00:00",
+  "baseline_sha": "7d4c4930c6da6d49812cf43927d6027ee2d96183",
+  "branch": "vmpipe/801fec7a1eae",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Processing or Catalog writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_ai_backend.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_ai_backend.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_ai_backend.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-04",
+      "result": "PASS",
+      "evidence": "commands: make lint, make typecheck, make test, pytest -m ai_conformance (100 passed, 555 deselected), validate_phase_e/f, validate_final_readiness --update/--check; all exit 0 (see commands[])"
+    },
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0037/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0037-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0037/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2232 -> 2246 (+14): five AI delivery paths; nine administrative paths",
+    "delivery": "1016 -> 1021",
+    "administrative": "933 -> 942",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "AI_BACKEND.md",
+    "ADR-028",
+    "ADR-081"
+  ],
+  "dependency": "FOUND-0006 registry materialized locally; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39"
+  },
+  "contract_diff": "Additive persistence wrapper reusing descriptor and wire schemas via $ref; PlannerResult.v1 referenced by contract_ref only; interface_methods fixed at 5; synchronized projection and manifest entry. No migration or new dependencies.",
+  "limitations": [
+    "No model execution, signing, storage or outbox dispatcher implemented in this contract issue.",
+    "Authorization, Artifact existence and policy evaluation remain application/service obligations.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "make test exit 0; pytest -m ai_conformance 100 passed, 555 deselected; make lint/typecheck exit 0; validate_phase_e/f and validate_final_readiness --update/--check exit 0 (see commands[])",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-19T21:09:03Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "corepack pnpm@11.15.0 run lint\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\n$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"",
+      "raw_log_sha256": "0322ba03af144a1fc863fa39eec303c693d1712d31fff0ab45eeee11cfcc7842"
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-19T21:09:05Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "corepack pnpm@11.15.0 run typecheck\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nSuccess: no issues found in 2 source files\n$ tsc --project tsconfig.base.json --noEmit",
+      "raw_log_sha256": "7714382346e0e9eb37738fa30dce7615cc937ca9b9bb5fd3029291d4cd49837c"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-19T21:09:06Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n........................................................................................\n----------------------------------------------------------------------\nRan 88 tests in 4.296s\n\nOK\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n......s....\n----------------------------------------------------------------------\nRan 11 tests in 0.004s\n\nOK (skipped=1)",
+      "raw_log_sha256": "93d7e2316f5dc98ae0af4c04ce04a5ef967de6da18f098987d11045e5f17a6c8"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance",
+      "timestamp_utc": "2026-11-19T21:09:10Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "........................................................................ [ 72%]\n............................                                             [100%]\n100 passed, 555 deselected in 1.02s",
+      "raw_log_sha256": "d849181f8e887419233d64adfbfaa97e812530d2b0c73d31b1d78dbb984f938a"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_e.py",
+      "timestamp_utc": "2026-11-19T21:09:36.205499+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n{\n  \"phase\": \"E\",\n  \"review\": \"SPECIFICATIONS_REVALIDATION_V2\",\n  \"status\": \"PASS\",\n  \"specifications\": 6,\n  \"schema_count\": 24,\n  \"valid_fixtures\": 24,\n  \"invalid_fixtures\": 24,\n  \"yaml_examples\": 1,\n  \"hash_golden_vectors\": 1,\n  \"ai_backend_methods\": [\n    \"supports\",\n    \"estimate\",\n    \"execute\",\n    \"validate\",\n    \"publish\"\n  ],\n  \"ai_backend_wire_messages\": 10,\n  \"artifact_profiles\": [\n    \"AUDIT\",\n    \"COG\",\n    \"GEOTIFF\",\n    \"MASK\",\n    \"PREVIEW\",\n    \"REPORT\",\n    \"THUMBNAIL\",\n    \"VECTOR\"\n  ],\n  \"artifact_profile_valid_fixtures\": 8,\n  \"artifact_profile_invalid_fixtures\": 8,\n  \"semantic_negative_mutations\": 16,\n  \"matrix_rows\": 6,\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\"\n  },\n  \"errors\": []\n}",
+      "raw_log_sha256": "12eebb1675962314ff0f430f7d80d1117c30c97abe41951a23110b64ad7b7eaa"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_f.py",
+      "timestamp_utc": "2026-11-19T21:09:36.205499+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "tive_relations\": 81,\n    \"issue_closure_relations\": 80,\n    \"occurrence_evidence_relations\": 1,\n    \"native_projectable_normative\": 80,\n    \"derived_relations\": 304,\n    \"native_projectable_derived\": 294,\n    \"total_pairs\": 385,\n    \"total_bindings\": 409,\n    \"issue_closure_bindings\": 403,\n    \"occurrence_evidence_bindings\": 6,\n    \"producer_later_incompatible_bindings\": 0,\n    \"issue_cycles\": 0,\n    \"all_pair_cycles\": 0,\n    \"occurrence_cycles\": 0,\n    \"sprint_cycles\": 0,\n    \"combined_cyclic_components\": 0,\n    \"source_projection_drift\": 0\n  },\n  \"test_plans\": 230,\n  \"file_plan_rows\": 2246,\n  \"delivery_items\": 1021,\n  \"empty_delivery_occurrences\": 0,\n  \"criteria_total\": 1611,\n  \"issue_criteria\": 1432,\n  \"sprint_criteria\": 179,\n  \"functional_requirements\": 222,\n  \"nonfunctional_requirements\": 4,\n  \"issue_gates\": 1206,\n  \"dependency_edges\": 385,\n  \"derived_dependency_edges\": 304,\n  \"surface_rows\": 230,\n  \"file_collision_paths\": 71,\n  \"resolved_file_collisions\": 71,\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\",\n    \"validate_phase_e.py\": \"PASS\"\n  },\n  \"errors\": []\n}",
+      "raw_log_sha256": "be5992a651195ea2a23fb7e81125134d8a919ebb3f26827097f61d818bde13ec"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "timestamp_utc": "2026-11-19T21:09:36.205499+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n{\n  \"review\": \"FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4\",\n  \"status\": \"PASS\",\n  \"phase_status\": {\n    \"A\": \"PASS\",\n    \"B\": \"PASS\",\n    \"C\": \"PASS\",\n    \"D\": \"PASS\",\n    \"E\": \"PASS\",\n    \"F\": \"PASS\",\n    \"G\": \"PASS\"\n  },\n  \"repository_files\": 1700,\n  \"json_files_checked\": 324,\n  \"csv_files_checked\": 43,\n  \"markdown_links_checked\": 2463,\n  \"planned_file_rows\": 2246,\n  \"duplicate_delivery_paths\": 71,\n  \"collision_register_rows\": 71,\n  \"pseudo_context_paths\": 0,\n  \"final_findings\": 16,\n  \"foundation_implementation\": \"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\n  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"errors\": []\n}",
+      "raw_log_sha256": "8fe49474209b6d198ec58a247384a2d944a8dfd253f2f8098f1ba80a60eab254"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --check",
+      "timestamp_utc": "2026-11-19T21:09:36.205499+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n{\n  \"review\": \"FINAL_A_TO_G_IMPLEMENTATION_READINESS_V4\",\n  \"status\": \"PASS\",\n  \"phase_status\": {\n    \"A\": \"PASS\",\n    \"B\": \"PASS\",\n    \"C\": \"PASS\",\n    \"D\": \"PASS\",\n    \"E\": \"PASS\",\n    \"F\": \"PASS\",\n    \"G\": \"PASS\"\n  },\n  \"repository_files\": 1700,\n  \"json_files_checked\": 324,\n  \"csv_files_checked\": 43,\n  \"markdown_links_checked\": 2463,\n  \"planned_file_rows\": 2246,\n  \"duplicate_delivery_paths\": 71,\n  \"collision_register_rows\": 71,\n  \"pseudo_context_paths\": 0,\n  \"final_findings\": 16,\n  \"foundation_implementation\": \"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\n  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"errors\": []\n}",
+      "raw_log_sha256": "8fe49474209b6d198ec58a247384a2d944a8dfd253f2f8098f1ba80a60eab254"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/AI_BACKEND.md",
+    "05-contracts/found_0037_materializar_ai_backend_contract.json",
+    "08-delivery/file-plans/FOUND-0037.md",
+    "08-delivery/issues/FOUND-0037.md",
+    "08-delivery/test-plans/FOUND-0037.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0037/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/ai_backend.py",
+    "contexts/ai/contracts-public/AI_BACKEND.md",
+    "contexts/ai/contracts-public/examples/invalid/found-0037.json",
+    "contexts/ai/contracts-public/examples/valid/found-0037.json",
+    "contexts/ai/contracts-public/found_0037_materializar_ai_backend_contract.json",
+    "contexts/ai/domain/ai_backend.py",
+    "contexts/ai/tests/test_ai_backend.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}

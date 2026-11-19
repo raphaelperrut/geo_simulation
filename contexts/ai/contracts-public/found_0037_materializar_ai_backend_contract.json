@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/found-0037-ai-backend-persistence.schema.json",
+  "title": "AI Backend persistence binding v2",
+  "description": "Artifact binding for AI_BACKEND.md. Shared v2 descriptor and invocation schemas own all backend vocabulary, the five methods and validation; they are reused by $ref, never redeclared. PlannerResult.v1 is an external contract referenced only by nominal contract_ref. VISUAL_CONTEXT_REQUIRED is a rejection reason code only. No storage, signing or dispatcher runtime is created; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "descriptor",
+    "invocation",
+    "artifact",
+    "lineage",
+    "outbox"
+  ],
+  "properties": {
+    "descriptor": {
+      "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json"
+    },
+    "invocation": {
+      "$ref": "https://schemas.geosaas.local/v2/ai-backend-invocation.schema.json"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "media_type",
+        "storage_path"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "artifact_type": {
+          "const": "AI_BACKEND_DESCRIPTOR"
+        },
+        "media_type": {
+          "const": "application/vnd.geosaas.ai-backend+json"
+        },
+        "storage_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planner_contract_ref",
+        "input_artifact_ids",
+        "source_request_id"
+      ],
+      "properties": {
+        "planner_contract_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contract_ref"
+          ],
+          "description": "Nominal reference to the external PlannerResult contract; no embedded schema.",
+          "properties": {
+            "contract_ref": {
+              "const": "PlannerResult.v1"
+            }
+          }
+        },
+        "input_artifact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outbox": {
+      "type": "object",
+      "description": "Metadata-only event mapping; never embeds prompts, pixels or secrets. No dispatcher implementation.",
+      "additionalProperties": false,
+      "required": [
+        "event_type",
+        "backend_id",
+        "adapter_version",
+        "descriptor_hash",
+        "tenant_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "AIBackendRegistered",
+            "AIBackendExecuted",
+            "AIBackendValidated",
+            "AIBackendPublished",
+            "AIBackendRejected"
+          ]
+        },
+        "backend_id": {
+          "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/properties/backend_id"
+        },
+        "adapter_version": {
+          "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/properties/adapter_version"
+        },
+        "descriptor_hash": {
+          "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/properties/integrity/properties/descriptor_hash"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "enum": [
+            "VISUAL_CONTEXT_REQUIRED"
+          ],
+          "description": "Sanitized rejection reason of validate()/production; status code, not a schema type."
+        }
+      }
+    }
+  }
+}
