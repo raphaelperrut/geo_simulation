@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/found-0035-edit-case-registry-persistence.schema.json",
+  "title": "Catalog Edit Case Registry persistence binding v2",
+  "description": "Immutable Artifact binding for EDIT_CASE_REGISTRY.md sections 10, 12, 13 and 15. Shared v2 owns all Edit Case vocabulary, lifecycle states, transitions and validation. No storage, workflow engine, signing or outbox runtime is created. Equality of lineage and outbox with the definition is checked by Catalog before persistence; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "edit_case",
+    "artifact",
+    "lineage",
+    "outbox"
+  ],
+  "properties": {
+    "edit_case": {
+      "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "media_type",
+        "storage_path"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "artifact_type": {
+          "const": "EDIT_CASE_DEFINITION"
+        },
+        "media_type": {
+          "const": "application/vnd.geosaas.edit-case-definition+json"
+        },
+        "storage_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supersedes",
+        "evidence_artifact_ids",
+        "source_request_id"
+      ],
+      "properties": {
+        "supersedes": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/lineage/properties/supersedes"
+        },
+        "evidence_artifact_ids": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/workflow/properties/evidence_artifact_ids"
+        },
+        "source_request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outbox": {
+      "type": "object",
+      "description": "Metadata-only event mapping; never embeds definition content. No dispatcher implementation.",
+      "additionalProperties": false,
+      "required": [
+        "event_type",
+        "edit_case_id",
+        "edit_case_version",
+        "state_revision",
+        "content_hash",
+        "actor_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "EditCaseCreated",
+            "EditCaseVersioned",
+            "EditCaseSubmittedForReview",
+            "EditCaseApproved",
+            "EditCasePublished",
+            "EditCaseStateChanged",
+            "EditCaseBlocked",
+            "EditCaseDeprecated",
+            "EditCaseRetired",
+            "EditCaseRollbackActivated"
+          ]
+        },
+        "edit_case_id": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/properties/edit_case_id"
+        },
+        "edit_case_version": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/properties/edit_case_version"
+        },
+        "state_revision": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/lifecycle/properties/state_revision"
+        },
+        "content_hash": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/integrity/properties/content_hash"
+        },
+        "actor_id": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/principal/properties/principal_id"
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tenant_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Tenant when applicable; null for global catalog entries."
+        },
+        "transition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/transition/properties/from"
+            },
+            "to": {
+              "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/transition/properties/to"
+            }
+          }
+        },
+        "reason_code": {
+          "type": "string",
+          "description": "Sanitized reason code; no secret or definition content."
+        },
+        "evidence_artifact_ids": {
+          "$ref": "https://schemas.geosaas.local/v2/edit-case-registry.schema.json#/$defs/workflow/properties/evidence_artifact_ids"
+        }
+      }
+    }
+  }
+}
