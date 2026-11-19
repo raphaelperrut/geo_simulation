@@ -191,8 +191,9 @@ remediation becomes a writer for that remediation and MUST NOT count that same
 work as independent human review.
 
 In `CURRENT_SINGLE_OWNER_MODE`, Codex review and Owner review MAY be recorded,
-but neither creates independent human segregation. The A0.1 waiver MUST remain
-`WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` or `NOT_EXECUTED`; it MUST NOT be
+but neither creates independent human segregation. The review waiver MUST remain
+`WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION` (A0.1 evidence),
+`WAIVED_BY_OWNER_SOLO_DEV` (ADR-084) or `NOT_EXECUTED`; it MUST NOT be
 represented as `PASS`.
 
 ## 14. Concurrent work preflight
@@ -280,8 +281,9 @@ a handle.
 The repository remains in `CURRENT_SINGLE_OWNER_MODE`. Explicit `CODEOWNERS`
 coverage does not create human segregation, bus-factor resilience, or an
 independent reviewer. The author is not an independent reviewer. Any A0.1
-review waiver has reduced assurance, expires at `A0_1_EXIT`, and does not
-authorize A0.2, pilot, or production.
+review waiver has reduced assurance, expires at `A0_1_EXIT`; the solo-developer
+waiver (ADR-084) lasts until Owner revocation or a second human reviewer
+(`OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`). Neither authorizes A0.2, pilot, or production.
 
 ## 19. Bot and automation exceptions
 

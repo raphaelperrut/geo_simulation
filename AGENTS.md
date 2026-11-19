@@ -212,6 +212,10 @@ Owner review != review independente
 waiver != PASS
 ```
 
+Com o Owner como desenvolvedor único, o gate de revisão humana independente é
+registrado como `WAIVED_BY_OWNER_SOLO_DEV` (nunca `PASS`), com os controles
+compensatórios do ADR-084 (`03-architecture/adrs/ADR-084-waiver-formal-de-revisao-humana-independente.md`).
+
 O autor não é seu próprio aprovador independente. `BLOCKER` ou `HIGH` aberto
 impede integração. Não altere `CODEOWNERS`, proteção remota ou papéis sem
 autorização específica.

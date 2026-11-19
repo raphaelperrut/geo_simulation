@@ -24,7 +24,7 @@
   "checks": {
     "issues": 230,
     "sprints": 35,
-    "adrs": 83,
+    "adrs": 84,
     "phase_b_adr_baseline": 40,
     "functional_requirements": 222,
     "nonfunctional_requirements": 4,

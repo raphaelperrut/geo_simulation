@@ -1,8 +1,8 @@
 # Registro definitivo de decisões arquiteturais
 
-**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pelas ADR-081–082 em 2026-09-02 e ADR-083 em 2026-11-15.
-**Série:** ADR-001 a ADR-083, sem lacunas.
-**Contagem:** 83 registros; 82 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pelas ADR-081–082 em 2026-09-02 ADR-083 em 2026-11-15 e ADR-084 em 2026-11-16.
+**Série:** ADR-001 a ADR-084, sem lacunas.
+**Contagem:** 84 registros; 83 Accepted; 1 Superseded (ADR-013 por ADR-041).
 
 IDs históricos foram preservados para não quebrar links, matrizes ou evidências. ADRs 042–072 explicitam decisões dispersas identificadas na primeira execução da Fase D; ADRs 073–076 fecham lacunas adicionais encontradas na revalidação. Todos os ADRs, inclusive 001–041, seguem o template definitivo. ADR-077–080 formalizam as correções do CTO Review.
 
@@ -92,6 +92,7 @@ IDs históricos foram preservados para não quebrar links, matrizes ou evidênci
 | [ADR-081](adrs/ADR-081-planejamento-semantico-de-edicao-por-ia-antes-da-execucao-de-imagem.md) | Accepted | AI | Planejamento semântico antes da execução de imagem | Separar PlannerResult, máscara, PromptBundle e execução Qwen por contracts/capabilities. |
 | [ADR-082](adrs/ADR-082-proveniencia-detectavel-e-marcacao-invisivel-de-imagens-sinteticas-exportadas.md) | Accepted | Processing | Proveniência detectável e marcação invisível de imagens sintéticas exportadas | Export visual AI-modified exige C2PA hard binding, watermark soft binding, Artifact/DeliveryManifest e verificação fail-closed. |
 | [ADR-083](adrs/ADR-083-governanca-proporcional-para-automacao.md) | Accepted | PLATFORM | Governança proporcional para automação | Exceção vmpipe, reconciliação documental e contagens derivadas; segurança e CI preservados. |
+| [ADR-084](adrs/ADR-084-waiver-formal-de-revisao-humana-independente.md) | Accepted | PLATFORM | Waiver formal de revisão humana independente | `WAIVED_BY_OWNER_SOLO_DEV` com controles compensatórios; nunca `PASS`; vigência até revogação do Owner ou segundo revisor humano. |
 
 ## Política de alteração
 

@@ -11,8 +11,8 @@
     "effective_human_owner": "@raphaelperrut",
     "single_owner_exception": {
       "active": true,
-      "status": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
-      "expires_at_gate": "A0_1_EXIT",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "expires_at_gate": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
       "logical_separation_preserved": true
     }
   },
