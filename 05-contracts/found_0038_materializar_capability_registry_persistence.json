@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0038-capability-registry-persistence.schema.json",
+  "title": "AI Capability Registry persistence binding v1.1",
+  "description": "Artifact binding for CAPABILITY_REGISTRY.md. The shared capability-registry v1.1 schema owns all normative capability fields and enums and is reused by $ref, never redeclared; only the schema_version pin, the Artifact envelope, lineage and a metadata-only outbox mapping are added. No database, storage or dispatcher runtime is created; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "capability",
+    "artifact",
+    "lineage",
+    "outbox"
+  ],
+  "properties": {
+    "capability": {
+      "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json",
+      "properties": {
+        "schema_version": {
+          "const": "1.1.0"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "media_type",
+        "storage_path"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "artifact_type": {
+          "const": "CAPABILITY_REGISTRY"
+        },
+        "media_type": {
+          "const": "application/vnd.geosaas.capability-registry+json"
+        },
+        "storage_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_artifact_ids",
+        "source_request_id"
+      ],
+      "properties": {
+        "input_artifact_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outbox": {
+      "type": "object",
+      "description": "Metadata-only event mapping; never embeds prompts, pixels or secrets. No dispatcher implementation.",
+      "additionalProperties": false,
+      "required": [
+        "event_type",
+        "capability_manifest_id",
+        "backend_id",
+        "model_manifest_id",
+        "production_status",
+        "tenant_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "CapabilityRegistered",
+            "CapabilityPublished",
+            "CapabilityDeprecated",
+            "CapabilityBlocked"
+          ]
+        },
+        "capability_manifest_id": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/capability_manifest_id"
+        },
+        "backend_id": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/backend_id"
+        },
+        "model_manifest_id": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/model_manifest_id"
+        },
+        "production_status": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/production_status"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

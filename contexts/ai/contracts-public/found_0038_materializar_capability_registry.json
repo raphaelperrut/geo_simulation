@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0038-capability-registry.schema.json",
+  "title": "AI Capability Registry domain contract v1.1",
+  "description": "Domain contract of the Capability Registry: a collection of capabilities plus first-class filter/query semantics. Every normative capability field and enum is owned by the shared capability-registry v1.1 schema and reused by $ref, never redeclared. Identity of a capability is its operation (edit.intent.interpret.v1, edit.plan.generate.v1, mask.plan.generate.v1, prompt.plan.generate.v1, mask.segment.v1, image.edit.v1); backend_id and model_manifest_id are attributes, and no model name is part of an id. EXPERIMENTAL is a publishable state: the production_status filter excludes it from productive routing without blocking publication. Published modalities must be a subset of runtime_modalities (ADR-081). Filter semantics: operation in supported_operations; capability license_status and production_status in the query lists; required_vram_mb is the VRAM budget (capability required_vram_mb <= budget); maximum_pixels is the pixel count needed (capability maximum_pixels >= needed); supported_modalities must all be supported by the capability; tenant_allowlist empty means open, otherwise tenant_id must be listed. No storage, routing or database runtime is created; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "runtime_modalities",
+    "capabilities",
+    "query",
+    "selection"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "runtime_modalities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_modalities/items"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json"
+      }
+    },
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "tenant_id",
+        "license_status",
+        "production_status",
+        "required_vram_mb",
+        "maximum_pixels",
+        "supported_modalities"
+      ],
+      "properties": {
+        "operation": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_operations/items"
+        },
+        "tenant_id": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/tenant_allowlist/items"
+        },
+        "license_status": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/license_status"
+          }
+        },
+        "production_status": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/production_status"
+          }
+        },
+        "required_vram_mb": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/required_vram_mb"
+        },
+        "maximum_pixels": {
+          "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/maximum_pixels"
+        },
+        "supported_modalities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_modalities/items"
+          }
+        }
+      }
+    },
+    "selection": {
+      "type": "object",
+      "description": "Deterministic outcome of applying query to capabilities.",
+      "additionalProperties": false,
+      "required": [
+        "selected_capability_manifest_ids",
+        "excluded"
+      ],
+      "properties": {
+        "selected_capability_manifest_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/capability_manifest_id"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "capability_manifest_id",
+              "reasons"
+            ],
+            "properties": {
+              "capability_manifest_id": {
+                "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/capability_manifest_id"
+              },
+              "reasons": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "enum": [
+                    "OPERATION",
+                    "LICENSE_STATUS",
+                    "PRODUCTION_STATUS",
+                    "REQUIRED_VRAM_MB",
+                    "MAXIMUM_PIXELS",
+                    "SUPPORTED_MODALITIES",
+                    "TENANT_ALLOWLIST"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

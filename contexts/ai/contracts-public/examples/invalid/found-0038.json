@@ -1,0 +1,192 @@
+{
+  "registry": {
+    "schema_version": "1.1.0",
+    "runtime_modalities": [
+      "TEXT",
+      "TEXT"
+    ],
+    "capabilities": [
+      {
+        "schema_version": "1.1.0",
+        "supports_mask": false,
+        "supports_scribble": false,
+        "supports_reference_images": false,
+        "supported_dtypes": [
+          "runtime-defined"
+        ],
+        "quality_profile": "planner-unbenchmarked-v1",
+        "timeout_profile": "local-text-experimental",
+        "tenant_allowlist": [],
+        "cost_profile": "project-benchmark-required",
+        "published_at": "2026-07-15T18:00:00Z",
+        "capability_manifest_id": "cap_planner_text_v1",
+        "backend_id": "backend_planner_text_01",
+        "model_manifest_id": "model_planner_text_01",
+        "supported_operations": [
+          "edit.intent.interpret.v1",
+          "edit.plan.generate.v1",
+          "mask.plan.generate.v1",
+          "prompt.plan.generate.v1"
+        ],
+        "supported_modalities": [
+          "TEXT",
+          "STRUCTURED_CONTEXT"
+        ],
+        "maximum_pixels": 1,
+        "required_vram_mb": 0,
+        "license_status": "APPROVED",
+        "production_status": "EXPERIMENTAL"
+      },
+      {
+        "schema_version": "1.1.0",
+        "supports_mask": true,
+        "supports_scribble": false,
+        "supports_reference_images": false,
+        "supported_dtypes": [
+          "bf16"
+        ],
+        "quality_profile": "baseline-v1",
+        "timeout_profile": "standard-v1",
+        "tenant_allowlist": [],
+        "cost_profile": "project-benchmark-required",
+        "published_at": "2026-07-15T18:00:00Z",
+        "capability_manifest_id": "cap_image_edit_v1",
+        "backend_id": "backend_image_edit_01",
+        "model_manifest_id": "model_image_edit_01",
+        "supported_operations": [
+          "image.edit.v1"
+        ],
+        "supported_modalities": [
+          "TEXT",
+          "RASTER",
+          "MASK"
+        ],
+        "maximum_pixels": 16777216,
+        "required_vram_mb": 24000,
+        "license_status": "OPEN",
+        "production_status": "PRODUCTION",
+        "extra": 1
+      },
+      {
+        "schema_version": "1.1.0",
+        "supports_mask": true,
+        "supports_scribble": false,
+        "supports_reference_images": false,
+        "supported_dtypes": [
+          "bf16"
+        ],
+        "quality_profile": "baseline-v1",
+        "timeout_profile": "standard-v1",
+        "tenant_allowlist": [],
+        "cost_profile": "project-benchmark-required",
+        "published_at": "2026-07-15T18:00:00Z",
+        "capability_manifest_id": "cap_image_edit_restricted_v1",
+        "backend_id": "backend_image_edit_02",
+        "model_manifest_id": "model_image_edit_02",
+        "supported_operations": [
+          "image.edit.v1"
+        ],
+        "supported_modalities": [
+          "TEXT",
+          "RASTER",
+          "MASK"
+        ],
+        "maximum_pixels": 16777216,
+        "required_vram_mb": 80000,
+        "license_status": "RESTRICTED",
+        "production_status": "PRODUCTION"
+      }
+    ],
+    "query": {
+      "operation": "image.edit.v1",
+      "tenant_id": "tenant_demo_001",
+      "license_status": [
+        "APPROVED"
+      ],
+      "production_status": [
+        "CANARY",
+        "PRODUCTION"
+      ],
+      "required_vram_mb": 40000,
+      "supported_modalities": [
+        "TEXT",
+        "RASTER"
+      ]
+    },
+    "selection": {
+      "selected_capability_manifest_ids": [
+        "cap_image_edit_v1"
+      ],
+      "excluded": [
+        {
+          "capability_manifest_id": "cap_planner_text_v1",
+          "reasons": [
+            "OPERATION",
+            "PRODUCTION_STATUS",
+            "MAXIMUM_PIXELS",
+            "SUPPORTED_MODALITIES"
+          ]
+        },
+        {
+          "capability_manifest_id": "cap_image_edit_restricted_v1",
+          "reasons": [
+            "LICENSE_STATUS",
+            "REQUIRED_VRAM_MB"
+          ]
+        }
+      ]
+    }
+  },
+  "persistence": {
+    "capability": {
+      "schema_version": "1.0.0",
+      "supports_mask": true,
+      "supports_scribble": false,
+      "supports_reference_images": false,
+      "supported_dtypes": [
+        "bf16"
+      ],
+      "quality_profile": "baseline-v1",
+      "timeout_profile": "standard-v1",
+      "tenant_allowlist": [],
+      "cost_profile": "project-benchmark-required",
+      "published_at": "2026-07-15T18:00:00Z",
+      "capability_manifest_id": "cap_image_edit_v1",
+      "backend_id": "backend_image_edit_01",
+      "model_manifest_id": "model_image_edit_01",
+      "supported_operations": [
+        "image.edit.v1"
+      ],
+      "supported_modalities": [
+        "TEXT",
+        "RASTER",
+        "MASK"
+      ],
+      "maximum_pixels": 16777216,
+      "required_vram_mb": 24000,
+      "license_status": "APPROVED",
+      "production_status": "PRODUCTION"
+    },
+    "artifact": {
+      "artifact_id": "00000000-0000-7000-8000-000000000038",
+      "artifact_type": "OTHER",
+      "media_type": "application/vnd.geosaas.capability-registry+json",
+      "storage_path": "tenant_demo_001/org_demo_001/project_demo_001/capability-registry/cap_image_edit_v1/1.1.0.json"
+    },
+    "lineage": {
+      "input_artifact_ids": [
+        "artifact_model_manifest_001"
+      ],
+      "source_request_id": "request_capability_001",
+      "unexpected": true
+    },
+    "outbox": {
+      "event_type": "CapabilityPublished",
+      "capability_manifest_id": "cap_image_edit_v1",
+      "backend_id": "backend_image_edit_01",
+      "model_manifest_id": "model_image_edit_01",
+      "production_status": "PRODUCTION",
+      "tenant_id": "tenant_demo_001"
+    }
+  }
+}

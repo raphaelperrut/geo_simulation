@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0038",
+  "github_issue": 106,
+  "occurrence": "FOUND-0038@A0.3",
+  "task": "aa67d73ad245",
+  "lineage": "vmpipe:aa67d73ad245",
+  "timestamp_utc": "2026-11-19T21:27:00.966891+00:00",
+  "baseline_sha": "7c93f8e5642c928e320e57371dc5c82d2285c4d5",
+  "branch": "vmpipe/aa67d73ad245",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_FOR_A0_1_IMPLEMENTATION",
+  "waiver_expiry": "A0_1_EXIT",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Processing or Catalog writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_capability_registry.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_capability_registry.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_capability_registry.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-04",
+      "result": "PASS",
+      "evidence": "commands: make lint, make typecheck, make test, pytest -m ai_conformance (111 passed, 555 deselected), validate_phase_e/f, validate_final_readiness --update/--check; all exit 0 (see commands[])"
+    },
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0038/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0038-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0038/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "publicar todos os campos normativos de capability",
+      "evidence": "test_all_normative_fields_and_enums_published"
+    },
+    {
+      "criterion": "filtrar licença, produção, VRAM, pixels e modalidades",
+      "evidence": "test_filters_are_first_class_parameters, test_tenant_allowlist_filter, test_experimental_publishable_but_not_productive, test_modalities_published_subset_of_runtime"
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2246 -> 2261 (+15): five AI delivery paths; ten administrative paths",
+    "delivery": "1021 -> 1026",
+    "administrative": "942 -> 952",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "CAPABILITY_REGISTRY.md",
+    "ADR-029",
+    "ADR-081"
+  ],
+  "dependency": "FOUND-0037 published/merged (task 801fec7a1eae); no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39"
+  },
+  "contract_diff": "Two additive contracts: domain (capabilities collection + filter semantics) and persistence binding; both reuse capability-registry.schema.json v1.1 via $ref without redeclaring normative fields; persistence pins schema_version 1.1.0. Shared schema and shared valid example unchanged. Synchronized projections and manifest entries. No migration or new dependencies.",
+  "limitations": [
+    "No routing runtime, database, storage or outbox dispatcher implemented in this contract issue.",
+    "integration_database not applicable: Banco=CONTRACT, metadata-only outbox.",
+    "Authorization and policy evaluation remain application/service obligations.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "make test exit 0; pytest -m ai_conformance 111 passed, 555 deselected; make lint/typecheck exit 0; validate_phase_e/f and validate_final_readiness --update/--check exit 0 (see commands[])",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-19T21:27:00.966891+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "orepack pnpm@11.15.0 run lint\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\n$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"\n",
+      "raw_log_sha256": "0322ba03af144a1fc863fa39eec303c693d1712d31fff0ab45eeee11cfcc7842"
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-19T21:27:00.966891+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "corepack pnpm@11.15.0 run typecheck\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nSuccess: no issues found in 2 source files\n$ tsc --project tsconfig.base.json --noEmit\n",
+      "raw_log_sha256": "7714382346e0e9eb37738fa30dce7615cc937ca9b9bb5fd3029291d4cd49837c"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-19T21:27:00.966891+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n........................................................................................\n----------------------------------------------------------------------\nRan 88 tests in 4.047s\n\nOK\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n......s....\n----------------------------------------------------------------------\nRan 11 tests in 0.003s\n\nOK (skipped=1)\n",
+      "raw_log_sha256": "1a4e5a8fe80cab7084945e7a4912334b1d5fbb3cb357f5a5d81673c95f51be50"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance",
+      "timestamp_utc": "2026-11-19T21:27:00.966891+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "........................................................................ [ 64%]\n.......................................                                  [100%]\n111 passed, 555 deselected in 1.06s\n",
+      "raw_log_sha256": "5acfbe46bcb1f2aa74119bca5df990a55778f343d329e9c9f83a7b5b90c34c86"
+    },
+    {
+      "command": "validate_phase_e.py; validate_phase_f.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "phase E PASS; phase F PASS (file_plan_rows 2261, delivery_items 1026); final readiness PASS (repository_files 1710, json_files_checked 331, planned_file_rows 2261)"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/CAPABILITY_REGISTRY.md",
+    "05-contracts/found_0038_materializar_capability_registry.json",
+    "05-contracts/found_0038_materializar_capability_registry_persistence.json",
+    "08-delivery/file-plans/FOUND-0038.md",
+    "08-delivery/issues/FOUND-0038.md",
+    "08-delivery/test-plans/FOUND-0038.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0038/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/capability_registry.py",
+    "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md",
+    "contexts/ai/contracts-public/examples/invalid/found-0038.json",
+    "contexts/ai/contracts-public/examples/valid/found-0038.json",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry.json",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json",
+    "contexts/ai/domain/capability_registry.py",
+    "contexts/ai/tests/test_capability_registry.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}

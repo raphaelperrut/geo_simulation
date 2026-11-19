@@ -452,6 +452,36 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "ai-found-0038-capability-registry-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/found_0038_materializar_capability_registry.json",
+      "projection": "05-contracts/found_0038_materializar_capability_registry.json",
+      "version": "1.1.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "ai-found-0038-capability-registry-persistence-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json",
+      "projection": "05-contracts/found_0038_materializar_capability_registry_persistence.json",
+      "version": "1.1.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "ai-model-manifest-md",
       "category": "document",
       "owner": "AI",
