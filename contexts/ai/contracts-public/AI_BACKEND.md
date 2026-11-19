@@ -5,6 +5,7 @@
 - **Owner semântico:** Bounded Context `AI`
 - **Descriptor Schema:** [`schemas/ai-backend.schema.json`](schemas/ai-backend.schema.json)
 - **Invocation Schema:** [`schemas/ai-backend-invocation.schema.json`](schemas/ai-backend-invocation.schema.json)
+- **Persistence Binding (FOUND-0037):** [`found_0037_materializar_ai_backend_contract.json`](found_0037_materializar_ai_backend_contract.json) — wrapper que reusa por `$ref` o descriptor e o wire; adiciona só binding de Artifact, lineage e outbox metadata-only; `PlannerResult.v1` é referenciado por `contract_ref` nominal e `VISUAL_CONTEXT_REQUIRED` é apenas código de motivo.
 - **Reference Protocol:** [`reference/ai_backend_protocol.py`](reference/ai_backend_protocol.py)
 - **ADRs:** ADR-028, ADR-029, ADR-030, ADR-031, ADR-033, ADR-035, ADR-070 e ADR-081
 - **Issues:** FOUND-0037, FOUND-0038, FOUND-0039, FOUND-0040, GEO-1001, GEO-1002 e GEO-1004
