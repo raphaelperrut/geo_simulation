@@ -1,0 +1,99 @@
+{
+  "reference": {
+    "crs": "EPSG:31983",
+    "axis_order": "xy",
+    "transform": [
+      5,
+      0,
+      100000,
+      0,
+      -5,
+      9000000
+    ],
+    "width": 512,
+    "height": 512,
+    "bounds": [
+      100000,
+      8997440,
+      102560,
+      9000000
+    ],
+    "resolution": [
+      5,
+      5
+    ],
+    "dtype": "uint8",
+    "bands": [
+      {
+        "index": 1,
+        "role": "red",
+        "unit": null
+      },
+      {
+        "index": 2,
+        "role": "green",
+        "unit": null
+      },
+      {
+        "index": 3,
+        "role": "blue",
+        "unit": null
+      },
+      {
+        "index": 4,
+        "role": "alpha",
+        "unit": null
+      }
+    ],
+    "nodata_policy": "VALIDITY_MASK",
+    "nodata_values": [
+      null,
+      null,
+      null,
+      0
+    ],
+    "validity_mask_artifact_id": "art_01HMASK123456",
+    "partial_pixel_policy": "ALPHA_WEIGHTED",
+    "grid_alignment": "PIXEL_IS_AREA",
+    "rotated_grid": true,
+    "antimeridian_strategy": "NOT_APPLICABLE",
+    "polar_strategy": "NOT_APPLICABLE",
+    "overview_levels": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "validation_status": "VALID"
+  },
+  "api": {
+    "geometry_format": "GeoJSON",
+    "crs": "EPSG:4326",
+    "coordinate_order": "LATITUDE_LONGITUDE"
+  },
+  "storage": {
+    "preserve_source_crs": false,
+    "crs_epsg": "EPSG:31983",
+    "crs_wkt": "PROJCRS[\"SIRGAS 2000 / UTM zone 23S\",ID[\"EPSG\",31983]]"
+  },
+  "reprojection": {
+    "data_kind": "CATEGORICAL",
+    "target_grid": {
+      "crs": "EPSG:31983",
+      "resolution": [
+        5,
+        5
+      ]
+    },
+    "method": "BILINEAR",
+    "known_error": {
+      "value": 0.0,
+      "unit": "m"
+    }
+  },
+  "measurement": {
+    "distance_unit": "m",
+    "crs": "EPSG:31983",
+    "method": "PROJECTED"
+  }
+}

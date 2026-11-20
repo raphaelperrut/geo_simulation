@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0029",
+  "github_issue": 97,
+  "occurrence": "FOUND-0029@A0.3",
+  "task": "128ff5ce8498",
+  "lineage": "vmpipe:128ff5ce8498",
+  "timestamp_utc": "2026-11-20T00:00:00+00:00",
+  "baseline_sha": "190ac610428dcc0978839d633c84a0a1f53bb4e2",
+  "branch": "vmpipe/128ff5ce8498",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Storage writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_geospatial_reference.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_geospatial_reference.py::test_storage_preserves_source_crs"
+    },
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_geospatial_reference.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m geo, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0029/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0029-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0029/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [],
+  "count_changes": {
+    "file_plan_rows": "2299 -> 2311 (+12): five Raster delivery paths; seven administrative paths",
+    "delivery": "1041 -> 1046",
+    "administrative": "975 -> 982",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "GEOSPATIAL_REFERENCE.md",
+    "ADR-022",
+    "ADR-023"
+  ],
+  "dependency": "FOUND-0006; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive binding contract (found_0029_materializar_geospatial_reference_contract.json); reuses geospatial-reference.schema.json v1 via $ref without redeclaring $defs/enums. Shared schema and GEOSPATIAL_REFERENCE.md unchanged. Synchronized projection and manifest entry. No migration or new dependencies.",
+  "divergence": "DELIVERY row pointed to stale /platform/geo-primitives/contracts/...; reconciled to /contexts/raster/contracts-public/... (normative destination of the issue). Recorded in the file plan and file-plan matrix.",
+  "limitations": [
+    "No raster reader, reprojection engine, storage or workflow implemented in this contract issue.",
+    "integration_database not applicable: Banco=N/A.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest suite completa 716 passed, 3 skipped; pytest -m geo contexts/raster/tests/test_geospatial_reference.py 18 passed (marker geo); unittest architecture/roadmap, check_dependencies, doctor, typecheck, sync_contract_registry --check, validate_phase_a..g e validate_final_readiness --check exit 0",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "716 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "pytest -m geo contexts/raster/tests/test_geospatial_reference.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "18 passed"
+    },
+    {
+      "command": "architecture unittest; check_dependencies.py; doctor.py; pnpm typecheck; roadmap_cutover unittest; sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "rc=0; file_plan_rows 2311, delivery_items 1046"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0029_materializar_geospatial_reference_contract.json",
+    "08-delivery/file-plans/FOUND-0029.md",
+    "08-delivery/issues/FOUND-0029.md",
+    "08-delivery/test-plans/FOUND-0029.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0029/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geospatial_reference.py",
+    "contexts/raster/contracts-public/examples/invalid/found-0029.json",
+    "contexts/raster/contracts-public/examples/valid/found-0029.json",
+    "contexts/raster/contracts-public/found_0029_materializar_geospatial_reference_contract.json",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/test_geospatial_reference.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
