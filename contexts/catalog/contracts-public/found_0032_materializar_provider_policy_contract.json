@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0032-provider-policy-persistence.schema.json",
+  "title": "Catalog Provider Policy persistence binding v1",
+  "description": "Immutable Artifact binding for PROVIDER_POLICY.md. The shared provider-policy schema v1 owns all capabilities, decisions and validation and is reused via $ref without redeclaration. No workflow engine, storage or outbox dispatcher is created. Equality of data source, attestation and outbox with the policy is checked by Catalog before persistence; authorization remains server-side.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provider_policy",
+    "artifact",
+    "lineage",
+    "outbox"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "provider_policy": {
+      "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json"
+    },
+    "tenant_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Tenant when applicable; null for global catalog entries."
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "artifact_type",
+        "media_type",
+        "storage_path"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "artifact_type": {
+          "const": "PROVIDER_POLICY"
+        },
+        "media_type": {
+          "const": "application/vnd.geosaas.provider-policy+json"
+        },
+        "storage_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "data_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_source_id",
+        "provider_id"
+      ],
+      "properties": {
+        "data_source_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "provider_id": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/provider_id"
+        }
+      }
+    },
+    "license_attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attestation_id",
+        "provider_policy_id",
+        "provider_id",
+        "policy_version",
+        "attested_by",
+        "attested_at"
+      ],
+      "properties": {
+        "attestation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+        },
+        "provider_policy_id": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/provider_policy_id"
+        },
+        "provider_id": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/provider_id"
+        },
+        "policy_version": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/policy_version"
+        },
+        "attested_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "attested_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supersedes",
+        "source_request_id"
+      ],
+      "properties": {
+        "supersedes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outbox": {
+      "type": "object",
+      "description": "Metadata-only event mapping; never embeds policy content. No dispatcher implementation.",
+      "additionalProperties": false,
+      "required": [
+        "event_type",
+        "provider_policy_id",
+        "provider_id",
+        "policy_version",
+        "actor_id",
+        "correlation_id"
+      ],
+      "properties": {
+        "event_type": {
+          "enum": [
+            "ProviderPolicyPublished",
+            "ProviderPolicySuperseded",
+            "ProviderPolicyRevoked",
+            "LicenseAttested"
+          ]
+        },
+        "provider_policy_id": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/provider_policy_id"
+        },
+        "provider_id": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/provider_id"
+        },
+        "policy_version": {
+          "$ref": "https://schemas.geosaas.local/v1/provider-policy.schema.json#/properties/policy_version"
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason_code": {
+          "type": "string",
+          "description": "Sanitized reason code; no secret or policy content."
+        }
+      }
+    }
+  }
+}
