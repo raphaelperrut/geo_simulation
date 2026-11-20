@@ -1985,7 +1985,7 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
                 "SEQUENTIAL_REUSE topology is incompatible",
             ),
             (
-                "/platform/observability/metrics.py",
+                "/tools/architecture/check_modularity.py",
                 "MULTI_SPRINT_SAME_ISSUE",
                 "MULTI_SPRINT_SAME_ISSUE topology is incompatible",
             ),
