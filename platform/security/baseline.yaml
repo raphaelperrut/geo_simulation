@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "owner": "Security / PLATFORM",
+  "policy": {
+    "secret_management": [
+      "Use secret manager/KMS or equivalent in production and inject credentials at runtime.",
+      "Keep secrets out of source, images, Artifacts, shared configuration, logs and evidence.",
+      "Use rotatable credentials scoped to service, environment and applicable tenant, organization and project. Keep local substitutes separate from production credentials."
+    ],
+    "least_privilege": [
+      "Deny access by default and grant only the actions and resources required per runtime identity.",
+      "Enforce authorization and tenant scope server-side for secret access. Keep runtime and administrative privileges separate."
+    ],
+    "hardening": [
+      "Require TLS outside the trusted host and platform encryption at rest for production stores, backups and volumes.",
+      "Pin, scan and verify release inputs. Preserve provenance and hashes, validate uploads and models, and fail closed on mocks in the production main flow.",
+      "Version this policy and review changes, including allowlist entries. Apply the independent review gate under ADR-084."
+    ]
+  },
+  "scanner": {
+    "mode": "deny-by-default",
+    "allowlist": [
+      {
+        "path": "10-audit/validate_phase_e.py",
+        "line_sha256": "42cb59eca9e7764afc4ec59e987bddb88b9b360071909e688de26257906dce23",
+        "reason": "JSON pointer token list comprehension"
+      },
+      {
+        "path": "contexts/ai/tests/test_ai_backend.py",
+        "line_sha256": "004f745838e8552b22364b42613a3d96c085ea6e8777d1aac5ca3fdb0c2b542f",
+        "reason": "Test extracts a deterministic mock token from its result"
+      },
+      {
+        "path": "contexts/processing/tests/test_diagnostic_bundle.py",
+        "line_sha256": "473141149ed41fabf35ad1a36a81dc8e595eade54c053ef39f8bbb306cf43816",
+        "reason": "Synthetic credential marker for redaction"
+      },
+      {
+        "path": "contexts/processing/tests/test_error_taxonomy.py",
+        "line_sha256": "473141149ed41fabf35ad1a36a81dc8e595eade54c053ef39f8bbb306cf43816",
+        "reason": "Synthetic credential marker for redaction"
+      },
+      {
+        "path": "contexts/processing/tests/test_log_redaction.py",
+        "line_sha256": "6631a14341ac49db8f0a5f1231f868dd6cfcd8b18ff0f4998d1597bcc2df776b",
+        "reason": "Synthetic truncated PEM for redaction"
+      },
+      {
+        "path": "contexts/storage/tests/test_s3_adapter.py",
+        "line_sha256": "52163c57050c7c95933eba314de56145ebbfb65dae21e269d694a817aee9bb6a",
+        "reason": "Integration test reads the access key from the environment"
+      },
+      {
+        "path": "contexts/storage/tests/test_s3_adapter.py",
+        "line_sha256": "9a404c19fbd6c43ab51172f4ddc45e6efaa4f75905c1a07d6c309b1678e89f24",
+        "reason": "Integration test reads the secret key from the environment"
+      }
+    ]
+  }
+}
