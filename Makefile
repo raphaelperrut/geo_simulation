@@ -1,7 +1,8 @@
-.PHONY: help setup doctor lint format format-check typecheck test modularity security-baseline
+.PHONY: help setup doctor lint format format-check typecheck test modularity security-baseline supply-chain
 
 PNPM := corepack pnpm@11.15.0
-SECURITY_PYTHON := platform/security/check_secrets.py platform/security/tests/test_check_secrets.py
+SECURITY_PYTHON := platform/security/check_secrets.py platform/security/tests/test_check_secrets.py \
+	platform/security/supply_chain.py platform/security/tests/test_supply_chain.py
 UV_RUN := uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python
 
 help:
@@ -15,6 +16,7 @@ help:
 	@echo "  test          Run the architecture, roadmap cutover and security unittest suites."
 	@echo "  modularity    Run the canonical full modularity scan."
 	@echo "  security-baseline  Scan the tracked working tree for secrets offline."
+	@echo "  supply-chain  Generate the SBOM and validate pinning and licences offline."
 
 setup:
 	corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup
@@ -45,6 +47,9 @@ test:
 
 security-baseline:
 	$(UV_RUN) --offline python platform/security/check_secrets.py
+
+supply-chain:
+	sh platform/security/generate_sbom.sh
 
 modularity:
 	$(PNPM) run modularity
