@@ -1,0 +1,76 @@
+{
+  "reference": {
+    "crs": "EPSG:4326",
+    "axis_order": "xy",
+    "transform": [
+      0.001,
+      0,
+      -46.65,
+      0,
+      -0.001,
+      -23.5
+    ],
+    "width": 512,
+    "height": 512,
+    "bounds": [
+      -46.65,
+      -24.012,
+      -46.138,
+      -23.5
+    ],
+    "resolution": [
+      0.001,
+      0.001
+    ],
+    "dtype": "float32",
+    "bands": [
+      {
+        "index": 1,
+        "role": "elevation",
+        "unit": "m"
+      }
+    ],
+    "nodata_policy": "PER_BAND",
+    "nodata_values": [
+      -9999
+    ],
+    "alpha_policy": "NONE",
+    "partial_pixel_policy": "COVERAGE_FRACTION",
+    "grid_alignment": "PIXEL_IS_AREA",
+    "rotated_grid": false,
+    "antimeridian_strategy": "NOT_APPLICABLE",
+    "polar_strategy": "NOT_APPLICABLE",
+    "overview_levels": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "validation_status": "VALID"
+  },
+  "screen": {
+    "unit": "CSS_PIXEL",
+    "origin": "TOP_LEFT",
+    "y_axis": "UP",
+    "width_px": 800,
+    "height_px": 600
+  },
+  "map": {
+    "display_crs": "EPSG:4326",
+    "axis_order": "xy",
+    "unit": "metre",
+    "center": [
+      -5165224.373,
+      -2722973.977
+    ],
+    "resolution": 100.0
+  },
+  "transform_chain": [
+    "MAP_TO_CRS",
+    "SCREEN_TO_MAP"
+  ],
+  "geometry_mask": {
+    "shared_transform": false
+  },
+  "golden_tests": []
+}

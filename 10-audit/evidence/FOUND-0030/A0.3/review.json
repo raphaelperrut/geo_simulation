@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0030",
+  "github_issue": 98,
+  "occurrence": "FOUND-0030@A0.3",
+  "task": "9f91737632b8",
+  "lineage": "vmpipe:9f91737632b8",
+  "timestamp_utc": "2026-11-20T00:00:00+00:00",
+  "baseline_sha": "f963f7fc09f491d9e6b5f7458524d3a9dd8705cd",
+  "branch": "vmpipe/9f91737632b8",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Storage writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_screen_map_raster_pixel.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_screen_map_raster_pixel.py::test_pixel_is_area_vs_point; test_grid_rejects_display_crs_and_unexplicit_semantics"
+    },
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/raster/tests/test_screen_map_raster_pixel.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m geo, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0030/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0030-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0030/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [],
+  "count_changes": {
+    "file_plan_rows": "2311 -> 2322 (+11): -2 stale delivery rows; +6 Raster delivery paths; +7 administrative paths",
+    "delivery": "1046 -> 1050",
+    "administrative": "982 -> 989",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "GEOSPATIAL_REFERENCE.md",
+    "ADR-005",
+    "ADR-023"
+  ],
+  "dependency": "FOUND-0029 (PR #347); no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive binding contract (found_0030_definir_primitives_telamaparasterpixel.json); reuses geospatial-reference.schema.json v1 via $ref without redeclaring $defs/enums. Shared schema and GEOSPATIAL_REFERENCE.md unchanged. Synchronized projection and manifest entry. No migration or new dependencies.",
+  "divergence": "DELIVERY rows pointed to stale /platform/geo-primitives/contracts/... and /apps/web/src/contracts/...ts; collapsed into one contract at /contexts/raster/contracts-public/... (normative destination). Recorded in the file plan and file-plan matrix; nothing written to /apps/web/ or Storage.",
+  "limitations": [
+    "No raster reader, tile service, reprojection engine (only EPSG:4326<->3857 analytic; other CRS = blocker), storage or workflow implemented.",
+    "integration_database not applicable: Banco=N/A.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest suite completa 743 passed, 3 skipped; pytest -m geo contexts/raster/tests/test_screen_map_raster_pixel.py 27 passed (marker geo); unittest architecture/roadmap, check_dependencies, doctor, typecheck, sync_contract_registry --check, validate_phase_a..g e validate_final_readiness --check exit 0",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "743 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "pytest -m geo contexts/raster/tests/test_screen_map_raster_pixel.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "27 passed"
+    },
+    {
+      "command": "architecture unittest; check_dependencies.py; doctor.py; pnpm typecheck; roadmap_cutover unittest; sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "rc=0; file_plan_rows 2322, delivery_items 1050"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0030_definir_primitives_telamaparasterpixel.json",
+    "08-delivery/file-plans/FOUND-0030.md",
+    "08-delivery/issues/FOUND-0030.md",
+    "08-delivery/test-plans/FOUND-0030.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0030/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/screen_map_raster_pixel.py",
+    "contexts/raster/contracts-public/examples/invalid/found-0030.json",
+    "contexts/raster/contracts-public/examples/valid/found-0030.json",
+    "contexts/raster/contracts-public/found_0030_definir_primitives_telamaparasterpixel.json",
+    "contexts/raster/domain/screen_map_raster_pixel.py",
+    "contexts/raster/tests/test_screen_map_raster_pixel.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
