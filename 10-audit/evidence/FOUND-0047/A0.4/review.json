@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0047",
+  "github_issue": 115,
+  "occurrence": "FOUND-0047@A0.4",
+  "task": "e7232154f23e",
+  "lineage": "vmpipe:e7232154f23e",
+  "timestamp_utc": "2026-11-20T21:00:00+00:00",
+  "baseline_sha": "0d35bc3fb277de5035fb743d240b7c28ddc1187b",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Os cinco comandos técnicos saíram com código 0 e foram registrados com resultado real.",
+    "O solo-review explícito do Owner é um gate de publicação e integração.",
+    "BLOCKER ou HIGH aberto impede integração."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Escopo limitado a ADR-034 (propagação de ids e tenant; convenção de métricas); sem requisito de produto novo, sem exporter/collector/runtime."
+    },
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_tenant_is_mandatory_and_never_replaced; test_carrier_from_another_tenant_is_rejected; test_metric_labels_are_closed_and_tenant_scoped; test_context_is_immutable"
+    },
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Domínio de Processing reutiliza OPAQUE_ID e EventEnvelope; check_dependencies.py reportou zero violações."
+    },
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-04",
+      "result": "PASS",
+      "evidence": "Comandos obrigatórios nas cinco primeiras entradas de commands, com códigos de saída e resumos."
+    },
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0047/A0.4/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0047-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0047/A0.4/review.json: ids, lineage, comandos com exit code e resultados"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "propagar ids de workflow/operação/job/tentativa e tenant",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_ids_propagate_through_the_whole_hierarchy; test_root_context_inherits_envelope_tenant_and_correlation; test_carrier_schema_is_closed; test_carrier_requires_tenant_and_correlation; test_inner_id_requires_outer_ids_and_ids_are_opaque; test_metric_naming_and_value_conventions"
+    }
+  ],
+  "marker_decision": "pytestmark=contract_api: superfície API=CONSUMER; selector normativo pytest -m contract_api. integration_database/geo/ai_conformance: N/A, não marcados. pnpm test e pnpm e2e: N/A, sem frontend.",
+  "count_changes": {
+    "file_plan_rows": "2427 -> 2438 (+11 PHASE_F_ADMIN; DELIVERY -3 stale +3 novos = 0)",
+    "delivery": "1070 -> 1070",
+    "phase_f_admin": "1074 -> 1085 (+11 ampliação desta issue)",
+    "evidence": "283 -> 283 (review.json passou a EXISTS)",
+    "collision_register_rows": "69 -> 68 (FCR-045 removido)"
+  },
+  "requirements": [
+    "ADR-034",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0046",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "contract_diff": "Sem contrato/schema (convenção em código + testes). Sem migration nem dependências novas.",
+  "divergence": "Rows DELIVERY stale (/platform/observability/tracing.py, /platform/observability/metrics.py, /config/otel-collector.yaml) reconciliadas para contexts/processing/{domain/tracing.py,domain/metrics.py,tests/test_tracing_metrics.py}; sem otel-collector.yaml. FCR-045 (metrics.py x GEO-2602) removido: GEO-2602 passa a ser a única ocorrência do caminho. Matrizes com required_artifact stale corrigidas (PHASE_F_ADMIN).",
+  "limitations": [
+    "Convenção de domínio. Tracer, exporter, collector e configuração de runtime ficam fora do escopo.",
+    "ruff check em contexts/processing falha em E501 pré-existente em diagnostic_bundle.py (FOUND-0045), fora do escopo e dos alvos make."
+  ],
+  "findings": [],
+  "next_owner": "Owner para o solo-review e vmpipe para a publicação.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "Os cinco comandos obrigatórios saíram com código 0. O seletor contract_api passou em 131 testes (13 novos).",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram.",
+      "raw_output_tail": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "mypy strict e tsc --noEmit saíram com código 0.",
+      "raw_output_tail": "Success: no issues found in 4 source files"
+    },
+    {
+      "command": "make doctor",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "82 de 82 verificações passaram.",
+      "raw_output_tail": "SUMMARY: 82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Testes de arquitetura (14 no último alvo) passaram.",
+      "raw_output_tail": "OK"
+    },
+    {
+      "command": "pytest -m contract_api",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "131 passaram e 820 foram desmarcados, incluindo os 13 de tracing/métricas.",
+      "raw_output_tail": "131 passed, 820 deselected"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_tracing_metrics.py",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "13 passaram.",
+      "raw_output_tail": "13 passed"
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "0 violações de arquitetura.",
+      "raw_output_tail": "violations=0"
+    },
+    {
+      "command": ".venv/bin/ruff check + format --check nos 3 arquivos novos",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Lint e formato passaram.",
+      "raw_output_tail": "All checks passed! / 3 files already formatted"
+    },
+    {
+      "command": ".venv/bin/mypy --strict nos 3 arquivos novos",
+      "timestamp_utc": "2026-11-20T21:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Tipagem passou.",
+      "raw_output_tail": "Success: no issues found in 3 source files"
+    }
+  ],
+  "changed_files": [
+    "08-delivery/file-plans/FOUND-0047.md",
+    "08-delivery/issues/FOUND-0047.md",
+    "08-delivery/test-plans/FOUND-0047.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0047/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_phase_f_shared_path_validation.py",
+    "contexts/processing/domain/metrics.py",
+    "contexts/processing/domain/tracing.py",
+    "contexts/processing/tests/test_tracing_metrics.py"
+  ],
+  "sha256": {
+    "contexts/processing/domain/tracing.py": "cc7b194837b0a3185518d09ad793bb5af17a207606b263259e50e897553ac398",
+    "contexts/processing/domain/metrics.py": "dc131295b44d190184f5e188bbe1809173fb364a38e80b5fc8127f653ef9b494",
+    "contexts/processing/tests/test_tracing_metrics.py": "8e411392cc37b6243f24f884a356616b8efe2873553e4db8cbc7c4f6a480e205"
+  }
+}
