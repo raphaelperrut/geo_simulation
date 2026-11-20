@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0044",
+  "github_issue": 112,
+  "occurrence": "FOUND-0044@A0.4",
+  "task": "e6f48c4032ba",
+  "lineage": "vmpipe:e6f48c4032ba",
+  "timestamp_utc": "2026-11-20T19:30:00+00:00",
+  "baseline_sha": "c85f1dd0447aa09a5f0e71eb10b56b9dd3dc2570",
+  "branch": "vmpipe/e6f48c4032ba",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; AI and Storage not written"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_catalog_matches_contract_and_errors_md: limitado a ERRORS.md + ADR-035"
+    },
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_cross_tenant_error_has_no_other_tenant_data; test_domain_invariants_and_immutability"
+    },
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_examples_projection_and_single_definition; taxonomia inline única; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: make lint, make typecheck, make test, pytest -m contract_api, suite vmpipe"
+    },
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0044/A0.4/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0044-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0044/A0.4/review.json: ids, lineage, comandos e resultados"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "códigos estáveis, retryability e safe messages",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_retryability_follows_adr_035; test_secrets_in_exception_never_leave; test_exception_mapping_and_fallback"
+    }
+  ],
+  "marker_decision": "pytestmark=contract_api: superfície API=CONTRACT; selector normativo pytest -m contract_api (29 passed).",
+  "count_changes": {
+    "file_plan_rows": "2374 -> 2385 (+11)",
+    "delivery": "1067 -> 1071",
+    "note": "gate 05 waiver, nunca PASS"
+  },
+  "requirements": [
+    "ERRORS.md",
+    "ADR-035",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0006",
+  "environment": {
+    "python": "3.12.10"
+  },
+  "contract_diff": "Um contrato persistence aditivo com taxonomia inline única (sem errors.schema.json compartilhado). Projeção 05-contracts byte-igual; entrada idempotente no manifest. Sem migration nem dependências novas.",
+  "divergence": "Row DELIVERY /platform/contracts-kernel/api/found_0044_definir_taxonomia_de_erros.yaml stale reconciliada para contexts/processing/contracts-public/found_0044_definir_taxonomia_de_erros_persistence.json (decisão do dono). /platform/geo-primitives/ não escrito.",
+  "limitations": [
+    "Sem handler HTTP/transporte; apenas taxonomia, mapping e safe messages.",
+    "Estado remoto de issue/PR não consultado; publicação é do vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "pytest -m contract_api 29 passed, 219 deselected; ver commands[]",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests -m contract_api",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "29 passed, 219 deselected"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0044_definir_taxonomia_de_erros_persistence.json",
+    "08-delivery/file-plans/FOUND-0044.md",
+    "08-delivery/issues/FOUND-0044.md",
+    "08-delivery/test-plans/FOUND-0044.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0044/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/processing/contracts-public/examples/invalid/found-0044.json",
+    "contexts/processing/contracts-public/examples/valid/found-0044.json",
+    "contexts/processing/contracts-public/found_0044_definir_taxonomia_de_erros_persistence.json",
+    "contexts/processing/domain/error_taxonomy.py",
+    "contexts/processing/tests/test_error_taxonomy.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
