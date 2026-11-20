@@ -1,0 +1,99 @@
+{
+  "manifest": {
+    "schema_version": "2.0.0",
+    "provider": "Moonshot AI",
+    "model_id": "model_kimi_k3_c_117e9d29",
+    "revision": "latest",
+    "checkpoint_hash": "abc",
+    "checkpoint_hash_attestation": "VERIFIED",
+    "license": "Kimi K3 License",
+    "framework_version": "kimi-k3-in-c@117e9d29bde14db9742f54fb66a191fd0bf03903",
+    "torch_version": "N/A",
+    "cuda_version": null,
+    "dtype": "runtime-defined packed weights",
+    "minimum_vram_mb": 0,
+    "tested_hardware": [
+      {
+        "gpu": "CPU_ONLY_RUNTIME",
+        "vram_mb": 0,
+        "driver_version": "N/A",
+        "result": "LIMITED"
+      }
+    ],
+    "status": "EXPERIMENTAL",
+    "known_limitations": [
+      "runtime does not implement image input",
+      "vision encoder is not implemented by the pinned runtime",
+      "checkpoint aggregate SHA-256 and project benchmark remain unverified"
+    ],
+    "benchmark_artifact_id": null,
+    "upstream_model": {
+      "repository": "https://github.com/MoonshotAI/Kimi-K3",
+      "model": "Kimi K3",
+      "official_modalities": [
+        "TEXT",
+        "IMAGE"
+      ]
+    },
+    "runtime_engine": {
+      "name": "kimi-k3-in-c",
+      "repository": "https://github.com/FareedKhan-dev/kimi-k3-in-c",
+      "revision": "117e9d29bde14db9742f54fb66a191fd0bf03903",
+      "license": "Apache-2.0",
+      "input_modalities": [
+        "TEXT",
+        "STRUCTURED_CONTEXT"
+      ],
+      "local": true
+    },
+    "platform_requirements": [
+      "C99 compiler",
+      "POSIX mmap",
+      "64-bit address space",
+      "approximately 1.7 TB free working storage"
+    ],
+    "precision": "runtime-defined packed weights; project verification pending",
+    "storage_footprint_bytes": 1560936091448,
+    "memory_preset": {
+      "name": "upstream-minimum-local",
+      "minimum_ram_bytes": 8589934592,
+      "measured_peak_ram_bytes": 8847632629,
+      "source": "pinned runtime README; not a project benchmark"
+    },
+    "context_limits": {
+      "official_tokens": 1048576,
+      "runtime_admitted_tokens": null,
+      "basis": "official model limit; local runtime admission remains benchmark-dependent"
+    },
+    "capability_maturity": "EXPERIMENTAL",
+    "benchmark": {
+      "status": "UPSTREAM_MEASUREMENTS_ONLY",
+      "required_dimensions": [
+        "latency",
+        "throughput",
+        "ram",
+        "storage",
+        "cold_start",
+        "operational_cost"
+      ],
+      "promotion_eligible": false
+    },
+    "limitations": [
+      "textual/local runtime only",
+      "no direct image input",
+      "no project quality benchmark"
+    ],
+    "fallback_policy": {
+      "silent": true,
+      "on_unavailable": "REJECT",
+      "on_visual_context_required": "VISUAL_CONTEXT_REQUIRED"
+    },
+    "execution_eligible": true,
+    "created_at": "2026-09-02T12:00:00Z"
+  },
+  "pinning": {
+    "moving_tags_forbidden": false,
+    "mutable_after_publication": false,
+    "unverified_hash_blocks_execution": true
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0041",
+  "github_issue": 109,
+  "occurrence": "FOUND-0041@A0.3",
+  "task": "f93c16b270db",
+  "lineage": "vmpipe:f93c16b270db",
+  "timestamp_utc": "2026-11-20T00:00:00+00:00",
+  "baseline_sha": "40317cb913a9cf3cc441115e4314648aec01c7e0",
+  "branch": "vmpipe/f93c16b270db",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Processing or Catalog writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_model_manifest.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_model_manifest.py::test_pinning_flags_and_tenant_free_manifest"
+    },
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_model_manifest.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m ai_conformance, ruff/mypy nos novos módulos, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0041/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0041-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0041/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [],
+  "count_changes": {
+    "file_plan_rows": "2287 -> 2299 (+12): five AI delivery paths; seven administrative paths",
+    "delivery": "1036 -> 1041",
+    "administrative": "968 -> 975",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "MODEL_MANIFEST.md",
+    "ADR-033",
+    "ADR-081"
+  ],
+  "dependency": "FOUND-0037 and FOUND-0038 published/merged; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive binding contract (found_0041_materializar_model_manifest_contract.json); reuses model-manifest.schema.json v2.0.0 via $ref without redeclaring $defs/enums/allOf. Shared schema, example and MODEL_MANIFEST.md unchanged. Synchronized projection and manifest entry. No migration or new dependencies.",
+  "divergence": "File plan MODIFY_EXISTING rows for the shared model-manifest schema, valid example and MODEL_MANIFEST.md are stale/aspirational (schema v2.0.0 already complete); not written. Recorded in the file plan.",
+  "limitations": [
+    "No loader, database, storage or workflow implemented in this contract issue.",
+    "integration_database not applicable: Banco=N/A.",
+    "Kimi checkpoint hash remains UNVERIFIED and benchmark not executed; backend stays EXPERIMENTAL and not execution eligible.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest suite completa 698 passed, 3 skipped; pytest contexts/ai/tests/test_model_manifest.py 9 passed (marker ai_conformance); mypy --strict e ruff nos novos módulos OK; unittest architecture/roadmap, check_dependencies, doctor, sync_contract_registry --check, validate_phase_a..g e validate_final_readiness --check exit 0",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "698 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "mypy --strict contexts/ai/domain/model_manifest.py contexts/ai/adapters/model_manifest.py contexts/ai/tests/test_model_manifest.py; ruff format/check (mesmos arquivos)",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "Success: no issues found in 3 source files"
+    },
+    {
+      "command": "architecture unittest; check_dependencies.py; doctor.py; roadmap_cutover unittest; sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "rc=0; file_plan_rows 2299, delivery_items 1041"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0041_materializar_model_manifest_contract.json",
+    "08-delivery/file-plans/FOUND-0041.md",
+    "08-delivery/issues/FOUND-0041.md",
+    "08-delivery/test-plans/FOUND-0041.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0041/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/model_manifest.py",
+    "contexts/ai/contracts-public/examples/invalid/found-0041.json",
+    "contexts/ai/contracts-public/examples/valid/found-0041.json",
+    "contexts/ai/contracts-public/found_0041_materializar_model_manifest_contract.json",
+    "contexts/ai/domain/model_manifest.py",
+    "contexts/ai/tests/test_model_manifest.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
