@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "raphaelperrut/geo_simulation",
+  "issue": "FOUND-0048",
+  "github_issue": 116,
+  "occurrence": "FOUND-0048@A0.4",
+  "sprint": "A0.4",
+  "task": "495115cf6f45",
+  "lineage": "vmpipe:495115cf6f45",
+  "evidence_id": "10-audit/evidence/FOUND-0048/A0.4/review.json",
+  "timestamp_utc": "2026-11-20T21:18:20+00:00",
+  "baseline_sha": "cc02d37d060667c69e6c8da6c1355006ebf7b061",
+  "base_branch": "main",
+  "remote_tracking_sha": "cc02d37d060667c69e6c8da6c1355006ebf7b061",
+  "branch": "vmpipe/495115cf6f45",
+  "pull_request": null,
+  "writer": "Codex/vmpipe",
+  "owner": "Security / PLATFORM",
+  "implementation_status": "DONE",
+  "dependency": {
+    "issue": "FOUND-0001",
+    "github_issue": 8,
+    "remote_state": "closed"
+  },
+  "remote_issue_state": "open",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": {
+    "cross_vendor_review": "PENDING_VMPIPE",
+    "scope_and_boundary_checks": "Conferência local de file plan, contexto e boundaries concluída. Checagens de publicação seguem pelo pipeline.",
+    "owner_solo_review": "PENDING_OWNER_APPROVAL",
+    "technical_checks": "PASS"
+  },
+  "requirements": [
+    "ADR-036",
+    "ADR-061",
+    "ADR-063",
+    "ADR-084"
+  ],
+  "work": "Política versionada de segredos, privilégios mínimos e hardening. Scanner offline com detecção por assinaturas e entropia, allowlist por linha e mensagens redigidas.",
+  "contracts": "N/A — política e ferramenta locais, conforme a issue.",
+  "migrations": "N/A — nenhuma alteração em armazenamento ou dados.",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "git": "git version 2.43.0",
+    "notes": "Usados cache uv gravável e cópia gravável do store pnpm local para o check offline do doctor."
+  },
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Comparação do diff com o objetivo e os ADRs: política, verificação local, testes e registros de governança."
+    },
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "A política exige credencial contextual, autorização server-side, integridade e proveniência. A suíte verifica saída redigida e operações locais sobre o Git."
+    },
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Scanner e testes pertencem a Security / PLATFORM e usam a biblioteca padrão. O validador arquitetural reportou zero violações."
+    },
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-04",
+      "result": "PASS",
+      "evidence": "make lint, make typecheck, make doctor, make test, make security-baseline e seletor pytest da suíte, com saídas registradas em commands."
+    },
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "ADR-084 e decisão explícita do Owner, com controles compensatórios antes da publicação e integração."
+    },
+    {
+      "criterion_id": "AC-FOUND-0048-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Este handoff inclui caminhos, hashes, lineage, comandos, resultados, pendências e rollback."
+    }
+  ],
+  "validation_status": "PASS",
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-20T21:16:09Z",
+      "finished_at_utc": "2026-11-20T21:16:11Z",
+      "exit_code": 0,
+      "summary": "Ruff e ESLint passaram. Ruff incluiu os dois arquivos Python da entrega.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-20T21:16:11Z",
+      "finished_at_utc": "2026-11-20T21:16:11Z",
+      "exit_code": 0,
+      "summary": "mypy strict e TypeScript passaram. mypy incluiu os dois arquivos Python da entrega.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": "2026-11-20T21:16:11Z",
+      "finished_at_utc": "2026-11-20T21:16:13Z",
+      "exit_code": 0,
+      "summary": "82/82 checks da toolchain passaram.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-20T21:16:13Z",
+      "finished_at_utc": "2026-11-20T21:16:18Z",
+      "exit_code": 0,
+      "summary": "unittest descobriu 108 testes. Arquitetura 88, roadmap 11 e scanner 9. Os 9 testes do scanner passaram.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ],
+      "observations": [
+        "Um teste preexistente de roadmap está condicionado a snapshot local do Project (GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING). Snapshot ausente; os demais 107 testes passaram."
+      ]
+    },
+    {
+      "command": "make security-baseline",
+      "started_at_utc": "2026-11-20T21:16:20Z",
+      "finished_at_utc": "2026-11-20T21:16:21Z",
+      "exit_code": 0,
+      "summary": "Scanned 1800 tracked files. Violating lines: 0.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ],
+      "observations": [
+        "Git index original do vmpipe, sem staging da entrega."
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q platform/security/tests",
+      "started_at_utc": "2026-11-20T21:16:19Z",
+      "finished_at_utc": "2026-11-20T21:16:19Z",
+      "exit_code": 0,
+      "summary": "9 passed, 2 subtests passed in 0.53s",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ]
+    },
+    {
+      "command": "make format-check",
+      "started_at_utc": "2026-11-20T21:16:18Z",
+      "finished_at_utc": "2026-11-20T21:16:19Z",
+      "exit_code": 0,
+      "summary": "Prettier e Ruff passaram, incluindo scanner e suíte.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ]
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-11-20T21:16:19Z",
+      "finished_at_utc": "2026-11-20T21:16:20Z",
+      "exit_code": 0,
+      "summary": "SUMMARY tracked_sources=75 python_files=75 typescript_files=0 import_linter_packages=10 import_linter_executed=true violations=0",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python /tmp/vmpipe-0048-snapshot.py",
+      "started_at_utc": "2026-11-20T21:18:18Z",
+      "finished_at_utc": "2026-11-20T21:18:20Z",
+      "exit_code": 0,
+      "summary": "Scanned 1804 tracked files. Violating lines: 0.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-04"
+      ],
+      "observations": [
+        "Copiados os arquivos do índice e os novos caminhos da entrega para um diretório descartável, com git init e git add apenas na cópia. Executado check_secrets.py --root apontando para essa cópia."
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-20T21:14:15Z",
+      "finished_at_utc": "2026-11-20T21:14:17Z",
+      "exit_code": 0,
+      "summary": "155 fontes e projeções sincronizadas. Sem diff de contratos.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_a.py",
+      "started_at_utc": "2026-11-20T21:14:17Z",
+      "finished_at_utc": "2026-11-20T21:14:18Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase A concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_b.py",
+      "started_at_utc": "2026-11-20T21:14:18Z",
+      "finished_at_utc": "2026-11-20T21:14:18Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase B concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_c.py",
+      "started_at_utc": "2026-11-20T21:14:18Z",
+      "finished_at_utc": "2026-11-20T21:14:19Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase C concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_d.py",
+      "started_at_utc": "2026-11-20T21:14:19Z",
+      "finished_at_utc": "2026-11-20T21:14:22Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase D concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_e.py",
+      "started_at_utc": "2026-11-20T21:14:22Z",
+      "finished_at_utc": "2026-11-20T21:14:22Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase E concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_f.py",
+      "started_at_utc": "2026-11-20T21:15:10Z",
+      "finished_at_utc": "2026-11-20T21:15:10Z",
+      "exit_code": 0,
+      "summary": "Validação da Fase F concluída com zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-20T21:15:10Z",
+      "finished_at_utc": "2026-11-20T21:15:11Z",
+      "exit_code": 0,
+      "summary": "Atestação atualizada e validada com 2414 linhas no plano e zero erros.",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q 10-audit/tests",
+      "started_at_utc": "2026-11-20T21:15:11Z",
+      "finished_at_utc": "2026-11-20T21:15:44Z",
+      "exit_code": 0,
+      "summary": "109 passed, 205 subtests passed in 32.48s",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-06"
+      ]
+    },
+    {
+      "command": "bash /tmp/vmpipe-0048-full.sh",
+      "started_at_utc": "2026-11-20T21:16:01Z",
+      "finished_at_utc": "2026-11-20T21:16:55Z",
+      "exit_code": 0,
+      "summary": "Comando integral vmpipe. 930 passed, 3 skipped, 243 subtests passed in 39.93s",
+      "criterion_ids": [
+        "AC-FOUND-0048-GATE-03",
+        "AC-FOUND-0048-GATE-04",
+        "AC-FOUND-0048-GATE-06"
+      ],
+      "observations": [
+        "Executados pytest; unittest de arquitetura e roadmap; verificação de boundaries; Ruff lint e format; mypy; TypeScript; doctor; registro de contratos e validadores A–G e final-readiness. Ambiente já preparado."
+      ]
+    }
+  ],
+  "changed_files": [
+    "08-delivery/file-plans/FOUND-0048.md",
+    "08-delivery/issues/FOUND-0048.md",
+    "08-delivery/test-plans/FOUND-0048.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0048/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "Makefile",
+    "platform/security/README.md",
+    "platform/security/baseline.yaml",
+    "platform/security/check_secrets.py",
+    "platform/security/tests/test_check_secrets.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": [
+      {
+        "path": "08-delivery/file-plans/FOUND-0048.md",
+        "sha256": "441d96572e6b13475c6baf19cfd68bfee9cf332491effa30c826930073be4f2d"
+      },
+      {
+        "path": "08-delivery/issues/FOUND-0048.md",
+        "sha256": "6036d40832425d027a8f4a2b1c447b920cbab27c10cc8f99fb95b06e99a5b70a"
+      },
+      {
+        "path": "08-delivery/test-plans/FOUND-0048.md",
+        "sha256": "d94fea52478a2f6e198398958427b25d79d961edecc0e902321509238020d0ba"
+      },
+      {
+        "path": "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+        "sha256": "67ba92acbec1fe51ab94814436536837dd04309403b959c803ae2cb9963ff995"
+      },
+      {
+        "path": "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+        "sha256": "bca62d76056076107b72ec9a4f66ed5f0758a067ee294d08c7f9a54a44ed4f63"
+      },
+      {
+        "path": "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+        "sha256": "09ee4164e901325258f5d1b13c09287d1ee113a0f715d2d4c65e0a045c537608"
+      },
+      {
+        "path": "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+        "sha256": "45eaf53e89827d971769a7869219cc70fd99bea03949044860a14f9e57b503df"
+      },
+      {
+        "path": "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+        "sha256": "bec2d634c580dceacb4d7be37ea6b93dec5871fb021f2c68e6e17196fb0dee2d"
+      },
+      {
+        "path": "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+        "sha256": "f3e4a7277b1e3d650958409d9ce80ec21a4a6e59da6b5684cc046963ff4f3cbb"
+      },
+      {
+        "path": "10-audit/final-readiness-validation.json",
+        "sha256": "ce6afbbae675c6eb5a90adff78892b580e86618f477d2d8ac8647242ca610d31"
+      },
+      {
+        "path": "10-audit/occurrence_dependencies.py",
+        "sha256": "0f11c54ac253bb7fe41dc8039eceef7c1b11c805dd4a40761fe4ee171bbdb8fa"
+      },
+      {
+        "path": "10-audit/phase-f-validation.json",
+        "sha256": "7785595e5f590359e25ecfa7cc8cf29a99e64a82369823991ea8a90da7edfcc0"
+      },
+      {
+        "path": "Makefile",
+        "sha256": "13627ed96dc79f6920c0da5bb955f60d0a5964733ea35630b50281a0a1b3a2dc"
+      },
+      {
+        "path": "platform/security/README.md",
+        "sha256": "d74c223856e5caa23a691425d2c5a58b451fec39a619a73c3296a0e6c3022450"
+      },
+      {
+        "path": "platform/security/baseline.yaml",
+        "sha256": "7b998171aed54e4a4c01393089c093be8acc9544e593f546efac0e0d7a23f560"
+      },
+      {
+        "path": "platform/security/check_secrets.py",
+        "sha256": "1908fcb3cc5a1d489c50dc792414d8e7592e8af6f799cda8b7cafce71890f6eb"
+      },
+      {
+        "path": "platform/security/tests/test_check_secrets.py",
+        "sha256": "b5691d30b603145d5bb18a1f496254c777d846a5e30b6e081babd7cf3a678542"
+      }
+    ],
+    "cutoff": "O hash do próprio bundle é reservado para a publicação do vmpipe."
+  },
+  "count_changes": {
+    "occurrence_file_plan_rows": "7 → 18, 12 linhas PHASE_F_ADMIN adicionadas e um destino DELIVERY retirado. Dois destinos DELIVERY reconciliados e evidência marcada EXISTS.",
+    "global_file_plan_rows": "2403 → 2414, soma das três categorias.",
+    "delivery": "1072 → 1071, pela retirada do workflow deferido.",
+    "phase_f_admin": "1048 → 1060, pelas 12 ampliações explícitas no file plan.",
+    "evidence": "283 → 283, com mudança de estado da evidência da ocorrência.",
+    "repository_files": "1800 → 1804, pela baseline, scanner, teste e review.json.",
+    "json_files_checked": "388 → 389, pelo review.json.",
+    "markdown_links_checked": "2497 → 2500, pelo link à política e dois links à evidência.",
+    "collision_paths": "69 → 69, o Makefile foi registrado como PHASE_F_ADMIN e o workflow retirado não era colisão."
+  },
+  "limitations": [
+    "A verificação heurística cobre o conteúdo dos arquivos rastreados no working tree. Histórico Git, dados codificados e enforcement de runtime permanecem fora da cobertura.",
+    "A programação da ligação do alvo ao CI fica na issue própria. A publicação e a integração ficam a cargo do vmpipe e do Owner.",
+    "A matriz de ocorrências conserva o estado histórico da revalidação da Fase F. A matriz de revisão de issues e a ficha registram DONE na tarefa."
+  ],
+  "findings": [],
+  "next_owner": "Owner para solo-review e vmpipe para revisão cruzada e publicação.",
+  "rollback": "Antes da integração, reverter somente o diff desta tarefa. Depois da integração, usar git revert revisado em branch dedicada, preservando o registro de evidências. Nenhuma migração de dados."
+}

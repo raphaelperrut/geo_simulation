@@ -1,6 +1,7 @@
-.PHONY: help setup doctor lint format format-check typecheck test modularity
+.PHONY: help setup doctor lint format format-check typecheck test modularity security-baseline
 
 PNPM := corepack pnpm@11.15.0
+SECURITY_PYTHON := platform/security/check_secrets.py platform/security/tests/test_check_secrets.py
 UV_RUN := uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python
 
 help:
@@ -11,8 +12,9 @@ help:
 	@echo "  format        Format explicit Python and TypeScript targets."
 	@echo "  format-check  Check formatting without modifying files."
 	@echo "  typecheck     Run mypy strict and TypeScript noEmit."
-	@echo "  test          Run the CI unittest suites (architecture and roadmap cutover)."
+	@echo "  test          Run the architecture, roadmap cutover and security unittest suites."
 	@echo "  modularity    Run the canonical full modularity scan."
+	@echo "  security-baseline  Scan the tracked working tree for secrets offline."
 
 setup:
 	corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup
@@ -22,19 +24,27 @@ doctor:
 
 lint:
 	$(PNPM) run lint
+	$(UV_RUN) ruff check $(SECURITY_PYTHON)
 
 format:
 	$(PNPM) run format
+	$(UV_RUN) ruff format $(SECURITY_PYTHON)
 
 format-check:
 	$(PNPM) run format-check
+	$(UV_RUN) ruff format --check $(SECURITY_PYTHON)
 
 typecheck:
 	$(PNPM) run typecheck
+	$(UV_RUN) mypy --strict $(SECURITY_PYTHON)
 
 test:
 	$(UV_RUN) python -m unittest discover -s tools/architecture/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'
+	$(UV_RUN) python -m unittest discover -s platform/security/tests -p 'test_*.py'
+
+security-baseline:
+	$(UV_RUN) --offline python platform/security/check_secrets.py
 
 modularity:
 	$(PNPM) run modularity
