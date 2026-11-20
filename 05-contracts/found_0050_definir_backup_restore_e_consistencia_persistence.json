@@ -1,0 +1,332 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0050-backup-restore.schema.json",
+  "title": "Storage backup, restore and consistency persistence v1",
+  "description": "Persistence contract for BackupSet and RestorePoint (ADR-039). EXTENDS FOUND-0023 by $ref: tenancy/UUIDv7 patterns come from found-0023; none is redefined. A BackupSet is immutable and must cover all four planes (database, objects, configs, manifests), each item with sha256, size and tenant-scoped source reference, all captured at one consistency_point_at. A RestorePoint targets one BackupSet of the same tenant, is verified item by item (sha256 re-check) and may only reach RESTORED when every plane is verified and the consistency check passed. Backups hold references: the retention/GC contract (FOUND-0024) must not collect anything a BackupSet references. RPO/RTO and schedules are configuration, not fixed here. Contract only: no ORM, table, job or runtime is declared.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "tenancy",
+    "backup_sets",
+    "restore_points",
+    "created_at",
+    "version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "tenancy": {
+      "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy"
+    },
+    "backup_sets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "backup_set_id",
+          "tenant_id",
+          "immutable",
+          "consistency_point_at",
+          "completed_at",
+          "coverage",
+          "status",
+          "provenance"
+        ],
+        "properties": {
+          "backup_set_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "tenant_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "immutable": {
+            "const": true
+          },
+          "consistency_point_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "coverage": {
+            "type": "array",
+            "minItems": 4,
+            "allOf": [
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "database"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "objects"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "configs"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              },
+              {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "const": "manifests"
+                    }
+                  },
+                  "required": [
+                    "kind"
+                  ]
+                }
+              }
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "source_ref",
+                "sha256",
+                "size_bytes"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "database",
+                    "objects",
+                    "configs",
+                    "manifests"
+                  ]
+                },
+                "source_ref": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 500,
+                  "pattern": "^[^\\s]+$"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "size_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          },
+          "status": {
+            "enum": [
+              "COMPLETE",
+              "FAILED"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "source",
+              "recorded_at"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        }
+      }
+    },
+    "restore_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "restore_point_id",
+          "backup_set_id",
+          "tenant_id",
+          "status",
+          "verification",
+          "requested_at",
+          "provenance"
+        ],
+        "properties": {
+          "restore_point_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "backup_set_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "tenant_id": {
+            "$ref": "https://schemas.geosaas.local/v1/found-0023-artifact-lineage.schema.json#/properties/tenancy/properties/tenant_id"
+          },
+          "status": {
+            "enum": [
+              "REQUESTED",
+              "VERIFYING",
+              "RESTORED",
+              "FAILED"
+            ]
+          },
+          "verification": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "database_verified",
+              "objects_verified",
+              "configs_verified",
+              "manifests_verified",
+              "consistency_checked"
+            ],
+            "properties": {
+              "database_verified": {
+                "type": "boolean"
+              },
+              "objects_verified": {
+                "type": "boolean"
+              },
+              "configs_verified": {
+                "type": "boolean"
+              },
+              "manifests_verified": {
+                "type": "boolean"
+              },
+              "consistency_checked": {
+                "type": "boolean"
+              }
+            }
+          },
+          "requested_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "restored_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor",
+              "source",
+              "recorded_at"
+            ],
+            "properties": {
+              "actor": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "source": {
+                "type": "string",
+                "minLength": 8,
+                "maxLength": 160,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+              },
+              "recorded_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "RESTORED"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "restored_at"
+              ],
+              "properties": {
+                "verification": {
+                  "properties": {
+                    "database_verified": {
+                      "const": true
+                    },
+                    "objects_verified": {
+                      "const": true
+                    },
+                    "configs_verified": {
+                      "const": true
+                    },
+                    "manifests_verified": {
+                      "const": true
+                    },
+                    "consistency_checked": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}
