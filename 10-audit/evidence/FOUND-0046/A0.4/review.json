@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0046",
+  "github_issue": 114,
+  "occurrence": "FOUND-0046@A0.4",
+  "task": "94d61ed255a1",
+  "lineage": "vmpipe:94d61ed255a1",
+  "timestamp_utc": "2026-11-20T20:29:07+00:00",
+  "baseline_sha": "fc244ac7fb1c5dfc16f5db17971f55a6d5ff326c",
+  "branch": "vmpipe/94d61ed255a1",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Codex conferiu o diff e reproduziu as validações do código escrito por Claude.",
+    "A conferência de contexto e de paths foi executada localmente; o pipeline do vmpipe fará sua própria verificação ao publicar.",
+    "O solo-review explícito do Owner é um gate de publicação e integração.",
+    "Os cinco comandos técnicos saíram com código 0. BLOCKER ou HIGH aberto impede integração."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_closed_schema_rejects_unknown_and_payload_fields: escopo limitado a ADR-034 (campos, escopo, redaction, níveis); sem requisito de produto novo"
+    },
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_tenant_is_mandatory_and_never_mixed; test_entry_inherits_envelope_correlation_and_scope; test_correlation_id_must_be_opaque; test_scope_and_entry_invariants_and_immutability"
+    },
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "redact reutiliza redact_text da FOUND-0045 dentro de Processing. O validador check_dependencies.py reportou zero violações."
+    },
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-04",
+      "result": "PASS",
+      "evidence": "Comandos obrigatórios nas cinco primeiras entradas de commands, com códigos de saída e resumos."
+    },
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0046/A0.4/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0046-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0046/A0.4/review.json: ids, lineage, comandos com exit code e resultados"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "campos, escopo, redaction e níveis",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_secrets_never_reach_the_serialized_record; test_header_blocklist_and_other_values; test_info_and_debug_carry_no_error_data; test_exception_is_logged_as_type_and_code_only; test_prod_rejects_debug_and_promotion_never_carries_it"
+    }
+  ],
+  "marker_decision": "pytestmark=contract_api: superfície API=CONSUMER; selector normativo pytest -m contract_api. integration_database/geo/ai_conformance: N/A, não marcados.",
+  "count_changes": {
+    "file_plan_rows": "2395 -> 2403 (+8: +9 PHASE_F_ADMIN e -1 DELIVERY)",
+    "delivery": "1073 -> 1072 (-3 destinos stale, +2 arquivos de Processing)",
+    "phase_f_admin": "1039 -> 1048 (+9: 4 matrizes de dependência e revisão, matriz de planos, 2 projeções de validação, validador de contagens e atestação legada)",
+    "evidence": "283 -> 283 (entrada de review.json passou a EXISTS)",
+    "repository_files": "1797 -> 1800 (+2 arquivos Python e +1 bundle de evidência)",
+    "json_files_checked": "387 -> 388 (+1 bundle de evidência)",
+    "markdown_links_checked": "2495 -> 2497 (+2 links do handoff)"
+  },
+  "requirements": [
+    "ADR-034",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0026",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "execution_notes": [
+      "O cache padrão do uv era somente leitura. As novas execuções dos alvos make usaram UV_CACHE_DIR no diretório temporário gravável.",
+      "O make doctor usou pnpm_config_store_dir apontando para uma cópia gravável do cache local para o check offline de lockfile.",
+      "O seletor pytest usou .venv/bin no PATH e PYTEST_ADDOPTS=-q."
+    ]
+  },
+  "contract_diff": "Sem contrato/schema (convenção em código + testes). Sem migration nem dependências novas.",
+  "divergence": "Rows DELIVERY stale (/platform/observability/logging.py, /config/logging.yaml, /tests/observability/test_log_redaction.py) reconciliadas para contexts/processing/{domain/logging.py,tests/test_log_redaction.py}; sem logging.yaml (níveis/formato em código). 4 matrizes com required_artifact stale corrigidas (PHASE_F_ADMIN).",
+  "limitations": [
+    "Convenção de domínio. Logger, handler, exporter e configuração de runtime ficam fora do escopo.",
+    "Os alvos make usam as superfícies declaradas no Makefile. Ruff e mypy foram executados diretamente nos dois arquivos de Processing.",
+    "A matriz de ocorrência mantém o status da baseline documental exigido pelo validador da Fase F. A matriz de issues registra DONE para a FOUND-0046."
+  ],
+  "findings": [],
+  "next_owner": "Owner para o solo-review e vmpipe para a publicação.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "Os cinco comandos obrigatórios saíram com código 0. O seletor contract_api passou em 118 testes. A suíte completa do vmpipe também saiu com código 0.",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-20T20:26:29Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram.",
+      "raw_output_tail": "corepack pnpm@11.15.0 run lint\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\n$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\""
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-20T20:26:29Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "mypy strict passou em 2 arquivos e tsc --noEmit saiu com código 0.",
+      "raw_output_tail": "corepack pnpm@11.15.0 run typecheck\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nSuccess: no issues found in 2 source files\n$ tsc --project tsconfig.base.json --noEmit"
+    },
+    {
+      "command": "make doctor",
+      "timestamp_utc": "2026-11-20T20:27:30Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "82 de 82 verificações passaram, incluindo os dois lockfiles offline.",
+      "raw_output_tail": "PASS [CHECK] venv:pyvenv-cfg: /srv/vmpipe/projects/raphaelperrut__geo_simulation/tasks/94d61ed255a1/repo/.venv/pyvenv.cfg\nPASS [CHECK] venv:known-uv-managed-origin: bounded known-path detection; pyvenv home/executable outside known uv roots\nPASS [CHECK] venv:audit-dependencies: jsonschema+PyYAML available\nPASS [CHECK] make:targets: doctor,format,format-check,help,lint,modularity,setup,test,typecheck\nPASS [CHECK] make:setup-bootstrap: ['corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup']\nPASS [CHECK] make:checks-without-bootstrap-override: 1\nPASS [INFO] make:host: available\nSUMMARY: 82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-20T20:26:29Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "88 testes de arquitetura passaram. Roadmap cutover executou 11 testes, com 1 skip.",
+      "raw_output_tail": "OK\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n......s....\n----------------------------------------------------------------------\nRan 11 tests in 0.003s\n\nOK (skipped=1)"
+    },
+    {
+      "command": "pytest -m contract_api",
+      "timestamp_utc": "2026-11-20T20:26:20Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "118 passaram e 806 foram desmarcados, incluindo a execução dos 24 testes de redaction.",
+      "raw_output_tail": "........................................................................ [ 61%]\n..............................................                           [100%]\n118 passed, 806 deselected in 1.21s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_log_redaction.py",
+      "timestamp_utc": "2026-11-20T20:26:20Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "24 passaram.",
+      "raw_output_tail": "........................                                                 [100%]\n24 passed in 0.09s"
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "timestamp_utc": "2026-11-20T20:26:20Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "0 violações de arquitetura.",
+      "raw_output_tail": "SUMMARY tracked_sources=74 python_files=74 typescript_files=0 import_linter_packages=10 import_linter_executed=true violations=0"
+    },
+    {
+      "command": ".venv/bin/ruff check contexts/processing/domain/logging.py contexts/processing/tests/test_log_redaction.py",
+      "timestamp_utc": "2026-11-20T20:27:37Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Lint dos dois arquivos de Processing passou.",
+      "raw_output_tail": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/ruff format --check contexts/processing/domain/logging.py contexts/processing/tests/test_log_redaction.py",
+      "timestamp_utc": "2026-11-20T20:27:37Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Os dois arquivos de Processing já estavam formatados.",
+      "raw_output_tail": "2 files already formatted"
+    },
+    {
+      "command": ".venv/bin/mypy --strict contexts/processing/domain/logging.py contexts/processing/tests/test_log_redaction.py",
+      "timestamp_utc": "2026-11-20T20:27:37Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "A tipagem dos dois arquivos de Processing passou.",
+      "raw_output_tail": "Success: no issues found in 2 source files"
+    }
+  ],
+  "changed_files": [
+    "08-delivery/file-plans/FOUND-0046.md",
+    "08-delivery/issues/FOUND-0046.md",
+    "08-delivery/test-plans/FOUND-0046.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0046/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/processing/domain/logging.py",
+    "contexts/processing/tests/test_log_redaction.py"
+  ],
+  "implementation_source": {
+    "writer": "Claude/vmpipe",
+    "recovery": "Código e testes restaurados byte a byte dos objetos Git locais da tentativa anterior.",
+    "git_blobs": {
+      "contexts/processing/domain/logging.py": "041deb5a26a423aaac065ababf94e5721fb23157",
+      "contexts/processing/tests/test_log_redaction.py": "01f4879336e15cd1937242e2d4ddfca7f94321fc"
+    }
+  },
+  "sha256": {
+    "contexts/processing/domain/logging.py": "15f9666c8b6266455656715c8aab87f94786d35ac09fdeb71b17cbf00d7ee8c5",
+    "contexts/processing/tests/test_log_redaction.py": "527a94d92f70ff0c49f5e4bf7fd97dfa28eac2c52dfa9a7c6680cbe1fb8978fa"
+  },
+  "remote_issue_state": {
+    "114": "open",
+    "94": "closed (completed)"
+  },
+  "vmpipe_suite": {
+    "method": "Uma execução local da suíte completa fornecida na tarefa, usando os caches temporários descritos em environment.",
+    "timestamp_utc": "2026-11-20T20:28:27Z",
+    "exit_code": 0,
+    "result": "PASS",
+    "summary": "Pytest: 921 passaram, 3 skips e 241 subtestes passaram. Demais verificações de arquitetura, toolchain e governança passaram.",
+    "raw_output_tail": "PASS pytest\n...........                                                            [100%]\n921 passed, 3 skipped, 241 subtests passed in 37.92s\nPASS arch-unittest\nPASS arch-boundaries\nPASS ruff-check\nPASS ruff-format\nPASS mypy\nPASS typecheck\nPASS doctor\nPASS sync-contract-registry\nPASS phase-a\nPASS phase-b\nPASS phase-c\nPASS phase-d\nPASS phase-e\nPASS phase-f\nPASS phase-g\nPASS final-readiness\nPASS roadmap-unittest"
+  }
+}
