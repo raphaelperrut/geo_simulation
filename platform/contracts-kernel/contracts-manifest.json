@@ -482,6 +482,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "ai-found-0039-routing-contract-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/found_0039_materializar_routing_contract.json",
+      "projection": "05-contracts/found_0039_materializar_routing_contract.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "ai-model-manifest-md",
       "category": "document",
       "owner": "AI",

@@ -1,0 +1,123 @@
+{
+  "admissions": {
+    "planner": {
+      "decision": {
+        "schema_version": "1.0.0",
+        "routing_decision_id": "route_planner_0001",
+        "tenant_id": "ten_01HXYZ123456",
+        "organization_id": "org_01HXYZ123456",
+        "operation": "image.plan.v1",
+        "candidate_order": [
+          "backend_planner_01",
+          "backend_planner_02"
+        ],
+        "selected_candidate": "backend_planner_01",
+        "rejected_candidates": [
+          {
+            "candidate_id": "backend_rejected_01",
+            "reason_codes": [
+              "LICENSE_BLOCKED"
+            ]
+          }
+        ],
+        "allow_fallback": true,
+        "maximum_fallbacks": 1,
+        "effective_backend_id": "backend_planner_01",
+        "effective_model_manifest_id": "model_planner_0001",
+        "backend_changed_by_fallback": false,
+        "fallback_history": [],
+        "created_at": "2026-07-15T18:00:00Z",
+        "decision_hash": "c848ea6c85b84b457a6592fa2b9bbbd5956742ccb7eb287f42ca0b8ce8e00d29"
+      },
+      "candidate_production_status": {
+        "backend_planner_01": "PRODUCTION",
+        "backend_planner_02": "PRODUCTION"
+      }
+    },
+    "segmenter": {
+      "decision": {
+        "schema_version": "1.0.0",
+        "routing_decision_id": "route_segmenter_0001",
+        "tenant_id": "ten_01HXYZ123456",
+        "organization_id": "org_01HXYZ123456",
+        "operation": "image.segment.v1",
+        "candidate_order": [
+          "backend_segment_01"
+        ],
+        "selected_candidate": "backend_segment_01",
+        "rejected_candidates": [
+          {
+            "candidate_id": "backend_rejected_01",
+            "reason_codes": [
+              "LICENSE_BLOCKED"
+            ]
+          }
+        ],
+        "allow_fallback": true,
+        "maximum_fallbacks": 1,
+        "effective_backend_id": "backend_segment_01",
+        "effective_model_manifest_id": "model_segmenter_0001",
+        "backend_changed_by_fallback": false,
+        "fallback_history": [],
+        "created_at": "2026-07-15T18:00:00Z",
+        "decision_hash": "cc6155270560f8be52135311f8c087185e2ce964449c31231b6aae24d7ff70ff"
+      },
+      "candidate_production_status": {
+        "backend_segment_01": "PRODUCTION"
+      }
+    },
+    "editor": {
+      "decision": {
+        "schema_version": "1.0.0",
+        "routing_decision_id": "route_editor_0001",
+        "tenant_id": "ten_01HXYZ123456",
+        "organization_id": "org_01HXYZ123456",
+        "operation": "image.edit.v1",
+        "candidate_order": [
+          "backend_editor_01",
+          "backend_editor_02"
+        ],
+        "selected_candidate": "backend_editor_01",
+        "rejected_candidates": [
+          {
+            "candidate_id": "backend_rejected_01",
+            "reason_codes": [
+              "LICENSE_BLOCKED"
+            ]
+          }
+        ],
+        "allow_fallback": true,
+        "maximum_fallbacks": 1,
+        "effective_backend_id": "backend_editor_01",
+        "effective_model_manifest_id": "model_editor_0001",
+        "backend_changed_by_fallback": false,
+        "fallback_history": [],
+        "created_at": "2026-07-15T18:00:00Z",
+        "decision_hash": "6a67cbaedf064fa48844c516f8125292209821c1c85fc520df40b507aecf5b1f"
+      },
+      "candidate_production_status": {
+        "backend_editor_01": "PRODUCTION",
+        "backend_editor_02": "CANARY"
+      }
+    }
+  },
+  "editor_preconditions": {
+    "planner_result_valid": true,
+    "policy_valid": true,
+    "capability_valid": true,
+    "schema_valid": true,
+    "mask_artifact_valid": true,
+    "prompt_bundle_valid": true
+  },
+  "prompt_bundle": {
+    "prompt_bundle_id": "pb_01HXYZ123456",
+    "maximum_fallbacks": 1,
+    "limit_source": "PROMPT_BUNDLE"
+  },
+  "fallback_visibility": {
+    "ui_shows_effective_backend": true,
+    "audit_records_effective_backend": true,
+    "audit_records_reason": true,
+    "audit_records_history": true
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0039",
+  "github_issue": 107,
+  "occurrence": "FOUND-0039@A0.3",
+  "task": "7716aedf4fe8",
+  "lineage": "vmpipe:7716aedf4fe8",
+  "timestamp_utc": "2026-11-20T00:40:11.765378+00:00",
+  "baseline_sha": "b6d4aab340e982e01a4a424864998e4ec43be6f9",
+  "branch": "vmpipe/7716aedf4fe8",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Processing or Catalog writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_routing.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_routing.py::test_tenant_isolation_and_no_model_names"
+    },
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_routing.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m ai_conformance, ruff/mypy on new modules, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0039/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0039-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0039/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "roteamento determinístico e auditável",
+      "evidence": "test_determinism_same_input_same_hash, test_rejected_candidates_and_selection_bindings"
+    },
+    {
+      "criterion": "mostrar backend efetivo e limitar fallback",
+      "evidence": "test_fallback_visible_and_never_silent, test_fallback_limit_comes_from_prompt_bundle, test_experimental_never_replaces_production"
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2261 -> 2275 (+14): five AI delivery paths; nine administrative paths",
+    "delivery": "1026 -> 1031",
+    "administrative": "952 -> 961",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "ROUTING.md",
+    "ADR-030",
+    "ADR-081"
+  ],
+  "dependency": "FOUND-0037 and FOUND-0038 published/merged; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive decision/policy contract (found_0039_materializar_routing_contract.json); reuses routing.schema.json and capability-registry production_status via $ref without redeclaring shared enums. Shared schema unchanged. Synchronized projection and manifest entry. No migration or new dependencies.",
+  "limitations": [
+    "No routing runtime, database, storage or outbox dispatcher implemented in this contract issue.",
+    "integration_database not applicable: Banco=CONTRACT, metadata-only outbox.",
+    "Authorization and policy evaluation remain application/service obligations.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest suite completa 678 passed, 3 skipped; pytest contexts/ai/tests/test_routing.py 15 passed (marker ai_conformance); mypy --strict e ruff format nos novos módulos OK; unittest architecture/roadmap, check_dependencies, doctor, sync_contract_registry --check, validate_phase_a..g e validate_final_readiness --check exit 0",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "678 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "mypy --strict contexts/ai/domain/routing.py contexts/ai/adapters/routing.py contexts/ai/tests/test_routing.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "Success: no issues found in 3 source files"
+    },
+    {
+      "command": "architecture unittest; check_dependencies.py; doctor.py; roadmap_cutover unittest; sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "rc=0; file_plan_rows 2275, delivery_items 1031, repository_files 1718, json_files_checked 336, planned_file_rows 2275"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/ROUTING.md",
+    "05-contracts/found_0039_materializar_routing_contract.json",
+    "08-delivery/file-plans/FOUND-0039.md",
+    "08-delivery/issues/FOUND-0039.md",
+    "08-delivery/test-plans/FOUND-0039.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0039/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/routing.py",
+    "contexts/ai/contracts-public/ROUTING.md",
+    "contexts/ai/contracts-public/examples/invalid/found-0039.json",
+    "contexts/ai/contracts-public/examples/valid/found-0039.json",
+    "contexts/ai/contracts-public/found_0039_materializar_routing_contract.json",
+    "contexts/ai/domain/routing.py",
+    "contexts/ai/tests/test_routing.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
