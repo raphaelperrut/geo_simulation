@@ -1,0 +1,128 @@
+{
+  "plan": {
+    "schema_version": "1.0.0",
+    "plan_id": "plan_edit_0001",
+    "plan_version": 1,
+    "workflow_run_id": "run_01HXYZ123456",
+    "tenant_id": "ten_01HXYZ123456",
+    "organization_id": "org_01HXYZ123456",
+    "project_id": "prj_01HXYZ123456",
+    "operations_dag": [
+      {
+        "operation_id": "op_plan_0001",
+        "depends_on": []
+      },
+      {
+        "operation_id": "op_mask_0001",
+        "depends_on": [
+          "op_edit_0001"
+        ]
+      },
+      {
+        "operation_id": "op_compile_0001",
+        "depends_on": [
+          "op_plan_0001",
+          "op_mask_0001"
+        ]
+      },
+      {
+        "operation_id": "op_edit_0001",
+        "depends_on": [
+          "op_mask_0001",
+          "op_compile_0001"
+        ]
+      }
+    ],
+    "routing_decisions": [
+      "route_planner_0001",
+      "route_segmenter_0001",
+      "route_editor_0001"
+    ],
+    "provider_policy_snapshot_ids": [
+      "pol_snapshot_0001"
+    ],
+    "quality_gate_ids": [
+      "qg_01HXYZ123456"
+    ],
+    "retry_policy": {
+      "maximum_attempts": 2,
+      "backoff_strategy": "EXPONENTIAL_JITTER"
+    },
+    "cancellation_policy": {
+      "cooperative": true,
+      "checkpoints": [
+        "BEFORE_DOWNLOAD",
+        "BEFORE_MODEL_LOAD",
+        "BEFORE_INFERENCE",
+        "BETWEEN_TILES",
+        "BEFORE_COMPOSITION",
+        "BEFORE_PUBLICATION"
+      ]
+    },
+    "created_at": "2026-07-15T18:00:00Z",
+    "plan_hash": "XYZ"
+  },
+  "planner_result_ref": {
+    "planner_result_id": "pr_01HXYZ123456",
+    "planner_result_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "visual_context_required": true
+  },
+  "operations": [
+    {
+      "operation_id": "op_plan_0001",
+      "capability_id": "image.plan.v1",
+      "input_artifact_kinds": [],
+      "output_artifact_kind": "PLANNER_RESULT",
+      "routing_decision_id": "route_planner_0001",
+      "model_manifest_id": "model_planner_0001",
+      "queue": "ai-planning",
+      "required_vram_mb": 0
+    },
+    {
+      "operation_id": "op_mask_0001",
+      "capability_id": "mask.segment.v1",
+      "input_artifact_kinds": [
+        "PLANNER_RESULT"
+      ],
+      "output_artifact_kind": "MASK_PLAN",
+      "routing_decision_id": "route_segmenter_0001",
+      "model_manifest_id": "model_segmenter_0001",
+      "queue": "ai-segmentation",
+      "required_vram_mb": 8192
+    },
+    {
+      "operation_id": "op_compile_0001",
+      "capability_id": "prompt.compile.v1",
+      "input_artifact_kinds": [
+        "PLANNER_RESULT",
+        "MASK_ARTIFACT"
+      ],
+      "output_artifact_kind": "PROMPT_BUNDLE",
+      "prompt_bundle_id": "pb_01HXYZ123456",
+      "queue": "ai-planning",
+      "required_vram_mb": 0
+    },
+    {
+      "operation_id": "op_edit_0001",
+      "capability_id": "image.edit.v1",
+      "input_artifact_kinds": [
+        "MASK_PLAN",
+        "PROMPT_BUNDLE"
+      ],
+      "output_artifact_kind": "IMAGE_ARTIFACT",
+      "routing_decision_id": "route_editor_0001",
+      "prompt_bundle_id": "pb_01HXYZ123456",
+      "model_manifest_id": "model_editor_0001",
+      "queue": "ai-editing",
+      "required_vram_mb": 24576
+    }
+  ],
+  "quality_gates": {
+    "calls_router": true
+  },
+  "replanning": {
+    "mutates_existing_plan": true,
+    "new_version_required": true,
+    "new_hash_required": true
+  }
+}

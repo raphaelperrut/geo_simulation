@@ -1,27 +1,28 @@
 # Plano de testes e critérios — FOUND-0040
 
 - **Issue:** Materializar Execution Plan Contract
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
-- **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
+- **Regra:** este plano mapeia critérios e oráculos; registra resultados factuais; waiver não equivale a PASS.
 
 ## Perfis de execução previstos
 
-- `make lint` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make typecheck` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `make test` — seletor normativo; deve ser materializado/confirmado durante a implementação.
-- `pytest -m ai_conformance` — seletor normativo; deve ser materializado/confirmado durante a implementação.
+- `make lint` — executado nesta tarefa; resultado bruto em `review.json`.
+- `make typecheck` — executado nesta tarefa; resultado bruto em `review.json`.
+- `make test` — executado nesta tarefa; resultado bruto em `review.json`.
+- `pytest -m integration_database` — N/A: Banco=`N/A`, sem DB real; gate necessário é `ai_conformance`.
+- `pytest -m ai_conformance` — executado nesta tarefa; resultado bruto em `review.json`.
 
 ## Critérios canônicos e oráculos
 
 | ID | Tipo | Critério | Oráculo canônico | Teste Fase F | Evidência planejada | Estado |
 |---|---|---|---|---|---|---|
-| `AC-FOUND-0040-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-01.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0040-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-02.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0040-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-03.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0040-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos normativos do sprint (`make lint`, `make test`, `make doctor` e checks aplicáveis); retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-04.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0040-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Aprovação registrada por reviewer independente sem blocker aberto. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-05.json` | `NOT_EXECUTED` |
-| `AC-FOUND-0040-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e evidências: ids, hashes, lineage/correlation, comandos e resultados registrados. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/gates/AC-FOUND-0040-GATE-06.json` | `NOT_EXECUTED` |
+| `AC-FOUND-0040-GATE-01` | `ISSUE_GATE` | não inventa requisito de produto ainda não aprovado na Fase B; | Comparar diff com issue, baseline, contrato e ADR; nenhuma capacidade fora do escopo pode ser introduzida. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/0` | `PASS_SELF_CHECK` |
+| `AC-FOUND-0040-GATE-02` | `ISSUE_GATE` | respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis; | Testes/revisão de arquitetura demonstram tenant scoping, autorização, lineage e imutabilidade aplicáveis. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/1` | `PASS_SELF_CHECK` |
+| `AC-FOUND-0040-GATE-03` | `ISSUE_GATE` | não cria dependência circular, função redundante ou módulo genérico sem owner; | Validator de dependências/ownership passa sem ciclos, duplicidade de owner ou módulo genérico sem responsável. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/2` | `PASS_SELF_CHECK` |
+| `AC-FOUND-0040-GATE-04` | `ISSUE_GATE` | lint/typecheck/test/doctor aplicáveis passam; | Executar os comandos normativos do sprint (`make lint`, `make test`, `make doctor` e checks aplicáveis); retorno zero, sem skip não justificado. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/3` | `PASS` |
+| `AC-FOUND-0040-GATE-05` | `ISSUE_GATE` | revisão independente concluída; | Aprovação registrada por reviewer independente sem blocker aberto. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/4` | `WAIVED_BY_OWNER_SOLO_DEV` |
+| `AC-FOUND-0040-GATE-06` | `ISSUE_GATE` | evidências anexadas ao handoff. | Inspecionar handoff e evidências: ids, hashes, lineage/correlation, comandos e resultados registrados. | `ISSUE_COMPLETENESS_REVIEW` | `/10-audit/evidence/FOUND-0040/A0.3/review.json#/criteria/5` | `PASS_SELF_CHECK` |
 
 ## Gate por ocorrência
 
@@ -39,3 +40,14 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Execução — tarefa vmpipe 033dd889ad28
+
+`contexts/ai/tests/test_execution_plan.py` usa o marker `ai_conformance` e cobre: reuso por `$ref` sem redeclarar `$defs`/enums, DAG acíclico e determinístico, `plan_hash` reproduzível e imutabilidade, replanejamento com nova versão/hash, ordem plan → mask.segment.v1 → compile → image.edit.v1, MaskPlan que não satisfaz Mask Artifact, `VISUAL_CONTEXT_REQUIRED` interrompendo a construção, quality gate sem router, editor ligado a routing/PromptBundle, tenant scoping e ausência de nomes de modelo. `integration_database` é N/A.
+
+Contagens: 2275→2287 linhas (+5 DELIVERY e +7 PHASE_F_ADMIN), 1031→1036 DELIVERY, 961→968 PHASE_F_ADMIN; EVIDENCE=283 inalterado. Seis gates inalterados.
+Gate 05: waiver do Owner `WAIVED_BY_OWNER_SOLO_DEV`, expiração `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`, sem PASS.
+
+## Resultado final
+
+Ver comandos e resultados brutos em `review.json` (ocorrência A0.3).

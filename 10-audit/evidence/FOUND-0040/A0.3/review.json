@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0040",
+  "github_issue": 108,
+  "occurrence": "FOUND-0040@A0.3",
+  "task": "033dd889ad28",
+  "lineage": "vmpipe:033dd889ad28",
+  "timestamp_utc": "2026-11-20T00:57:05.717681+00:00",
+  "baseline_sha": "fa6f04a184ca051fa69d9c77e1fadc1fe23dc439",
+  "branch": "vmpipe/033dd889ad28",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Processing or Catalog writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_execution_plan.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_execution_plan.py::test_tenant_scoping_and_no_model_names"
+    },
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/ai/tests/test_execution_plan.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m ai_conformance, ruff/mypy nos novos módulos, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0040/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0040-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0040/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [],
+  "count_changes": {
+    "file_plan_rows": "2275 -> 2287 (+12): five AI delivery paths; seven administrative paths",
+    "delivery": "1031 -> 1036",
+    "administrative": "961 -> 968",
+    "evidence": "283 unchanged",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "EXECUTION_PLAN.md",
+    "ADR-031",
+    "ADR-081"
+  ],
+  "dependency": "FOUND-0019, FOUND-0034 and FOUND-0039 published/merged; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive binding contract (found_0040_materializar_execution_plan_contract.json); reuses execution-plan.schema.json via $ref without redeclaring shared defs/enums. Shared schema unchanged. Synchronized projection and manifest entry. 05-contracts/EXECUTION_PLAN.md and the Processing copy untouched (byte-equal projection of a read-only consumer file). No migration or new dependencies.",
+  "divergence": "File plan row MODIFY_EXISTING /contexts/processing/contracts-public/EXECUTION_PLAN.md is stale/out of owner; not written, per owner decision 'altere só o contexto owner'. Recorded in the file plan.",
+  "limitations": [
+    "No scheduler, database, storage or workflow implemented in this contract issue.",
+    "integration_database not applicable: Banco=N/A.",
+    "Authorization and policy evaluation remain application/service obligations.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest suite completa 689 passed, 3 skipped; pytest contexts/ai/tests/test_execution_plan.py 11 passed (marker ai_conformance); mypy --strict e ruff format nos novos módulos OK; unittest architecture/roadmap, check_dependencies, doctor, sync_contract_registry --check, validate_phase_a..g e validate_final_readiness --check exit 0",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "689 passed, 3 skipped, 241 subtests passed"
+    },
+    {
+      "command": "mypy --strict contexts/ai/domain/execution_plan.py contexts/ai/adapters/execution_plan.py contexts/ai/tests/test_execution_plan.py; ruff format --check (mesmos arquivos)",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "Success: no issues found in 3 source files"
+    },
+    {
+      "command": "architecture unittest; check_dependencies.py; doctor.py; roadmap_cutover unittest; sync_contract_registry.py --check; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "rc=0; file_plan_rows 2287, delivery_items 1036"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0040_materializar_execution_plan_contract.json",
+    "08-delivery/file-plans/FOUND-0040.md",
+    "08-delivery/issues/FOUND-0040.md",
+    "08-delivery/test-plans/FOUND-0040.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0040/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/execution_plan.py",
+    "contexts/ai/contracts-public/examples/invalid/found-0040.json",
+    "contexts/ai/contracts-public/examples/valid/found-0040.json",
+    "contexts/ai/contracts-public/found_0040_materializar_execution_plan_contract.json",
+    "contexts/ai/domain/execution_plan.py",
+    "contexts/ai/tests/test_execution_plan.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
