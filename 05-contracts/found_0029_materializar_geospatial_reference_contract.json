@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0029-geospatial-reference-contract.schema.json",
+  "title": "Geospatial Reference binding contract v1",
+  "description": "Binding contract for GEOSPATIAL_REFERENCE.md (ADR-022, ADR-023). The shared v1 geospatial-reference schema owns the grid, nodata, alpha, antimeridian and polar vocabulary and is reused by $ref, never redeclared. The binding adds the explicit API/storage/reprojection/measurement semantics. No raster runtime, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reference",
+    "api",
+    "storage",
+    "reprojection",
+    "measurement"
+  ],
+  "properties": {
+    "reference": {
+      "$ref": "https://schemas.geosaas.local/v1/geospatial-reference.schema.json"
+    },
+    "api": {
+      "type": "object",
+      "description": "Geographic API surface: GeoJSON in WGS 84, longitude then latitude.",
+      "additionalProperties": false,
+      "required": [
+        "geometry_format",
+        "crs",
+        "coordinate_order"
+      ],
+      "properties": {
+        "geometry_format": {
+          "const": "GeoJSON"
+        },
+        "crs": {
+          "const": "EPSG:4326"
+        },
+        "coordinate_order": {
+          "const": "LONGITUDE_LATITUDE"
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "description": "Storage preserves the source CRS and records its WKT/EPSG definition.",
+      "additionalProperties": false,
+      "required": [
+        "preserve_source_crs",
+        "crs_epsg",
+        "crs_wkt"
+      ],
+      "properties": {
+        "preserve_source_crs": {
+          "const": true
+        },
+        "crs_epsg": {
+          "type": "string",
+          "pattern": "^EPSG:[0-9]+$"
+        },
+        "crs_wkt": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "reprojection": {
+      "type": "object",
+      "description": "Reprojection records target grid, resampling method and known error.",
+      "additionalProperties": false,
+      "required": [
+        "data_kind",
+        "target_grid",
+        "method",
+        "known_error"
+      ],
+      "properties": {
+        "data_kind": {
+          "enum": [
+            "CATEGORICAL",
+            "MASK",
+            "CONTINUOUS"
+          ]
+        },
+        "target_grid": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "crs",
+            "resolution"
+          ],
+          "properties": {
+            "crs": {
+              "type": "string",
+              "minLength": 1
+            },
+            "resolution": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        "method": {
+          "enum": [
+            "NEAREST",
+            "COVERAGE",
+            "BILINEAR",
+            "CUBIC"
+          ]
+        },
+        "known_error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "description": "Area and distance always declare unit and CRS; geodesic and projected results are not interchangeable.",
+      "additionalProperties": false,
+      "required": [
+        "area_unit",
+        "distance_unit",
+        "crs",
+        "method"
+      ],
+      "properties": {
+        "area_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "distance_unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crs": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "enum": [
+            "GEODESIC",
+            "PROJECTED"
+          ]
+        }
+      }
+    }
+  }
+}

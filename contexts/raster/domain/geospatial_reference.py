@@ -1,0 +1,81 @@
+"""Geospatial Reference domain: frozen values for the Raster aggregates.
+
+Aggregates: RasterDataset, GridSpec, PatchSpec, TilePyramid. No runtime I/O.
+"""
+
+from dataclasses import dataclass
+
+CATEGORICAL = "CATEGORICAL"
+MASK = "MASK"
+CONTINUOUS = "CONTINUOUS"
+ALLOWED_METHODS = {
+    CATEGORICAL: ("NEAREST",),
+    MASK: ("NEAREST", "COVERAGE"),
+    CONTINUOUS: ("BILINEAR", "CUBIC"),
+}
+
+
+def allowed_methods(data_kind: str) -> tuple[str, ...]:
+    """Resampling methods permitted for a data kind (ADR-023)."""
+    return ALLOWED_METHODS[data_kind]
+
+
+@dataclass(frozen=True)
+class GridSpec:
+    """Immutable grid definition in the source CRS."""
+
+    crs: str
+    transform: tuple[float, float, float, float, float, float]
+    width: int
+    height: int
+    rotated: bool
+
+    def __post_init__(self) -> None:
+        if self.width < 1 or self.height < 1:
+            raise ValueError("grid dimensions must be positive")
+        shear = self.transform[1] != 0 or self.transform[3] != 0
+        if shear != self.rotated:
+            raise ValueError("rotated grid must be declared, never treated as north-up")
+
+
+@dataclass(frozen=True)
+class PatchSpec:
+    """Window over a grid, in pixels."""
+
+    col_off: int
+    row_off: int
+    width: int
+    height: int
+
+    def __post_init__(self) -> None:
+        if self.col_off < 0 or self.row_off < 0 or self.width < 1 or self.height < 1:
+            raise ValueError("patch must be a positive in-grid window")
+
+    def within(self, grid: GridSpec) -> bool:
+        return self.col_off + self.width <= grid.width and self.row_off + self.height <= grid.height
+
+
+@dataclass(frozen=True)
+class TilePyramid:
+    """Overview levels (decimation factors >= 2) of a grid."""
+
+    levels: tuple[int, ...]
+
+    def __post_init__(self) -> None:
+        if any(level < 2 for level in self.levels):
+            raise ValueError("overview levels must be >= 2")
+        if len(set(self.levels)) != len(self.levels):
+            raise ValueError("overview levels must be unique")
+
+
+@dataclass(frozen=True)
+class RasterDataset:
+    """Dataset aggregate root: grid, pyramid and explicit pixel semantics."""
+
+    grid: GridSpec
+    pyramid: TilePyramid
+    nodata_policy: str
+    alpha_policy: str
+    partial_pixel_policy: str
+    antimeridian_strategy: str
+    polar_strategy: str
