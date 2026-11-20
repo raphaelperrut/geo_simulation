@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "provider_policy": {
+    "schema_version": "1.0.0",
+    "provider_policy_id": "pp_01HXYZ123456",
+    "provider_id": "google-satellite",
+    "policy_version": "2026-07-15",
+    "effective_from": "2026-07-15T18:00:00Z",
+    "effective_until": null,
+    "capabilities": {
+      "can_view": true,
+      "can_cache_temporarily": false,
+      "can_persist_source_pixels": false,
+      "can_use_for_inference": false,
+      "can_create_derivative": false,
+      "can_export_composite": false,
+      "can_export_source_pixels": false
+    },
+    "maximum_cache_ttl_seconds": 0,
+    "required_attribution": [
+      "Google"
+    ],
+    "required_attestation": true,
+    "jurisdictions": [
+      "BR"
+    ],
+    "terms_uri": "https://example.invalid/terms",
+    "default_decision": "DENY",
+    "reason_codes": [
+      "REFERENCE_VISUAL_ONLY"
+    ],
+    "legal_review_id": null
+  },
+  "tenant_id": null,
+  "artifact": {
+    "artifact_id": "01900000-0000-7000-8000-000000000032",
+    "artifact_type": "PROVIDER_POLICY",
+    "media_type": "application/vnd.geosaas.provider-policy+json",
+    "storage_path": "artifacts/provider-policy/pp_01HXYZ123456/2026-07-15.json"
+  },
+  "data_source": {
+    "data_source_id": "01900000-0000-7000-8000-000000000033",
+    "provider_id": "google-satellite"
+  },
+  "license_attestation": {
+    "attestation_id": "01900000-0000-7000-8000-000000000034",
+    "provider_policy_id": "pp_01HXYZ123456",
+    "provider_id": "google-satellite",
+    "policy_version": "2026-07-15",
+    "attested_by": "owner_solo_dev",
+    "attested_at": "2026-07-15T18:30:00Z",
+    "valid_until": null
+  },
+  "lineage": {
+    "supersedes": null,
+    "source_request_id": "req_found_0032_0001"
+  },
+  "outbox": {
+    "event_type": "ProviderPolicyPublished",
+    "provider_policy_id": "pp_01HXYZ123456",
+    "provider_id": "google-satellite",
+    "policy_version": "2026-07-15",
+    "actor_id": "owner_solo_dev",
+    "correlation_id": "corr_found_0032_0001"
+  }
+}
