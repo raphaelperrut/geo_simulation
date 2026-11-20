@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0043",
+  "github_issue": 111,
+  "occurrence": "FOUND-0043@A0.4",
+  "task": "afefb6dc7078",
+  "lineage": "vmpipe:afefb6dc7078",
+  "timestamp_utc": "2026-11-20T18:39:00.108580+00:00",
+  "baseline_sha": "34ee5e199ab42fe3d91407fb73b0782c46ddf4af",
+  "branch": "vmpipe/afefb6dc7078",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; AI and Storage not written"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/processing/tests/test_quality_gate.py::test_category_is_attribute_and_no_hardcoded_threshold; nenhum threshold/métrica nova"
+    },
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/processing/tests/test_quality_gate.py::test_immutability_tenancy_lineage_and_time"
+    },
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/processing/tests/test_quality_gate.py::test_contract_schema_reuse_and_examples; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: make lint, make typecheck, make test, pytest -m geo, pytest -m ai_conformance, suite vmpipe"
+    },
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0043/A0.4/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0043-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0043/A0.4/review.json: ids, lineage, comandos e resultados"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "separar métricas técnicas e semânticas",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "category é atributo de Metric (enum compartilhado)"
+    },
+    {
+      "criterion": "incluir revisão humana cega e taxa de rejeição",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "blind_human_score/rejection_rate + BLIND_REQUIRED exige evidence_required"
+    }
+  ],
+  "marker_decision": "pytestmark=[geo, ai_conformance]: o test plan lista ambos como seletores normativos e nenhuma superfície é CONTRACT (Geo=CONSUMER, IA=CONSUMER). Double-marker legítimo: cada seletor coleta o arquivo uma vez; a suíte completa coleta cada teste uma vez (8 testes), sem dupla coleta; make test não afetado.",
+  "count_changes": {
+    "file_plan_rows": "2363 -> 2374 (+11): 4 DELIVERY novos e 7 PHASE_F_ADMIN; a row stale /tests/conformance/... foi reescrita para contexts/processing/tests/test_quality_gate.py (sem nova row)",
+    "delivery": "1063 -> 1067",
+    "administrative": "1017 -> 1024",
+    "evidence": "283 inalterado",
+    "acceptance": "6 inalterados; gate 05 waiver, nunca PASS"
+  },
+  "requirements": [
+    "QUALITY_GATE.md",
+    "ADR-032",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0040",
+  "environment": {
+    "python": "3.12.10"
+  },
+  "contract_diff": "Um contrato aditivo (found_0043_materializar_quality_gate_contract.json) com $ref ao quality-gate.schema.json sem redeclarar enums. Schema compartilhado e QUALITY_GATE.md inalterados. Projeção em 05-contracts byte-igual e entrada idempotente no manifest. Sem migration nem dependências novas.",
+  "divergence": "Row DELIVERY /tests/conformance/test_quality_gate_contract.py stale (/tests/ inexistente) reconciliada para contexts/processing/tests/test_quality_gate.py. Rows MODIFY_EXISTING de QUALITY_GATE.md e do schema compartilhado são aspiracionais, não escritas. /platform/geo-primitives/ e /platform/contracts-kernel/api/ não escritos.",
+  "limitations": [
+    "Sem avaliador, scheduler, storage ou workflow nesta issue de contrato.",
+    "Thresholds não definidos aqui: vêm de gates aprovados.",
+    "Autorização de override permanece obrigação de application/service.",
+    "Estado remoto de issue/PR não consultado; publicação é do vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "make lint rc=0; make typecheck rc=0; make test rc=0 (Ran 11 tests OK, skipped=1); pytest -m geo 150 passed, 701 deselected; pytest -m ai_conformance 154 passed, 697 deselected; test_quality_gate.py 8 passed; mypy --strict e ruff nos novos módulos OK",
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "Success: no issues found in 2 source files; tsc --noEmit"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "Ran 11 tests in 0.004s; OK (skipped=1)"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -m geo -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "150 passed, 701 deselected"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -m ai_conformance -q",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "154 passed, 697 deselected"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0043_materializar_quality_gate_contract.json",
+    "08-delivery/file-plans/FOUND-0043.md",
+    "08-delivery/issues/FOUND-0043.md",
+    "08-delivery/test-plans/FOUND-0043.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0043/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/processing/contracts-public/examples/invalid/found-0043.json",
+    "contexts/processing/contracts-public/examples/valid/found-0043.json",
+    "contexts/processing/contracts-public/found_0043_materializar_quality_gate_contract.json",
+    "contexts/processing/domain/quality_gate.py",
+    "contexts/processing/tests/test_quality_gate.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}

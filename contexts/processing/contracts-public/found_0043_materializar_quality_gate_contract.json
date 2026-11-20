@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0043-quality-gate-contract.schema.json",
+  "title": "Quality Gate binding contract v1",
+  "description": "Binding contract for QUALITY_GATE.md (ADR-032). The shared quality-gate schema is reused by $ref and never redeclared (metrics, operators, categories and policies are its enums). It only adds persistence (schema_version, tenancy, lineage, created_at/updated_at, record version), the Evidence records that a gate requires, and Overrides. category is an attribute of each metric (TECHNICAL, SEMANTIC, OPERATIONAL), never a subclass. Blind human review and rejection rate are expressed only by the shared metrics blind_human_score and rejection_rate plus human_review_policy BLIND_REQUIRED, which requires non-empty evidence_required. No threshold value is defined here: thresholds come from approved gates. An Override records actor, role and a justification bound to an Evidence record, never a loose string. No evaluator, scheduler or storage is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "version",
+    "tenant_id",
+    "organization_id",
+    "project_id",
+    "lineage",
+    "quality_gate",
+    "evidence",
+    "overrides",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Record version of this persisted gate; distinct from schema_version and from the shared gate version."
+    },
+    "tenant_id": {
+      "$ref": "#/$defs/uuid_v7"
+    },
+    "organization_id": {
+      "$ref": "#/$defs/uuid_v7"
+    },
+    "project_id": {
+      "$ref": "#/$defs/uuid_v7"
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correlation_id"
+      ],
+      "properties": {
+        "correlation_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "causation_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        }
+      }
+    },
+    "quality_gate": {
+      "allOf": [
+        {
+          "$ref": "https://schemas.geosaas.local/v1/quality-gate.schema.json"
+        },
+        {
+          "if": {
+            "required": [
+              "human_review_policy"
+            ],
+            "properties": {
+              "human_review_policy": {
+                "const": "BLIND_REQUIRED"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence_required": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/override"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "uuid_v7": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "kind",
+        "sha256",
+        "collected_at"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/uuid_v7"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One of the kinds listed in quality_gate.evidence_required."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "collected_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "override_id",
+        "actor_id",
+        "role",
+        "justification_evidence_id",
+        "created_at"
+      ],
+      "properties": {
+        "override_id": {
+          "$ref": "#/$defs/uuid_v7"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/uuid_v7"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Must be one of quality_gate.override_roles."
+        },
+        "justification_evidence_id": {
+          "$ref": "#/$defs/uuid_v7",
+          "description": "Evidence.evidence_id that justifies the override; never a free string."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

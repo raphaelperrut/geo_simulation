@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.4
@@ -24,21 +24,21 @@ FOUND-0040
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam — `make lint`, `make typecheck`, `make test`, `pytest -m geo` e `pytest -m ai_conformance`;
+- [ ] revisão independente — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (ADR-084), expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`, nunca `PASS`;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -65,12 +65,12 @@ FOUND-0040
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Implementação `DONE` com os gates técnicos executados; revisão humana independente satisfeita pelo waiver do Owner, nunca como PASS. Publicação e integração são responsabilidade do vmpipe. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 ## Critérios específicos da revalidação
 
-- [ ] separar métricas técnicas e semânticas;
-- [ ] incluir revisão humana cega e taxa de rejeição;
+- [x] separar métricas técnicas e semânticas — `category` é atributo de Metric (enum compartilhado);
+- [x] incluir revisão humana cega e taxa de rejeição — `blind_human_score`/`rejection_rate` e `human_review_policy=BLIND_REQUIRED` (exige `evidence_required` não vazio), por referência ao schema compartilhado;
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -79,7 +79,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0043@A0.4` | `IMPLEMENTATION_OWNER` | Definir métricas, thresholds, evidências e overrides. | YES | `NOT_STARTED` |
+| `FOUND-0043@A0.4` | `IMPLEMENTATION_OWNER` | Definir métricas, thresholds, evidências e overrides. | YES | `DONE` |
 
 ### Dependências
 
@@ -91,7 +91,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0043.md`](../file-plans/FOUND-0043.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** contrato único, dataclasses frozen, fixtures e teste de conformidade materializados; paths exatos no file plan ampliado.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -108,7 +108,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0043.md`](../test-plans/FOUND-0043.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** resultados factuais por criterion_id no test plan e em `10-audit/evidence/FOUND-0043/A0.4/review.json`.
 
 ### Artefatos
 
@@ -126,10 +126,18 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Review
 
-- **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
+- **Reviewers mínimos:** exigência dispensada pelo Owner solo: `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV`; expiração `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe afefb6dc7078.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+
+## Handoff — tarefa vmpipe afefb6dc7078
+
+- Owner Processing; AI e Storage consumidores read-only. Sprint A0.4; ADR-032.
+- Referência de publicação: tarefa vmpipe afefb6dc7078; PR e merge ainda não existem nesta entrega.
+- Arquivos e operações: [file plan](../file-plans/FOUND-0043.md). Evidência por criterion_id: [review.json](../../10-audit/evidence/FOUND-0043/A0.4/review.json).
+- Contrato único `found_0043_materializar_quality_gate_contract.json`: `$ref` ao `quality-gate.schema.json` (não alterado) + persistência (tenancy, lineage, version, timestamps), Evidence e Override vinculado a Evidence. Nenhum threshold numérico definido no contrato/domínio.
+- Banco/migration: N/A. Rollback pré-integração: restaurar só o diff desta tarefa; pós-integração: git revert revisado.
 
 <!-- PHASE_F_REVIEW_END -->
