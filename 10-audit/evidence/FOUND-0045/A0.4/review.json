@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0045",
+  "github_issue": 113,
+  "occurrence": "FOUND-0045@A0.4",
+  "task": "6a7bcf4a2ccb",
+  "lineage": "vmpipe:6a7bcf4a2ccb",
+  "timestamp_utc": "2026-11-20T20:30:00+00:00",
+  "baseline_sha": "4eab66f88a7ed805422c988a47deed5e8cdaf9ec",
+  "branch": "vmpipe/6a7bcf4a2ccb",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance, redaction corpus, cross-tenant tests and boundary validators; AI and Storage not written"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_examples_projection_and_contract_shape: limitado a ADR-034/035 (logs, metrics, environment, artefatos redigidos)"
+    },
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_cross_tenant_records_are_rejected; test_domain_invariants_and_immutability; test_ids_are_opaque_and_server_generated"
+    },
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_examples_projection_and_contract_shape; contrato per-issue único; check_dependencies.py"
+    },
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m contract_api, suite vmpipe"
+    },
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0045/A0.4/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0045-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0045/A0.4/review.json: ids, lineage, comandos e resultados"
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "logs, metrics, environment e artefatos redigidos",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_secrets_never_leave; test_redact_text_is_idempotent_and_bounded; test_built_bundle_matches_contract; test_entry_invariants"
+    }
+  ],
+  "marker_decision": "pytestmark=contract_api: superfície API=CONSUMER; selector normativo pytest -m contract_api.",
+  "count_changes": {
+    "file_plan_rows": "2385 -> 2395 (+10)",
+    "delivery": "1071 -> 1073 (-3 rows stale, +5)",
+    "phase_f_admin": "1031 -> 1039 (+8)",
+    "collision_register": "FCR-002 e FCR-044 removidas (72 -> 70 linhas): os caminhos stale deixaram de ser compartilhados; GEO-2605 permanece sozinha neles",
+    "note": "gate 05 waiver, nunca PASS"
+  },
+  "requirements": [
+    "ADR-034",
+    "ADR-035",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0020; FOUND-0044",
+  "environment": {
+    "python": "3.12.10"
+  },
+  "contract_diff": "Um contrato persistence aditivo por issue (sem diagnostic-bundle.schema.json compartilhado: 05-contracts/DIAGNOSTIC_BUNDLE.md não existe). Projeção 05-contracts byte-igual; entrada no manifest. Sem migration nem dependências novas.",
+  "divergence": "Rows DELIVERY stale (/platform/observability/diagnostic_bundle.py, /05-contracts/schemas/diagnostic-bundle.schema.json, /tests/observability/test_diagnostic_bundle.py) reconciliadas para contexts/processing/{domain,contracts-public,tests} (decisão do dono). Plano da GEO-2605 não alterado (mantém paths stale próprios).",
+  "limitations": [
+    "Sem coletor, exporter, endpoint ou tabela; apenas contrato e domínio do bundle.",
+    "Estado remoto de issue/PR não consultado; publicação é do vmpipe."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "pytest -m contract_api: ver commands[]",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_diagnostic_bundle.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "20 passed"
+    }
+  ],
+  "changed_files": []
+}

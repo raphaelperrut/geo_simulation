@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE`
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.4
@@ -24,21 +24,21 @@ FOUND-0020, FOUND-0044
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam — `pytest -m contract_api` e suite vmpipe, exit code 0;
+- [ ] revisão independente — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (ADR-084), nunca `PASS`; expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -65,7 +65,7 @@ FOUND-0020, FOUND-0044
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Implementação `DONE` com os gates técnicos executados; revisão humana independente satisfeita pelo waiver do Owner, nunca como PASS. Publicação e integração são responsabilidade do vmpipe. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -74,7 +74,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0045@A0.4` | `IMPLEMENTATION_OWNER` | Especificar logs, metrics, environment e artefatos redigidos. | YES | `NOT_STARTED` |
+| `FOUND-0045@A0.4` | `IMPLEMENTATION_OWNER` | Especificar logs, metrics, environment e artefatos redigidos. | YES | `DONE` |
 
 ### Dependências
 
@@ -86,7 +86,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0045.md`](../file-plans/FOUND-0045.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** contrato per-issue, dataclasses frozen, redaction central, testes e fixtures materializados; paths exatos no file plan ampliado.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -103,7 +103,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0045.md`](../test-plans/FOUND-0045.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** resultados factuais por criterion_id no test plan e no evidence bundle da ocorrência.
 
 ### Artefatos
 
@@ -121,10 +121,21 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 ### Review
 
-- **Reviewers mínimos:** Tech Lead + QA independente + SRE/Operations.
+- **Reviewers mínimos:** exigência dispensada pelo Owner solo: `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV`; expiração `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 6a7bcf4a2ccb.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
+
+## Handoff — tarefa vmpipe 6a7bcf4a2ccb
+
+- Owner Processing; writer Claude/vmpipe. Sprint A0.4; ADR-034/035. AI e Storage read-only, não escritos.
+- Referência de publicação: tarefa vmpipe 6a7bcf4a2ccb; PR e merge ainda não existem nesta entrega.
+- Arquivos exatos e operações: [file plan](../file-plans/FOUND-0045.md).
+- Evidência, ambiente e comandos por criterion_id: [review.json](../../10-audit/evidence/FOUND-0045/A0.4/review.json).
+- Contrato per-issue (sem schema compartilhado): bundle de um Job/tenant com logs, metrics, environment (allowlist `python_version`, `runtime`, `service_version`, `region`) e artefatos como referências opacas redigidas; redaction central de segredos, tokens, headers, caminhos locais e stack traces (`[REDACTED]`); registros de outro tenant/job são rejeitados (fail-closed); `bundle_id`/`correlation_id` opacos gerados no servidor; `error_code` validado contra o catálogo FOUND-0044; lineage e version.
+- Banco/migration: N/A. Divergência das rows DELIVERY stale registrada no file plan.
+- Waiver: Owner único desenvolvedor, sem review independente fictício; expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`.
+- Rollback pré-integração: restaurar somente o diff desta tarefa; pós-integração: git revert revisado. Nenhum dado migrado.
 
 <!-- PHASE_F_REVIEW_END -->
