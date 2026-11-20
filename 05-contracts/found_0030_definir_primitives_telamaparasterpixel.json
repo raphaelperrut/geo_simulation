@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0030-screen-map-raster-pixel-primitives.schema.json",
+  "title": "Screen-map-raster-pixel primitives contract v1",
+  "description": "Binding contract for the screen-map-CRS-raster-pixel conversions (GEOSPATIAL_REFERENCE.md, ADR-005, ADR-023). The shared v1 geospatial-reference schema owns grid, bounds, resolution, nodata, dtype and pixel alignment and is reused by $ref, never redeclared. Axis, units, pixel semantics and grid are explicit and never inferred; EPSG:3857 is a display CRS only; geometry and mask share one tested transformation. No raster runtime, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reference",
+    "screen",
+    "map",
+    "pixel",
+    "transform_chain",
+    "geometry_mask",
+    "golden_tests"
+  ],
+  "properties": {
+    "reference": {
+      "$ref": "https://schemas.geosaas.local/v1/geospatial-reference.schema.json"
+    },
+    "screen": {
+      "type": "object",
+      "description": "Screen space in CSS pixels: origin top-left, y grows downward.",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "origin",
+        "y_axis",
+        "width_px",
+        "height_px"
+      ],
+      "properties": {
+        "unit": {
+          "const": "CSS_PIXEL"
+        },
+        "origin": {
+          "const": "TOP_LEFT"
+        },
+        "y_axis": {
+          "const": "DOWN"
+        },
+        "width_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height_px": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "map": {
+      "type": "object",
+      "description": "Map view in the display CRS (never an analysis or storage CRS); the screen centre maps to center.",
+      "additionalProperties": false,
+      "required": [
+        "display_crs",
+        "axis_order",
+        "unit",
+        "center",
+        "resolution"
+      ],
+      "properties": {
+        "display_crs": {
+          "const": "EPSG:3857"
+        },
+        "axis_order": {
+          "const": "xy"
+        },
+        "unit": {
+          "const": "metre"
+        },
+        "center": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "resolution": {
+          "type": "number",
+          "description": "Metres per CSS pixel.",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "pixel": {
+      "type": "object",
+      "description": "Pixel semantics, explicit and equal to reference.grid_alignment.",
+      "additionalProperties": false,
+      "required": [
+        "semantics",
+        "index_rule"
+      ],
+      "properties": {
+        "semantics": {
+          "enum": [
+            "PIXEL_IS_AREA",
+            "PIXEL_IS_POINT"
+          ]
+        },
+        "index_rule": {
+          "const": "FLOOR_OF_CONTINUOUS_RASTER_COORDINATE"
+        }
+      }
+    },
+    "transform_chain": {
+      "type": "array",
+      "description": "Ordered, centralized conversion stages; no stage may be skipped or reordered.",
+      "const": [
+        "SCREEN_TO_MAP",
+        "MAP_TO_CRS",
+        "CRS_TO_RASTER",
+        "RASTER_TO_PIXEL"
+      ]
+    },
+    "geometry_mask": {
+      "type": "object",
+      "description": "Geometry and mask are rasterized with the same tested transform chain.",
+      "additionalProperties": false,
+      "required": [
+        "shared_transform"
+      ],
+      "properties": {
+        "shared_transform": {
+          "const": true
+        }
+      }
+    },
+    "golden_tests": {
+      "type": "array",
+      "description": "Known numeric fixtures; each is re-executed through the transform chain.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "screen",
+          "map",
+          "crs",
+          "raster",
+          "pixel",
+          "in_grid",
+          "tolerance"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "screen": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "map": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "crs": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "raster": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          },
+          "pixel": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer"
+            }
+          },
+          "in_grid": {
+            "type": "boolean"
+          },
+          "tolerance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "map",
+              "crs",
+              "raster"
+            ],
+            "properties": {
+              "map": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "crs": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "raster": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
