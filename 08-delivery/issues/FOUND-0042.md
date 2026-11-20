@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — tarefa vmpipe 02409ad45fd9; `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (waiver expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`); gate A0.3 `PASS_WITH_LIMITATIONS`; Geo/IA=TEST_ONLY
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.3
@@ -63,7 +63,7 @@ FOUND-0029, FOUND-0033, FOUND-0036, FOUND-0040, FOUND-0041
 <!-- PHASE_C_DDD_END -->
 ## Definition of Done
 
-A issue só pode ser marcada `DONE` após integração revisada. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
+Por decisão explícita do Owner nesta tarefa, DONE registra a implementação local com waiver; integração e gates pendentes não são inferidos. Conclusão desta issue não autoriza implementação funcional além do escopo fundacional.
 
 <!-- PHASE_F_REVIEW_START -->
 ## Plano executável e revisão — Fase F revalidada
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0042@A0.3` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes do A0.4. | YES | `NOT_STARTED` |
+| `FOUND-0042@A0.3` | `VALIDATION_OWNER` | Emitir gate PASS/FAIL antes do A0.4. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0042.md`](../file-plans/FOUND-0042.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** review em [`10-audit/reviews/A0.3_GEO_AI_CONTRACTS_REVIEW.md`](../../10-audit/reviews/A0.3_GEO_AI_CONTRACTS_REVIEW.md) e bundle `10-audit/evidence/FOUND-0042/A0.3/review.json`. Caminhos STALE `/tests/geo|ai/test_found_0042_...py` reconciliados (issue de review, sem teste novo). Nenhuma escrita em Raster/Catalog/AI.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0042.md`](../test-plans/FOUND-0042.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED_WITH_LIMITATIONS`; a revisão documental não converte plano em evidência.
 
 ### Artefatos
 
@@ -121,7 +121,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + Geospatial reviewer não autor + AI/ML reviewer não autor.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` — tarefa vmpipe 02409ad45fd9; waiver do Owner para revisão independente.
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

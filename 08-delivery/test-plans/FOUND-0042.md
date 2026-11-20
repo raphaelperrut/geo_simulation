@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0042
 
 - **Issue:** Executar review independente dos contratos geo/IA
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe 02409ad45fd9; GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -38,3 +38,16 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Resultado por critério (review `10-audit/reviews/A0.3_GEO_AI_CONTRACTS_REVIEW.md`; bundle único `10-audit/evidence/FOUND-0042/A0.3/review.json`)
+
+| Critério | Resultado |
+|---|---|
+| `AC-FOUND-0042-GATE-01` | PASS |
+| `AC-FOUND-0042-GATE-02` | PASS_WITH_LIMITATIONS (conformance estrutural; sem DB/API) |
+| `AC-FOUND-0042-GATE-03` | PASS |
+| `AC-FOUND-0042-GATE-04` | PASS (make lint/typecheck/test/doctor, pytest -m geo, pytest -m ai_conformance: exit 0, executados) |
+| `AC-FOUND-0042-GATE-05` | WAIVED_BY_OWNER_SOLO_DEV (não é PASS) |
+| `AC-FOUND-0042-GATE-06` | PASS |
+
+Evidência por gate consolidada no `review.json` (sem arquivos em `gates/`, como FOUND-0028).

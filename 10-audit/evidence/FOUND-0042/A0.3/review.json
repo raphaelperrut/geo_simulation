@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0042",
+  "github_issue": 110,
+  "occurrence": "FOUND-0042@A0.3",
+  "task": "02409ad45fd9",
+  "lineage": "vmpipe:02409ad45fd9",
+  "timestamp_utc": "2026-11-20T12:00:00+00:00",
+  "baseline_sha": "d4b0603",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "consumers": ["Raster", "Catalog", "AI"],
+  "implementation_status": "DONE",
+  "gate": "PASS_WITH_LIMITATIONS",
+  "surface": "Geo=TEST_ONLY; IA=TEST_ONLY; API/Banco/Frontend=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0029, FOUND-0033, FOUND-0036, FOUND-0040, FOUND-0041 CLOSED; no remote mutation",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "review": "10-audit/reviews/A0.3_GEO_AI_CONTRACTS_REVIEW.md",
+  "environment": {"python": "3.12.10", "uv": "0.11.29", "node": "24.18.0", "pnpm": "11.15.0"},
+  "contracts": [
+    {"issue": "FOUND-0029", "path": "contexts/raster/contracts-public/found_0029_materializar_geospatial_reference_contract.json", "sha256": "3279c29ac40b390e807191de6d8cd84a37a3dc5429f9cc75cdf6c626ed27d813", "exists": true, "json_parses": true, "required": ["reference", "api", "storage", "reprojection", "measurement"]},
+    {"issue": "FOUND-0033", "path": "contexts/catalog/contracts-public/found_0033_materializar_remote_source_gateway_contract.json", "sha256": "0ee4caaf7960dbe3bb574e6ef2f9786141210e635490ead4634ca5daebc146ee", "exists": true, "json_parses": true, "required": ["schema_version", "remote_source", "artifact", "lineage", "outbox"]},
+    {"issue": "FOUND-0036", "path": "contexts/catalog/contracts-public/found_0036_materializar_template_lifecycle_contract_persistence.json", "sha256": "5688332a5adc8fbbc298cda35e237406126bf48c676625db1b03858dc1bd39b5", "exists": true, "json_parses": true, "required": ["template_lifecycle", "artifact", "lineage", "outbox"]},
+    {"issue": "FOUND-0040", "path": "contexts/ai/contracts-public/found_0040_materializar_execution_plan_contract.json", "sha256": "beab50097f57e1e22de30a094c2e00b4d8c7b9af212d68663b6220ffad494a5c", "exists": true, "json_parses": true, "required": ["plan", "planner_result_ref", "operations", "quality_gates", "replanning"]},
+    {"issue": "FOUND-0041", "path": "contexts/ai/contracts-public/found_0041_materializar_model_manifest_contract.json", "sha256": "90e703638f4bf950aa94b24b69341d02b2f487e2cc48cf8dc95c1013f307b42c", "exists": true, "json_parses": true, "required": ["manifest", "pinning"]}
+  ],
+  "commands": [
+    {"command": "make lint", "exit_code": 0, "executed": true},
+    {"command": "make typecheck", "exit_code": 0, "executed": true},
+    {"command": "make test", "exit_code": 0, "executed": true, "summary": "11 tests OK (skipped=1)"},
+    {"command": "make doctor", "exit_code": 0, "executed": true, "summary": "82/82 checks"},
+    {"command": "pytest -m geo", "exit_code": 0, "executed": true, "summary": "142 passed, 701 deselected"},
+    {"command": "pytest -m ai_conformance", "exit_code": 0, "executed": true, "summary": "146 passed, 697 deselected"}
+  ],
+  "criteria": [
+    {"criterion_id": "AC-FOUND-0042-GATE-01", "result": "PASS", "evidence": ["git diff: only 08-delivery and 10-audit paths; no contexts/ path"]},
+    {"criterion_id": "AC-FOUND-0042-GATE-02", "result": "PASS_WITH_LIMITATIONS", "evidence": ["found_0033.required includes lineage, outbox; properties.tenant_id", "found_0036.required includes artifact, lineage, outbox; properties.tenant_id", "execution-plan.schema.json tenant_id (shared schema of FOUND-0040)", "found_0041.required includes pinning (hash pinning; no lineage of its own)", "pytest -m geo exit 0", "pytest -m ai_conformance exit 0"]},
+    {"criterion_id": "AC-FOUND-0042-GATE-03", "result": "PASS", "evidence": ["each contract $ref targets only published shared schemas under contracts-public/schemas; no cycles", "make test exit 0 (architecture unittest suite)", "tools/architecture/check_dependencies.py --root . (CI command)"]},
+    {"criterion_id": "AC-FOUND-0042-GATE-04", "result": "PASS", "evidence": ["make lint exit 0", "make typecheck exit 0", "make test exit 0", "make doctor exit 0", "pytest -m geo exit 0", "pytest -m ai_conformance exit 0"]},
+    {"criterion_id": "AC-FOUND-0042-GATE-05", "result": "WAIVED_BY_OWNER_SOLO_DEV"},
+    {"criterion_id": "AC-FOUND-0042-GATE-06", "result": "PASS", "evidence": ["10-audit/reviews/A0.3_GEO_AI_CONTRACTS_REVIEW.md", "contracts[].sha256", "commands[].exit_code", "environment"]}
+  ],
+  "findings": [
+    {"id": "F-01", "severity": "LOW", "status": "ACCEPTED_LIMITATION", "text": "Conformance estrutural JSON Schema e testes de contexto existentes; sem DB real nem API."},
+    {"id": "F-02", "severity": "LOW", "status": "DOCUMENTED", "text": "required_artifact stale de FOUND-0040 (EXECUTION_PLAN.md) e FOUND-0041 (3 caminhos model-manifest) removidos das 4 matrizes de dependência."},
+    {"id": "F-03", "severity": "LOW", "status": "DOCUMENTED", "text": "GATE-05 renunciado pelo Owner (solo); não é review humano independente."}
+  ],
+  "blocker_high_open": 0,
+  "contexts_readonly": "git status --short contexts: empty",
+  "count_changes": {
+    "file_plan_rows": "2359 -> 2363: +5 admin rows; 2 stale DELIVERY rows replaced by 1 review row",
+    "delivery": "1064 -> 1063",
+    "administrative": "1012 -> 1017 (+5)",
+    "evidence": "283 unchanged",
+    "registry": "unchanged: no contract created; sync_contract_registry.py not run",
+    "acceptance_gates": "6 unchanged; waiver is not PASS"
+  },
+  "limitations": [
+    "Structural conformance only; no real database or API.",
+    "No independent human review; explicit Owner waiver with OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER expiry."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0042.md",
+  "rollback": "Revert the isolated diff; no database effects.",
+  "promotion": "A0.4 / A0_EXIT NOT_EXECUTED; no pilot or production authorization"
+}
