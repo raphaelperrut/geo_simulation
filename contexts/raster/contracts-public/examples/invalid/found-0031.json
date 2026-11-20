@@ -1,0 +1,136 @@
+{
+  "reference": {
+    "axis_order": "xy",
+    "transform": [
+      5,
+      0,
+      100000,
+      0,
+      -5,
+      9000000
+    ],
+    "width": 512,
+    "height": 512,
+    "bounds": [
+      100000,
+      8997440,
+      102560,
+      9000000
+    ],
+    "resolution": [
+      5,
+      5
+    ],
+    "dtype": "uint8",
+    "bands": [
+      {
+        "index": 1,
+        "role": "red",
+        "unit": null
+      },
+      {
+        "index": 2,
+        "role": "green",
+        "unit": null
+      },
+      {
+        "index": 3,
+        "role": "blue",
+        "unit": null
+      },
+      {
+        "index": 4,
+        "role": "alpha",
+        "unit": null
+      }
+    ],
+    "nodata_policy": "VALIDITY_MASK",
+    "nodata_values": [
+      null,
+      null,
+      null,
+      0
+    ],
+    "validity_mask_artifact_id": "art_01HMASK123456",
+    "alpha_policy": "STRAIGHT",
+    "partial_pixel_policy": "ALPHA_WEIGHTED",
+    "grid_alignment": "PIXEL_IS_AREA",
+    "rotated_grid": false,
+    "antimeridian_strategy": "NOT_APPLICABLE",
+    "polar_strategy": "NOT_APPLICABLE",
+    "overview_levels": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "validation_status": "VALID"
+  },
+  "artifact": {
+    "artifact_type": "COG",
+    "media_type": "image/tiff",
+    "role": "DERIVED"
+  },
+  "profile": {
+    "tiled": false,
+    "block_size": [
+      256,
+      256
+    ],
+    "compression": "JPEG2000",
+    "overview_levels": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "layout": "BYTE_RANGE_FRIENDLY"
+  },
+  "lineage": {
+    "relation": "DERIVED_FROM",
+    "source_artifact_id": "art_01HSOURCE12345",
+    "source_content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "overwrites_source": true
+  },
+  "pipeline": {
+    "stages": [
+      "STAGING",
+      "COMPARE_AND_SET_PUBLISH"
+    ],
+    "staging": {
+      "staging_key": "staging/art_01HCOG1234567/cog.tif",
+      "content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "visible_to_consumers": true
+    },
+    "structural_validation": {
+      "status": "PASSED",
+      "checks": [
+        "VALID_GEOTIFF",
+        "TILED",
+        "INTERNAL_OVERVIEWS",
+        "BYTE_RANGE_LAYOUT",
+        "GEOREFERENCE_MATCHES_ENVELOPE"
+      ]
+    },
+    "window_read": {
+      "window": [
+        128,
+        128,
+        256,
+        256
+      ],
+      "overview_level": 4,
+      "status": "PASSED"
+    },
+    "independent_check": {
+      "reader": "INDEPENDENT_COG_CHECK",
+      "status": "FAILED"
+    },
+    "publication": {
+      "strategy": "OVERWRITE",
+      "expected_state": "STAGED_VALIDATED",
+      "new_state": "AVAILABLE",
+      "expected_version": 1
+    }
+  }
+}
