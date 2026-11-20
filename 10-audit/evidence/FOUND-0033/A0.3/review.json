@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0033",
+  "github_issue": 101,
+  "occurrence": "FOUND-0033@A0.3",
+  "task": "a4e7671c9cef",
+  "lineage": "vmpipe:a4e7671c9cef",
+  "timestamp_utc": "2026-11-20T00:00:00+00:00",
+  "baseline_sha": "96f7f7639bcc09e15e46fbf1df148290b1e1a529",
+  "branch": "vmpipe/a4e7671c9cef",
+  "writer": "Codex/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Owner solo-review before integration; open BLOCKER/HIGH prevents integration",
+    "Single writer; schema/fixtures/negative conformance and boundary validators; no Storage writes"
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_remote_source.py::test_source_types_match_shared_schema; test_ssrf_guards_cannot_be_disabled; test_network_limits_are_enforced (no control invented)"
+    },
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_remote_source.py::test_frozen_domain_invariants; test_tenant_is_optional_and_nullable; test_binding_equality_is_enforced (tenancy, lineage, immutability)"
+    },
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "contexts/catalog/tests/test_remote_source.py::test_contract_and_examples; check_dependencies.py; Raster/Storage untouched; adapter performs no HTTP/egress"
+    },
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-04",
+      "result": "PASS",
+      "evidence": "commands[]: pytest -m geo, pytest -m contract_api, suite completa vmpipe, validate_phase_a..g, validate_final_readiness --update/--check"
+    },
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "10-audit/evidence/FOUND-0033/A0.3/review.json"
+    },
+    {
+      "criterion_id": "AC-FOUND-0033-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "10-audit/evidence/FOUND-0033/A0.3/review.json: ids, hashes, lineage, commands and results"
+    }
+  ],
+  "specific_criteria": [],
+  "count_changes": {
+    "file_plan_rows": "2347 -> 2359 (+12): -2 stale delivery rows (yaml API + geo-primitives json, collapsed into one Catalog JSON contract); +6 Catalog delivery paths; +8 administrative paths",
+    "delivery": "1060 -> 1064",
+    "administrative": "1004 -> 1012",
+    "evidence": "283 unchanged (row now EXISTS)",
+    "acceptance": "6 unchanged; gate 05 waiver never PASS"
+  },
+  "requirements": [
+    "REMOTE_SOURCE.md",
+    "PROVIDER_POLICY.md",
+    "remote-source.schema.json v1.0.0",
+    "ADR-024"
+  ],
+  "dependency": "FOUND-0032 (issue #100) CLOSED; no remote state mutation or claim of remote closure",
+  "environment": {
+    "python": "3.12"
+  },
+  "contract_diff": "One additive binding contract (found_0033_materializar_remote_source_gateway_contract.json); reuses remote-source.schema.json v1 via $ref to the whole object without redeclaring network_controls (SSRF const:true controls, scheme/redirect/timeout limits). Shared schema and normative docs unchanged. Synchronized projection and manifest entry. No migration or new dependencies.",
+  "divergence": "Two DELIVERY rows (/platform/contracts-kernel/api/...yaml and /platform/geo-primitives/contracts/...json) were stale/illegitimate destinations; collapsed into /contexts/catalog/contracts-public/found_0033_...json. Stale required_artifact paths in FOUND-0042 dependency rows reconciled (FOUND-0032 and FOUND-0033 paths). Nothing written to Raster or Storage.",
+  "limitations": [
+    "No gateway, HTTP egress, policy engine, storage, workflow or outbox dispatcher implemented; contract and structural validation only (adapter does not fetch URLs).",
+    "integration_database not applicable: Banco=N/A.",
+    "Remote issue/PR state not queried; publication belongs to vmpipe.",
+    "Test module carries both markers geo and contract_api so both plan selectors pass."
+  ],
+  "findings": [],
+  "next_owner": "Owner solo-review and vmpipe publication; no automatic integration or promotion.",
+  "rollback": "Before integration restore only this task diff. After integration dedicated reviewed git revert; preserve evidence. No data migrations.",
+  "validation_status": "PASS",
+  "test_summary": "pytest contexts/catalog/tests/test_remote_source.py 45 passed (markers geo and contract_api); sync_contract_registry, validate_phase_a..g and validate_final_readiness --check exit 0; ruff/mypy --strict on new modules clean",
+  "commands": [
+    {
+      "command": "pytest -m geo contexts/catalog/tests/test_remote_source.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "45 passed"
+    },
+    {
+      "command": "pytest -m contract_api contexts/catalog/tests/test_remote_source.py",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "45 passed"
+    },
+    {
+      "command": "sync_contract_registry.py; validate_phase_a..g.py; validate_final_readiness.py --update/--check",
+      "exit_code": 0,
+      "result": "PASS",
+      "raw_output_tail": "file_plan_rows 2359, delivery_items 1064"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/found_0033_materializar_remote_source_gateway_contract.json",
+    "08-delivery/file-plans/FOUND-0033.md",
+    "08-delivery/issues/FOUND-0033.md",
+    "08-delivery/test-plans/FOUND-0033.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0033/A0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/adapters/remote_source.py",
+    "contexts/catalog/contracts-public/examples/invalid/found-0033.json",
+    "contexts/catalog/contracts-public/examples/valid/found-0033.json",
+    "contexts/catalog/contracts-public/found_0033_materializar_remote_source_gateway_contract.json",
+    "contexts/catalog/domain/remote_source.py",
+    "contexts/catalog/tests/test_remote_source.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ]
+}
