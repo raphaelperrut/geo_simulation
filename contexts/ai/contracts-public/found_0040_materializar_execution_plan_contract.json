@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0040-execution-plan-contract.schema.json",
+  "title": "Immutable Execution Plan binding contract v1",
+  "description": "Binding contract for EXECUTION_PLAN.md (ADR-031, ADR-081). The shared immutable plan is reused by $ref and never redeclared. The plan is an acyclic, immutable DAG that references PlannerResult/hash and orders plan -> mask.segment.v1 -> PromptBundle compilation -> image.edit.v1. A MaskPlan never satisfies an input that requires a Mask Artifact. The plan references capabilities, never a concrete model or provider. Quality gates do not call the router; replanning yields a new version and a new hash; VISUAL_CONTEXT_REQUIRED interrupts construction. No scheduler, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "plan",
+    "planner_result_ref",
+    "operations",
+    "quality_gates",
+    "replanning"
+  ],
+  "properties": {
+    "plan": {
+      "$ref": "https://schemas.geosaas.local/v1/execution-plan.schema.json"
+    },
+    "planner_result_ref": {
+      "type": "object",
+      "description": "The DAG references PlannerResult by id and hash; visual_context_required=true interrupts plan construction.",
+      "additionalProperties": false,
+      "required": [
+        "planner_result_id",
+        "planner_result_hash",
+        "visual_context_required"
+      ],
+      "properties": {
+        "planner_result_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "planner_result_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "visual_context_required": {
+          "const": false
+        }
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Per-operation binding for each plan.operations_dag node: capability, artifact kinds, routing/PromptBundle/manifest references, queue and resources.",
+      "items": {
+        "$ref": "#/$defs/operation_binding"
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "calls_router"
+      ],
+      "properties": {
+        "calls_router": {
+          "const": false
+        }
+      }
+    },
+    "replanning": {
+      "type": "object",
+      "description": "Replanning never mutates a plan: it yields a new plan_version and a new plan_hash.",
+      "additionalProperties": false,
+      "required": [
+        "mutates_existing_plan",
+        "new_version_required",
+        "new_hash_required"
+      ],
+      "properties": {
+        "mutates_existing_plan": {
+          "const": false
+        },
+        "new_version_required": {
+          "const": true
+        },
+        "new_hash_required": {
+          "const": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "operation_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation_id",
+        "capability_id",
+        "input_artifact_kinds",
+        "output_artifact_kind",
+        "queue",
+        "required_vram_mb"
+      ],
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "capability_id": {
+          "type": "string",
+          "description": "Capability reference (never a concrete model or provider).",
+          "pattern": "^[a-z]+\\.[a-z_]+\\.v[0-9]+$"
+        },
+        "input_artifact_kinds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z_]*$"
+          }
+        },
+        "output_artifact_kind": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z_]*$"
+        },
+        "routing_decision_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "prompt_bundle_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "model_manifest_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "queue": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "required_vram_mb": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

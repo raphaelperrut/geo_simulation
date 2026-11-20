@@ -497,6 +497,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "ai-found-0040-execution-plan-contract-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/found_0040_materializar_execution_plan_contract.json",
+      "projection": "05-contracts/found_0040_materializar_execution_plan_contract.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "ai-model-manifest-md",
       "category": "document",
       "owner": "AI",
