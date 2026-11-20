@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0039-routing-contract.schema.json",
+  "title": "Deterministic Routing admission contract v1",
+  "description": "Decision/policy contract for ROUTING.md (ADR-030, ADR-081). The shared routing decision and the capability production_status are reused by $ref and never redeclared. The router admits planner, segmenter and editor as three separate decisions; the editor is eligible only after PlannerResult, policy, capability, schema, Mask Artifact and PromptBundle are valid. Fallback is never silent and its limit comes from the PromptBundle. No dispatcher, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "admissions",
+    "editor_preconditions",
+    "prompt_bundle",
+    "fallback_visibility"
+  ],
+  "properties": {
+    "admissions": {
+      "type": "object",
+      "description": "Separate admission decisions, one per stage; changing planner, segmenter or editor stays explicit in each decision and in the lineage.",
+      "additionalProperties": false,
+      "required": [
+        "planner",
+        "segmenter",
+        "editor"
+      ],
+      "properties": {
+        "planner": {
+          "$ref": "#/$defs/stage_admission"
+        },
+        "segmenter": {
+          "$ref": "#/$defs/stage_admission"
+        },
+        "editor": {
+          "$ref": "#/$defs/stage_admission"
+        }
+      }
+    },
+    "editor_preconditions": {
+      "type": "object",
+      "description": "All validity checks that must hold before the editor (image.edit.v1) is eligible; any false value makes the editor ineligible.",
+      "additionalProperties": false,
+      "required": [
+        "planner_result_valid",
+        "policy_valid",
+        "capability_valid",
+        "schema_valid",
+        "mask_artifact_valid",
+        "prompt_bundle_valid"
+      ],
+      "properties": {
+        "planner_result_valid": {
+          "const": true
+        },
+        "policy_valid": {
+          "const": true
+        },
+        "capability_valid": {
+          "const": true
+        },
+        "schema_valid": {
+          "const": true
+        },
+        "mask_artifact_valid": {
+          "const": true
+        },
+        "prompt_bundle_valid": {
+          "const": true
+        }
+      }
+    },
+    "prompt_bundle": {
+      "type": "object",
+      "description": "The fallback limit is owned by the PromptBundle, never by implicit worker configuration.",
+      "additionalProperties": false,
+      "required": [
+        "prompt_bundle_id",
+        "maximum_fallbacks",
+        "limit_source"
+      ],
+      "properties": {
+        "prompt_bundle_id": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128
+        },
+        "maximum_fallbacks": {
+          "$ref": "https://schemas.geosaas.local/v1/routing.schema.json#/properties/maximum_fallbacks"
+        },
+        "limit_source": {
+          "const": "PROMPT_BUNDLE"
+        }
+      }
+    },
+    "fallback_visibility": {
+      "type": "object",
+      "description": "UI and audit must show effective backend, reason and history; fallback is never silent.",
+      "additionalProperties": false,
+      "required": [
+        "ui_shows_effective_backend",
+        "audit_records_effective_backend",
+        "audit_records_reason",
+        "audit_records_history"
+      ],
+      "properties": {
+        "ui_shows_effective_backend": {
+          "const": true
+        },
+        "audit_records_effective_backend": {
+          "const": true
+        },
+        "audit_records_reason": {
+          "const": true
+        },
+        "audit_records_history": {
+          "const": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "stage_admission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "candidate_production_status"
+      ],
+      "properties": {
+        "decision": {
+          "$ref": "https://schemas.geosaas.local/v1/routing.schema.json"
+        },
+        "candidate_production_status": {
+          "type": "object",
+          "description": "Maturity of each candidate in candidate_order; EXPERIMENTAL never replaces production.",
+          "additionalProperties": {
+            "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/production_status"
+          }
+        },
+        "fallback_reason_codes": {
+          "type": "array",
+          "description": "Reason of each backend change; required when the backend changed by fallback.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
