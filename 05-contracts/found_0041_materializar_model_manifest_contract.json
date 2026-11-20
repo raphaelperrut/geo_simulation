@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/found-0041-model-manifest-contract.schema.json",
+  "title": "Immutable Model Manifest binding contract v2",
+  "description": "Binding contract for MODEL_MANIFEST.md (ADR-033, ADR-081). The shared v2 manifest schema owns every field, enum and fail-closed allOf condition and is reused by $ref, never redeclared. The binding pins provider, model_id, revision, checkpoint_hash and runtime versions, forbids moving tags (latest/main/master), keeps the official multimodal upstream model distinct from the textual/local runtime, and keeps the backend EXPERIMENTAL until a real project benchmark covers latency, throughput, ram, storage, cold_start and operational_cost. No loader, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest",
+    "pinning"
+  ],
+  "properties": {
+    "manifest": {
+      "$ref": "https://schemas.geosaas.local/v2/model-manifest.schema.json"
+    },
+    "pinning": {
+      "type": "object",
+      "description": "Immutability binding: the manifest revision is immutable and moving tags are rejected.",
+      "additionalProperties": false,
+      "required": [
+        "moving_tags_forbidden",
+        "mutable_after_publication",
+        "unverified_hash_blocks_execution"
+      ],
+      "properties": {
+        "moving_tags_forbidden": {
+          "const": true
+        },
+        "mutable_after_publication": {
+          "const": false
+        },
+        "unverified_hash_blocks_execution": {
+          "const": true
+        }
+      }
+    }
+  }
+}
