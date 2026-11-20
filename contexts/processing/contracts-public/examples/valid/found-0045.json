@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "bundle_id": "diag-Qx7mP2LkR9vT4wZa",
+  "tenant_id": "00000000-0000-7000-8000-000000000002",
+  "organization_id": "00000000-0000-7000-8000-000000000003",
+  "project_id": "00000000-0000-7000-8000-000000000004",
+  "job_id": "00000000-0000-7000-8000-000000000010",
+  "job_state": "FAILED",
+  "error_code": "TIMEOUT_EXCEEDED",
+  "correlation_id": "corr-Zk3p9QxL2vT8",
+  "lineage": "vmpipe:6a7bcf4a2ccb",
+  "version": 1,
+  "generated_at": "2026-11-20T19:30:00+00:00",
+  "logs": [
+    {
+      "timestamp": "2026-11-20T19:29:00+00:00",
+      "level": "ERROR",
+      "message": "upstream call failed Authorization: [REDACTED] at [REDACTED_PATH]"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "job.duration",
+      "value": 12.5,
+      "unit": "s"
+    }
+  ],
+  "environment": {
+    "python_version": "3.12.10",
+    "runtime": "worker"
+  },
+  "artifacts": [
+    {
+      "artifact_id": "art-8Hn2QpLr5Tz0",
+      "kind": "log_excerpt",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 2048,
+      "redacted": true
+    }
+  ]
+}
