@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "raphaelperrut/geo_simulation",
+  "issue": "FOUND-0049",
+  "github_issue": 117,
+  "occurrence": "FOUND-0049@A0.4",
+  "sprint": "A0.4",
+  "task": "59d27774227e",
+  "lineage": "vmpipe:59d27774227e",
+  "evidence_id": "10-audit/evidence/FOUND-0049/A0.4/review.json",
+  "timestamp_utc": "2026-11-20T21:29:28Z",
+  "base_branch": "main",
+  "branch": "vmpipe/59d27774227e",
+  "pull_request": null,
+  "writer": "Claude/vmpipe",
+  "owner": "Security / PLATFORM",
+  "implementation_status": "DONE",
+  "dependency": {
+    "issue": "FOUND-0048",
+    "github_issue": 116,
+    "remote_state": "closed"
+  },
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": {
+    "cross_vendor_review": "PENDING_VMPIPE",
+    "scope_and_boundary_checks": "Conferência local de file plan, contexto e boundaries; nada em .github/ foi criado ou alterado.",
+    "owner_solo_review": "PENDING_OWNER_APPROVAL",
+    "technical_checks": "PASS"
+  },
+  "requirements": [
+    "ADR-036",
+    "ADR-084"
+  ],
+  "work": "Política de supply chain (pinning, licenças SPDX allow/deny, regra de copyleft, tiers de CVE com SLA) e gerador offline de SBOM CycloneDX 1.5 determinístico, com hash da ferramenta pinado. Alvo make supply-chain.",
+  "contracts": "N/A — política e ferramenta locais, conforme a issue.",
+  "migrations": "N/A — nenhuma alteração em armazenamento ou dados.",
+  "reconciliation": {
+    "/config/security/license-policy.yaml": "/platform/security/license-policy.yaml",
+    "/tools/security/generate_sbom.sh": "/platform/security/generate_sbom.sh",
+    "/.github/workflows/supply-chain.yml": "não criado; substituído por make supply-chain; workflow de CI deferido a issue própria"
+  },
+  "sbom": {
+    "path": "10-audit/evidence/FOUND-0049/A0.4/sbom.cdx.json",
+    "sha256": "79fd206ebe6954815ee7ed3231652dcc21c9763b7aa85bc5e18af6e787d8482e",
+    "components": 119
+  },
+  "retest_plan": "Re-executar make supply-chain após cada mudança de dependência ou correção de CVE e comparar o hash do SBOM; escanear advisories quando a issue de CI existir.",
+  "rollback": "Reverter o commit: remove política, gerador, alvo do Makefile e registros; sem migration nem dados.",
+  "changed_files": [
+    "08-delivery/file-plans/FOUND-0049.md",
+    "08-delivery/issues/FOUND-0049.md",
+    "08-delivery/test-plans/FOUND-0049.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/evidence/FOUND-0049/A0.4/review.json",
+    "10-audit/evidence/FOUND-0049/A0.4/sbom.cdx.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "Makefile",
+    "platform/security/README.md",
+    "platform/security/generate_sbom.sh",
+    "platform/security/license-policy.yaml",
+    "platform/security/supply_chain.py",
+    "platform/security/tests/test_supply_chain.py"
+  ],
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Diff limitado a política, gerador, testes e registros; nenhuma capacidade de produto."
+    },
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Sem dados de tenant; política sem segredos, geração offline, SBOM com hashes de lockfile (proveniência) e saída reprodutível."
+    },
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Gerador e testes pertencem a Security / PLATFORM, usam a biblioteca padrão; validador arquitetural sem violações."
+    },
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-04",
+      "result": "PASS",
+      "evidence": "make lint, typecheck, doctor, test, supply-chain e seletor pytest com exit 0 (ver commands)."
+    },
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "ADR-084 e decisão do Owner, com controles compensatórios."
+    },
+    {
+      "criterion_id": "AC-FOUND-0049-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Handoff com caminhos, hashes, SBOM, comandos, plano de reteste e rollback."
+    }
+  ],
+  "validation_status": "PASS",
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-20T21:29:18Z",
+      "finished_at_utc": "2026-11-20T21:29:19Z",
+      "exit_code": 0,
+      "summary": "Ruff e ESLint passaram; Ruff incluiu gerador e suíte.",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-20T21:29:19Z",
+      "finished_at_utc": "2026-11-20T21:29:20Z",
+      "exit_code": 0,
+      "summary": "mypy strict e TypeScript passaram; mypy incluiu gerador e suíte.",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": "2026-11-20T21:29:20Z",
+      "finished_at_utc": "2026-11-20T21:29:21Z",
+      "exit_code": 0,
+      "summary": "82/82 checks passed",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-20T21:29:21Z",
+      "finished_at_utc": "2026-11-20T21:29:26Z",
+      "exit_code": 0,
+      "summary": "unittest: Ran 88 tests, Ran 11 tests, Ran 14 tests; 3 suítes OK (roadmap com 1 skip por snapshot local do Project ausente).",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q platform/security/tests",
+      "started_at_utc": "2026-11-20T21:29:26Z",
+      "finished_at_utc": "2026-11-20T21:29:27Z",
+      "exit_code": 0,
+      "summary": "14 passed, 2 subtests passed in 0.83s",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": "make supply-chain",
+      "started_at_utc": "2026-11-20T21:29:27Z",
+      "finished_at_utc": "2026-11-20T21:29:27Z",
+      "exit_code": 0,
+      "summary": "SBOM: 119 components, sha256 79fd206ebe6954815ee7ed3231652dcc21c9763b7aa85bc5e18af6e787d8482e; sem violações de pinning/licença.",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    },
+    {
+      "command": "make format-check",
+      "started_at_utc": "2026-11-20T21:29:27Z",
+      "finished_at_utc": "2026-11-20T21:29:28Z",
+      "exit_code": 0,
+      "summary": "Prettier e Ruff passaram.",
+      "criterion_ids": [
+        "AC-FOUND-0049-GATE-04"
+      ]
+    }
+  ]
+}

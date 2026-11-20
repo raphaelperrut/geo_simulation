@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "owner": "Security/Legal / PLATFORM",
+  "adr": ["ADR-036", "ADR-084"],
+  "sbom": {
+    "format": "CycloneDX",
+    "spec_version": "1.5",
+    "output": "build/sbom/sbom.cdx.json",
+    "ecosystems": ["pypi:uv.lock", "npm:pnpm-lock.yaml"],
+    "minimum_components": 1,
+    "determinism": "No timestamp. serialNumber is a UUIDv5 over the sorted component list. Components sorted by purl."
+  },
+  "tool": {
+    "name": "platform/security/supply_chain.py",
+    "runtime": "python 3.12.10 via uv 0.11.29, standard library only, offline",
+    "sha256": "390ab6f5edf6ce93b5c329c68dc7e397af574cc6b79a0f8be9d3a06544a794bf",
+    "rule": "The SBOM generator is a critical dependency. generate_sbom.sh refuses to run when the script hash differs from this pin. Changing the tool requires updating this pin in the same reviewed change."
+  },
+  "pinning": {
+    "forbidden": ["range operators (^ ~ < > != *)", "latest", "wildcards (x, *)", "git/url/file/link sources without a hash"],
+    "checks": [
+      "pyproject.toml dependencies and dependency groups use == only",
+      "package.json dependencies use exact versions only",
+      "pnpm-lock.yaml importer specifiers are exact versions and every package carries an integrity hash",
+      "uv.lock packages use a registry source, an exact version and a sha256 hash"
+    ]
+  },
+  "licenses": {
+    "allow": {
+      "MIT": "Permissive; no distribution obligation beyond notice.",
+      "MIT-0": "Permissive.",
+      "ISC": "Permissive.",
+      "BSD-2-Clause": "Permissive; notice required.",
+      "BSD-3-Clause": "Permissive; notice required.",
+      "0BSD": "Permissive.",
+      "Apache-2.0": "Permissive with patent grant; keep NOTICE files.",
+      "BlueOak-1.0.0": "Permissive.",
+      "Python-2.0": "Permissive PSF terms.",
+      "PSF-2.0": "Permissive PSF terms.",
+      "CC0-1.0": "Public-domain dedication.",
+      "Unlicense": "Public-domain dedication.",
+      "Zlib": "Permissive.",
+      "CC-BY-4.0": "Attribution-only data licence.",
+      "MPL-2.0": "Weak file-level copyleft; allowed only unmodified, as a dependency.",
+      "Unicode-3.0": "Permissive data licence.",
+      "Python-2.0.1": "Permissive PSF terms."
+    },
+    "deny": {
+      "GPL-2.0-only": "Strong copyleft.",
+      "GPL-2.0-or-later": "Strong copyleft.",
+      "GPL-3.0-only": "Strong copyleft.",
+      "GPL-3.0-or-later": "Strong copyleft.",
+      "AGPL-3.0-only": "Network copyleft.",
+      "AGPL-3.0-or-later": "Network copyleft.",
+      "LGPL-2.1-only": "Copyleft; needs Legal review.",
+      "LGPL-3.0-only": "Copyleft; needs Legal review.",
+      "SSPL-1.0": "Not OSI approved; service-use restrictions.",
+      "BUSL-1.1": "Source-available, not open source.",
+      "Commons-Clause": "Restricts sale."
+    },
+    "copyleft_rule": "Any GPL or AGPL family licence (any version, -only or -or-later) in a component included in a distributed artifact is a violation. For an OR expression the component passes when at least one alternative is allowed. For AND every term must be allowed. LGPL needs written Legal approval recorded as an exception. A licence that is not in allow is a violation (fail closed).",
+    "exceptions": [],
+    "overrides": {
+      "colorama@0.4.6": "BSD-3-Clause",
+      "pathspec@1.1.1": "MPL-2.0",
+      "jscpd-darwin-arm64@5.0.14": "MIT",
+      "jscpd-darwin-x64@5.0.14": "MIT",
+      "jscpd-linux-arm64-gnu@5.0.14": "MIT",
+      "jscpd-linux-x64-musl@5.0.14": "MIT",
+      "jscpd-windows-x64-msvc@5.0.14": "MIT"
+    },
+    "overrides_justification": "Used only when installed metadata is unavailable offline: colorama is a Windows-only transitive not installed on Linux (upstream BSD-3-Clause); pathspec metadata lists only the MPL-2.0 classifier; jscpd platform binaries are optional packages not installed on this host and share the MIT licence of jscpd. Review each override when the version changes."
+  },
+  "cve_response": {
+    "scope": "Definition only. No automation is implemented by this issue.",
+    "source": "Advisory feeds (OSV, GitHub Advisory, vendor) matched against the SBOM; scanning is done by a later CI issue.",
+    "tiers": [
+      {"tier": "CRITICAL", "cvss": "9.0-10.0", "triage_sla": "24 hours", "fix_or_mitigate_sla": "7 days", "escalation": "Security lead immediately; Owner notified; release blocked."},
+      {"tier": "HIGH", "cvss": "7.0-8.9", "triage_sla": "3 days", "fix_or_mitigate_sla": "30 days", "escalation": "Security lead at 50% of the SLA; release blocked when expired."},
+      {"tier": "MEDIUM", "cvss": "4.0-6.9", "triage_sla": "7 days", "fix_or_mitigate_sla": "90 days", "escalation": "Reviewed in sprint planning when expired."},
+      {"tier": "LOW", "cvss": "0.1-3.9", "triage_sla": "30 days", "fix_or_mitigate_sla": "next planned upgrade", "escalation": "Tracked in backlog."}
+    ],
+    "rules": [
+      "Reachable or exploited-in-the-wild findings move up one tier.",
+      "A waived finding needs an Owner exception with an expiry date and a retest date.",
+      "After a fix, regenerate the SBOM and retest; record both in the evidence handoff."
+    ],
+    "retest_plan": "Re-run make supply-chain after each dependency change and after each fix; compare SBOM hashes; rescan advisories when the CI issue exists."
+  }
+}
