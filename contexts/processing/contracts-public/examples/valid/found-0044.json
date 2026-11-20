@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "error": {
+    "error_code": "TIMEOUT_EXCEEDED",
+    "category": "TIMEOUT",
+    "message": "The operation exceeded its time limit.",
+    "retryable": true,
+    "correlation_id": "corr-Zk3p9QxL2vT8",
+    "details": {
+      "retry_after_seconds": 30
+    },
+    "schema_version": "1.0.0"
+  },
+  "catalog": [
+    {
+      "error_code": "VALIDATION_FAILED",
+      "category": "VALIDATION",
+      "message": "The request is invalid.",
+      "retryable": false
+    },
+    {
+      "error_code": "AUTHENTICATION_REQUIRED",
+      "category": "AUTHENTICATION",
+      "message": "Authentication is required or invalid.",
+      "retryable": false
+    },
+    {
+      "error_code": "AUTHORIZATION_DENIED",
+      "category": "AUTHORIZATION",
+      "message": "The caller is not allowed to perform this operation.",
+      "retryable": false
+    },
+    {
+      "error_code": "POLICY_VIOLATION",
+      "category": "POLICY",
+      "message": "The operation violates an applicable policy.",
+      "retryable": false
+    },
+    {
+      "error_code": "RESOURCE_NOT_FOUND",
+      "category": "RESOURCE",
+      "message": "The requested resource was not found.",
+      "retryable": false
+    },
+    {
+      "error_code": "GEOSPATIAL_INVALID",
+      "category": "GEOSPATIAL",
+      "message": "The geospatial input is invalid.",
+      "retryable": false
+    },
+    {
+      "error_code": "AI_BACKEND_UNAVAILABLE",
+      "category": "AI_BACKEND",
+      "message": "The AI backend is temporarily unavailable.",
+      "retryable": true
+    },
+    {
+      "error_code": "TIMEOUT_EXCEEDED",
+      "category": "TIMEOUT",
+      "message": "The operation exceeded its time limit.",
+      "retryable": true
+    },
+    {
+      "error_code": "CANCELLED_BY_REQUEST",
+      "category": "CANCELLED",
+      "message": "The operation was cancelled.",
+      "retryable": false
+    },
+    {
+      "error_code": "CONFLICT_DETECTED",
+      "category": "CONFLICT",
+      "message": "The operation conflicts with the current resource state.",
+      "retryable": false
+    },
+    {
+      "error_code": "INTERNAL_ERROR",
+      "category": "INTERNAL",
+      "message": "An internal error occurred.",
+      "retryable": false
+    }
+  ],
+  "exception_mapping": {
+    "mapping_version": "1.0.0",
+    "fallback_error_code": "INTERNAL_ERROR",
+    "entries": [
+      {
+        "exception": "ValueError",
+        "error_code": "VALIDATION_FAILED"
+      },
+      {
+        "exception": "PermissionError",
+        "error_code": "AUTHORIZATION_DENIED"
+      },
+      {
+        "exception": "LookupError",
+        "error_code": "RESOURCE_NOT_FOUND"
+      },
+      {
+        "exception": "FileNotFoundError",
+        "error_code": "RESOURCE_NOT_FOUND"
+      },
+      {
+        "exception": "TimeoutError",
+        "error_code": "TIMEOUT_EXCEEDED"
+      },
+      {
+        "exception": "CancelledError",
+        "error_code": "CANCELLED_BY_REQUEST"
+      },
+      {
+        "exception": "ConnectionError",
+        "error_code": "AI_BACKEND_UNAVAILABLE"
+      }
+    ]
+  }
+}

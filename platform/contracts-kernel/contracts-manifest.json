@@ -1637,6 +1637,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "processing-found-0044-definir-taxonomia-de-erros-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/found_0044_definir_taxonomia_de_erros_persistence.json",
+      "projection": "05-contracts/found_0044_definir_taxonomia_de_erros_persistence.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "processing-jobs-md",
       "category": "document",
       "owner": "Processing",
