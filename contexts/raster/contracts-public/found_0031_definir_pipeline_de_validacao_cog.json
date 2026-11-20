@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/found-0031-cog-validation-pipeline.schema.json",
+  "title": "COG creation, validation and publication pipeline contract v1",
+  "description": "Binding contract for the Cloud Optimized GeoTIFF pipeline (ADR-022, ARTIFACTS.md v2.1, GEOSPATIAL_REFERENCE.md v1.0.0). The shared v1 geospatial-reference schema owns CRS, transform, bounds, size, bands, dtype, nodata/alpha and overviews and is reused by $ref, never redeclared. A publishable COG is a tiled GeoTIFF with internal overviews and a byte-range friendly layout, produced as a DERIVED artifact (never overwriting the source), published only through staging + structural validation + windowed read + independent COG check + compare-and-set. A missing rule is a blocker. No raster runtime, storage or workflow is created.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "reference",
+    "artifact",
+    "profile",
+    "lineage",
+    "pipeline"
+  ],
+  "properties": {
+    "reference": {
+      "$ref": "https://schemas.geosaas.local/v1/geospatial-reference.schema.json"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_type",
+        "media_type",
+        "role"
+      ],
+      "properties": {
+        "artifact_type": {
+          "const": "COG"
+        },
+        "media_type": {
+          "const": "image/tiff; application=geotiff; profile=cloud-optimized"
+        },
+        "role": {
+          "const": "DERIVED"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tiled",
+        "block_size",
+        "compression",
+        "overview_levels",
+        "layout"
+      ],
+      "properties": {
+        "tiled": {
+          "const": true
+        },
+        "block_size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 16,
+            "multipleOf": 16
+          }
+        },
+        "compression": {
+          "enum": [
+            "DEFLATE",
+            "ZSTD",
+            "LZW"
+          ]
+        },
+        "overview_levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "integer",
+            "minimum": 2
+          }
+        },
+        "layout": {
+          "const": "BYTE_RANGE_FRIENDLY"
+        }
+      },
+      "description": "Approved COG profile."
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "source_artifact_id",
+        "source_content_sha256",
+        "overwrites_source"
+      ],
+      "properties": {
+        "relation": {
+          "const": "DERIVED_FROM"
+        },
+        "source_artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "overwrites_source": {
+          "const": false
+        }
+      },
+      "description": "Conversion creates a new derived Artifact; the source raster is immutable."
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stages",
+        "staging",
+        "structural_validation",
+        "window_read",
+        "independent_check",
+        "publication"
+      ],
+      "properties": {
+        "stages": {
+          "type": "array",
+          "description": "Ordered stages; none may be skipped or reordered.",
+          "const": [
+            "STAGING",
+            "STRUCTURAL_VALIDATION",
+            "WINDOW_READ",
+            "INDEPENDENT_CHECK",
+            "COMPARE_AND_SET_PUBLISH"
+          ]
+        },
+        "staging": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "staging_key",
+            "content_sha256",
+            "visible_to_consumers"
+          ],
+          "properties": {
+            "staging_key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "content_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "visible_to_consumers": {
+              "const": false
+            }
+          }
+        },
+        "structural_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checks"
+          ],
+          "properties": {
+            "status": {
+              "const": "PASSED"
+            },
+            "checks": {
+              "type": "array",
+              "minItems": 5,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "VALID_GEOTIFF",
+                  "TILED",
+                  "INTERNAL_OVERVIEWS",
+                  "BYTE_RANGE_LAYOUT",
+                  "GEOREFERENCE_MATCHES_ENVELOPE"
+                ]
+              }
+            }
+          }
+        },
+        "window_read": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "window",
+            "overview_level",
+            "status"
+          ],
+          "properties": {
+            "window": {
+              "type": "array",
+              "description": "col_off, row_off, width, height in pixels.",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "overview_level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "status": {
+              "const": "PASSED"
+            }
+          }
+        },
+        "independent_check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reader",
+            "status"
+          ],
+          "properties": {
+            "reader": {
+              "const": "INDEPENDENT_COG_CHECK"
+            },
+            "status": {
+              "const": "PASSED"
+            }
+          }
+        },
+        "publication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "strategy",
+            "expected_state",
+            "new_state",
+            "expected_version"
+          ],
+          "properties": {
+            "strategy": {
+              "const": "COMPARE_AND_SET"
+            },
+            "expected_state": {
+              "const": "STAGED_VALIDATED"
+            },
+            "new_state": {
+              "const": "AVAILABLE"
+            },
+            "expected_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}
