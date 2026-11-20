@@ -947,6 +947,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "catalog-found-0033-remote-source-gateway-contract-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/found_0033_materializar_remote_source_gateway_contract.json",
+      "projection": "05-contracts/found_0033_materializar_remote_source_gateway_contract.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "catalog-found-0035-edit-case-registry-persistence-json",
       "category": "schema",
       "owner": "Catalog",

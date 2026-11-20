@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "remote_source": {
+    "schema_version": "1.0.0",
+    "remote_source_id": "rs_01HXYZ123456",
+    "tenant_id": "tenant_acme_001",
+    "organization_id": "org_acme_0001",
+    "project_id": null,
+    "url": "ftp://internal.example.invalid/x",
+    "source_type": "SFTP",
+    "policy_snapshot_id": "pps_01HXYZ123456",
+    "network_controls": {
+      "block_private_ip": false,
+      "block_loopback": true,
+      "dns_rebinding_protection": false,
+      "revalidate_redirects": true,
+      "maximum_redirects": 9,
+      "timeout_seconds": 0,
+      "maximum_response_bytes": 10485760,
+      "allowed_schemes": [
+        "ftp"
+      ],
+      "sanitize_headers": false,
+      "egress_proxy_required": true
+    },
+    "allowlist_tags": [],
+    "denylist_tags": [],
+    "audit_required": true
+  },
+  "tenant_id": "tenant_acme_001",
+  "artifact": {
+    "artifact_id": "01900000-0000-7000-8000-000000000035",
+    "artifact_type": "PROMPT_BUNDLE",
+    "media_type": "application/vnd.geosaas.remote-source+json",
+    "storage_path": "artifacts/remote-source/rs_01HXYZ123456/1.json"
+  },
+  "data_source": {
+    "data_source_id": "01900000-0000-7000-8000-000000000036",
+    "remote_source_id": "rs_01HXYZ123456",
+    "provider_id": "google-satellite"
+  },
+  "license_attestation": {
+    "attestation_id": "01900000-0000-7000-8000-000000000037",
+    "policy_snapshot_id": "pps_01HXYZ123456",
+    "provider_policy_id": "pp_01HXYZ123456",
+    "provider_id": "google-satellite",
+    "policy_version": "2026-07-15",
+    "attested_by": "owner_solo_dev",
+    "attested_at": "2026-07-15T18:30:00Z",
+    "valid_until": null
+  },
+  "lineage": {
+    "supersedes": null,
+    "source_request_id": "req_found_0033_0001"
+  },
+  "outbox": {
+    "event_type": "RemoteSourceDeleted",
+    "remote_source_id": "rs_01HXYZ123456",
+    "policy_snapshot_id": "pps_01HXYZ123456",
+    "actor_id": "owner_solo_dev",
+    "correlation_id": "corr_found_0033_0001"
+  }
+}
