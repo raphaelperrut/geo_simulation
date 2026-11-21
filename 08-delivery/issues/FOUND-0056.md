@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (ADR-084; expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`); referência: tarefa vmpipe 66307bf48876
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.4
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0056@A0.4` | `POLICY_OWNER` | Emitir `A0_EXIT`: após Fases A–G documentais válidas e A0.1–A0.4 `PASS`, permitir que o Owner decida se o Sprint 0.1 pode iniciar. Este gate não autoriza lançamento do piloto. | YES | `NOT_STARTED` |
+| `FOUND-0056@A0.4` | `POLICY_OWNER` | Emitir `A0_EXIT`: após Fases A–G documentais válidas e A0.1–A0.4 `PASS`, permitir que o Owner decida se o Sprint 0.1 pode iniciar. Este gate não autoriza lançamento do piloto. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0056.md`](../file-plans/FOUND-0056.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** o documento de gate e a evidência existem; nenhum runtime foi criado.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0056.md`](../test-plans/FOUND-0056.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED` — GATE-01/02/03/04/06 `PASS`, GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`.
 
 ### Artefatos
 
@@ -121,7 +121,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` (tarefa vmpipe 66307bf48876); GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`, não PASS. Decisão: [`A0_READY_FOR_IMPLEMENTATION_GATE.md`](../../10-audit/A0_READY_FOR_IMPLEMENTATION_GATE.md) (`GO_WITH_CONDITIONS`; não autoriza lançamento do piloto nem produção); evidência: [`review.json`](../../10-audit/evidence/FOUND-0056/A0.4/review.json).
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 
