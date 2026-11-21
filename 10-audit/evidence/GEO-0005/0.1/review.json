@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0005",
+  "github_issue": 127,
+  "occurrence": "GEO-0005@0.1",
+  "task": "69362fbd9e6e",
+  "lineage": "vmpipe:69362fbd9e6e",
+  "baseline_sha": "0104c5a",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "closes_issue": false,
+  "gate": "PASS",
+  "surface": "API=CONTRACT/Frontend=CONTRACT/Banco/Geo/IA=N/A",
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0005.md",
+    "08-delivery/issues/GEO-0005.md",
+    "08-delivery/test-plans/GEO-0005.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0005/0.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "platform/architecture/api-first-clients-separation.md"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy strict: no issues found in 4 source files; tsc OK"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites OK; validate_architecture_docs.py --check PASS"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0005-FR-01",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-02",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-03",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-04",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-01",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-02",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-03",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-04",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": [
+        "ADR-084; rollback: git revert do commit dedicado"
+      ]
+    }
+  ]
+}
