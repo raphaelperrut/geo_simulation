@@ -87,3 +87,18 @@ jobs:
 
       - name: Ensure validation does not mutate tracked content
         run: git diff --exit-code
+
+      # FOUND-0055 (owner-authorised CI extension, additions only): gate the suites
+      # that `make test`, `make security-baseline` and `make supply-chain` cover.
+      # Failures propagate; no continue-on-error / `|| true`.
+      - name: Make test (architecture, roadmap, security, contracts-kernel, 10-audit, docs doctor)
+        run: make test
+
+      - name: Make security-baseline
+        run: make security-baseline
+
+      - name: Make supply-chain
+        run: make supply-chain
+
+      - name: Ensure make test/security/supply-chain do not mutate tracked content
+        run: git diff --exit-code

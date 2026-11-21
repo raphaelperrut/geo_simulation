@@ -1,7 +1,7 @@
 # Plano de testes e critérios — FOUND-0055
 
 - **Issue:** Executar Architecture Conformance Review
-- **Status de execução:** `NOT_EXECUTED`
+- **Status de execução:** `EXECUTED_WITH_LIMITATIONS` — tarefa vmpipe 5b209183aebe; GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`
 - **Fonte canônica dos critérios:** `10-audit/PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv`
 - **Regra:** este plano mapeia critérios e oráculos; não declara testes implementados nem resultados PASS.
 
@@ -38,3 +38,16 @@
 - diff de contratos/migrations quando aplicável;
 - review independente e rollback;
 - vínculo inequívoco com cada `criterion_id`.
+
+## Resultado por critério (review `10-audit/reviews/A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md`; bundle único `10-audit/evidence/FOUND-0055/A0.4/review.json`)
+
+| Critério | Resultado |
+|---|---|
+| `AC-FOUND-0055-GATE-01` | PASS |
+| `AC-FOUND-0055-GATE-02` | PASS_WITH_LIMITATIONS (verificado por leitura; sem DB/API) |
+| `AC-FOUND-0055-GATE-03` | PASS |
+| `AC-FOUND-0055-GATE-04` | PASS (make lint/typecheck/test/doctor, pytest -m geo, pytest -m ai_conformance, make security-baseline, make supply-chain: exit 0, executados) |
+| `AC-FOUND-0055-GATE-05` | WAIVED_BY_OWNER_SOLO_DEV (não é PASS) |
+| `AC-FOUND-0055-GATE-06` | PASS (link do run de CI pendente da publicação do PR) |
+
+Evidência por gate consolidada no `review.json` (sem arquivos em `gates/`, como FOUND-0042).
