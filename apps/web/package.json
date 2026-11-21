@@ -1,0 +1,6 @@
+{
+  "name": "@geo-simulation/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Web composition root (bootstrap skeleton; no UI implemented)."
+}
