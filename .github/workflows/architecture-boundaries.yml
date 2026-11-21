@@ -85,5 +85,15 @@ jobs:
           uv run --no-sync --python 3.12.10 --no-python-downloads
           --no-managed-python python tools/toolchain/doctor.py
 
+      # FOUND-0055: additive gates (owner-authorised). Offline, no continue-on-error.
+      - name: Test suite (make test)
+        run: make test
+
+      - name: Security baseline (make security-baseline)
+        run: make security-baseline
+
+      - name: Supply chain (make supply-chain)
+        run: make supply-chain
+
       - name: Ensure validation does not mutate tracked content
         run: git diff --exit-code

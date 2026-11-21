@@ -5,10 +5,6 @@ import re
 import unittest
 from pathlib import Path
 
-import pytest
-
-pytestmark = pytest.mark.contract_api
-
 ROOT = Path(__file__).resolve().parents[3]
 CONTRACT = ROOT / "platform/contracts-kernel/contracts-public/GIS-CLIENT-BOUNDARY.md"
 PROJECTION = ROOT / "05-contracts/GIS-CLIENT-BOUNDARY.md"
