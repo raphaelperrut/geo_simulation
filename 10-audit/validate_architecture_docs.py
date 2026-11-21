@@ -214,6 +214,7 @@ def reconcile_file_plan(repo: Repo, rows: dict[str, Rows]) -> list[tuple[str, st
     unmanaged = set(repo.config["legacy_unmanaged_occurrences"])
     matrix = rows[FILE_PLAN_MATRIX]
     renames: list[tuple[str, str, str, str]] = []
+    removed: set[tuple[str, str, str]] = set()
     appended: Rows = []
     for issue_id, text in repo.plans.items():
         for occurrence, plan_rows in parse_file_plan(text).items():
@@ -246,15 +247,20 @@ def reconcile_file_plan(repo: Repo, rows: dict[str, Rows]) -> list[tuple[str, st
                             break
             drop = {positions[c] for c in todo_rows}
             if drop:
+                removed.update(
+                    (occurrence, matrix[i]["path"], matrix[i]["plan_category"])
+                    for i in drop
+                )
                 matrix[:] = [r for i, r in enumerate(matrix) if i not in drop]
             appended.extend(wanted[w] for w in todo_wanted)
     matrix.extend(appended)
     reconcile_collisions(rows, renames)
+    reconcile_removed_paths(rows, removed, renames)
     return renames
 
 
 def reconcile_collisions(rows: dict[str, Rows], renames: list[tuple[str, str, str, str]]) -> None:
-    """Move collision rows to renamed paths, keeping every issue id (never delete)."""
+    """Move collision rows to renamed paths, keeping their participants."""
     delivery = Counter(r["path"] for r in rows[FILE_PLAN_MATRIX] if r["plan_category"] == "DELIVERY")
     for occurrence, old, new, category in renames:
         if category != "DELIVERY" or delivery[old] > 1:
@@ -262,6 +268,42 @@ def reconcile_collisions(rows: dict[str, Rows], renames: list[tuple[str, str, st
         for row in rows[COLLISIONS]:
             if row["path"] == old and occurrence in row["occurrence_ids"].split(";"):
                 row["path"] = new
+
+
+def reconcile_removed_paths(
+    rows: dict[str, Rows],
+    removed: set[tuple[str, str, str]],
+    renames: list[tuple[str, str, str, str]],
+) -> None:
+    """Drop retired references when a file plan withdraws a write path."""
+    retired = {(occ, path) for occ, path, category in removed if category == "DELIVERY"}
+    if not retired:
+        return
+    affected = {path for _, path in retired}
+    affected.update(new for _, old, new, category in renames if old in affected and category == "DELIVERY")
+    delivery = Counter(r["path"] for r in rows[FILE_PLAN_MATRIX] if r["plan_category"] == "DELIVERY")
+    rows[COLLISIONS][:] = [
+        row for row in rows[COLLISIONS] if row["path"] not in affected or delivery[row["path"]] > 1
+    ]
+    for matrix, fields in (
+        (B_DEPENDENCY, ("dependency_requirements",)),
+        (F_DEPENDENCY, ("requirements",)),
+        (ISSUE_REVIEW, ("dependency_requirements", "derived_dependency_requirements")),
+        (OCCURRENCE_REVIEW, ("dependency_requirements",)),
+    ):
+        for row in rows[matrix]:
+            for field in fields:
+                requirements = json.loads(row[field] or "[]")
+                changed = False
+                for requirement in requirements:
+                    occurrence = requirement["required_blocker_occurrence"]
+                    paths = requirement["required_artifact"]
+                    kept = [path for path in paths if (occurrence, path) not in retired]
+                    if kept != paths:
+                        requirement["required_artifact"] = kept
+                        changed = True
+                if changed:
+                    row[field] = compact(requirements)
 
 
 def sync_dependencies(repo: Repo, rows: dict[str, Rows]) -> None:
@@ -439,11 +481,13 @@ def derive(repo: Repo) -> dict[str, bytes]:
 def render_collisions(repo: Repo, rows: Rows) -> bytes:
     """Rewrite only changed collision lines so the legacy byte layout is preserved."""
     original = read_text(repo.audit / COLLISIONS)
-    old_rows = repo.rows[COLLISIONS]
-    if all(a == b for a, b in zip(old_rows, rows)):
-        return original.encode("utf-8")
     lines = original.splitlines(keepends=True)
-    for index, (before, after) in enumerate(zip(old_rows, rows), start=1):
+    updated = {row["collision_id"]: row for row in rows}
+    for index, before in enumerate(repo.rows[COLLISIONS], start=1):
+        after = updated.get(before["collision_id"])
+        if after is None:
+            lines[index] = ""
+            continue
         if before != after:
             out = io.StringIO()
             csv.writer(out, lineterminator="\n").writerow([after[c] for c in repo.headers[COLLISIONS]])

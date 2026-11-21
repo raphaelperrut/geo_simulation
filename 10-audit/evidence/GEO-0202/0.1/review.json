@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0202",
+  "github_issue": 129,
+  "occurrence": "GEO-0202@0.1",
+  "task": "053bd63d41a1",
+  "lineage": "vmpipe:053bd63d41a1",
+  "evidence_cutoff_utc": "2026-11-21T23:12:52+00:00",
+  "baseline_sha": "7ea1a945da63e1fa0a8ed58fcc4e46433bba19d7",
+  "branch": "vmpipe/053bd63d41a1",
+  "writer": "Codex/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "closes_issue": false,
+  "gate": "PENDING_REAL_DATABASE",
+  "surface": {
+    "Banco": "DIRECT",
+    "Geo": "DIRECT",
+    "API": "N/A",
+    "Frontend": "N/A",
+    "IA": "N/A"
+  },
+  "runtime_claim": true,
+  "scope_note": "Scaffold local com roles e schemas de infraestrutura, extensão PostGIS e schema_migrations. Zero tabelas de negócio nesta migration.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "docker_compose": "5.7.0",
+    "postgres": "17; imagem postgis/postgis:17-3.5 declarada",
+    "database_service": "NOT_EXECUTED"
+  },
+  "changed_files": [
+    ".env.example",
+    "08-delivery/file-plans/GEO-0202.md",
+    "08-delivery/issues/GEO-0202.md",
+    "08-delivery/test-plans/GEO-0202.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0202/0.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/validate_architecture_docs.py",
+    "docker-compose.yml",
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql",
+    "platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "pyproject.toml",
+    "tests/fixtures/geo/geo-0202/manifest.json",
+    "uv.lock"
+  ],
+  "sha256": {
+    "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql": "9ef8bcf4d20b9c4fec531a8f1b2de9366a56e40baf45208d559bb706c2ecace1",
+    "tests/fixtures/geo/geo-0202/manifest.json": "29b7d0be6d628878aa8bb9935a5f008c324b54d53f96457ff7db9922c39a47cb"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "Ruff e ESLint concluíram com código zero.",
+      "log_sha256": "8fe25e734f8d39a81ee5c1b49dfab772569f55cfab92d2c895ddcf81ef569efc"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "mypy strict (2 + 4 arquivos) e TypeScript concluíram com código zero.",
+      "log_sha256": "70fb750dcc2e519daf77a48f74ec7c60000b6a638c94d125e819d1a027756fa5"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 2,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "81/82 checks passaram. O check offline de pnpm falhou com o cache montado em modo somente leitura.",
+      "log_sha256": "6b68eebf944a266f6bc19ccd7fd8a68eb1f027c749d7774dffbb136a0aa25b56"
+    },
+    {
+      "command": "pnpm_config_store_dir=\"$audit_store\" make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:08:50Z",
+      "summary": "SUMMARY: 82/82 checks passed",
+      "environment_override": "Cópia temporária gravável do cache pnpm offline do ambiente.",
+      "log_sha256": "82a657ad3750726045b2c9626400aaf29ca2b9850066d650d42af97c37543c08"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "260 testes unittest em seis suítes, 1 skip, e validate_architecture_docs.py --check PASS.",
+      "log_sha256": "4802d183bf02198b639052d0858629a1e4183065913c1c5bfc55b0df83401b52"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra -m integration_database",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "26 passed, 4 skipped, 979 deselected, 1 warning in 2.15s",
+      "skips": "Três casos de GEO-0202 precisam de PostgreSQL/PostGIS local. Um caso preexistente de tenancy Identity também requer PostgreSQL.",
+      "log_sha256": "af0a8f5094c2aa0315a5fa1dc7a6f3cf2727823067e08c6d65e46b8e517c1783"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra -m geo",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "151 passed, 1 skipped, 857 deselected, 1 warning in 2.29s",
+      "skips": "O round-trip de GEO-0202 precisa de PostGIS local.",
+      "log_sha256": "87cd9420fc7ab28dee284fd58155188957a7fe4e2c00001b264449850aaccfac"
+    },
+    {
+      "command": "POSTGRES_DB=composecheck POSTGRES_USER=composecheck POSTGRES_PASSWORD=placeholder POSTGRES_PORT=55432 docker compose config --quiet",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "Configuração Compose aceita com valores fictícios.",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "uv --no-cache lock --check --offline",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:07:50Z",
+      "summary": "Resolved 39 packages in 1ms",
+      "log_sha256": "321f0b607da3e9134cfcf1529e067a07da87a9737f26f661d4b9d2228950f006"
+    },
+    {
+      "command": "docker info --format '{{.ServerVersion}}'",
+      "exit_code": 1,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:09:28Z",
+      "summary": "Acesso ao socket do Docker negado.",
+      "log_sha256": "865580de498032587fbb5f8aa143097940fa95abf2f333ac33e2b94348923ca2"
+    },
+    {
+      "command": "Suite completa vmpipe solicitada",
+      "exit_code": 130,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:08:15Z",
+      "summary": "Interrompida com código 130 após o teste preexistente de healthcheck da GEO-0201 ficar parado no TestClient. Diagnóstico isolado reproduziu a espera em AnyIO com timeout de 12 s. Os demais checks do comando foram concluídos separadamente.",
+      "log_sha256": "0ed387332193c4e80af4eb991b657d82594486c5323962ab2d587505ce4959fd",
+      "diagnostic_log_sha256": "8ad74218f84c3342ab0341e4f452d36eb9516b49bf33e1902a2aae6d9a479b63"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:24Z",
+      "summary": "88 testes passaram.",
+      "log_sha256": "8914c57f5bc26c765ab192af8ffc46302968b726d1eb6003692c7aa3da819c6c"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:24Z",
+      "summary": "Zero violações de dependência.",
+      "log_sha256": "1b612059f117d298617f0e1cb00fbc2e3aa22c71ab27b2117c07bd16ef2a5ae0"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:24Z",
+      "summary": "Ruff passou.",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:24Z",
+      "summary": "Três arquivos já estavam formatados.",
+      "log_sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:24Z",
+      "summary": "mypy strict passou nos três arquivos.",
+      "log_sha256": "8228fcc5ce46d42d01caf3cd941f4e9c5f2bcc372bb5b147a2f0572d2dd675a8"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:25Z",
+      "summary": "mypy e TypeScript passaram.",
+      "log_sha256": "0df7666b8439642d850b3c598cc381a8509b55e362adaa75b80c3076336d99af"
+    },
+    {
+      "command": "pnpm_config_store_dir=\"$audit_store\" uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:25Z",
+      "summary": "82/82 checks passaram com cache pnpm temporário gravável.",
+      "log_sha256": "3af6e72f4cfd782691201f71566d612b443ad5a082689e872ec4a8e54e9bfab8"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py --check && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_a.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_b.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_c.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_d.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_e.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_f.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_g.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --check",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:25Z",
+      "summary": "Registro de contratos, Fases A a G e prontidão passaram.",
+      "log_sha256": "8933bf42a64f1876a9f3c3da728c63cfee6141835c313e4a3c381a3c1521cc6c"
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-21T23:12:25Z",
+      "summary": "11 testes executados, com um skip preexistente.",
+      "log_sha256": "1edff8742b6cd30b76fd346a8a64078f1b9cc0f045a423403440be82031711c5"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0202-FR-01",
+      "status": "PENDING_REAL_DATABASE",
+      "note": "Compose e testes sem banco executados. Aplicação da migration e testes PostGIS reais aguardam um daemon acessível e instalação do grupo postgres."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-01",
+      "status": "PENDING",
+      "note": "Ocorrência SCAFFOLD com closure NO."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-02",
+      "status": "PENDING_REAL_DATABASE",
+      "note": "Seletores concluíram, testes com PostgreSQL marcados como skip. A suíte completa foi interrompida em um teste preexistente de GEO-0201."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-03",
+      "status": "PASS_FOR_0.1_SCOPE",
+      "note": "Issue e planos reconciliados. Validação documental passou. Nenhum contrato público atingido."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-04",
+      "status": "PENDING_REAL_DATABASE",
+      "note": "Resultados e hashes registrados. Evidência em serviço real pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  ],
+  "handoff": {
+    "adrs": [
+      "ADR-014",
+      "ADR-016",
+      "ADR-038",
+      "ADR-043",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "dependency_baseline": "GEO-0001@0.1 e sequência vmpipe 053bd63d41a1 verificadas no histórico local.",
+    "contract": "N/A: nenhum contrato público é alterado pelo scaffold de infraestrutura.",
+    "next_owner": "PLATFORM via vmpipe para publicação e controles compensatórios. QA/Data para validação PostgreSQL/PostGIS real.",
+    "limitations": "Sem acesso ao daemon Docker e sem psycopg/libpq instalados na sessão. Cross-review e aprovação do Owner seguem o pipeline.",
+    "rollback": "Em caso de falha da migration, PostgreSQL reverte a transação. Para parar a stack, docker compose stop postgres preserva volume e ledger. Após integração, git revert revisado em branch dedicada.",
+    "review": "Registro de implementação do writer. Controles compensatórios do ADR-084 pendentes no pipeline."
+  }
+}
