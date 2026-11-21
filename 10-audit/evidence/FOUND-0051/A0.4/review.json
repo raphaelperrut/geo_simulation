@@ -1,0 +1,156 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0051",
+  "github_issue": 119,
+  "occurrence": "FOUND-0051@A0.4",
+  "task": "8b16dd259bf4",
+  "lineage": "vmpipe:8b16dd259bf4",
+  "timestamp_utc": "2026-11-21T03:00:00Z",
+  "baseline_sha": "797e54a445de23a551b202ae75d984e610fd3a94",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Os comandos técnicos saíram com código 0 e foram registrados com resultado real.",
+    "O solo-review explícito do Owner é um gate de publicação e integração.",
+    "BLOCKER ou HIGH aberto impede integração."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Contrato estrutural sem paths; catálogo, SDK, gerador e checker adiados à Fase B (deferred)."
+    },
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "securitySchemes só OIDC/bearer JWT; autorização server-side por scopes; IDs opacos; sem segredo/URL interna (test_no_secret_or_internal_url_and_deferred_items)."
+    },
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Owner único PLATFORM; contextos consumidores e apps/web não escritos; sem ciclos (check_dependencies)."
+    },
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-04",
+      "result": "PASS",
+      "evidence": "make lint, make typecheck, make doctor e make test saíram com código 0; pytest -m contract_api 21 passed."
+    },
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "Desenvolvedor solo (ADR-084); expiração OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER; não é PASS."
+    },
+    {
+      "criterion_id": "AC-FOUND-0051-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "review.json com comandos, códigos de saída, sha256 e lineage."
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2467 -> 2472 (+5)",
+    "delivery": "1076 -> 1076 (2 rows stale removidas, 2 criadas: OpenAPI e teste)",
+    "phase_f_admin": "1108 -> 1113 (+5: projeção 05-contracts, API.md fonte e projeção, doc de arquitetura, manifesto)",
+    "evidence": "283 -> 283",
+    "collision_register_rows": "inalterado",
+    "audit_unittests": "125 -> 125",
+    "contract_api_tests": "0 -> 21 (novos)"
+  },
+  "requirements": [
+    "ADR-037",
+    "ADR-048",
+    "ADR-084"
+  ],
+  "dependency": "FOUND-0006",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "contract_diff": "Novo contrato OpenAPI 3.1 estrutural (platform-found-0051-...-openapi-json, 1.0.0) em contracts-manifest.json; projeção 05-contracts; API.md atualizado. sync_contract_registry.py executado sem --check (157 entradas sincronizadas).",
+  "divergence": "Rows stale do file plan (.yaml em /platform/contracts-kernel/api e .ts em /apps/web) reconciliadas/removidas; matrizes de dependência (PHASE_B_ISSUE_DEPENDENCY_MATRIX, PHASE_F_DEPENDENCY_MATRIX, PHASE_F_OCCURRENCE_REVIEW_MATRIX, PHASE_F_ISSUE_REVIEW_MATRIX) tiveram o caminho required_artifact de FOUND-0052->FOUND-0051 atualizado, pois audit-sync preserva requisitos existentes.",
+  "limitations": [
+    "Compatibility gate apenas especificável: sem catálogo de endpoints (Fase B) não é exercitável.",
+    "SDK, gerador de clientes e compatibility checker permanecem deferred."
+  ],
+  "findings": [],
+  "next_owner": "Owner para o solo-review e vmpipe para a publicação.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado; remover entrada do manifesto, projeção e rodar sync_contract_registry.py + make audit-sync. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "make lint/typecheck/doctor/test com código 0; pytest -m contract_api platform/contracts-kernel/tests: 21 passed; 10-audit/tests: 125 OK.",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-21T03:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff passou.",
+      "raw_output_tail": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-21T03:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "mypy strict passou.",
+      "raw_output_tail": "Success: no issues found in 4 source files"
+    },
+    {
+      "command": "make doctor",
+      "timestamp_utc": "2026-11-21T03:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "doctor passou.",
+      "raw_output_tail": "SUMMARY: 82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-21T03:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "make test com código 0.",
+      "raw_output_tail": "Ran 125 tests ... OK; validate_architecture_docs.py --check PASS"
+    },
+    {
+      "command": "pytest -m contract_api platform/contracts-kernel/tests",
+      "timestamp_utc": "2026-11-21T03:00:00Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "21 testes de conformidade passaram.",
+      "raw_output_tail": "21 passed"
+    }
+  ],
+  "changed_files": [
+    "05-contracts/API.md",
+    "05-contracts/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json",
+    "08-delivery/file-plans/FOUND-0051.md",
+    "08-delivery/issues/FOUND-0051.md",
+    "08-delivery/test-plans/FOUND-0051.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/FOUND-0051/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "platform/architecture/api-first-client-generation.md",
+    "platform/contracts-kernel/contracts-manifest.json",
+    "platform/contracts-kernel/contracts-public/API.md",
+    "platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json",
+    "platform/contracts-kernel/tests/test_api_first_openapi.py"
+  ],
+  "sha256": {
+    "platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json": "585b74fcb936cd2a5138e09fd7adab5cbf3ee88b22464126eab688d9e1f6e693",
+    "platform/contracts-kernel/tests/test_api_first_openapi.py": "00ab38c1d25b43418acd3a70310cc1907f88fbb54916cd8e85102a3e6cb99ca6",
+    "platform/architecture/api-first-client-generation.md": "57123bdeac9a0ae7cb23fb0d4f2899efc8ae6caa6feb17c6ec7b66062dc27acb"
+  }
+}
