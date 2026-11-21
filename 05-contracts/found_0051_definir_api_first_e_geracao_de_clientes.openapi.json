@@ -1,0 +1,225 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Geo Simulation Public API — structural contract",
+    "version": "1.0.0",
+    "summary": "Contrato estrutural API-first (FOUND-0051). Sem endpoints de negócio; o catálogo fecha na Fase B.",
+    "description": "Fixa apenas componentes transversais: segurança, cabeçalhos, erros, paginação, tempo e identificadores. O catálogo de endpoints não existe nesta versão."
+  },
+  "jsonSchemaDialect": "https://spec.openapis.org/oas/3.1/dialect/base",
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "Base versionada. O segmento v1 é a major da API; incompatibilidade exige /api/v2."
+    }
+  ],
+  "security": [
+    {
+      "oidcBearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "oidcBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token JWT emitido via OIDC/OAuth2. Autorização é decidida no servidor por tenant, organização, projeto e recurso; o cliente nunca decide acesso."
+      },
+      "oidc": {
+        "type": "openIdConnect",
+        "openIdConnectUrl": "https://idp.example.invalid/.well-known/openid-configuration",
+        "description": "Descoberta OIDC. URL placeholder neutro; o emissor real é configuração de runtime, não contrato."
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "description": "Obrigatório em POST, PUT e PATCH. Escopo tenant + recurso; a chave expira e repetição com payload diferente é conflito.",
+        "schema": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9_-]{16,128}$"
+        }
+      },
+      "IfMatch": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "description": "ETag da representação a alterar (concorrência otimista). Divergência retorna 412.",
+        "schema": {
+          "$ref": "#/components/schemas/EntityTag"
+        }
+      },
+      "Cursor": {
+        "name": "cursor",
+        "in": "query",
+        "required": false,
+        "description": "Cursor opaco devolvido em next_cursor. Não é offset nem identificador interno.",
+        "schema": {
+          "$ref": "#/components/schemas/Cursor"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 50
+        }
+      }
+    },
+    "headers": {
+      "ETag": {
+        "description": "Validador forte da representação; usado em If-Match.",
+        "schema": {
+          "$ref": "#/components/schemas/EntityTag"
+        }
+      }
+    },
+    "responses": {
+      "Problem": {
+        "description": "Erro público versionado.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/ProblemDetails"
+            },
+            "examples": {
+              "validation": {
+                "$ref": "#/components/examples/ProblemValidation"
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "OpaqueId": {
+        "type": "string",
+        "description": "Identificador opaco com prefixo de tipo. Nunca sequencial/auto-incremento e sem semântica interna (tabela, fila, bucket).",
+        "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$"
+      },
+      "Timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "description": "RFC 3339 em UTC, sufixo Z obrigatório.",
+        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+      },
+      "EntityTag": {
+        "type": "string",
+        "description": "ETag forte entre aspas.",
+        "pattern": "^\"[A-Za-z0-9_-]{1,128}\"$"
+      },
+      "Cursor": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 512,
+        "pattern": "^[A-Za-z0-9_-]+$"
+      },
+      "CursorPage": {
+        "type": "object",
+        "description": "Envelope de paginação por cursor. Filtros e ordenação de cada coleção usam enum/allowlist fechada (definidas na Fase B); campo arbitrário e SQL são proibidos.",
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "items": {
+            "type": "array"
+          },
+          "next_cursor": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Cursor"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "description": "RFC 9457 application/problem+json. detail é sanitizado: sem stack trace, segredo, credencial, SQL ou URL interna.",
+        "required": [
+          "type",
+          "title",
+          "status",
+          "code",
+          "correlation_id"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "URN versionado do erro, ex.: urn:geosim:problem:v1:validation.",
+            "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "status": {
+            "type": "integer",
+            "minimum": 400,
+            "maximum": 599
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "correlation_id": {
+            "$ref": "#/components/schemas/OpaqueId"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "examples": {
+      "ProblemValidation": {
+        "summary": "Erro de validação sanitizado.",
+        "value": {
+          "type": "urn:geosim:problem:v1:validation",
+          "title": "Requisição inválida",
+          "status": 422,
+          "code": "VALIDATION_FAILED",
+          "detail": "Um ou mais campos não atendem ao contrato.",
+          "correlation_id": "cor_01HXYZ123456",
+          "retryable": false
+        }
+      }
+    }
+  },
+  "x-api-first": {
+    "versioning": {
+      "scheme": "SemVer",
+      "base_path": "/api/v1",
+      "breaking_change": "nova major (/api/v2), teste de compatibilidade, changelog, migration de consumidores e aprovação arquitetural"
+    },
+    "mutating_methods_require": [
+      "Idempotency-Key"
+    ],
+    "concurrency": "ETag/If-Match",
+    "deferred": {
+      "endpoint_catalog": "Fase B",
+      "sdk": "deferred",
+      "generator": "deferred",
+      "compatibility_checker": "deferred"
+    }
+  }
+}
