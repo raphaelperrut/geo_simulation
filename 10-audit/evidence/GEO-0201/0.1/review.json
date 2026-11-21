@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0201",
+  "github_issue": 128,
+  "occurrence": "GEO-0201@0.1",
+  "task": "9785b703d90d",
+  "lineage": "vmpipe:9785b703d90d",
+  "baseline_sha": "e237eb1",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "closes_issue": false,
+  "gate": "PASS",
+  "surface": "API=DIRECT/Banco/Geo/Frontend/IA=N/A",
+  "runtime_claim": true,
+  "scope_note": "@0.1 SCAFFOLD: apenas healthcheck GET /health e OpenAPI automatico; versionamento (/v1) e tratamento global de erros sao @1.2 IMPLEMENTATION_OWNER; main.py incluido fora do plano (ver file plan).",
+  "api_first_source": "platform/architecture/api-first-client-generation.md (FOUND-0051) + GEO-0005@0.1 (task 69362fbd9e6e)",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "fastapi": "0.165.0",
+    "pydantic": "2.14.4",
+    "uvicorn": "0.47.0",
+    "httpx": "0.28.1"
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0201.md",
+    "08-delivery/issues/GEO-0201.md",
+    "08-delivery/test-plans/GEO-0201.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0201/0.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/__init__.py",
+    "apps/api/main.py",
+    "apps/api/routes/__init__.py",
+    "apps/api/routes/geo_0201_configurar_fastapi.py",
+    "apps/api/schemas/__init__.py",
+    "apps/api/schemas/geo_0201_configurar_fastapi.py",
+    "package.json",
+    "pyproject.toml",
+    "pytest.ini",
+    "tests/contract/api/test_geo_0201_configurar_fastapi.py",
+    "uv.lock"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy strict: no issues found in 4 source files; tsc OK"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites + validate_architecture_docs.py --check: PASS (executado após make audit-sync e validate_final_readiness.py --update)"
+    },
+    {
+      "command": "pytest -m contract_api",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "134 passed, 869 deselected (inclui 3 testes de tests/contract/api/test_geo_0201_configurar_fastapi.py, FastAPI real, sem skip)"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0201-FR-01",
+      "status": "PASS_FOR_0.1_SCOPE",
+      "note": "healthcheck+OpenAPI verificados; versionamento e erros em @1.2"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-02",
+      "status": "PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-04",
+      "status": "PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  ]
+}
