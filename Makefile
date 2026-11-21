@@ -45,6 +45,7 @@ test:
 	$(UV_RUN) python -m unittest discover -s tools/architecture/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s platform/security/tests -p 'test_*.py'
+	$(UV_RUN) python -m unittest discover -s platform/contracts-kernel/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s 10-audit/tests -p 'test_*.py'
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --check
 
