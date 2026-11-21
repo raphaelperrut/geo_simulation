@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0053",
+  "github_issue": 121,
+  "occurrence": "FOUND-0053@A0.4",
+  "task": "194534900df4",
+  "lineage": "vmpipe:194534900df4",
+  "timestamp_utc": "2026-11-21T00:37:40Z",
+  "baseline_sha": "bf058f5c6678df1dd744407787972cb07233d33e",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "compensating_controls": [
+    "Os comandos técnicos saíram com código 0 e foram registrados com resultado real.",
+    "O solo-review explícito do Owner é um gate de publicação e integração.",
+    "BLOCKER ou HIGH aberto impede integração."
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-01",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Escopo limitado a rastreabilidade ADR↔contrato↔sprint↔issue derivada das matrizes B/C/D; nenhum requisito de produto novo."
+    },
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-02",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Governança documental: sem dados de tenant, sem escrita em contextos consumidores; matriz derivada e determinística, validador somente-leitura em --check."
+    },
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-03",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "Owner único PLATFORM; só 10-audit/08-delivery/Makefile; sem imports entre contextos; sem módulo genérico."
+    },
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-04",
+      "result": "PASS",
+      "evidence": "make lint, make typecheck, make doctor, make test e unittest do validador saíram com código 0."
+    },
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": "Desenvolvedor solo (ADR-084); expiração OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER; não é PASS."
+    },
+    {
+      "criterion_id": "AC-FOUND-0053-GATE-06",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "review.json com comandos, códigos de saída, sha256 e lineage."
+    }
+  ],
+  "specific_criteria": [
+    {
+      "criterion": "garantir cobertura bidirecional e detectar órfãos",
+      "result": "PASS_SELF_CHECK",
+      "evidence": "test_repository_matrix_is_consistent; test_matrix_schema_preserved_and_bidirectional; test_detects_issue_without_upstream_adr; test_detects_adr_without_downstream_issue; test_detects_contract_without_adr; test_detects_broken_links_and_drift"
+    }
+  ],
+  "count_changes": {
+    "file_plan_rows": "2450 -> 2458 (+8)",
+    "delivery": "1074 -> 1075 (+1)",
+    "phase_f_admin": "1093 -> 1100 (+7)",
+    "evidence": "283 -> 283",
+    "collision_register_rows": "68 -> 68",
+    "matrix_rows": "0 -> 1550 (1473 ADR_ISSUE_SPRINT + 77 ADR_CONTRACT)",
+    "audit_unittests": "109 -> 116 (+7)"
+  },
+  "requirements": [
+    "ADR-084"
+  ],
+  "dependency": "",
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "contract_diff": "Sem contrato novo e sem mudança em contracts-manifest.json (sync_contract_registry.py não executado).",
+  "divergence": "Nenhuma: owner PLATFORM, destinos em 10-audit/08-delivery.",
+  "limitations": [
+    "Contratos sem ADR citado no documento (Analysis, Editing, Identity, Projects, Segmentation Public) são ligados aos ADRs de mesmo escopo pela PHASE_D_ADR_MATRIX (fonte OWNER_CONTEXT_SCOPE).",
+    "Não existe fonte canônica contrato→issue; a matriz não inventa esse vínculo."
+  ],
+  "findings": [],
+  "next_owner": "Owner para o solo-review e vmpipe para a publicação.",
+  "rollback": "Antes da integração restaurar só o diff desta tarefa; depois, git revert revisado. Sem migração de dados.",
+  "validation_status": "PASS",
+  "test_summary": "make lint/typecheck/doctor/test com código 0; 10-audit/tests: 116 OK (7 novos).",
+  "commands": [
+    {
+      "command": "make lint",
+      "timestamp_utc": "2026-11-21T00:37:40Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram.",
+      "raw_output_tail": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "timestamp_utc": "2026-11-21T00:37:40Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "mypy strict e tsc --noEmit saíram com código 0.",
+      "raw_output_tail": "Success: no issues found in 4 source files"
+    },
+    {
+      "command": "make doctor",
+      "timestamp_utc": "2026-11-21T00:37:40Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "doctor passou.",
+      "raw_output_tail": "SUMMARY: 82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "timestamp_utc": "2026-11-21T00:37:40Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "make test (incluindo 10-audit/tests) saiu com código 0.",
+      "raw_output_tail": "Ran 116 tests ... OK"
+    },
+    {
+      "command": "python -m unittest discover -s 10-audit/tests -p 'test_validate_traceability.py'",
+      "timestamp_utc": "2026-11-21T00:37:40Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "7 testes novos passaram.",
+      "raw_output_tail": "Ran 7 tests ... OK"
+    }
+  ],
+  "changed_files": [
+    "08-delivery/file-plans/FOUND-0053.md",
+    "08-delivery/issues/FOUND-0053.md",
+    "08-delivery/test-plans/FOUND-0053.md",
+    "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/evidence/FOUND-0053/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_validate_traceability.py",
+    "10-audit/validate_traceability.py",
+    "Makefile"
+  ],
+  "sha256": {
+    "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "25a1cda9baa0e6489b1f69c72186da307a4b702ac6fc7b1093c4759ba38bf1a9",
+    "10-audit/validate_traceability.py": "6ef06cddad5631c1fdf4a44b1b5613606fc1f06e7075380f845c555fe3e8f9ed",
+    "10-audit/tests/test_validate_traceability.py": "1f54218aef34a943d6503c0634c9bdcb5d340a9949f10b37a1570dac7b354f16"
+  }
+}

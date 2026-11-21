@@ -13,7 +13,7 @@ help:
 	@echo "  format        Format explicit Python and TypeScript targets."
 	@echo "  format-check  Check formatting without modifying files."
 	@echo "  typecheck     Run mypy strict and TypeScript noEmit."
-	@echo "  test          Run the architecture, roadmap cutover and security unittest suites."
+	@echo "  test          Run the architecture, roadmap cutover, security and audit unittest suites."
 	@echo "  modularity    Run the canonical full modularity scan."
 	@echo "  security-baseline  Scan the tracked working tree for secrets offline."
 	@echo "  supply-chain  Generate the SBOM and validate pinning and licences offline."
@@ -44,6 +44,7 @@ test:
 	$(UV_RUN) python -m unittest discover -s tools/architecture/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s platform/security/tests -p 'test_*.py'
+	$(UV_RUN) python -m unittest discover -s 10-audit/tests -p 'test_*.py'
 
 security-baseline:
 	$(UV_RUN) --offline python platform/security/check_secrets.py
