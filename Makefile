@@ -47,6 +47,7 @@ test:
 	$(UV_RUN) python -m unittest discover -s platform/security/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s platform/contracts-kernel/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s 10-audit/tests -p 'test_*.py'
+	$(UV_RUN) python -m unittest discover -s tests/bootstrap -p 'test_*.py'
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --check
 
 audit-sync:
