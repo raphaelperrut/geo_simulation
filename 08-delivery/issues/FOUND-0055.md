@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (ADR-084; expira em `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`); referência: tarefa vmpipe 7be656f02ea2
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.4
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0055@A0.4` | `VALIDATION_OWNER` | Revisar aderência integral à baseline vigente: 80 ADRs registrados (79 Accepted, 1 Superseded), 15 contratos arquiteturais núcleo e artefatos normativos aplicáveis. | YES | `NOT_STARTED` |
+| `FOUND-0055@A0.4` | `VALIDATION_OWNER` | Revisar aderência integral à baseline vigente: 80 ADRs registrados (79 Accepted, 1 Superseded), 15 contratos arquiteturais núcleo e artefatos normativos aplicáveis. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0055.md`](../file-plans/FOUND-0055.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** review e evidência existem; os DELIVERY stale `/tests/geo|ai/test_found_0055_*.py` colapsaram na review única.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0055.md`](../test-plans/FOUND-0055.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED` — GATE-01/03/04/06 `PASS`, GATE-02 `PASS_WITH_LIMITATIONS`, GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`.
 
 ### Artefatos
 
@@ -121,7 +121,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + Geospatial reviewer não autor + AI/ML reviewer não autor + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` (tarefa vmpipe 7be656f02ea2); GATE-05 `WAIVED_BY_OWNER_SOLO_DEV`, não PASS. Review: [`A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md`](../../10-audit/reviews/A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md); evidência: [`review.json`](../../10-audit/evidence/FOUND-0055/A0.4/review.json).
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

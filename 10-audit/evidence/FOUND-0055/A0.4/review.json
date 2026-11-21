@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "FOUND-0055",
+  "github_issue": 123,
+  "occurrence": "FOUND-0055@A0.4",
+  "task": "7be656f02ea2",
+  "lineage": "vmpipe:7be656f02ea2",
+  "timestamp_utc": "2026-11-21T18:00:00+00:00",
+  "baseline_sha": "6646d74",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "consumers": [
+    "Identity",
+    "Projects",
+    "Catalog",
+    "Raster",
+    "Editing",
+    "Segmentation",
+    "AI",
+    "Storage",
+    "Processing",
+    "Analysis"
+  ],
+  "implementation_status": "DONE",
+  "gate": "PASS_WITH_LIMITATIONS",
+  "surface": "Geo=TEST_ONLY; IA=TEST_ONLY; API/Banco/Frontend=N/A",
+  "runtime_claim": false,
+  "dependency": "FOUND-0043, FOUND-0047, FOUND-0049, FOUND-0054 CLOSED; contexts read-only",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "review": "10-audit/reviews/A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md",
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "baseline_counts": {
+    "adrs_registered": 84,
+    "accepted": 83,
+    "superseded": 1,
+    "issue_text_baseline": "80 (79 Accepted + 1 Superseded) = ADR-001..080; ADR-081..084 posteriores, também revisados",
+    "core_contracts": "15 na issue; 05-contracts/README.md lista 16 (PlannerResult incorporado pela ADR-081)"
+  },
+  "contracts": [
+    {
+      "path": "05-contracts/ARTIFACTS.md",
+      "sha256": "753a39b64dc6e6d2317de0e4d4b99db97d31367796e2cc7a1e3810acd25aede7",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.1.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/WORKFLOW_EXECUTION.md",
+      "sha256": "76dcfb7adcb4e4d7a446e368138dbe8641231058148a626c9995da91a4a836d8",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/PROVIDER_POLICY.md",
+      "sha256": "9a118421e781574b8b7fa3bfc775c8c10adf1e607b0005637060a63f1e0db225",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/REMOTE_SOURCE.md",
+      "sha256": "fc2f0c6646f3cf1e42118a1fb7b5b051ebd09e083659ed9498f364e229acfdd7",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/GEOSPATIAL_REFERENCE.md",
+      "sha256": "11a1f71675de562761fe10195e28ccaf02cb767fe8d04870c43671fddabe7d46",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/PROMPT_BUNDLE.md",
+      "sha256": "f768570e197c10472cb7e1eab82a3a21858cc5c7f6830eb7d94149a783fd38a2",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/EDIT_CASE_REGISTRY.md",
+      "sha256": "bc3c7b8c55e7bab159e65f225c462dad3b395a61a6df3d72be781feef340f544",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/TEMPLATE_CONTRACT.md",
+      "sha256": "c93fb5b8a1822dd80a63700cbcabf323ed292a15b716491c38a565658c3ab396",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/TEMPLATE_LIFECYCLE.md",
+      "sha256": "60fc3a95fe2fc1f79746b76fe58f02aaa5e1fe92f20eabc97b5f48b2dd3d7ba1",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/AI_BACKEND.md",
+      "sha256": "5fa1e800bd952bf91922abe5823a53244fae57c511d659862a47c93ed7c79acf",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/CAPABILITY_REGISTRY.md",
+      "sha256": "6d549d8afc1b92f6a3be86bbe1d3e63d3386e14242069c692c9786242d93af45",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.1.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/ROUTING.md",
+      "sha256": "f0023fed21e19a07a18579d2cdb652d4de4348e77a7a467cd5099d3847be7eda",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/EXECUTION_PLAN.md",
+      "sha256": "944911d978f4bdc3da049b86701f317aae0313855c0d48b7f4c21b336a5f9d94",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/QUALITY_GATE.md",
+      "sha256": "73352197b5d693a0b79bf051751ab509788e9a08873e75951daec20aa6f1d3c9",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/MODEL_MANIFEST.md",
+      "sha256": "78e7f76957a26b20ff4238f21e7d1ee90aa57fafd3fd6c9b3dfb952176157ccb",
+      "exists": true,
+      "parses": true,
+      "normative_version": "2.0.0",
+      "required": "cabeçalho com versão normativa"
+    },
+    {
+      "path": "05-contracts/PLANNER_RESULT.md",
+      "sha256": "a920def150796bf119c9a864680cf2293433b2dd8689e1571d2b2bcd10cc8161",
+      "exists": true,
+      "parses": true,
+      "normative_version": "1.0.0",
+      "required": "cabeçalho com versão normativa"
+    }
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed; eslint sem achados"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy strict: no issues found in 4 source files; tsc --noEmit"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest (architecture, roadmap_cutover, security, contracts-kernel 17 tests, 10-audit) OK; validate_architecture_docs.py --check PASS"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "82/82 checks"
+    },
+    {
+      "command": "make security-baseline",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Scanned 1838 tracked files. Violating lines: 0."
+    },
+    {
+      "command": "make supply-chain",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "SBOM: 119 components, sha256 79fd206e…d8482e"
+    },
+    {
+      "command": "pytest -m geo",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "150 passed, 845 deselected"
+    },
+    {
+      "command": "pytest -m ai_conformance",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "154 passed, 841 deselected"
+    }
+  ],
+  "ci_expansion": {
+    "workflow": ".github/workflows/architecture-boundaries.yml",
+    "added_steps": [
+      "make test",
+      "make security-baseline",
+      "make supply-chain"
+    ],
+    "diff": "10 insertions, 0 deletions; nenhum step existente editado/removido",
+    "constraints": "sem continue-on-error/|| true; permissions contents: read; sem nova action; offline (UV_RUN/--no-sync)",
+    "make_test_covers": [
+      "tools/architecture/tests",
+      "tools/roadmap_cutover",
+      "platform/security/tests",
+      "platform/contracts-kernel/tests",
+      "10-audit/tests",
+      "validate_architecture_docs.py --check"
+    ],
+    "ci_run": "PENDING_CI_RUN — o run do PR comprova após a publicação"
+  },
+  "corrective_fix": "platform/contracts-kernel/tests/test_api_first_openapi.py e test_gis_client_boundary.py convertidos para unittest puro (sem import pytest): o CI (uv run --no-sync) não tem pytest; mesmas verificações (17 testes OK em make test)",
+  "criteria": [
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-01",
+      "result": "PASS",
+      "evidence": [
+        "diff restrito a CI (steps aditivos), 2 testes unittest, 08-delivery e 10-audit; nenhuma capacidade de produto nova",
+        "requisitos mapeados a ADRs Accepted (83/84); ADR-013 Superseded por ADR-041 é exceção explícita"
+      ]
+    },
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-02",
+      "result": "PASS_WITH_LIMITATIONS",
+      "evidence": [
+        "verificado por leitura (sem DB/API): 03-architecture/TENANCY_AND_AUTHORIZATION.md, WORKFLOW_AND_ARTIFACT_MODEL.md e contratos ARTIFACTS/WORKFLOW_EXECUTION",
+        "make security-baseline exit 0 (sem segredo versionado)",
+        "pytest -m geo e -m ai_conformance exit 0 (marcadores TEST_ONLY; sem alegação de integração real)"
+      ]
+    },
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-03",
+      "result": "PASS",
+      "evidence": [
+        "tools/architecture/check_dependencies.py --root . exit 0 (via make test/CI)",
+        "owners: todos os artefatos têm owner PLATFORM ou context owner no manifesto/file plan; sem módulo genérico sem owner",
+        "nenhum arquivo criado em contexts/"
+      ]
+    },
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-04",
+      "result": "PASS",
+      "evidence": [
+        "make lint exit 0",
+        "make typecheck exit 0",
+        "make test exit 0",
+        "make doctor exit 0",
+        "make security-baseline exit 0",
+        "make supply-chain exit 0",
+        "pytest -m geo exit 0",
+        "pytest -m ai_conformance exit 0"
+      ]
+    },
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV"
+    },
+    {
+      "criterion_id": "AC-FOUND-0055-GATE-06",
+      "result": "PASS",
+      "evidence": [
+        "10-audit/reviews/A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md",
+        "contracts[].sha256",
+        "commands[].exit_code",
+        "environment",
+        "ci_run: PENDING_CI_RUN — o run do PR comprova após a publicação"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "text": "CI não executava make test, security-baseline nem supply-chain; steps aditivos adicionados em architecture-boundaries.yml."
+    },
+    {
+      "id": "F-02",
+      "severity": "MEDIUM",
+      "status": "FIXED",
+      "text": "Testes de platform/contracts-kernel/tests importavam pytest, ausente no CI; convertidos para unittest puro."
+    },
+    {
+      "id": "F-03",
+      "severity": "LOW",
+      "status": "DOCUMENTED",
+      "text": "Contagens da issue (80 ADRs, 15 contratos) defasadas: registro tem 84 ADRs (83 Accepted, 1 Superseded) e README lista 16 contratos núcleo; 05-contracts/README.md cita ARTIFACTS v2.0.0 enquanto o contrato declara 2.1.0."
+    },
+    {
+      "id": "F-04",
+      "severity": "LOW",
+      "status": "ACCEPTED_LIMITATION",
+      "text": "Conformance estrutural/por leitura; sem DB real nem API; marcadores geo/ai são TEST_ONLY."
+    },
+    {
+      "id": "F-05",
+      "severity": "LOW",
+      "status": "DOCUMENTED",
+      "text": "GATE-05 renunciado pelo Owner (solo); não é review humano independente."
+    }
+  ],
+  "blocker_high_open": 0,
+  "contexts_readonly": "git status --short contexts: empty",
+  "limitations": [
+    "Sem DB real nem API.",
+    "Run do CI do PR: PENDING_CI_RUN — o run do PR comprova após a publicação (não bloqueia GATE-04).",
+    "Sem review humano independente; waiver do Owner."
+  ],
+  "handoff": "08-delivery/issues/FOUND-0055.md",
+  "rollback": "Reverter o diff isolado (workflow, 2 testes, docs); sem dados ou migration.",
+  "promotion": "A0_EXIT NOT_EXECUTED; sem autorização de piloto ou produção",
+  "changed_files": [
+    ".github/workflows/architecture-boundaries.yml",
+    "08-delivery/file-plans/FOUND-0055.md",
+    "08-delivery/issues/FOUND-0055.md",
+    "08-delivery/test-plans/FOUND-0055.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/FOUND-0055/A0.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/reviews/A0.4_ARCHITECTURE_CONFORMANCE_REVIEW.md",
+    "platform/contracts-kernel/tests/test_api_first_openapi.py",
+    "platform/contracts-kernel/tests/test_gis_client_boundary.py"
+  ],
+  "count_changes": {
+    "file_plan_rows": "2478 -> 2490: +13 PHASE_F_ADMIN rows (workflow, 2 testes, 10 matrizes/registros do 10-audit); 2 DELIVERY stale substituídos por 1 review",
+    "administrative": "1118 -> 1131 (+13)",
+    "delivery": "1077 -> 1076 (-2 stale +1 review)",
+    "evidence": "283 unchanged",
+    "registry": "unchanged: no contract created; sync_contract_registry.py not run",
+    "acceptance_gates": "6 unchanged; waiver is not PASS",
+    "required_artifact": "FOUND-0056<-FOUND-0055: 2 caminhos stale substituídos pela review em 4 matrizes"
+  }
+}
