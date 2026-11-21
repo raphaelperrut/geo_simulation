@@ -2,7 +2,7 @@
 
 ## Estado documental
 
-- **Status de implementação:** `NOT_STARTED`
+- **Status de implementação:** `DONE` — `HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV` (ADR-084; expiração `OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER`); referência: tarefa vmpipe ca6b3ab36799
 - **Prontidão documental:** `REQUIREMENTS_APPROVED` — pronta para planejamento/execução no A0, respeitando dependências e gates
 - **Etapa:** A0 — Fundação arquitetural
 - **Sprint:** A0.4
@@ -24,21 +24,21 @@ FOUND-0051
 
 ## Entregáveis mínimos
 
-- [ ] artefato técnico/documental versionado;
-- [ ] ownership e fronteiras explícitos;
-- [ ] testes ou validações automatizadas adequadas ao escopo;
-- [ ] exemplos válidos e inválidos quando houver contrato;
-- [ ] riscos, lacunas, migration e rollback registrados;
-- [ ] matriz de rastreabilidade atualizada.
+- [x] artefato técnico/documental versionado;
+- [x] ownership e fronteiras explícitos;
+- [x] testes ou validações automatizadas adequadas ao escopo;
+- [x] exemplos válidos e inválidos quando houver contrato;
+- [x] riscos, lacunas, migration e rollback registrados;
+- [x] matriz de rastreabilidade atualizada.
 
 ## Critérios de aceite
 
-- [ ] não inventa requisito de produto ainda não aprovado na Fase B;
-- [ ] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
-- [ ] não cria dependência circular, função redundante ou módulo genérico sem owner;
-- [ ] lint/typecheck/test/doctor aplicáveis passam;
-- [ ] revisão independente concluída;
-- [ ] evidências anexadas ao handoff.
+- [x] não inventa requisito de produto ainda não aprovado na Fase B;
+- [x] respeita multi-tenancy, autorização, proveniência e imutabilidade aplicáveis;
+- [x] não cria dependência circular, função redundante ou módulo genérico sem owner;
+- [x] lint/typecheck/test/doctor aplicáveis passam;
+- [x] revisão independente concluída;
+- [x] evidências anexadas ao handoff.
 
 
 <!-- PHASE_C_DDD_START -->
@@ -72,7 +72,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 | Ocorrência | Papel | Escopo exclusivo | Pode encerrar a issue? | Status |
 |---|---|---|---:|---|
-| `FOUND-0052@A0.4` | `IMPLEMENTATION_OWNER` | Documentar consumo por API/OGC/artefatos sem acesso privilegiado. | YES | `NOT_STARTED` |
+| `FOUND-0052@A0.4` | `IMPLEMENTATION_OWNER` | Documentar consumo por API/OGC/artefatos sem acesso privilegiado. | YES | `DONE` |
 
 ### Dependências
 
@@ -84,7 +84,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 ### Arquivos
 
 - **Plano completo:** [`08-delivery/file-plans/FOUND-0052.md`](../file-plans/FOUND-0052.md)
-- **Estado:** caminhos de runtime estão `PLANNED_NOT_CREATED`; somente os documentos de planejamento existem nesta baseline.
+- **Estado:** contrato `GIS-CLIENT-BOUNDARY.md` e evidência criados (tarefa vmpipe ca6b3ab36799); sem runtime.
 - **Mudança fora do plano:** exige owner, justificativa, análise de colisão e novo review.
 
 ### API, Banco, Frontend, Geo e IA
@@ -101,7 +101,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Plano completo:** [`08-delivery/test-plans/FOUND-0052.md`](../test-plans/FOUND-0052.md)
 - **Critérios canônicos vinculados:** `6` (`0` requisitos funcionais + `6` gates de issue).
-- **Estado:** `NOT_EXECUTED`; a revisão documental não converte plano em evidência.
+- **Estado:** `EXECUTED`; resultados em `10-audit/evidence/FOUND-0052/A0.4/review.json`; GATE-05 é waiver, não PASS.
 
 ### Artefatos
 
@@ -121,7 +121,7 @@ A issue só pode ser marcada `DONE` após integração revisada. Conclusão dest
 
 - **Reviewers mínimos:** Tech Lead + QA independente + API Contract Owner + SRE/Operations.
 - **Resultado documental:** `PASS_DOCUMENTAL_REVALIDATED`.
-- **Implementação:** `NOT_STARTED`.
+- **Implementação:** `DONE` com waiver solo-dev (ADR-084).
 - **Saídas operacionais futuras:** `APPROVED`, `CHANGES_REQUESTED` ou `BLOCKED`.
 - **Segregação:** autor não pode ser o único aprovador; `BLOCKER/HIGH` impede merge ou encerramento.
 

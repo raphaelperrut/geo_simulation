@@ -1412,6 +1412,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "platform-gis-client-boundary-md",
+      "category": "document",
+      "owner": "PLATFORM",
+      "source": "platform/contracts-kernel/contracts-public/GIS-CLIENT-BOUNDARY.md",
+      "projection": "05-contracts/GIS-CLIENT-BOUNDARY.md",
+      "version": "1.0.0",
+      "format": "markdown",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "platform-schemas-event-envelope-schema-json",
       "category": "schema",
       "owner": "PLATFORM",
