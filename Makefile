@@ -1,4 +1,4 @@
-.PHONY: help setup doctor lint format format-check typecheck test modularity security-baseline supply-chain
+.PHONY: help setup doctor lint format format-check typecheck test modularity security-baseline supply-chain audit-sync
 
 PNPM := corepack pnpm@11.15.0
 SECURITY_PYTHON := platform/security/check_secrets.py platform/security/tests/test_check_secrets.py \
@@ -13,7 +13,8 @@ help:
 	@echo "  format        Format explicit Python and TypeScript targets."
 	@echo "  format-check  Check formatting without modifying files."
 	@echo "  typecheck     Run mypy strict and TypeScript noEmit."
-	@echo "  test          Run the architecture, roadmap cutover, security and audit unittest suites."
+	@echo "  test          Run the architecture, roadmap cutover, security and audit unittest suites and the architecture docs doctor."
+	@echo "  audit-sync    Regenerate derived 10-audit records from file plans, issues and test plans."
 	@echo "  modularity    Run the canonical full modularity scan."
 	@echo "  security-baseline  Scan the tracked working tree for secrets offline."
 	@echo "  supply-chain  Generate the SBOM and validate pinning and licences offline."
@@ -45,6 +46,10 @@ test:
 	$(UV_RUN) python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s platform/security/tests -p 'test_*.py'
 	$(UV_RUN) python -m unittest discover -s 10-audit/tests -p 'test_*.py'
+	$(UV_RUN) python 10-audit/validate_architecture_docs.py --check
+
+audit-sync:
+	$(UV_RUN) python 10-audit/validate_architecture_docs.py --sync
 
 security-baseline:
 	$(UV_RUN) --offline python platform/security/check_secrets.py

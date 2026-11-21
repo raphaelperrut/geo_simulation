@@ -245,6 +245,13 @@ baseline, os seletores públicos incluem `lint`, `format-check`, `typecheck` e
 `doctor`. Testes e validators documentais seguem os comandos versionados no
 test plan e nos guias aplicáveis.
 
+Registros derivados do `10-audit` (matrizes de file plan, dependências,
+revisão de issue/ocorrência, registro de colisões, contagens esperadas e
+attestation) são gerados: edite o file plan (ou a issue/test plan) e rode
+`make audit-sync`; não edite registros derivados à mão. `make test` executa
+`10-audit/validate_architecture_docs.py --check`, que falha em divergência de
+links, contagens, IDs, status ou checksums.
+
 Um check não executado permanece `NOT_EXECUTED`; falha não é `PASS`; waiver não
 é `PASS`. Registre comando/método, ambiente, timestamp, exit code, resultado,
 limitações, hashes/lineage e critério exercitado. Preserve evidence cutoff sem
