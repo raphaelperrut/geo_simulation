@@ -54,6 +54,31 @@
         "path": "contexts/storage/tests/test_s3_adapter.py",
         "line_sha256": "9a404c19fbd6c43ab51172f4ddc45e6efaa4f75905c1a07d6c309b1678e89f24",
         "reason": "Integration test reads the secret key from the environment"
+      },
+      {
+        "path": ".env.example",
+        "line_sha256": "6751783fd8b24e04007c9be3b331eba6edb11f293fafde2e5d524e9d40115b24",
+        "reason": "False positive: local password placeholder without a secret value."
+      },
+      {
+        "path": "docker-compose.yml",
+        "line_sha256": "74bc878a3b5868c35b66f98303910bfd3d1971d53284013c109d1011daccc0cc",
+        "reason": "False positive: password environment variable name without a secret value."
+      },
+      {
+        "path": "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py",
+        "line_sha256": "cdc00d07d30c99016815bc664e8a1096495ac55e5713a93a151da339a2834b94",
+        "reason": "False positive: password environment variable name without a secret value."
+      },
+      {
+        "path": "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+        "line_sha256": "7d9c40a9b8cd10fe99e83eefeca584244400ab5516fb8b694f75db220f18b2c7",
+        "reason": "False positive: password environment variable name without a secret value."
+      },
+      {
+        "path": "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+        "line_sha256": "53bca3d8781a11ea77ceb93cec30283f27e21e2822b20c5d02736039931c076e",
+        "reason": "False positive: password environment variable name without a secret value."
       }
     ]
   }

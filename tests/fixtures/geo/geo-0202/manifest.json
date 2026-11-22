@@ -1,0 +1,7 @@
+{
+  "issue": "GEO-0202",
+  "occurrence": "GEO-0202@0.1",
+  "crs": "EPSG:4326",
+  "point_xy": [-43.2, -22.9],
+  "srid": 4326
+}
