@@ -30,7 +30,7 @@
     "source_projection_drift": 0
   },
   "test_plans": 230,
-  "file_plan_rows": 2529,
+  "file_plan_rows": 2545,
   "delivery_items": 1078,
   "empty_delivery_occurrences": 0,
   "criteria_total": 1611,
@@ -42,8 +42,8 @@
   "dependency_edges": 385,
   "derived_dependency_edges": 304,
   "surface_rows": 230,
-  "file_collision_paths": 68,
-  "resolved_file_collisions": 68,
+  "file_collision_paths": 67,
+  "resolved_file_collisions": 67,
   "legacy_validators": {
     "validate_phase_a.py": "PASS",
     "validate_phase_b.py": "PASS",

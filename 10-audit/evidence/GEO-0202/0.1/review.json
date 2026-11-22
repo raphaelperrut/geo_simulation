@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-22T00:08:48.694178+00:00",
+  "issue": "GEO-0202",
+  "github_issue": 129,
+  "occurrence": "GEO-0202@0.1",
+  "task": "f844910fc2de",
+  "lineage": "vmpipe:f844910fc2de",
+  "baseline_sha": "7ea1a945da63e1fa0a8ed58fcc4e46433bba19d7",
+  "evidence_cutoff": "Local working tree before vmpipe commit and publication.",
+  "writer": "Codex/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "closes_issue": false,
+  "gate": "BLOCKED",
+  "surface": {
+    "database": "DIRECT",
+    "geo": "DIRECT",
+    "api": "N/A",
+    "frontend": "N/A",
+    "ai": "N/A"
+  },
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "os": "Linux 6.8.0-149-generic x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "docker_compose": "5.7.0",
+    "psycopg": "3.3.9 locked; absent from the prepared .venv",
+    "postgresql_postgis": "Compose config validated with fictional settings. The Docker socket denied access.",
+    "toolchain_cache": "Writable scratch copies of the prepared uv cache, pnpm cache, and pnpm store."
+  },
+  "dependencies": {
+    "GEO-0001": "Published in baseline via #125.",
+    "GEO-0005": "Published in baseline via #127.",
+    "GEO-0201": "Published in baseline via #128."
+  },
+  "changed_files": [
+    ".env.example",
+    "08-delivery/file-plans/GEO-0202.md",
+    "08-delivery/issues/GEO-0202.md",
+    "08-delivery/test-plans/GEO-0202.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0202/0.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "docker-compose.yml",
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql",
+    "platform/security/baseline.yaml",
+    "platform/security/license-policy.yaml",
+    "platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "pyproject.toml",
+    "tests/fixtures/geo/geo-0202/manifest.json",
+    "uv.lock"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:02:48.257836+00:00",
+      "summary": "$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\" uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check platform/security/check_secrets.py platform/security/tests/test_check_secrets.py platform/security/supply_chain.py platform/security/tests/test_supply_chain.py All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:02:49.660793+00:00",
+      "summary": "$ tsc --project tsconfig.base.json --noEmit uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict platform/security/check_secrets.py platform/security/tests/test_check_secrets.py platform/security/supply_chain.py platform/security/tests/test_supply_chain.py Success: no issues found in 4 source files"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "SUMMARY: 82/82 checks passed",
+      "finished_at_utc": "2026-11-22T00:03:27.922433+00:00"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "260 unittest cases across six suites, including one skip. Architecture documentation check passed.",
+      "started_at_utc": "2026-11-22T00:03:58Z"
+    },
+    {
+      "command": "pytest -q -m integration_database",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:33.459288+00:00",
+      "summary": "26 passed, 4 skipped, 979 deselected, 1 warning in 1.60s"
+    },
+    {
+      "command": "pytest -q -m geo",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:35.586756+00:00",
+      "summary": "151 passed, 1 skipped, 857 deselected, 1 warning in 1.70s"
+    },
+    {
+      "command": "make security-baseline",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:02:46.613907+00:00",
+      "summary": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python --offline python platform/security/check_secrets.py Scanned 1864 tracked files. Violating lines: 0."
+    },
+    {
+      "command": "make supply-chain",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:02:48.188224+00:00",
+      "summary": "sh platform/security/generate_sbom.sh SBOM: 136 components, sha256 d2c2640f78ba89d1ec546c1e53849af63390d962b1045c33c9e15335f4261afb"
+    },
+    {
+      "command": "ruff check infra/postgres platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:37.794282+00:00",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "ruff format --check infra/postgres platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:37.799352+00:00",
+      "summary": "4 files already formatted"
+    },
+    {
+      "command": "docker compose config --quiet",
+      "exit_code": 0,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:37.803541+00:00",
+      "summary": "No output."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0202-FR-01",
+      "status": "BLOCKED",
+      "note": "Scaffold, Compose config and offline checks verified. PostgreSQL/PostGIS execution is pending."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-01",
+      "status": "BLOCKED",
+      "note": "Functional database evidence is pending. Closure belongs to GEO-0202@1.2."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-02",
+      "status": "BLOCKED",
+      "note": "Normative commands exited zero. Four new cases requiring PostGIS were skipped."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-03",
+      "status": "PASS",
+      "note": "Issue, plans and audit records reconciled. The existing audit logic and public contracts are unchanged."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-04",
+      "status": "PASS",
+      "note": "All eight normative selectors exited zero. Skips, environment, lineage and hashes are recorded."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084. The pipeline handles commit and publication. Database rollback has not been exercised live."
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql": "9ef8bcf4d20b9c4fec531a8f1b2de9366a56e40baf45208d559bb706c2ecace1",
+    "tests/fixtures/geo/geo-0202/manifest.json": "29b7d0be6d628878aa8bb9935a5f008c324b54d53f96457ff7db9922c39a47cb",
+    "sbom.cdx.json": "d2c2640f78ba89d1ec546c1e53849af63390d962b1045c33c9e15335f4261afb"
+  },
+  "handoff": {
+    "scope": "Local Compose service, migration 0001, one-shot bootstrap, PostgreSQL adapter and persistence/geo harness. Database structures are limited to infrastructure.",
+    "adrs": [
+      "ADR-014",
+      "ADR-015",
+      "ADR-016",
+      "ADR-038",
+      "ADR-043",
+      "ADR-084"
+    ],
+    "contract": "N/A for @0.1; no public API, event or artifact contract changed.",
+    "migration": {
+      "version": "0001",
+      "path": "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql",
+      "lineage": "GEO-0202@0.1"
+    },
+    "findings": [
+      "Four new tests requiring PostgreSQL/PostGIS remain NOT_EXECUTED.",
+      "The legacy occurrence matrix preserves its original runtime status as required by the Phase F validator. The issue document records current scaffold implementation status.",
+      "The psycopg exception records Owner approval. Written Legal approval remains pending.",
+      "The full pytest invocation was interrupted at an existing GEO-0201 healthcheck; all remaining CI command groups passed separately.",
+      "Compose uses the postgis/postgis:17-3.5 tag. The sandbox denied registry access for direct digest resolution."
+    ],
+    "pending": [
+      "Run the live tests with GEO0202_TEST_DATABASE=1 on a dedicated local stack.",
+      "Codex review, compensating controls and publication remain with the vmpipe workflow."
+    ],
+    "next_owner": "PLATFORM for publication via vmpipe; QA/Data for live validation in GEO-0202@0.2.",
+    "rollback": "A failed bootstrap rolls back the transaction. Stop local PostgreSQL with docker compose stop postgres to preserve the volume and ledger. Revert the isolated source changes before integration, or use a reviewed git revert after integration. Retain applied migration lineage.",
+    "audit_counts": {
+      "file_plan_rows": [
+        2529,
+        2545
+      ],
+      "phase_f_admin_rows": [
+        1168,
+        1184
+      ],
+      "delivery_items": [
+        1078,
+        1078
+      ],
+      "evidence_rows": [
+        283,
+        283
+      ],
+      "resolved_file_collisions": [
+        68,
+        67
+      ],
+      "repository_files": [
+        1855,
+        1864
+      ],
+      "json_files_checked": [
+        410,
+        412
+      ],
+      "markdown_links_checked": [
+        2512,
+        2514
+      ]
+    }
+  },
+  "diagnostics": [
+    {
+      "command": "docker info --format {{.ServerVersion}}",
+      "exit_code": 1,
+      "executed": true,
+      "started_at_utc": "2026-11-22T00:03:37.843513+00:00",
+      "summary": "permission denied while trying to connect to the docker API at unix:///var/run/docker.sock"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "executed": true,
+      "exit_code": 130,
+      "started_at_utc": "2026-11-22T00:04:31Z",
+      "summary": "Interrupted after 897 cases reported progress. The next case, the existing GEO-0201 FastAPI healthcheck, stopped making progress."
+    },
+    {
+      "command": "timeout --kill-after=4s 18s .venv/bin/python -m pytest -q -o faulthandler_timeout=8 tests/contract/api/test_geo_0201_configurar_fastapi.py::test_healthcheck_returns_ok_json",
+      "executed": true,
+      "exit_code": 124,
+      "finished_at_utc": "2026-11-22T00:07:57.724784+00:00",
+      "summary": "The isolated case also timed out in the AnyIO blocking portal. A separate local socketpair test reproduced EPERM on socket.send in this sandbox."
+    },
+    {
+      "method": "Run the remaining nine groups of the supplied CI command after interrupting full pytest.",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-22T00:08:11Z",
+      "summary": "Architecture unittest and boundaries, Ruff check and format, mypy, TypeScript, doctor, governance A–G and readiness, and roadmap unittest all exited zero."
+    }
+  ]
+}

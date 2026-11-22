@@ -59,8 +59,13 @@
       "Commons-Clause": "Restricts sale."
     },
     "copyleft_rule": "Any GPL or AGPL family licence (any version, -only or -or-later) in a component included in a distributed artifact is a violation. For an OR expression the component passes when at least one alternative is allowed. For AND every term must be allowed. LGPL needs written Legal approval recorded as an exception. A licence that is not in allow is a violation (fail closed).",
-    "exceptions": [],
+    "exceptions": ["pypi:psycopg@3.3.9|LGPL-3.0-only"],
+    "exception_justification": {
+      "pypi:psycopg@3.3.9|LGPL-3.0-only": "Owner approval on 2026-11-21 (solo developer, ADR-084). The library is used unmodified and imported dynamically, without vendoring or modified redistribution. Written Legal approval has not been obtained. Formal legal review is recommended before any distribution of the software to third parties."
+    },
     "overrides": {
+      "psycopg@3.3.9": "LGPL-3.0-only",
+      "tzdata@2026.2": "Apache-2.0",
       "colorama@0.4.6": "BSD-3-Clause",
       "pathspec@1.1.1": "MPL-2.0",
       "jscpd-darwin-arm64@5.0.14": "MIT",
@@ -69,7 +74,7 @@
       "jscpd-linux-x64-musl@5.0.14": "MIT",
       "jscpd-windows-x64-msvc@5.0.14": "MIT"
     },
-    "overrides_justification": "Used only when installed metadata is unavailable offline: colorama is a Windows-only transitive not installed on Linux (upstream BSD-3-Clause); pathspec metadata lists only the MPL-2.0 classifier; jscpd platform binaries are optional packages not installed on this host and share the MIT licence of jscpd. Review each override when the version changes."
+    "overrides_justification": "Used only when installed metadata is unavailable offline. PyPI release metadata declares LGPL-3.0-only for psycopg 3.3.9 and Apache-2.0 for its Windows-only transitive tzdata 2026.2. Colorama is a Windows-only transitive (upstream BSD-3-Clause). Pathspec metadata lists only the MPL-2.0 classifier. The optional jscpd platform binaries share the MIT licence of jscpd. Review each override when the version changes."
   },
   "cve_response": {
     "scope": "Definition only. No automation is implemented by this issue.",
