@@ -21,6 +21,7 @@ import re
 import sys
 import tempfile
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -163,7 +164,8 @@ def parse_issue(issue_id: str, text: str, plan_text: str, test_text: str) -> dic
         cells = table_cells(line)
         if len(cells) >= 5 and "@" in cells[0]:
             occurrences.append({"occurrence_id": cells[0], "role": cells[1], "scope": cells[2],
-                                "closure": cells[3], "sprint": cells[0].split("@", 1)[1]})
+                                "closure": cells[3], "sprint": cells[0].split("@", 1)[1],
+                                "status": cells[4]})
     surfaces = {}
     for line in section(review, "API, Banco, Frontend, Geo e IA").splitlines():
         cells = table_cells(line)
@@ -262,6 +264,56 @@ def reconcile_collisions(rows: dict[str, Rows], renames: list[tuple[str, str, st
         for row in rows[COLLISIONS]:
             if row["path"] == old and occurrence in row["occurrence_ids"].split(";"):
                 row["path"] = new
+
+
+def sync_planned_collisions(repo: Repo, rows: dict[str, Rows]) -> None:
+    """Rebuild shared DELIVERY paths explicitly reconciled in a file plan."""
+    resolutions = {}
+    for plan in repo.plans.values():
+        for line in section(plan, "Colisões reconciliadas").splitlines():
+            cells = table_cells(line)
+            if len(cells) == 3 and cells[0].startswith("/"):
+                resolutions[cells[0]] = (cells[1], cells[2])
+    if not resolutions:
+        return
+
+    collisions = rows[COLLISIONS]
+    by_path = {row["path"]: row for row in collisions}
+    next_id = max((int(row["collision_id"].split("-")[-1]) for row in collisions), default=0) + 1
+    edges = {(row["issue_id"], row["depends_on"]): row["dependency_type"]
+             for row in rows[F_DEPENDENCY] if row["blocking"] == "YES"}
+    for path, (owner, resolution) in sorted(resolutions.items()):
+        participants = sorted({(row["occurrence_id"], row["issue_id"], row["sprint"])
+                               for row in rows[FILE_PLAN_MATRIX]
+                               if row["plan_category"] == "DELIVERY" and row["path"] == path})
+        if len(participants) < 2:
+            continue
+        pair_list = [(sprint, left, right) for (_, left, sprint), (_, right, other_sprint)
+                     in combinations(participants, 2) if sprint == other_sprint]
+        evidence = {f"{a}->{b}[{edges[a, b]}]" for _, left, right in pair_list
+                    for a, b in ((left, right), (right, left)) if (a, b) in edges}
+        issues = sorted({issue for _, issue, _ in participants})
+        sprints = sorted({sprint for _, _, sprint in participants})
+        if len(sprints) == 1:
+            classification = "SERIALIZED_SAME_SPRINT"
+        elif pair_list:
+            classification = "MIXED_SERIALIZED_AND_SEQUENTIAL_REUSE"
+        elif len(issues) == 1:
+            classification = "MULTI_SPRINT_SAME_ISSUE"
+        else:
+            classification = "SEQUENTIAL_REUSE"
+        row = by_path.get(path)
+        if row is None:
+            row = {"collision_id": f"FCR-{next_id:03d}", "path": path}
+            collisions.append(row)
+            next_id += 1
+        row.update(
+            occurrence_ids=";".join(occurrence for occurrence, _, _ in participants),
+            issue_ids=";".join(issues), sprints=";".join(sprints), classification=classification,
+            same_sprint_pairs=";".join(f"{sprint}:{left}<->{right}" for sprint, left, right in sorted(pair_list)),
+            dependency_evidence=";".join(sorted(evidence)), serialization_owner=owner,
+            resolution=resolution, status="RESOLVED",
+        )
 
 
 def sync_dependencies(repo: Repo, rows: dict[str, Rows]) -> None:
@@ -364,9 +416,17 @@ def ensure_issue_rows(repo: Repo, rows: dict[str, Rows], issue_id: str, info: di
 
 
 def sync_status(repo: Repo, rows: dict[str, Rows]) -> None:
+    """Keep published issue status and the active CI occurrence aligned."""
+    pending = "IMPLEMENTED_PENDING_CI"
+    occurrence_rows = {r["occurrence_id"]: r for r in rows[OCCURRENCE_REVIEW]}
     for row in rows[ISSUE_REVIEW]:
-        text = repo.issues.get(row["issue_id"])
+        issue_id = row["issue_id"]
+        text = repo.issues.get(issue_id)
         status = issue_status(text) if text else None
+        if text and (status == pending or row["implementation_status"] == pending):
+            info = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])
+            for occurrence in info["occurrences"]:
+                occurrence_rows[occurrence["occurrence_id"]]["implementation_status"] = occurrence["status"]
         if status:
             row["implementation_status"] = status
 
@@ -396,6 +456,7 @@ def derive(repo: Repo) -> dict[str, bytes]:
     rows = repo.clone_rows()
     reconcile_file_plan(repo, rows)
     sync_dependencies(repo, rows)
+    sync_planned_collisions(repo, rows)
     sync_status(repo, rows)
     out: dict[str, bytes] = {}
     for name in CSV_FILES:
@@ -440,7 +501,7 @@ def render_collisions(repo: Repo, rows: Rows) -> bytes:
     """Rewrite only changed collision lines so the legacy byte layout is preserved."""
     original = read_text(repo.audit / COLLISIONS)
     old_rows = repo.rows[COLLISIONS]
-    if all(a == b for a, b in zip(old_rows, rows)):
+    if old_rows == rows:
         return original.encode("utf-8")
     lines = original.splitlines(keepends=True)
     for index, (before, after) in enumerate(zip(old_rows, rows), start=1):
@@ -448,6 +509,11 @@ def render_collisions(repo: Repo, rows: Rows) -> bytes:
             out = io.StringIO()
             csv.writer(out, lineterminator="\n").writerow([after[c] for c in repo.headers[COLLISIONS]])
             lines[index] = out.getvalue()
+    append = io.StringIO()
+    csv.writer(append, lineterminator="\n").writerows(
+        [row[c] for c in repo.headers[COLLISIONS]] for row in rows[len(old_rows):]
+    )
+    lines.append(append.getvalue())
     return "".join(lines).encode("utf-8")
 
 

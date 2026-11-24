@@ -11,6 +11,7 @@
     "allowed_statuses": [
       "NOT_STARTED",
       "IN_PROGRESS",
+      "IMPLEMENTED_PENDING_CI",
       "DONE",
       "BLOCKED"
     ],
@@ -38,12 +39,12 @@
   },
   "result": {
     "counts": {
-      "file_plan_rows": 2545,
-      "phase_f_admin_rows": 1184,
-      "delivery_items": 1078,
+      "file_plan_rows": 2568,
+      "phase_f_admin_rows": 1204,
+      "delivery_items": 1081,
       "evidence_rows": 283,
-      "file_collision_paths": 67,
-      "resolved_file_collisions": 67,
+      "file_collision_paths": 68,
+      "resolved_file_collisions": 68,
       "unique_issues": 230,
       "issue_occurrences": 245,
       "dependency_edges": 385,
@@ -53,11 +54,11 @@
       "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "25a1cda9baa0e6489b1f69c72186da307a4b702ac6fc7b1093c4759ba38bf1a9",
       "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "69fe29a21721f01a637bf251065d9b510ecbe75d5b752fa8f802c02a031b6cf4",
       "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "9273b43aba5c73204e636fafc3d2ba1355b5f65691a355f7fd5c636934279754",
-      "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv": "818ed255aea6cdd60e8cd2df7e63f2c8e92d2cfeddf37efd163ccbc374e86566",
-      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "7db5112cd2d9df1440230074128bb5e2f42574663f79f3c3f82d3dc4eb74f246",
-      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "79bb5fbf7a5c6d679e9c83ef0f2a97e6f334ea4514ad4726784203deb33d724c",
-      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "2c910f4972bf332b0ba84c0a950937c92a9820e623dd8a76bcaa544462467e3f",
-      "10-audit/occurrence_dependencies.py": "ed5135bb84d0f0bb8514b41dc742571fedc8ab9671f45f232eec3b8a9709b4de",
+      "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv": "71c7fe294fa465ceeb98b35d72eeb4741d83a05863f28de61bda18abab56b7d6",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "af3bee6f482ead64c8269df19c35d336d055b4cf991bf1990fe0f544f4df8b65",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "3612ff9c7b2da0094f1b0a1cad7b855e6ff9cfe3e066417671e3e39ff530d1c0",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "aac239a919d8a8e24de58f26ed29df3755941aa5f8dd9d0f4294985bc8b47d39",
+      "10-audit/occurrence_dependencies.py": "08a5c3532e9ea5ffc3bc6eca44695b720ae9d25f4f87f276bc11b58b89e31379",
       "10-audit/validate_traceability.py": "6ef06cddad5631c1fdf4a44b1b5613606fc1f06e7075380f845c555fe3e8f9ed"
     }
   }

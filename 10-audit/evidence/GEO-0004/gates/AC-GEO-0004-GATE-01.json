@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "occurrence": "GEO-0004@0.1",
+  "lineage": "vmpipe:7ab979ba6566",
+  "criterion_id": "AC-GEO-0004-GATE-01",
+  "status": "PENDING_CI_RUN",
+  "summary": "A comprovação funcional desta ocorrência depende de FR-03. A autoridade de encerramento permanece com GEO-0004@0.2.",
+  "commands": [],
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+}

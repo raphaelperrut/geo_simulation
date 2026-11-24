@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "issue": "GEO-0004",
+  "github_issue": 126,
+  "github_issue_url": "https://github.com/raphaelperrut/geo_simulation/issues/126",
+  "occurrence": "GEO-0004@0.1",
+  "sprint": "0.1",
+  "task": "7ab979ba6566",
+  "lineage": "vmpipe:7ab979ba6566",
+  "baseline_sha": "657216508cb12e8c1d9735cbf413823a2c83259e",
+  "evidence_cutoff": "Árvore de trabalho local antes do commit e da publicação pelo vmpipe.",
+  "writer": "Codex/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": false,
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "os": "Linux 6.8.0-149-generic x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pytest": "9.2.0",
+    "psycopg": "3.3.9 no uv.lock e ausente na .venv preparada",
+    "toolchain_cache": "Cópias graváveis dos caches preparados de uv e pnpm.",
+    "asyncio_socketpair": "send() retornou PermissionError [Errno 1] no sandbox local."
+  },
+  "ci": {
+    "workflow": ".github/workflows/architecture-boundaries.yml",
+    "job": "validate",
+    "runner": "ubuntu-24.04",
+    "status": "PENDING_CI_RUN",
+    "pr_url": null,
+    "run_url": null,
+    "postgis_image": "postgis/postgis@sha256:8dfee83d8bd4c2873dc4a233c13ba2799a44f2edb16a0552d58715917fac32ba",
+    "postgis_image_source": "https://hub.docker.com/layers/postgis/postgis/17-3.5/images/sha256-8dfee83d8bd4c2873dc4a233c13ba2799a44f2edb16a0552d58715917fac32ba"
+  },
+  "dependencies": {
+    "GEO-0001": "Integrada na baseline via #368, issue #125.",
+    "GEO-0202": "O CI exercita o bootstrap integrado na baseline via #372, issue #129."
+  },
+  "changed_files": [
+    ".github/workflows/architecture-boundaries.yml",
+    "08-delivery/file-plans/GEO-0004.md",
+    "08-delivery/issues/GEO-0004.md",
+    "08-delivery/test-plans/GEO-0004.md",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0004/0.1/review.json",
+    "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-01.json",
+    "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-02.json",
+    "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-03.json",
+    "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-04.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-01.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-02.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-03.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-04.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-05.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/validate_architecture_docs.py",
+    "10-audit/validate_phase_f.py",
+    "Makefile",
+    "package.json",
+    "pyproject.toml",
+    "tools/toolchain/doctor.py",
+    "uv.lock"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:48:36Z",
+      "finished_at_utc": "2026-11-24T10:48:38Z",
+      "summary": "Ruff e ESLint passaram.",
+      "log_sha256": "c3636aa6ca545b2fbc62d0528c6307fa551e32ead2fec9302874dedab758253b"
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:48:36Z",
+      "finished_at_utc": "2026-11-24T10:48:37Z",
+      "summary": "Mypy strict e TypeScript noEmit passaram.",
+      "log_sha256": "5c132dccfa5e9013774036c0ecb0dbf0d84c3f33cbd92d0062090017beae5b3e"
+    },
+    {
+      "command": "make doctor",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:49:01Z",
+      "finished_at_utc": "2026-11-24T10:49:02Z",
+      "summary": "82/82 checagens passaram com cópias graváveis dos caches preparados de uv e pnpm.",
+      "log_sha256": "9d6d9d6d690e6fd0c2f1620084674198a1a7a1815906922f862c95c5a7bef126"
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:48:36Z",
+      "finished_at_utc": "2026-11-24T10:49:18Z",
+      "summary": "260 testes unittest passaram e o Architecture Docs Doctor retornou PASS.",
+      "log_sha256": "969a804ec760c86533a0f4142f8182f8e99e33aff6377bfe75f234349a437786"
+    },
+    {
+      "command": "make security-baseline",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:48:36Z",
+      "finished_at_utc": "2026-11-24T10:48:38Z",
+      "summary": "1.864 arquivos rastreados examinados, zero violações.",
+      "log_sha256": "6b72ccbf52d9285b45b129a33869bcb88cf1b118a71348f930665c9ea002b918"
+    },
+    {
+      "command": "make supply-chain",
+      "executed": true,
+      "exit_code": 0,
+      "started_at_utc": "2026-11-24T10:48:36Z",
+      "finished_at_utc": "2026-11-24T10:48:36Z",
+      "summary": "SBOM com 140 componentes e validações de pin e licença aprovadas.",
+      "log_sha256": "68353b36ea49e7953f0a84adc9f2b3d6e7523361f7dcfb0df84082507efde2c5"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m \"unit or contract_api\"",
+      "executed": true,
+      "exit_code": 143,
+      "started_at_utc": "2026-11-24T10:48:10Z",
+      "finished_at_utc": "2026-11-24T10:48:26Z",
+      "summary": "150 selecionados e 147 aprovados. Interrupção por SIGTERM (143) após confirmar que o sandbox bloqueia send() no socketpair do loop asyncio exigido pelo TestClient. O primeiro dos três testes HTTP ficou bloqueado.",
+      "log_sha256": "fd91537605929b811896ac252c5986620b388386f5de8d5ab9368e24939dcd48"
+    },
+    {
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução prevista no job validate do PR com o serviço PostGIS e os quatro grupos do lock."
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução prevista no job validate do PR com o serviço PostGIS e os quatro grupos do lock."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0004-FR-01",
+      "status": "PASS",
+      "summary": "Lint local aprovado. O job validate executa também make lint em modo bloqueante.",
+      "commands": [
+        "make lint"
+      ],
+      "evidence": "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-01.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-FR-02",
+      "status": "PASS",
+      "summary": "Typecheck local aprovado. O job validate executa também make typecheck em modo bloqueante.",
+      "commands": [
+        "make typecheck"
+      ],
+      "evidence": "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-02.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-FR-03",
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte unittest passou localmente. A coleção completa e a execução com PostGIS aguardam o PR.",
+      "commands": [
+        "make test",
+        ".venv/bin/python -m pytest -q -m \"unit or contract_api\"",
+        "make test-pytest PYTEST_ARGS=--collect-only",
+        "make test-pytest"
+      ],
+      "postgis_tests": {
+        "GEO-0202": "PENDING_CI_RUN",
+        "Identity": "PENDING_CI_RUN"
+      },
+      "ci_run_url": null,
+      "evidence": "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-03.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-FR-04",
+      "status": "PASS_WITH_OWNER_ACCEPTED_LIMITATION",
+      "summary": "Decisão do Owner de 22/11 às 01:17. A proteção nativa de main não é aplicável ao repositório privado no plano pessoal gratuito. O vmpipe só faz merge com CI verde e sem bypass. A interface do GitHub ainda permite merge manual e o Owner aceitou essa limitação.",
+      "commands": [],
+      "enforcement": "vmpipe",
+      "manual_merge_blocked": false,
+      "evidence": "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-04.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "summary": "A comprovação funcional desta ocorrência depende de FR-03. A autoridade de encerramento permanece com GEO-0004@0.2.",
+      "commands": [],
+      "evidence": "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-01.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "summary": "Os seletores normativos devem passar no mesmo job ubuntu-24.04, incluindo coleção e execução dos testes reais de PostGIS.",
+      "commands": [
+        "make lint",
+        "make typecheck",
+        "make doctor",
+        "make test",
+        "make test-pytest PYTEST_ARGS=--collect-only",
+        "make test-pytest"
+      ],
+      "ci_run_url": null,
+      "evidence": "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-02.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-GATE-03",
+      "status": "PASS",
+      "summary": "Issue, planos e registros derivados reconciliados. A alteração do CI não introduz contrato ou migration.",
+      "commands": [
+        "make test"
+      ],
+      "contracts": "N/A",
+      "migrations": "N/A",
+      "evidence": "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-03.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "summary": "Logs locais, hashes e resultados por critério foram registrados. O pytest local foi interrompido pela limitação do sandbox. Faltam o resultado e o link do CI.",
+      "commands": [
+        "make lint",
+        "make typecheck",
+        "make doctor",
+        "make test",
+        "make security-baseline",
+        "make supply-chain",
+        ".venv/bin/python -m pytest -q -m \"unit or contract_api\"",
+        "make test-pytest PYTEST_ARGS=--collect-only",
+        "make test-pytest"
+      ],
+      "ci_run_url": null,
+      "evidence": "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-04.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0004-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "summary": "Waiver de revisão humana independente conforme ADR-084. Publicação, commit isolado e link do PR serão registrados pelo vmpipe. O procedimento de rollback consta no handoff.",
+      "commands": [],
+      "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+      "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+      "commit_and_pr": "PENDING_PUBLICATION",
+      "evidence": "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-05.json"
+    }
+  ],
+  "hashes": {
+    ".github/workflows/architecture-boundaries.yml": {
+      "algorithm": "sha256",
+      "digest": "95152af9dd6b237aace399b355f035865abb41168c1c964a8e892fb7336f218e"
+    },
+    "Makefile": {
+      "algorithm": "sha256",
+      "digest": "de1e2ea3c09562300894982f29ad6d8a0492627dd0297727caadd473e6e9f2a4"
+    },
+    "package.json": {
+      "algorithm": "sha256",
+      "digest": "b936f974b3b23296e4d53fd9a219610171ab945a15cfa2e3802fa22f3f29528d"
+    },
+    "pyproject.toml": {
+      "algorithm": "sha256",
+      "digest": "8f04d1e5398c0f8fd8a7f5501776e47047b5a7d3786183e0dbca429f45f84064"
+    },
+    "uv.lock": {
+      "algorithm": "sha256",
+      "digest": "5e9275ec3ac56057a1f198a783dd8ba7ba2ac74f80b4fd389cfdbb769f2dc3d0"
+    },
+    "tools/toolchain/doctor.py": {
+      "algorithm": "sha256",
+      "digest": "1939d3c67bcfb147639f39c9411cc8011beb5b09dadb3532f81d852faa2bf5f6"
+    },
+    "build/sbom/sbom.cdx.json": {
+      "algorithm": "sha256",
+      "digest": "bba3022277e942414b1649a1119b392874fc7cb5141f3ff50ef6805700fd1fed"
+    }
+  },
+  "handoff": {
+    "requirements": "FR-01 a FR-04 e GATE-01 a GATE-05 do sprint 0.1.",
+    "related_adrs": [
+      "ADR-043",
+      "ADR-064",
+      "ADR-074",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contracts": "N/A. O escopo da issue é PLATFORM e nenhum contrato público é alterado.",
+    "migrations": "N/A. O serviço usa bancos efêmeros e executa migrations existentes nos testes.",
+    "toolchain_lock": "uv lock --offline validou e preservou o lock final. uv sync --locked --dry-run com os quatro grupos resolveu 43 pacotes e previu instalar psycopg==3.3.9.",
+    "open_checks": [
+      "Execução do pytest completo, incluindo GEO-0202 e Identity, no job validate do PR.",
+      "Vincular PR e run à evidência e reconciliar os critérios pendentes."
+    ],
+    "next_owner": "vmpipe para publicação e coleta da execução do CI, com QA/PLATFORM na validação.",
+    "rollback": "Antes da integração, descartar somente o diff isolado desta tarefa. Depois da integração, usar git revert revisado do commit dedicado em branch própria e repetir os gates aplicáveis. O job descarta o container e os bancos de teste, sem migração de dados persistentes."
+  }
+}

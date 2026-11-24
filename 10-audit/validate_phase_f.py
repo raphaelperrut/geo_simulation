@@ -1249,6 +1249,16 @@ def planned_row_is_exact_participant(
     )
 
 
+def is_applied_shared_modifier(
+    row: dict[str, str], occurrence_statuses: dict[str, str],
+) -> bool:
+    return (
+        row.get('existence_state') == 'EXISTS'
+        and row.get('operation') == 'MODIFY_EXISTING'
+        and occurrence_statuses.get(row.get('occurrence_id', '')) == 'IMPLEMENTED_PENDING_CI'
+    )
+
+
 def shared_planned_path_may_exist(
     planned_row: dict[str, str],
     path_rows: list[dict[str, str]],
@@ -1283,6 +1293,7 @@ def shared_planned_path_may_exist(
         row
         for row in path_rows
         if row is not planned_row and row.get('existence_state') == 'EXISTS'
+        and not is_applied_shared_modifier(row, occurrence_statuses)
     ]
     if len(materializers) != 1:
         return False
@@ -1468,7 +1479,7 @@ def validate_repository(root: Path) -> dict[str, object]:
         for surface_name in ('api', 'database', 'frontend', 'geo', 'ai'):
             if row[f'{surface_name}_mode'] not in allowed_modes:
                 fail(f"{row['occurrence_id']} invalid {surface_name} mode")
-        if row['implementation_status'] != 'NOT_STARTED':
+        if row['implementation_status'] not in {'NOT_STARTED', 'IMPLEMENTED_PENDING_CI'}:
             fail(f"{row['occurrence_id']} runtime status not preserved")
 
     if {
@@ -1535,14 +1546,24 @@ def validate_repository(root: Path) -> dict[str, object]:
         for row in occurrence_matrix
     }
     for path, path_rows in delivery_paths.items():
-        materializer_count = sum(
-            row.get('existence_state') == 'EXISTS' for row in path_rows
-        )
-        if len(path_rows) > 1 and materializer_count > 1:
+        if len(path_rows) < 2:
+            continue
+        modifiers = [row for row in path_rows if is_applied_shared_modifier(row, occurrence_statuses)]
+        materializers = [row for row in path_rows if row.get('existence_state') == 'EXISTS'
+                         and row not in modifiers]
+        if len(materializers) > 1:
             fail(
                 f'shared path has multiple materializers: '
-                f'{path} count={materializer_count}'
+                f'{path} count={len(materializers)}'
             )
+        for modifier in modifiers:
+            if not any(
+                (modifier['issue_id'], materializer['issue_id']) in dependency_edges
+                if modifier['sprint'] == materializer['sprint']
+                else sprint_precedes(materializer['sprint'], modifier['sprint'], sprint_dependencies)
+                for materializer in materializers
+            ):
+                fail(f'shared path modifier lacks an ordered materializer: {path}')
     for collision_row in collision_register:
         collision_row_is_valid(
             collision_row,

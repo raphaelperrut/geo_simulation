@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "occurrence": "GEO-0004@0.1",
+  "lineage": "vmpipe:7ab979ba6566",
+  "criterion_id": "AC-GEO-0004-FR-03",
+  "status": "PENDING_CI_RUN",
+  "summary": "Suíte unittest passou localmente. A coleção completa e a execução com PostGIS aguardam o PR.",
+  "commands": [
+    "make test",
+    ".venv/bin/python -m pytest -q -m \"unit or contract_api\"",
+    "make test-pytest PYTEST_ARGS=--collect-only",
+    "make test-pytest"
+  ],
+  "postgis_tests": {
+    "GEO-0202": "PENDING_CI_RUN",
+    "Identity": "PENDING_CI_RUN"
+  },
+  "ci_run_url": null,
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+}

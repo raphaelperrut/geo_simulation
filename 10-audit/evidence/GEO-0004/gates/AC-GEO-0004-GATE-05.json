@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "occurrence": "GEO-0004@0.1",
+  "lineage": "vmpipe:7ab979ba6566",
+  "criterion_id": "AC-GEO-0004-GATE-05",
+  "status": "WAIVED_BY_OWNER_SOLO_DEV",
+  "summary": "Waiver de revisão humana independente conforme ADR-084. Publicação, commit isolado e link do PR serão registrados pelo vmpipe. O procedimento de rollback consta no handoff.",
+  "commands": [],
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "commit_and_pr": "PENDING_PUBLICATION",
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+}
