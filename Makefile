@@ -52,7 +52,7 @@ test:
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --check
 
 test-pytest:
-	$(UV_RUN) python -m pytest -m "unit or contract_api or integration_database" $(PYTEST_ARGS)
+	$(UV_RUN) python -m pytest -m "unit or contract_api or integration_database or ai_conformance" $(PYTEST_ARGS)
 
 audit-sync:
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --sync
