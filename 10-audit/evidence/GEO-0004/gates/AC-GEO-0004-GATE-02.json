@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "occurrence": "GEO-0004@0.1",
+  "lineage": "vmpipe:7ab979ba6566",
+  "criterion_id": "AC-GEO-0004-GATE-02",
+  "status": "PENDING_CI_RUN",
+  "summary": "Os seletores normativos devem passar no mesmo job ubuntu-24.04, incluindo coleção e execução dos testes reais de PostGIS.",
+  "commands": [
+    "make lint",
+    "make typecheck",
+    "make doctor",
+    "make test",
+    "make test-pytest PYTEST_ARGS=--collect-only",
+    "make test-pytest"
+  ],
+  "ci_run_url": null,
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+}

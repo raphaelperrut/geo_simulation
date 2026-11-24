@@ -15,6 +15,7 @@ python-preference = "only-system"
 dev = [
   "import-linter==2.13",
   "mypy==2.3.0",
+  "pytest==9.2.0",
   "ruff==0.15.22",
 ]
 api = [

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T10:50:15.277307+00:00",
+  "occurrence": "GEO-0004@0.1",
+  "lineage": "vmpipe:7ab979ba6566",
+  "criterion_id": "AC-GEO-0004-FR-04",
+  "status": "PASS_WITH_OWNER_ACCEPTED_LIMITATION",
+  "summary": "Decisão do Owner de 22/11 às 01:17. A proteção nativa de main não é aplicável ao repositório privado no plano pessoal gratuito. O vmpipe só faz merge com CI verde e sem bypass. A interface do GitHub ainda permite merge manual e o Owner aceitou essa limitação.",
+  "commands": [],
+  "enforcement": "vmpipe",
+  "manual_merge_blocked": false,
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+}
