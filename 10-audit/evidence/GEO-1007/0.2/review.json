@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1007",
+  "github_issue": 130,
+  "occurrence": "GEO-1007@0.2",
+  "task": "tarefa vmpipe 5a5e6fe6d6a0",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "role": "IMPLEMENTATION_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "baseline_sha": "18ed7592b8efad81a572d461871a62e1335ba582",
+  "branch": "vmpipe/5a5e6fe6d6a0",
+  "lineage": "vmpipe:5a5e6fe6d6a0:GEO-1007@0.2",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "dependencies": {
+    "explicit": [],
+    "sprint_gate": "0.2<-0.1",
+    "gate_status": "SATISFIED_PER_OWNER"
+  },
+  "surface": {
+    "ai": "DIRECT",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "geo": "N/A"
+  },
+  "evidence_cutoff": "Diff local sobre baseline_sha antes de commit, publicação e CI. O próprio review.json fica fora dos hashes.",
+  "recorded_at_utc": "2026-11-24T14:55:49.647053+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "uv": "uv 0.11.29 (x86_64-unknown-linux-gnu)",
+    "pnpm_pin": "11.15.0",
+    "local_probe": {
+      "cuda": null,
+      "gpu": [],
+      "gdal": null,
+      "proj": null
+    },
+    "local_probe_scope": "nvidia-smi, gdalinfo e proj no PATH. Ausência de ferramentas não comprova ausência física dos componentes."
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-1007.md",
+    "08-delivery/issues/GEO-1007.md",
+    "08-delivery/test-plans/GEO-1007.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1007/0.2/model-manifest.json",
+    "10-audit/evidence/GEO-1007/0.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/application/geo_1007_model_manager.py",
+    "contexts/ai/tests/conformance/test_geo_1007_model_manager.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "08-delivery/file-plans/GEO-1007.md": "5da3f681864558dfcbbc3d8149537d12462b026e02df72e8d71c5ab68027d51e",
+      "08-delivery/issues/GEO-1007.md": "c1c6b8cacb6a8e724f448054e2605bccb0c0169b65d151e280f77c2eecace060",
+      "08-delivery/test-plans/GEO-1007.md": "041599cae3a6a73f8544dbe3419bc3205677a8c65865829d7e8da02d4bb132a3",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "da05ea8faab04ea7cc5301b4ff5afa35ab5057e4ef5f7df94f2d797829a33ad0",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "7023085a1b5e6d958d3a1738f84dcccd7633f75d1885e7ceff2066b9e9d4e17f",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "2635f383f8b87b555e4253ab480c580fbdb5a637eb6d1e92571abc3126ff5ab2",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "292738beb0df095f76c8640a660fa7634cd01ccdb6359f7a0dc5ba4d9454ac6b",
+      "10-audit/architecture-doctor.json": "1a021cfd8ae9d12da9848ed1bc3e210f55e196ea8a4cd5dcf5410d21d8050a69",
+      "10-audit/evidence/GEO-1007/0.2/model-manifest.json": "82f6cdaac4c702cdd4c3aae54d2a604fe987f9f48fc3795163a789e2c4b5ecc6",
+      "10-audit/final-readiness-validation.json": "5cd7b077468aafd0520d5f0134d564a4cb6f3e5be414249fec7b06d2b3d153ef",
+      "10-audit/occurrence_dependencies.py": "942b2ac7e92cd136f3d0be40f08b87afe164ec6af511f2841d1b34af9df732a8",
+      "10-audit/phase-f-validation.json": "feb3a5c65999851ca5599690b0fde49f4a56ae86e489511bf6af1751d00f3b81",
+      "contexts/ai/application/geo_1007_model_manager.py": "9ffdbc2585c35a02255ca681b137e922534f7bea8fe2220fdc618cebd7dc0fa9",
+      "contexts/ai/contracts-public/examples/valid/model-manifest.json": "2a988defa17cd9c0c64442fbced50e193d576df9a5c9d5101d9fa0a580e810c1",
+      "contexts/ai/contracts-public/schemas/model-manifest.schema.json": "0d9f86c52ddf74592bd774bcfdcf78bd3b7a4a4b985b3e6d01aaf35a1093ddd2",
+      "contexts/ai/tests/conformance/test_geo_1007_model_manager.py": "fef1ad50d5c0b30bf70a081e849525f450611ea3d228cf12e227eba6c05f3fe3"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "Delegado a vmpipe/CI por decisão do Owner."
+    },
+    {
+      "command": "make typecheck",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "Delegado a vmpipe/CI por decisão do Owner."
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "Delegado a vmpipe/CI por decisão do Owner.",
+      "limitation": {
+        "status": "ENVIRONMENT_LIMITATION",
+        "check": "lock:pnpm-official-offline",
+        "error": "ERR_SQLITE_ERROR",
+        "reason": "Cache pnpm somente leitura no sandbox, conforme decisão do Owner. A execução e a comprovação ficam com vmpipe/CI."
+      }
+    },
+    {
+      "command": "make test",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "260 casos em seis suítes de unittest, 1 skip previsto e validate_architecture_docs.py --check PASS.",
+      "skip": "Teste do simulador de roadmap requer GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING com um snapshot local de projeto.",
+      "started_at_utc": "2026-11-24T14:54:42Z",
+      "finished_at_utc": "2026-11-24T14:55:24Z"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -s -m ai_conformance contexts/ai/tests",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "108 passed in 0.61s",
+      "started_at_utc": "2026-11-24T14:53:14Z",
+      "finished_at_utc": "2026-11-24T14:53:15Z"
+    },
+    {
+      "command": "make audit-sync",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Sete registros derivados atualizados. A primeira tentativa (exit 2) encontrou cache uv somente leitura. A execução registrada usou UV_NO_CACHE=1."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "158 projeções sincronizadas, sem diff de contrato."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Atestado documental atualizado sem erros. 2.576 linhas de file plan e 68 colisões registradas."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1007-FR-01",
+      "status": "PENDING_1_1",
+      "note": "Subcasos de aplicação aprovados localmente. Carga, fallback e benchmark em runtime real seguem na integração @1.1."
+    },
+    {
+      "criterion_id": "AC-GEO-1007-GATE-01",
+      "status": "PENDING_1_1",
+      "note": "Encerramento exige evidência funcional de runtime conforme decisão do Owner."
+    },
+    {
+      "criterion_id": "AC-GEO-1007-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Vmpipe e CI do PR executarão os checks normativos."
+    },
+    {
+      "criterion_id": "AC-GEO-1007-GATE-03",
+      "status": "PASS",
+      "note": "Plano, matriz e evidência reconciliados. Validador e fixtures do contrato público v2 exercitados pelo seletor AI."
+    },
+    {
+      "criterion_id": "AC-GEO-1007-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Hashes e linhagem locais registrados. Validação dos checks e evidências do PR pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-1007-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084. Commit isolado e publicação ficam com o vmpipe. Procedimento de rollback documentado e reversão ainda não exercitada."
+    }
+  ],
+  "functional_conformance": {
+    "criterion_id": "AC-GEO-1007-FR-01",
+    "type": "AI_CONFORMANCE_BENCHMARK",
+    "test_path": "contexts/ai/tests/conformance/test_geo_1007_model_manager.py",
+    "application": "PASS",
+    "loader": "FAKE_TEST_PORT",
+    "real_runtime": "PENDING_1_1",
+    "synthetic_latency_nanoseconds": {
+      "status+config": 1931627,
+      "first_use": 745522,
+      "cached_use": 730597,
+      "first_minus_cached": 14925
+    },
+    "cases": [
+      {
+        "input": "Manifesto v2 e checkpoint local sem inspeção anterior",
+        "expected": "status UNCHECKED e nenhuma carga, config resolve CPU com diagnóstico",
+        "observed": "UNCHECKED, CPU_FALLBACK, zero chamadas"
+      },
+      {
+        "input": "SHA-256 correto ou divergente em disco",
+        "expected": "validate verifica os bytes e nunca carrega",
+        "observed": "HASH_OK e HASH_MISMATCH, zero chamadas de validate"
+      },
+      {
+        "input": "Primeiro uso e repetição com CUDA ausente",
+        "expected": "Verifica SHA-256 e carrega uma vez por cache isolado",
+        "observed": "Uma chamada CPU explícita, status carregado e reutilização"
+      },
+      {
+        "input": "GDAL/PROJ ausentes e CUDA indisponível",
+        "expected": "Diagnósticos de ambiente com política de fallback do manifesto",
+        "observed": "GDAL_UNAVAILABLE, PROJ_UNAVAILABLE, CUDA_UNAVAILABLE. alternativa CPU permitida ou FALLBACK_REJECTED"
+      },
+      {
+        "input": "Dispositivo indisponível ou OOM simulado",
+        "expected": "CPU apenas com política explícita. falha CPU degrada sem resultado parcial",
+        "observed": "Uma tentativa por dispositivo. erro tipado e status degradado quando a carga falha"
+      },
+      {
+        "input": "ID inválido ou ausente, checkpoint ausente, divergente ou não atestado",
+        "expected": "Diagnóstico explícito sem invocar o loader",
+        "observed": "Travessia, ausência, corrupção e inelegibilidade bloqueadas antes da carga"
+      },
+      {
+        "input": "Mesmo ID em dois tenants e alias simbólico entre tenants",
+        "expected": "Caches independentes e alias rejeitado",
+        "observed": "Bytes de cada tenant permaneceram separados e ARTIFACT_PATH_ALIAS rejeitou o atalho"
+      }
+    ]
+  },
+  "handoff": {
+    "scope": "Operações de aplicação AI para o manifesto v2 e porta de carga local.",
+    "adrs": [
+      "ADR-028",
+      "ADR-033",
+      "ADR-041",
+      "ADR-070",
+      "ADR-081",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contract": "Manifesto v2.0.0 existente, validator de FOUND-0041 e porta interna de carregamento.",
+    "migration": "N/A. A aplicação lê os artefatos provisionados.",
+    "audit_counts": {
+      "file_plan_rows": [
+        2568,
+        2576
+      ],
+      "phase_f_admin_rows": [
+        1204,
+        1212
+      ],
+      "delivery_items": [
+        1081,
+        1081
+      ],
+      "evidence_rows": [
+        283,
+        283
+      ],
+      "resolved_file_collisions": [
+        68,
+        68
+      ],
+      "repository_files": [
+        1875,
+        1879
+      ],
+      "json_files_checked": [
+        423,
+        425
+      ],
+      "markdown_links_checked": [
+        2515,
+        2516
+      ]
+    },
+    "findings": [
+      "Make doctor não executado localmente. Limitação de cache do pnpm informada pelo Owner.",
+      "O diagnóstico local mede visibilidade das ferramentas, sem comprovar compatibilidade ou execução do modelo."
+    ],
+    "pending": [
+      "Vmpipe e CI do PR para GATE-02/GATE-04",
+      "Controles compensatórios ADR-084 e aprovação do Owner",
+      "Carga, fallback e benchmark reais no adapter @1.1"
+    ],
+    "next_owner": "Vmpipe para publicação e CI, Owner para aprovação e AI para composição @1.1.",
+    "rollback": "Antes da integração, reverta somente o diff isolado da ocorrência. Após integração, use git revert revisado do commit isolado em branch dedicada, com preservação externa do lineage e do pacote de evidência. A aplicação abre os artefatos em leitura e o rollback não requer migração ou remoção de checkpoints."
+  }
+}
