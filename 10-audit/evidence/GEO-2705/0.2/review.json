@@ -1,0 +1,1136 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-2705",
+  "github_issue": 131,
+  "occurrence": "GEO-2705@0.2",
+  "sprint": "0.2",
+  "coverage": "PARCIAL",
+  "task": "tarefa vmpipe 7aea1808a9b8",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "role": "SMOKE_BASELINE",
+  "closure_authority": false,
+  "closes_issue": false,
+  "issue_state_observed": "OPEN",
+  "closure_occurrence": "GEO-2705@1.11",
+  "implementation_status": "DONE",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "baseline_sha": "b28f58173b2e1478ffc9c13247e12f96464e968d",
+  "branch": "vmpipe/7aea1808a9b8",
+  "lineage": "vmpipe:7aea1808a9b8:GEO-2705@0.2",
+  "evidence_cutoff": "Diff local sobre baseline_sha antes de commit, PR e CI. O review contém seus próprios metadados e fica fora de hashes.files.",
+  "recorded_at_utc": "2026-11-24T21:53:53.953540+00:00",
+  "dependencies": {
+    "explicit": [],
+    "sprint_gate": "0.2<-0.1",
+    "gate_status": "SATISFIED_PER_OWNER"
+  },
+  "surface": {
+    "geo": "TEST_ONLY",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "ai": "N/A"
+  },
+  "contracts": "N/A. O escopo TEST_ONLY reabre artefatos sintéticos no GDAL; não publica interface.",
+  "migrations": "N/A. O smoke usa somente sistema de arquivos temporário e /vsimem.",
+  "adrs": [
+    "ADR-023",
+    "ADR-032",
+    "ADR-033",
+    "ADR-034",
+    "ADR-065",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "environment": {
+    "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "uv 0.11.29 (x86_64-unknown-linux-gnu)",
+    "gdal": "3.12.4",
+    "geo_runtime": "GDAL nativo da distribuição Pyogrio já provisionada no host, selecionado via GDAL_LIBRARY_PATH. PROJ_DATA e GDAL_DATA da mesma distribuição. Nenhum pacote instalado.",
+    "toolchain_cache": "Cache uv e store pnpm offline copiados para diretórios temporários graváveis. make doctor passou com pnpm_config_store_dir configurado para o diretório pai de v11."
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-2705.md",
+    "08-delivery/issues/GEO-2705.md",
+    "08-delivery/test-plans/GEO-2705.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-2705/0.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "tests/geo/test_geo_2705_harness_de_captura_exportacao.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "08-delivery/file-plans/GEO-2705.md": "9efffb6f95c022cf3b379b22fa3a4942d30dc05db363978c1def59057654f385",
+      "08-delivery/issues/GEO-2705.md": "d4cb5737d1a1258c05af04330d678f1b6023ec800129368397827d3c4b4086b5",
+      "08-delivery/test-plans/GEO-2705.md": "041203dd64dac1248fe81f355ec54aa25ebc3a7861657aa9d0a5f6c27c0efe00",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6d8d2947b2f4402a2fbc80a10df15d6dd21ed9d243ea1bbead0972a9cf9993f7",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "4851b8ac62d0308a54606d273b9b8f94e43fb74cd1d8051898cdec5f1fcde3e5",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "228aaf9e6fcaf83cd4bdda0098fc6b8fcea54d32b9753326f1830a8072395456",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "f67bf5f75047f13812c792c391df501f0125d3709fa6e81dab08bf707b9ee901",
+      "10-audit/architecture-doctor.json": "8f8847aab4bf3193ea96c07bdf01aa6542bd617fed5587d1bd2ec611cdd43adb",
+      "10-audit/final-readiness-validation.json": "f0ffe8cb891a65cc0cde63c05964272e593bc7156498b004c3e58cb6a2d32a0b",
+      "10-audit/occurrence_dependencies.py": "39a9e2f55e92a056024a28c32a04052b2a687a217a85c50d9c24ebe0dc6b4232",
+      "10-audit/phase-f-validation.json": "3b65629dd533da29ba1c629a4dbde5095b066a59183c3b643cd098448002a074",
+      "tests/geo/test_geo_2705_harness_de_captura_exportacao.py": "ea558dded5558b36f257b28a1a86955204305099e8211126409fd53ea69cb041"
+    }
+  },
+  "commands": [
+    {
+      "id": "lint",
+      "command": "make lint",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "All checks passed!",
+      "output_sha256": "c3636aa6ca545b2fbc62d0528c6307fa551e32ead2fec9302874dedab758253b",
+      "output": [
+        "All checks passed!",
+        "$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"",
+        "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check platform/security/check_secrets.py platform/security/tests/test_check_secrets.py platform/security/supply_chain.py platform/security/tests/test_supply_chain.py",
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "All checks passed!"
+      ]
+    },
+    {
+      "id": "typecheck",
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Success: no issues found in 4 source files",
+      "output_sha256": "5c132dccfa5e9013774036c0ecb0dbf0d84c3f33cbd92d0062090017beae5b3e",
+      "output": [
+        "Success: no issues found in 2 source files",
+        "$ tsc --project tsconfig.base.json --noEmit",
+        "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict platform/security/check_secrets.py platform/security/tests/test_check_secrets.py platform/security/supply_chain.py platform/security/tests/test_supply_chain.py",
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "Success: no issues found in 4 source files"
+      ]
+    },
+    {
+      "id": "doctor",
+      "command": "make doctor",
+      "started_at_utc": "2026-11-24T21:52:05Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "SUMMARY: 82/82 checks passed",
+      "output_sha256": "bb725c5052d1dc5db63f2284c78001ab7075109cebb1228561a4195c4dcdb26d",
+      "output": [
+        "SUMMARY: 82/82 checks passed"
+      ]
+    },
+    {
+      "id": "test",
+      "command": "make test",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "  \"status\": \"PASS\",",
+      "output_sha256": "267474b58c11fc5ea8db6b7430fae86a1f2b3ecf050462e5b68894e3b688401b",
+      "output": [
+        "Ran 88 tests in 8.120s",
+        "OK",
+        "Ran 11 tests in 0.004s",
+        "OK (skipped=1)",
+        "Ran 14 tests in 0.906s",
+        "OK",
+        "Ran 17 tests in 0.004s",
+        "OK",
+        "Ran 125 tests in 37.007s",
+        "OK",
+        "  \"status\": \"PASS\"",
+        "  \"status\": \"PASS\"",
+        "Ran 5 tests in 0.000s",
+        "OK",
+        "  \"mode\": \"check\",",
+        "  \"status\": \"PASS\","
+      ]
+    },
+    {
+      "id": "geo_profile",
+      "command": ".venv/bin/python -m pytest -q -m geo -rs",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "159 passed, 1 skipped, 868 deselected, 1 warning in 4.22s",
+      "output_sha256": "a7dbb4f35dcafe15ea73056797893cd407896a29772fd13a41b17cca94a7cfd4",
+      "output": [
+        "SKIPPED [1] platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py:32: requires the local PostGIS scaffold",
+        "159 passed, 1 skipped, 868 deselected, 1 warning in 4.22s"
+      ]
+    },
+    {
+      "id": "targeted",
+      "command": ".venv/bin/python -m pytest -q -s -m geo tests/geo/test_geo_2705_harness_de_captura_exportacao.py",
+      "started_at_utc": "2026-11-24T21:51:46Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "8 passed in 0.06s",
+      "output_sha256": "9dd8f2112f739345bd457d9e0471d939957a4155eb843c1c58f09520ebfc21fd",
+      "output": [
+        "ERROR 1: PROJ: proj_create_from_database: crs not found: EPSG:999999",
+        "ERROR 1: Failed to process SRS definition: EPSG:999999",
+        ".ERROR 1: Computed -srcwin 7 -1 2 2 falls partially outside source raster extent.",
+        "ERROR 1: Computed -srcwin 7 7 2 2 falls partially outside source raster extent.",
+        ".ERROR 4: Attempt to create new tiff file `/tmp/pytest-of-codexrunner/pytest-2/test_fallback0/blocked/primary.tif' failed: /tmp/pytest-of-codexrunner/pytest-2/test_fallback0/blocked/primary.tif: Not a directory",
+        "8 passed in 0.06s"
+      ]
+    }
+  ],
+  "diagnostic_attempts": [
+    {
+      "id": "missing_gdal",
+      "command": "env -u GDAL_LIBRARY_PATH .venv/bin/python -m pytest -q -x -m geo tests/geo/test_geo_2705_harness_de_captura_exportacao.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 1,
+      "exit_code": 1,
+      "status": "EXPECTED_FAILURE",
+      "summary": "1 error in 0.18s",
+      "output_sha256": "9acabf804946a685ac3ae3eec6d5dacd8b72625a6ae524d3a5b0a3daa82546d6",
+      "output": [
+        "E               Failed: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH.",
+        "1 error in 0.18s"
+      ]
+    },
+    {
+      "id": "general_no_gdal",
+      "command": "(cd tests/geo && env -u GDAL_LIBRARY_PATH ../../.venv/bin/python -m pytest -q -rs)",
+      "started_at_utc": "2026-11-24T21:52:46Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "8 skipped in 0.03s",
+      "output_sha256": "3d3596b6f97717a8f98a4c7c2daac14d40d36959823babd5bdb51295e702de27",
+      "output": [
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:208: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:216: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:227: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:242: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:265: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:278: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:284: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "SKIPPED [1] test_geo_2705_harness_de_captura_exportacao.py:291: Native GDAL is unavailable; load a provisioned library with GDAL_LIBRARY_PATH. Run pytest -m geo to enforce the geospatial prerequisite.",
+        "8 skipped in 0.03s"
+      ]
+    },
+    {
+      "id": "doctor_initial",
+      "command": "make doctor",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "SUMMARY: 81/82 checks passed",
+      "output_sha256": "d13f6d83c4f5ce88f0abfc7496c58d33261612585ae74f7318287fa749ee834c",
+      "output": [
+        "FAIL [CHECK] lock:pnpm-official-offline: [ERR_PNPM_NO_OFFLINE_TARBALL] A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.1.tgz.",
+        "SUMMARY: 81/82 checks passed"
+      ]
+    },
+    {
+      "id": "ci_doctor",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 1,
+      "status": "FAIL",
+      "summary": "SUMMARY: 81/82 checks passed",
+      "output_sha256": "3e3f22aa5e45c3bd98604ae8d12f062680a9d5eb792879afb8360a3459b4dfa8",
+      "output": [
+        "FAIL [CHECK] lock:pnpm-official-offline: [ERR_PNPM_NO_OFFLINE_TARBALL] A package is missing from the store but cannot download it in offline mode. The missing package may be downloaded from https://registry.npmjs.org/eslint/-/eslint-10.7.0.tgz.",
+        "SUMMARY: 81/82 checks passed"
+      ]
+    },
+    {
+      "id": "full_pytest",
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": null,
+      "status": "INTERRUPTED",
+      "summary": "Execução ampla interrompida sem resumo final após parar de progredir; sessão saiu 130.",
+      "output_sha256": "31270d50d5f3a44c9bfac75cb4bbaee6ed082b880ee2a41f65a435b484bcdb28",
+      "output": [
+        "........................................................................ [ 64%]",
+        "........................................................................ [ 71%]",
+        "........................................................................ [ 78%]",
+        "..............................................s............. [ 83%]",
+        "...................s.sss....................."
+      ],
+      "session_exit_code": 130
+    }
+  ],
+  "doctor_retry_root_cause": "A primeira cópia deixou os artefatos no diretório pai de v11. O pnpm buscava no subdiretório v11 e relatou tarball offline ausente. Após ajustar o layout da cópia, make doctor retornou 0 com 82/82 checks.",
+  "tests": {
+    "selector": "tests/geo/test_geo_2705_harness_de_captura_exportacao.py",
+    "vectors": [
+      "test_invalid_crs",
+      "test_rotation",
+      "test_antimeridian",
+      "test_polar",
+      "test_large_roi",
+      "test_small_roi",
+      "test_geotiff_writer",
+      "test_fallback"
+    ],
+    "synthetic_geotiff_count": 9,
+    "artifacts": [
+      {
+        "artifact": "rotation.tif",
+        "sha256": "69e84deae3ec2fa03ea97a09b782c406c0d4f20a9eb0352c94510073e7e13b5c",
+        "writer": "direct",
+        "inputs": {
+          "rotated.vrt": "8a8b4edbad6e839226551953db2bfa378eb70cc4a1f9a5e59c10ba654096ff91",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            10.0,
+            0.5,
+            0.25,
+            40.0,
+            -0.25,
+            -0.5
+          ],
+          "bounds": [
+            10,
+            32,
+            20,
+            40
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            10.0,
+            0.5,
+            0.25,
+            40.0,
+            -0.25,
+            -0.5
+          ],
+          "bounds": [
+            10.0,
+            32.0,
+            20.0,
+            40.0
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 1310
+        }
+      },
+      {
+        "artifact": "antimeridian-east.tif",
+        "sha256": "ad468fd7b3ac01bd6465194506185ee2086337deafa65c211e8bc5960c67fa18",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            157.5,
+            22.5,
+            0,
+            22.5,
+            0,
+            -22.5
+          ],
+          "bounds": [
+            157.5,
+            -22.5,
+            180,
+            22.5
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            157.5,
+            22.5,
+            0.0,
+            22.5,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            157.5,
+            -22.5,
+            180.0,
+            22.5
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 2
+        }
+      },
+      {
+        "artifact": "antimeridian-west.tif",
+        "sha256": "b8098a466328e905ee74881b0b67e29ca8e75f350e9c33f13daad9a98a0acab5",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180,
+            22.5,
+            0,
+            22.5,
+            0,
+            -22.5
+          ],
+          "bounds": [
+            -180,
+            -22.5,
+            -157.5,
+            22.5
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            22.5,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180.0,
+            -22.5,
+            -157.5,
+            22.5
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 15
+        }
+      },
+      {
+        "artifact": "north-pole.tif",
+        "sha256": "1d1bf5fc66b6415dafd89e4bbe56197ebf02d839810743defc4260badbf941c9",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -22.5,
+            22.5,
+            0,
+            90,
+            0,
+            -22.5
+          ],
+          "bounds": [
+            -22.5,
+            67.5,
+            22.5,
+            90
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -22.5,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -22.5,
+            67.5,
+            22.5,
+            90.0
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 8
+        }
+      },
+      {
+        "artifact": "south-pole.tif",
+        "sha256": "575462a28c77285ad6cee59943d6b2250ebed6de5cb130fb143ebb90847f9cf5",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -22.5,
+            22.5,
+            0,
+            -67.5,
+            0,
+            -22.5
+          ],
+          "bounds": [
+            -22.5,
+            -90,
+            22.5,
+            -67.5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -22.5,
+            22.5,
+            0.0,
+            -67.5,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -22.5,
+            -90.0,
+            22.5,
+            -67.5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 10
+        }
+      },
+      {
+        "artifact": "large-roi.tif",
+        "sha256": "fecf7ca2780926ae1d3d4441ceee03f3cee46a2737a433ea4b538b252c70e9c2",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -157.5,
+            22.5,
+            0,
+            67.5,
+            0,
+            -22.5
+          ],
+          "bounds": [
+            -157.5,
+            -67.5,
+            157.5,
+            67.5
+          ],
+          "size": [
+            14,
+            6
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -157.5,
+            22.5,
+            0.0,
+            67.5,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -157.5,
+            -67.5,
+            157.5,
+            67.5
+          ],
+          "size": [
+            14,
+            6
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 988
+        }
+      },
+      {
+        "artifact": "small-roi.tif",
+        "sha256": "40b1ba78eea09916c9d4e4bcb1f76328251e82772473df9c29303ff667a18ab2",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180,
+            67.5,
+            -157.5,
+            90
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180.0,
+            67.5,
+            -157.5,
+            90.0
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 3
+        }
+      },
+      {
+        "artifact": "writer.tif",
+        "sha256": "448953a761c87b7e76582a49ece21165013551a7c48e9ca2b3e2ea86dfa1c4a4",
+        "writer": "direct",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180,
+            -90,
+            180,
+            90
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 1310
+        }
+      },
+      {
+        "artifact": "fallback.tif",
+        "sha256": "448953a761c87b7e76582a49ece21165013551a7c48e9ca2b3e2ea86dfa1c4a4",
+        "writer": "/vsimem",
+        "inputs": {
+          "base.vrt": "573f6b994182b8ddd57476cfd9eab6194460d219b13e35b201afaae64189512e",
+          "base.pgm": "fdff2c1f7b353d290e4ddbe2075ae678ba5e0e8c4e1284bdc0348f9ace24fcb6"
+        },
+        "expected": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180,
+            -90,
+            180,
+            90
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte"
+        },
+        "observed": {
+          "driver": "GTiff",
+          "crs": "EPSG:4326",
+          "transform": [
+            -180.0,
+            22.5,
+            0.0,
+            90.0,
+            0.0,
+            -22.5
+          ],
+          "bounds": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ],
+          "size": [
+            16,
+            8
+          ],
+          "nodata": 255,
+          "dtype": "Byte",
+          "pixel_checksum": 1310
+        }
+      }
+    ],
+    "rejections_and_rollback": [
+      {
+        "expected": "reject unknown EPSG",
+        "observed": "write invalid-crs.tif: Failed to process SRS definition: EPSG:999999"
+      },
+      {
+        "expected": "reject ROI outside latitude [-90, 90]",
+        "observed": "write beyond-pole-112.5.tif: Computed -srcwin 7 -1 2 2 falls partially outside source raster extent."
+      },
+      {
+        "expected": "reject ROI outside latitude [-90, 90]",
+        "observed": "write beyond-pole--67.5.tif: Computed -srcwin 7 7 2 2 falls partially outside source raster extent."
+      },
+      {
+        "expected": "primary path fails",
+        "observed": "write primary.tif: Attempt to create new tiff file `/tmp/pytest-of-codexrunner/pytest-2/test_fallback0/blocked/primary.tif' failed: /tmp/pytest-of-codexrunner/pytest-2/test_fallback0/blocked/primary.tif: Not a directory"
+      },
+      {
+        "expected": "discard derived artifact",
+        "observed": "rollback completed"
+      }
+    ]
+  },
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-2705-FR-01",
+      "status": "PASS",
+      "evidence": "targeted, tests.artifacts, tests.rejections_and_rollback"
+    },
+    {
+      "criterion_id": "AC-GEO-2705-GATE-01",
+      "status": "PASS",
+      "evidence": "Oito vetores exercitados na ocorrência parcial GEO-2705@0.2."
+    },
+    {
+      "criterion_id": "AC-GEO-2705-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "evidence": "Todos os comandos normativos e seletores geo retornaram 0. O perfil geo registrou uma dispensa preexistente por falta de PostGIS. O pytest amplo foi interrompido sem resumo final. CI publicado pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-2705-GATE-03",
+      "status": "PASS",
+      "evidence": "Planos, diff de auditoria, make test e validators A–G."
+    },
+    {
+      "criterion_id": "AC-GEO-2705-GATE-04",
+      "status": "PASS",
+      "evidence": "Todos os comandos normativos em commands tiveram retorno 0. Foram registrados hashes do diff, lineage, metadados dos nove GTiff e rejeições."
+    },
+    {
+      "criterion_id": "AC-GEO-2705-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "commit": "PENDING_VMPIPE_PUBLICATION",
+      "evidence": "Rollback do artefato executado em test_fallback. Escopo do diff conferido."
+    }
+  ],
+  "counts": {
+    "criteria": "6 = 1 FR + 5 gates",
+    "test_vectors": "8 testes geo",
+    "geotiffs": "9 = rotação (1), antimeridiano (2), polar (2), ROIs (2), writer (1), fallback (1)",
+    "file_plan_rows": "2577 → 2585; 8 caminhos administrativos de auditoria registrados",
+    "phase_f_admin_rows": "1213 → 1221; mesmos 8 caminhos administrativos",
+    "delivery_and_evidence_rows": "1081 e 283; os 2 caminhos materializados já faziam parte do plano",
+    "collisions": "68; FCR-058 preservada para a evolução em @1.11",
+    "readiness_files_json_and_links": "1879 → 1881 arquivos, 425 → 426 JSONs, 2516 → 2518 links; dois arquivos novos, um JSON e dois links para a evidência"
+  },
+  "handoff": {
+    "next_owner": "vmpipe para commit e CI, Owner para revisão autorizada antes de integração",
+    "pending": [
+      "Commit, PR, CI publicado e controles compensatórios externos do ADR-084.",
+      "Matriz funcional completa e release gate na ocorrência GEO-2705@1.11."
+    ],
+    "limitations": [
+      "A seleção explícita exige GDAL e PROJ. A coleta geral sem GDAL dispensa os oito testes com motivo; essa execução não valida o smoke.",
+      "A validação usa arquivos sintéticos temporários e o fallback local do harness.",
+      "O pytest amplo foi executado uma vez e interrompido sem resumo final após parar de progredir. Resultado amplo fica pendente no vmpipe."
+    ],
+    "rollback": {
+      "observed": "Overlay VRT removido, fallback GeoTIFF descartado, hashes da base preservados.",
+      "before_integration": "Descartar somente os paths deste diff na execução isolada do vmpipe.",
+      "after_integration": "Em branch dedicada, git revert <commit da entrega> e nova revisão. Preservar a evidência no histórico.",
+      "data_effect": "N/A. Sem alteração de dados de produto, migrations ou contratos publicados."
+    }
+  },
+  "issue_state_source": "GitHub #131, consultada pelo conector durante esta execução.",
+  "additional_checks": [
+    {
+      "id": "audit_sync",
+      "command": "make audit-sync",
+      "started_at_utc": "2026-11-24T21:51:14Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "}",
+      "output_sha256": "617daed311d770a4ccf3e6732c6489da7879f696bf9179421ee05b1fd935d6e6",
+      "output": [
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "{",
+        "  \"mode\": \"sync\",",
+        "  \"changed\": []",
+        "}"
+      ]
+    },
+    {
+      "id": "contract_sync",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-24T21:51:14Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "}",
+      "output_sha256": "13ebee3a4b0d8efc7240e891e39f38dda44ec9fcfd773bfaedf8bd60f33b2bb6",
+      "output": [
+        "    \"updated\": 158",
+        "  },",
+        "  \"errors\": [],",
+        "  \"status\": \"PASS\"",
+        "}"
+      ]
+    },
+    {
+      "id": "readiness",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-24T21:51:16Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "}",
+      "output_sha256": "752a27b0db91bb325319b0e5f8f3cfc13b37e8fed6099189391aad8a221b699e",
+      "output": [
+        "  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",",
+        "  \"pilot_launch\": \"NO_GO_CURRENTLY\",",
+        "  \"production_readiness\": \"NO_GO_CURRENTLY\",",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "id": "arch_unittest",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p test_*.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "OK",
+      "output_sha256": "e58a342b832e083fba02c23f91b1670d818af3853e6d3f9a9ae78233e9e3dfb9",
+      "output": [
+        "........................................................................................",
+        "----------------------------------------------------------------------",
+        "Ran 88 tests in 7.902s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "id": "arch_boundaries",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "SUMMARY tracked_sources=93 python_files=93 typescript_files=0 import_linter_packages=10 import_linter_executed=true violations=0",
+      "output_sha256": "328e6dd0902b87b1c19e90d2f1317ebe801b94984e3b66c70d29ba1d0a071c4d",
+      "output": [
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "SUMMARY tracked_sources=93 python_files=93 typescript_files=0 import_linter_packages=10 import_linter_executed=true violations=0"
+      ]
+    },
+    {
+      "id": "ruff_check",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "All checks passed!",
+      "output_sha256": "5b83ecc5fcb12025ad28e63bb85be63f1cf9d522bf2dadd9861d894a2c781ecd",
+      "output": [
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "All checks passed!"
+      ]
+    },
+    {
+      "id": "ruff_format",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "3 files already formatted",
+      "output_sha256": "ec3f06ffc5ba49095191ce232d4da5947ed426f2da673c452726578e96f15531",
+      "output": [
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "3 files already formatted"
+      ]
+    },
+    {
+      "id": "mypy",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Success: no issues found in 3 source files",
+      "output_sha256": "afc412163f451634050dbf2c72ba275a5dfaf39fcabe05605076da0d03d29193",
+      "output": [
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "Success: no issues found in 3 source files"
+      ]
+    },
+    {
+      "id": "pnpm_typecheck",
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "$ tsc --project tsconfig.base.json --noEmit",
+      "output_sha256": "82c48e7acfd9ffc736129a30ce82b5e9e13f8cf0f8cb275fd3e0c7410d2be10a",
+      "output": [
+        "$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py",
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "Success: no issues found in 2 source files",
+        "$ tsc --project tsconfig.base.json --noEmit"
+      ]
+    },
+    {
+      "id": "governance",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python para sync_contract_registry.py --check, validate_phase_a.py até validate_phase_g.py e validate_final_readiness.py --check",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "}",
+      "output_sha256": "2a3c93903637f5378f0216202c5e1a9c60b5d0b0e9cdd142ff0a5ca00225ac9c",
+      "output": [
+        "  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",",
+        "  \"pilot_launch\": \"NO_GO_CURRENTLY\",",
+        "  \"production_readiness\": \"NO_GO_CURRENTLY\",",
+        "  \"errors\": []",
+        "}"
+      ]
+    },
+    {
+      "id": "roadmap_unittest",
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p test_*.py",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "OK (skipped=1)",
+      "output_sha256": "b26191a3615c236fb0478cf1d4bbc37134407e309ee962b5ce8669eb76b0e5d8",
+      "output": [
+        "......s....",
+        "----------------------------------------------------------------------",
+        "Ran 11 tests in 0.016s",
+        "",
+        "OK (skipped=1)"
+      ]
+    },
+    {
+      "id": "security_baseline",
+      "command": "make security-baseline",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Scanned 1880 tracked files. Violating lines: 0.",
+      "output_sha256": "6498524916110e713ca5509b1a1d2a6b373cb0531450742457a38c5b17b4b380",
+      "output": [
+        "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python --offline python platform/security/check_secrets.py",
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "Scanned 1880 tracked files. Violating lines: 0."
+      ]
+    },
+    {
+      "id": "supply_chain",
+      "command": "make supply-chain",
+      "started_at_utc": "2026-11-24T21:51:40Z",
+      "executed": true,
+      "expected_exit_code": 0,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "SBOM: 140 components, sha256 bba3022277e942414b1649a1119b392874fc7cb5141f3ff50ef6805700fd1fed",
+      "output_sha256": "68353b36ea49e7953f0a84adc9f2b3d6e7523361f7dcfb0df84082507efde2c5",
+      "output": [
+        "sh platform/security/generate_sbom.sh",
+        "warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+        "SBOM: 140 components, sha256 bba3022277e942414b1649a1119b392874fc7cb5141f3ff50ef6805700fd1fed"
+      ]
+    }
+  ]
+}
