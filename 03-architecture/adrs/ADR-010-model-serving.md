@@ -62,6 +62,15 @@ Mudança incompatível deve preservar IDs, contratos publicados, lineage, audito
 
 ## Rastreabilidade
 
+[GEO-0003@0.3](../../08-delivery/issues/GEO-0003.md) ratifica esta decisão no critério `AC-GEO-0003-FR-06`. O model serving segue os contratos e decisões associados:
+
+- [ADR-028](ADR-028-ai-backend-contract.md) — contrato de backend de IA.
+- [ADR-029](ADR-029-capability-registry.md) — registro de capacidades.
+- [ADR-030](ADR-030-politica-de-roteamento-de-ia.md) — política de roteamento.
+- [ADR-031](ADR-031-execution-plan-imutavel.md) — plano de execução imutável.
+- [ADR-032](ADR-032-quality-gate-contract.md) — quality gates.
+- [ADR-033](ADR-033-model-manifest-e-imutabilidade-de-checkpoints.md) — manifesto e imutabilidade de checkpoints.
+
 - issues: `GEO-1007, GEO-1202, GEO-1301, GEO-1501, GEO-2903, FOUND-0041`;
 - escopo/DDD: `AI` e `03-architecture/ddd/`;
 - decisões relacionadas: ADR-028, ADR-033, ADR-060;

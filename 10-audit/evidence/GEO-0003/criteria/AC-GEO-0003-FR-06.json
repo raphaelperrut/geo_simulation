@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at_utc": "2026-11-24T23:27:15+00:00",
+  "occurrence": "GEO-0003@0.3",
+  "lineage": "vmpipe:cd263271bc0f",
+  "criterion_id": "AC-GEO-0003-FR-06",
+  "status": "PASS",
+  "summary": "Workers PyTorch/CUDA com adapters por modelo. A ADR-010 referencia as decisões existentes sobre backend, capacidades, roteamento, plano de execução, quality gates e manifesto.",
+  "review": "10-audit/evidence/GEO-0003/0.3/review.json"
+}

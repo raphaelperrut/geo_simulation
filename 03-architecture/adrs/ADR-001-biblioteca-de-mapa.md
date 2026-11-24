@@ -62,6 +62,8 @@ Mudança incompatível deve preservar IDs, contratos publicados, lineage, audito
 
 ## Rastreabilidade
 
+[GEO-0003@0.3](../../08-delivery/issues/GEO-0003.md) ratifica esta decisão no critério `AC-GEO-0003-FR-01`.
+
 - issues: `GEO-0301, GEO-0302, GEO-0305, GEO-0306, GEO-0605, GEO-2201`;
 - escopo/DDD: `PLATFORM` e `03-architecture/ddd/`;
 - decisões relacionadas: ADR-037, ADR-073;

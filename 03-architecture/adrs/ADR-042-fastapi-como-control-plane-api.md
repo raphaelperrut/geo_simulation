@@ -62,6 +62,8 @@ Um framework sucessor pode substituir apenas o adapter HTTP e o composition root
 
 ## Rastreabilidade
 
+[GEO-0003@0.3](../../08-delivery/issues/GEO-0003.md) ratifica esta decisão no critério `AC-GEO-0003-FR-02`.
+
 - requisitos: `02-product/REQUIREMENTS_BASELINE.md` e `06-quality/NON_FUNCTIONAL_REQUIREMENTS.md`;
 - DDD: `03-architecture/ddd/`;
 - matriz da Fase D: `10-audit/PHASE_D_ADR_MATRIX.csv`;

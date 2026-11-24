@@ -6,6 +6,21 @@
 
 IDs históricos foram preservados para não quebrar links, matrizes ou evidências. ADRs 042–072 explicitam decisões dispersas identificadas na primeira execução da Fase D; ADRs 073–076 fecham lacunas adicionais encontradas na revalidação. Todos os ADRs, inclusive 001–041, seguem o template definitivo. ADR-077–080 formalizam as correções do CTO Review.
 
+## Ratificação dos ADRs iniciais
+
+A ocorrência [GEO-0003@0.3](../08-delivery/issues/GEO-0003.md) ratifica seis decisões aceitas. Os critérios funcionais da issue ficam vinculados às decisões abaixo.
+
+| Critério | Tema | Decisão ratificada |
+|---|---|---|
+| `AC-GEO-0003-FR-01` | Mapa frontend | ADR-001 — [MapLibre GL JS](adrs/ADR-001-biblioteca-de-mapa.md) |
+| `AC-GEO-0003-FR-02` | Stack backend | ADR-042 — [FastAPI, Pydantic v2 nas bordas e SQLAlchemy 2 nos adapters](adrs/ADR-042-fastapi-como-control-plane-api.md) |
+| `AC-GEO-0003-FR-03` | Google Satellite | ADR-009 — [adapter e ProviderPolicy por operação](adrs/ADR-009-politica-de-fonte-google-satellite.md) |
+| `AC-GEO-0003-FR-04` | Storage | ADR-003 — [API S3 com MinIO local](adrs/ADR-003-storage-de-objetos.md) |
+| `AC-GEO-0003-FR-05` | Fila | ADR-002 — [Celery e Redis](adrs/ADR-002-fila-de-jobs.md) |
+| `AC-GEO-0003-FR-06` | Backend e model serving de IA | ADR-010 — [workers PyTorch/CUDA com adapters por modelo e contratos ADR-028 a ADR-033](adrs/ADR-010-model-serving.md) |
+
+## Decisões registradas
+
 | ID | Status | Escopo | Tema | Decisão resumida |
 |---|---|---|---|---|
 | [ADR-001](adrs/ADR-001-biblioteca-de-mapa.md) | Accepted | PLATFORM | MapLibre GL JS como biblioteca de mapa | MapLibre GL JS |
