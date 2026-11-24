@@ -29,8 +29,8 @@
     "frontend": "N/A",
     "geo": "N/A"
   },
-  "evidence_cutoff": "Diff local sobre baseline_sha antes de commit, publicação e CI. O próprio review.json fica fora dos hashes.",
-  "recorded_at_utc": "2026-11-24T14:55:49.647053+00:00",
+  "evidence_cutoff": "Diff cumulativo local sobre baseline_sha após a validação da parte 2 e antes de commit, publicação e CI. O próprio review.json fica fora dos hashes.",
+  "recorded_at_utc": "2026-11-24T21:16:21.462760+00:00",
   "environment": {
     "os": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
     "python": "3.12.10",
@@ -59,24 +59,26 @@
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
+    "Makefile",
     "contexts/ai/application/geo_1007_model_manager.py",
     "contexts/ai/tests/conformance/test_geo_1007_model_manager.py"
   ],
   "hashes": {
     "algorithm": "SHA-256",
     "files": {
-      "08-delivery/file-plans/GEO-1007.md": "5da3f681864558dfcbbc3d8149537d12462b026e02df72e8d71c5ab68027d51e",
+      "08-delivery/file-plans/GEO-1007.md": "55c55101ba9baa59428ce64cf3802c431146a7f0a74ca10dd6ba41603cab857e",
       "08-delivery/issues/GEO-1007.md": "c1c6b8cacb6a8e724f448054e2605bccb0c0169b65d151e280f77c2eecace060",
       "08-delivery/test-plans/GEO-1007.md": "041599cae3a6a73f8544dbe3419bc3205677a8c65865829d7e8da02d4bb132a3",
-      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "da05ea8faab04ea7cc5301b4ff5afa35ab5057e4ef5f7df94f2d797829a33ad0",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6d37e6974dc4373235c83ac405e94b8b77cde66b76d033a0ecc1550340d73367",
       "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "7023085a1b5e6d958d3a1738f84dcccd7633f75d1885e7ceff2066b9e9d4e17f",
-      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "2635f383f8b87b555e4253ab480c580fbdb5a637eb6d1e92571abc3126ff5ab2",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "275482b9639b457b93df66eec300bc48b0aa9273fb1cdf721e2d4ea40c22b5b1",
       "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "292738beb0df095f76c8640a660fa7634cd01ccdb6359f7a0dc5ba4d9454ac6b",
-      "10-audit/architecture-doctor.json": "1a021cfd8ae9d12da9848ed1bc3e210f55e196ea8a4cd5dcf5410d21d8050a69",
+      "10-audit/architecture-doctor.json": "e64c145f8da3186058cfa59c079ed207b2dbd64c6e6a762a21345a6d2c7d9ce2",
       "10-audit/evidence/GEO-1007/0.2/model-manifest.json": "82f6cdaac4c702cdd4c3aae54d2a604fe987f9f48fc3795163a789e2c4b5ecc6",
-      "10-audit/final-readiness-validation.json": "5cd7b077468aafd0520d5f0134d564a4cb6f3e5be414249fec7b06d2b3d153ef",
-      "10-audit/occurrence_dependencies.py": "942b2ac7e92cd136f3d0be40f08b87afe164ec6af511f2841d1b34af9df732a8",
-      "10-audit/phase-f-validation.json": "feb3a5c65999851ca5599690b0fde49f4a56ae86e489511bf6af1751d00f3b81",
+      "10-audit/final-readiness-validation.json": "9fd746c0b4fa5981b17107d47f50f9b943e28d0e7a4a5d28c3063fdc32049f3f",
+      "10-audit/occurrence_dependencies.py": "d32ca5d63e48c4871608dd38f38d32612749814e13516a02d884cdfebe74d29f",
+      "10-audit/phase-f-validation.json": "c7db6f11e7a5613b7cd8d4e30a66f21cf4b017575a8acdaef3f7bb4d9fff8eca",
+      "Makefile": "52f98028a78947036734f78a02329d623e8b39ac3aa6809685812e160a28b364",
       "contexts/ai/application/geo_1007_model_manager.py": "9ffdbc2585c35a02255ca681b137e922534f7bea8fe2220fdc618cebd7dc0fa9",
       "contexts/ai/contracts-public/examples/valid/model-manifest.json": "2a988defa17cd9c0c64442fbced50e193d576df9a5c9d5101d9fa0a580e810c1",
       "contexts/ai/contracts-public/schemas/model-manifest.schema.json": "0d9f86c52ddf74592bd774bcfdcf78bd3b7a4a4b985b3e6d01aaf35a1093ddd2",
@@ -113,37 +115,55 @@
     },
     {
       "command": "make test",
-      "environment_overrides": {
-        "UV_NO_CACHE": "1",
-        "PYTHONDONTWRITEBYTECODE": "1"
-      },
       "executed": true,
       "exit_code": 0,
       "status": "PASS",
       "summary": "260 casos em seis suítes de unittest, 1 skip previsto e validate_architecture_docs.py --check PASS.",
+      "started_at_utc": "2026-11-24T21:15:39.338724+00:00",
+      "finished_at_utc": "2026-11-24T21:16:21.462760+00:00",
       "skip": "Teste do simulador de roadmap requer GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING com um snapshot local de projeto.",
-      "started_at_utc": "2026-11-24T14:54:42Z",
-      "finished_at_utc": "2026-11-24T14:55:24Z"
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "UV_NO_SYNC": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
     },
     {
-      "command": ".venv/bin/python -m pytest -q -s -m ai_conformance contexts/ai/tests",
+      "command": "uv run python -m pytest -m ai_conformance",
       "executed": true,
       "exit_code": 0,
       "status": "PASS",
-      "summary": "108 passed in 0.61s",
-      "started_at_utc": "2026-11-24T14:53:14Z",
-      "finished_at_utc": "2026-11-24T14:53:15Z"
+      "summary": "165 passed, 855 deselected, 1 warning in 2.09s; 0 skipped.",
+      "started_at_utc": "2026-11-24T21:15:39.336226+00:00",
+      "finished_at_utc": "2026-11-24T21:15:42.010715+00:00",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "UV_NO_SYNC": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": "grep -rn 'torch' contexts/ai/application/geo_1007_model_manager.py contexts/ai/tests/conformance/test_geo_1007_model_manager.py",
+      "executed": true,
+      "exit_code": 1,
+      "status": "PASS",
+      "summary": "Saída vazia nos dois arquivos da GEO-1007. Exit 1 indica ausência de ocorrências.",
+      "started_at_utc": "2026-11-24T21:15:39.338591+00:00",
+      "finished_at_utc": "2026-11-24T21:15:39.339461+00:00"
     },
     {
       "command": "make audit-sync",
-      "environment_overrides": {
-        "UV_NO_CACHE": "1",
-        "PYTHONDONTWRITEBYTECODE": "1"
-      },
       "executed": true,
       "exit_code": 0,
       "status": "PASS",
-      "summary": "Sete registros derivados atualizados. A primeira tentativa (exit 2) encontrou cache uv somente leitura. A execução registrada usou UV_NO_CACHE=1."
+      "summary": "Sincronização idempotente após a regeneração inicial. A execução registrada retornou changed: [].",
+      "started_at_utc": "2026-11-24T21:15:24.127914+00:00",
+      "finished_at_utc": "2026-11-24T21:15:24.504840+00:00",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "UV_NO_SYNC": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
     },
     {
       "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
@@ -153,11 +173,26 @@
       "summary": "158 projeções sincronizadas, sem diff de contrato."
     },
     {
-      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "command": "python 10-audit/validate_final_readiness.py --update",
       "executed": true,
       "exit_code": 0,
       "status": "PASS",
-      "summary": "Atestado documental atualizado sem erros. 2.576 linhas de file plan e 68 colisões registradas."
+      "summary": "Atestado documental atualizado com 2.577 linhas de file plan, 68 colisões registradas e zero erros.",
+      "started_at_utc": "2026-11-24T21:15:24.504976+00:00",
+      "finished_at_utc": "2026-11-24T21:15:24.880730+00:00",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1",
+        "UV_NO_SYNC": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      }
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "make test-pytest completo: PENDING_CI_RUN. No sandbox trava em test_geo_0201::test_healthcheck_returns_ok_json por PermissionError EPERM em socketpair; o mesmo teste passou no CI do PR #373. O CI do PR desta issue é a evidência.",
+      "prior_ci": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430"
     }
   ],
   "criteria": [
@@ -259,11 +294,11 @@
     "audit_counts": {
       "file_plan_rows": [
         2568,
-        2576
+        2577
       ],
       "phase_f_admin_rows": [
         1204,
-        1212
+        1213
       ],
       "delivery_items": [
         1081,
@@ -292,7 +327,10 @@
     },
     "findings": [
       "Make doctor não executado localmente. Limitação de cache do pnpm informada pelo Owner.",
-      "O diagnóstico local mede visibilidade das ferramentas, sem comprovar compatibilidade ou execução do modelo."
+      "O diagnóstico local mede visibilidade das ferramentas, sem comprovar compatibilidade ou execução do modelo.",
+      "Após make audit-sync e validate_final_readiness.py —update, as constantes de contagem esperada em 10-audit/occurrence_dependencies.py foram ajustadas manualmente para 2577 (total) e 1213 (PHASE_F_ADMIN), conforme a decisão permanente 2, em consequência da linha /Makefile registrada no file plan.",
+      "A reconciliação manual partiu dos valores da parte 1 e reproduziu os mesmos bytes que make audit-sync já havia gerado.",
+      "A execução de pytest -m ai_conformance terminou com 165 passed e 0 skipped neste ambiente, que não tem GPU nem PyTorch instalados. O grep por 'torch' cobre apenas os dois arquivos da GEO-1007."
     ],
     "pending": [
       "Vmpipe e CI do PR para GATE-02/GATE-04",
