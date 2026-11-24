@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0002",
+  "github_issue": 132,
+  "occurrence": "GEO-0002@0.3",
+  "task": "f5eb29379f27",
+  "lineage": "vmpipe:f5eb29379f27",
+  "baseline_sha": "51ecd69",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "gate": "PASS",
+  "surface": "API/Banco/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0002.md",
+    "08-delivery/issues/GEO-0002.md",
+    "08-delivery/test-plans/GEO-0002.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0002/0.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "docs/architecture/context-map.md",
+    "docs/architecture/ddd.md"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed; eslint OK"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy strict: no issues found; tsc OK"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "82/82 checks passed"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest (architecture, roadmap_cutover, security, contracts-kernel, 10-audit, tests/bootstrap) OK; validate_architecture_docs.py --check PASS"
+    },
+    {
+      "command": "python 10-audit/validate_architecture_docs.py --sync",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "changed: [] (registros derivados consistentes)"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0002-FR-01",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-FR-02",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-FR-03",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-FR-04",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-GATE-01",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-GATE-02",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-GATE-03",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-GATE-04",
+      "result": "PASS",
+      "evidence": [
+        "docs/architecture/ddd.md; docs/architecture/context-map.md; commands[] deste review.json"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0002-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": [
+        "ADR-084; rollback: git revert do commit dedicado"
+      ]
+    }
+  ]
+}
