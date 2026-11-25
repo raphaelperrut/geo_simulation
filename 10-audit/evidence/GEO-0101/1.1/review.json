@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0101",
+  "github_issue": 134,
+  "occurrence": "GEO-0101@1.1",
+  "task": "6aae3e562217",
+  "lineage": "vmpipe:6aae3e562217",
+  "baseline_sha": "9bd9b3e",
+  "writer": "Claude/vmpipe",
+  "owner": "Projects",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": true,
+  "gate": "BLOCKED",
+  "surface": "Geo=CONTRACT; API/Banco/Frontend/IA=N/A",
+  "runtime_claim": true,
+  "scope_note": "Project, Scene e LayerReference em contexts/projects (write owner Projects); Raster/Storage apenas consumidores por ID opaco. Persistência = adapter em memória tenant-isolado; Banco = N/A.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0101.md",
+    "08-delivery/issues/GEO-0101.md",
+    "08-delivery/test-plans/GEO-0101.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0101/1.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/projects/adapters/geo_0101_modelar_project_scene_e_layer.py",
+    "contexts/projects/application/geo_0101_modelar_project_scene_e_layer.py",
+    "contexts/projects/domain/geo_0101_modelar_project_scene_e_layer.py",
+    "contexts/projects/tests/test_geo_0101_modelar_project_scene_e_layer.py",
+    "platform/geo-primitives/contracts/geo_0101_modelar_project_scene_e_layer.json"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc OK; mypy strict: no issues found in 4 source files (alvos do Makefile); mypy --strict nos 5 arquivos de contexts/projects: Success"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox; o CI do PR é a evidência)"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites + validate_architecture_docs.py --check: PASS (após make audit-sync, sync_contract_registry.py e validate_final_readiness.py --update)"
+    },
+    {
+      "command": "pytest -q -m geo contexts/projects/tests/test_geo_0101_modelar_project_scene_e_layer.py -rs",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "36 passed, sem skip (inclui testes negativos cross-tenant e GEO_NUMERIC_FIXTURE test_geo_numeric_fixture_contract_matches_domain)"
+    },
+    {
+      "command": "python tools/architecture/check_dependencies.py --root .",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "violations=0"
+    },
+    {
+      "command": "pytest completo (suíte inteira)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox)"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0101-FR-01",
+      "status": "PASS",
+      "note": "entidades criadas; base separada de overlay (overlay não muta a base; base íntegra sem overlay; overlay órfão rejeitado); invariantes com casos-limite; cross-tenant negativo"
+    },
+    {
+      "criterion_id": "AC-GEO-0101-GATE-01",
+      "status": "PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0101-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "lint, typecheck, make test e testes da issue exit 0; doctor e suíte completa pendentes do CI"
+    },
+    {
+      "criterion_id": "AC-GEO-0101-GATE-03",
+      "status": "PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0101-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "PASS somente com todos os comandos exit 0; make doctor e suíte completa pendentes do CI"
+    },
+    {
+      "criterion_id": "AC-GEO-0101-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "commit próprio e rollback (git revert do commit/PR) a cargo do vmpipe; commit_hash=PENDING_PUBLICATION"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "contract_id": "geo-0101-project-scene-layer",
+  "version": "1.0.0",
+  "issue": "GEO-0101",
+  "occurrence": "GEO-0101@1.1",
+  "owner_context": "Projects",
+  "write_owner": "Projects",
+  "consumers": ["Raster", "Storage"],
+  "integration": "local_port_published_contract_versioned_event_outbox",
+  "id_semantics": "opaque_non_empty_string_without_surrounding_whitespace",
+  "entities": {
+    "Project": {
+      "aggregate_root": true,
+      "fields": {
+        "tenant_id": {"type": "string", "required": true},
+        "organization_id": {"type": "string", "required": true},
+        "project_id": {"type": "string", "required": true},
+        "name": {"type": "string", "required": true},
+        "scenes": {"type": "array", "items": "Scene", "unique_by": "scene_id"}
+      }
+    },
+    "Scene": {
+      "fields": {
+        "tenant_id": {"type": "string", "required": true},
+        "organization_id": {"type": "string", "required": true},
+        "project_id": {"type": "string", "required": true},
+        "scene_id": {"type": "string", "required": true},
+        "name": {"type": "string", "required": true},
+        "base": {"type": "LayerReference", "kind": "BASE", "required": false},
+        "overlays": {"type": "array", "items": "LayerReference", "kind": "OVERLAY"}
+      }
+    },
+    "LayerReference": {
+      "fields": {
+        "tenant_id": {"type": "string", "required": true},
+        "organization_id": {"type": "string", "required": true},
+        "project_id": {"type": "string", "required": true},
+        "layer_id": {"type": "string", "required": true},
+        "kind": {"type": "string", "enum": ["BASE", "OVERLAY"], "required": true},
+        "asset_id": {"type": "string", "required": true, "note": "opaque id owned by Raster/Storage"},
+        "z_index": {"type": "integer", "base_value": 0, "overlay_minimum": 1},
+        "opacity": {"type": "number", "minimum": 0.0, "maximum": 1.0}
+      }
+    }
+  },
+  "layer_separation": {
+    "base_immutable_by_overlay_operations": true,
+    "overlay_mutates_base": false,
+    "base_requires_overlay": false,
+    "overlay_requires_base": true,
+    "base_removal_requires_no_overlays": true,
+    "base_constraints": {"z_index": 0, "opacity": 1.0}
+  },
+  "invariants": [
+    "tenant_id, organization_id and project_id are required and non-empty on every entity",
+    "a scene and its layers share the same tenant/organization/project scope",
+    "layer_id is unique within a scene; scene_id is unique within a project",
+    "a scene without layers is valid; an overlay without a base layer is rejected",
+    "opacity is finite within [0, 1]; z_index is an integer and not a boolean"
+  ],
+  "tenant_isolation": {
+    "cross_tenant_read": "CrossTenantAccessError",
+    "cross_tenant_write": "CrossTenantAccessError"
+  },
+  "surfaces": {"api": "N/A", "database": "N/A", "frontend": "N/A", "geo": "CONTRACT", "ai": "N/A"},
+  "implementation": {
+    "domain": "contexts/projects/domain/geo_0101_modelar_project_scene_e_layer.py",
+    "application": "contexts/projects/application/geo_0101_modelar_project_scene_e_layer.py",
+    "adapters": "contexts/projects/adapters/geo_0101_modelar_project_scene_e_layer.py",
+    "tests": "contexts/projects/tests/test_geo_0101_modelar_project_scene_e_layer.py"
+  }
+}
