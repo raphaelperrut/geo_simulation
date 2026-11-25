@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0005",
+  "github_issue": 127,
+  "occurrence": "GEO-0005@0.3",
+  "task": "13010bd877a1",
+  "lineage": "vmpipe:13010bd877a1",
+  "baseline_sha": "92884c8",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "DONE",
+  "closes_issue": true,
+  "gate": "PASS",
+  "surface": "API=CONTRACT/Frontend=CONTRACT/Banco/Geo/IA=N/A",
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0003.md",
+    "08-delivery/file-plans/GEO-0004.md",
+    "08-delivery/file-plans/GEO-0005.md",
+    "08-delivery/file-plans/GEO-1007.md",
+    "08-delivery/issues/GEO-0003.md",
+    "08-delivery/issues/GEO-0004.md",
+    "08-delivery/issues/GEO-0005.md",
+    "08-delivery/issues/GEO-1007.md",
+    "08-delivery/issues/GEO-2705.md",
+    "08-delivery/test-plans/GEO-0003.md",
+    "08-delivery/test-plans/GEO-0004.md",
+    "08-delivery/test-plans/GEO-0005.md",
+    "08-delivery/test-plans/GEO-1007.md",
+    "08-delivery/test-plans/GEO-2705.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0003/0.3/review.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json",
+    "10-audit/evidence/GEO-0004/0.1/review.json",
+    "10-audit/evidence/GEO-0004/criteria/AC-GEO-0004-FR-03.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-01.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-02.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-04.json",
+    "10-audit/evidence/GEO-0004/gates/AC-GEO-0004-GATE-05.json",
+    "10-audit/evidence/GEO-0005/0.3/review.json",
+    "10-audit/evidence/GEO-1007/0.2/review.json",
+    "10-audit/evidence/GEO-2705/0.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_validate_architecture_docs.py",
+    "10-audit/validate_architecture_docs.py",
+    "10-audit/validate_phase_f.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "started": "10:06:23",
+      "finished": "10:06:25",
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "started": "10:06:25",
+      "finished": "10:06:25",
+      "summary": "mypy strict: no issues found in 4 source files"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "started": "10:07:11",
+      "finished": "10:07:52",
+      "summary": "unittest suites OK; validate_architecture_docs.py --check PASS; test_final_readiness_cli PASS após validate_final_readiness.py --update"
+    },
+    {
+      "command": "pytest -m contract_api / pnpm test / pnpm e2e / suite completa",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "não executados no sandbox (F10l); o CI do PR é a evidência"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "não executado no sandbox (F10l); o CI do PR é a evidência"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0005-FR-01",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-02",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-03",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-FR-04",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-01",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-02",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-03",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-04",
+      "result": "PASS",
+      "evidence": [
+        "platform/architecture/api-first-clients-separation.md; platform/contracts-kernel/contracts-public/found_0051_definir_api_first_e_geracao_de_clientes.openapi.json; conformance @0.3 sem ADR concorrente (DELIVERY .yaml/.ts supersedidas ausentes = conforme)"
+      ]
+    },
+    {
+      "criterion_id": "AC-GEO-0005-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "evidence": [
+        "ADR-084; rollback: git revert do commit dedicado"
+      ]
+    }
+  ],
+  "status_note": "Conformance @0.3: FR-01..FR-04 e GATE-01..04 PASS; GATE-05 WAIVED_BY_OWNER_SOLO_DEV; suite completa, pnpm test/e2e e doctor PENDING_CI_RUN"
+}

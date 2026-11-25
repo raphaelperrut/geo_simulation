@@ -1255,7 +1255,8 @@ def is_applied_shared_modifier(
     return (
         row.get('existence_state') == 'EXISTS'
         and row.get('operation') == 'MODIFY_EXISTING'
-        and occurrence_statuses.get(row.get('occurrence_id', '')) == 'IMPLEMENTED_PENDING_CI'
+        and occurrence_statuses.get(row.get('occurrence_id', ''))
+        in {'IMPLEMENTED_PENDING_CI', 'DONE'}
     )
 
 
@@ -1479,7 +1480,7 @@ def validate_repository(root: Path) -> dict[str, object]:
         for surface_name in ('api', 'database', 'frontend', 'geo', 'ai'):
             if row[f'{surface_name}_mode'] not in allowed_modes:
                 fail(f"{row['occurrence_id']} invalid {surface_name} mode")
-        if row['implementation_status'] not in {'NOT_STARTED', 'IMPLEMENTED_PENDING_CI'}:
+        if row['implementation_status'] not in {'NOT_STARTED', 'IMPLEMENTED_PENDING_CI', 'DONE'}:
             fail(f"{row['occurrence_id']} runtime status not preserved")
 
     if {

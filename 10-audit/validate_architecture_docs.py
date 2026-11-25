@@ -165,7 +165,7 @@ def parse_issue(issue_id: str, text: str, plan_text: str, test_text: str) -> dic
         if len(cells) >= 5 and "@" in cells[0]:
             occurrences.append({"occurrence_id": cells[0], "role": cells[1], "scope": cells[2],
                                 "closure": cells[3], "sprint": cells[0].split("@", 1)[1],
-                                "status": cells[4]})
+                                "status": cells[4], "evidence": cells[5] if len(cells) > 5 else ""})
     surfaces = {}
     for line in section(review, "API, Banco, Frontend, Geo e IA").splitlines():
         cells = table_cells(line)
@@ -416,17 +416,23 @@ def ensure_issue_rows(repo: Repo, rows: dict[str, Rows], issue_id: str, info: di
 
 
 def sync_status(repo: Repo, rows: dict[str, Rows]) -> None:
-    """Keep published issue status and the active CI occurrence aligned."""
+    """Sync explicit occurrence evidence and statuses managed by the CI transition."""
     pending = "IMPLEMENTED_PENDING_CI"
     occurrence_rows = {r["occurrence_id"]: r for r in rows[OCCURRENCE_REVIEW]}
     for row in rows[ISSUE_REVIEW]:
         issue_id = row["issue_id"]
         text = repo.issues.get(issue_id)
         status = issue_status(text) if text else None
-        if text and (status == pending or row["implementation_status"] == pending):
+        if text:
             info = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])
             for occurrence in info["occurrences"]:
-                occurrence_rows[occurrence["occurrence_id"]]["implementation_status"] = occurrence["status"]
+                occurrence_row = occurrence_rows[occurrence["occurrence_id"]]
+                if (
+                    pending in (status, row["implementation_status"], occurrence_row["implementation_status"])
+                    or occurrence_row["implementation_status"] == "DONE"
+                    or occurrence["evidence"]
+                ):
+                    occurrence_row["implementation_status"] = occurrence["status"]
         if status:
             row["implementation_status"] = status
 

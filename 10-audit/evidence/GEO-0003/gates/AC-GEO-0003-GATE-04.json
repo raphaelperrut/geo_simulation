@@ -4,7 +4,9 @@
   "occurrence": "GEO-0003@0.3",
   "lineage": "vmpipe:cd263271bc0f",
   "criterion_id": "AC-GEO-0003-GATE-04",
-  "status": "PENDING_CI_RUN",
-  "summary": "A evidência local registra caminhos, hashes, baseline, lineage e comandos. A evidência de CI do PR está pendente.",
-  "review": "10-audit/evidence/GEO-0003/0.3/review.json"
+  "status": "PASS",
+  "summary": "A evidência local registra caminhos, hashes, baseline, lineage e comandos. CI aprovado no PR #377: https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
+  "review": "10-audit/evidence/GEO-0003/0.3/review.json",
+  "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+  "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120"
 }

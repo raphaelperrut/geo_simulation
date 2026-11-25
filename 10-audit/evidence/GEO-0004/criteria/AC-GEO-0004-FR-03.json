@@ -4,8 +4,8 @@
   "occurrence": "GEO-0004@0.1",
   "lineage": "vmpipe:7ab979ba6566",
   "criterion_id": "AC-GEO-0004-FR-03",
-  "status": "PENDING_CI_RUN",
-  "summary": "Suíte unittest passou localmente. A coleção completa e a execução com PostGIS aguardam o PR.",
+  "status": "PASS",
+  "summary": "CI aprovado no PR #373: https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430",
   "commands": [
     "make test",
     ".venv/bin/python -m pytest -q -m \"unit or contract_api\"",
@@ -13,9 +13,10 @@
     "make test-pytest"
   ],
   "postgis_tests": {
-    "GEO-0202": "PENDING_CI_RUN",
-    "Identity": "PENDING_CI_RUN"
+    "GEO-0202": "PASS",
+    "Identity": "PASS"
   },
-  "ci_run_url": null,
-  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+  "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685",
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json",
+  "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/373"
 }
