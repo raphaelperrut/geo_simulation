@@ -9,6 +9,6 @@
   "commands": [],
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
-  "commit_and_pr": "PENDING_PUBLICATION",
+  "commit_and_pr": "PR #373 (mergeado, CI verde)",
   "review": "10-audit/evidence/GEO-0004/0.1/review.json"
 }

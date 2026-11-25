@@ -9,8 +9,8 @@
   "baseline_sha": "ee1328f99ee679e758f506c105e78021d8a9f47d",
   "writer": "Codex/vmpipe",
   "owner": "PLATFORM/architecture",
-  "implementation_status": "IMPLEMENTED_PENDING_CI",
-  "gate": "PENDING_CI_RUN",
+  "implementation_status": "DONE",
+  "gate": "PASS",
   "surface": "API/Banco/Frontend/Geo/IA=N/A",
   "runtime_claim": false,
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
@@ -169,9 +169,28 @@
       "finished_at_utc": "2026-11-24T23:28:42Z",
       "exit_code": 0,
       "summary": "PASS. Validou a Fase G e confirmou os resultados das fases A a F."
+    },
+    {
+      "command": "make doctor",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "summary": "CI aprovado no PR #377: https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120"
+    },
+    {
+      "command": "make test-pytest",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "summary": "CI aprovado no PR #377: https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120"
     }
   ],
-  "limitations": "Suíte pytest completa e make doctor: PENDING_CI_RUN. No sandbox travam por limitação de ambiente (EPERM em socketpair; cache do pnpm somente leitura), comprovado no CI dos PRs #373 e #374. O CI do PR desta issue é a evidência.",
   "criteria": [
     {
       "criterion_id": "AC-GEO-0003-FR-01",
@@ -251,13 +270,15 @@
     },
     {
       "criterion_id": "AC-GEO-0003-GATE-02",
-      "result": "PENDING_CI_RUN",
-      "summary": "A validação normativa inclui make doctor e a suíte pytest completa no CI.",
+      "result": "PASS",
+      "summary": "CI aprovado no PR #377: https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
       "evidence": [
         "commands[]",
-        "CI do PR desta issue"
+        "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237"
       ],
-      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json"
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120"
     },
     {
       "criterion_id": "AC-GEO-0003-GATE-03",
@@ -277,15 +298,17 @@
     },
     {
       "criterion_id": "AC-GEO-0003-GATE-04",
-      "result": "PENDING_CI_RUN",
-      "summary": "A evidência local registra caminhos, hashes, baseline, lineage e comandos. A evidência de CI do PR está pendente.",
+      "result": "PASS",
+      "summary": "A evidência local registra caminhos, hashes, baseline, lineage e comandos. CI aprovado no PR #377: https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
       "evidence": [
         "changed_files",
         "sha256",
         "commands[]",
-        "CI do PR desta issue"
+        "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237"
       ],
-      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json"
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120"
     },
     {
       "criterion_id": "AC-GEO-0003-GATE-05",
@@ -313,5 +336,12 @@
     "next_owner": "vmpipe para commit, publicação e CI. Owner para revisão do resultado.",
     "rollback": "Antes da integração, o vmpipe pode descartar isoladamente o patch da tarefa. Depois da integração, usar branch dedicada e git revert do commit integrado, com revisão e validação dos registros derivados. N/A para dados e migrations.",
     "audit_counts": "O plano passou de 2592 a 2611 linhas e PHASE_F_ADMIN de 1228 a 1247. As 19 adições cobrem oito registros derivados e onze resultados individuais. make audit-sync recalculou os dois valores esperados de occurrence_dependencies.py. As 1081 linhas DELIVERY, 283 linhas EVIDENCE e 68 colisões foram preservadas."
+  },
+  "ci": {
+    "status": "PASS",
+    "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/377",
+    "run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120",
+    "job_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453120/job/138877016237",
+    "governance_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45516453130"
   }
 }

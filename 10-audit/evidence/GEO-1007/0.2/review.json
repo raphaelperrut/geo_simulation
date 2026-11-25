@@ -12,8 +12,8 @@
   "baseline_sha": "18ed7592b8efad81a572d461871a62e1335ba582",
   "branch": "vmpipe/5a5e6fe6d6a0",
   "lineage": "vmpipe:5a5e6fe6d6a0:GEO-1007@0.2",
-  "implementation_status": "IMPLEMENTED_PENDING_CI",
-  "gate": "PENDING_CI_RUN",
+  "implementation_status": "DONE",
+  "gate": "PASS",
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
   "independent_review_pass": false,
@@ -188,11 +188,24 @@
     },
     {
       "command": "make test-pytest",
-      "executed": false,
-      "exit_code": null,
-      "status": "PENDING_CI_RUN",
-      "summary": "make test-pytest completo: PENDING_CI_RUN. No sandbox trava em test_geo_0201::test_healthcheck_returns_ok_json por PermissionError EPERM em socketpair; o mesmo teste passou no CI do PR #373. O CI do PR desta issue é a evidência.",
-      "prior_ci": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430"
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "CI aprovado no PR #374: https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686/job/138791116019",
+      "prior_ci": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430",
+      "environment": "GitHub Actions",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/374",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686"
+    },
+    {
+      "command": "make doctor",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "environment": "GitHub Actions",
+      "summary": "CI aprovado no PR #374: https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686/job/138791116019",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/374",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686"
     }
   ],
   "criteria": [
@@ -208,8 +221,10 @@
     },
     {
       "criterion_id": "AC-GEO-1007-GATE-02",
-      "status": "PENDING_CI_RUN",
-      "note": "Vmpipe e CI do PR executarão os checks normativos."
+      "status": "PASS",
+      "note": "CI aprovado no PR #374: https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686/job/138791116019",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/374",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686"
     },
     {
       "criterion_id": "AC-GEO-1007-GATE-03",
@@ -218,8 +233,10 @@
     },
     {
       "criterion_id": "AC-GEO-1007-GATE-04",
-      "status": "PENDING_CI_RUN",
-      "note": "Hashes e linhagem locais registrados. Validação dos checks e evidências do PR pendente."
+      "status": "PASS",
+      "note": "Hashes e linhagem locais registrados. CI aprovado no PR #374: https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686/job/138791116019",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/374",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686"
     },
     {
       "criterion_id": "AC-GEO-1007-GATE-05",
@@ -339,5 +356,12 @@
     ],
     "next_owner": "Vmpipe para publicação e CI, Owner para aprovação e AI para composição @1.1.",
     "rollback": "Antes da integração, reverta somente o diff isolado da ocorrência. Após integração, use git revert revisado do commit isolado em branch dedicada, com preservação externa do lineage e do pacote de evidência. A aplicação abre os artefatos em leitura e o rollback não requer migração ou remoção de checkpoints."
+  },
+  "ci": {
+    "status": "PASS",
+    "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/374",
+    "run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686",
+    "job_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603686/job/138791116019",
+    "governance_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45491603534"
   }
 }

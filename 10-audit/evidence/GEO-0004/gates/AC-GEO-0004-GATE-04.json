@@ -4,8 +4,8 @@
   "occurrence": "GEO-0004@0.1",
   "lineage": "vmpipe:7ab979ba6566",
   "criterion_id": "AC-GEO-0004-GATE-04",
-  "status": "PENDING_CI_RUN",
-  "summary": "Logs locais, hashes e resultados por critério foram registrados. O pytest local foi interrompido pela limitação do sandbox. Faltam o resultado e o link do CI.",
+  "status": "PASS",
+  "summary": "Logs locais, hashes e resultados por critério foram registrados. CI aprovado no PR #373: https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430",
   "commands": [
     "make lint",
     "make typecheck",
@@ -17,6 +17,7 @@
     "make test-pytest PYTEST_ARGS=--collect-only",
     "make test-pytest"
   ],
-  "ci_run_url": null,
-  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+  "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685",
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json",
+  "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/373"
 }

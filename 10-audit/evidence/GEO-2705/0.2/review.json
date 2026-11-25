@@ -14,7 +14,7 @@
   "issue_state_observed": "OPEN",
   "closure_occurrence": "GEO-2705@1.11",
   "implementation_status": "DONE",
-  "gate": "PENDING_CI_RUN",
+  "gate": "PASS",
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
   "independent_review_pass": false,
@@ -865,8 +865,10 @@
     },
     {
       "criterion_id": "AC-GEO-2705-GATE-02",
-      "status": "PENDING_CI_RUN",
-      "evidence": "Todos os comandos normativos e seletores geo retornaram 0. O perfil geo registrou uma dispensa preexistente por falta de PostGIS. O pytest amplo foi interrompido sem resumo final. CI publicado pendente."
+      "status": "PASS",
+      "evidence": "Seletores geo aprovados localmente. CI aprovado no PR #375: https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864539/job/138809545278",
+      "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/375",
+      "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864539"
     },
     {
       "criterion_id": "AC-GEO-2705-GATE-03",
@@ -881,7 +883,7 @@
     {
       "criterion_id": "AC-GEO-2705-GATE-05",
       "status": "WAIVED_BY_OWNER_SOLO_DEV",
-      "commit": "PENDING_VMPIPE_PUBLICATION",
+      "commit": "PR #375 (mergeado, CI verde)",
       "evidence": "Rollback do artefato executado em test_fallback. Escopo do diff conferido."
     }
   ],
@@ -898,13 +900,13 @@
   "handoff": {
     "next_owner": "vmpipe para commit e CI, Owner para revisão autorizada antes de integração",
     "pending": [
-      "Commit, PR, CI publicado e controles compensatórios externos do ADR-084.",
+      "Controles compensatórios externos do ADR-084.",
       "Matriz funcional completa e release gate na ocorrência GEO-2705@1.11."
     ],
     "limitations": [
       "A seleção explícita exige GDAL e PROJ. A coleta geral sem GDAL dispensa os oito testes com motivo; essa execução não valida o smoke.",
       "A validação usa arquivos sintéticos temporários e o fallback local do harness.",
-      "O pytest amplo foi executado uma vez e interrompido sem resumo final após parar de progredir. Resultado amplo fica pendente no vmpipe."
+      "Execução ampla local interrompida antes do resumo. CI aprovado no PR #375: https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864539/job/138809545278"
     ],
     "rollback": {
       "observed": "Overlay VRT removido, fallback GeoTIFF descartado, hashes da base preservados.",
@@ -1132,5 +1134,12 @@
         "SBOM: 140 components, sha256 bba3022277e942414b1649a1119b392874fc7cb5141f3ff50ef6805700fd1fed"
       ]
     }
-  ]
+  ],
+  "ci": {
+    "status": "PASS",
+    "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/375",
+    "run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864539",
+    "job_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864539/job/138809545278",
+    "governance_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45496864683"
+  }
 }

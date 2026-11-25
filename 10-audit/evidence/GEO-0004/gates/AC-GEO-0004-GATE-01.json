@@ -4,8 +4,10 @@
   "occurrence": "GEO-0004@0.1",
   "lineage": "vmpipe:7ab979ba6566",
   "criterion_id": "AC-GEO-0004-GATE-01",
-  "status": "PENDING_CI_RUN",
-  "summary": "A comprovação funcional desta ocorrência depende de FR-03. A autoridade de encerramento permanece com GEO-0004@0.2.",
+  "status": "PASS",
+  "summary": "CI aprovado no PR #373: https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685/job/138429421430",
   "commands": [],
-  "review": "10-audit/evidence/GEO-0004/0.1/review.json"
+  "review": "10-audit/evidence/GEO-0004/0.1/review.json",
+  "pr_url": "https://github.com/raphaelperrut/geo_simulation/pull/373",
+  "ci_run_url": "https://github.com/raphaelperrut/geo_simulation/actions/runs/45389584685"
 }

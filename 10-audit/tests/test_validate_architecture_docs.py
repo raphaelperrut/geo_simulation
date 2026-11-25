@@ -97,6 +97,23 @@ class ArchitectureDoctorTest(unittest.TestCase):
         self.assertEqual(row["owner"], "PLATFORM")
         self.assertEqual(vad.sync(root), [])
 
+    def test_occurrence_status_follows_issue_not_started_to_done(self) -> None:
+        root = self.make_root()
+        vad.sync(root)
+        name = vad.OCCURRENCE_REVIEW
+        rows = rows_of(root, name)
+        target = next(r for r in rows if r["occurrence_id"] == "GEO-0005@0.3")
+        self.assertEqual(target["implementation_status"], "DONE")
+        target["implementation_status"] = "NOT_STARTED"
+        headers = list(rows[0])
+        (root / "10-audit" / name).write_bytes(vad.render_csv(headers, rows))
+        errors = local_errors(root)
+        self.assertTrue(any(name in e for e in errors), errors)
+        vad.sync(root)
+        synced = next(r for r in rows_of(root, name) if r["occurrence_id"] == "GEO-0005@0.3")
+        self.assertEqual(synced["implementation_status"], "DONE")
+        self.assertEqual(local_errors(root), [])
+
     def test_hand_edited_derived_record_is_reported(self) -> None:
         root = self.make_root()
         vad.sync(root)
