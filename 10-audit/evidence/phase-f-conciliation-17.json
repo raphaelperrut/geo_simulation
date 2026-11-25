@@ -1,0 +1,116 @@
+{
+  "issue": "FOUND-0057",
+  "github_issue": 312,
+  "status": "IMPLEMENTED_PENDING_CI",
+  "scope": "PLATFORM",
+  "task_ref": "tarefa vmpipe 2f04842c44c7",
+  "planning_baseline": "42ecfe91c9161870fc49b51622f8a176b8e1a89a",
+  "base_head": "93843bfa0b11219687bcc028e9775f1d52d77acd",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "counts": {
+    "pairs": 17,
+    "bindings": 18,
+    "CONTRACT_GATE_NO_FULL_CLOSURE": 6,
+    "CONTRACT_AND_EVIDENCE_GATE": 2,
+    "CONTRACT_AND_INTEGRATION_GATE": 10,
+    "issue_closure_bindings": {
+      "before": 403,
+      "after": 385
+    },
+    "native_projectable_derived": {
+      "before": 294,
+      "after": 277
+    },
+    "unchanged": {
+      "normative_B_relations": 81,
+      "total_pairs": 385,
+      "total_bindings": 409,
+      "other_pairs": 368,
+      "other_bindings": 391
+    }
+  },
+  "changed_files": [
+    "03-architecture/REQUIREMENT_DEPENDENCY_DAG.md",
+    "04-engineering/GITHUB_REPOSITORY_OPERATING_MODEL.md",
+    "10-audit/PHASE_F_CONCILIATION_17_PLAN.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_SPRINT_BY_SPRINT_REPORT.md",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/phase-f-conciliation-17.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-b-validation.json",
+    "10-audit/phase-f-reviews/sprint-1-11-exportacao-basica-observabilidade-e-harness-minimo.md",
+    "10-audit/phase-f-reviews/sprint-1-9-qwen-image-edit-e-ai-router-mvp.md",
+    "10-audit/phase-f-reviews/sprint-2-2-edit-case-registry-e-template-compiler.md",
+    "10-audit/phase-f-reviews/sprint-2-6-powerpaint-para-insercao-substituicao-mascarada-e-benchmark.md",
+    "10-audit/phase-f-reviews/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md",
+    "10-audit/phase-f-reviews/sprint-3-2-indices-espectrais-e-estatisticas-zonais.md",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_occurrence_dependencies.py"
+  ],
+  "commands": [
+    {
+      "cmd": "make lint",
+      "exit_code": 0,
+      "summary": "PASS"
+    },
+    {
+      "cmd": "make typecheck",
+      "exit_code": 0,
+      "summary": "mypy strict: no issues in 4 source files"
+    },
+    {
+      "cmd": "make audit-sync",
+      "exit_code": 0,
+      "summary": "derived records regenerated"
+    },
+    {
+      "cmd": "validate_final_readiness.py --update",
+      "exit_code": 0,
+      "summary": "PASS"
+    },
+    {
+      "cmd": "make test",
+      "exit_code": 0,
+      "summary": "validate_architecture_docs --check PASS"
+    },
+    {
+      "cmd": "pytest 10-audit/tests/test_occurrence_dependencies.py 10-audit/tests/test_phase_f_shared_path_validation.py",
+      "exit_code": 0,
+      "summary": "84 passed, 185 subtests passed"
+    },
+    {
+      "cmd": "validate_phase_a..g.py",
+      "exit_code": 0,
+      "summary": "all PASS"
+    },
+    {
+      "cmd": "make doctor",
+      "exit_code": null,
+      "summary": "NOT_RUN (sandbox EPERM); PENDING_CI_RUN"
+    },
+    {
+      "cmd": "full pytest suite",
+      "exit_code": null,
+      "summary": "NOT_RUN (sandbox); PENDING_CI_RUN"
+    }
+  ],
+  "gates": {
+    "GATE-04": "PASS_FOR_EXECUTED_COMMANDS_FULL_SUITE_PENDING_CI_RUN",
+    "GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suite completa e make doctor pendentes de CI do PR",
+    "Sem mutação remota; 12 vínculos nativos não tocados",
+    "Contrato/schema/artefato planejado não é PASS funcional"
+  ],
+  "sha256": {
+    "10-audit/occurrence_dependencies.py": "665d9139e175cd9e4445b2b900069331f440fcd66ac9fad5f9e5812493791441",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "8064460d8961111f4ac63f828a4692084feff483d6849a99d0b377429ad2ea49"
+  }
+}

@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "10-audit"))
 from occurrence_dependencies import (
-    ISSUE_CLOSURE, OCCURRENCE_EVIDENCE, dependency_satisfied, native_projectable,
+    CONTRACT_AND_EVIDENCE_GATE, CONTRACT_AND_INTEGRATION_GATE, CONTRACT_GATE_NO_FULL_CLOSURE,
+    GATE_MODES, ISSUE_CLOSURE, OCCURRENCE_EVIDENCE, dependency_satisfied, native_projectable,
     plan_identity, ready, repository_model, validate_model, validate_beta_scope,
     BETA_ACCEPTANCE, BETA_ORACLES,
 )
@@ -228,12 +229,66 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
         expected = dict(normative_relations=81, issue_closure_relations=80,
                         occurrence_evidence_relations=1, native_projectable_normative=80,
                         derived_relations=304, total_pairs=385, total_bindings=409,
-                        issue_closure_bindings=403, occurrence_evidence_bindings=6)
+                        issue_closure_bindings=385, occurrence_evidence_bindings=6,
+                        contract_gate_no_full_closure_bindings=6,
+                        contract_and_evidence_gate_bindings=2,
+                        contract_and_integration_gate_bindings=10)
         for key, count in expected.items():
             self.assertEqual(result[key], count, key)
         for key in ("issue_cycles", "all_pair_cycles", "occurrence_cycles", "sprint_cycles",
                     "combined_cyclic_components", "producer_later_incompatible_bindings"):
             self.assertEqual(result[key], 0, key)
+
+    def test_foun_0057_exact_gate_inventory(self):
+        gates = {}
+        for r in self.relations:
+            for q in r["requirements"]:
+                if q["dependency_mode"] in GATE_MODES:
+                    self.assertEqual(r["dependency_type"], "PHASE_F_DERIVED_EXECUTION")
+                    self.assertEqual((r["native_projectable"], q["native_projectable"]), ("NO", "NO"))
+                    gates[(q["blocked_occurrence"], q["required_blocker_occurrence"])] = q["dependency_mode"]
+        self.assertEqual(len(gates), 18)
+        self.assertEqual(len({(r["issue_id"], r["depends_on"]) for r in self.relations
+                              for q in r["requirements"] if q["dependency_mode"] in GATE_MODES}), 17)
+        self.assertEqual({m: list(gates.values()).count(m) for m in GATE_MODES},
+                         {CONTRACT_GATE_NO_FULL_CLOSURE: 6, CONTRACT_AND_EVIDENCE_GATE: 2,
+                          CONTRACT_AND_INTEGRATION_GATE: 10})
+        self.assertEqual(gates[("GEO-0801@1.9", "GEO-0703@1.7")], CONTRACT_GATE_NO_FULL_CLOSURE)
+        self.assertEqual(gates[("GEO-0801@2.3", "GEO-0703@1.7")], CONTRACT_GATE_NO_FULL_CLOSURE)
+        self.assertEqual(gates[("GEO-1005@2.2", "GEO-1001@1.9")], CONTRACT_AND_EVIDENCE_GATE)
+        self.assertEqual(gates[("GEO-1502@3.1", "GEO-1001@1.9")], CONTRACT_AND_INTEGRATION_GATE)
+
+    def _gate_target(self, relations):
+        return next(r for r in relations if (r["issue_id"], r["depends_on"]) == ("GEO-1502", "GEO-1001"))
+
+    def test_foun_0057_false_native_projection_unknown_mode_and_missing_evidence(self):
+        for mutation in ("native", "unknown", "evidence"):
+            with self.subTest(mutation=mutation):
+                relations = copy.deepcopy(self.relations)
+                r = self._gate_target(relations)
+                q = r["requirements"][0]
+                if mutation == "native":
+                    r["native_projectable"] = q["native_projectable"] = "YES"
+                    expected = "native projection"
+                elif mutation == "unknown":
+                    q["dependency_mode"] = "CONTRACT_MAYBE_GATE"
+                    expected = "invalid dependency mode"
+                else:
+                    q["satisfaction_evidence"] = ["/10-audit/evidence/missing/review.json"]
+                    expected = "satisfaction_evidence"
+                errors = validate_model(self.occurrences, self.sprints, relations, self.files)["errors"]
+                self.assertIn(expected, "\n".join(errors))
+
+    def test_foun_0057_gates_need_verified_evidence_and_are_not_closure(self):
+        q = next(q for r in self.relations for q in r["requirements"]
+                 if q["dependency_mode"] == CONTRACT_AND_INTEGRATION_GATE)
+        self.assertFalse(native_projectable([q], [q["blocked_occurrence"]]))
+        evidence = {path: q["required_blocker_occurrence"] for path in q["satisfaction_evidence"]}
+        self.assertTrue(dependency_satisfied(q, evidence, set(), {}))
+        self.assertFalse(dependency_satisfied(q, {}, {q["depends_on"]},
+                                              {q["depends_on"]: q["required_blocker_occurrence"]}))
+        wrong = {path: "GEO-9999@9.9" for path in q["satisfaction_evidence"]}
+        self.assertFalse(dependency_satisfied(q, wrong, set(), {}))
 
     def test_exact_approved_evidence_bindings(self):
         actual = {(q["blocked_occurrence"], q["required_blocker_occurrence"])

@@ -17,10 +17,10 @@
       "script": "10-audit/validate_phase_b.py",
       "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "dfa42945f2f12125cc9db0973240780a37cf69e51c359480c40882f68995d424",
+      "result_sha256": "6abc44a8e608a9dbc9e1f3f9952d7827a4c1fda314485bdd370f0ed94122f04c",
       "verified_on": "2026-11-20",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "138c9f95c1b2897c9a8f21f2a2cdf231272b86305dc822b57aa87fcd7418d6f9"
+        "10-audit/occurrence_dependencies.py": "665d9139e175cd9e4445b2b900069331f440fcd66ac9fad5f9e5812493791441"
       }
     },
     "validate_phase_c.py": {

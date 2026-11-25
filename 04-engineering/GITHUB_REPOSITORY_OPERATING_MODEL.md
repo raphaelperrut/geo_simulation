@@ -284,6 +284,9 @@ native_projectable=YES para o par inteiro. OCCURRENCE_EVIDENCE não deve
 manter blocker nativo que aguarde o encerramento posterior do produtor.
 O mesmo vale para prerequisite de closure aplicável somente a ocorrência
 tardia do consumidor: ela não bloqueia seu trabalho inicial.
+Os modos derivados CONTRACT_GATE_NO_FULL_CLOSURE, CONTRACT_AND_EVIDENCE_GATE
+e CONTRACT_AND_INTEGRATION_GATE (FOUND-0057) são sempre native_projectable=NO
+e permanecem visíveis apenas pelo binding; não alteram vínculos nativos.
 
 Relações NO continuam visíveis pelo binding (IDs, occurrence, capability,
 artifact e evidence), usando Gate/Evidence status e referência à matriz,
