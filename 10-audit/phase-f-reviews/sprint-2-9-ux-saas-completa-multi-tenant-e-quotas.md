@@ -39,7 +39,7 @@
 | `GEO-2407@2.9` | [GEO-2407](../../08-delivery/issues/GEO-2407.md) — Painel de referências | `IMPLEMENTATION_OWNER` | GEO-0707@2.1 [ISSUE_CLOSURE];GEO-0903@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2407.md) | [plano](../../08-delivery/test-plans/GEO-2407.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
 | `GEO-2408@2.9` | [GEO-2408](../../08-delivery/issues/GEO-2408.md) — Microinterações de geração | `IMPLEMENTATION_OWNER` | GEO-0904@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2408.md) | [plano](../../08-delivery/test-plans/GEO-2408.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
 | `GEO-2502@2.9` | [GEO-2502](../../08-delivery/issues/GEO-2502.md) — Organizações e permissões | `IMPLEMENTATION_OWNER` | GEO-0202@1.2 [ISSUE_CLOSURE];FOUND-0015@A0.2 [ISSUE_CLOSURE];FOUND-0016@A0.2 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2502.md) | [plano](../../08-delivery/test-plans/GEO-2502.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
-| `GEO-2503@2.9` | [GEO-2503](../../08-delivery/issues/GEO-2503.md) — Quotas | `IMPLEMENTATION_OWNER` | GEO-2502@2.9 [ISSUE_CLOSURE];GEO-0902@1.8 [ISSUE_CLOSURE] | [plano](../../08-delivery/file-plans/GEO-2503.md) | [plano](../../08-delivery/test-plans/GEO-2503.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
+| `GEO-2503@2.9` | [GEO-2503](../../08-delivery/issues/GEO-2503.md) — Quotas | `IMPLEMENTATION_OWNER` | GEO-2502@2.9 [ISSUE_CLOSURE];GEO-0902@1.8 [CONTRACT_AND_INTEGRATION_GATE] | [plano](../../08-delivery/file-plans/GEO-2503.md) | [plano](../../08-delivery/test-plans/GEO-2503.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
 <!-- OCCURRENCE_DEPENDENCY_PROJECTION_END -->
 
 ## Critérios canônicos do sprint

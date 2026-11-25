@@ -40,7 +40,8 @@ A cadeia normativa agora é:
 | Normativas ISSUE_CLOSURE / OCCURRENCE_EVIDENCE | 80 / 1 |
 | Normativas native-projectable | 80 |
 | Pares B/F totais | 385 |
-| Bindings closure / occurrence-evidence | 403 / 6 |
+| Bindings closure / occurrence-evidence | 385 / 6 |
+| Bindings CONTRACT_GATE_NO_FULL_CLOSURE / CONTRACT_AND_EVIDENCE_GATE / CONTRACT_AND_INTEGRATION_GATE (FOUND-0057) | 6 / 2 / 10 |
 | Dependências de execução derivadas Fase F | 304 |
 | Issues com classificação binária amendada | 107 |
 | Células de superfície amendadas | 162 |

@@ -14,6 +14,13 @@ from pathlib import Path
 
 ISSUE_CLOSURE = "ISSUE_CLOSURE"
 OCCURRENCE_EVIDENCE = "OCCURRENCE_EVIDENCE"
+# Derived-only gates (never native projectable, never functional PASS by themselves).
+CONTRACT_GATE_NO_FULL_CLOSURE = "CONTRACT_GATE_NO_FULL_CLOSURE"
+CONTRACT_AND_EVIDENCE_GATE = "CONTRACT_AND_EVIDENCE_GATE"
+CONTRACT_AND_INTEGRATION_GATE = "CONTRACT_AND_INTEGRATION_GATE"
+GATE_MODES = {CONTRACT_GATE_NO_FULL_CLOSURE, CONTRACT_AND_EVIDENCE_GATE,
+              CONTRACT_AND_INTEGRATION_GATE}
+NON_NATIVE_MODES = {OCCURRENCE_EVIDENCE} | GATE_MODES
 FIELDS = {
     "depends_on", "blocked_occurrence", "required_blocker_occurrence",
     "dependency_mode", "required_capability", "required_artifact",
@@ -193,6 +200,10 @@ def dependency_satisfied(requirement, evidence, closed_issues, closure_authoriti
     mode = requirement["dependency_mode"]
     if mode == OCCURRENCE_EVIDENCE:
         return True  # Deliberately independent of canonical Issue OPEN/CLOSED.
+    if mode in GATE_MODES:
+        # Verified occurrence evidence only; a stable contract/schema never implies
+        # approved capability, and no mode here is a functional PASS.
+        return True
     return mode == ISSUE_CLOSURE and producer in closed_issues and (
         closure_authorities.get(producer) == occurrence
     )
@@ -325,13 +336,15 @@ def validate_model(occurrences, sprints, relations, file_rows):
             if index[b]["issue_id"] != consumer or index[p]["issue_id"] != producer or requirement["depends_on"] != producer:
                 errors.append(f"binding identity differs from relation: {pair}")
             mode = requirement["dependency_mode"]
-            if mode not in {ISSUE_CLOSURE, OCCURRENCE_EVIDENCE}:
+            if mode not in {ISSUE_CLOSURE} | NON_NATIVE_MODES:
                 errors.append(f"invalid dependency mode: {b}->{p}")
             if mode == ISSUE_CLOSURE and closure.get(producer) != p:
                 errors.append(f"closure authority differs from required occurrence: {b}->{p}")
             if requirement["native_projectable"] != relation["native_projectable"]:
                 errors.append(f"binding/native pair mismatch: {b}->{p}")
-            if mode == OCCURRENCE_EVIDENCE and requirement["native_projectable"] != "NO":
+            if mode in GATE_MODES and provenance != "PHASE_F_DERIVED_EXECUTION":
+                errors.append(f"gate mode outside derived provenance: {b}->{p}")
+            if mode in NON_NATIVE_MODES and requirement["native_projectable"] != "NO":
                 errors.append(f"occurrence evidence projected as canonical closure: {b}->{p}")
             capability = requirement["required_capability"]
             if not isinstance(capability, str) or not capability.strip():
@@ -375,6 +388,9 @@ def validate_model(occurrences, sprints, relations, file_rows):
         "total_pairs": len(relations), "total_bindings": len(bindings),
         "issue_closure_bindings": sum(r["dependency_mode"] == ISSUE_CLOSURE for _, r in bindings),
         "occurrence_evidence_bindings": sum(r["dependency_mode"] == OCCURRENCE_EVIDENCE for _, r in bindings),
+        "contract_gate_no_full_closure_bindings": sum(r["dependency_mode"] == CONTRACT_GATE_NO_FULL_CLOSURE for _, r in bindings),
+        "contract_and_evidence_gate_bindings": sum(r["dependency_mode"] == CONTRACT_AND_EVIDENCE_GATE for _, r in bindings),
+        "contract_and_integration_gate_bindings": sum(r["dependency_mode"] == CONTRACT_AND_INTEGRATION_GATE for _, r in bindings),
         "producer_later_incompatible_bindings": incompatible,
     }
     graphs = {

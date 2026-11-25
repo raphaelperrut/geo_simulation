@@ -67,6 +67,15 @@ catálogo das suas occurrences sem bloquear retroativamente a primeira.
 - OCCURRENCE_EVIDENCE: evidence aceita da ocorrência e capability/artifacts
   específicos satisfazem a prerequisite mesmo com a Issue produtora OPEN.
   Não se exige closure posterior. Caminho planejado não comprova satisfação.
+- CONTRACT_GATE_NO_FULL_CLOSURE (derivado, FOUND-0057): contrato estável do
+  produtor é pré-requisito, mas não implica capacidade aprovada nem closure.
+- CONTRACT_AND_EVIDENCE_GATE (derivado, FOUND-0057): contrato estável mais
+  evidência específica e verificável da ocorrência produtora.
+- CONTRACT_AND_INTEGRATION_GATE (derivado, FOUND-0057): contrato estável mais
+  integração real executada, nunca mock/fake/fixture.
+  Os três modos são native_projectable=NO e não são PASS funcional; contrato,
+  schema ou artefato planejado não os satisfaz. OCCURRENCE_EVIDENCE conserva
+  o significado anterior.
 - Não há modalidade implícita: todos os pares declaram seus bindings. Uma
   prerequisite tardia não se aplica retroativamente a ocorrências iniciais.
 - Evidence aceita requer identidade, resultado/oráculo, hashes e lineage
@@ -81,9 +90,15 @@ catálogo das suas occurrences sem bloquear retroativamente a primeira.
   de predecessores. A conclusão do Sprint requer todas as suas occurrences.
   Ciclos em qualquer nível ou producer posterior incompatível são inválidos.
 
-Contagens correntes: 80 normativas (79 ISSUE_CLOSURE, 1 OCCURRENCE_EVIDENCE,
-79 native-projectable); 304 derivadas; 384 pares B/F; 408 bindings (402 closure,
-6 occurrence-evidence). 230 identidades e closure authorities; 245 occurrences.
+FOUND-0057 reconciliou 17 pares / 18 bindings derivados: 6
+CONTRACT_GATE_NO_FULL_CLOSURE, 2 CONTRACT_AND_EVIDENCE_GATE e 10
+CONTRACT_AND_INTEGRATION_GATE (antes ISSUE_CLOSURE; closure 403 → 385 bindings,
+native-projectable derivados 294 → 277). Os 81 pares B e os demais 368 pares
+permanecem idênticos.
+
+Contagens correntes (pós-FOUND-0057): 81 normativas (80 ISSUE_CLOSURE, 1 OCCURRENCE_EVIDENCE,
+80 native-projectable); 304 derivadas; 385 pares B/F; 409 bindings (385 closure,
+6 occurrence-evidence, 18 dos novos modos; antes da mudança: 403 closure). 230 identidades e closure authorities; 245 occurrences.
 
 GEO-3205 é movida de 2.11 para 3.2, após GEO-2002 e seu band mapping GEO-2001,
 sem alterar a ordem dos Sprints. O RC 2.11 não exige o E2E espectral posterior.
