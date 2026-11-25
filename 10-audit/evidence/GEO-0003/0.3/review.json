@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0003",
+  "github_issue": 133,
+  "occurrence": "GEO-0003@0.3",
+  "task": "cd263271bc0f",
+  "lineage": "vmpipe:cd263271bc0f",
+  "branch": "vmpipe/cd263271bc0f",
+  "baseline_sha": "ee1328f99ee679e758f506c105e78021d8a9f47d",
+  "writer": "Codex/vmpipe",
+  "owner": "PLATFORM/architecture",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "surface": "API/Banco/Frontend/Geo/IA=N/A",
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "platform": "Linux x86_64",
+    "execution": "sandbox vmpipe"
+  },
+  "changed_files": [
+    "03-architecture/DECISION_REGISTER.md",
+    "03-architecture/adrs/ADR-001-biblioteca-de-mapa.md",
+    "03-architecture/adrs/ADR-002-fila-de-jobs.md",
+    "03-architecture/adrs/ADR-003-storage-de-objetos.md",
+    "03-architecture/adrs/ADR-009-politica-de-fonte-google-satellite.md",
+    "03-architecture/adrs/ADR-010-model-serving.md",
+    "03-architecture/adrs/ADR-042-fastapi-como-control-plane-api.md",
+    "08-delivery/file-plans/GEO-0003.md",
+    "08-delivery/issues/GEO-0003.md",
+    "08-delivery/test-plans/GEO-0003.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0003/0.3/review.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-01.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-02.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-03.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-04.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-05.json",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-06.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-01.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-03.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-05.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json"
+  ],
+  "sha256": {
+    "03-architecture/DECISION_REGISTER.md": "9bd4e73e8cf2c0df56b7dd8b79c93e43d1ff3b4faf869688e6c198fe51b2e982",
+    "03-architecture/adrs/ADR-001-biblioteca-de-mapa.md": "755c045d6d0ff588c31f3bddcc0b2258a19232a1851c59363a4ce392c6940e81",
+    "03-architecture/adrs/ADR-002-fila-de-jobs.md": "1be21629e228fa9d5b55cd8f038b849cdae756abd2d56d0b6072640b3f2bdbd7",
+    "03-architecture/adrs/ADR-003-storage-de-objetos.md": "264772c5b8ea774694d47b39b3a61dc5e7a15c0c8b947768fc1b8d48600d1e7d",
+    "03-architecture/adrs/ADR-009-politica-de-fonte-google-satellite.md": "e038ff953888b679972edb455e6a4ca07d423a37b46d672239b71f16ad32291a",
+    "03-architecture/adrs/ADR-010-model-serving.md": "e44e29c1a9b2e8112c69ca71e3e44e8e57e738c9a262e6e41c7fe9b48eb7ac24",
+    "03-architecture/adrs/ADR-042-fastapi-como-control-plane-api.md": "a06c99d08e54a2317fdfd97a1376f56ec53bc721db8d9ef53a4ed14cbfba8c80",
+    "08-delivery/file-plans/GEO-0003.md": "5ffa28f64789c44b2e6064bda05b3b3a203592266946c82274921a23c11bf716",
+    "08-delivery/issues/GEO-0003.md": "d53f3d45998e60e626a90b7d8e7b2cbc58603e26229743aced386c8cb205e592",
+    "08-delivery/test-plans/GEO-0003.md": "10474e0eb23cab2942ca8c0e1a2a9cdca7ac2bf8a688c126ed3af47e172b58d5",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "cfe7be560043945ea868b5fb7b097941c7d63e69c51e9e2b53cc23f5e422a564",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "ee429935a529a1edfd9ad05d18cf9426f01a73d41213ab7368d5b5242f14a07d",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "fc4e091aac86ef476aa6f6b99aa0bb7ac3d1a6feccc93438b4f9e7349c06e399",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "bec0450b140b59a34329cc312ff2fb71701f4362450d46aead5b12f484bf5550",
+    "10-audit/architecture-doctor.json": "64834cd921bb55fb04e70f93cdb7633bce3d23a3b38b2110b1bd533a7f2fa3fa",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-01.json": "e5cfb9b52499d791b55f6397005f379441832894294f7ac05b62b5e3cbdcaaac",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-02.json": "52b807baf5e71c2cf606358d0818642d4e147ca51c6ba2ab22a44228b764f635",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-03.json": "f237fc9bdedaa280c1e6aa541955b9956211e7379765cb684ab9d258cd93b8a9",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-04.json": "ba362c5f8041cb7e1fd66a6ee1ec895206e5c949a4ec4fd41754c29607ea7502",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-05.json": "3fdfcfbc379f4b1a85239589352313c7053f0ac07b42467af9ae4b8f8feb99a7",
+    "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-06.json": "bc14abbb3175b34cd2ce34a67613675867630a5958969da2b02a9b4b0e7f92f4",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-01.json": "064290fb15f2f1072d209a021e89e2fd0ff5d5dc9ae412caa7fcd2d1f6f6d72f",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json": "d269728da7e8b081fba70cd014d28349b2ac439e17d5d2bfe81a0c638971db97",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-03.json": "c2c906741f3756b276a22fd0000b370cf098adc2ecdf91615a0c625457aaa6c4",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json": "149ad9e69d63ad68a44a1be1d2edf920fbfbd5e4d3ce475099bc1c60f170d61c",
+    "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-05.json": "24f1741b7cf73023cb0d0e55cbc00c7f808d8b39ff5d6c0a9b8f0dd3adddc309",
+    "10-audit/final-readiness-validation.json": "55973af16316230b6fc8856eb3f68373e7decb54f17de13be1b7efc31b87b029",
+    "10-audit/occurrence_dependencies.py": "138c9f95c1b2897c9a8f21f2a2cdf231272b86305dc822b57aa87fcd7418d6f9",
+    "10-audit/phase-f-validation.json": "c79b99b06600d8e909dc95bcc51dc0de097405d7127f96cf81f67a1e1344fff8"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "environment": {
+        "UV_NO_CACHE": "1"
+      },
+      "started_at_utc": "2026-11-24T23:27:23Z",
+      "finished_at_utc": "2026-11-24T23:27:25Z",
+      "exit_code": 0,
+      "summary": "Ruff e ESLint concluíram com sucesso."
+    },
+    {
+      "command": "make typecheck",
+      "environment": {
+        "UV_NO_CACHE": "1"
+      },
+      "started_at_utc": "2026-11-24T23:27:23Z",
+      "finished_at_utc": "2026-11-24T23:27:24Z",
+      "exit_code": 0,
+      "summary": "mypy verificou 2 e 4 arquivos sem erros. tsc concluiu com sucesso."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-24T23:27:34Z",
+      "finished_at_utc": "2026-11-24T23:27:36Z",
+      "exit_code": 0,
+      "summary": "PASS. Sincronizou 158 projeções. O diff não contém mudanças no registro de contratos."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-11-24T23:28:08Z",
+      "finished_at_utc": "2026-11-24T23:28:09Z",
+      "exit_code": 0,
+      "environment": {
+        "UV_NO_CACHE": "1"
+      },
+      "summary": "Regenerou as projeções da Fase F, os checksums e as contagens do plano de arquivos a partir das fontes versionadas."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_d.py",
+      "started_at_utc": "2026-11-24T23:28:09Z",
+      "finished_at_utc": "2026-11-24T23:28:11Z",
+      "exit_code": 0,
+      "summary": "PASS. Validou 84 ADRs (83 Accepted e 1 Superseded), com zero erros de link e zero ciclos."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_f.py",
+      "started_at_utc": "2026-11-24T23:28:11Z",
+      "finished_at_utc": "2026-11-24T23:28:11Z",
+      "exit_code": 0,
+      "summary": "PASS. Validou 2.611 linhas de file plan, 1.081 entregas e 68 colisões, com zero erros."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-24T23:28:11Z",
+      "finished_at_utc": "2026-11-24T23:28:12Z",
+      "exit_code": 0,
+      "summary": "PASS. Regenerou a atestação final com 2.611 linhas de file plan, 68 colisões e 2.543 links Markdown verificados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-11-24T23:28:17Z",
+      "finished_at_utc": "2026-11-24T23:28:18Z",
+      "exit_code": 0,
+      "summary": "PASS. A projeção normativa coincide com a atestação final versionável."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-24T23:28:17Z",
+      "finished_at_utc": "2026-11-24T23:29:00Z",
+      "exit_code": 0,
+      "environment": {
+        "UV_NO_CACHE": "1"
+      },
+      "summary": "Seis suítes unittest concluíram com 259 testes aprovados e um skip em roadmap_cutover por ausência de snapshot local de Project. validate_architecture_docs.py --check também passou."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_g.py",
+      "started_at_utc": "2026-11-24T23:28:42Z",
+      "finished_at_utc": "2026-11-24T23:28:42Z",
+      "exit_code": 0,
+      "summary": "PASS. Validou a Fase G e confirmou os resultados das fases A a F."
+    }
+  ],
+  "limitations": "Suíte pytest completa e make doctor: PENDING_CI_RUN. No sandbox travam por limitação de ambiente (EPERM em socketpair; cache do pnpm somente leitura), comprovado no CI dos PRs #373 e #374. O CI do PR desta issue é a evidência.",
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0003-FR-01",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "MapLibre GL JS como biblioteca de mapa.",
+      "evidence": [
+        "03-architecture/adrs/ADR-001-biblioteca-de-mapa.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-01.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-FR-02",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "FastAPI como control plane, Pydantic v2 nas bordas e SQLAlchemy 2 nos adapters de persistência.",
+      "evidence": [
+        "03-architecture/adrs/ADR-042-fastapi-como-control-plane-api.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-02.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-FR-03",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "Adapter e ProviderPolicy por operação para Google Satellite, com attestation e falha fechada.",
+      "evidence": [
+        "03-architecture/adrs/ADR-009-politica-de-fonte-google-satellite.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-03.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-FR-04",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "API S3 e MinIO para desenvolvimento local.",
+      "evidence": [
+        "03-architecture/adrs/ADR-003-storage-de-objetos.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-04.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-FR-05",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "Celery e Redis para jobs assíncronos.",
+      "evidence": [
+        "03-architecture/adrs/ADR-002-fila-de-jobs.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-05.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-FR-06",
+      "result": "PASS",
+      "method": "DOCUMENT_OR_ARCHITECTURE_REVIEW",
+      "summary": "Workers PyTorch/CUDA com adapters por modelo. A ADR-010 referencia as decisões existentes sobre backend, capacidades, roteamento, plano de execução, quality gates e manifesto.",
+      "evidence": [
+        "03-architecture/adrs/ADR-010-model-serving.md",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/criteria/AC-GEO-0003-FR-06.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-GATE-01",
+      "result": "PASS",
+      "summary": "A inspeção documental confirmou os seis requisitos funcionais.",
+      "evidence": [
+        "criteria[] FR-01 a FR-06",
+        "03-architecture/DECISION_REGISTER.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-01.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-GATE-02",
+      "result": "PENDING_CI_RUN",
+      "summary": "A validação normativa inclui make doctor e a suíte pytest completa no CI.",
+      "evidence": [
+        "commands[]",
+        "CI do PR desta issue"
+      ],
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-02.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-GATE-03",
+      "result": "PASS",
+      "summary": "Diff documental inspecionado. Os links identificam as decisões vigentes e seus contratos. Migrations e fixtures específicos da mudança são N/A.",
+      "evidence": [
+        "03-architecture/DECISION_REGISTER.md",
+        "03-architecture/adrs/ADR-001-biblioteca-de-mapa.md",
+        "03-architecture/adrs/ADR-002-fila-de-jobs.md",
+        "03-architecture/adrs/ADR-003-storage-de-objetos.md",
+        "03-architecture/adrs/ADR-009-politica-de-fonte-google-satellite.md",
+        "03-architecture/adrs/ADR-010-model-serving.md",
+        "03-architecture/adrs/ADR-042-fastapi-como-control-plane-api.md",
+        "08-delivery/test-plans/GEO-0003.md"
+      ],
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-03.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-GATE-04",
+      "result": "PENDING_CI_RUN",
+      "summary": "A evidência local registra caminhos, hashes, baseline, lineage e comandos. A evidência de CI do PR está pendente.",
+      "evidence": [
+        "changed_files",
+        "sha256",
+        "commands[]",
+        "CI do PR desta issue"
+      ],
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-04.json"
+    },
+    {
+      "criterion_id": "AC-GEO-0003-GATE-05",
+      "result": "WAIVED_BY_OWNER_SOLO_DEV",
+      "summary": "Waiver de revisão humana independente conforme ADR-084. Commit e PR a cargo do vmpipe, com rollback documentado no handoff.",
+      "evidence": [
+        "03-architecture/adrs/ADR-084-waiver-formal-de-revisao-humana-independente.md",
+        "handoff.rollback"
+      ],
+      "record": "10-audit/evidence/GEO-0003/gates/AC-GEO-0003-GATE-05.json"
+    }
+  ],
+  "handoff": {
+    "summary": "Ratificação dos seis ADRs iniciais aceitos e registro de sua cobertura dos critérios funcionais.",
+    "dependencies": {
+      "phase_b": [],
+      "phase_f": [],
+      "sprint_gate": "0.3<-0.2"
+    },
+    "contracts": "N/A para alteração. Referências vigentes ADR-028 a ADR-033 para o backend e model serving de IA.",
+    "migrations": "N/A para a ratificação documental.",
+    "findings": [],
+    "risk": "A execução completa dos checks depende do CI do PR.",
+    "reviewers": "Tech Lead, QA independente e SRE/Operations, com waiver de revisão humana independente conforme ADR-084.",
+    "next_owner": "vmpipe para commit, publicação e CI. Owner para revisão do resultado.",
+    "rollback": "Antes da integração, o vmpipe pode descartar isoladamente o patch da tarefa. Depois da integração, usar branch dedicada e git revert do commit integrado, com revisão e validação dos registros derivados. N/A para dados e migrations.",
+    "audit_counts": "O plano passou de 2592 a 2611 linhas e PHASE_F_ADMIN de 1228 a 1247. As 19 adições cobrem oito registros derivados e onze resultados individuais. make audit-sync recalculou os dois valores esperados de occurrence_dependencies.py. As 1081 linhas DELIVERY, 283 linhas EVIDENCE e 68 colisões foram preservadas."
+  }
+}
