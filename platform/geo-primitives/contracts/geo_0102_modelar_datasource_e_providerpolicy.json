@@ -1,0 +1,90 @@
+{
+  "contract_id": "geo-0102-datasource-providerpolicy",
+  "version": "1.0.0",
+  "issue": "GEO-0102",
+  "occurrence": "GEO-0102@1.1",
+  "owner_context": "Catalog",
+  "write_owner": "Catalog",
+  "consumers": ["Identity"],
+  "integration": "local_port_published_contract_versioned_event_outbox",
+  "id_semantics": "opaque_non_empty_string_without_surrounding_whitespace",
+  "source_kinds": {
+    "GOOGLE_SATELLITE": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [3857], "anchor": "TILE_MATRIX", "nodata": ["ALPHA"], "parser": "tile_spec"},
+    "WMS": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [4326, 3857], "anchor": "BOUNDS", "nodata": ["ALPHA"], "parser": "parse_wms_capabilities (offline capabilities fixture)"},
+    "WMTS": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [3857], "anchor": "TILE_MATRIX", "nodata": ["ALPHA"], "parser": "parse_wmts_capabilities (offline capabilities fixture)"},
+    "XYZ": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [3857], "anchor": "TILE_MATRIX", "nodata": ["ALPHA"], "parser": "tile_spec"},
+    "GEOTIFF": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [4326, 3857], "anchor": "BOUNDS", "nodata": ["VALUE", "NAN"], "parser": "parse_geotiff (TIFF tags: ModelPixelScale, ModelTiepoint, GeoKeyDirectory, GDAL_NODATA)"},
+    "COG": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [4326, 3857], "anchor": "BOUNDS", "nodata": ["VALUE", "NAN"], "parser": "parse_geotiff; is_cog requires tiled IFD plus overview IFD"},
+    "MBTILES": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [3857], "anchor": "TILE_MATRIX", "nodata": ["ALPHA"], "parser": "parse_mbtiles (sqlite3 metadata: bounds, maxzoom)"},
+    "LOCAL_MOSAIC": {"required_geo_fields": ["epsg", "transform", "bounds", "nodata"], "epsg": [4326, 3857], "anchor": "BOUNDS", "nodata": ["VALUE", "NAN", "ALPHA"], "premise": "set of local tiles/pre-renders, each with its own bounds; same CRS, pixel size and nodata; bounds = union", "parser": "build_mosaic_spec"}
+  },
+  "supported_epsg": {
+    "4326": [-180.0, -90.0, 180.0, 90.0],
+    "3857": [-20037508.342789244, -20037508.342789244, 20037508.342789244, 20037508.342789244]
+  },
+  "transform": {"convention": "x=a*col+b*row+c; y=d*col+e*row+f", "north_up_only": true, "a_positive": true, "e_negative": true, "finite": true, "non_degenerate": true},
+  "tile_matrix": {"half_world_meters": 20037508.342789244, "tile_size": 256, "zoom_range": [0, 30], "origin": "top_left(-half_world, +half_world)"},
+  "nodata": {"modes": ["VALUE", "NAN", "ALPHA"], "value_rules": "VALUE requires a finite number; NAN and ALPHA carry no value; missing nodata blocks the source"},
+  "tolerance": {"relative": 1e-9, "absolute": {"4326": 1e-9, "3857": 1e-6}, "rule": "|a-b| <= max(absolute, relative*max(|a|,|b|))"},
+  "entities": {
+    "DataSource": {
+      "aggregate_root": true,
+      "fields": {
+        "tenant_id": {"type": "string", "required": true},
+        "organization_id": {"type": "string", "required": true},
+        "owner_principal_id": {"type": "string", "required": true, "note": "opaque Identity id; no implicit or provisional owner"},
+        "source_id": {"type": "string", "required": true},
+        "kind": {"type": "string", "enum": ["GOOGLE_SATELLITE", "WMS", "WMTS", "XYZ", "GEOTIFF", "COG", "MBTILES", "LOCAL_MOSAIC"], "required": true},
+        "location": {"type": "string", "required": true},
+        "provider_policy_id": {"type": "string", "required": true},
+        "epsg": {"type": "integer", "required": true},
+        "transform": {"type": "array", "items": "number", "length": 6, "required": true},
+        "bounds": {"type": "array", "items": "number", "length": 4, "required": true},
+        "nodata": {"type": "object", "required": true}
+      }
+    },
+    "ProviderPolicy": {
+      "aggregate_root": true,
+      "fields": {
+        "tenant_id": {"type": "string", "required": true},
+        "organization_id": {"type": "string", "required": true},
+        "policy_id": {"type": "string", "required": true},
+        "provider": {"type": "string", "required": true},
+        "allowed_kinds": {"type": "array", "items": "SourceKind", "min_items": 1, "required": true},
+        "allows_cache": {"type": "boolean", "required": true, "default": "none"},
+        "allows_derivatives": {"type": "boolean", "required": true, "default": "none"},
+        "requires_license_attestation": {"type": "boolean", "required": true, "default": "none"}
+      }
+    }
+  },
+  "invariants": [
+    "every source kind declares CRS/EPSG, transform, bounds and nodata; a missing field blocks the source",
+    "bounds are finite, ordered (min < max) and inside the EPSG extent within the documented tolerance",
+    "tile kinds use EPSG:3857, the 256px tile matrix transform and ALPHA nodata",
+    "raster file kinds (GEOTIFF, COG) require VALUE or NAN nodata read from GDAL_NODATA",
+    "a source is registered only when its provider policy exists in the same scope and permits its kind",
+    "tenant_id, organization_id and owner_principal_id are required; there is no implicit owner (Phase A)"
+  ],
+  "ownership": {
+    "identity_writes_primary_aggregate": false,
+    "identity_integration": "opaque id, snapshot or versioned event",
+    "implicit_owner_allowed": false
+  },
+  "tenant_isolation": {
+    "cross_tenant_read": "CrossTenantAccessError",
+    "cross_tenant_write": "CrossTenantAccessError"
+  },
+  "known_gaps": [
+    "only EPSG:4326 and EPSG:3857 are supported",
+    "BigTIFF, ModelTransformation and PixelIsPoint rasters are rejected, not parsed",
+    "nodata is a single scalar per source; per-band and binary-mask nodata are not modelled",
+    "WMS/WMTS are validated against offline mock capabilities only; remote servers are not exercised"
+  ],
+  "surfaces": {"api": "N/A", "database": "N/A", "frontend": "N/A", "geo": "CONTRACT", "ai": "N/A"},
+  "implementation": {
+    "domain": "contexts/catalog/domain/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "application": "contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "adapters": "contexts/catalog/adapters/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "tests": "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py"
+  }
+}

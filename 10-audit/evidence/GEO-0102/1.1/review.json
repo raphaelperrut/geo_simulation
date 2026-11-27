@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0102",
+  "github_issue": 135,
+  "occurrence": "GEO-0102@1.1",
+  "task": "6ec0582601e3",
+  "lineage": "vmpipe:6ec0582601e3",
+  "baseline_sha": "6fa8791",
+  "writer": "Claude/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": true,
+  "gate": "BLOCKED",
+  "surface": "Geo=CONTRACT; API/Banco/Frontend/IA=N/A",
+  "runtime_claim": true,
+  "scope_note": "DataSource e ProviderPolicy em contexts/catalog (write owner Catalog); Identity apenas consumer por ID opaco, sem escrita no aggregate primário. Persistência = adapter em memória tenant-isolado; Banco = N/A. Fixtures sintéticas isoladas; WMS/WMTS offline; mosaico local = conjunto de tiles com bounds próprios (premissa).",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "platform": "linux (sandbox vmpipe)"
+  },
+  "tolerance": {
+    "relative": 1e-09,
+    "absolute": {
+      "4326": 1e-09,
+      "3857": 1e-06
+    }
+  },
+  "known_gaps": [
+    "só EPSG 4326/3857",
+    "BigTIFF, ModelTransformation e PixelIsPoint rejeitados",
+    "nodata escalar único (sem máscara binária/por banda)",
+    "WMS/WMTS só com capabilities mock"
+  ],
+  "changed_files": [
+    "08-delivery/file-plans/GEO-0102.md",
+    "08-delivery/issues/GEO-0102.md",
+    "08-delivery/test-plans/GEO-0102.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0102/1.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/adapters/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/domain/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+    "platform/geo-primitives/contracts/geo_0102_modelar_datasource_e_providerpolicy.json"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "eslint + ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc OK; mypy strict (alvos do Makefile): no issues; mypy --strict nos 4 arquivos de contexts/catalog/*geo_0102*: Success"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox; o CI do PR é a evidência)"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites + validate_architecture_docs.py --check: PASS (após make audit-sync, sync_contract_registry.py e validate_final_readiness.py --update)"
+    },
+    {
+      "command": "pytest -q -m geo contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py -rs",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "96 passed, sem skip (8 tipos com CRS/transform/bounds/nodata, parsers reais TIFF/SQLite, GEO_NUMERIC_FIXTURE, cross-tenant negativo)"
+    },
+    {
+      "command": "python tools/architecture/check_dependencies.py --root .",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "violations=0"
+    },
+    {
+      "command": "pytest completo (suíte inteira)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox)"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0102-FR-01",
+      "status": "PASS",
+      "expected": "8 tipos representados; CRS/transform/bounds/nodata validados contra referência com tolerância",
+      "observed": "96 passed; valores de referência GeoTIFF/WMS/WMTS/MBTiles/mosaico dentro da tolerância; tipos sem campo bloqueiam"
+    },
+    {
+      "criterion_id": "AC-GEO-0102-GATE-01",
+      "status": "PASS",
+      "expected": "FR-01 PASS com evidência",
+      "observed": "FR-01 PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0102-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "expected": "make lint/test/doctor exit 0",
+      "observed": "lint, typecheck, make test e testes da issue exit 0; doctor e suíte completa pendentes do CI"
+    },
+    {
+      "criterion_id": "AC-GEO-0102-GATE-03",
+      "status": "PASS",
+      "expected": "contrato e docs atualizados",
+      "observed": "contrato geo_0102 criado; issue/file plan/test plan atualizados; registros via make audit-sync"
+    },
+    {
+      "criterion_id": "AC-GEO-0102-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "expected": "todos os comandos exit 0",
+      "observed": "PASS somente com todos exit 0; make doctor e suíte completa pendentes do CI"
+    },
+    {
+      "criterion_id": "AC-GEO-0102-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "expected": "commit próprio e revert limpo",
+      "observed": "commit/PR e git revert a cargo do vmpipe; commit_hash=PENDING_PUBLICATION"
+    }
+  ]
+}
