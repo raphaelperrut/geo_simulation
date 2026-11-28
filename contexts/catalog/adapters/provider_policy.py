@@ -13,7 +13,7 @@ SHARED_SCHEMA = "schemas/provider-policy.schema.json"
 
 def provider_policy_validator() -> Any:
     """Draft 2020-12 validator resolving the shared schema offline via its $id."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
     from referencing import Registry, Resource
 
     shared = json.loads((PUBLIC / SHARED_SCHEMA).read_text())

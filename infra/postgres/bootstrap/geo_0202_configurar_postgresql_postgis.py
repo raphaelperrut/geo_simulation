@@ -42,7 +42,9 @@ def bootstrap() -> bool:
 
     try:
         with psycopg.connect(
-            **local_connection_settings(), user=admin, password=admin_password
+            **local_connection_settings(),  # type: ignore[arg-type]
+            user=admin,
+            password=admin_password,
         ) as connection:
             connection.execute("SET LOCAL search_path TO pg_catalog, pg_temp")
             connection.execute("SELECT pg_advisory_xact_lock(%s)", (LOCK_ID,))

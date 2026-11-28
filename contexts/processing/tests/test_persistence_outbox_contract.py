@@ -74,7 +74,7 @@ class FakeStore:
 
     def apply(self, ops: Sequence[OperationRecord], msgs: Sequence[OutboxMessage]) -> None:
         for item in (*ops, *msgs):
-            self._check(item.tenant_id)
+            self._check(item.tenant_id)  # type: ignore[attr-defined]
         self.operations.extend(ops)
         known = {m.idempotency_key for m in self.messages}
         for msg in msgs:  # dedup by idempotency_key within the aggregate scope

@@ -15,7 +15,7 @@ def template_lifecycle_format_checker() -> Any:
     """Enable RFC3339 checking even without jsonschema's optional format extras."""
     from datetime import datetime
 
-    from jsonschema import FormatChecker  # type: ignore[import-untyped]
+    from jsonschema import FormatChecker
 
     checker = FormatChecker()
 

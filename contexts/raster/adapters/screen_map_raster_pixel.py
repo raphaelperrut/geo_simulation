@@ -49,7 +49,7 @@ def _close(actual: tuple[float, float], expected: list[float], tol: float, what:
 
 def validate_primitives_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce semantics and goldens."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(load_contract(), registry=load_registry()).validate(record)
     ref = record["reference"]

@@ -78,7 +78,7 @@ def view_from_record(record: dict[str, Any]) -> ExecutionPlanView:
 
 def validate_execution_plan_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce plan semantics (ADR-031/081)."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(
         load_contract(), registry=load_registry(), format_checker=backend_format_checker()

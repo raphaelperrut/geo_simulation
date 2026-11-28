@@ -228,7 +228,12 @@ def test_cancel_and_retry_never_overwrite_published_output() -> None:
     uid = lambda n: UUID(f"00000000-0000-7000-8000-{n:012d}")  # noqa: E731
     uow, sink = FakeUow(), Sink()
     published = promote_official_output(
-        OutputPublication(uid(10), uid(2)), 0, "artifact-1", uow, uid(50), NOW
+        OutputPublication(uid(10), uid(2)),
+        0,
+        "artifact-1",
+        uow,  # type: ignore[arg-type]
+        uid(50),
+        NOW,
     )
     # a late cancel request / retry path: state machine never touches publication
     requested = transition_job(job(state="RUNNING"), "CANCEL_REQUESTED", NOW, sink, reason="c")
@@ -241,10 +246,15 @@ def test_cancel_and_retry_never_overwrite_published_output() -> None:
         completion_disposition="COMPLETED_AFTER_CANCEL_REQUEST",
     )
     with pytest.raises(ValueError):  # another artifact (retry) cannot replace it
-        promote_official_output(published, 1, "artifact-2", uow, uid(51), NOW)
+        promote_official_output(published, 1, "artifact-2", uow, uid(51), NOW)  # type: ignore[arg-type]
     with pytest.raises(StaleOutputPublicationError):
         promote_official_output(
-            OutputPublication(uid(10), uid(2)), 5, "artifact-3", uow, uid(52), NOW
+            OutputPublication(uid(10), uid(2)),
+            5,
+            "artifact-3",
+            uow,  # type: ignore[arg-type]
+            uid(52),
+            NOW,
         )
     assert published.official_output_artifact_id == "artifact-1"
     assert published.publication_version == 1 and len(uow.outbox.messages) == 1

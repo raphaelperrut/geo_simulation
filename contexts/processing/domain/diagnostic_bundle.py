@@ -1,4 +1,6 @@
-"""FOUND-0045: per-job DiagnosticBundle (logs, metrics, environment, redacted artifacts; ADR-034/035).
+"""FOUND-0045: per-job DiagnosticBundle (logs, metrics, environment, redacted artifacts).
+
+Governed by ADR-034/035.
 
 Pure domain. A bundle belongs to exactly one tenant and one Job. Every free-text value goes through
 one central redaction (``redact_text``): secrets, tokens, auth/cookie headers, local paths and stack

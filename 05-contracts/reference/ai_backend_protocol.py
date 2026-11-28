@@ -7,9 +7,10 @@ library. Canonical wire contracts remain the JSON Schema and normative Markdown.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Mapping, Protocol, Sequence, runtime_checkable
+from typing import Any, Protocol, runtime_checkable
 
 JsonObject = Mapping[str, Any]
 

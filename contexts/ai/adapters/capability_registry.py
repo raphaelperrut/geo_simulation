@@ -27,7 +27,7 @@ def capability_format_checker() -> Any:
     """Enable RFC3339 date-time checking without jsonschema's optional extras."""
     from datetime import datetime
 
-    from jsonschema import FormatChecker  # type: ignore[import-untyped]
+    from jsonschema import FormatChecker
 
     checker = FormatChecker()
 

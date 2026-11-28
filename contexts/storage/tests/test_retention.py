@@ -175,7 +175,7 @@ def test_policy_validation_key_and_tenant() -> None:
         {"tenant_id": UUID(int=1)},
     ):
         with pytest.raises(ValueError):
-            replace(p, **change)  # type: ignore[arg-type]
+            replace(p, **change)
     with pytest.raises(GcRefusedError):
         plan_gc(replace(p, tenant_id=uid(9)), artifact(), CLEAN, NOW, PROV)
 
@@ -212,7 +212,7 @@ def test_tombstone_and_candidate_validation() -> None:
         {"deleted_at": datetime(2027, 1, 1)},
     ):
         with pytest.raises(ValueError):
-            replace(tomb, **change)  # type: ignore[arg-type]
+            replace(tomb, **change)
     with pytest.raises(ValueError):
         replace(cand, eligible_at=cand.safety_window_started_at)
     with pytest.raises(ValueError):

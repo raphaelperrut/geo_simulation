@@ -64,7 +64,7 @@ def dataset_from_record(record: dict[str, Any]) -> RasterDataset:
 
 def validate_geospatial_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce ADR-023 semantics."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(load_contract(), registry=load_registry()).validate(record)
     ref = record["reference"]

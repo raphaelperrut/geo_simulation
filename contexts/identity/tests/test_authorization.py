@@ -42,7 +42,7 @@ def check(
 def test_allow_and_immutability():
     assert check().effect == "allow"
     with pytest.raises(FrozenInstanceError):
-        POLICY.token_validated = False
+        POLICY.token_validated = False  # type: ignore[misc]
     assert all(isinstance(grants, frozenset) for _, _, grants in MATRIX)
 
 
@@ -57,10 +57,10 @@ def test_allow_and_immutability():
         {"policy": replace(POLICY, token_validated=False)},
         {"policy": replace(POLICY, evaluated_at=NOW.replace(tzinfo=None))},
         {"policy": replace(POLICY, extension_checks=(False,))},
-        {"policy": replace(POLICY, extension_checks=(None,))},
+        {"policy": replace(POLICY, extension_checks=(None,))},  # type: ignore[arg-type]
         {"policy": replace(POLICY, issuer_provenance="untrusted")},
         {"capability": Capability("unknown")},
-        {"capability": Capability([])},
+        {"capability": Capability([])},  # type: ignore[arg-type]
         {"scope": replace(SCOPE, name="unknown")},
         {"resource": replace(SCOPE, resource_id=UUID(int=2))},
         {"member": replace(MEMBER, project_id=UUID(int=2))},

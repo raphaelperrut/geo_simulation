@@ -1,18 +1,17 @@
 """GEO-1007@0.2 local model management over the immutable manifest v2."""
 
+import json
+import os
+import re
+import stat
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from hashlib import file_digest
-import json
-import os
 from pathlib import Path
-import re
 from shutil import which
-import stat
 from subprocess import SubprocessError, run
 from threading import Lock
 from typing import Any, BinaryIO, Literal, Protocol
-
 
 Device = Literal["cpu", "cuda"]
 
@@ -255,7 +254,7 @@ class ModelManager[ModelT]:
         if expected is None:
             state.verdict = "HASH_UNVERIFIED"
             return
-        actual = file_digest(stream, "sha256").hexdigest()
+        actual = file_digest(stream, "sha256").hexdigest()  # type: ignore[arg-type]
         if _fingerprint(os.fstat(stream.fileno())) != state.fingerprint:
             raise _LocalModelError("CHECKPOINT_CHANGED")
         state.verdict = "HASH_OK" if actual == expected else "HASH_MISMATCH"
