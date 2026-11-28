@@ -6,6 +6,7 @@ and authorizing the caller. These value objects do not run workflows, store or s
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import UUID
@@ -22,6 +23,7 @@ CAPABILITIES = (
 )
 ARTIFACT_TYPE = "PROVIDER_POLICY"
 MEDIA_TYPE = "application/vnd.geosaas.provider-policy+json"
+TEXT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
 
 
 def _require_uuid7(value: UUID, field: str) -> None:
@@ -97,10 +99,16 @@ class ProviderPolicy:
         capability: str,
         at: datetime,
         attestation: LicenseAttestation | None = None,
+        *,
+        authenticated_principal_id: str | None = None,
+        authorized_project_id: str | None = None,
+        source_id: str | None = None,
+        expected_text_hash: str | None = None,
+        cache_age_seconds: float = 0,
     ) -> str:
         """Fail-closed decision for one capability at ``at``; the only reader of the flags.
 
-        Order: validity window, then the attestation prerequisite, then the capability flag.
+        Order: validity window, capability flag, cache limit, then the attestation prerequisite.
         Anything not explicitly granted is ``DENY``; ``default_decision`` can only tighten
         (``REQUIRE_ATTESTATION``) and never grants a capability whose flag is false. The
         decision is valid for this evaluation only and must not be cached beyond
@@ -116,10 +124,24 @@ class ProviderPolicy:
         needs_attestation = (
             self.required_attestation or self.default_decision == "REQUIRE_ATTESTATION"
         )
-        if needs_attestation and (attestation is None or not attestation.covers(self, at)):
-            return "REQUIRE_ATTESTATION"
         if getattr(self, capability) is not True:
             return "DENY"
+        if capability == "can_cache_temporarily" and not (
+            0 <= cache_age_seconds < self.maximum_cache_ttl_seconds
+        ):
+            return "DENY"
+        if needs_attestation:
+            if attestation is None:
+                return "REQUIRE_ATTESTATION"
+            if not attestation.covers(
+                self,
+                at,
+                authenticated_principal_id=authenticated_principal_id,
+                authorized_project_id=authorized_project_id,
+                source_id=source_id,
+                expected_text_hash=expected_text_hash,
+            ):
+                return "DENY"
         return "ALLOW"
 
 
@@ -133,23 +155,53 @@ class LicenseAttestation:
     policy_version: str
     attested_by: str
     attested_at: datetime
+    tenant_id: str
+    project_id: str
+    source_id: str
+    text_hash: str
     valid_until: datetime | None = None
 
     def __post_init__(self) -> None:
         _require_uuid7(self.attestation_id, "attestation_id")
-        _require_text(self, "provider_policy_id", "provider_id", "policy_version", "attested_by")
+        _require_text(
+            self,
+            "provider_policy_id",
+            "provider_id",
+            "policy_version",
+            "attested_by",
+            "tenant_id",
+            "project_id",
+            "source_id",
+            "text_hash",
+        )
+        if not TEXT_HASH_PATTERN.fullmatch(self.text_hash):
+            raise ValueError("text_hash must be a lowercase hexadecimal HMAC-SHA-256 digest")
         _require_aware(self.attested_at, "attested_at")
         if self.valid_until is not None:
             _require_aware(self.valid_until, "valid_until")
             if self.valid_until <= self.attested_at:
                 raise ValueError("valid_until must be after attested_at")
 
-    def covers(self, policy: ProviderPolicy, at: datetime) -> bool:
-        """Equality of the policy binding and temporal validity at ``at``."""
+    def covers(
+        self,
+        policy: ProviderPolicy,
+        at: datetime,
+        *,
+        authenticated_principal_id: str | None = None,
+        authorized_project_id: str | None = None,
+        source_id: str | None = None,
+        expected_text_hash: str | None = None,
+    ) -> bool:
+        """Match the policy and trusted request binding within the attestation window."""
         _require_aware(at, "at")
         return (
             (self.provider_policy_id, self.provider_id, self.policy_version)
             == (policy.provider_policy_id, policy.provider_id, policy.policy_version)
+            and self.tenant_id == policy.tenant_id
+            and self.attested_by == authenticated_principal_id
+            and self.project_id == authorized_project_id
+            and self.source_id == source_id
+            and self.text_hash == expected_text_hash
             and self.attested_at <= at
             and (self.valid_until is None or at < self.valid_until)
         )

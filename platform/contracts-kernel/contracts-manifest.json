@@ -992,6 +992,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "catalog-geo-0103-license-attestation-persistence-json",
+      "category": "schema",
+      "owner": "Catalog",
+      "source": "contexts/catalog/contracts-public/geo_0103_modelar_licenseattestation_persistence.json",
+      "projection": "05-contracts/geo_0103_modelar_licenseattestation_persistence.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "catalog-provider-policy-md",
       "category": "document",
       "owner": "Catalog",
