@@ -132,7 +132,7 @@ class ArchitectureDoctorTest(unittest.TestCase):
         by_id = {row["occurrence_id"]: row for row in rows}
         self.assertEqual(by_id["FOUND-0006@A0.1"]["implementation_status"], "DONE")
         self.assertEqual(by_id["GEO-0201@0.1"]["implementation_status"], "DONE")
-        self.assertEqual(by_id["GEO-0201@1.2"]["implementation_status"], "NOT_STARTED")
+        self.assertEqual(by_id["GEO-0201@1.2"]["implementation_status"], "IMPLEMENTED_PENDING_CI")
         by_id["FOUND-0006@A0.1"]["implementation_status"] = "NOT_STARTED"
         matrix = root / vad.AUDIT / name
         matrix.write_bytes(vad.render_csv(list(rows[0]), rows))
