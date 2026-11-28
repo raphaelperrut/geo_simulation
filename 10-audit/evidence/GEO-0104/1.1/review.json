@@ -1,0 +1,262 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0104",
+  "github_issue": 137,
+  "occurrence": "GEO-0104@1.1",
+  "task": "c18f417f5156",
+  "lineage": "vmpipe:c18f417f5156",
+  "branch": "vmpipe/c18f417f5156",
+  "baseline_sha": "b81e4094ba5f7f06c50e3e42454dd2b8c48ec946",
+  "writer": "Codex/vmpipe",
+  "owner": "Editing",
+  "consumers": [
+    "Analysis",
+    "Segmentation"
+  ],
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": true,
+  "gate": "PENDING_CI_RUN",
+  "surface": {
+    "Geo": "CONTRACT",
+    "API": "N/A",
+    "Banco": "N/A",
+    "Frontend": "N/A",
+    "IA": "N/A"
+  },
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "changed_files": [
+    "05-contracts/reference/geo_0104_editjob_contract.json",
+    "08-delivery/briefs/GEO-0104@1.1.md",
+    "08-delivery/file-plans/GEO-0104.md",
+    "08-delivery/issues/GEO-0104.md",
+    "08-delivery/test-plans/GEO-0104.md",
+    "10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0104/1.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/application/edit_job_service.py",
+    "contexts/editing/application/ports.py",
+    "contexts/editing/context.json",
+    "contexts/editing/contracts-public/reference/geo_0104_editjob_contract.json",
+    "contexts/editing/domain/edit_job.py",
+    "contexts/editing/domain/edit_job_events.py",
+    "contexts/editing/domain/edit_job_state_machine.py",
+    "contexts/editing/domain/edit_operation.py",
+    "contexts/editing/domain/errors.py",
+    "contexts/editing/tests/domain/test_edit_job.py",
+    "contexts/editing/tests/domain/test_edit_job_state_machine.py",
+    "contexts/editing/tests/domain/test_edit_operation.py",
+    "platform/contracts-kernel/contracts-manifest.json",
+    "platform/geo-primitives/contracts/geo_0104_modelar_editjob_e_editoperation.json"
+  ],
+  "sha256": {
+    "platform/geo-primitives/contracts/geo_0104_modelar_editjob_e_editoperation.json": "f01cde3dd2a074855811296045075938a4690ae97bcc6c8ea45934d8db537b76",
+    "contexts/editing/contracts-public/reference/geo_0104_editjob_contract.json": "f1bf1f212a9c6fefbcd27f5e7864acb694a25ad4767edf995ef86f52d3482c54",
+    "05-contracts/reference/geo_0104_editjob_contract.json": "f1bf1f212a9c6fefbcd27f5e7864acb694a25ad4767edf995ef86f52d3482c54",
+    "contexts/editing/application/edit_job_service.py": "85038d9f105ef6503d80de893939510e2496150a7217a0205063da13fe138a36",
+    "contexts/editing/application/ports.py": "63e4a9bae7a979845bf76c60bf394e220ca031bf6a6473e474c0a3e4c1dbc807",
+    "contexts/editing/domain/edit_job.py": "a33698f60a3bad7426813d70891a4d75e670c7ce1da9d4f01ffd32039c478966",
+    "contexts/editing/domain/edit_job_events.py": "22c12f19f14011ff8bd55cb72a4ba9c2648340183b02918e2a02d053ef311e9c",
+    "contexts/editing/domain/edit_job_state_machine.py": "6dbce755edfb6d76eb272e9250baf24acc42e96f65dbbd3c1dabb0f0bb301251",
+    "contexts/editing/domain/edit_operation.py": "7355a40a2639f10d6d19371cd0063111417b6a073f3fb5a725cca299c5bd245a",
+    "contexts/editing/domain/errors.py": "e0d3de6d7291107efbacd86eb91400d5201d3cd970a07c5e3f5cc0b6f46d5239",
+    "contexts/editing/tests/domain/test_edit_job.py": "ef9e9dab7fc830fbb86592f30ad98b564681a7bef1f5c39b4d2fff1c5e7609f5",
+    "contexts/editing/tests/domain/test_edit_job_state_machine.py": "67d561052eeb291c9275953c7ee91234ae65f44df766f3c288ae8952ded1d485",
+    "contexts/editing/tests/domain/test_edit_operation.py": "58ef2cfeceaa08f7b13c5a2fb68d10e3d8ee0658447ba71255eda46b445867e3"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at": "2026-11-28T18:56:40Z",
+      "finished_at": "2026-11-28T18:56:41Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0104-uv-cache"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-11-28T18:56:03Z",
+      "finished_at": "2026-11-28T18:56:08Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Primeira execução falhou no teste parametrizado por kwargs sem tipo explícito. A execução seguinte passou após corrigir o teste.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0104-uv-cache"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-11-28T18:56:40Z",
+      "finished_at": "2026-11-28T18:56:41Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy strict passaram. O alvo Python de produto verificou 158 arquivos.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0104-uv-cache"
+      }
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI do PR conforme F10l."
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-11-28T18:58:07Z",
+      "finished_at": "2026-11-28T18:58:56Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 casos unittest contabilizados, com um skip condicional por ausência do snapshot local do GitHub Project. validate_architecture_docs.py --check passou.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0104-uv-cache"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/domain",
+      "started_at": "2026-11-28T18:56:40Z",
+      "finished_at": "2026-11-28T18:56:41Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "49 passaram em 0,06 s."
+    },
+    {
+      "command": ".venv/bin/ruff format --check contexts/editing",
+      "started_at": "2026-11-28T18:56:40Z",
+      "finished_at": "2026-11-28T18:56:40Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 arquivos já formatados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "started_at": "2026-11-28T18:56:03Z",
+      "finished_at": "2026-11-28T18:56:03Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "160 entradas sincronizadas, zero erros."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-11-28T18:56:40Z",
+      "finished_at": "2026-11-28T18:56:41Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Execução idempotente após regenerar oito registros na primeira execução.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0104-uv-cache"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_f.py",
+      "started_at": "2026-11-28T18:56:03Z",
+      "finished_at": "2026-11-28T18:56:03Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Fase F passou. 2711 linhas de file plan e 68 colisões resolvidas."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at": "2026-11-28T18:57:13Z",
+      "finished_at": "2026-11-28T18:57:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validador documental de prontidão passou, com zero erros."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI do PR conforme F10l."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0104-FR-01",
+      "status": "PASS",
+      "observed": "49 testes localizados exercitam as cinco operações imutáveis, todos os 25 pares de estados, invariantes de identidade, escopo e versão, eventos e roteamento dos três comandos. Inspeção registrada abaixo."
+    },
+    {
+      "criterion_id": "AC-GEO-0104-GATE-01",
+      "status": "PASS",
+      "observed": "FR-01 exercitado na única superfície ativa, Geo=CONTRACT."
+    },
+    {
+      "criterion_id": "AC-GEO-0104-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "observed": "Suíte pytest completa e make doctor reservados ao CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0104-GATE-03",
+      "status": "PASS",
+      "observed": "Contrato Geo confrontado com o modelo e os ports nos testes. Referência publicada no manifesto e projeção sincronizada."
+    },
+    {
+      "criterion_id": "AC-GEO-0104-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "observed": "Paths, hashes, lineage e resultados locais registrados. Aguardando os checks de CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0104-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "observed": "Waiver humano conforme ADR-084. Vmpipe publicará commit e PR isolados. Rollback registrado no handoff."
+    }
+  ],
+  "inspection": {
+    "criterion_id": "AC-GEO-0104-FR-01",
+    "performed_at": "2026-11-28T18:57:05Z",
+    "method": "Inspeção dos imports via AST, dos paths via diff e file plan e do contrato via teste de conformidade localizado.",
+    "result": "Os 29 paths correspondem ao plano. Domínio e aplicação importam apenas Editing e a biblioteca padrão. EditJob referencia EditSession por ID e emite eventos por IDs e status. Analysis recebe analyze. Segmentation recebe segment e vectorize. Processing conserva o lifecycle de execução."
+  },
+  "counts": {
+    "criteria": "6 critérios canônicos, sendo 1 requisito funcional e 5 gates.",
+    "tests": "49 casos em 3 arquivos: 10 de operação, 14 de agregado, portas e contrato, 25 pares de estados.",
+    "file_plan": "5 → 29 paths da ocorrência. 2687 → 2711 linhas gerais e 1315 → 1339 PHASE_F_ADMIN pela inclusão de 24 paths. DELIVERY=1089 e EVIDENCE=283 porque contrato e evidência usam linhas preexistentes.",
+    "collisions": "68 colisões, todas resolvidas, com o registro idêntico à baseline.",
+    "registry": "159 → 160 entradas, fontes e projeções pela referência de Editing ao único contrato Geo.",
+    "readiness": "2186 → 2200 arquivos pelos 14 paths novos. 453 → 457 JSONs pelo contrato Geo, referência, projeção e evidência. 3394 → 3395 links pelo link do test plan para esta evidência."
+  },
+  "handoff": {
+    "summary": "Aggregate EditJob, value object EditOperation, lifecycle de aceite e reversão, evento versionado, portas outbound e contrato Geo.",
+    "decisions": [
+      "ADR-041",
+      "ADR-044",
+      "ADR-047",
+      "ADR-048",
+      "ADR-084"
+    ],
+    "dependencies": "Nenhuma dependência direta. Gate de sprint 1.1<-0.3, com 3/3 ocorrências predecessoras DONE na baseline.",
+    "contract": "platform/geo-primitives/contracts/geo_0104_modelar_editjob_e_editoperation.json",
+    "migrations": "N/A: Banco=N/A para esta ocorrência.",
+    "findings": "Nenhum finding aberto na inspeção da implementação. Revisão compensatória e integração seguem os gates do PR.",
+    "limitations": [
+      "Geo em CONTRACT. As portas foram verificadas com doubles locais. Execução de Analysis/Segmentation, outbox e persistência dependem de adaptação fora da ocorrência.",
+      "A referência origin/main do checkout vmpipe é o baseline factual local. A publicação e o estado final da issue são apurados pelo vmpipe.",
+      "Suíte pytest completa e make doctor aguardam CI."
+    ],
+    "next_owner": "vmpipe para publicação, vínculo de encerramento da #137 e CI. Editing/Owner para review compensatório e integração.",
+    "rollback": "Antes de integrar, reverter somente o diff desta ocorrência. Depois de integrar, usar git revert do commit isolado em branch dedicada e revisar o rollback. Efeito em migrations e dados: N/A."
+  }
+}

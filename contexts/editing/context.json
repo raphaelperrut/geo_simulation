@@ -6,7 +6,8 @@
   "purpose": "Intenção de edição, AOI, máscaras, guidance, operações, revisões, aceite e reversão.",
   "aggregates": [
     "EditSession",
-    "EditRevision"
+    "EditRevision",
+    "EditJob"
   ],
   "allowed_cross_context_dependency": "published_contract_or_event_only",
   "forbidden": [
