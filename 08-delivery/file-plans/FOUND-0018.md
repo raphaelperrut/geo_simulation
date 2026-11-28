@@ -22,8 +22,8 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/file-plans/FOUND-0018.md` | Processing | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0018/A0.2/review.json` | QA | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/processing/contracts-public/found_0018_definir_transactional_outbox_persistence.json` | Processing | `EXISTS` | NO |
-| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/processing/domain/unit_of_work.py` | Processing | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/processing/tests/test_unit_of_work.py` | Processing | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/processing/domain/unit_of_work.py` | Processing | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/contexts/processing/tests/test_unit_of_work.py` | Processing | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/processing/contracts-public/examples/valid/found-0018.json` | Processing | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/contexts/processing/contracts-public/examples/invalid/found-0018.json` | Processing | `EXISTS` | NO |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/PHASE_F_FILE_PLAN_MATRIX.csv` | Processing | `EXISTS` | NO |
@@ -36,4 +36,4 @@
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
 
-Ampliação autorizada pelo Owner (tarefa vmpipe 8c81c47e07d3): reuso de `OutboxMessage` em `domain/unit_of_work.py` (`OutboxRecord`, `RetryPolicy`, dedup; linhas desses dois caminhos compartilhados com a FOUND-0017 permanecem `PLANNED_NOT_CREATED`, regra de materializador único), testes, exemplos, manifesto/projeção `05-contracts` e reconciliação do 10-audit; nenhuma escrita em Storage nem migration de runtime.
+Ampliação autorizada pelo Owner (tarefa vmpipe 8c81c47e07d3): reuso de `OutboxMessage` em `domain/unit_of_work.py` (`OutboxRecord`, `RetryPolicy`, dedup; linhas desses dois caminhos registram `MODIFY_EXISTING` e `EXISTS`; a FOUND-0017 continua como materializadora), testes, exemplos, manifesto/projeção `05-contracts` e reconciliação do 10-audit; nenhuma escrita em Storage nem migration de runtime.
