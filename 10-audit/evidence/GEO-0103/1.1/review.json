@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0103",
+  "github_issue": 136,
+  "occurrence": "GEO-0103@1.1",
+  "task": "b83b6930d25f",
+  "lineage": "vmpipe:b83b6930d25f",
+  "branch": "vmpipe/b83b6930d25f",
+  "baseline_sha": "1a71a8c2606cf37682f7a5f5126560d913dfbf2a",
+  "writer": "Codex/vmpipe",
+  "owner": "Catalog",
+  "consumer": "Identity (referência opaca)",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": true,
+  "gate": "PENDING_CI_RUN",
+  "surface": {
+    "Banco": "CONTRACT",
+    "API": "N/A",
+    "Frontend": "N/A",
+    "Geo": "N/A",
+    "IA": "N/A"
+  },
+  "runtime_claim": false,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "note": "UV_CACHE_DIR temporário para substituir o cache padrão somente leitura."
+  },
+  "changed_files": [
+    "05-contracts/geo_0103_modelar_licenseattestation_persistence.json",
+    "08-delivery/briefs/GEO-0103@1.1.md",
+    "08-delivery/file-plans/GEO-0103.md",
+    "08-delivery/issues/GEO-0103.md",
+    "08-delivery/test-plans/GEO-0103.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0103/1.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/contracts-public/geo_0103_modelar_licenseattestation_persistence.json",
+    "contexts/catalog/domain/data_source.py",
+    "contexts/catalog/domain/provider_policy.py",
+    "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/tests/test_provider_policy.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ],
+  "sha256": {
+    "contexts/catalog/contracts-public/geo_0103_modelar_licenseattestation_persistence.json": "fdc9b28c708967cff174ee5675f38ac0bb0cf02f5cf4837fb30732470ee2403d",
+    "05-contracts/geo_0103_modelar_licenseattestation_persistence.json": "fdc9b28c708967cff174ee5675f38ac0bb0cf02f5cf4837fb30732470ee2403d",
+    "contexts/catalog/contracts-public/examples/valid/found-0032.json": "966d24e925c6ca85850105fc91d847d30d4973bc1f0f7935fdb5a98255d69f75"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:13:44Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0103-uv-cache"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:13:44Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy strict passaram. mypy verificou 148 arquivos no alvo de produto.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0103-uv-cache"
+      }
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Pendente no CI do PR conforme a regra de execução do sandbox."
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:14:32Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes de unittest, com um skip condicional por ausência de snapshot local do GitHub Project. validate_architecture_docs.py --check passou.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0103-uv-cache"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database contexts/catalog/tests/test_provider_policy.py",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:13:43Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "18 passaram e 33 foram desmarcados pelo seletor. Integração do domínio e do contrato com repositório em memória."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/catalog/tests/test_provider_policy.py contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:13:44Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "151 passaram."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_f.py",
+      "started_at": "2026-11-28T18:13:42Z",
+      "finished_at": "2026-11-28T18:13:43Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS, sem erros."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "started_at": "2026-11-28T18:15:00Z",
+      "finished_at": "2026-11-28T18:15:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "159 contratos sincronizados; nenhuma divergência."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at": "2026-11-28T18:15:00Z",
+      "finished_at": "2026-11-28T18:15:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS no validador documental de prontidão."
+    },
+    {
+      "command": "Suíte pytest completa",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Pendente no CI do PR conforme a regra de execução do sandbox."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0103-FR-01",
+      "status": "PASS",
+      "observed": "18 testes de domínio, serviço e contrato. Aceite válido, bloqueios por vínculo, vigência e TTL, imutabilidade e paridade do registro com o evento versionado."
+    },
+    {
+      "criterion_id": "AC-GEO-0103-GATE-01",
+      "status": "PASS",
+      "observed": "FR-01 exercitado na superfície Banco=CONTRACT."
+    },
+    {
+      "criterion_id": "AC-GEO-0103-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "observed": "Suíte completa e make doctor pendentes do CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0103-GATE-03",
+      "status": "PASS",
+      "observed": "Registro de contratos sincronizado. Contrato novo e projeção byte a byte, fixture FOUND-0032 validado sem alteração."
+    },
+    {
+      "criterion_id": "AC-GEO-0103-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "observed": "Lineage, hashes e resultados locais registrados. Aguardando resultados de CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0103-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "observed": "Waiver humano registrado conforme ADR-084. Isolamento do commit, PR e prova de rollback ficam pendentes da publicação pelo vmpipe."
+    }
+  ],
+  "counts": {
+    "criteria": "6 = 1 FR + 5 gates, conforme a matriz canônica.",
+    "file_plan": "2671 → 2687 linhas e 1299 → 1315 PHASE_F_ADMIN. São 16 paths adicionais: 5 modificações técnicas, manifesto, projeção, brief e 8 registros do 10-audit. DELIVERY=1089 e EVIDENCE=283 porque o contrato e a evidência reutilizam as linhas planejadas.",
+    "collisions": "68 colisões registradas e resolvidas. As cinco colisões do candidato intermediário foram descartadas após corrigir a categoria das extensões no plano. O registro final é idêntico à baseline.",
+    "registry": "158 → 159 contratos, fontes e projeções por inclusão do contrato GEO-0103.",
+    "readiness": "2183 → 2186 arquivos e 450 → 453 JSONs pelo contrato, projeção e evidência. 3386 → 3394 links pela inclusão de um link na issue e sete no test plan."
+  },
+  "handoff": {
+    "decisions": [
+      "ADR-041",
+      "ADR-062",
+      "ADR-084",
+      "ADR-085"
+    ],
+    "dependencies": "Nenhuma dependência direta. Gate de sprint 1.1<-0.3.",
+    "limitations": [
+      "Banco em CONTRACT. A validação usou o repositório em memória já existente. Gravação, ordenação e unicidade no banco, emissão transacional de outbox e migrations pertencem ao runtime de persistência.",
+      "A divergência documental da revisão do sprint em 10-audit/phase-f-reviews fica fora da tarefa. O checklist do sprint requer aprovação independente e a ocorrência usa o waiver ADR-084. O validador da Fase F passou.",
+      "O fixture FOUND-0032 conserva o formato fechado. Os novos campos são construídos no teste e validados no contrato GEO-0103."
+    ],
+    "next_owner": "vmpipe para publicação e CI do PR. Catalog/Owner para review compensatório e integração.",
+    "rollback": "Antes da integração, descartar apenas o diff isolado da tarefa. Após integração, reverter o commit da ocorrência em branch dedicada sob review. O rollback não requer migration ou alteração de dados."
+  }
+}

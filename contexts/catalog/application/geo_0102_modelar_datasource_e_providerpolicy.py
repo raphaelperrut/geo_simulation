@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import datetime
 from typing import Protocol
 
@@ -46,8 +47,31 @@ class CatalogService:
         source: DataSource,
         at: datetime,
         attestation: LicenseAttestation | None = None,
+        *,
+        authenticated_principal_id: str | None = None,
+        authorized_project_id: str | None = None,
     ) -> DataSource:
+        """Register a source using the authenticated call context and stored terms digest."""
         policy = self._repository.get_policy(caller, source.provider_policy_id)
-        source.check_policy(policy, at, attestation)
+        try:
+            registered = self._repository.get_source(caller, source.source_id)
+        except NotFoundError:
+            registered = None
+        expected_text_hash = None
+        if registered is not None and (
+            registered.data_source_id,
+            registered.provider_policy_id,
+            registered.provider_id,
+        ) == (source.data_source_id, source.provider_policy_id, source.provider_id):
+            expected_text_hash = registered.license_text_hash
+
+        source = replace(source, license_text_hash=expected_text_hash)
+        source.check_policy(
+            policy,
+            at,
+            attestation,
+            authenticated_principal_id=authenticated_principal_id,
+            authorized_project_id=authorized_project_id,
+        )
         self._repository.save_source(caller, source)
         return source

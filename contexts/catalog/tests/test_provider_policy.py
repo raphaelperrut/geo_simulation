@@ -1,20 +1,26 @@
 """FOUND-0032 conformance: shared provider-policy v1 capabilities and Catalog bindings."""
 
 import copy
+import hmac
 import json
-from dataclasses import FrozenInstanceError, replace
+from dataclasses import FrozenInstanceError, asdict, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from uuid import UUID
 
 import pytest
+from jsonschema import Draft202012Validator
 
+from contexts.catalog.adapters.geo_0102_modelar_datasource_e_providerpolicy import (
+    InMemoryCatalogRepository,
+)
 from contexts.catalog.adapters.provider_policy import (
     CONTRACT_NAME,
     provider_policy_validator,
     validate_persistence_record,
 )
+from contexts.catalog.application.geo_0102_modelar_datasource_e_providerpolicy import CatalogService
 from contexts.catalog.domain.data_source import (
     WEB_MERCATOR_HALF_WORLD,
     Affine,
@@ -23,6 +29,7 @@ from contexts.catalog.domain.data_source import (
     GeoSpec,
     NoData,
     NoDataMode,
+    PolicyViolationError,
     Scope,
     SourceKind,
 )
@@ -38,6 +45,8 @@ PUBLIC = Path(__file__).resolve().parents[1] / "contracts-public"
 SCHEMA = json.loads((PUBLIC / "schemas/provider-policy.schema.json").read_text())
 CONTRACT = json.loads((PUBLIC / CONTRACT_NAME).read_text())
 VALIDATOR = provider_policy_validator()
+ATTESTATION_CONTRACT = PUBLIC / "geo_0103_modelar_licenseattestation_persistence.json"
+TERMS_HASH = hmac.digest(b"synthetic tenant key", b"terms v1", "sha256").hex()
 
 
 def fixture() -> dict[str, Any]:
@@ -62,8 +71,6 @@ def policy_from(record: dict[str, Any]) -> ProviderPolicy:
 
 
 def test_contract_and_examples() -> None:
-    from jsonschema import Draft202012Validator
-
     Draft202012Validator.check_schema(CONTRACT)
     VALIDATOR.validate(fixture())
     validate_persistence_record(fixture())
@@ -153,9 +160,10 @@ def test_frozen_domain_invariants() -> None:
             replace(policy, **changes)
 
 
-def test_data_source_and_attestation() -> None:
+@pytest.fixture
+def attestation_context() -> tuple[DataSource, ProviderPolicy, LicenseAttestation]:
     record = fixture()
-    policy = policy_from(record)
+    policy = replace(policy_from(record), tenant_id="tenant-a")
     half = WEB_MERCATOR_HALF_WORLD
     spec = GeoSpec(
         3857,
@@ -173,11 +181,8 @@ def test_data_source_and_attestation() -> None:
         spec,
         UUID(record["data_source"]["data_source_id"]),
         "google-satellite",
+        TERMS_HASH,
     )
-    with pytest.raises(ValueError):
-        replace(source, data_source_id=UUID(int=2))
-    with pytest.raises(ValueError):
-        replace(source, provider_id="")
     a = record["license_attestation"]
     attestation = LicenseAttestation(
         attestation_id=UUID(a["attestation_id"]),
@@ -186,12 +191,22 @@ def test_data_source_and_attestation() -> None:
         policy_version=a["policy_version"],
         attested_by=a["attested_by"],
         attested_at=datetime.fromisoformat(a["attested_at"]),
+        tenant_id=source.tenant_id,
+        project_id="project-1",
+        source_id=source.source_id,
+        text_hash=TERMS_HASH,
     )
-    assert attestation.covers(policy, attestation.attested_at + timedelta(days=1))
-    assert not attestation.covers(policy, attestation.attested_at - timedelta(days=1))
-    assert not replace(attestation, policy_version="old").covers(policy, attestation.attested_at)
-    expired = replace(attestation, valid_until=attestation.attested_at + timedelta(days=1))
-    assert not expired.covers(policy, attestation.attested_at + timedelta(days=2))
+    return source, policy, attestation
+
+
+def test_data_source_and_attestation(
+    attestation_context: tuple[DataSource, ProviderPolicy, LicenseAttestation],
+) -> None:
+    source, policy, attestation = attestation_context
+    with pytest.raises(ValueError):
+        replace(source, data_source_id=UUID(int=2))
+    with pytest.raises(ValueError):
+        replace(source, provider_id="")
     with pytest.raises(ValueError):
         replace(attestation, attested_at=datetime(2026, 1, 1))
     with pytest.raises(ValueError):
@@ -200,6 +215,153 @@ def test_data_source_and_attestation() -> None:
         replace(attestation, attestation_id=UUID(int=3))
     with pytest.raises(ValueError):
         attestation.covers(policy, datetime(2026, 1, 1))
+    invalid_bindings: tuple[dict[str, Any], ...] = (
+        {"tenant_id": " "},
+        {"attested_by": ""},
+        {"project_id": " "},
+        {"source_id": ""},
+        {"text_hash": "f" * 32},
+        {"text_hash": "G" * 64},
+    )
+    for fields in invalid_bindings:
+        with pytest.raises(ValueError):
+            replace(attestation, **fields)
+
+
+@pytest.mark.integration_database
+@pytest.mark.parametrize(
+    "mismatch",
+    [
+        None,
+        "missing",
+        "expired",
+        "future",
+        "tenant_id",
+        "provider_id",
+        "provider_policy_id",
+        "policy_version",
+        "attested_by",
+        "project_id",
+        "source_id",
+        "text_hash",
+        "untrusted_hash",
+        "missing_principal",
+        "missing_project",
+        "replaced_source",
+    ],
+)
+def test_license_acceptance_uses_authorized_scope_and_registered_terms(
+    attestation_context: tuple[DataSource, ProviderPolicy, LicenseAttestation],
+    mismatch: str | None,
+) -> None:
+    source, policy, attestation = attestation_context
+    repo = InMemoryCatalogRepository()
+    repo.save_policy(source.scope, policy)
+    repo.save_source(source.scope, source)
+    service = CatalogService(repo)
+    request_source = replace(source, license_text_hash=None)
+    at = attestation.attested_at + timedelta(hours=1)
+    candidate: LicenseAttestation | None = attestation
+    principal: str | None = attestation.attested_by
+    project: str | None = attestation.project_id
+    if mismatch == "missing":
+        candidate = None
+    elif mismatch == "missing_principal":
+        principal = None
+    elif mismatch == "missing_project":
+        project = None
+    elif mismatch == "expired":
+        candidate = replace(attestation, valid_until=at)
+    elif mismatch == "future":
+        candidate = replace(attestation, attested_at=at + timedelta(seconds=1))
+    elif mismatch == "untrusted_hash":
+        request_source = replace(source, license_text_hash="b" * 64)
+        candidate = replace(attestation, text_hash="b" * 64)
+    elif mismatch == "replaced_source":
+        request_source = replace(source, data_source_id=attestation.attestation_id)
+    elif mismatch is not None:
+        changed_binding: dict[str, Any] = {mismatch: "c" * 64}
+        candidate = replace(attestation, **changed_binding)
+    caller = {"authenticated_principal_id": principal, "authorized_project_id": project}
+    if mismatch is None:
+        assert (
+            service.register_source(source.scope, request_source, at, candidate, **caller) == source
+        )
+    else:
+        with pytest.raises(PolicyViolationError):
+            service.register_source(source.scope, request_source, at, candidate, **caller)
+    assert repo.get_source(source.scope, source.source_id) == source
+
+
+@pytest.mark.integration_database
+def test_license_acceptance_never_extends_cache_ttl_or_policy_permissions(
+    attestation_context: tuple[DataSource, ProviderPolicy, LicenseAttestation],
+) -> None:
+    source, policy, attestation = attestation_context
+    policy = replace(policy, can_cache_temporarily=True, maximum_cache_ttl_seconds=60)
+    at = attestation.attested_at + timedelta(seconds=60)
+    binding: dict[str, Any] = {
+        "authenticated_principal_id": attestation.attested_by,
+        "authorized_project_id": attestation.project_id,
+        "source_id": source.source_id,
+        "expected_text_hash": source.license_text_hash,
+    }
+    assert (
+        policy.evaluate("can_cache_temporarily", at, attestation, cache_age_seconds=59, **binding)
+        == "ALLOW"
+    )
+    for age in (60, 61):
+        assert (
+            policy.evaluate(
+                "can_cache_temporarily", at, attestation, cache_age_seconds=age, **binding
+            )
+            == "DENY"
+        )
+    assert policy.evaluate("can_persist_source_pixels", at, attestation, **binding) == "DENY"
+    expired = replace(attestation, valid_until=at)
+    assert policy.evaluate("can_view", at, expired, **binding) == "DENY"
+    assert policy.evaluate("can_view", at, None, **binding) == "REQUIRE_ATTESTATION"
+
+
+@pytest.mark.integration_database
+def test_license_acceptance_audit_record_and_versioned_outbox_payload(
+    attestation_context: tuple[DataSource, ProviderPolicy, LicenseAttestation],
+) -> None:
+    _, _, attestation = attestation_context
+    with pytest.raises(FrozenInstanceError):
+        attestation.attested_at += timedelta(seconds=1)  # type: ignore[misc]
+    with pytest.raises(FrozenInstanceError):
+        attestation.source_id = "other-source"  # type: ignore[misc]
+    contract = json.loads(ATTESTATION_CONTRACT.read_text())
+    Draft202012Validator.check_schema(contract)
+    validator = Draft202012Validator(contract, format_checker=Draft202012Validator.FORMAT_CHECKER)
+    event_validator = validator.evolve(
+        schema={**contract, "$ref": "#/$defs/LicenseAttestationCreated"}
+    )
+    renewed = replace(
+        attestation,
+        attestation_id=UUID(int=attestation.attestation_id.int + 1),
+        attested_at=attestation.attested_at + timedelta(seconds=1),
+    )
+    for accepted in (attestation, renewed):
+        row = asdict(accepted)
+        row.update(
+            attestation_id=str(accepted.attestation_id),
+            attested_at=accepted.attested_at.isoformat(),
+        )
+        validator.validate(row)
+        event = {
+            "event_type": "LicenseAttestationCreated",
+            "schema_version": "1.0.0",
+            "payload": row,
+        }
+        event_validator.validate(event)
+        assert list(
+            event_validator.iter_errors({**event, "payload": {**row, "terms_text": "cleartext"}})
+        )
+        assert list(validator.iter_errors({**row, "attested_at": "2026-07-15T18:30:00"}))
+    assert renewed.attestation_id.int > attestation.attestation_id.int
+    assert renewed.attested_at > attestation.attested_at
 
 
 @pytest.mark.parametrize(

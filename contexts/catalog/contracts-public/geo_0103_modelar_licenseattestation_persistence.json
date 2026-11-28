@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/geo-0103-license-attestation-persistence.schema.json",
+  "title": "Catalog LicenseAttestation persistence contract v1",
+  "description": "GEO-0103@1.1, AC-GEO-0103-FR-01. Catalog owns the append-only record. Identity references are opaque. This contract defines persistence and outbox requirements for a future adapter.",
+  "$ref": "#/$defs/attestation",
+  "$defs": {
+    "opaque_id": {"type": "string", "pattern": "\\S"},
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])[Tt]([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?([Zz]|[+-]([01][0-9]|2[0-3]):[0-5][0-9])$"
+    },
+    "attestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attestation_id", "tenant_id", "provider_policy_id", "provider_id",
+        "policy_version", "attested_by", "project_id", "source_id", "text_hash", "attested_at"
+      ],
+      "properties": {
+        "attestation_id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
+        },
+        "tenant_id": {"$ref": "#/$defs/opaque_id"},
+        "provider_policy_id": {"$ref": "#/$defs/opaque_id"},
+        "provider_id": {"$ref": "#/$defs/opaque_id"},
+        "policy_version": {"$ref": "#/$defs/opaque_id"},
+        "attested_by": {"$ref": "#/$defs/opaque_id"},
+        "project_id": {"$ref": "#/$defs/opaque_id"},
+        "source_id": {"$ref": "#/$defs/opaque_id"},
+        "text_hash": {"type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[0-9a-f]{64}$"},
+        "attested_at": {"$ref": "#/$defs/timestamp"},
+        "valid_until": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]}
+      }
+    },
+    "LicenseAttestationCreated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_type", "schema_version", "payload"],
+      "properties": {
+        "event_type": {"const": "LicenseAttestationCreated"},
+        "schema_version": {"const": "1.0.0"},
+        "payload": {"$ref": "#/$defs/attestation"}
+      }
+    }
+  },
+  "x-persistence": {
+    "owner": "Catalog",
+    "mode": "CONTRACT",
+    "authorization": [
+      "Derive attested_by and project_id from the authorized server-side call. Before writing, verify that principal, project, source and ProviderPolicy belong to the same tenant and that the caller may use the source in the project.",
+      "Use the tenant_id of the selected ProviderPolicy and the expected terms digest from the authorized source record. Scope lookups, uniqueness and conflict handling to the tenant so conflicts cannot disclose another tenant's data.",
+      "project_id and source_id are opaque references without cross-context foreign keys."
+    ],
+    "text_hash": {
+      "algorithm": "HMAC-SHA-256",
+      "key_scope": "tenant",
+      "encoding": "lowercase hexadecimal",
+      "canonicalization": "Use the authoritative terms text, convert CRLF and CR to LF, normalize to Unicode NFC, then encode as UTF-8. Preserve all other whitespace and the final newline if present.",
+      "handling": "Persist and publish only the digest. Do not persist or expose the cleartext terms or the HMAC key in attestation records, events or logs."
+    },
+    "invariants": [
+      "Generate UUIDv7 and timezone-aware attested_at at acceptance with the server clock. Reject client-supplied or backdated acceptance times. Issue incrementally ordered UUIDv7 identifiers for acceptances sharing a timestamp.",
+      "valid_until may be omitted or null. When present it must be timezone-aware and strictly after attested_at. Evaluate the window as [attested_at, valid_until). Expired attestations deny and expiry is never extended in place.",
+      "Pin policy_version, provider_policy_id and provider_id. A changed policy version requires a new acceptance with no automatic migration.",
+      "Append only. Neither the binding nor the acceptance timestamp or expiry may be updated or deleted. Explicit re-attestation inserts a row with a fresh UUIDv7 and a new acceptance timestamp.",
+      "Enforce one canonical binding for the same tenant, principal, project, source and digest. Serialize acceptance creation per binding and scope retry idempotency to the binding and the acceptance it supersedes. Retries return the same acceptance. Explicit re-attestation appends its successor without overwriting history."
+    ],
+    "indexes": [
+      {"record": "binding", "fields": ["tenant_id", "attested_by", "project_id", "source_id", "text_hash"], "unique": true},
+      {"record": "attestation", "fields": ["tenant_id", "provider_policy_id"]},
+      {"record": "attestation", "fields": ["tenant_id", "attested_by", "valid_until"]}
+    ],
+    "outbox": {
+      "event": "#/$defs/LicenseAttestationCreated",
+      "invariant": "Append the record and its event atomically. The event payload preserves every persisted attestation field and value; deduplicate by tenant and attestation_id."
+    }
+  }
+}

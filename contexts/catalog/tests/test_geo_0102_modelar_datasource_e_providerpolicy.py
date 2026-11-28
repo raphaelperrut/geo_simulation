@@ -595,6 +595,8 @@ def test_check_policy_is_fail_closed_on_validity_attestation_and_capability(
     needs = policy(required_attestation=True)
     with pytest.raises(PolicyViolationError):
         src.check_policy(needs, NOW)
+    src = replace(src, license_text_hash="a" * 64)
+    caller = {"authenticated_principal_id": "owner", "authorized_project_id": "project-1"}
     att = LicenseAttestation(
         UUID("01900000-0000-7000-8000-000000000104"),
         "pol-1",
@@ -602,12 +604,16 @@ def test_check_policy_is_fail_closed_on_validity_attestation_and_capability(
         "1",
         "owner",
         NOW - timedelta(hours=1),
+        A.tenant_id,
+        "project-1",
+        src.source_id,
+        "a" * 64,
     )
-    src.check_policy(needs, NOW, att)
+    src.check_policy(needs, NOW, att, **caller)
     with pytest.raises(PolicyViolationError):
-        src.check_policy(replace(needs, can_view=False), NOW, att)
+        src.check_policy(replace(needs, can_view=False), NOW, att, **caller)
     with pytest.raises(PolicyViolationError):
-        src.check_policy(replace(needs, policy_version="2"), NOW, att)
+        src.check_policy(replace(needs, policy_version="2"), NOW, att, **caller)
     assert policy().evaluate("unknown_capability", NOW) == "DENY"
 
 

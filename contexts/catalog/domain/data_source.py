@@ -288,6 +288,7 @@ class DataSource:
     spec: GeoSpec
     data_source_id: UUID
     provider_id: str
+    license_text_hash: str | None = None
 
     def __post_init__(self) -> None:
         require_id("source_id", self.source_id)
@@ -307,6 +308,9 @@ class DataSource:
         policy: ProviderPolicy,
         at: datetime,
         attestation: LicenseAttestation | None = None,
+        *,
+        authenticated_principal_id: str | None = None,
+        authorized_project_id: str | None = None,
     ) -> None:
         """Single enforcement point; raises unless every capability of the kind is ALLOWed."""
         if policy.tenant_id != self.scope.tenant_id:
@@ -320,7 +324,15 @@ class DataSource:
         if not required:
             raise PolicyViolationError(f"no permission rule for {self.kind}")
         for capability in required:
-            decision = policy.evaluate(capability, at, attestation)
+            decision = policy.evaluate(
+                capability,
+                at,
+                attestation,
+                authenticated_principal_id=authenticated_principal_id,
+                authorized_project_id=authorized_project_id,
+                source_id=self.source_id,
+                expected_text_hash=self.license_text_hash,
+            )
             if decision != "ALLOW":
                 raise PolicyViolationError(
                     f"policy {policy.provider_policy_id} denies {capability} for {self.kind}: "
