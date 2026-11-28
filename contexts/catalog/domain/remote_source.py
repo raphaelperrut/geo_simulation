@@ -9,8 +9,8 @@ from dataclasses import dataclass
 from urllib.parse import urlsplit
 from uuid import UUID
 
+from contexts.catalog.domain.data_source import DataSource
 from contexts.catalog.domain.provider_policy import (
-    DataSource,
     LicenseAttestation,
     ProviderPolicy,
     _require_text,

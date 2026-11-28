@@ -5,7 +5,10 @@ import json
 import math
 import sqlite3
 import struct
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from uuid import UUID
 
 import pytest
 
@@ -23,7 +26,8 @@ from contexts.catalog.application.geo_0102_modelar_datasource_e_providerpolicy i
     CrossTenantAccessError,
     NotFoundError,
 )
-from contexts.catalog.domain.geo_0102_modelar_datasource_e_providerpolicy import (
+from contexts.catalog.domain.data_source import (
+    KIND_CAPABILITIES,
     WEB_MERCATOR_HALF_WORLD,
     Affine,
     Bounds,
@@ -34,11 +38,11 @@ from contexts.catalog.domain.geo_0102_modelar_datasource_e_providerpolicy import
     NoData,
     NoDataMode,
     PolicyViolationError,
-    ProviderPolicy,
     Scope,
     SourceKind,
     build_mosaic_spec,
 )
+from contexts.catalog.domain.provider_policy import CAPABILITIES, LicenseAttestation, ProviderPolicy
 
 pytestmark = pytest.mark.geo
 
@@ -48,6 +52,8 @@ CONTRACT = (
 )
 A = Scope("tenant-a", "org-a")
 B = Scope("tenant-b", "org-b")
+NOW = datetime(2026, 11, 28, tzinfo=UTC)
+DS_ID = UUID("01900000-0000-7000-8000-000000000102")
 TOL = 1e-9  # documented comparison tolerance (see domain REL_TOL / ABS_TOL)
 
 # ------------------------------------------------------------------ synthetic fixtures
@@ -194,13 +200,26 @@ def source(kind: SourceKind, tmp_path: Path, scope: Scope = A, **kw: str) -> Dat
         location=f"opaque://{kind.value.lower()}",
         provider_policy_id="pol-1",
         spec=spec_for(kind, tmp_path),
+        data_source_id=DS_ID,
+        provider_id="provider",
     )
 
 
-def policy(scope: Scope = A, kinds: frozenset[SourceKind] | None = None) -> ProviderPolicy:
-    return ProviderPolicy(
-        scope, "pol-1", "provider", kinds or frozenset(SourceKind), True, False, True
-    )
+def policy(scope: Scope = A, **overrides: object) -> ProviderPolicy:
+    """Canonical (FOUND-0032) policy granting every capability unless overridden."""
+    fields: dict[str, object] = {
+        "artifact_id": UUID("01900000-0000-7000-8000-000000000103"),
+        "provider_policy_id": "pol-1",
+        "provider_id": "provider",
+        "policy_version": "1",
+        "effective_from": NOW - timedelta(days=1),
+        **dict.fromkeys(CAPABILITIES, True),
+        "maximum_cache_ttl_seconds": 60,
+        "required_attestation": False,
+        "default_decision": "DENY",
+        "tenant_id": scope.tenant_id,
+    }
+    return ProviderPolicy(**{**fields, **overrides})  # type: ignore[arg-type]
 
 
 # ------------------------------------------------------- GEO_NUMERIC_FIXTURE: 8 kinds, values
@@ -347,23 +366,23 @@ def test_tile_kind_rejects_wrong_crs_matrix_or_nodata(tmp_path: Path) -> None:
         GeoSpec(3857, good.transform, good.bounds, NoData(NoDataMode.VALUE, 0.0)),
     ):
         with pytest.raises(InvalidGeoSpecError):
-            DataSource(A, "s", "p", SourceKind.XYZ, "loc", "pol-1", bad)
+            DataSource(A, "s", "p", SourceKind.XYZ, "loc", "pol-1", bad, DS_ID, "provider")
 
 
 def test_raster_kinds_reject_alpha_and_wms_requires_alpha() -> None:
     spec = parse_geotiff(make_tiff())[0]
     alpha = GeoSpec(spec.epsg, spec.transform, spec.bounds, NoData(NoDataMode.ALPHA))
     with pytest.raises(InvalidGeoSpecError):
-        DataSource(A, "s", "p", SourceKind.GEOTIFF, "loc", "pol-1", alpha)
+        DataSource(A, "s", "p", SourceKind.GEOTIFF, "loc", "pol-1", alpha, DS_ID, "provider")
     with pytest.raises(InvalidGeoSpecError):
-        DataSource(A, "s", "p", SourceKind.WMS, "loc", "pol-1", spec)
+        DataSource(A, "s", "p", SourceKind.WMS, "loc", "pol-1", spec, DS_ID, "provider")
 
 
 def test_unanchored_transform_rejected() -> None:
     spec = parse_geotiff(make_tiff())[0]
     shifted = GeoSpec(4326, Affine(0.01, 0, 10.5, 0, -0.01, 20.0), spec.bounds, spec.nodata)
     with pytest.raises(InvalidGeoSpecError):
-        DataSource(A, "s", "p", SourceKind.GEOTIFF, "loc", "pol-1", shifted)
+        DataSource(A, "s", "p", SourceKind.GEOTIFF, "loc", "pol-1", shifted, DS_ID, "provider")
 
 
 @pytest.mark.parametrize(
@@ -476,30 +495,28 @@ def test_mosaic_single_tile_equals_tile() -> None:
 # ------------------------------------------------------- ProviderPolicy / ownership (Phase A)
 
 
-def test_policy_requires_explicit_flags_and_kinds() -> None:
-    with pytest.raises(PolicyViolationError):
-        ProviderPolicy(A, "p", "g", frozenset(), True, True, True)
-    with pytest.raises(PolicyViolationError):
-        ProviderPolicy(A, "p", "g", frozenset({"XYZ"}), True, True, True)  # type: ignore[arg-type]
-    with pytest.raises(PolicyViolationError):
-        ProviderPolicy(A, "p", "g", frozenset({SourceKind.XYZ}), 1, True, True)  # type: ignore[arg-type]
+def test_policy_requires_explicit_flags_and_default_deny() -> None:
+    with pytest.raises(ValueError):
+        policy(can_view=1)
+    with pytest.raises(ValueError):
+        policy(default_decision="MAYBE")
     with pytest.raises(TypeError):
-        ProviderPolicy(A, "p", "g", frozenset({SourceKind.XYZ}))  # type: ignore[call-arg]
+        ProviderPolicy(UUID(int=0))  # type: ignore[call-arg]
+    bare = {k: v for k, v in policy().__dict__.items() if k != "default_decision"}
+    assert ProviderPolicy(**bare).default_decision == "DENY"
 
 
 @pytest.mark.parametrize("bad", ["", " ", None, 0, " x", "x "])
 def test_no_implicit_owner_or_empty_ids(bad: object, tmp_path: Path) -> None:
     spec = spec_for(SourceKind.XYZ, tmp_path)
     with pytest.raises(InvalidIdentifierError):
-        DataSource(A, "s", bad, SourceKind.XYZ, "l", "pol-1", spec)  # type: ignore[arg-type]
+        DataSource(A, "s", bad, SourceKind.XYZ, "l", "pol-1", spec, DS_ID, "provider")  # type: ignore[arg-type]
     with pytest.raises(InvalidIdentifierError):
-        DataSource(A, bad, "p", SourceKind.XYZ, "l", "pol-1", spec)  # type: ignore[arg-type]
+        DataSource(A, bad, "p", SourceKind.XYZ, "l", "pol-1", spec, DS_ID, "provider")  # type: ignore[arg-type]
     with pytest.raises(InvalidIdentifierError):
         Scope(bad, "o")  # type: ignore[arg-type]
     with pytest.raises(InvalidIdentifierError):
         Scope("t", bad)  # type: ignore[arg-type]
-    with pytest.raises(InvalidIdentifierError):
-        ProviderPolicy(A, bad, "g", frozenset(SourceKind), True, True, True)  # type: ignore[arg-type]
 
 
 def test_owner_principal_is_required_positional() -> None:
@@ -516,30 +533,97 @@ def service() -> tuple[CatalogService, InMemoryCatalogRepository]:
 def test_service_registers_every_kind_with_policy(kind: SourceKind, tmp_path: Path) -> None:
     svc, repo = service()
     svc.register_policy(A, policy())
-    svc.register_source(A, source(kind, tmp_path))
+    svc.register_source(A, source(kind, tmp_path), NOW)
     assert repo.get_source(A, f"src-{kind.value.lower()}").kind is kind
 
 
 def test_policy_must_exist_and_permit_kind(tmp_path: Path) -> None:
     svc, _ = service()
     with pytest.raises(NotFoundError):
-        svc.register_source(A, source(SourceKind.XYZ, tmp_path))
-    svc.register_policy(A, policy(kinds=frozenset({SourceKind.GEOTIFF})))
+        svc.register_source(A, source(SourceKind.XYZ, tmp_path), NOW)
+    svc.register_policy(A, policy(can_persist_source_pixels=False, can_create_derivative=False))
     with pytest.raises(PolicyViolationError):
-        svc.register_source(A, source(SourceKind.XYZ, tmp_path))
-    svc.register_source(A, source(SourceKind.GEOTIFF, tmp_path))
+        svc.register_source(A, source(SourceKind.GEOTIFF, tmp_path), NOW)
+    with pytest.raises(PolicyViolationError):
+        svc.register_source(A, source(SourceKind.LOCAL_MOSAIC, tmp_path), NOW)
+    svc.register_source(A, source(SourceKind.XYZ, tmp_path), NOW)
 
 
-def test_policy_scope_mismatch_is_violation(tmp_path: Path) -> None:
+def test_every_kind_has_a_permission_rule() -> None:
+    assert set(KIND_CAPABILITIES) == set(SourceKind)
+    assert all(set(caps) <= set(CAPABILITIES) for caps in KIND_CAPABILITIES.values())
+
+
+def test_unknown_kind_is_denied_by_default(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     src = source(SourceKind.XYZ, tmp_path)
+    monkeypatch.delitem(KIND_CAPABILITIES, SourceKind.XYZ)
     with pytest.raises(PolicyViolationError):
-        src.check_policy(policy(scope=Scope("tenant-a", "org-z")))
+        src.check_policy(policy(), NOW)
+
+
+def test_policy_tenant_mismatch_is_cross_tenant_and_binding_mismatch_is_violation(
+    tmp_path: Path,
+) -> None:
+    src = source(SourceKind.XYZ, tmp_path)
+    with pytest.raises(CrossTenantAccessError):
+        src.check_policy(policy(scope=B), NOW)
+    with pytest.raises(CrossTenantAccessError):
+        src.check_policy(policy(tenant_id=None), NOW)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(policy(provider_policy_id="other"), NOW)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(policy(provider_id="other"), NOW)
+
+
+def test_check_policy_is_fail_closed_on_validity_attestation_and_capability(
+    tmp_path: Path,
+) -> None:
+    src = source(SourceKind.GOOGLE_SATELLITE, tmp_path)
+    src.check_policy(policy(), NOW)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(policy(can_view=False), NOW)
+    with pytest.raises(PolicyViolationError):  # expired
+        src.check_policy(policy(effective_until=NOW), NOW)
+    with pytest.raises(PolicyViolationError):  # not yet effective
+        src.check_policy(policy(), NOW - timedelta(days=2))
+    with pytest.raises(ValueError):  # naive time is rejected, never assumed
+        src.check_policy(policy(), datetime(2026, 11, 28))  # noqa: DTZ001
+    # default_decision ALLOW never grants a false capability
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(policy(can_view=False, default_decision="ALLOW"), NOW)
+    # attestation is a prerequisite and never a grant
+    needs = policy(required_attestation=True)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(needs, NOW)
+    att = LicenseAttestation(
+        UUID("01900000-0000-7000-8000-000000000104"),
+        "pol-1",
+        "provider",
+        "1",
+        "owner",
+        NOW - timedelta(hours=1),
+    )
+    src.check_policy(needs, NOW, att)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(replace(needs, can_view=False), NOW, att)
+    with pytest.raises(PolicyViolationError):
+        src.check_policy(replace(needs, policy_version="2"), NOW, att)
+    assert policy().evaluate("unknown_capability", NOW) == "DENY"
+
+
+def test_data_source_keeps_published_identity_invariants(tmp_path: Path) -> None:
+    src = source(SourceKind.XYZ, tmp_path)
+    assert src.tenant_id == A.tenant_id
+    with pytest.raises(ValueError):
+        replace(src, data_source_id=UUID(int=2))
+    with pytest.raises(ValueError):
+        replace(src, provider_id=" ")
 
 
 def test_cross_tenant_read_and_write_denied(tmp_path: Path) -> None:
     svc, repo = service()
     svc.register_policy(A, policy())
-    svc.register_source(A, source(SourceKind.XYZ, tmp_path))
+    svc.register_source(A, source(SourceKind.XYZ, tmp_path), NOW)
     with pytest.raises(CrossTenantAccessError):
         repo.get_source(B, "src-xyz")
     with pytest.raises(CrossTenantAccessError):
@@ -565,10 +649,14 @@ def test_unknown_records_not_found() -> None:
 
 def test_catalog_does_not_import_other_contexts() -> None:
     folder = ROOT / "contexts/catalog"
-    for layer in ("domain", "application", "adapters"):
-        tree = ast.parse(
-            (folder / layer / "geo_0102_modelar_datasource_e_providerpolicy.py").read_text()
-        )
+    modules = (
+        "domain/data_source.py",
+        "domain/provider_policy.py",
+        "application/geo_0102_modelar_datasource_e_providerpolicy.py",
+        "adapters/geo_0102_modelar_datasource_e_providerpolicy.py",
+    )
+    for module in modules:
+        tree = ast.parse((folder / module).read_text())
         for node in ast.walk(tree):
             names = [a.name for a in node.names] if isinstance(node, ast.Import) else []
             if isinstance(node, ast.ImportFrom) and node.module:

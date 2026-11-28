@@ -2,17 +2,18 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Protocol
 
-from contexts.catalog.domain.geo_0102_modelar_datasource_e_providerpolicy import (
-    DataSource,
-    ProviderPolicy,
-    Scope,
-)
+from contexts.catalog.domain.data_source import CrossTenantAccessError, DataSource, Scope
+from contexts.catalog.domain.provider_policy import LicenseAttestation, ProviderPolicy
 
-
-class CrossTenantAccessError(PermissionError):
-    """Raised when a caller touches a record outside its tenant/organization."""
+__all__ = [
+    "CatalogRepository",
+    "CatalogService",
+    "CrossTenantAccessError",
+    "NotFoundError",
+]
 
 
 class NotFoundError(LookupError):
@@ -39,8 +40,14 @@ class CatalogService:
         self._repository.save_policy(caller, policy)
         return policy
 
-    def register_source(self, caller: Scope, source: DataSource) -> DataSource:
+    def register_source(
+        self,
+        caller: Scope,
+        source: DataSource,
+        at: datetime,
+        attestation: LicenseAttestation | None = None,
+    ) -> DataSource:
         policy = self._repository.get_policy(caller, source.provider_policy_id)
-        source.check_policy(policy)
+        source.check_policy(policy, at, attestation)
         self._repository.save_source(caller, source)
         return source

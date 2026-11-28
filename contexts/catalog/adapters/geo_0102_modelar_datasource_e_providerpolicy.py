@@ -14,22 +14,22 @@ import xml.etree.ElementTree as ET  # noqa: S405 - offline, test/fixture documen
 from pathlib import Path
 
 from contexts.catalog.application.geo_0102_modelar_datasource_e_providerpolicy import (
-    CrossTenantAccessError,
     NotFoundError,
 )
-from contexts.catalog.domain.geo_0102_modelar_datasource_e_providerpolicy import (
+from contexts.catalog.domain.data_source import (
     TILE_SIZE,
     WEB_MERCATOR_HALF_WORLD,
     Affine,
     Bounds,
+    CrossTenantAccessError,
     DataSource,
     GeoSpec,
     InvalidGeoSpecError,
     NoData,
     NoDataMode,
-    ProviderPolicy,
     Scope,
 )
+from contexts.catalog.domain.provider_policy import ProviderPolicy
 
 MAX_LAT = 85.0511287798066
 OGC_PIXEL_SIZE = 0.00028
@@ -44,14 +44,19 @@ class InMemoryCatalogRepository:
 
     @staticmethod
     def _check(caller: Scope, existing: ProviderPolicy | DataSource | None) -> None:
-        if existing is not None and existing.scope != caller:
+        # Policies are tenant-scoped (public contract); sources are tenant + organization scoped.
+        if isinstance(existing, DataSource):
+            allowed = existing.scope == caller
+        else:
+            allowed = existing is None or existing.tenant_id == caller.tenant_id
+        if not allowed:
             raise CrossTenantAccessError("record belongs to another tenant or organization")
 
     def save_policy(self, caller: Scope, policy: ProviderPolicy) -> None:
-        if policy.scope != caller:
-            raise CrossTenantAccessError("caller scope differs from policy scope")
-        self._check(caller, self._policies.get(policy.policy_id))
-        self._policies[policy.policy_id] = policy
+        if policy.tenant_id != caller.tenant_id:
+            raise CrossTenantAccessError("caller tenant differs from policy tenant")
+        self._check(caller, self._policies.get(policy.provider_policy_id))
+        self._policies[policy.provider_policy_id] = policy
 
     def get_policy(self, caller: Scope, policy_id: str) -> ProviderPolicy:
         existing = self._policies.get(policy_id)

@@ -1,4 +1,7 @@
-"""GEO-0102 — DataSource and ProviderPolicy aggregates (pure domain, stdlib only).
+"""DataSource aggregate and GeoSpec values (pure domain, stdlib only; FOUND-0062 unification).
+
+The single ProviderPolicy lives in ``provider_policy``; this module depends on it, never the
+reverse. Policy decisions are delegated to ``ProviderPolicy.evaluate`` via ``check_policy``.
 
 Eight source kinds are represented (Google Satellite, WMS, WMTS, XYZ, GeoTIFF, COG, MBTiles and
 local mosaic). Every source declares CRS/EPSG, affine transform, bounds and nodata; the checks
@@ -11,7 +14,16 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from datetime import datetime
 from enum import StrEnum
+from uuid import UUID
+
+from contexts.catalog.domain.provider_policy import (
+    LicenseAttestation,
+    ProviderPolicy,
+    _require_text,
+    _require_uuid7,
+)
 
 # Documented tolerance: |a-b| <= max(abs_tol, REL_TOL*max(|a|,|b|)); abs_tol is expressed in
 # CRS units (degrees for EPSG:4326, metres for EPSG:3857).
@@ -47,6 +59,10 @@ class PolicyViolationError(DomainError):
     pass
 
 
+class CrossTenantAccessError(PermissionError):
+    """Raised when a caller or policy touches a record outside its tenant/organization."""
+
+
 class SourceKind(StrEnum):
     GOOGLE_SATELLITE = "GOOGLE_SATELLITE"
     WMS = "WMS"
@@ -58,6 +74,19 @@ class SourceKind(StrEnum):
     LOCAL_MOSAIC = "LOCAL_MOSAIC"
 
 
+# Structural per-kind permission (deny-by-default: a kind absent here is never permitted).
+# Remote kinds only need viewing; stored file kinds also persist source pixels; a local mosaic
+# composes sources into a derived product. ProviderPolicy.evaluate owns every decision.
+KIND_CAPABILITIES: dict[SourceKind, tuple[str, ...]] = {
+    SourceKind.GOOGLE_SATELLITE: ("can_view",),
+    SourceKind.WMS: ("can_view",),
+    SourceKind.WMTS: ("can_view",),
+    SourceKind.XYZ: ("can_view",),
+    SourceKind.GEOTIFF: ("can_view", "can_persist_source_pixels"),
+    SourceKind.COG: ("can_view", "can_persist_source_pixels"),
+    SourceKind.MBTILES: ("can_view", "can_persist_source_pixels"),
+    SourceKind.LOCAL_MOSAIC: ("can_view", "can_persist_source_pixels", "can_create_derivative"),
+}
 TILE_KINDS = frozenset(
     {SourceKind.GOOGLE_SATELLITE, SourceKind.WMTS, SourceKind.XYZ, SourceKind.MBTILES}
 )
@@ -243,33 +272,12 @@ def build_mosaic_spec(tiles: tuple[GeoSpec, ...]) -> GeoSpec:
 
 
 @dataclass(frozen=True, slots=True)
-class ProviderPolicy:
-    """What a provider allows; every flag is explicit (no permissive defaults)."""
-
-    scope: Scope
-    policy_id: str
-    provider: str
-    allowed_kinds: frozenset[SourceKind]
-    allows_cache: bool
-    allows_derivatives: bool
-    requires_license_attestation: bool
-
-    def __post_init__(self) -> None:
-        require_id("policy_id", self.policy_id)
-        require_id("provider", self.provider)
-        if not self.allowed_kinds or not all(isinstance(k, SourceKind) for k in self.allowed_kinds):
-            raise PolicyViolationError("allowed_kinds must be a non-empty set of SourceKind")
-        for name in ("allows_cache", "allows_derivatives", "requires_license_attestation"):
-            if not isinstance(getattr(self, name), bool):
-                raise PolicyViolationError(f"{name} must be an explicit boolean")
-
-    def permits(self, kind: SourceKind) -> bool:
-        return kind in self.allowed_kinds
-
-
-@dataclass(frozen=True, slots=True)
 class DataSource:
-    """Aggregate root. owner_principal_id is an opaque Identity id (no Identity write)."""
+    """Aggregate root. owner_principal_id is an opaque Identity id (no Identity write).
+
+    ``data_source_id`` (UUIDv7) and ``provider_id`` are the published FOUND-0032/0033 identity;
+    ``tenant_id`` is ``scope.tenant_id``.
+    """
 
     scope: Scope
     source_id: str
@@ -278,16 +286,43 @@ class DataSource:
     location: str
     provider_policy_id: str
     spec: GeoSpec
+    data_source_id: UUID
+    provider_id: str
 
     def __post_init__(self) -> None:
         require_id("source_id", self.source_id)
         require_id("owner_principal_id", self.owner_principal_id)
         require_id("location", self.location)
         require_id("provider_policy_id", self.provider_policy_id)
+        _require_uuid7(self.data_source_id, "data_source_id")
+        _require_text(self, "provider_id")
         validate_spec_for_kind(self.kind, self.spec)
 
-    def check_policy(self, policy: ProviderPolicy) -> None:
-        if policy.scope != self.scope or policy.policy_id != self.provider_policy_id:
-            raise PolicyViolationError("policy does not belong to this source scope/id")
-        if not policy.permits(self.kind):
-            raise PolicyViolationError(f"policy {policy.policy_id} does not permit {self.kind}")
+    @property
+    def tenant_id(self) -> str:
+        return self.scope.tenant_id
+
+    def check_policy(
+        self,
+        policy: ProviderPolicy,
+        at: datetime,
+        attestation: LicenseAttestation | None = None,
+    ) -> None:
+        """Single enforcement point; raises unless every capability of the kind is ALLOWed."""
+        if policy.tenant_id != self.scope.tenant_id:
+            raise CrossTenantAccessError("policy belongs to another tenant")
+        if (policy.provider_policy_id, policy.provider_id) != (
+            self.provider_policy_id,
+            self.provider_id,
+        ):
+            raise PolicyViolationError("policy does not belong to this source policy/provider")
+        required = KIND_CAPABILITIES.get(self.kind)
+        if not required:
+            raise PolicyViolationError(f"no permission rule for {self.kind}")
+        for capability in required:
+            decision = policy.evaluate(capability, at, attestation)
+            if decision != "ALLOW":
+                raise PolicyViolationError(
+                    f"policy {policy.provider_policy_id} denies {capability} for {self.kind}: "
+                    f"{decision}"
+                )
