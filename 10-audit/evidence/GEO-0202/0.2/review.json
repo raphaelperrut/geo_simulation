@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0202",
+  "github_issue": 129,
+  "occurrence": "GEO-0202@0.2",
+  "occurrence_role": "VALIDATION_ONLY",
+  "task": "21a6fc884b4f",
+  "lineage": "vmpipe:21a6fc884b4f",
+  "writer": "Claude/vmpipe",
+  "owner": "QA",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": false,
+  "closure_authority": "NO",
+  "recorded_at_utc": "2026-11-28T16:40:14Z",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "postgresql_postgis": "Not available in sandbox (no Docker socket, libpq absent). Database cases skipped with recorded justification; run with GEO0202_TEST_DATABASE=1 on the local compose stack."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0202@0.2.md",
+    "08-delivery/file-plans/GEO-0202.md",
+    "08-delivery/issues/GEO-0202.md",
+    "08-delivery/test-plans/GEO-0202.md",
+    "09-status/PROJECT_STATUS.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0202/0.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "tests/geo/__init__.py",
+    "tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/__init__.py",
+    "tests/integration/database/__init__.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff check: All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc ok; mypy --strict: Success: no issues found in 148 source files"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites and architecture documentation check passed (validate_architecture_docs --check PASS)."
+    },
+    {
+      "command": "pytest -q -m integration_database",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "29 passed, 7 skipped, 1152 deselected, 1 warning in 1.77s"
+    },
+    {
+      "command": "pytest -q -m geo",
+      "exit_code": 1,
+      "executed": true,
+      "summary": "288 passed, 2 skipped, 890 deselected, 1 warning, 8 errors in 2.61s | exit 1 caused by 8 PRE-EXISTING fixture errors in tests/geo/test_geo_2705_harness_de_captura_exportacao.py (identical without this change); GEO-0202 geo tests: 2 passed, 2 skipped (1 here + harness DB case, justified skip)."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    },
+    {
+      "command": "pytest (suite completa)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0202-FR-01",
+      "status": "PARTIAL",
+      "note": "@0.2: migration 0001/PostGIS validated statically; live DB cases skipped (no PostGIS in sandbox). Business schema is pending for @1.2."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-01",
+      "status": "BLOCKED",
+      "note": "Closure belongs to GEO-0202@1.2."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Full suite and doctor run in CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-03",
+      "status": "PASS",
+      "note": "Docs reconciled; no contract, schema, migration or production code changed."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "make lint/typecheck/test and pytest -m integration_database exited zero; pytest -m geo exit 1 from pre-existing GEO-2705 errors; doctor and full suite PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084."
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "58f6056f766c4685d8a8f8474e8696ef4c7cde026c36448b9f96f9630b6eb563",
+    "tests/geo/test_geo_0202_configurar_postgresql_postgis.py": "439d6553157a2418546dd3867879a6f434c9dc21108b5a229d8e53bfa70e55ff",
+    "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql": "9ef8bcf4d20b9c4fec531a8f1b2de9366a56e40baf45208d559bb706c2ecace1"
+  },
+  "handoff": {
+    "scope": "Validation tests only; infra/postgres and migrations from @0.1 unchanged.",
+    "pending": [
+      "Run live DB tests with GEO0202_TEST_DATABASE=1 on the local compose stack.",
+      "Full pytest suite and make doctor in CI."
+    ],
+    "next_owner": "Data/Migration Owner for GEO-0202@1.2",
+    "rollback": "Revert the isolated commit; no schema or runtime change."
+  }
+}

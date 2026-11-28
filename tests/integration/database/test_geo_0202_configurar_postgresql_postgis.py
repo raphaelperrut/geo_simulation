@@ -1,0 +1,105 @@
+"""GEO-0202@0.2 (VALIDATION_ONLY): valida PostGIS, migrations e integracao do banco.
+
+Valida o que @0.1 entregou (migration 0001, bootstrap, adapters). Schema de negocio e
+migrations owner-scoped pertencem a @1.2. Os casos que exigem banco real sao opt-in
+(GEO0202_TEST_DATABASE=1, stack docker-compose local); sem opt-in sao marcados skip
+com justificativa explicita.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+from pathlib import Path
+from types import ModuleType
+
+import pytest
+
+from infra.postgres.bootstrap import geo_0202_configurar_postgresql_postgis as setup
+
+pytestmark = pytest.mark.integration_database
+
+ROOT = Path(__file__).resolve().parents[3]
+MIGRATIONS = ROOT / "migrations" / "bootstrap"
+SKIP_REASON = "requires the dedicated local PostGIS stack (GEO0202_TEST_DATABASE=1, docker compose)"
+
+
+def test_migrations_are_ordered_and_only_0001_exists() -> None:
+    files = sorted(p.name for p in MIGRATIONS.glob("*.sql"))
+    assert files == ["0001_geo_0202_configurar_postgresql_postgis.sql"]
+    assert all(re.fullmatch(r"\d{4}_[a-z0-9_]+\.sql", name) for name in files)
+    assert MIGRATIONS / files[0] == setup.MIGRATION
+
+
+def test_migration_declares_postgis_without_business_schema() -> None:
+    sql = setup.MIGRATION.read_text(encoding="utf-8")
+    assert "CREATE EXTENSION postgis WITH SCHEMA postgis" in sql
+    assert sql.count("CREATE TABLE") == 1
+    assert "platform.schema_migrations" in sql
+
+
+def test_compose_has_no_hardcoded_secret() -> None:
+    compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
+    assert "postgis/postgis" in compose
+    for line in compose.splitlines():
+        if "POSTGRES_PASS" in line and ":" in line:
+            assert "${" in line.split(":", 1)[1]
+
+
+@pytest.fixture
+def driver() -> ModuleType:
+    if os.getenv("GEO0202_TEST_DATABASE") != "1":
+        pytest.skip(SKIP_REASON)
+    import psycopg
+
+    setup.bootstrap()
+    return psycopg
+
+
+def _admin(driver: ModuleType):  # type: ignore[no-untyped-def]
+    return driver.connect(
+        **setup.local_connection_settings(),  # type: ignore[attr-defined]
+        user=setup.required_setting("POSTGRES_USER"),  # type: ignore[attr-defined]
+        password=setup.required_setting("POSTGRES_PASSWORD"),  # type: ignore[attr-defined]
+    )
+
+
+def test_bootstrap_is_idempotent_and_ledger_matches_migration(driver: ModuleType) -> None:
+    assert setup.bootstrap() is False
+    with _admin(driver) as admin:
+        rows = admin.execute(
+            "SELECT version, content_sha256, lineage FROM platform.schema_migrations"
+        ).fetchall()
+    assert rows == [
+        ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1")
+    ]
+
+
+def test_postgis_extension_is_installed_and_functional(driver: ModuleType) -> None:
+    with _admin(driver) as admin:
+        version, schema = admin.execute(
+            """
+            SELECT e.extversion, n.nspname FROM pg_extension e
+            JOIN pg_namespace n ON n.oid = e.extnamespace WHERE e.extname = 'postgis'
+            """
+        ).fetchone()
+        assert schema == "postgis"
+        assert version
+        assert admin.execute("SELECT postgis.PostGIS_Version() <> ''").fetchone() == (True,)
+        assert admin.execute(
+            "SELECT count(*) FROM postgis.spatial_ref_sys WHERE srid = 4326"
+        ).fetchone() == (1,)
+
+
+def test_no_business_tables_exist_before_1_2(driver: ModuleType) -> None:
+    with _admin(driver) as admin:
+        tables = admin.execute(
+            """
+            SELECT n.nspname || '.' || c.relname FROM pg_class c
+            JOIN pg_namespace n ON n.oid = c.relnamespace
+            WHERE n.nspname IN ('platform', 'public', 'tenant_local') AND c.relkind IN ('r', 'p')
+            ORDER BY 1
+            """
+        ).fetchall()
+    assert tables == [("platform.schema_migrations",)]
