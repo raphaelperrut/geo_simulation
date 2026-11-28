@@ -5,7 +5,7 @@
 ## Implementação registrada nas specs
 
 - **Issues com status `DONE`:** 67/230.
-- **Ocorrências com status `DONE`:** 69/245.
+- **Ocorrências com status `DONE`:** 70/245.
 - Issues excepcionais sem sprint ficam fora destas contagens.
 - Uma issue com entregas parciais pode ter ocorrências com status diferentes.
   A autoridade de encerramento consta na matriz de ocorrências.
@@ -19,7 +19,7 @@
 | A0.3 | 14/14 | [`FOUND-0029@A0.3`](../08-delivery/briefs/FOUND-0029@A0.3.md), [`FOUND-0030@A0.3`](../08-delivery/briefs/FOUND-0030@A0.3.md), [`FOUND-0031@A0.3`](../08-delivery/briefs/FOUND-0031@A0.3.md), [`FOUND-0032@A0.3`](../08-delivery/briefs/FOUND-0032@A0.3.md), [`FOUND-0033@A0.3`](../08-delivery/briefs/FOUND-0033@A0.3.md), [`FOUND-0034@A0.3`](../08-delivery/briefs/FOUND-0034@A0.3.md), [`FOUND-0035@A0.3`](../08-delivery/briefs/FOUND-0035@A0.3.md), [`FOUND-0036@A0.3`](../08-delivery/briefs/FOUND-0036@A0.3.md), [`FOUND-0037@A0.3`](../08-delivery/briefs/FOUND-0037@A0.3.md), [`FOUND-0038@A0.3`](../08-delivery/briefs/FOUND-0038@A0.3.md), [`FOUND-0039@A0.3`](../08-delivery/briefs/FOUND-0039@A0.3.md), [`FOUND-0040@A0.3`](../08-delivery/briefs/FOUND-0040@A0.3.md), [`FOUND-0041@A0.3`](../08-delivery/briefs/FOUND-0041@A0.3.md), [`FOUND-0042@A0.3`](../08-delivery/briefs/FOUND-0042@A0.3.md) |
 | A0.4 | 14/14 | [`FOUND-0043@A0.4`](../08-delivery/briefs/FOUND-0043@A0.4.md), [`FOUND-0044@A0.4`](../08-delivery/briefs/FOUND-0044@A0.4.md), [`FOUND-0045@A0.4`](../08-delivery/briefs/FOUND-0045@A0.4.md), [`FOUND-0046@A0.4`](../08-delivery/briefs/FOUND-0046@A0.4.md), [`FOUND-0047@A0.4`](../08-delivery/briefs/FOUND-0047@A0.4.md), [`FOUND-0048@A0.4`](../08-delivery/briefs/FOUND-0048@A0.4.md), [`FOUND-0049@A0.4`](../08-delivery/briefs/FOUND-0049@A0.4.md), [`FOUND-0050@A0.4`](../08-delivery/briefs/FOUND-0050@A0.4.md), [`FOUND-0051@A0.4`](../08-delivery/briefs/FOUND-0051@A0.4.md), [`FOUND-0052@A0.4`](../08-delivery/briefs/FOUND-0052@A0.4.md), [`FOUND-0053@A0.4`](../08-delivery/briefs/FOUND-0053@A0.4.md), [`FOUND-0054@A0.4`](../08-delivery/briefs/FOUND-0054@A0.4.md), [`FOUND-0055@A0.4`](../08-delivery/briefs/FOUND-0055@A0.4.md), [`FOUND-0056@A0.4`](../08-delivery/briefs/FOUND-0056@A0.4.md) |
 | 0.1 | 5/5 | [`GEO-0001@0.1`](../08-delivery/briefs/GEO-0001@0.1.md), [`GEO-0004@0.1`](../08-delivery/briefs/GEO-0004@0.1.md), [`GEO-0005@0.1`](../08-delivery/briefs/GEO-0005@0.1.md), [`GEO-0201@0.1`](../08-delivery/briefs/GEO-0201@0.1.md), [`GEO-0202@0.1`](../08-delivery/briefs/GEO-0202@0.1.md) |
-| 0.2 | 3/5 | [`GEO-0201@0.2`](../08-delivery/briefs/GEO-0201@0.2.md), [`GEO-1007@0.2`](../08-delivery/briefs/GEO-1007@0.2.md), [`GEO-2705@0.2`](../08-delivery/briefs/GEO-2705@0.2.md) |
+| 0.2 | 4/5 | [`GEO-0201@0.2`](../08-delivery/briefs/GEO-0201@0.2.md), [`GEO-0202@0.2`](../08-delivery/briefs/GEO-0202@0.2.md), [`GEO-1007@0.2`](../08-delivery/briefs/GEO-1007@0.2.md), [`GEO-2705@0.2`](../08-delivery/briefs/GEO-2705@0.2.md) |
 | 0.3 | 3/3 | [`GEO-0002@0.3`](../08-delivery/briefs/GEO-0002@0.3.md), [`GEO-0003@0.3`](../08-delivery/briefs/GEO-0003@0.3.md), [`GEO-0005@0.3`](../08-delivery/briefs/GEO-0005@0.3.md) |
 | 1.1 | 2/5 | [`GEO-0101@1.1`](../08-delivery/briefs/GEO-0101@1.1.md), [`GEO-0102@1.1`](../08-delivery/briefs/GEO-0102@1.1.md) |
 | 1.2 | 0/7 | — |
