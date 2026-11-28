@@ -1,4 +1,4 @@
-"""Entrypoint FastAPI (GEO-0201@0.1): app, healthcheck e OpenAPI automático (/docs, /openapi.json).
+"""Composition root FastAPI com healthcheck, OpenAPI e tratamento global de erros.
 
 Host/porta vêm de variáveis de ambiente (API_HOST/API_PORT); nenhum segredo é lido ou embutido.
 """
@@ -6,13 +6,90 @@ Host/porta vêm de variáveis de ambiente (API_HOST/API_PORT); nenhum segredo é
 from __future__ import annotations
 
 import os
+from collections.abc import Mapping
+from http import HTTPStatus
+from uuid import uuid4
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exception_handlers import http_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, Response
+from starlette.exceptions import HTTPException
 
 from apps.api.routes.geo_0201_configurar_fastapi import API_VERSION, router
+from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
-app = FastAPI(title="Geo Simulation API", version=API_VERSION)
+PROBLEM_MEDIA_TYPE = "application/problem+json"
+
+
+def problem_response(
+    status: int,
+    code: str,
+    title: str,
+    detail: str,
+    headers: Mapping[str, str] | None = None,
+) -> JSONResponse:
+    problem = ProblemDetails(
+        type=f"urn:geosim:problem:v1:{code.lower()}",
+        status=status,
+        code=code,
+        title=title,
+        detail=detail,
+        correlation_id=f"cor_{uuid4().hex}",
+    )
+    return JSONResponse(
+        problem.model_dump(),
+        status_code=status,
+        media_type=PROBLEM_MEDIA_TYPE,
+        headers={
+            key: value
+            for key, value in (headers or {}).items()
+            if key.lower() not in {"content-type", "content-length"}
+        },
+    )
+
+
+async def handle_http_error(request: Request, exc: HTTPException) -> Response:
+    status = exc.status_code
+    if not 400 <= status <= 599:
+        return await http_exception_handler(request, exc)
+    title = HTTPStatus(status).phrase if status in HTTPStatus else "HTTP Error"
+    return problem_response(status, f"HTTP_{status}", title, title, exc.headers)
+
+
+async def handle_validation_error(_request: Request, _exc: RequestValidationError) -> Response:
+    return problem_response(
+        422,
+        "VALIDATION_FAILED",
+        "Requisição inválida",
+        "Um ou mais campos não atendem ao contrato.",
+    )
+
+
+async def handle_internal_error(_request: Request, _exc: Exception) -> Response:
+    return problem_response(
+        500, "INTERNAL_ERROR", "Erro interno", "Não foi possível processar a requisição."
+    )
+
+
+app = FastAPI(
+    title="Geo Simulation API",
+    version=API_VERSION,
+    exception_handlers={
+        HTTPException: handle_http_error,
+        RequestValidationError: handle_validation_error,
+        Exception: handle_internal_error,
+    },
+    responses={
+        "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {PROBLEM_MEDIA_TYPE: {"schema": ProblemDetails.model_json_schema()}},
+        },
+    },
+)
 app.include_router(router)
+app.include_router(router, prefix="/api/v1")
+app.include_router(router, prefix="/v1")
 
 
 def main() -> None:

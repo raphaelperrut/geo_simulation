@@ -1,0 +1,280 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Geo Simulation API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Healthcheck da API",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Healthcheck da API",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Healthcheck da API",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Timestamp"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "timestamp"
+        ],
+        "title": "HealthResponse",
+        "description": "Resposta do healthcheck: estado, versão da API e timestamp UTC (RFC 3339)."
+      }
+    }
+  }
+}

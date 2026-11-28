@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0201",
+  "github_issue": 128,
+  "occurrence": "GEO-0201@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "14f5ec4bd643",
+  "lineage": "vmpipe:14f5ec4bd643",
+  "timestamp_utc": "2026-11-28T21:38:04+00:00",
+  "writer": "Codex/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/14f5ec4bd643",
+  "baseline_sha": "534bd9c0ac714a1da5c576ed7eca814ca29b9e61",
+  "pr": null,
+  "closes_issue": false,
+  "closure_authority": "YES",
+  "gate": "PENDING_CI_RUN",
+  "surface": "API=DIRECT/Banco/Geo/Frontend/IA=N/A",
+  "runtime_claim": true,
+  "scope_note": "Healthcheck em /health, /v1/health e /api/v1/health; OpenAPI 3.1; erros HTTP, de validação e internos em application/problem+json. Persistência cabe a GEO-0202/GEO-0203.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "fastapi": "0.165.0",
+    "starlette": "1.10.0",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0",
+    "httpx": "0.28.1",
+    "make_execution": "UV_CACHE_DIR=/tmp/vmpipe-14f5-uv, com VIRTUAL_ENV removido para usar .venv."
+  },
+  "dependencies": {
+    "GEO-0001@0.1": "ISSUE_CLOSURE confirmada no GitHub (#125)",
+    "GEO-0005@0.3": "ISSUE_CLOSURE confirmada no GitHub (#127)",
+    "sprint_gate": "1.2<-1.1; sem declaração de promoção de sprint"
+  },
+  "adrs": [
+    "ADR-035",
+    "ADR-037",
+    "ADR-042",
+    "ADR-048",
+    "ADR-067",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "contracts": [
+    "openapi.json (OpenAPI 3.1, versão HTTP 1.0.0)",
+    "FOUND-0051 ProblemDetails"
+  ],
+  "migrations": "N/A: alteração restrita ao adapter HTTP PLATFORM.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0201@0.1.md",
+    "08-delivery/briefs/GEO-0201@0.2.md",
+    "08-delivery/briefs/GEO-0201@1.2.md",
+    "08-delivery/file-plans/GEO-0201.md",
+    "08-delivery/issues/GEO-0201.md",
+    "08-delivery/test-plans/GEO-0201.md",
+    "09-status/PROJECT_STATUS.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0201/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_validate_architecture_docs.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0201_configurar_fastapi.py",
+    "apps/api/schemas/geo_0201_configurar_fastapi.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_0201_configurar_fastapi.py"
+  ],
+  "sha256": {
+    "apps/api/main.py": "0f7c66e84770a3b3d1ee89a5e410bed2dc2aed6e13490a65e84534e3e8c6b026",
+    "apps/api/routes/geo_0201_configurar_fastapi.py": "bffd3f9ef1498a47be0460279105cf0ae14b8935c9a19a250f4de129146f360c",
+    "apps/api/schemas/geo_0201_configurar_fastapi.py": "22e2e791f27385c81a849594983ab8adfa31c0a41a8450a859aa6ce2a24f3920",
+    "openapi.json": "60969e7689fe20dfed4a863fff4a3c8528b4799c1be820a05e8bc6f5cb3ac5c3",
+    "tests/contract/api/test_geo_0201_configurar_fastapi.py": "4add75655ec42b7ebe3cb7a01bc6711f0479824f608a80c9eca4fc9521c430bd"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-28T21:35:01Z",
+      "finished_at_utc": "2026-11-28T21:35:02Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint aprovados.",
+      "output_sha256": "352fb52d295afeb5368e81823183e35c4386fc397ef48da9e1670641917781ac"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-28T21:35:01Z",
+      "finished_at_utc": "2026-11-28T21:35:03Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict aprovados; 158 arquivos Python nos seletores de produto.",
+      "output_sha256": "80df5629e828741e1ca899dbf4d0cab6fc4274d3e6ec2fc9be291a6d12ad9257"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-28T21:35:01Z",
+      "finished_at_utc": "2026-11-28T21:35:50Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Primeira execução: quatro testes de auditoria identificaram três caminhos com dois materializadores. O file plan foi reconciliado para MODIFY_EXISTING e as matrizes foram regeneradas.",
+      "output_sha256": "278546569e1523d8581eef33940187bd40e50313646f7967ba13f2ae76a7ede2"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-28T21:36:27Z",
+      "finished_at_utc": "2026-11-28T21:37:17Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Seis suites unittest e validate_architecture_docs.py --check aprovados. Um teste de roadmap dispensado pela ausência do snapshot local de GitHub Projects.",
+      "output_sha256": "a55b7970ae68b740f35cc00696201a00bd0f55c980fbd98d80db94b93356d5c1"
+    },
+    {
+      "command": "timeout 40s .venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0201_configurar_fastapi.py tests/e2e/api/test_geo_0201_configurar_fastapi.py -k 'not test_existing_doctor_passes_in_reproducible_environment'",
+      "started_at_utc": "2026-11-28T21:33:16Z",
+      "finished_at_utc": "2026-11-28T21:33:56Z",
+      "exit_code": 124,
+      "executed": true,
+      "summary": "Timeout no primeiro TestClient; a investigação com faulthandler encontrou o portal AnyIO esperando o loop asyncio."
+    },
+    {
+      "command": "timeout 30s .venv/bin/python /tmp/vmpipe-14f5-asyncio.py -q -m contract_api tests/contract/api/test_geo_0201_configurar_fastapi.py tests/e2e/api/test_geo_0201_configurar_fastapi.py -k 'not test_existing_doctor_passes_in_reproducible_environment'",
+      "started_at_utc": "2026-11-28T21:35:30Z",
+      "finished_at_utc": "2026-11-28T21:35:33Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passaram, 1 desmarcado (doctor herdado de @0.2), 1 aviso de depreciação do TestClient. O wrapper local executa pytest.main com SelectorEventLoop acordado por um timer de 10 ms; os testes versionados são executados sem substituição do transporte.",
+      "output_sha256": "07afa7505e893763b45033cb68f3fa3e3da15d7c35a7918d96bd02a5cf328a60"
+    },
+    {
+      "command": "pytest -m contract_api",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor integral sem ajuste de sandbox e com o doctor de @0.2 pendentes no CI do PR. A verificação local dos casos HTTP está registrada acima."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l: diagnóstico reservado para o CI do PR."
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l: suíte completa reservada para o CI do PR."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0201-FR-01",
+      "status": "PASS",
+      "note": "Healthcheck nos três caminhos, /docs, /openapi.json, snapshot e respostas padronizadas verificados pelos casos locais."
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-01",
+      "status": "PASS",
+      "note": "AC-GEO-0201-FR-01 verificado para o escopo de @1.2."
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Doctor, seletor integral e suíte completa aguardam o CI do PR."
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-03",
+      "status": "PASS",
+      "note": "Snapshot e OpenAPI servido coincidem; registro estrutural de contratos e governança verificados."
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Comandos, lineage e hashes registrados; validações integrais aguardam o CI do PR."
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Waiver ADR-084. O commit isolado, a revisão do Owner e a integração cabem ao fluxo de publicação."
+    }
+  ],
+  "findings": [
+    "A primeira rodada de make test detectou dupla materialização de paths; a rodada após reconciliação confirmou a correção.",
+    "O seletor direto travou no sandbox; o wrapper de polling temporário validou os casos HTTP com os mesmos testes. O seletor integral segue pendente."
+  ],
+  "next": "vmpipe/Owner: publicar para CI e revisão, aplicar os controles compensatórios do ADR-084 e encerrar #128 após merge aprovado.",
+  "rollback": "Antes do merge, descartar o diff isolado da tarefa. Após merge, usar branch dedicada com git revert revisado; preservar a evidência e avaliar a compatibilidade de consumidores dos caminhos versionados. Nenhuma alteração de dados ou migration a reverter."
+}

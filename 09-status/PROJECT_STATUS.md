@@ -4,7 +4,7 @@
 
 ## Implementação registrada nas specs
 
-- **Issues com status `DONE`:** 67/230.
+- **Issues com status `DONE`:** 66/230.
 - **Ocorrências com status `DONE`:** 71/245.
 - Issues excepcionais sem sprint ficam fora destas contagens.
 - Uma issue com entregas parciais pode ter ocorrências com status diferentes.

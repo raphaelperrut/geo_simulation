@@ -1,4 +1,4 @@
-"""Rota de healthcheck sem credencial (GEO-0201@0.1). Sem versionamento nem erros globais (@1.2)."""
+"""Rota de healthcheck sem credencial (GEO-0201)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from fastapi import APIRouter
 
 from apps.api.schemas.geo_0201_configurar_fastapi import HealthResponse
 
-API_VERSION = "0.1.0"
+API_VERSION = "1.0.0"
 
 router = APIRouter(tags=["health"])
 
