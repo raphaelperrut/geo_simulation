@@ -13,6 +13,7 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     TenantResolver,
     TransactionManager,
     UnitOfWork,
+    validate_schema_identifier,
 )
 from infra.postgres.bootstrap import geo_0202_configurar_postgresql_postgis as setup
 
@@ -38,7 +39,36 @@ def test_unknown_tenant_is_rejected_before_connecting() -> None:
         pytest.fail("an unregistered tenant received a connection")
 
 
-def test_bootstrap_records_infrastructure_only(driver: ModuleType) -> None:
+@pytest.mark.parametrize(
+    "schema",
+    [
+        'tenant"x',
+        "tenant;drop",
+        "tenant_a, public",
+        "pg_catalog",
+        "information_schema",
+        "public",
+        "",
+    ],
+)
+def test_schema_identifier_validation_rejects_injection(schema: str) -> None:
+    with pytest.raises(ValueError, match="Invalid PostgreSQL tenant schema"):
+        validate_schema_identifier(schema)
+
+
+def test_schema_identifier_validation_accepts_tenant_schema() -> None:
+    assert validate_schema_identifier("tenant_local") == "tenant_local"
+
+
+def test_migration_0002_is_owner_scoped_and_revokes_file_access() -> None:
+    text = setup.MIGRATION_0002.read_text(encoding="utf-8")
+    assert "OWNER TO migration_role" in text
+    assert "FROM PUBLIC" in text
+    assert "pg_read_file" in text and "lo_import" in text
+    assert "SUPERUSER" not in text.upper()
+
+
+def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
     assert setup.bootstrap() is False
     with driver.connect(
         **setup.local_connection_settings(),  # type: ignore[attr-defined]
@@ -58,15 +88,23 @@ def test_bootstrap_records_infrastructure_only(driver: ModuleType) -> None:
         ]
         assert admin.execute(
             """
-            SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+            SELECT n.nspname || '.' || c.relname, pg_get_userbyid(c.relowner)
+            FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
             WHERE n.nspname IN ('platform', 'public', 'tenant_local')
-              AND c.relkind IN ('r', 'p') ORDER BY c.relname
+              AND c.relkind IN ('r', 'p') ORDER BY 1
             """
-        ).fetchall() == [("schema_migrations",)]
-        assert admin.execute(
-            "SELECT version, content_sha256, lineage FROM platform.schema_migrations"
         ).fetchall() == [
-            ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1")
+            ("platform.schema_migrations", "migration_role"),
+            ("tenant_local.asset", "migration_role"),
+            ("tenant_local.project", "migration_role"),
+            ("tenant_local.run_registry", "migration_role"),
+        ]
+        assert admin.execute(
+            "SELECT version, content_sha256, lineage "
+            "FROM platform.schema_migrations ORDER BY version"
+        ).fetchall() == [
+            ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1"),
+            ("0002", hashlib.sha256(setup.MIGRATION_0002.read_bytes()).hexdigest(), "GEO-0202@1.2"),
         ]
         assert admin.execute(
             """
@@ -112,3 +150,32 @@ def test_runtime_transactions_use_tenant_path_and_restricted_role(driver: Module
     with UnitOfWork(transactions).begin("local") as connection:
         assert connection.info.transaction_status == driver.pq.TransactionStatus.INTRANS
     assert connection.closed
+
+
+def test_bootstrap_rejects_edited_migration_0002(
+    driver: ModuleType, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    modified = tmp_path / setup.MIGRATION_0002.name
+    modified.write_bytes(setup.MIGRATION_0002.read_bytes() + b"\n-- changed\n")
+    monkeypatch.setattr(setup, "MIGRATION_0002", modified)
+    with pytest.raises(DatabaseError, match="Migration 0002 hash or lineage"):
+        setup.bootstrap()
+
+
+def test_runtime_is_fail_closed_across_tenants_and_files(driver: ModuleType) -> None:
+    transactions = TransactionManager(ConnectionFactory(TenantResolver()))
+    with transactions.transaction("local") as connection:
+        with pytest.raises(driver.errors.InsufficientPrivilege), connection.transaction():
+            connection.execute("SELECT count(*) FROM platform.schema_migrations")
+        with pytest.raises(driver.errors.InsufficientPrivilege), connection.transaction():
+            connection.execute("SELECT pg_read_file('/etc/passwd')")
+        with pytest.raises(driver.errors.InsufficientPrivilege), connection.transaction():
+            connection.execute("CREATE TABLE tenant_local.rogue (id int)")
+        with pytest.raises(driver.errors.InsufficientPrivilege), connection.transaction():
+            connection.execute("SET ROLE migration_role")
+        # Catalogs never expose other tenants' objects through grants.
+        assert connection.execute(
+            "SELECT count(*) FROM information_schema.tables "
+            "WHERE table_schema NOT IN "
+            "('tenant_local', 'postgis', 'pg_catalog', 'information_schema')"
+        ).fetchone() == (0,)

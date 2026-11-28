@@ -1,4 +1,4 @@
-"""One-shot local database bootstrap for GEO-0202@0.1."""
+"""One-shot local database bootstrap for GEO-0202@0.1 and GEO-0202@1.2."""
 
 import hashlib
 import sys
@@ -11,13 +11,20 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     required_setting,
 )
 
-MIGRATION = (
-    Path(__file__).resolve().parents[3]
-    / "migrations/bootstrap/0001_geo_0202_configurar_postgresql_postgis.sql"
-)
+MIGRATIONS_DIR = Path(__file__).resolve().parents[3] / "migrations/bootstrap"
+MIGRATION = MIGRATIONS_DIR / "0001_geo_0202_configurar_postgresql_postgis.sql"
+MIGRATION_0002 = MIGRATIONS_DIR / "0002_geo_0202_schema_inicial.sql"
 VERSION = "0001"
 LINEAGE = "GEO-0202@0.1"
 LOCK_ID = 202_001
+
+
+def _current_migrations() -> tuple[tuple[str, Path, str], ...]:
+    # Resolved at call time so tests can substitute a migration path.
+    return (
+        (VERSION, MIGRATION, LINEAGE),
+        ("0002", MIGRATION_0002, "GEO-0202@1.2"),
+    )
 
 
 def bootstrap() -> bool:
@@ -34,11 +41,17 @@ def bootstrap() -> bool:
     if admin_password == app_password:
         raise DatabaseError("Configure separate admin and application passwords.")
 
-    try:
-        migration = MIGRATION.read_bytes()
-    except OSError:
-        raise DatabaseError("PostgreSQL bootstrap migration 0001 could not be read.") from None
-    digest = hashlib.sha256(migration).hexdigest()
+    sources: list[tuple[str, str, str, str]] = []
+    for version, path, lineage in _current_migrations():
+        try:
+            content = path.read_bytes()
+        except OSError:
+            raise DatabaseError(
+                f"PostgreSQL bootstrap migration {version} could not be read."
+            ) from None
+        sources.append(
+            (version, lineage, hashlib.sha256(content).hexdigest(), content.decode("utf-8"))
+        )
 
     try:
         with psycopg.connect(
@@ -58,16 +71,14 @@ def bootstrap() -> bool:
             ledger = connection.execute(
                 "SELECT to_regclass('platform.schema_migrations')"
             ).fetchone()
+            recorded: dict[str, tuple[str, str]] = {}
             if ledger is not None and ledger[0] is not None:
-                row = connection.execute(
-                    """
-                    SELECT content_sha256, lineage FROM platform.schema_migrations
-                    WHERE version = %s
-                    """,
-                    (VERSION,),
-                ).fetchone()
-                if row != (digest, LINEAGE):
-                    raise DatabaseError("Migration 0001 hash or lineage differs from the ledger.")
+                recorded = {
+                    version: (digest, lineage)
+                    for version, digest, lineage in connection.execute(
+                        "SELECT version, content_sha256, lineage FROM platform.schema_migrations"
+                    ).fetchall()
+                }
                 installed = connection.execute(
                     """
                     SELECT 1 FROM pg_extension e JOIN pg_namespace n ON n.oid = e.extnamespace
@@ -76,36 +87,47 @@ def bootstrap() -> bool:
                 ).fetchone()
                 if installed is None:
                     raise DatabaseError("PostGIS is missing from the migrated schema.")
+
+            pending = []
+            for version, lineage, digest, text in sources:
+                if version in recorded:
+                    if recorded[version] != (digest, lineage):
+                        raise DatabaseError(
+                            f"Migration {version} hash or lineage differs from the ledger."
+                        )
+                else:
+                    pending.append((version, lineage, digest, text))
+            if not pending:
                 return False
 
-            connection.execute(migration.decode("utf-8"), prepare=False)
-            # Send a SCRAM verifier so the plaintext password never enters SQL.
-            verifier = connection.pgconn.encrypt_password(
-                app_password.encode(), APP_ROLE.encode(), b"scram-sha-256"
-            ).decode("ascii")
-            connection.execute("SET LOCAL log_statement TO 'none'")
-            connection.execute("SET LOCAL log_min_error_statement TO 'panic'")
-            connection.execute("SET LOCAL log_min_duration_statement TO -1")
-            connection.execute(
-                sql.SQL("ALTER ROLE {} PASSWORD {}").format(
-                    sql.Identifier(APP_ROLE), sql.Literal(verifier)
+            for version, lineage, digest, text in pending:
+                connection.execute(text, prepare=False)
+                if version == VERSION:
+                    # Send a SCRAM verifier so the plaintext password never enters SQL.
+                    verifier = connection.pgconn.encrypt_password(
+                        app_password.encode(), APP_ROLE.encode(), b"scram-sha-256"
+                    ).decode("ascii")
+                    connection.execute("SET LOCAL log_statement TO 'none'")
+                    connection.execute("SET LOCAL log_min_error_statement TO 'panic'")
+                    connection.execute("SET LOCAL log_min_duration_statement TO -1")
+                    connection.execute(
+                        sql.SQL("ALTER ROLE {} PASSWORD {}").format(
+                            sql.Identifier(APP_ROLE), sql.Literal(verifier)
+                        )
+                    )
+                connection.execute(
+                    """
+                    INSERT INTO platform.schema_migrations (version, content_sha256, lineage)
+                    VALUES (%s, %s, %s)
+                    """,
+                    (version, digest, lineage),
                 )
-            )
-            connection.execute(
-                """
-                INSERT INTO platform.schema_migrations (version, content_sha256, lineage)
-                VALUES (%s, %s, %s)
-                """,
-                (VERSION, digest, LINEAGE),
-            )
             return True
     except errors.FeatureNotSupported:
         # CREATE EXTENSION reports an unavailable extension as feature_not_supported.
         raise DatabaseError("PostGIS could not be installed on the PostgreSQL server.") from None
     except psycopg.Error:
-        raise DatabaseError(
-            "PostgreSQL bootstrap failed. Migration 0001 was not confirmed."
-        ) from None
+        raise DatabaseError("PostgreSQL bootstrap failed. Migrations were not confirmed.") from None
 
 
 def main() -> int:
@@ -114,7 +136,7 @@ def main() -> int:
     except DatabaseError as error:
         print(error, file=sys.stderr)
         return 1
-    print("Migration 0001 applied." if applied else "Migration 0001 already applied.")
+    print("Migrations applied." if applied else "Migrations already applied.")
     return 0
 
 
