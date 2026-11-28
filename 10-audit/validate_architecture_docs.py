@@ -2,9 +2,9 @@
 """Architecture documentation doctor and idempotent derived-record sync.
 
 ``--check`` (default) validates links, counts, IDs, statuses and checksums and
-fails when derived audit records diverge from the file plans/issues/test plans.
-``--sync`` regenerates those derived records. Edit the file plan, then run
-``make audit-sync``; never edit derived records by hand.
+fails when derived audit records or occurrence briefs diverge from their sources.
+``--sync`` regenerates them. Edit the canonical sources, then run
+``make audit-sync``.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import os
 import re
 import sys
 import tempfile
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations
 from pathlib import Path
 
@@ -37,6 +37,9 @@ TRACEABILITY = "ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv"
 OCCURRENCE_PY = "occurrence_dependencies.py"
 ATTESTATION = "PHASE_F_LEGACY_VALIDATION_ATTESTATION.json"
 PHASE_F_JSON = "phase-f-validation.json"
+BRIEFS = "08-delivery/briefs"
+BRIEF_MARKER = "<!-- Gerado por make audit-sync. Edite as fontes canônicas. -->"
+BRIEF_WORD_LIMIT = 300
 CSV_FILES = (FILE_PLAN_MATRIX, B_DEPENDENCY, F_DEPENDENCY, ISSUE_REVIEW, OCCURRENCE_REVIEW, COLLISIONS)
 PLAN_FIELDS = ("operation", "path", "owner", "existence_state", "plan_category", "runtime_claim")
 HEADER_MAP = {
@@ -89,6 +92,7 @@ def write_atomic(path: Path, data: bytes) -> bool:
     """Write only when bytes differ; os.replace keeps readers consistent."""
     if path.exists() and path.read_bytes() == data:
         return False
+    path.parent.mkdir(parents=True, exist_ok=True)
     handle, temp_name = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
     try:
         with os.fdopen(handle, "wb") as stream:
@@ -457,6 +461,138 @@ def counts(rows: dict[str, Rows]) -> dict[str, int]:
     }
 
 
+def brief_commands(text: str, headings: tuple[str, ...]) -> list[str]:
+    """Read inline and fenced command snippets from verification sections."""
+    prefix = re.compile(
+        r"^(?:make|pytest|unittest|pnpm|corepack|uv|python|\.venv/(?:bin/python|Scripts/python\.exe)"
+        r"|git|alembic|ruff|mypy)\s+\S"
+    )
+    snippets = []
+    for heading in headings:
+        body = section(text, heading)
+        for index, part in enumerate(re.split(r"```[^\n]*\n(.*?)^```", body, flags=re.M | re.S)):
+            if index % 2:
+                snippets.extend(re.sub(r"[ `\\]+\n[ \t]+", " ", part).splitlines())
+            else:
+                snippets.extend(ticks(part))
+    return list(dict.fromkeys(snippet.strip() for snippet in snippets if prefix.match(snippet.strip())))
+
+
+def verification_commands(repo: Repo, occurrence: dict[str, str]) -> str:
+    test = repo.tests[occurrence["issue_id"]]
+    headings = tuple(re.findall(
+        r"^## ((?:Perfis de execução|Seletores de execução|Comandos aplicáveis|Comandos obrigatórios"
+        r"|Superfícies e comandos reais|Verificações Python localizadas)[^\n]*)$",
+        test, re.M,
+    ))
+    commands = brief_commands(test, headings)
+    if commands:
+        return "Comandos do plano · " + ", ".join(f"`{command}`" for command in commands)
+    _, sprints = read_csv(repo.audit / "PHASE_B_SPRINT_MATRIX.csv")
+    sprint = next(row["file"] for row in sprints if row["sprint"] == occurrence["sprint"])
+    dossier = repo.root / "08-delivery" / "sprints" / sprint
+    if dossier.is_file():
+        commands = brief_commands(read_text(dossier), ("Validação obrigatória",))
+    if commands:
+        return "Comandos do sprint · " + ", ".join(f"`{command}`" for command in commands)
+    return "Comandos · Consulte os perfis no plano de testes."
+
+
+def brief_criterion(text: str, limit: int) -> str:
+    words = text.split()
+    if len(words) <= limit:
+        return " ".join(words)
+    excerpt = " ".join(words[:limit])
+    if excerpt.count("`") % 2:
+        excerpt = excerpt.rsplit("`", 1)[0].rstrip()
+    return f"{excerpt}…"
+
+
+def derive_briefs(repo: Repo, rows: dict[str, Rows]) -> dict[str, bytes]:
+    """Project the reconciled occurrence model and its canonical sources to Markdown."""
+    _, criteria = read_csv(repo.audit / "PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv")
+    issue_criteria = defaultdict(list)
+    for criterion in criteria:
+        if criterion["level"] == "ISSUE":
+            issue_criteria[criterion["owner_id"]].append(criterion)
+    _, issue_matrix = read_csv(repo.audit / "PHASE_B_ISSUE_MATRIX.csv")
+    objectives = {row["issue_id"]: row["objective"] for row in issue_matrix}
+    paths = defaultdict(list)
+    for row in rows[FILE_PLAN_MATRIX]:
+        paths[row["occurrence_id"]].append(row)
+    occurrence_counts = Counter(row["issue_id"] for row in rows[OCCURRENCE_REVIEW])
+    briefs = {}
+    for occurrence in rows[OCCURRENCE_REVIEW]:
+        issue, identity = occurrence["issue_id"], occurrence["occurrence_id"]
+        spec = repo.issues[issue]
+        objective_heading = re.search(r"^## (Objetivo[^\n]*)$", spec, re.M)
+        objective = section(spec, objective_heading[1]).strip() if objective_heading else objectives[issue]
+        prerequisites = json.loads(occurrence["dependency_requirements"] or "[]")
+        dependencies = ", ".join(
+            f"`{r['required_blocker_occurrence']}` (`{r['dependency_mode']}`)" for r in prerequisites
+        )
+        groups = defaultdict(list)
+        for row in paths[identity]:
+            groups[row["operation"], row["owner"]].append(f"`{row['path']}`")
+
+        multiple = occurrence_counts[issue] > 1
+        status = occurrence["implementation_status"]
+        spec_status = issue_status(spec)
+        if not multiple and spec_status:
+            status = spec_status
+        lines = [
+            BRIEF_MARKER, "", f"# {identity}", "", objective, "",
+            f"Papel `{occurrence['role']}` · closure_authority=`{occurrence['closure_authority']}`"
+            f" · Status `{status}`",
+        ]
+        if multiple and spec_status and spec_status != status:
+            lines[-1] += f" · Issue `{spec_status}`"
+        scope = occurrence["occurrence_scope"]
+        if multiple and scope.split() != objective.split():
+            lines.extend(("", f"Escopo da ocorrência · {scope}"))
+        if objective_heading and objective_heading[1] == "Objetivo literal" and re.search(
+            r"^## Objetivo normativo", spec, re.M
+        ):
+            lines.extend(("", "Consulte o objetivo normativo na spec."))
+        lines.extend((
+            "", f"Dependências diretas · {dependencies or 'Nenhuma'}",
+            f"Gate de sprint · `{occurrence['sprint_gate']}`", "", "## Paths autorizados", "",
+        ))
+        lines.extend(
+            f"- `{operation}` · {owner} · {', '.join(group)}"
+            for (operation, owner), group in groups.items()
+        )
+        lines.extend(("", "## Verificação", ""))
+        applicable = {
+            criterion["criterion_id"]: criterion["criterion_text"] for criterion in issue_criteria[issue]
+            if occurrence["sprint"] in criterion["sprint_ids"].split(";")
+        }
+        objective_words = objective.removeprefix("- ").split()
+        for criterion, text in applicable.items():
+            body = re.sub(r"^\*\*Sprint [^:]+:\*\*\s*", "", text)
+            if body.removeprefix("- ").split() == objective_words:
+                applicable[criterion] = "Conforme o objetivo acima."
+        suffix = [
+            "", verification_commands(repo, occurrence), "",
+            f"[Spec](../issues/{issue}.md) · [File plan](../file-plans/{issue}.md)"
+            f" · [Test plan](../test-plans/{issue}.md)",
+        ]
+        if not applicable:
+            lines.append("Consulte o gate da ocorrência no plano de testes.")
+        for limit in range(18, 0, -1):
+            excerpts = [
+                f"- `{criterion}` · {brief_criterion(text, limit)}"
+                for criterion, text in applicable.items()
+            ]
+            content = "\n".join([*lines, *excerpts, *suffix, ""])
+            if len(content.split()) <= BRIEF_WORD_LIMIT:
+                break
+        else:
+            raise ValueError(f"{identity}: brief exceeds {BRIEF_WORD_LIMIT} words")
+        briefs[f"{BRIEFS}/{identity}.md"] = content.encode("utf-8")
+    return briefs
+
+
 def derive(repo: Repo) -> dict[str, bytes]:
     """Return the bytes every derived record must have (pure; no writes)."""
     rows = repo.clone_rows()
@@ -500,7 +636,7 @@ def derive(repo: Repo) -> dict[str, bytes]:
         checksums[AUDIT + name] = sha256_text(repo.audit / name)
     doctor["result"] = {"counts": totals, "checksums": dict(sorted(checksums.items()))}
     out[CONFIG] = render_json(doctor)
-    return out
+    return {**{AUDIT + name: data for name, data in out.items()}, **derive_briefs(repo, rows)}
 
 
 def render_collisions(repo: Repo, rows: Rows) -> bytes:
@@ -601,18 +737,33 @@ def check_traceability(repo: Repo) -> list[str]:
 def check(root: Path) -> list[str]:
     repo = Repo(root)
     errors = check_links(repo) + check_ids_and_status(repo) + check_counts_and_checksums(repo) + check_traceability(repo)
-    for name, data in derive(repo).items():
-        if (root / "10-audit" / name).read_bytes().replace(b"\r\n", b"\n") != data.replace(b"\r\n", b"\n"):
-            errors.append(f"derived record out of sync: {AUDIT}{name} (edit the file plan and run make audit-sync)")
+    expected = derive(repo)
+    for name, data in expected.items():
+        path = root / name
+        actual = path.read_bytes() if path.is_file() else None
+        if actual is not None and name.startswith(AUDIT):
+            actual, data = actual.replace(b"\r\n", b"\n"), data.replace(b"\r\n", b"\n")
+        if actual != data:
+            errors.append(f"derived record out of sync: {name} (run make audit-sync)")
+    for path in sorted((root / BRIEFS).glob("*.md")):
+        name = path.relative_to(root).as_posix()
+        if name not in expected:
+            errors.append(f"unexpected occurrence brief: {name}")
     return errors
 
 
 def sync(root: Path) -> list[str]:
     repo = Repo(root)
     changed = []
-    for name, data in derive(repo).items():
-        if write_atomic(root / "10-audit" / name, data):
-            changed.append(AUDIT + name)
+    expected = derive(repo)
+    for name, data in expected.items():
+        if write_atomic(root / name, data):
+            changed.append(name)
+    for path in sorted((root / BRIEFS).glob("*.md")):
+        name = path.relative_to(root).as_posix()
+        if name not in expected and path.is_file() and read_text(path).startswith(BRIEF_MARKER + "\n"):
+            path.unlink()
+            changed.append(name)
     return changed
 
 
@@ -626,7 +777,9 @@ def main(arguments: list[str] | None = None) -> int:
     if args.sync:
         changed = sync(args.root)
         print(json.dumps({"mode": "sync", "changed": changed}, ensure_ascii=False, indent=2))
-        errors = [e for e in check(args.root) if e.startswith(("broken link", "traceability", "checksum", "duplicate"))]
+        errors = [e for e in check(args.root) if e.startswith(
+            ("broken link", "traceability", "checksum", "duplicate", "unexpected occurrence brief")
+        )]
     else:
         errors = check(args.root)
         print(json.dumps({"mode": "check", "status": "FAIL" if errors else "PASS", "errors": errors},
@@ -635,4 +788,5 @@ def main(arguments: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    sys.dont_write_bytecode = True
     sys.exit(main())
