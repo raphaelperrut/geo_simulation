@@ -14,6 +14,7 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
 from repository_scan import iter_repository_files
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,6 +110,10 @@ schema_dir = ROOT / "05-contracts" / "schemas"
 valid_dir = ROOT / "05-contracts" / "examples" / "valid"
 invalid_dir = ROOT / "05-contracts" / "examples" / "invalid"
 schemas = {p.name.removesuffix(".schema.json"): p for p in schema_dir.glob("*.schema.json")}
+schema_registry = Registry().with_resources(
+    (schema["$id"], Resource.from_contents(schema))
+    for schema in (json.loads(path.read_text(encoding="utf-8")) for path in schemas.values())
+)
 for key, schema_path in sorted(schemas.items()):
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -116,7 +121,7 @@ for key, schema_path in sorted(schemas.items()):
     except Exception as exc:  # pragma: no cover - audit path
         fail(f"invalid schema {schema_path.name}: {exc}")
         continue
-    validator = Draft202012Validator(schema, format_checker=FormatChecker())
+    validator = Draft202012Validator(schema, registry=schema_registry, format_checker=FormatChecker())
     valid_path = valid_dir / f"{key}.json"
     invalid_path = invalid_dir / f"{key}.json"
     if not valid_path.exists():
@@ -142,7 +147,7 @@ expected = {
     "EDIT_CASE_REGISTRY.md": ("2.0.0", 1200, [
         "Estados", "Workflow", "Validação", "Versionamento", "Rollback", "Artefatos",
     ]),
-    "AI_BACKEND.md": ("2.0.0", 1300, [
+    "AI_BACKEND.md": ("2.1.0", 1300, [
         "supports()", "estimate()", "execute()", "validate()", "publish()",
     ]),
     "TEMPLATE_CONTRACT.md": ("1.0.0", 950, [
@@ -174,9 +179,9 @@ for name, (version, min_words, terms) in expected.items():
 schema_versions = {
     "prompt-bundle.schema.json": "2.0.0",
     "edit-case-registry.schema.json": "2.0.0",
-    "ai-backend.schema.json": "2.0.0",
+    "ai-backend.schema.json": "2.1.0",
     "planner-result.schema.json": "1.0.0",
-    "capability-registry.schema.json": "1.1.0",
+    "capability-registry.schema.json": "1.2.0",
     "model-manifest.schema.json": "2.0.0",
     "template-contract.schema.json": "1.0.0",
     "template-lifecycle.schema.json": "2.0.0",
@@ -184,9 +189,10 @@ schema_versions = {
 }
 for filename, version in schema_versions.items():
     data = json.loads((schema_dir / filename).read_text(encoding="utf-8"))
-    const = data.get("properties", {}).get("schema_version", {}).get("const")
-    if const != version:
-        fail(f"{filename} schema_version={const!r}, expected {version}")
+    version_schema = data.get("properties", {}).get("schema_version", {})
+    versions = version_schema.get("enum", [version_schema.get("const")])
+    if not versions or versions[-1] != version:
+        fail(f"{filename} schema_version={versions!r}, expected current {version}")
 
 # 4. YAML authoring fixture: safe subset and schema-equivalent validation.
 yaml_path = ROOT / "05-contracts" / "examples" / "yaml" / "prompt-bundle.yaml"
@@ -254,7 +260,9 @@ if not invocation_schema_path.exists():
     fail("missing ai-backend-invocation.schema.json")
 else:
     invocation_schema = json.loads(invocation_schema_path.read_text(encoding="utf-8"))
-    invocation_validator = Draft202012Validator(invocation_schema, format_checker=FormatChecker())
+    invocation_validator = Draft202012Validator(
+        invocation_schema, registry=schema_registry, format_checker=FormatChecker()
+    )
     for scenario_name in sorted(expected_scenarios):
         scenario = json.loads((scenario_dir / scenario_name).read_text(encoding="utf-8"))
         scenario_errors = list(invocation_validator.iter_errors(scenario))
@@ -311,7 +319,9 @@ def must_reject(schema_name: str, fixture_name: str, mutate, label: str) -> None
     schema = json.loads((schema_dir / schema_name).read_text(encoding="utf-8"))
     instance = json.loads((valid_dir / fixture_name).read_text(encoding="utf-8"))
     mutate(instance)
-    if not list(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(instance)):
+    if not list(Draft202012Validator(
+        schema, registry=schema_registry, format_checker=FormatChecker()
+    ).iter_errors(instance)):
         fail(f"semantic negative mutation passed: {label}")
 
 must_reject("ai-backend.schema.json", "ai-backend.json", lambda d: d["integrity"].update(signature_required=True, signature_ref=None), "AIBackend signature")

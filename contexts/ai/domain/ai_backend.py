@@ -7,14 +7,55 @@ estimate/execute, never a sixth method. PlannerResult.v1 is referenced only by n
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol
+
+from contexts.ai.domain.capability_registry import (
+    BACKEND_BY_OPERATION,
+    DATA_BACKEND_IDS,
+    MODALITIES,
+    STABLE_OPERATIONS,
+)
 
 METHODS = ("supports", "estimate", "execute", "validate", "publish")
 PLANNER_CONTRACT_REF = "PlannerResult.v1"
 # Rejection/status reason code of validate()/execute(); not a schema type.
 VISUAL_CONTEXT_REQUIRED = "VISUAL_CONTEXT_REQUIRED"
+REASON_CODES = (
+    "UNSUPPORTED",
+    "INVALID_REQUEST",
+    "POLICY_DENIED",
+    "RESOURCE_EXHAUSTED",
+    "DEPENDENCY_UNAVAILABLE",
+    "MODEL_LOAD_FAILED",
+    "INFERENCE_FAILED",
+    "OUTPUT_INVALID",
+    "CANCELLED",
+    "TIMED_OUT",
+    "INTERNAL_ERROR",
+    VISUAL_CONTEXT_REQUIRED,
+)
 
 Payload = Mapping[str, Any]
+BackendKind = Literal["MODEL", "DATA"]
+
+
+@dataclass(frozen=True)
+class BackendContract:
+    backend_kind: BackendKind
+    supported_operations: tuple[str, ...]
+    supported_modalities: tuple[str, ...]
+
+
+_MODEL_MODALITIES = {
+    "image.edit.v1": ("RASTER",),
+    "mask.segment.v1": ("RASTER", "MASK"),
+    "edit.intent.interpret.v1": ("TEXT", "STRUCTURED_CONTEXT"),
+    "vector.vectorize.v1": ("RASTER", "VECTOR"),
+}
+BACKEND_CATALOG: Mapping[str, BackendContract] = {
+    backend_id: BackendContract("MODEL", (operation,), _MODEL_MODALITIES[operation])
+    for operation, backend_id in BACKEND_BY_OPERATION.items()
+} | {backend_id: BackendContract("DATA", (), ("RASTER",)) for backend_id in DATA_BACKEND_IDS}
 
 
 @dataclass(frozen=True)
@@ -44,16 +85,39 @@ class BackendIntegrity:
 
 @dataclass(frozen=True)
 class AIBackendDescriptor:
-    """Immutable descriptor projection with exactly the five method bindings."""
+    """Immutable descriptor projection for a model adapter or a data provider."""
 
     backend_id: str
     adapter_version: str
     bindings: tuple[MethodBinding, ...]
     integrity: BackendIntegrity
+    backend_kind: BackendKind = "MODEL"
+    supported_operations: tuple[str, ...] = ()
+    supported_modalities: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        if tuple(b.method for b in self.bindings) != METHODS:
-            raise ValueError("exactly supports/estimate/execute/validate/publish required")
+        if self.backend_kind not in ("MODEL", "DATA"):
+            raise ValueError("unsupported backend_kind")
+        methods = METHODS if self.backend_kind == "MODEL" else ()
+        if tuple(binding.method for binding in self.bindings) != methods:
+            raise ValueError("method bindings differ from backend_kind")
+        if not set(self.supported_operations) <= set(STABLE_OPERATIONS):
+            raise ValueError("unsupported operations")
+        if not set(self.supported_modalities) <= set(MODALITIES):
+            raise ValueError("unsupported modalities")
+        catalog = BACKEND_CATALOG.get(self.backend_id)
+        if catalog is None:
+            if self.backend_kind == "DATA":
+                raise ValueError("DATA backend_id must be registered in the catalog")
+            return
+        if self.backend_kind != catalog.backend_kind:
+            raise ValueError("backend_kind differs from the catalog")
+        if not set(catalog.supported_operations) <= set(self.supported_operations):
+            raise ValueError("descriptor is missing the backend's catalog operation")
+        if not set(catalog.supported_modalities) <= set(self.supported_modalities):
+            raise ValueError("descriptor is missing the backend's catalog modalities")
+        if self.backend_kind == "DATA" and self.supported_operations:
+            raise ValueError("DATA backends cannot advertise model operations")
 
 
 @dataclass(frozen=True)
@@ -69,6 +133,10 @@ class BackendRequest:
     def __post_init__(self) -> None:
         if self.method not in METHODS:
             raise ValueError("unsupported method")
+        if not self.tenant_id.strip():
+            raise ValueError("tenant_id must not be blank")
+        if self.method == "execute" and not (self.idempotency_key or "").strip():
+            raise ValueError("execute requires idempotency_key")
 
 
 @dataclass(frozen=True)
@@ -86,6 +154,8 @@ class BackendResponse:
             raise ValueError("unsupported method")
         if self.status not in {"OK", "FAILED"}:
             raise ValueError("unsupported status")
+        if self.reason_code is not None and self.reason_code not in REASON_CODES:
+            raise ValueError("unsupported reason_code")
 
 
 class AIBackend(Protocol):

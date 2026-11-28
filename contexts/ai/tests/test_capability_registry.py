@@ -79,10 +79,8 @@ def test_two_contracts_reuse_shared_schema_without_redeclaring() -> None:
         assert "$defs" not in contract
     ref = SHARED["$id"]
     assert DOMAIN["properties"]["capabilities"]["items"] == {"$ref": ref}
-    assert PERSISTENCE["properties"]["capability"]["$ref"] == ref
-    assert PERSISTENCE["properties"]["capability"]["properties"] == {
-        "schema_version": {"const": "1.1.0"}
-    }
+    assert PERSISTENCE["properties"]["capability"] == {"$ref": ref}
+    assert DOMAIN["properties"]["schema_version"] == {"$ref": ref + "#/properties/schema_version"}
     for contract in (DOMAIN, PERSISTENCE):
         # normative enums are owned by the shared schema; only $ref'd, never listed
         enums = list(collect_enums(contract))
@@ -203,6 +201,92 @@ def test_experimental_publishable_but_not_productive() -> None:
     assert "kimi" not in json.dumps(record).lower()
 
 
+def test_geo_0105_vectorization_uses_registry_filters() -> None:
+    record = registry()
+    capability = record["capabilities"][0]
+    capability.update(
+        schema_version="1.2.0",
+        backend_id="VectorizationBackend",
+        supported_operations=["vector.vectorize.v1"],
+        supported_modalities=["RASTER", "VECTOR"],
+        production_status="PRODUCTION",
+        license_status="APPROVED",
+        required_vram_mb=1024,
+        maximum_pixels=512,
+        tenant_allowlist=["tenant_allowed_001"],
+    )
+    record.update(
+        schema_version="1.2.0",
+        capabilities=[capability],
+        runtime_modalities=["RASTER", "VECTOR"],
+        selection={
+            "selected_capability_manifest_ids": [capability["capability_manifest_id"]],
+            "excluded": [],
+        },
+    )
+    query = record["query"]
+    query.update(
+        operation="vector.vectorize.v1",
+        tenant_id="tenant_allowed_001",
+        license_status=["APPROVED"],
+        production_status=["PRODUCTION"],
+        supported_modalities=["VECTOR"],
+        required_vram_mb=1024,
+        maximum_pixels=512,
+    )
+    validate_registry_record(record)
+    for criteria, reason in (
+        ({"license_status": ["RESTRICTED"]}, "LICENSE_STATUS"),
+        ({"required_vram_mb": 1023}, "REQUIRED_VRAM_MB"),
+        ({"maximum_pixels": 513}, "MAXIMUM_PIXELS"),
+        ({"supported_modalities": ["MASK"]}, "SUPPORTED_MODALITIES"),
+        ({"tenant_id": "tenant_other_001"}, "TENANT_ALLOWLIST"),
+    ):
+        result = filter_capabilities(
+            [capability_from_record(capability)], query_from_record(query | criteria)
+        )
+        assert result.selected == ()
+        assert result.excluded == ((capability["capability_manifest_id"], (reason,)),)
+
+    capability["production_status"] = "EXPERIMENTAL"
+    query["production_status"] = ["PRODUCTION", "EXPERIMENTAL"]
+    record["selection"] = {
+        "selected_capability_manifest_ids": [],
+        "excluded": [
+            {
+                "capability_manifest_id": capability["capability_manifest_id"],
+                "reasons": ["PRODUCTION_STATUS"],
+            }
+        ],
+    }
+    validate_registry_record(record)
+    with pytest.raises(ValueError, match="runtime"):
+        validate_registry_record(record | {"runtime_modalities": ["RASTER"]})
+    with pytest.raises(ValidationError):
+        validate_registry_record(
+            record | {"capabilities": [capability | {"schema_version": "1.1.0"}]}
+        )
+    with pytest.raises(ValueError, match="DATA"):
+        validate_registry_record(
+            record | {"capabilities": [capability | {"backend_id": "TileProvider"}]}
+        )
+
+    binding = persistence()
+    binding["capability"] = capability
+    binding["outbox"].update(
+        {
+            key: capability[key]
+            for key in (
+                "capability_manifest_id",
+                "backend_id",
+                "model_manifest_id",
+                "production_status",
+            )
+        }
+    )
+    validate_persistence_record(binding)
+
+
 def test_modalities_published_subset_of_runtime() -> None:
     record = registry()
     planner = capability_from_record(record["capabilities"][0])
@@ -222,6 +306,7 @@ def test_stable_ids_are_operations_not_models() -> None:
         "prompt.plan.generate.v1",
         "mask.segment.v1",
         "image.edit.v1",
+        "vector.vectorize.v1",
     )
     record = registry()
     for capability in record["capabilities"]:
@@ -246,9 +331,6 @@ def test_selection_must_match_filter_outcome() -> None:
 def test_persistence_binding_and_outbox_metadata_only() -> None:
     record = persistence()
     assert record["artifact"]["artifact_type"] == "CAPABILITY_REGISTRY"
-    assert PERSISTENCE["properties"]["capability"]["properties"]["schema_version"] == {
-        "const": "1.1.0"
-    }
     tampered = copy.deepcopy(record)
     tampered["outbox"]["backend_id"] = "backend_other_0001"
     with pytest.raises(ValueError, match="outbox"):

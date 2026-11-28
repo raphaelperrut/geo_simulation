@@ -25,7 +25,10 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1.0"
+      "enum": [
+        "1.1.0",
+        "1.2.0"
+      ]
     },
     "capability_manifest_id": {
       "type": "string",
@@ -46,7 +49,17 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": {"enum": ["edit.intent.interpret.v1", "edit.plan.generate.v1", "mask.plan.generate.v1", "prompt.plan.generate.v1", "mask.segment.v1", "image.edit.v1"]}
+      "items": {
+        "enum": [
+          "edit.intent.interpret.v1",
+          "edit.plan.generate.v1",
+          "mask.plan.generate.v1",
+          "prompt.plan.generate.v1",
+          "mask.segment.v1",
+          "image.edit.v1",
+          "vector.vectorize.v1"
+        ]
+      }
     },
     "supported_modalities": {
       "type": "array",
@@ -124,6 +137,24 @@
     "published_at": {
       "type": "string",
       "format": "date-time"
+    }
+  },
+  "if": {
+    "properties": {
+      "schema_version": {
+        "const": "1.1.0"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "supported_operations": {
+        "items": {
+          "not": {
+            "const": "vector.vectorize.v1"
+          }
+        }
+      }
     }
   }
 }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.geosaas.local/v1/found-0038-capability-registry.schema.json",
   "title": "AI Capability Registry domain contract v1.1",
-  "description": "Domain contract of the Capability Registry: a collection of capabilities plus first-class filter/query semantics. Every normative capability field and enum is owned by the shared capability-registry v1.1 schema and reused by $ref, never redeclared. Identity of a capability is its operation (edit.intent.interpret.v1, edit.plan.generate.v1, mask.plan.generate.v1, prompt.plan.generate.v1, mask.segment.v1, image.edit.v1); backend_id and model_manifest_id are attributes, and no model name is part of an id. EXPERIMENTAL is a publishable state: the production_status filter excludes it from productive routing without blocking publication. Published modalities must be a subset of runtime_modalities (ADR-081). Filter semantics: operation in supported_operations; capability license_status and production_status in the query lists; required_vram_mb is the VRAM budget (capability required_vram_mb <= budget); maximum_pixels is the pixel count needed (capability maximum_pixels >= needed); supported_modalities must all be supported by the capability; tenant_allowlist empty means open, otherwise tenant_id must be listed. No storage, routing or database runtime is created; authorization remains server-side.",
+  "description": "Domain contract of the Capability Registry: a collection of capabilities plus first-class filter/query semantics. Every normative capability field and enum is owned by the shared capability-registry schema and reused by $ref, never redeclared. Identity of a capability is its operation (edit.intent.interpret.v1, edit.plan.generate.v1, mask.plan.generate.v1, prompt.plan.generate.v1, mask.segment.v1, image.edit.v1, vector.vectorize.v1); backend_id and model_manifest_id are attributes, and no model name is part of an id. EXPERIMENTAL is a publishable state: the production_status filter excludes it from productive routing without blocking publication. Published modalities must be a subset of runtime_modalities (ADR-081). Filter semantics: operation in supported_operations; capability license_status and production_status in the query lists; required_vram_mb is the VRAM budget (capability required_vram_mb <= budget); maximum_pixels is the pixel count needed (capability maximum_pixels >= needed); supported_modalities must all be supported by the capability; tenant_allowlist empty means open, otherwise tenant_id must be listed. No storage, routing or database runtime is created; authorization remains server-side.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "1.1.0"
+      "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/schema_version"
     },
     "runtime_modalities": {
       "type": "array",

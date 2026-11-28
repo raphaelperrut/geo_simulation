@@ -7,10 +7,10 @@
     "validate_phase_a.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_a.py",
-      "script_sha256": "0525a930a7a92b1fec7c7fe95f50fbfb55f70d3f2a3b5bc4f9fa7d1cc049be58",
+      "script_sha256": "d67778500a7c853fe7d95d9d1d9073d12a3efb98c5375c43dd053f0be317fbe9",
       "result": "10-audit/phase-a-validation.json",
       "result_sha256": "31ffff2664a65a695b521e3b3b5869b835b43e443c72e099458af367923a7688",
-      "verified_on": "2026-11-19"
+      "verified_on": "2026-11-28"
     },
     "validate_phase_b.py": {
       "status": "PASS",
@@ -20,7 +20,7 @@
       "result_sha256": "33cececf7d7930803349a9aaba253d143255facc508bf8725bdc5b314c8b0363",
       "verified_on": "2026-11-20",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "36bd7922f75fd70515a6b7fd4c2a232361b594df1842e2e2cba6d2308bcb283d"
+        "10-audit/occurrence_dependencies.py": "8f3bcdd3fd430aeb9133da3ff73fd4c3a79ed454a80d53485bc7f1fc76e700bc"
       }
     },
     "validate_phase_c.py": {
@@ -42,10 +42,10 @@
     "validate_phase_e.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_e.py",
-      "script_sha256": "1e84433ff4e5c79b9db8d19c968f5ab68c4d0dda81d4861bb9fed03ba159ab29",
+      "script_sha256": "66a6e158f6de9f175d1ef1217e642564840a9541220ece9bee1fb13886d8e0e4",
       "result": "10-audit/phase-e-validation.json",
       "result_sha256": "77c9b0767c4582c6750a6b330eda5f21228a5190332f3d4c6e603b7ba744d592",
-      "verified_on": "2026-11-19"
+      "verified_on": "2026-11-28"
     }
   }
 }

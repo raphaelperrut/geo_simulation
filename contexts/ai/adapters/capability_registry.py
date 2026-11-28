@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from contexts.ai.domain.capability_registry import (
+    MODALITIES,
     STABLE_OPERATIONS,
     Capability,
     CapabilityQuery,
@@ -105,10 +106,14 @@ def _validate(contract: dict[str, Any], record: dict[str, Any]) -> None:
 
 
 def check_stable_operations() -> None:
-    """The shared schema enum must equal the six stable operations (no drift)."""
+    """Check the shared enums used to validate registry and backend records."""
     schema = json.loads((PUBLIC / "schemas" / SHARED_SCHEMA).read_text())
-    if tuple(schema["properties"]["supported_operations"]["items"]["enum"]) != STABLE_OPERATIONS:
-        raise ValueError("supported_operations enum drifted from the stable operations")
+    for name, expected in (
+        ("supported_operations", STABLE_OPERATIONS),
+        ("supported_modalities", MODALITIES),
+    ):
+        if tuple(schema["properties"][name]["items"]["enum"]) != expected:
+            raise ValueError(f"{name} enum differs from the domain")
 
 
 def validate_registry_record(record: dict[str, Any]) -> None:
@@ -137,6 +142,7 @@ def validate_registry_record(record: dict[str, Any]) -> None:
 def validate_persistence_record(record: dict[str, Any]) -> None:
     """Validate the persistence binding, then enforce outbox/capability equalities."""
     _validate(load_contract(PERSISTENCE_NAME), record)
+    check_stable_operations()
     capability = record["capability"]
     outbox = record["outbox"]
     expected = {
