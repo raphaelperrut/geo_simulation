@@ -63,7 +63,7 @@ GEO-0005,ADR API-first e clientes,,PLATFORM,NO,,delivery_or_platform,PlatformCap
 GEO-0101,"Modelar Project, Scene e Layer",Projects,DOMAIN,YES,Raster;Storage,bounded_context,"Project, Scene, LayerReference","Modelo de projeto, cena e referências de camada.",08-delivery/issues/GEO-0101.md
 GEO-0102,Modelar DataSource e ProviderPolicy,Catalog,DOMAIN,YES,Identity,bounded_context,"DataSource, ProviderPolicy",Fontes e políticas.,08-delivery/issues/GEO-0102.md
 GEO-0103,Modelar LicenseAttestation,Catalog,DOMAIN,YES,Identity,bounded_context,LicenseAttestation,Aceites e licenças de fontes.,08-delivery/issues/GEO-0103.md
-GEO-0104,Modelar EditJob e EditOperation,Editing,DOMAIN,YES,Processing,cross_context_split,EditOperation; WorkflowRun/Job por referência,"A operação pertence a Editing; lifecycle e job pertencem a Processing, sem aggregate compartilhado.",08-delivery/issues/GEO-0104.md
+GEO-0104,Modelar EditJob e EditOperation,Editing,DOMAIN,YES,Processing,cross_context_split,EditJob; EditOperation; EditSession por ID,"Editing possui EditJob, EditOperation e o lifecycle de aceite e reversão. Processing possui WorkflowRun, Job e o lifecycle de execução.",08-delivery/issues/GEO-0104.md
 GEO-0105,Criar contratos dos backends,AI,DOMAIN,YES,Processing,bounded_context,AIBackend,Contrato de backend de IA.,08-delivery/issues/GEO-0105.md
 GEO-0106,Modelar EditCaseTemplate e CaseRegistry,Catalog,DOMAIN,YES,Editing;AI,bounded_context,"EditCase, Template",Catálogo de casos e templates.,08-delivery/issues/GEO-0106.md
 GEO-0107,Contrato PromptBundle,AI,DOMAIN,YES,Catalog;Editing,bounded_context,PromptBundle,Entrada reproduzível para IA.,08-delivery/issues/GEO-0107.md

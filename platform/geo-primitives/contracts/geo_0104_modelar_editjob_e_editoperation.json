@@ -1,0 +1,80 @@
+{
+  "contract_id": "geo-0104-editjob-editoperation",
+  "version": "1.0.0",
+  "issue": "GEO-0104",
+  "occurrence": "GEO-0104@1.1",
+  "criterion_id": "AC-GEO-0104-FR-01",
+  "owner_context": "Editing",
+  "write_owner": "Editing",
+  "consumers": ["Analysis", "Segmentation"],
+  "integration": "local_ports_with_id_only_commands_and_versioned_event",
+  "surfaces": {"api": "N/A", "database": "N/A", "frontend": "N/A", "geo": "CONTRACT", "ai": "N/A"},
+  "models": {
+    "EditOperation": {
+      "immutable": true,
+      "fields": {
+        "kind": {"type": "string", "enum": ["ADD", "REMOVE", "REPLACE", "RESHAPE", "REFINE"], "required": true}
+      }
+    },
+    "EditJob": {
+      "aggregate_root": true,
+      "fields": {
+        "edit_job_id": {"type": "string", "format": "uuid7", "required": true},
+        "edit_session_id": {"type": "string", "format": "opaque_id", "required": true, "references": "Editing.EditSession"},
+        "tenant_id": {"type": "string", "format": "uuid7", "required": true},
+        "organization_id": {"type": "string", "format": "uuid7", "required": true},
+        "project_id": {"type": "string", "format": "uuid7", "required": true},
+        "operation": {"type": "EditOperation", "required": true},
+        "status": {"type": "string", "enum": ["DRAFT", "READY", "APPLIED", "REVERTED", "REJECTED"], "required": true},
+        "version": {"type": "integer", "initial": 1, "required": true}
+      }
+    }
+  },
+  "lifecycle": {
+    "initial_status": "DRAFT",
+    "transitions": {
+      "DRAFT": ["READY", "REJECTED"],
+      "READY": ["APPLIED", "REJECTED"],
+      "APPLIED": ["REVERTED"],
+      "REVERTED": [],
+      "REJECTED": []
+    },
+    "expected_version": "A transição exige a versão corrente e incrementa a versão em uma unidade.",
+    "meaning": "Ciclo de aceite e reversão da decisão em Editing. O estado de execução, retry, timeout e cancelamento pertencem ao Job de Processing."
+  },
+  "events": {
+    "EditJobStatusChanged.v1": {
+      "fields": ["edit_job_id", "edit_session_id", "tenant_id", "organization_id", "project_id", "previous_status", "status", "version"],
+      "trigger": "Cada transição válida do agregado.",
+      "version_field": "Versão do agregado após a transição."
+    }
+  },
+  "outbound_commands": {
+    "payload": ["edit_job_id", "tenant_id", "organization_id", "project_id"],
+    "routing": {
+      "analyze": {"consumer": "Analysis", "port": "AnalysisCommands"},
+      "segment": {"consumer": "Segmentation", "port": "SegmentationCommands"},
+      "vectorize": {"consumer": "Segmentation", "port": "SegmentationCommands"}
+    }
+  },
+  "invariants": [
+    "A operação e os IDs do agregado são imutáveis ao longo das transições.",
+    "O ID de sessão é opaco, não vazio e sem espaços nas extremidades.",
+    "Comandos outbound transportam somente IDs com o escopo do EditJob.",
+    "Transições inválidas ou com versão divergente preservam o estado e não geram evento.",
+    "A reversão do estado de aceite não altera a base nem apaga revisões."
+  ],
+  "implementation": {
+    "domain": "contexts/editing/domain/edit_job.py",
+    "operation": "contexts/editing/domain/edit_operation.py",
+    "lifecycle": "contexts/editing/domain/edit_job_state_machine.py",
+    "events": "contexts/editing/domain/edit_job_events.py",
+    "ports": "contexts/editing/application/ports.py",
+    "application": "contexts/editing/application/edit_job_service.py",
+    "tests": [
+      "contexts/editing/tests/domain/test_edit_operation.py",
+      "contexts/editing/tests/domain/test_edit_job.py",
+      "contexts/editing/tests/domain/test_edit_job_state_machine.py"
+    ]
+  }
+}
