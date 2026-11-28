@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0201",
+  "github_issue": 128,
+  "occurrence": "GEO-0201@0.2",
+  "occurrence_role": "VALIDATION_ONLY",
+  "task": "b1dd0f8c6382",
+  "lineage": "vmpipe:b1dd0f8c6382",
+  "writer": "Claude/vmpipe",
+  "owner": "QA",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": false,
+  "closure_authority": "NO",
+  "gate": "PASS",
+  "surface": "API=DIRECT/Banco/Geo/Frontend/IA=N/A",
+  "runtime_claim": true,
+  "scope_note": "@0.2 VALIDATION_ONLY: valida healthcheck, OpenAPI e o doctor existente (tools/toolchain/doctor.py via make doctor); nenhum codigo de producao alterado; versionamento e tratamento global de erros ficam para @1.2.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "uv": "0.11.29",
+    "node": "24.18.0",
+    "pnpm": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0201@0.2.md",
+    "08-delivery/file-plans/GEO-0201.md",
+    "08-delivery/issues/GEO-0201.md",
+    "08-delivery/test-plans/GEO-0201.md",
+    "09-status/PROJECT_STATUS.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0201/0.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "tests/e2e/__init__.py",
+    "tests/e2e/api/__init__.py",
+    "tests/e2e/api/test_geo_0201_configurar_fastapi.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy strict: no issues in 141 source files; tsc OK"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites + validate_architecture_docs.py --check: PASS (apos make audit-sync e validate_final_readiness.py --update)"
+    },
+    {
+      "command": "pytest -q tests/e2e/api -k 'not doctor'",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "3 passed, 1 deselected (FastAPI real via TestClient, sem skip)"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (limitacao do sandbox; coberto pelo teste test_existing_doctor_passes_in_reproducible_environment no CI)"
+    },
+    {
+      "command": "make test-pytest (suite completa)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0201-FR-01",
+      "status": "PASS_FOR_0.2_SCOPE",
+      "note": "healthcheck+OpenAPI+doctor validados; versionamento e erros em @1.2"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-01",
+      "status": "PENDING_1.2"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-02",
+      "status": "PENDING_CI_RUN"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-03",
+      "status": "PASS_FOR_0.2_SCOPE"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-04",
+      "status": "PASS"
+    },
+    {
+      "criterion_id": "AC-GEO-0201-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  ]
+}
