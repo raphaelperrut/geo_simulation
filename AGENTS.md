@@ -73,10 +73,16 @@ a justificativa da fonte; não invente contrato para preencher ausência.
 
 Leia o essencial para a ocorrência:
 
-- `AGENTS.md` e a issue com seus critérios de aceite;
-- file plan, test plan e dependências diretamente aplicáveis;
+- `AGENTS.md` e a ficha da ocorrência em `08-delivery/briefs/<ID>@<sprint>.md`;
+- dependências diretamente aplicáveis que a ficha não resolver;
 - para escrita, `00-governance/BRANCH_AND_WORKTREE_POLICY.md`;
 - ADRs e contratos rastreáveis aos paths e à semântica afetados.
+
+A ficha é derivada por `make audit-sync`, sem autoridade normativa. Abra a
+issue, o file plan ou o test plan completo somente quando a ficha não bastar
+ou estiver ausente, quando houver divergência ou quando a tarefa alterar
+esses documentos.
+Em conflito documental, prevalece issue > file plan > test plan.
 
 Consulte estado, dossiê, evidência, handoff e rollback somente conforme o modo
 ou critério exercitado. Ausências e links quebrados devem ser reconciliados
