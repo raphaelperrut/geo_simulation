@@ -1,8 +1,8 @@
 """AC-GEO-1007-FR-01 application conformance with a fake load port."""
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
-import json
 from pathlib import Path
 from time import perf_counter_ns
 from typing import Any, BinaryIO

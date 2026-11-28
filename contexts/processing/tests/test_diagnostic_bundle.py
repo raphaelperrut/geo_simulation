@@ -261,5 +261,5 @@ def test_entry_invariants() -> None:
             **change,
         }
         with pytest.raises(ValueError):
-            ArtifactRef(**values)
+            ArtifactRef(**values)  # type: ignore[arg-type]
     assert sanitize_environment(None) == {}

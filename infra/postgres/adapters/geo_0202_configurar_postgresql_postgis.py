@@ -59,7 +59,7 @@ class ConnectionFactory:
 
         try:
             connection = psycopg.connect(
-                **local_connection_settings(),
+                **local_connection_settings(),  # type: ignore[arg-type]
                 user=APP_ROLE,
                 password=required_setting("POSTGRES_APP_PASSWORD"),
                 autocommit=True,

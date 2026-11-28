@@ -81,7 +81,7 @@ def decision_from_record(stage: str, admission: dict[str, Any]) -> RoutingDecisi
 
 def validate_routing_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce routing semantics (ADR-081)."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(
         load_contract(), registry=load_registry(), format_checker=backend_format_checker()

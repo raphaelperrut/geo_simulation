@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from jsonschema import Draft202012Validator, ValidationError  # type: ignore[import-untyped]
+from jsonschema import Draft202012Validator, ValidationError
 
 from contexts.raster.adapters.geospatial_reference import load_registry
 from contexts.raster.adapters.screen_map_raster_pixel import (

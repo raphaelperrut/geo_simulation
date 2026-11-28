@@ -1,8 +1,7 @@
 .PHONY: help setup doctor lint format format-check typecheck test test-pytest modularity security-baseline supply-chain audit-sync
 
 PNPM := corepack pnpm@11.15.0
-SECURITY_PYTHON := platform/security/check_secrets.py platform/security/tests/test_check_secrets.py \
-	platform/security/supply_chain.py platform/security/tests/test_supply_chain.py
+PRODUCT_PYTHON := contexts apps infra platform tests
 UV_RUN := uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python
 
 help:
@@ -28,19 +27,19 @@ doctor:
 
 lint:
 	$(PNPM) run lint
-	$(UV_RUN) ruff check $(SECURITY_PYTHON)
+	$(UV_RUN) ruff check $(PRODUCT_PYTHON)
 
 format:
 	$(PNPM) run format
-	$(UV_RUN) ruff format $(SECURITY_PYTHON)
+	$(UV_RUN) ruff format $(PRODUCT_PYTHON)
 
 format-check:
 	$(PNPM) run format-check
-	$(UV_RUN) ruff format --check $(SECURITY_PYTHON)
+	$(UV_RUN) ruff format --check $(PRODUCT_PYTHON)
 
 typecheck:
 	$(PNPM) run typecheck
-	$(UV_RUN) mypy --strict $(SECURITY_PYTHON)
+	$(UV_RUN) mypy --strict $(PRODUCT_PYTHON)
 
 test:
 	$(UV_RUN) python -m unittest discover -s tools/architecture/tests -p 'test_*.py'

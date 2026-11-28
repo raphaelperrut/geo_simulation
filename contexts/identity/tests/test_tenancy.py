@@ -25,7 +25,7 @@ def membership(**changes: object) -> OrganizationMembership:
         valid_from=datetime(2026, 11, 16, tzinfo=UTC),
     )
     values.update(changes)
-    return OrganizationMembership(**values)
+    return OrganizationMembership(**values)  # type: ignore[arg-type]
 
 
 def test_temporal_membership_is_immutable() -> None:
@@ -36,7 +36,7 @@ def test_temporal_membership_is_immutable() -> None:
     assert not item.active_at(start - timedelta(seconds=1))
     assert not item.active_at(end)
     with pytest.raises(FrozenInstanceError):
-        item.project_id = IDENTIFIER
+        item.project_id = IDENTIFIER  # type: ignore[misc]
 
 
 @pytest.mark.parametrize(

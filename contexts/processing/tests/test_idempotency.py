@@ -133,7 +133,7 @@ def test_policy_and_record_invariants() -> None:
 
 def test_cas_promotes_once_inside_uow_with_outbox() -> None:
     uow, empty = FakeUow(), OutputPublication(uid(10), uid(2))
-    done = promote_official_output(empty, 0, "artifact-1", uow, uid(50), NOW)
+    done = promote_official_output(empty, 0, "artifact-1", uow, uid(50), NOW)  # type: ignore[arg-type]
     assert (done.official_output_artifact_id, done.publication_version) == ("artifact-1", 1)
     assert len(uow.records) == 1 and len(uow.outbox.messages) == 1
     assert uow.outbox.messages[0].idempotency_key == f"output-published:{uid(10)}:1"
@@ -142,13 +142,18 @@ def test_cas_promotes_once_inside_uow_with_outbox() -> None:
 def test_cas_replay_does_not_duplicate_effects_or_change_artifact() -> None:
     uow = FakeUow()
     done = promote_official_output(
-        OutputPublication(uid(10), uid(2)), 0, "artifact-1", uow, uid(50), NOW
+        OutputPublication(uid(10), uid(2)),
+        0,
+        "artifact-1",
+        uow,  # type: ignore[arg-type]
+        uid(50),
+        NOW,
     )
-    again = promote_official_output(done, 0, "artifact-1", uow, uid(51), NOW)
+    again = promote_official_output(done, 0, "artifact-1", uow, uid(51), NOW)  # type: ignore[arg-type]
     assert again is done
     assert len(uow.records) == 1 and len(uow.outbox.messages) == 1
     with pytest.raises(ValueError):
-        promote_official_output(done, 1, "artifact-2", uow, uid(52), NOW)
+        promote_official_output(done, 1, "artifact-2", uow, uid(52), NOW)  # type: ignore[arg-type]
     assert len(uow.outbox.messages) == 1
 
 
@@ -156,7 +161,12 @@ def test_cas_stale_guard_is_rejected_without_effects() -> None:
     uow = FakeUow()
     with pytest.raises(StaleOutputPublicationError):
         promote_official_output(
-            OutputPublication(uid(10), uid(2)), 3, "artifact-1", uow, uid(50), NOW
+            OutputPublication(uid(10), uid(2)),
+            3,
+            "artifact-1",
+            uow,  # type: ignore[arg-type]
+            uid(50),
+            NOW,
         )
     assert not uow.records and not uow.outbox.messages
 

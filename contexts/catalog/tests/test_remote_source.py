@@ -66,7 +66,7 @@ def source_from(record: dict[str, Any]) -> RemoteSource:
 
 
 def test_contract_and_examples() -> None:
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator.check_schema(CONTRACT)
     VALIDATOR.validate(fixture())

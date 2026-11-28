@@ -43,3 +43,28 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 python_version = "3.12"
 strict = true
 warn_unused_configs = true
+# Same-named modules live in different directories (infra/postgres/{adapters,bootstrap}).
+explicit_package_bases = true
+
+# jsonschema ships no type stubs and types-jsonschema is not a locked dependency.
+[[tool.mypy.overrides]]
+module = ["jsonschema"]
+ignore_missing_imports = true
+
+# tests/architecture imports its sibling helper module by bare name (pytest rootdir import).
+[[tool.mypy.overrides]]
+module = ["test_boundaries"]
+ignore_missing_imports = true
+
+# Existing unit tests are intentionally unannotated (pytest functions/fixtures). Function bodies
+# are still checked (check_untyped_defs stays on); only the annotation requirements are relaxed,
+# and only for these explicitly listed modules.
+[[tool.mypy.overrides]]
+module = [
+  "contexts.identity.tests.test_authorization",
+  "contexts.identity.tests.test_tenancy",
+  "contexts.processing.tests.test_job_state_machine",
+]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_calls = false

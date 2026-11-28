@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -17,11 +18,11 @@ FIXTURE = Path(__file__).resolve().parents[4] / "tests/fixtures/geo/geo-0202/man
 
 
 @pytest.fixture
-def point() -> dict:
-    return json.loads(FIXTURE.read_text(encoding="utf-8"))
+def point() -> dict[str, Any]:
+    return json.loads(FIXTURE.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
-def test_point_fixture_has_consistent_crs(point: dict) -> None:
+def test_point_fixture_has_consistent_crs(point: dict[str, Any]) -> None:
     assert point["occurrence"] == "GEO-0202@0.1"
     assert point["crs"] == f"EPSG:{point['srid']}" == "EPSG:4326"
     longitude, latitude = point["point_xy"]
@@ -32,7 +33,7 @@ def test_point_fixture_has_consistent_crs(point: dict) -> None:
 @pytest.mark.skipif(
     os.getenv("GEO0202_TEST_DATABASE") != "1", reason="requires the local PostGIS scaffold"
 )
-def test_postgis_preserves_point_srid_and_xy(point: dict) -> None:
+def test_postgis_preserves_point_srid_and_xy(point: dict[str, Any]) -> None:
     with ConnectionFactory(TenantResolver()).connect("local") as connection:
         row = connection.execute(
             """

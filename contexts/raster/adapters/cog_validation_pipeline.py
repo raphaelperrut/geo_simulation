@@ -44,7 +44,9 @@ def pipeline_from_record(record: dict[str, Any]) -> CogPipeline:
         structural=StructuralValidation(
             pipe["structural_validation"]["status"], tuple(pipe["structural_validation"]["checks"])
         ),
-        window=WindowRead(*win["window"], win["overview_level"], win["status"]),
+        window=WindowRead(  # type: ignore[call-arg]
+            *win["window"], win["overview_level"], win["status"]
+        ),
         independent_status=pipe["independent_check"]["status"],
         publication=CompareAndSetPublication(
             pipe["publication"]["expected_state"],
@@ -59,7 +61,7 @@ def pipeline_from_record(record: dict[str, Any]) -> CogPipeline:
 
 def validate_cog_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce ADR-022 semantics."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(load_contract(), registry=load_registry()).validate(record)
     ref = record["reference"]

@@ -84,7 +84,7 @@ def validate_persistence_record(record: dict[str, Any]) -> None:
     """
     from pathlib import Path
 
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
     from referencing import Registry, Resource
 
     public = Path(__file__).resolve().parents[1] / "contracts-public"

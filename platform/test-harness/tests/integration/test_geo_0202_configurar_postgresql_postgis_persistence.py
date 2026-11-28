@@ -41,9 +41,9 @@ def test_unknown_tenant_is_rejected_before_connecting() -> None:
 def test_bootstrap_records_infrastructure_only(driver: ModuleType) -> None:
     assert setup.bootstrap() is False
     with driver.connect(
-        **setup.local_connection_settings(),
-        user=setup.required_setting("POSTGRES_USER"),
-        password=setup.required_setting("POSTGRES_PASSWORD"),
+        **setup.local_connection_settings(),  # type: ignore[attr-defined]
+        user=setup.required_setting("POSTGRES_USER"),  # type: ignore[attr-defined]
+        password=setup.required_setting("POSTGRES_PASSWORD"),  # type: ignore[attr-defined]
     ) as admin:
         assert admin.execute(
             """

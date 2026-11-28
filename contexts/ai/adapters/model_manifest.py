@@ -54,7 +54,7 @@ def view_from_record(record: dict[str, Any]) -> ModelManifestView:
 
 def validate_model_manifest_record(record: dict[str, Any]) -> None:
     """Validate against the public contract, then enforce manifest semantics."""
-    from jsonschema import Draft202012Validator  # type: ignore[import-untyped]
+    from jsonschema import Draft202012Validator
 
     Draft202012Validator(
         load_contract(), registry=load_registry(), format_checker=backend_format_checker()
