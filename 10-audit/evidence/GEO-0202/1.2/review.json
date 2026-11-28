@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0202",
+  "github_issue": 129,
+  "occurrence": "GEO-0202@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "b28dce1a9f7d",
+  "lineage": "vmpipe:b28dce1a9f7d",
+  "writer": "Claude/vmpipe",
+  "owner": "PLATFORM",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": false,
+  "closure_authority": "YES",
+  "recorded_at_utc": "2026-11-28T21:07:07Z",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "postgresql_postgis": "Not available in sandbox. Database cases skipped with recorded justification; run with GEO0202_TEST_DATABASE=1 on the local compose stack."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0202@1.2.md",
+    "08-delivery/file-plans/GEO-0202.md",
+    "08-delivery/issues/GEO-0202.md",
+    "08-delivery/test-plans/GEO-0202.md",
+    "09-status/PROJECT_STATUS.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0202/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0002_geo_0202_schema_inicial.sql",
+    "platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/fixtures/geo/geo-0202/manifest.json",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff check/format: all checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc ok; mypy --strict: no issues"
+    },
+    {
+      "command": "pytest -q -m integration_database (GEO-0202 files)",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passed, 8 skipped (DB cases need GEO0202_TEST_DATABASE=1)"
+    },
+    {
+      "command": "pytest -q -m geo (GEO-0202 files)",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "2 passed, 3 skipped (DB cases need GEO0202_TEST_DATABASE=1)"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites and architecture documentation check passed (validate_architecture_docs --check PASS)"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    },
+    {
+      "command": "pytest (suite completa)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    },
+    {
+      "command": "make security-baseline",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "offline secret scan passed"
+    },
+    {
+      "command": "make supply-chain",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "SBOM, pinning and licences validated offline"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0202-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Migration 0002, owner-scoped tables and integration tests delivered; live DB cases skipped in sandbox, CI/local stack is the evidence."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Closure by @1.2 after CI confirms the DB cases."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Full suite and doctor run in CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan, test plan reconciled; no public contract changed."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Local commands exited zero; doctor and full suite PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-0202-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084."
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py": "fbee381f79ef17224a3b173fbbfce979317bb669eaaa8af56e81e0b9aefaff8c",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py": "0f9de9c23057448dd072ecc85ae74c03a0259b3c667644b8f8cb32844b5e0dc5",
+    "migrations/bootstrap/0002_geo_0202_schema_inicial.sql": "2b3ea8e259ef09f742355f4161e709472f4b07da2f40019a678a4f5df4711036",
+    "platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py": "921a515912a18bf0da872c1ec425f3db045a0d997ace70de8fb3de462fd4cc20",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py": "95d6a5fa33e36e46c834b21bb171039758db4f102aa58f5d66d51035c6ed906f",
+    "tests/fixtures/geo/geo-0202/manifest.json": "3667583782f370ad40e9898a68fc23447c0d40e114a79acb866adcdfddc57469",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "74a3208f109e5bc8a7b7b28b03bb99c1c9fcce6eb325f9c55e6d5f6feec802fc"
+  },
+  "handoff": {
+    "scope": "Migration 0002 (project, asset, run_registry in tenant_local), ordered bootstrap with per-version checksum, tenant schema validation, DISCARD ALL on connection return, file-access revokes.",
+    "pending": [
+      "Run live DB tests with GEO0202_TEST_DATABASE=1.",
+      "Full pytest suite, make doctor, security-baseline, supply-chain in CI."
+    ],
+    "next_owner": "Data/Migration Owner",
+    "rollback": "Revert the isolated commit; an applied migration stays in the ledger, so drop tenant_local tables manually on a local stack if needed."
+  }
+}

@@ -25,11 +25,15 @@ MIGRATIONS = ROOT / "migrations" / "bootstrap"
 SKIP_REASON = "requires the dedicated local PostGIS stack (GEO0202_TEST_DATABASE=1, docker compose)"
 
 
-def test_migrations_are_ordered_and_only_0001_exists() -> None:
+def test_migrations_are_ordered_and_0001_0002_exist() -> None:
     files = sorted(p.name for p in MIGRATIONS.glob("*.sql"))
-    assert files == ["0001_geo_0202_configurar_postgresql_postgis.sql"]
+    assert files == [
+        "0001_geo_0202_configurar_postgresql_postgis.sql",
+        "0002_geo_0202_schema_inicial.sql",
+    ]
     assert all(re.fullmatch(r"\d{4}_[a-z0-9_]+\.sql", name) for name in files)
     assert MIGRATIONS / files[0] == setup.MIGRATION
+    assert MIGRATIONS / files[1] == setup.MIGRATION_0002
 
 
 def test_migration_declares_postgis_without_business_schema() -> None:
@@ -69,10 +73,12 @@ def test_bootstrap_is_idempotent_and_ledger_matches_migration(driver: ModuleType
     assert setup.bootstrap() is False
     with _admin(driver) as admin:
         rows = admin.execute(
-            "SELECT version, content_sha256, lineage FROM platform.schema_migrations"
+            "SELECT version, content_sha256, lineage "
+            "FROM platform.schema_migrations ORDER BY version"
         ).fetchall()
     assert rows == [
-        ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1")
+        ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1"),
+        ("0002", hashlib.sha256(setup.MIGRATION_0002.read_bytes()).hexdigest(), "GEO-0202@1.2"),
     ]
 
 
@@ -92,7 +98,7 @@ def test_postgis_extension_is_installed_and_functional(driver: ModuleType) -> No
         ).fetchone() == (1,)
 
 
-def test_no_business_tables_exist_before_1_2(driver: ModuleType) -> None:
+def test_only_initial_business_tables_exist_after_1_2(driver: ModuleType) -> None:
     with _admin(driver) as admin:
         tables = admin.execute(
             """
@@ -102,4 +108,9 @@ def test_no_business_tables_exist_before_1_2(driver: ModuleType) -> None:
             ORDER BY 1
             """
         ).fetchall()
-    assert tables == [("platform.schema_migrations",)]
+    assert [name for (name,) in tables] == [
+        "platform.schema_migrations",
+        "tenant_local.asset",
+        "tenant_local.project",
+        "tenant_local.run_registry",
+    ]

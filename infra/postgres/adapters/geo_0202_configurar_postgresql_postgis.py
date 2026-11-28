@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Iterator
 from contextlib import AbstractContextManager, contextmanager
 from typing import TYPE_CHECKING
@@ -12,6 +13,9 @@ if TYPE_CHECKING:
 
 
 APP_ROLE = "app_role"
+SCHEMA_PATTERN = re.compile(r"[a-z][a-z0-9_]{0,40}")
+RESERVED_SCHEMA_PREFIXES = ("pg_", "information_schema")
+RESERVED_SCHEMAS = frozenset({"public", "platform", "postgis"})
 
 
 class DatabaseError(RuntimeError):
@@ -34,13 +38,24 @@ def local_connection_settings() -> dict[str, str]:
     }
 
 
+def validate_schema_identifier(schema: str) -> str:
+    """Reject tenant schema names that could alter DDL, search_path or catalogs."""
+    if (
+        not SCHEMA_PATTERN.fullmatch(schema)
+        or schema.startswith(RESERVED_SCHEMA_PREFIXES)
+        or schema in RESERVED_SCHEMAS
+    ):
+        raise ValueError("Invalid PostgreSQL tenant schema.")
+    return schema
+
+
 class TenantResolver:
     """Resolve an already authorized tenant key from server-side context."""
 
     def resolve(self, tenant: str) -> str:
         if tenant != "local":
             raise ValueError("Unknown PostgreSQL tenant.")
-        return "tenant_local"
+        return validate_schema_identifier("tenant_local")
 
 
 class ConnectionFactory:
@@ -70,7 +85,12 @@ class ConnectionFactory:
                         sql.Identifier(schema)
                     ),
                 )
-                yield connection
+                try:
+                    yield connection
+                finally:
+                    # Never leak role or search_path state to the next tenant.
+                    if not connection.closed:
+                        connection.execute("DISCARD ALL")
         except psycopg.Error:
             raise DatabaseError("PostgreSQL runtime operation failed.") from None
 
