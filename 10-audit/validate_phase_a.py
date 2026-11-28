@@ -3,12 +3,17 @@ from __future__ import annotations
 import hashlib, json, re, sys
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 from repository_scan import iter_repository_files
 
 ROOT=Path(__file__).resolve().parents[1]
 errors=[]
 
 schemas={p.stem.replace('.schema',''):p for p in (ROOT/'05-contracts'/'schemas').glob('*.schema.json')}
+schema_registry = Registry().with_resources(
+    (schema['$id'], Resource.from_contents(schema))
+    for schema in (json.loads(path.read_text(encoding='utf-8')) for path in schemas.values())
+)
 for key,p in schemas.items():
     data=json.loads(p.read_text(encoding='utf-8'))
     try: Draft202012Validator.check_schema(data)
@@ -17,11 +22,11 @@ for key,p in schemas.items():
 mapping={key:key for key in schemas}
 for ex in (ROOT/'05-contracts'/'examples'/'valid').glob('*.json'):
     key=ex.stem; schema=json.loads(schemas[mapping[key]].read_text(encoding='utf-8')); instance=json.loads(ex.read_text(encoding='utf-8'))
-    errs=list(Draft202012Validator(schema).iter_errors(instance))
+    errs=list(Draft202012Validator(schema, registry=schema_registry).iter_errors(instance))
     if errs: errors.append(f'valid fixture failed {ex.name}: {errs[0].message}')
 for ex in (ROOT/'05-contracts'/'examples'/'invalid').glob('*.json'):
     key=ex.stem; schema=json.loads(schemas[mapping[key]].read_text(encoding='utf-8')); instance=json.loads(ex.read_text(encoding='utf-8'))
-    if not list(Draft202012Validator(schema).iter_errors(instance)): errors.append(f'invalid fixture passed {ex.name}')
+    if not list(Draft202012Validator(schema, registry=schema_registry).iter_errors(instance)): errors.append(f'invalid fixture passed {ex.name}')
 
 # IDs/counts
 adrs=sorted((ROOT/'03-architecture'/'adrs').glob('ADR-[0-9][0-9][0-9]-*.md'))

@@ -13,12 +13,6 @@
     "execution_mode",
     "interface_methods",
     "method_contracts",
-    "capability_manifest_ids",
-    "model_manifest_ids",
-    "supported_contracts",
-    "resource_profile",
-    "timeout_profile",
-    "concurrency_profile",
     "health_contract",
     "error_mapping",
     "security_profile",
@@ -28,10 +22,27 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "2.0.0"
+      "enum": [
+        "2.0.0",
+        "2.1.0"
+      ]
     },
     "kind": {
       "const": "AI_BACKEND_DESCRIPTOR"
+    },
+    "backend_kind": {
+      "$ref": "#/$defs/backendKind"
+    },
+    "supported_operations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_operations/items"
+      }
+    },
+    "supported_modalities": {
+      "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_modalities",
+      "uniqueItems": true
     },
     "backend_id": {
       "type": "string",
@@ -53,57 +64,6 @@
         "LOCAL_SERVICE",
         "REMOTE_SERVICE"
       ]
-    },
-    "interface_methods": {
-      "type": "array",
-      "minItems": 5,
-      "maxItems": 5,
-      "prefixItems": [
-        {
-          "const": "supports"
-        },
-        {
-          "const": "estimate"
-        },
-        {
-          "const": "execute"
-        },
-        {
-          "const": "validate"
-        },
-        {
-          "const": "publish"
-        }
-      ],
-      "items": false
-    },
-    "method_contracts": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "supports",
-        "estimate",
-        "execute",
-        "validate",
-        "publish"
-      ],
-      "properties": {
-        "supports": {
-          "$ref": "#/$defs/supportsContract"
-        },
-        "estimate": {
-          "$ref": "#/$defs/estimateContract"
-        },
-        "execute": {
-          "$ref": "#/$defs/executeContract"
-        },
-        "validate": {
-          "$ref": "#/$defs/validateContract"
-        },
-        "publish": {
-          "$ref": "#/$defs/publishContract"
-        }
-      }
     },
     "capability_manifest_ids": {
       "type": "array",
@@ -393,6 +353,49 @@
           }
         }
       ]
+    },
+    "interface_methods": {
+      "type": "array",
+      "maxItems": 5,
+      "prefixItems": [
+        {
+          "const": "supports"
+        },
+        {
+          "const": "estimate"
+        },
+        {
+          "const": "execute"
+        },
+        {
+          "const": "validate"
+        },
+        {
+          "const": "publish"
+        }
+      ],
+      "items": false
+    },
+    "method_contracts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "supports": {
+          "$ref": "#/$defs/supportsContract"
+        },
+        "estimate": {
+          "$ref": "#/$defs/estimateContract"
+        },
+        "execute": {
+          "$ref": "#/$defs/executeContract"
+        },
+        "validate": {
+          "$ref": "#/$defs/validateContract"
+        },
+        "publish": {
+          "$ref": "#/$defs/publishContract"
+        }
+      }
     }
   },
   "$defs": {
@@ -550,6 +553,108 @@
           "pattern": "^[a-z_]+_ms$"
         }
       }
+    },
+    "dataBackendId": {
+      "enum": [
+        "RasterRepository",
+        "TileProvider"
+      ]
+    },
+    "backendKind": {
+      "enum": [
+        "MODEL",
+        "DATA"
+      ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "2.1.0"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "backend_kind",
+          "supported_operations",
+          "supported_modalities"
+        ]
+      },
+      "else": {
+        "properties": {
+          "backend_kind": false,
+          "supported_operations": false,
+          "supported_modalities": false
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "backend_kind"
+        ],
+        "properties": {
+          "backend_kind": {
+            "const": "DATA"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "backend_id": {
+            "$ref": "#/$defs/dataBackendId"
+          },
+          "interface_methods": {
+            "maxItems": 0
+          },
+          "method_contracts": {
+            "maxProperties": 0
+          },
+          "supported_operations": {
+            "maxItems": 0
+          },
+          "supported_modalities": {
+            "const": [
+              "RASTER"
+            ]
+          },
+          "capability_manifest_ids": false,
+          "model_manifest_ids": false,
+          "supported_contracts": false,
+          "resource_profile": false,
+          "timeout_profile": false,
+          "concurrency_profile": false
+        }
+      },
+      "else": {
+        "required": [
+          "capability_manifest_ids",
+          "model_manifest_ids",
+          "supported_contracts",
+          "resource_profile",
+          "timeout_profile",
+          "concurrency_profile"
+        ],
+        "properties": {
+          "backend_id": {
+            "not": {
+              "$ref": "#/$defs/dataBackendId"
+            }
+          },
+          "interface_methods": {
+            "minItems": 5
+          },
+          "method_contracts": {
+            "minProperties": 5
+          },
+          "supported_operations": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
 }

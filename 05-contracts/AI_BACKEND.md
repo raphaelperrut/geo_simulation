@@ -1,14 +1,14 @@
-# AI Backend Contract v2
+# AI Backend Contract v2.1
 
 - **Status:** `APPROVED — PHASE E`
-- **Versão normativa:** `2.0.0`
+- **Versão normativa:** `2.1.0`
 - **Owner semântico:** Bounded Context `AI`
 - **Descriptor Schema:** [`schemas/ai-backend.schema.json`](schemas/ai-backend.schema.json)
 - **Invocation Schema:** [`schemas/ai-backend-invocation.schema.json`](schemas/ai-backend-invocation.schema.json)
 - **Persistence Binding (FOUND-0037):** [`found_0037_materializar_ai_backend_contract.json`](found_0037_materializar_ai_backend_contract.json) — wrapper que reusa por `$ref` o descriptor e o wire; adiciona só binding de Artifact, lineage e outbox metadata-only; `PlannerResult.v1` é referenciado por `contract_ref` nominal e `VISUAL_CONTEXT_REQUIRED` é apenas código de motivo.
 - **Reference Protocol:** [`reference/ai_backend_protocol.py`](reference/ai_backend_protocol.py)
 - **ADRs:** ADR-028, ADR-029, ADR-030, ADR-031, ADR-033, ADR-035, ADR-070 e ADR-081
-- **Issues:** FOUND-0037, FOUND-0038, FOUND-0039, FOUND-0040, GEO-1001, GEO-1002 e GEO-1004
+- **Issues:** FOUND-0037, FOUND-0038, FOUND-0039, FOUND-0040, GEO-0105, GEO-1001, GEO-1002 e GEO-1004
 
 ## 1. Objetivo
 
@@ -19,7 +19,7 @@ capability/manifest. O Kimi K3 oficial é multimodal; o adapter planejado para
 `kimi-k3-in-c` é textual/local e não recebe imagem. Referência visual ausente
 produz `VISUAL_CONTEXT_REQUIRED`, e saída livre é não confiável até validar.
 
-`AIBackend` é o contrato uniforme entre AI Router/Inference Engine e qualquer implementação de capacidade de IA. Qwen, LaMa, SAM, ControlNet e futuros backends são adapters; nenhum deles define o contrato da aplicação. Todo backend implementa exatamente estas operações públicas:
+`AIBackend` é o contrato uniforme entre AI Router/Inference Engine e qualquer implementação de capacidade de IA. Cada adapter `MODEL` implementa exatamente estas operações públicas:
 
 ```text
 supports()
@@ -30,6 +30,23 @@ publish()
 ```
 
 Operações auxiliares podem existir internamente, mas não podem ser chamadas pelo Router como extensão ad hoc. A interface é assíncrona, cancelável, idempotente quando aplicável e baseada em envelopes versionados.
+
+### 1.1 Catálogo de descritores
+
+Cada registro v2.1 declara `backend_id`, `adapter_version` semântica, `backend_kind`, `supported_operations` e `supported_modalities`. A tabela lista as capacidades mínimas dos IDs reservados pelo catálogo.
+
+| `backend_id` | `backend_kind` | Operação de capability | Modalidades |
+|---|---|---|---|
+| `ImageEditBackend` | `MODEL` | `image.edit.v1` | `RASTER` |
+| `SegmentationBackend` | `MODEL` | `mask.segment.v1` | `RASTER`, `MASK` |
+| `AnalysisBackend` | `MODEL` | `edit.intent.interpret.v1` | `TEXT`, `STRUCTURED_CONTEXT` |
+| `VectorizationBackend` | `MODEL` | `vector.vectorize.v1` | `RASTER`, `VECTOR` |
+| `RasterRepository` | `DATA` | — | `RASTER` |
+| `TileProvider` | `DATA` | — | `RASTER` |
+
+Descritores `MODEL` declaram um vínculo por método, com efeitos, idempotência e timeout. Os dois descritores `DATA` são declarações geoespaciais com `interface_methods`, `method_contracts` e `supported_operations` vazios. Suas referências de raster, tiles e artefatos preservam CRS, transform, bounds e nodata conforme os contratos publicados de referência geoespacial e Artifact. O roteamento de inferência aceita apenas `MODEL` e resolve capabilities por operação e autorização antes de selecionar o binding.
+
+Descritores e mensagens históricos v2.0 continuam aceitos no formato publicado. O discriminador explícito e os nomes de operação do Capability Registry em `supports()` e `estimate()` pertencem à v2.1.
 
 ## 2. Fronteiras
 
@@ -62,9 +79,11 @@ Toda chamada inclui:
 - `backend_id`, `adapter_version`;
 - `prompt_bundle_ref` e/ou `execution_plan_ref`;
 - `deadline`;
-- `idempotency_key` quando aplicável;
+- `idempotency_key` obrigatória e propagada em `execute()`;
 - `cancellation_token_ref` opaco;
 - `trace_context` sanitizado.
+
+O servidor deriva o `tenant_id` opaco do principal e resolve cada referência de recurso dentro do mesmo tenant antes do binding. O payload carrega apenas referências autorizadas e dados validados conforme o contrato de cada método. Papéis, ACLs, chaves de API, tokens de autenticação e URLs assinadas ou bearer ficam fora dos envelopes. Parâmetros do modelo são derivados de contratos validados e não podem instruir execução de comandos. Deadline e cancelamento usam a mesma fronteira de tenant e impedem promoção de saídas parciais.
 
 Toda resposta inclui:
 

@@ -18,9 +18,11 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
 from collections import Counter, defaultdict
+from datetime import UTC, datetime
 from itertools import combinations
 from pathlib import Path
 
@@ -380,6 +382,44 @@ def sync_dependencies(repo: Repo, rows: dict[str, Rows]) -> None:
                 rows[F_DEPENDENCY].append({"issue_id": issue_id, "depends_on": dep, "dependency_type": "PHASE_B_NORMATIVE",
                                            "basis": "PHASE_B_ISSUE_DEPENDENCY_MATRIX", "blocking": "YES",
                                            "requirements": compact([req]), "native_projectable": "YES"})
+
+    delivery_paths = {
+        (row["occurrence_id"], row["path"]) for row in file_rows if row["plan_category"] == "DELIVERY"
+    }
+    replacements = {}
+    for plan in repo.plans.values():
+        for line in section(plan, "Substituições de artefatos em dependências derivadas").splitlines():
+            cells = table_cells(line)
+            if len(cells) != 3 or not cells[1].startswith("/"):
+                continue
+            occurrence, previous, replacement = cells
+            key = occurrence, previous
+            if key in replacements or key in delivery_paths or (occurrence, replacement) not in delivery_paths:
+                raise ValueError(f"invalid delivery replacement for {occurrence}: {previous} -> {replacement}")
+            replacements[key] = replacement
+
+    if replacements:
+        for row in rows[ISSUE_REVIEW]:
+            replace_dependency_artifacts(row, "derived_dependency_requirements", replacements)
+        for row in rows[OCCURRENCE_REVIEW]:
+            replace_dependency_artifacts(row, "dependency_requirements", replacements)
+        for row in rows[F_DEPENDENCY]:
+            if row["dependency_type"] == "PHASE_F_DERIVED_EXECUTION":
+                replace_dependency_artifacts(row, "requirements", replacements)
+
+
+def replace_dependency_artifacts(
+    row: dict[str, str], field: str, replacements: dict[tuple[str, str], str]
+) -> None:
+    requirements = json.loads(row[field] or "[]")
+    original = copy.deepcopy(requirements)
+    for requirement in requirements:
+        occurrence = requirement["required_blocker_occurrence"]
+        requirement["required_artifact"] = [
+            replacements.get((occurrence, path), path) for path in requirement["required_artifact"]
+        ]
+    if requirements != original:
+        row[field] = compact(requirements)
 
 
 def ensure_issue_rows(repo: Repo, rows: dict[str, Rows], issue_id: str, info: dict[str, object],
@@ -821,6 +861,24 @@ def sync(root: Path) -> list[str]:
     expected = derive(repo)
     for name, data in expected.items():
         if write_atomic(root / name, data):
+            changed.append(name)
+    attestation_path = repo.audit / ATTESTATION
+    attestation = json.loads(read_text(attestation_path))
+    for item in attestation["validators"].values():
+        script = root / item["script"]
+        if sha256_text(script) == item["script_sha256"]:
+            continue
+        subprocess.run([sys.executable, str(script.resolve())], cwd=root, check=True)
+        result = root / item["result"]
+        payload = json.loads(read_text(result))
+        if payload.get("status") != "PASS" or payload.get("errors"):
+            raise ValueError(f"{item['script']} did not produce a passing validation")
+        item["script_sha256"] = sha256_text(script)
+        item["result_sha256"] = sha256_text(result)
+        item["verified_on"] = datetime.now(UTC).date().isoformat()
+    if write_atomic(attestation_path, render_json(attestation)):
+        name = AUDIT + ATTESTATION
+        if name not in changed:
             changed.append(name)
     for path in sorted((root / BRIEFS).glob("*.md")):
         name = path.relative_to(root).as_posix()

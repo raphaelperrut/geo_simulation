@@ -1,4 +1,4 @@
-"""Reference-only AIBackend Protocol for Contract v2.
+"""Reference-only AIBackend Protocol for Contract v2.1.
 
 This module defines the language-level shape expected from adapters. It is not a
 production implementation and deliberately depends only on the Python standard
@@ -10,13 +10,31 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Any, Protocol, runtime_checkable
+from typing import Any, Literal, Protocol, TypedDict, runtime_checkable
 
 JsonObject = Mapping[str, Any]
 
 
+class BackendDescriptor(TypedDict):
+    """Catalog fields of a v2.1 descriptor; the full record uses the JSON Schema.
+
+    MODEL descriptors bind all five methods. DATA descriptors expose Geo metadata
+    through published Geo contracts and have empty interface_methods and method_contracts.
+    """
+
+    backend_id: str
+    adapter_version: str
+    backend_kind: Literal["MODEL", "DATA"]
+    supported_operations: Sequence[str]
+    supported_modalities: Sequence[str]
+    interface_methods: Sequence[str]
+    method_contracts: Mapping[str, JsonObject]
+
+
 @dataclass(frozen=True, slots=True)
 class BackendCallContext:
+    """Tenant scope and opaque references are resolved and authorized server-side."""
+
     request_id: str
     correlation_id: str
     tenant_id: str
@@ -75,6 +93,10 @@ class ExecuteRequest:
     workspace_ref: str
     attempt_number: int
 
+    def __post_init__(self) -> None:
+        if not (self.context.idempotency_key or "").strip():
+            raise ValueError("execute requires idempotency_key")
+
 
 @dataclass(frozen=True, slots=True)
 class ExecuteResult:
@@ -128,7 +150,7 @@ class PublishResult:
 
 @runtime_checkable
 class AIBackend(Protocol):
-    """Every production adapter implements exactly these public operations."""
+    """Every MODEL adapter implements exactly these public operations."""
 
     async def supports(self, request: SupportsRequest) -> SupportsResult:
         """Return capability compatibility without side effects."""

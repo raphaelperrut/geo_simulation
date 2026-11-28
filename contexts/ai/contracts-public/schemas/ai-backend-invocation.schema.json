@@ -40,7 +40,7 @@
       "type": "object",
       "properties": {
         "contract_version": {
-          "const": "2.0.0"
+          "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/properties/schema_version"
         },
         "message_type": {
           "const": "REQUEST"
@@ -76,7 +76,10 @@
           "type": "string",
           "minLength": 8,
           "maxLength": 160,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "not": {
+            "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/$defs/dataBackendId"
+          }
         },
         "adapter_version": {
           "type": "string",
@@ -139,7 +142,7 @@
       "type": "object",
       "properties": {
         "contract_version": {
-          "const": "2.0.0"
+          "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/properties/schema_version"
         },
         "message_type": {
           "const": "RESPONSE"
@@ -169,7 +172,10 @@
           "type": "string",
           "minLength": 8,
           "maxLength": 160,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$",
+          "not": {
+            "$ref": "https://schemas.geosaas.local/v2/ai-backend.schema.json#/$defs/dataBackendId"
+          }
         },
         "adapter_version": {
           "type": "string",
@@ -346,6 +352,26 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "contract_version": {
+                "const": "2.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "error": {
+                "properties": {
+                  "code": {
+                    "$ref": "#/$defs/reasonCode"
+                  }
+                }
+              }
+            }
+          }
         }
       ]
     },
@@ -359,10 +385,6 @@
           "properties": {
             "method": {
               "const": "supports"
-            },
-            "operation": {
-              "type": "string",
-              "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
             },
             "required_capabilities": {
               "type": "array",
@@ -438,6 +460,30 @@
             "input_artifact_refs",
             "constraints"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "contract_version": {
+                "const": "2.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operation": {
+                "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_operations/items"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "operation": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
@@ -498,6 +544,24 @@
             "unsupported_constraints",
             "descriptor_fingerprint"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "contract_version": {
+                "const": "2.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "items": {
+                  "$ref": "#/$defs/reasonCode"
+                }
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
@@ -512,10 +576,6 @@
           "properties": {
             "method": {
               "const": "estimate"
-            },
-            "operation": {
-              "type": "string",
-              "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
             },
             "prompt_bundle_ref": {
               "type": "object",
@@ -569,6 +629,30 @@
             "budget",
             "telemetry_snapshot"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "contract_version": {
+                "const": "2.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operation": {
+                "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json#/properties/supported_operations/items"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "operation": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]{1,79}$"
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
@@ -734,6 +818,24 @@
             "expires_at",
             "reason_codes"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "contract_version": {
+                "const": "2.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "items": {
+                  "$ref": "#/$defs/reasonCode"
+                }
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
@@ -843,6 +945,9 @@
             "attempt_number": {
               "type": "integer",
               "minimum": 1
+            },
+            "idempotency_key": {
+              "type": "string"
             }
           },
           "required": [
@@ -1356,6 +1461,22 @@
         }
       ],
       "unevaluatedProperties": false
+    },
+    "reasonCode": {
+      "enum": [
+        "UNSUPPORTED",
+        "INVALID_REQUEST",
+        "POLICY_DENIED",
+        "RESOURCE_EXHAUSTED",
+        "DEPENDENCY_UNAVAILABLE",
+        "MODEL_LOAD_FAILED",
+        "INFERENCE_FAILED",
+        "OUTPUT_INVALID",
+        "CANCELLED",
+        "TIMED_OUT",
+        "INTERNAL_ERROR",
+        "VISUAL_CONTEXT_REQUIRED"
+      ]
     }
   }
 }

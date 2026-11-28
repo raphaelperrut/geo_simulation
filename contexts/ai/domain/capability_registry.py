@@ -15,7 +15,15 @@ STABLE_OPERATIONS = (
     "prompt.plan.generate.v1",
     "mask.segment.v1",
     "image.edit.v1",
+    "vector.vectorize.v1",
 )
+BACKEND_BY_OPERATION = {
+    "image.edit.v1": "ImageEditBackend",
+    "mask.segment.v1": "SegmentationBackend",
+    "edit.intent.interpret.v1": "AnalysisBackend",
+    "vector.vectorize.v1": "VectorizationBackend",
+}
+DATA_BACKEND_IDS = ("RasterRepository", "TileProvider")
 MODALITIES = (
     "TEXT",
     "MASK",
@@ -48,7 +56,7 @@ def _all_in(values: Iterable[str], allowed: tuple[str, ...], label: str) -> None
 
 @dataclass(frozen=True)
 class Capability:
-    """Immutable projection of one published capability record (schema v1.1)."""
+    """Immutable projection of one published model capability."""
 
     capability_manifest_id: str
     backend_id: str
@@ -74,6 +82,14 @@ class Capability:
             raise ValueError("operations and modalities must not be empty")
         _all_in(self.supported_operations, STABLE_OPERATIONS, "operation")
         _all_in(self.supported_modalities, MODALITIES, "modality")
+        if self.backend_id in DATA_BACKEND_IDS:
+            raise ValueError("DATA backends cannot publish model capabilities")
+        if any(
+            operation not in self.supported_operations
+            for operation, backend_id in BACKEND_BY_OPERATION.items()
+            if backend_id == self.backend_id
+        ):
+            raise ValueError("capability is missing the backend's catalog operation")
         _all_in((self.license_status,), LICENSE_STATUSES, "license_status")
         _all_in((self.production_status,), PRODUCTION_STATUSES, "production_status")
         if self.maximum_pixels < 1 or self.required_vram_mb < 0:
@@ -99,6 +115,8 @@ class CapabilityQuery:
 
     def __post_init__(self) -> None:
         _all_in((self.operation,), STABLE_OPERATIONS, "operation")
+        if not self.tenant_id.strip():
+            raise ValueError("tenant_id must not be blank")
         _all_in(self.license_status, LICENSE_STATUSES, "license_status")
         _all_in(self.production_status, PRODUCTION_STATUSES, "production_status")
         _all_in(self.supported_modalities, MODALITIES, "modality")
@@ -115,7 +133,8 @@ def exclusion_reasons(capability: Capability, query: CapabilityQuery) -> tuple[s
     failed = {
         "OPERATION": query.operation not in capability.supported_operations,
         "LICENSE_STATUS": capability.license_status not in query.license_status,
-        "PRODUCTION_STATUS": capability.production_status not in query.production_status,
+        "PRODUCTION_STATUS": capability.production_status not in query.production_status
+        or capability.production_status not in PRODUCTIVE_STATUSES,
         "REQUIRED_VRAM_MB": capability.required_vram_mb > query.required_vram_mb,
         "MAXIMUM_PIXELS": capability.maximum_pixels < query.maximum_pixels,
         "SUPPORTED_MODALITIES": not set(query.supported_modalities)

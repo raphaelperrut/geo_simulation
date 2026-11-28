@@ -1,0 +1,317 @@
+{
+  "issue_id": "GEO-0105",
+  "issue_number": 138,
+  "occurrence_id": "GEO-0105@1.1",
+  "sprint": "1.1",
+  "task_id": "739dcd780e94",
+  "correlation_id": "vmpipe:739dcd780e94:GEO-0105@1.1",
+  "evidence_cutoff_utc": "2026-11-28T20:01:12+00:00",
+  "baseline_sha": "ffa0f03e01f0b2b3df640f2d90a4aab8f20fa5b8",
+  "branch": "vmpipe/739dcd780e94",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "owner": "AI",
+  "consumers": [
+    "Processing"
+  ],
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": true,
+  "gate": "PENDING_CI_RUN",
+  "surface": {
+    "Geo": "CONTRACT",
+    "IA": "CONTRACT",
+    "API": "N/A",
+    "Banco": "N/A",
+    "Frontend": "N/A"
+  },
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "changed_files": [
+    "05-contracts/AI_BACKEND.md",
+    "05-contracts/CAPABILITY_REGISTRY.md",
+    "05-contracts/README.md",
+    "05-contracts/found_0038_materializar_capability_registry.json",
+    "05-contracts/found_0038_materializar_capability_registry_persistence.json",
+    "05-contracts/reference/ai_backend_protocol.py",
+    "05-contracts/schemas/ai-backend-invocation.schema.json",
+    "05-contracts/schemas/ai-backend.schema.json",
+    "05-contracts/schemas/capability-registry.schema.json",
+    "08-delivery/briefs/GEO-0105@1.1.md",
+    "08-delivery/file-plans/GEO-0105.md",
+    "08-delivery/issues/GEO-0105.md",
+    "08-delivery/test-plans/GEO-0105.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0105/1.1/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/validate_architecture_docs.py",
+    "10-audit/validate_phase_a.py",
+    "10-audit/validate_phase_e.py",
+    "contexts/ai/adapters/ai_backend.py",
+    "contexts/ai/adapters/capability_registry.py",
+    "contexts/ai/contracts-public/AI_BACKEND.md",
+    "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry.json",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json",
+    "contexts/ai/contracts-public/reference/ai_backend_protocol.py",
+    "contexts/ai/contracts-public/schemas/ai-backend-invocation.schema.json",
+    "contexts/ai/contracts-public/schemas/ai-backend.schema.json",
+    "contexts/ai/contracts-public/schemas/capability-registry.schema.json",
+    "contexts/ai/domain/ai_backend.py",
+    "contexts/ai/domain/capability_registry.py",
+    "contexts/ai/tests/test_ai_backend.py",
+    "contexts/ai/tests/test_capability_registry.py",
+    "platform/contracts-kernel/contracts-manifest.json"
+  ],
+  "sha256": {
+    "05-contracts/AI_BACKEND.md": "1a508ca4e0bc94d6a59bedf5d1d24ee843fba5c43a94f0c4c07eb4f1805acd52",
+    "05-contracts/CAPABILITY_REGISTRY.md": "96070de2d52389d88a10feeda403efa5136d79c69be1bdac9a9ea520d4bdea60",
+    "05-contracts/README.md": "ba4d6bd43758bfa69b969f9e465cf7ffe563ecaf54589eeab0a329d2a99e3a67",
+    "05-contracts/examples/scenarios/artifact-profiles/valid/geotiff.json": "541cdccd5799c73b7e176bb9ce894c21294ebaf1806913e631cddc93ec9eb754",
+    "05-contracts/examples/valid/geospatial-reference.json": "e7f8b08f9b1a7290e6e9483f6e07ef3e7a997c8258e50a28d5ee015265fe0ab8",
+    "05-contracts/found_0038_materializar_capability_registry.json": "a5adb8a686593121ba39ad404871bb69aa77d2e61937d0803912dbe71eb20778",
+    "05-contracts/found_0038_materializar_capability_registry_persistence.json": "21aee96056084a69493b82728f01cea36316c67040de89cfd77c698b5354632f",
+    "05-contracts/reference/ai_backend_protocol.py": "2ad20ad9e5eeeeab8c87eb0b4aa628c192240512bace1558384422db5a8afb44",
+    "05-contracts/schemas/ai-backend-invocation.schema.json": "009b5fd8174d494ae704681d0230159386ee4100f7c4270d0c42deda3a3b434e",
+    "05-contracts/schemas/ai-backend.schema.json": "6babab4ab49b631c9066692fd365020ec7860864c3c8368b4301188cd96ca782",
+    "05-contracts/schemas/capability-registry.schema.json": "9e275e000e7139caf5009fb0a6ccc8429b010eb4f0512aaa6a8ae33c65b21ca5",
+    "08-delivery/briefs/GEO-0105@1.1.md": "0f8ab06da65a3a39c95ea2b6a7d38390c25a6d4adfb365c27b9c939ca1371f46",
+    "08-delivery/file-plans/GEO-0105.md": "a5b8339139db5a08261673919acc5f648c82850a35c7ba42d178ec58ad5fba75",
+    "08-delivery/issues/GEO-0105.md": "d41664df70f21d4ab619f1eeedfadccf1334c56295341ab9fbde85489cde7698",
+    "08-delivery/test-plans/GEO-0105.md": "93f512b9184b73214c9e1440319260b7a16359fd01f7fb0ba203fd396548b47a",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "7f6866cdc46d2f73abc67ebe88928e0e9a6db281bc184449337fa7a8fdd9108c",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "16cef5c1e459be07096721d3ed8e97cabbf13d7ab97c2d9fdc48c1bb9f91c477",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "b6279a0cd89e97595457c16917d82ea8733a5eefb814b2e404d783afb1b0fcdb",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "c8f03459720271ffe9fd25349efbd7f74ffbc70435590e13081bf08ca4850a42",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "9f4a99bcc9852092537832a3fde09db30592ef16ffe72e791815f73edd44cac0",
+    "10-audit/architecture-doctor.json": "570fde4cbcdb04dfe51e5bc1f6dd620e828a742c7f579db19d935c176bfa6051",
+    "10-audit/final-readiness-validation.json": "5b457aa8c384453741f5c39030bfe4c98f5c7c04f1ea3952d091a0006594fa62",
+    "10-audit/occurrence_dependencies.py": "8f3bcdd3fd430aeb9133da3ff73fd4c3a79ed454a80d53485bc7f1fc76e700bc",
+    "10-audit/phase-f-validation.json": "d644e49fa2546ffe1c435afa28e75bf674c1be62a74635aee742001f740534fa",
+    "10-audit/validate_architecture_docs.py": "46b6403615f494fe10a033bc637cb654df51b0b7d3dea1063fddd78ca76c50a8",
+    "10-audit/validate_phase_a.py": "d67778500a7c853fe7d95d9d1d9073d12a3efb98c5375c43dd053f0be317fbe9",
+    "10-audit/validate_phase_e.py": "66a6e158f6de9f175d1ef1217e642564840a9541220ece9bee1fb13886d8e0e4",
+    "contexts/ai/adapters/ai_backend.py": "56fb8cc3dd3ae52402c7bbf0c775aa9debc5010d8aef12371ed0d4e48349edb4",
+    "contexts/ai/adapters/capability_registry.py": "f1fa9857817eb3790c3f341e6fb64797e0b4e5b1101199aba7713ca4c0fb2917",
+    "contexts/ai/contracts-public/AI_BACKEND.md": "1a508ca4e0bc94d6a59bedf5d1d24ee843fba5c43a94f0c4c07eb4f1805acd52",
+    "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md": "96070de2d52389d88a10feeda403efa5136d79c69be1bdac9a9ea520d4bdea60",
+    "contexts/ai/contracts-public/examples/valid/found-0037.json": "28b9205fdeeed8b774e4afa3cd2b312d92dfef5291b9f3a5199bb7d3babff22e",
+    "contexts/ai/contracts-public/examples/valid/found-0038.json": "506d3cd8143f3c8e82af95fa23ffe7638798466ad36e782debcd0c85bc92ce5d",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry.json": "a5adb8a686593121ba39ad404871bb69aa77d2e61937d0803912dbe71eb20778",
+    "contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json": "21aee96056084a69493b82728f01cea36316c67040de89cfd77c698b5354632f",
+    "contexts/ai/contracts-public/reference/ai_backend_protocol.py": "2ad20ad9e5eeeeab8c87eb0b4aa628c192240512bace1558384422db5a8afb44",
+    "contexts/ai/contracts-public/schemas/ai-backend-invocation.schema.json": "009b5fd8174d494ae704681d0230159386ee4100f7c4270d0c42deda3a3b434e",
+    "contexts/ai/contracts-public/schemas/ai-backend.schema.json": "6babab4ab49b631c9066692fd365020ec7860864c3c8368b4301188cd96ca782",
+    "contexts/ai/contracts-public/schemas/capability-registry.schema.json": "9e275e000e7139caf5009fb0a6ccc8429b010eb4f0512aaa6a8ae33c65b21ca5",
+    "contexts/ai/domain/ai_backend.py": "11d04b761ad0eb184aed57d249b6e60f5b3c5bf76494e636f69f4173d8a0dd22",
+    "contexts/ai/domain/capability_registry.py": "66848c87a5ac73d951eed07037099091350a100f7a96dc2ef480e0d9432fed66",
+    "contexts/ai/tests/test_ai_backend.py": "5e36f415a2f8fa04bdba6d0364d6025eb097237c6d7b28eb06c559d8a4c93d84",
+    "contexts/ai/tests/test_capability_registry.py": "a3ba0f10abc8531199feb3a6f80e67e05c4466a5bcc79bc6e5b9ed2d39f9d7df",
+    "platform/contracts-kernel/contracts-manifest.json": "ab25c3cf5107dcb543c2bdb1533489c88b81207b6e9b87c5bb8d16964f1f0f69"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at": "2026-11-28T19:59:13Z",
+      "finished_at": "2026-11-28T19:59:15Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram.",
+      "output_sha256": "f26ef9cf37d80c64ebc6b39d84a7176fce057357be0a07074322d6b25c8ee325",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0105-uv-cache"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-11-28T19:59:13Z",
+      "finished_at": "2026-11-28T19:59:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "TypeScript e mypy strict passaram, incluindo 158 arquivos Python do produto.",
+      "output_sha256": "6643cb841a7f100bbc1bf9fcca8fd912d9fb0c5a80c4cd2c496c41f536f70004",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0105-uv-cache"
+      }
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-11-28T19:59:37Z",
+      "finished_at": "2026-11-28T20:00:27Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "272 testes unittest executados, com 1 skip do roadmap. A validação documental passou.",
+      "output_sha256": "583108fe07c3f18e35f353331f16858be4e45acee97c032819818ed1c001bd84",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0105-uv-cache"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/ai/tests/test_ai_backend.py",
+      "started_at": "2026-11-28T19:59:13Z",
+      "finished_at": "2026-11-28T19:59:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "2 passaram e 18 foram desmarcados. Raster nominal e de 1 pixel, mutações negativas e Artifact GeoTIFF.",
+      "output_sha256": "d84a626a02b000dbeaca94a2053f5e1d467aebec35bee32958dc445d0052eb25"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai/tests/test_ai_backend.py contexts/ai/tests/test_capability_registry.py",
+      "started_at": "2026-11-28T19:59:13Z",
+      "finished_at": "2026-11-28T19:59:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "32 passaram, incluindo os 2 casos Geo.",
+      "output_sha256": "22a1a3a61f36c724621b05a3f7b6fb19a7a99b14541cdafd742a020d4aac231a"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at": "2026-11-28T19:59:13Z",
+      "finished_at": "2026-11-28T19:59:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "160 fontes e projeções sincronizadas.",
+      "output_sha256": "1b8cae91cd699f6c36b163039846b9123c7b7217ae0f28d33c75f41f2b18b878"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-11-28T19:59:14Z",
+      "finished_at": "2026-11-28T19:59:16Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Regenerou as projeções afetadas pelo file plan e renovou a attestation da Fase A após validação em PASS.",
+      "output_sha256": "fc3efd6421bef0652bb97f5b686288dfbb9c11b48598c8c61b6d56887136b638",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo0105-uv-cache"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at": "2026-11-28T19:59:16Z",
+      "finished_at": "2026-11-28T19:59:16Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Validação documental PASS para 2.746 registros de file plan.",
+      "output_sha256": "5b457aa8c384453741f5c39030bfe4c98f5c7c04f1ea3952d091a0006594fa62"
+    },
+    {
+      "command": "for x in 'sync_contract_registry.py --check' validate_phase_a.py validate_phase_b.py validate_phase_c.py validate_phase_d.py validate_phase_e.py validate_phase_f.py validate_phase_g.py 'validate_final_readiness.py --check'; do .venv/bin/python 10-audit/$x || exit $?; done",
+      "started_at": "2026-11-28T19:59:24Z",
+      "finished_at": "2026-11-28T19:59:32Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Sincronia de contratos, fases A a G e validação final de prontidão passaram. Os validadores resolveram os schemas locais.",
+      "output_sha256": "8f0ec1ae8cace82099cc546edb46337df9f64287abdb92dca3d4dbe14c7f060e"
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pela regra F10l do sandbox."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pela regra F10l do sandbox."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0105-FR-01",
+      "status": "PASS",
+      "observed": "Seis descritores estruturais, com os cinco bindings nos quatro MODEL, sem bindings nos dois DATA. Operação de vetorização, filtros e fixtures Geo positivos, negativos e de limite exercitados."
+    },
+    {
+      "criterion_id": "AC-GEO-0105-GATE-01",
+      "status": "PASS",
+      "observed": "Requisito AC-GEO-0105-FR-01 exercitado nas superfícies Geo e IA."
+    },
+    {
+      "criterion_id": "AC-GEO-0105-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "observed": "Checks locais passaram. make doctor e a suíte completa continuam no CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0105-GATE-03",
+      "status": "PASS",
+      "observed": "AI Backend 2.1.0 e Capability Registry 1.2.0 sincronizados. Schemas, protocolo, manifesto e fixtures verificados."
+    },
+    {
+      "criterion_id": "AC-GEO-0105-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "observed": "Comandos, hashes e lineage registrados. A suíte completa e o doctor aguardam o CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0105-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "observed": "Revisão humana independente dispensada conforme ADR-084. Vmpipe publica o commit e o PR isolados. Procedimento de rollback registrado."
+    }
+  ],
+  "handoff": {
+    "summary": "Contratos estruturais dos seis backends no contexto AI, com catálogo, registro de vector.vectorize.v1 e duas projeções de contrato como entregas.",
+    "requirements": "AC-GEO-0105-FR-01 e os cinco gates da issue #138. Decisão do Owner de 28/11 registrada no file plan.",
+    "adrs": [
+      "ADR-014",
+      "ADR-015",
+      "ADR-017",
+      "ADR-020",
+      "ADR-023",
+      "ADR-025",
+      "ADR-028",
+      "ADR-029",
+      "ADR-041",
+      "ADR-081",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "dependencies": "Sem dependência direta. Sprint 0.3 com 3 ocorrências DONE na baseline. Referências de entrega de GEO-0801 e GEO-1201 atualizadas para as duas projeções de contrato.",
+    "migrations": "N/A. As superfícies são contratos Geo e IA.",
+    "geo_fixture": "O contrato Geo publicado fornece a grade. As fixtures exercitam georreferenciamento e metadados de Artifact, sem produzir bytes de raster ou executar inferência.",
+    "risk": "Uma tenant_allowlist vazia mantém a capability aberta aos tenants autorizados server-side. O controle de publicação deve identificar serviços destinados a uma lista restrita.",
+    "findings": "A tentativa anterior corrigiu referências aos JSONs retirados do plano. A cadeia de governança ainda falhava na Fase A ao resolver um $ref compartilhado via rede. O validador passou a resolver os schemas versionados localmente, e a nova execução passou em todas as fases.",
+    "count_changes": {
+      "file_plan_rows": "2711 → 2746. Entraram 35 paths administrativos e as duas entregas planejadas foram substituídas em número igual.",
+      "phase_f_admin_rows": "1339 → 1374. Entraram 35 paths registrados no file plan, incluindo o validador da Fase A para os $ref locais.",
+      "delivery_items": "1089. Duas projeções publicadas substituem os dois JSONs planejados.",
+      "evidence_rows": "283. A linha da evidência GEO-0105 já estava planejada e passou a EXISTS.",
+      "file_collisions": "68 caminhos, todos resolvidos. Os dois JSONs retirados tinham uma única ocorrência, e as projeções já constavam como administrativas.",
+      "repository_and_json_files": "2200 → 2201 e 457 → 458, respectivamente, pela materialização de review.json.",
+      "markdown_links_checked": "3395 → 3397. O link do catálogo foi acrescentado ao Capability Registry na fonte e no espelho.",
+      "criteria_and_tests": "6 critérios preservados, com 1 requisito funcional e 5 gates. 10 novos casos em 2 arquivos e 2 casos Geo dentro dos 32 testes de conformidade."
+    },
+    "next_owner": "Vmpipe e Owner para publicação, CI e controles compensatórios do ADR-084.",
+    "pending": [
+      "CI da suíte completa",
+      "make doctor no CI",
+      "revisão cruzada e aprovação explícita do Owner",
+      "publicação do PR e encerramento da #138 pelo fluxo normal"
+    ],
+    "rollback": "Antes do merge, reverta o conjunto isolado da ocorrência na branch do vmpipe. Após merge, use git revert do commit integrado em branch dedicada com revisão. Valide os espelhos e registros restaurados. Preserve a evidência histórica. Sem efeito sobre dados ou migrations."
+  }
+}

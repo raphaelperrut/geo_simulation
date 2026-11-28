@@ -16,11 +16,13 @@ from contexts.ai.adapters.ai_backend import (
     descriptor_from_record,
     load_contract,
     load_registry,
+    validate_descriptor,
     validate_persistence_record,
 )
 from contexts.ai.domain.ai_backend import (
     METHODS,
     PLANNER_CONTRACT_REF,
+    REASON_CODES,
     VISUAL_CONTEXT_REQUIRED,
     AIBackend,
     BackendRequest,
@@ -298,3 +300,157 @@ def test_domain_has_no_model_names() -> None:
         text = (root / rel).read_text().lower()
         assert not any(name in text for name in ("qwen", "kimi", "openai", "anthropic"))
         assert "planner-result" not in text
+
+
+@pytest.mark.parametrize(
+    ("backend_id", "operation", "modalities"),
+    [
+        ("ImageEditBackend", "image.edit.v1", ["RASTER"]),
+        ("SegmentationBackend", "mask.segment.v1", ["RASTER", "MASK"]),
+        ("AnalysisBackend", "edit.intent.interpret.v1", ["TEXT", "STRUCTURED_CONTEXT"]),
+        ("VectorizationBackend", "vector.vectorize.v1", ["RASTER", "VECTOR"]),
+    ],
+)
+def test_geo_0105_model_descriptor(backend_id: str, operation: str, modalities: list[str]) -> None:
+    record = fixture()
+    descriptor = record["descriptor"]
+    descriptor.update(
+        schema_version="2.1.0",
+        backend_id=backend_id,
+        backend_kind="MODEL",
+        supported_operations=[operation],
+        supported_modalities=modalities,
+    )
+    projected = validate_descriptor(descriptor)
+    assert projected.backend_id == backend_id
+    assert projected.adapter_version == descriptor["adapter_version"]
+    assert projected.supported_operations == (operation,)
+    assert projected.supported_modalities == tuple(modalities)
+    assert tuple(binding.method for binding in projected.bindings) == METHODS
+    for method in ("supports", "estimate"):
+        assert_wire_valid(
+            wire(f"{method}-request")
+            | {"contract_version": "2.1.0", "operation": operation, "backend_id": backend_id}
+        )
+    with pytest.raises(ValidationError):
+        validate_descriptor(
+            {key: value for key, value in descriptor.items() if key != "backend_kind"}
+        )
+    with pytest.raises(ValueError, match="catalog operation"):
+        validate_descriptor(descriptor | {"supported_operations": ["edit.plan.generate.v1"]})
+
+
+@pytest.mark.parametrize("backend_id", ["RasterRepository", "TileProvider"])
+def test_geo_0105_data_descriptor(backend_id: str) -> None:
+    model = fixture()["descriptor"]
+    descriptor = {
+        key: model[key]
+        for key in (
+            "kind",
+            "adapter_version",
+            "provider",
+            "execution_mode",
+            "health_contract",
+            "error_mapping",
+            "security_profile",
+            "production_status",
+            "feature_flag",
+            "integrity",
+        )
+    } | {
+        "schema_version": "2.1.0",
+        "backend_id": backend_id,
+        "backend_kind": "DATA",
+        "interface_methods": [],
+        "method_contracts": {},
+        "supported_operations": [],
+        "supported_modalities": ["RASTER"],
+    }
+    assert validate_descriptor(descriptor).bindings == ()
+    for tampering in (
+        {"backend_kind": "MODEL"},
+        {"backend_kind": "UNKNOWN"},
+        {"backend_id": "VectorizationBackend"},
+        {"interface_methods": ["estimate", "execute"]},
+        {"method_contracts": model["method_contracts"]},
+        {"supported_operations": ["vector.vectorize.v1"]},
+    ):
+        with pytest.raises(ValidationError):
+            validate_descriptor(descriptor | tampering)
+    with pytest.raises(ValidationError):
+        assert_wire_valid(wire("execute-request") | {"backend_id": backend_id})
+
+
+def test_geo_0105_execute_envelope() -> None:
+    message = wire("execute-request") | {
+        "contract_version": "2.1.0",
+        "backend_id": "VectorizationBackend",
+    }
+    assert_wire_valid(message)
+    request = to_request(message)
+    assert request.tenant_id == message["tenant_id"]
+    assert request.idempotency_key == message["idempotency_key"]
+    assert request.payload["deadline"] == message["deadline"]
+    assert request.payload["cancellation_token_ref"] == message["cancellation_token_ref"]
+    for tampering in (
+        {"idempotency_key": None},
+        {"tenant_id": ""},
+        {"role": "admin"},
+        {"command": "unsupported"},
+        {"method": "plan"},
+    ):
+        with pytest.raises(ValidationError):
+            assert_wire_valid(message | tampering)
+    with pytest.raises(ValueError, match="idempotency_key"):
+        to_request(message | {"idempotency_key": None})
+
+    schema = load("schemas/ai-backend-invocation.schema.json")
+    assert tuple(schema["$defs"]["reasonCode"]["enum"]) == REASON_CODES
+    response = wire("supports-response") | {"contract_version": "2.1.0"}
+    assert_wire_valid(response | {"reason_codes": [VISUAL_CONTEXT_REQUIRED]})
+    with pytest.raises(ValidationError):
+        assert_wire_valid(response | {"reason_codes": ["UNKNOWN_REASON"]})
+    with pytest.raises(ValidationError):
+        assert_wire_valid(response | {"status": "UNKNOWN"})
+
+
+@pytest.mark.geo
+@pytest.mark.parametrize(("width", "height"), [(512, 512), (1, 1)], ids=["nominal", "one-pixel"])
+def test_geo_0105_raster_artifact(width: int, height: int) -> None:
+    contracts = PUBLIC.parents[2] / "05-contracts"
+    geo = json.loads((contracts / "examples/valid/geospatial-reference.json").read_text())
+    geo.update(
+        width=width,
+        height=height,
+        bounds=[100000, 9000000 - 5 * height, 100000 + 5 * width, 9000000],
+    )
+    schema = json.loads((contracts / "schemas/geospatial-reference.schema.json").read_text())
+    validator = Draft202012Validator(schema)
+    validator.validate(geo)
+    assert geo["crs"] == "EPSG:31983"
+    dx, _, x, _, dy, y = geo["transform"]
+    assert geo["bounds"] == [x, y + height * dy, x + width * dx, y]
+    assert geo["nodata_values"] == [None, None, None, 0]
+    assert geo["nodata_policy"] == "VALIDITY_MASK"
+    for tampering in (
+        {"crs": ""},
+        {"transform": [dx, dy]},
+        {"bounds": [x, y]},
+        {"nodata_policy": "UNKNOWN"},
+        {"width": 0},
+    ):
+        with pytest.raises(ValidationError):
+            validator.validate(geo | tampering)
+
+    example = contracts / "examples/scenarios/artifact-profiles/valid/geotiff.json"
+    artifact = json.loads(example.read_text())
+    metadata = artifact["geospatial"]
+    metadata.update(
+        {key: geo[key] for key in metadata.keys() & geo.keys() - {"bands", "grid_alignment"}}
+    )
+    metadata["bands"] = len(geo["bands"])
+    artifact_schema = json.loads((contracts / "schemas/artifact.schema.json").read_text())
+    Draft202012Validator(artifact_schema).validate(artifact)
+    assert artifact["artifact_type"] == "GEOTIFF"
+    for key in ("crs", "transform", "bounds", "nodata_policy"):
+        assert artifact["geospatial"][key] == geo[key]

@@ -7,7 +7,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/AI_BACKEND.md",
       "projection": "05-contracts/AI_BACKEND.md",
-      "version": "1.0.0",
+      "version": "2.1.0",
       "format": "markdown",
       "status": "APPROVED",
       "consumers": [
@@ -22,7 +22,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/CAPABILITY_REGISTRY.md",
       "projection": "05-contracts/CAPABILITY_REGISTRY.md",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "format": "markdown",
       "status": "APPROVED",
       "consumers": [
@@ -457,7 +457,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/found_0038_materializar_capability_registry.json",
       "projection": "05-contracts/found_0038_materializar_capability_registry.json",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -472,7 +472,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/found_0038_materializar_capability_registry_persistence.json",
       "projection": "05-contracts/found_0038_materializar_capability_registry_persistence.json",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -577,7 +577,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/reference/ai_backend_protocol.py",
       "projection": "05-contracts/reference/ai_backend_protocol.py",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "python",
       "status": "APPROVED",
       "consumers": [
@@ -607,7 +607,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/schemas/ai-backend-invocation.schema.json",
       "projection": "05-contracts/schemas/ai-backend-invocation.schema.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -622,7 +622,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/schemas/ai-backend.schema.json",
       "projection": "05-contracts/schemas/ai-backend.schema.json",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [
@@ -637,7 +637,7 @@
       "owner": "AI",
       "source": "contexts/ai/contracts-public/schemas/capability-registry.schema.json",
       "projection": "05-contracts/schemas/capability-registry.schema.json",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "format": "json",
       "status": "APPROVED",
       "consumers": [

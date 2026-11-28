@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schemas.geosaas.local/v1/found-0038-capability-registry-persistence.schema.json",
   "title": "AI Capability Registry persistence binding v1.1",
-  "description": "Artifact binding for CAPABILITY_REGISTRY.md. The shared capability-registry v1.1 schema owns all normative capability fields and enums and is reused by $ref, never redeclared; only the schema_version pin, the Artifact envelope, lineage and a metadata-only outbox mapping are added. No database, storage or dispatcher runtime is created; authorization remains server-side.",
+  "description": "Artifact binding for CAPABILITY_REGISTRY.md. The shared capability-registry schema owns all normative capability fields and enums and is reused by $ref, never redeclared; only the Artifact envelope, lineage and a metadata-only outbox mapping are added. No database, storage or dispatcher runtime is created; authorization remains server-side.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,12 +13,7 @@
   ],
   "properties": {
     "capability": {
-      "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json",
-      "properties": {
-        "schema_version": {
-          "const": "1.1.0"
-        }
-      }
+      "$ref": "https://schemas.geosaas.local/v1/capability-registry.schema.json"
     },
     "artifact": {
       "type": "object",
