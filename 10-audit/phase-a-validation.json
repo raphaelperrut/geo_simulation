@@ -4,7 +4,7 @@
     "schemas": 24,
     "valid_examples": 24,
     "invalid_examples": 24,
-    "adrs": 84,
+    "adrs": 85,
     "found_issues": 56,
     "broken_or_other_errors": 0
   },

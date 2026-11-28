@@ -1,7 +1,10 @@
 {
   "contract_id": "geo-0102-datasource-providerpolicy",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "supersedes": "1.0.0",
+  "adr": "03-architecture/adrs/ADR-085-modelo-unico-de-datasource-e-providerpolicy-no-catalog.md",
   "issue": "GEO-0102",
+  "amended_by": "FOUND-0062",
   "occurrence": "GEO-0102@1.1",
   "owner_context": "Catalog",
   "write_owner": "Catalog",
@@ -34,6 +37,8 @@
         "organization_id": {"type": "string", "required": true},
         "owner_principal_id": {"type": "string", "required": true, "note": "opaque Identity id; no implicit or provisional owner"},
         "source_id": {"type": "string", "required": true},
+        "data_source_id": {"type": "string", "format": "uuid7", "required": true, "since": "2.0.0"},
+        "provider_id": {"type": "string", "required": true, "since": "2.0.0"},
         "kind": {"type": "string", "enum": ["GOOGLE_SATELLITE", "WMS", "WMTS", "XYZ", "GEOTIFF", "COG", "MBTILES", "LOCAL_MOSAIC"], "required": true},
         "location": {"type": "string", "required": true},
         "provider_policy_id": {"type": "string", "required": true},
@@ -44,25 +49,50 @@
       }
     },
     "ProviderPolicy": {
-      "aggregate_root": true,
-      "fields": {
-        "tenant_id": {"type": "string", "required": true},
-        "organization_id": {"type": "string", "required": true},
-        "policy_id": {"type": "string", "required": true},
-        "provider": {"type": "string", "required": true},
-        "allowed_kinds": {"type": "array", "items": "SourceKind", "min_items": 1, "required": true},
-        "allows_cache": {"type": "boolean", "required": true, "default": "none"},
-        "allows_derivatives": {"type": "boolean", "required": true, "default": "none"},
-        "requires_license_attestation": {"type": "boolean", "required": true, "default": "none"}
-      }
+      "canonical_contract": "contexts/catalog/contracts-public/PROVIDER_POLICY.md",
+      "canonical_schema": "contexts/catalog/contracts-public/schemas/provider-policy.schema.json",
+      "domain": "contexts/catalog/domain/provider_policy.py",
+      "note": "single model owned by FOUND-0032; this contract only references it and adds no field",
+      "default_decision": "DENY"
     }
   },
+  "provider_policy_field_matrix": {
+    "tenant_id": "ProviderPolicy.tenant_id (scope equality checked by DataSource.check_policy -> CrossTenantAccessError)",
+    "organization_id": "DataSource.scope.organization_id (policies are tenant-scoped by the public contract)",
+    "policy_id": "ProviderPolicy.provider_policy_id",
+    "provider": "ProviderPolicy.provider_id (must equal DataSource.provider_id)",
+    "allowed_kinds": "DataSource rule KIND_CAPABILITIES (per-kind required capabilities, deny-by-default)",
+    "allows_cache": "ProviderPolicy.can_cache_temporarily + maximum_cache_ttl_seconds",
+    "allows_derivatives": "ProviderPolicy.can_create_derivative",
+    "requires_license_attestation": "ProviderPolicy.required_attestation"
+  },
+  "kind_capabilities": {
+    "GOOGLE_SATELLITE": ["can_view"],
+    "WMS": ["can_view"],
+    "WMTS": ["can_view"],
+    "XYZ": ["can_view"],
+    "GEOTIFF": ["can_view", "can_persist_source_pixels"],
+    "COG": ["can_view", "can_persist_source_pixels"],
+    "MBTILES": ["can_view", "can_persist_source_pixels"],
+    "LOCAL_MOSAIC": ["can_view", "can_persist_source_pixels", "can_create_derivative"]
+  },
+  "compatibility": [
+    {"element": "DataSource.tenant_id/organization_id/owner_principal_id/source_id/kind/location/provider_policy_id/epsg/transform/bounds/nodata", "status": "UNCHANGED", "since": "1.0.0"},
+    {"element": "DataSource.data_source_id (UUIDv7)", "status": "ADDED", "since": "2.0.0", "note": "published FOUND-0032/0033 identity absorbed from the minimal DataSource"},
+    {"element": "DataSource.provider_id", "status": "ADDED", "since": "2.0.0", "note": "must equal ProviderPolicy.provider_id"},
+    {"element": "ProviderPolicy.policy_id/provider/allowed_kinds/allows_cache/allows_derivatives/requires_license_attestation", "status": "DEPRECATED_REMOVED", "since": "2.0.0", "replacement": "see provider_policy_field_matrix", "note": "1.0.0 had no persisted data or external consumer; no migration needed"},
+    {"element": "ProviderPolicy (public contract PROVIDER_POLICY.md 1.0.0)", "status": "UNCHANGED", "note": "byte-identical; authority of interface"},
+    {"element": "CatalogService.register_source(caller, source)", "status": "CHANGED", "since": "2.0.0", "note": "requires injected clock `at` and optional LicenseAttestation"},
+    {"element": "CrossTenantAccessError", "status": "MOVED", "since": "2.0.0", "note": "defined in domain/data_source.py; re-exported by the application module"}
+  ],
   "invariants": [
     "every source kind declares CRS/EPSG, transform, bounds and nodata; a missing field blocks the source",
     "bounds are finite, ordered (min < max) and inside the EPSG extent within the documented tolerance",
     "tile kinds use EPSG:3857, the 256px tile matrix transform and ALPHA nodata",
     "raster file kinds (GEOTIFF, COG) require VALUE or NAN nodata read from GDAL_NODATA",
-    "a source is registered only when its provider policy exists in the same scope and permits its kind",
+    "a source is registered only when its provider policy exists for the same tenant and DataSource.check_policy (the single enforcement point, delegating to ProviderPolicy.evaluate) returns ALLOW for every capability required by its kind",
+    "fail-closed: unknown kind, unknown capability, expired or not-yet-effective policy, missing required attestation and a false capability all deny; default_decision never grants a false capability",
+    "required attestation is a prerequisite evaluated before the capability flag and never grants a right by itself",
     "tenant_id, organization_id and owner_principal_id are required; there is no implicit owner (Phase A)"
   ],
   "ownership": {
@@ -82,7 +112,8 @@
   ],
   "surfaces": {"api": "N/A", "database": "N/A", "frontend": "N/A", "geo": "CONTRACT", "ai": "N/A"},
   "implementation": {
-    "domain": "contexts/catalog/domain/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "domain": "contexts/catalog/domain/data_source.py",
+    "domain_provider_policy": "contexts/catalog/domain/provider_policy.py",
     "application": "contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py",
     "adapters": "contexts/catalog/adapters/geo_0102_modelar_datasource_e_providerpolicy.py",
     "tests": "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py"

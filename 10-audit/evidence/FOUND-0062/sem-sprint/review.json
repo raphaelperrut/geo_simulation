@@ -1,0 +1,126 @@
+{
+  "issue_id": "FOUND-0062",
+  "github_issue": 387,
+  "occurrence_id": "FOUND-0062",
+  "sprint": null,
+  "closure_authority": "YES",
+  "scope": "CATALOG",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "task_reference": "tarefa vmpipe ed265471ec3a",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "baseline_sha": "c1b41675ebd614b63277b0bcc9f90bd9bde7959f",
+  "branch": "vmpipe/ed265471ec3a",
+  "adr": "ADR-085",
+  "changed_files": [
+    "03-architecture/DECISION_REGISTER.md",
+    "03-architecture/adrs/ADR-085-modelo-unico-de-datasource-e-providerpolicy-no-catalog.md",
+    "03-architecture/adrs/README.md",
+    "06-quality/RELEASE_GATES.md",
+    "08-delivery/briefs/GEO-0102@1.1.md",
+    "08-delivery/file-plans/GEO-0102.md",
+    "08-delivery/file-plans/exceptional/FOUND-0062.md",
+    "08-delivery/issues/exceptional/FOUND-0062.md",
+    "08-delivery/test-plans/exceptional/FOUND-0062.md",
+    "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv",
+    "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_D_ADR_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/FOUND-0062/sem-sprint/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/phase-a-validation.json",
+    "10-audit/phase-b-validation.json",
+    "10-audit/phase-c-validation.json",
+    "10-audit/phase-d-validation.json",
+    "README.md",
+    "contexts/catalog/adapters/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/domain/data_source.py",
+    "contexts/catalog/domain/provider_policy.py",
+    "contexts/catalog/domain/remote_source.py",
+    "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/tests/test_provider_policy.py",
+    "platform/geo-primitives/contracts/geo_0102_modelar_datasource_e_providerpolicy.json",
+    "tools/architecture/check_duplicate_types.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-28T13:24:19Z",
+      "finished_at_utc": "2026-11-28T13:24:20Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ruff check: All checks passed."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-28T13:24:20Z",
+      "finished_at_utc": "2026-11-28T13:24:24Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "mypy --strict: sem erros em 140 arquivos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py contexts/catalog/tests/test_provider_policy.py contexts/catalog/tests/test_remote_source.py",
+      "started_at_utc": "2026-11-28T13:24:24Z",
+      "finished_at_utc": "2026-11-28T13:24:25Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "178 passed."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-11-28T13:26:40Z",
+      "finished_at_utc": "2026-11-28T13:26:45Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "changed=[] em duas execuções consecutivas."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-28T13:26:45Z",
+      "finished_at_utc": "2026-11-28T13:26:50Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Atestação PASS, erros vazios."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-28T13:26:50Z",
+      "finished_at_utc": "2026-11-28T13:27:36Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "unittest e validate_architecture_docs.py --check PASS."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR pela regra F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR pela regra F10l."
+    }
+  ],
+  "gates": {
+    "AC-FOUND-0062-GATE-04": "PENDING_CI_RUN",
+    "AC-FOUND-0062-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "handoff": {
+    "summary": "Modelo único DataSource/ProviderPolicy no catalog; contrato GEO-0102 2.0.0; PROVIDER_POLICY.md byte-idêntico.",
+    "owner": "CATALOG",
+    "decision": "ADR-085",
+    "contracts_and_migrations": "Contrato GEO-0102 1.0.0→2.0.0 com compatibilidade/depreciação; sem migrations ou schema.",
+    "next_owner": "vmpipe publica o PR; GEO-0203 persiste o modelo único.",
+    "rollback": "Reverter o commit da tarefa em branch dedicada."
+  }
+}

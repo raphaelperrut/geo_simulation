@@ -1,8 +1,10 @@
-"""Catalog-owned immutable Provider Policy values; the shared schema owns validation.
+"""Catalog-owned immutable Provider Policy values (the single ProviderPolicy model).
 
 Construct only after validating the policy against the shared provider-policy schema
 and authorizing the caller. These value objects do not run workflows, store or sign.
 """
+
+from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime
@@ -40,21 +42,6 @@ def _require_text(owner: object, *fields: str) -> None:
 
 
 @dataclass(frozen=True)
-class DataSource:
-    """Catalog entry of a remote imagery source governed by one provider."""
-
-    data_source_id: UUID
-    provider_id: str
-    tenant_id: str | None = None
-
-    def __post_init__(self) -> None:
-        _require_uuid7(self.data_source_id, "data_source_id")
-        _require_text(self, "provider_id")
-        if self.tenant_id is not None and not self.tenant_id.strip():
-            raise ValueError("tenant_id must not be blank")
-
-
-@dataclass(frozen=True)
 class ProviderPolicy:
     """Capabilities, TTL and default decision of one provider policy version."""
 
@@ -72,7 +59,7 @@ class ProviderPolicy:
     can_export_source_pixels: bool
     maximum_cache_ttl_seconds: int
     required_attestation: bool
-    default_decision: str
+    default_decision: str = "DENY"
     effective_until: datetime | None = None
     tenant_id: str | None = None
 
@@ -104,6 +91,36 @@ class ProviderPolicy:
         """Scope equality is necessary; callers must separately authorize the principal."""
         if tenant_id != self.tenant_id:
             raise ValueError("cross-scope Provider Policy binding")
+
+    def evaluate(
+        self,
+        capability: str,
+        at: datetime,
+        attestation: LicenseAttestation | None = None,
+    ) -> str:
+        """Fail-closed decision for one capability at ``at``; the only reader of the flags.
+
+        Order: validity window, then the attestation prerequisite, then the capability flag.
+        Anything not explicitly granted is ``DENY``; ``default_decision`` can only tighten
+        (``REQUIRE_ATTESTATION``) and never grants a capability whose flag is false. The
+        decision is valid for this evaluation only and must not be cached beyond
+        ``maximum_cache_ttl_seconds``.
+        """
+        _require_aware(at, "at")
+        if capability not in CAPABILITIES:
+            return "DENY"
+        if at < self.effective_from:
+            return "DENY"
+        if self.effective_until is not None and at >= self.effective_until:
+            return "DENY"
+        needs_attestation = (
+            self.required_attestation or self.default_decision == "REQUIRE_ATTESTATION"
+        )
+        if needs_attestation and (attestation is None or not attestation.covers(self, at)):
+            return "REQUIRE_ATTESTATION"
+        if getattr(self, capability) is not True:
+            return "DENY"
+        return "ALLOW"
 
 
 @dataclass(frozen=True)

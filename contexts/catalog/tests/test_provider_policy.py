@@ -15,10 +15,20 @@ from contexts.catalog.adapters.provider_policy import (
     provider_policy_validator,
     validate_persistence_record,
 )
+from contexts.catalog.domain.data_source import (
+    WEB_MERCATOR_HALF_WORLD,
+    Affine,
+    Bounds,
+    DataSource,
+    GeoSpec,
+    NoData,
+    NoDataMode,
+    Scope,
+    SourceKind,
+)
 from contexts.catalog.domain.provider_policy import (
     CAPABILITIES,
     DECISIONS,
-    DataSource,
     LicenseAttestation,
     ProviderPolicy,
 )
@@ -146,9 +156,26 @@ def test_frozen_domain_invariants() -> None:
 def test_data_source_and_attestation() -> None:
     record = fixture()
     policy = policy_from(record)
-    source = DataSource(UUID(record["data_source"]["data_source_id"]), "google-satellite")
+    half = WEB_MERCATOR_HALF_WORLD
+    spec = GeoSpec(
+        3857,
+        Affine(2 * half / 256, 0, -half, 0, -2 * half / 256, half),
+        Bounds(-half, -half, half, half),
+        NoData(NoDataMode.ALPHA),
+    )
+    source = DataSource(
+        Scope("tenant-a", "org-a"),
+        "src-1",
+        "principal-1",
+        SourceKind.GOOGLE_SATELLITE,
+        "opaque://google",
+        policy.provider_policy_id,
+        spec,
+        UUID(record["data_source"]["data_source_id"]),
+        "google-satellite",
+    )
     with pytest.raises(ValueError):
-        DataSource(UUID(int=2), "google-satellite")
+        replace(source, data_source_id=UUID(int=2))
     with pytest.raises(ValueError):
         replace(source, provider_id="")
     a = record["license_attestation"]

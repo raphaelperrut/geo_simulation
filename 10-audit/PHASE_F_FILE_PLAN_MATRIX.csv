@@ -2654,7 +2654,7 @@ GEO-0101@1.1,GEO-0101,1.1,GENERATED_UPDATE,/10-audit/architecture-doctor.json,PL
 GEO-0101@1.1,GEO-0101,1.1,GENERATED_UPDATE,/10-audit/occurrence_dependencies.py,PLATFORM,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-0101@1.1,GEO-0101,1.1,GENERATED_UPDATE,/10-audit/phase-f-validation.json,PLATFORM,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-0101@1.1,GEO-0101,1.1,GENERATED_UPDATE,/10-audit/final-readiness-validation.json,PLATFORM,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
-GEO-0102@1.1,GEO-0102,1.1,CREATE_OR_MODIFY,/contexts/catalog/domain/geo_0102_modelar_datasource_e_providerpolicy.py,Catalog,EXISTS,DELIVERY,NO
+GEO-0102@1.1,GEO-0102,1.1,CREATE_OR_MODIFY,/contexts/catalog/domain/data_source.py,Catalog,EXISTS,DELIVERY,NO
 GEO-0102@1.1,GEO-0102,1.1,CREATE_OR_MODIFY,/contexts/catalog/application/geo_0102_modelar_datasource_e_providerpolicy.py,Catalog,EXISTS,DELIVERY,NO
 GEO-0102@1.1,GEO-0102,1.1,CREATE_OR_MODIFY,/contexts/catalog/adapters/geo_0102_modelar_datasource_e_providerpolicy.py,Catalog,EXISTS,DELIVERY,NO
 GEO-0102@1.1,GEO-0102,1.1,CREATE_OR_MODIFY,/contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py,QA/Catalog,EXISTS,DELIVERY,NO

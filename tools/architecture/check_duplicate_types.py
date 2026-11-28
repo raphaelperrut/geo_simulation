@@ -18,14 +18,6 @@ from typing import Final
 LAYERS: Final = ("domain", "application")
 # (context, class) -> justification. Keep empty unless a duplicate is explicitly justified.
 ALLOWLIST: Final[dict[tuple[str, str], str]] = {
-    ("catalog", "DataSource"): (
-        "known debt FOUND-0032 (provider_policy.py) x GEO-0102 (geo_0102_*.py): divergent published "
-        "contracts; unifying needs an architecture decision or contract versioning (out of FOUND-0058)"
-    ),
-    ("catalog", "ProviderPolicy"): (
-        "known debt FOUND-0032 (PROVIDER_POLICY.md contract) x GEO-0102: divergent published "
-        "contracts; unifying needs an architecture decision or contract versioning (out of FOUND-0058)"
-    ),
     ("processing", "LogEntry"): (
         "diagnostic_bundle.LogEntry is a redacted snapshot row (timestamp, level, message) of the "
         "FOUND-0043 bundle; logging.LogEntry is the structured log record with tenant/correlation"
