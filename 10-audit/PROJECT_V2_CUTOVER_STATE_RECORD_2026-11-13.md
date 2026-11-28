@@ -12,8 +12,8 @@ writer; não constitui review independente.
 
 ## 1. Divergência registrada
 
-`02-product/ROADMAP_CONSOLIDATION_PROPOSAL_2026-10.md` e
-`10-audit/ROADMAP_MILESTONE_RECONCILIATION_2026-10.md` descrevem a consolidação
+[A proposta de consolidação](history/02-product/ROADMAP_CONSOLIDATION_PROPOSAL_2026-10.md) e
+[a reconciliação de milestones](history/ROADMAP_MILESTONE_RECONCILIATION_2026-10.md) descrevem a consolidação
 como proposta, com `NO-GO para cutover`. Em 2026-11-13 o Project remoto já
 reflete o modelo consolidado. Este registro documenta o estado observado; a
 data, o executor e o snapshot pré-migração do cutover remoto não foram

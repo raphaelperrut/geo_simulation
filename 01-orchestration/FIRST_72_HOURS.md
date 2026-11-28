@@ -6,7 +6,7 @@ Conduzir a revisão de requisitos e produzir requisitos funcionais e não funcio
 
 ## Passo 2 — preparar o A0.1
 
-Após `REQUIREMENTS_REVIEW: COMPLETE`, usar `starter-prompts/00-START-SPRINT.md` com:
+Após `REQUIREMENTS_REVIEW: COMPLETE`, usar [prompt histórico de abertura](../10-audit/history/01-orchestration/starter-prompts/00-START-SPRINT.md) com:
 
 - sprint A0.1;
 - FOUND-0001 a FOUND-0014;

@@ -47,6 +47,7 @@ class ArchitectureDoctorTest(unittest.TestCase):
         for sub in ("issues", "file-plans", "test-plans"):
             shutil.copytree(ROOT / "08-delivery" / sub, cls.template / "08-delivery" / sub)
         shutil.copy2(ROOT / "AGENTS.md", cls.template / "AGENTS.md")
+        shutil.copy2(ROOT / "manifest.json", cls.template / "manifest.json")
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -122,6 +123,32 @@ class ArchitectureDoctorTest(unittest.TestCase):
         payload["file_plan_rows"] += 1
         path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         self.assertTrue(any(vad.PHASE_F_JSON in e for e in local_errors(root)))
+
+    def test_occurrence_drift_fails_check_even_with_updated_checksum(self) -> None:
+        root = self.make_root()
+        vad.sync(root)
+        name = vad.OCCURRENCE_REVIEW
+        rows = rows_of(root, name)
+        by_id = {row["occurrence_id"]: row for row in rows}
+        self.assertEqual(by_id["FOUND-0006@A0.1"]["implementation_status"], "DONE")
+        self.assertEqual(by_id["GEO-0201@0.1"]["implementation_status"], "DONE")
+        self.assertEqual(by_id["GEO-0201@1.2"]["implementation_status"], "NOT_STARTED")
+        by_id["FOUND-0006@A0.1"]["implementation_status"] = "NOT_STARTED"
+        matrix = root / vad.AUDIT / name
+        matrix.write_bytes(vad.render_csv(list(rows[0]), rows))
+        config = root / vad.AUDIT / vad.CONFIG
+        payload = json.loads(config.read_bytes())
+        payload["result"]["checksums"][vad.AUDIT + name] = vad.sha256_text(matrix)
+        config.write_bytes(vad.render_json(payload))
+        before = snapshot(root)
+        report = (root / vad.PROJECT_STATUS).read_bytes()
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(vad.main(["--check", "--root", str(root)]), 1)
+        self.assertIn(f"derived record out of sync: {vad.AUDIT}{name}", output.getvalue())
+        self.assertEqual(snapshot(root), before)
+        self.assertEqual((root / vad.PROJECT_STATUS).read_bytes(), report)
+        vad.sync(root)
+        self.assertEqual(local_errors(root), [])
 
     def test_new_issue_adds_rows_to_every_matrix_and_counts(self) -> None:
         root = self.make_root()

@@ -38,6 +38,7 @@ OCCURRENCE_PY = "occurrence_dependencies.py"
 ATTESTATION = "PHASE_F_LEGACY_VALIDATION_ATTESTATION.json"
 PHASE_F_JSON = "phase-f-validation.json"
 BRIEFS = "08-delivery/briefs"
+PROJECT_STATUS = "09-status/PROJECT_STATUS.md"
 BRIEF_MARKER = "<!-- Gerado por make audit-sync. Edite as fontes canônicas. -->"
 BRIEF_WORD_LIMIT = 300
 CSV_FILES = (FILE_PLAN_MATRIX, B_DEPENDENCY, F_DEPENDENCY, ISSUE_REVIEW, OCCURRENCE_REVIEW, COLLISIONS)
@@ -54,6 +55,7 @@ CATEGORIES = ("PHASE_F_ADMIN", "DELIVERY", "EVIDENCE")
 ISSUE_ID = re.compile(r"\b[A-Z]+-\d{4}\b")
 LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)\)")
 STATUS_RE = re.compile(r"\*\*Status de implementação:\*\* `(\w+)`([^\n]*)")
+ORIGINAL_STATUS_RE = re.compile(r"\*\*Status de implementação original:\*\* `(\w+)`([^\n]*)")
 Rows = list[dict[str, str]]
 
 
@@ -147,7 +149,7 @@ def issue_dependencies(text: str, issue_id: str) -> list[str] | None:
 
 
 def issue_status(text: str) -> str | None:
-    match = STATUS_RE.search(text)
+    match = STATUS_RE.search(text) or ORIGINAL_STATUS_RE.search(text)
     return match[1] if match else None
 
 
@@ -169,7 +171,7 @@ def parse_issue(issue_id: str, text: str, plan_text: str, test_text: str) -> dic
         if len(cells) >= 5 and "@" in cells[0]:
             occurrences.append({"occurrence_id": cells[0], "role": cells[1], "scope": cells[2],
                                 "closure": cells[3], "sprint": cells[0].split("@", 1)[1],
-                                "status": cells[4], "evidence": cells[5] if len(cells) > 5 else ""})
+                                "status": cells[4].split("`", 1)[0]})
     surfaces = {}
     for line in section(review, "API, Banco, Frontend, Geo e IA").splitlines():
         cells = table_cells(line)
@@ -224,6 +226,17 @@ def reconcile_file_plan(repo: Repo, rows: dict[str, Rows]) -> list[tuple[str, st
     for issue_id, text in repo.plans.items():
         for occurrence, plan_rows in parse_file_plan(text).items():
             if occurrence in unmanaged:
+                if issue_status(repo.issues[issue_id]) == "DONE":
+                    # Keep legacy rows and reconcile explicitly applied modifications.
+                    existing_modifications = {
+                        row["path"] for row in plan_rows
+                        if row["operation"] == "MODIFY_EXISTING" and row["existence_state"] == "EXISTS"
+                    }
+                    for row in matrix:
+                        if (row["occurrence_id"] == occurrence and row["plan_category"] == "DELIVERY"
+                                and row["operation"] == "MODIFY_EXISTING"
+                                and row["path"] in existing_modifications):
+                            row["existence_state"] = "EXISTS"
                 continue
             sprint = occurrence.split("@", 1)[1]
             wanted = [{"occurrence_id": occurrence, "issue_id": issue_id, "sprint": sprint, **r} for r in plan_rows]
@@ -420,23 +433,19 @@ def ensure_issue_rows(repo: Repo, rows: dict[str, Rows], issue_id: str, info: di
 
 
 def sync_status(repo: Repo, rows: dict[str, Rows]) -> None:
-    """Sync explicit occurrence evidence and statuses managed by the CI transition."""
-    pending = "IMPLEMENTED_PENDING_CI"
+    """Use the issue status for a singleton and the occurrence table for partial deliveries."""
     occurrence_rows = {r["occurrence_id"]: r for r in rows[OCCURRENCE_REVIEW]}
     for row in rows[ISSUE_REVIEW]:
         issue_id = row["issue_id"]
         text = repo.issues.get(issue_id)
         status = issue_status(text) if text else None
         if text:
-            info = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])
-            for occurrence in info["occurrences"]:
+            occurrences = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])["occurrences"]
+            for occurrence in occurrences:
                 occurrence_row = occurrence_rows[occurrence["occurrence_id"]]
-                if (
-                    pending in (status, row["implementation_status"], occurrence_row["implementation_status"])
-                    or occurrence_row["implementation_status"] == "DONE"
-                    or occurrence["evidence"]
-                ):
-                    occurrence_row["implementation_status"] = occurrence["status"]
+                occurrence_row["implementation_status"] = (
+                    status if len(occurrences) == 1 and status else occurrence["status"]
+                )
         if status:
             row["implementation_status"] = status
 
@@ -538,8 +547,6 @@ def derive_briefs(repo: Repo, rows: dict[str, Rows]) -> dict[str, bytes]:
         multiple = occurrence_counts[issue] > 1
         status = occurrence["implementation_status"]
         spec_status = issue_status(spec)
-        if not multiple and spec_status:
-            status = spec_status
         lines = [
             BRIEF_MARKER, "", f"# {identity}", "", objective, "",
             f"Papel `{occurrence['role']}` · closure_authority=`{occurrence['closure_authority']}`"
@@ -593,6 +600,58 @@ def derive_briefs(repo: Repo, rows: dict[str, Rows]) -> dict[str, bytes]:
     return briefs
 
 
+def render_project_status(repo: Repo, rows: dict[str, Rows]) -> bytes:
+    """Summarize versioned implementation records and retain the original gate baseline."""
+    issues = Counter(row["implementation_status"] for row in rows[ISSUE_REVIEW])
+    occurrences = rows[OCCURRENCE_REVIEW]
+    by_sprint: dict[str, Rows] = defaultdict(list)
+    for row in occurrences:
+        by_sprint[row["sprint"]].append(row)
+    done = sum(row["implementation_status"] == "DONE" for row in occurrences)
+    manifest = json.loads(read_text(repo.root / "manifest.json"))
+    _, criteria = read_csv(repo.audit / "PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv")
+    lines = [
+        BRIEF_MARKER, "", "# Estado do projeto", "",
+        "## Implementação registrada nas specs", "",
+        f"- **Issues com status `DONE`:** {issues['DONE']}/{len(rows[ISSUE_REVIEW])}.",
+        f"- **Ocorrências com status `DONE`:** {done}/{len(occurrences)}.",
+        "- Issues excepcionais sem sprint ficam fora destas contagens.",
+        "- Uma issue com entregas parciais pode ter ocorrências com status diferentes.",
+        "  A autoridade de encerramento consta na matriz de ocorrências.",
+        "",
+        "[Índice de sprints](../08-delivery/SPRINT_INDEX.md) · "
+        "[Matriz de ocorrências](../10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv) · "
+        "[Matriz de issues](../10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv)",
+        "", "| Sprint | Ocorrências `DONE` / total | Ocorrências `DONE` |",
+        "| --- | ---: | --- |",
+    ]
+    for sprint in sorted(by_sprint, key=lambda value: (
+        not value.startswith("A"), tuple(map(int, value.removeprefix("A").split(".")))
+    )):
+        sprint_rows = by_sprint[sprint]
+        completed = sorted(row["occurrence_id"] for row in sprint_rows if row["implementation_status"] == "DONE")
+        links = ", ".join(f"[`{identity}`](../{BRIEFS}/{identity}.md)" for identity in completed)
+        lines.append(f"| {sprint} | {len(completed)}/{len(sprint_rows)} | {links or '—'} |")
+    lines.extend((
+        "", "## Histórico da revisão documental A–G", "",
+        "Os rótulos abaixo registram o estado na conclusão da revisão A–G, antes da implementação. "
+        "As tabelas acima refletem o progresso registrado nas specs. "
+        "A promoção segue os [gates de liberação](../06-quality/RELEASE_GATES.md).",
+        "",
+        "- **REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`",
+        "- **Requirement findings:** `19/19 RESOLVED_DOCUMENTALLY`",
+        f"- **Acceptance rows reviewed:** `{len(criteria)}`",
+        "- **SPECIFICATIONS:** `COMPLETE / REVALIDATED / APPROVED`",
+        f"- **FOUNDATION_IMPLEMENTATION:** `{manifest['foundation_implementation']}`",
+        f"- **PRODUCT_IMPLEMENTATION:** `{manifest['product_implementation']}`",
+        f"- **A0_EXIT:** `{manifest['a0_exit']}`",
+        f"- **PILOT_LAUNCH:** `{manifest['pilot_launch']}`",
+        f"- **PRODUCTION_READINESS:** `{manifest['production_readiness']}`",
+        "",
+    ))
+    return "\n".join(lines).encode("utf-8")
+
+
 def derive(repo: Repo) -> dict[str, bytes]:
     """Return the bytes every derived record must have (pure; no writes)."""
     rows = repo.clone_rows()
@@ -636,7 +695,11 @@ def derive(repo: Repo) -> dict[str, bytes]:
         checksums[AUDIT + name] = sha256_text(repo.audit / name)
     doctor["result"] = {"counts": totals, "checksums": dict(sorted(checksums.items()))}
     out[CONFIG] = render_json(doctor)
-    return {**{AUDIT + name: data for name, data in out.items()}, **derive_briefs(repo, rows)}
+    return {
+        **{AUDIT + name: data for name, data in out.items()},
+        **derive_briefs(repo, rows),
+        PROJECT_STATUS: render_project_status(repo, rows),
+    }
 
 
 def render_collisions(repo: Repo, rows: Rows) -> bytes:
@@ -697,7 +760,7 @@ def check_ids_and_status(repo: Repo) -> list[str]:
         if status and status not in repo.config["allowed_statuses"]:
             errors.append(f"{issue_id}: unknown status {status}")
         if status == "DONE" and issue_id in repo.config["done_requires_waiver_from"]:
-            tail = STATUS_RE.search(text)[2]  # type: ignore[index]
+            tail = (STATUS_RE.search(text) or ORIGINAL_STATUS_RE.search(text))[2]  # type: ignore[index]
             if not all(marker in tail for marker in waiver):
                 errors.append(f"{issue_id}: DONE without waiver/task reference")
         if status and issue_id in matrix_status and matrix_status[issue_id] != status:

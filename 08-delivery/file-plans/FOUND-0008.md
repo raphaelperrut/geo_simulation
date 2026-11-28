@@ -26,13 +26,13 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `GENERATE_EVIDENCE` | `/10-audit/evidence/FOUND-0008/A0.1/review.json` | QA | `EXISTS` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/package.json` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/pnpm-workspace.yaml` | Platform | `PLANNED_NOT_CREATED` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/pyproject.toml` | Platform | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/package.json` | Platform | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/pnpm-workspace.yaml` | Platform | `EXISTS` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/pyproject.toml` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/eslint.config.mjs` | Frontend | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/prettier.config.mjs` | Frontend | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tsconfig.base.json` | Frontend | `EXISTS` | NO |
-| `DELIVERY` | `CREATE_OR_MODIFY` | `/Makefile` | Platform | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/Makefile` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/.python-version` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/.node-version` | Platform/Frontend | `EXISTS` | NO |
 | `DELIVERY` | `CREATE_OR_MODIFY` | `/tools/toolchain/doctor.py` | Platform | `EXISTS` | NO |

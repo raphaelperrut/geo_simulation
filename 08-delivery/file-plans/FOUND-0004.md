@@ -15,7 +15,9 @@ FOUND-0010 e sem alterar workflows de CI.
 
 ## Arquivos autorizados
 
-| Categoria | Operação | Caminho | Owner | Estado inicial | Declara runtime? |
+### FOUND-0004@A0.1
+
+| Categoria | Operação | Caminho | Owner | Estado | Declara runtime? |
 |---|---|---|---|---|---|
 | `DELIVERY` | `MODIFY_EXISTING` | `/03-architecture/MODULARITY_AND_CI_GATES.md` | PLATFORM | `EXISTS` | NO |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/08-delivery/issues/FOUND-0004.md` | PLATFORM | `EXISTS` | DOCUMENT_ONLY |

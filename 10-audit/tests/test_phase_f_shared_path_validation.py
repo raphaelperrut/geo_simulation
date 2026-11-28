@@ -1859,6 +1859,7 @@ class PhaseFFullValidatorMutationTests(unittest.TestCase):
             shared_rows = self.file_rows_for(data, "/Makefile")
             shared_rows[0]["existence_state"] = "EXISTS"
             shared_rows[1]["existence_state"] = "EXISTS"
+            shared_rows[1]["operation"] = "CREATE_OR_MODIFY"
             self.write_csv(matrix_path, data, fieldnames)
             (root / "Makefile").write_text("all:\n\t@echo test\n", encoding="utf-8")
 

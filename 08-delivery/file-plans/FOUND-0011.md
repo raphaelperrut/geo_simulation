@@ -27,7 +27,7 @@
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/phase-f-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `PHASE_F_ADMIN` | `MODIFY_EXISTING` | `/10-audit/final-readiness-validation.json` | QA/Platform | `EXISTS` | DOCUMENT_ONLY |
 | `EVIDENCE` | `CREATE` | `/10-audit/evidence/FOUND-0011/A0.1/review.json` | QA | `EXISTS` | NO |
-| `DELIVERY` | `MODIFY_EXISTING` | `/CODEOWNERS` | Platform | `PLANNED_NOT_CREATED` | NO |
+| `DELIVERY` | `MODIFY_EXISTING` | `/CODEOWNERS` | Platform | `EXISTS` | NO |
 | `DELIVERY` | `CREATE` | `/00-governance/BRANCH_AND_WORKTREE_POLICY.md` | Tech Lead | `EXISTS` | NO |
 
 Mudança fora desta lista exige atualização do plano, justificativa de ownership e novo review antes do merge.
@@ -39,8 +39,8 @@ Mudança fora desta lista exige atualização do plano, justificativa de ownersh
   linhas de outras ocorrências permanecem byte-equivalentes à baseline.
 - **Semântica de `/CODEOWNERS`:** o arquivo físico está `EXISTS` pela linha
   materializadora de `FOUND-0001@A0.1`; a linha modificadora da FOUND-0011
-  permanece `PLANNED_NOT_CREATED` para não declarar um segundo materializer,
-  conforme a semântica fail-closed do validator da Fase F.
+  registra `MODIFY_EXISTING` e `EXISTS`. A linha da FOUND-0001 continua
+  como materializadora na Fase F.
 - **Dependência:** `FOUND-0001`, já integrada, materializou `/CODEOWNERS`; esta
   entrega o modifica sem absorver ou reabrir o escopo da FOUND-0001.
 - **Serialização:** `FOUND-0001@A0.1 → FOUND-0011@A0.1`, conforme `FCR-003`.
