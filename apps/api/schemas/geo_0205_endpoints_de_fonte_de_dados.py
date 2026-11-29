@@ -4,7 +4,7 @@ from pathlib import PurePosixPath
 from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
-from pydantic import UUID7, AfterValidator, AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import UUID7, AfterValidator, BaseModel, ConfigDict, Field
 
 from contexts.catalog.domain.data_source import (
     Affine,
@@ -105,27 +105,9 @@ class DataSourceResponse(BaseModel):
     provider_id: str
 
 
-class SourcePolicyCapabilities(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    can_view: bool
-    can_cache_temporarily: bool
-    can_persist_source_pixels: bool
-    can_use_for_inference: bool
-    can_create_derivative: bool
-    can_export_composite: bool
-    can_export_source_pixels: bool
-
-
 class SourcePolicyResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     provider_policy_id: str
     provider_id: str
-    policy_version: str
-    effective_from: AwareDatetime
-    effective_until: AwareDatetime | None
-    capabilities: SourcePolicyCapabilities
-    maximum_cache_ttl_seconds: int = Field(ge=0)
-    required_attestation: bool
-    default_decision: Literal["ALLOW", "DENY", "REQUIRE_ATTESTATION"]
+    license_text_hash: str | None
