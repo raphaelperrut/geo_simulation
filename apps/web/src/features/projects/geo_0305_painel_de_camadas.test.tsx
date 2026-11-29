@@ -37,9 +37,9 @@ describe("modelo e registro", () => {
 
   it("classifica as camadas existentes; XYZ só quando configurada", () => {
     const sem = createDefaultLayers(false);
-    expect(sem.map((l) => [l.nome, l.tipo])).toEqual([["Fundo plano", "base"], ["Grade de referência", "overlay"]]);
+    expect(sem.map((l) => [l.nome, l.tipo])).toEqual([["Fundo plano", "base"], ["Google Satellite", "base"], ["Grade de referência", "overlay"]]);
     const com = createDefaultLayers(true);
-    expect(com.map((l) => l.id)).toEqual(["geo-background", "geo-xyz", "geo-grid"]);
+    expect(com.map((l) => l.id)).toEqual(["geo-background", "geo-xyz", "geo-google-satellite", "geo-grid"]);
   });
 
   it("rejeita id duplicado e camada inválida", () => {
@@ -71,7 +71,7 @@ describe("LayerPanel (bases e overlays)", () => {
   it("lista base e overlay com radio exclusivo e sem XYZ por padrão", () => {
     render(<Harness />);
     expect(screen.getByRole("group", { name: "Camadas base" })).toBeInTheDocument();
-    expect(screen.getAllByRole("radio")).toHaveLength(1);
+    expect(screen.getAllByRole("radio")).toHaveLength(2);
     expect(screen.getByRole("radio", { name: "Fundo plano" })).toBeChecked();
     expect(screen.queryByRole("radio", { name: /XYZ/ })).toBeNull();
   });

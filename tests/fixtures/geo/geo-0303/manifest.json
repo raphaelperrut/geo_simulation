@@ -1,0 +1,113 @@
+{
+  "relative_tolerance": 1e-09,
+  "configured": {
+    "visivel": true,
+    "id": "geo-google-satellite",
+    "nome": "Google Satellite",
+    "atribuicao": "Imagens © Google",
+    "opacidade": 1.0,
+    "ordem": 2,
+    "tipo": "base",
+    "policy": "VIEW_ONLY",
+    "termos": "Uso sujeito aos termos do provedor",
+    "indisponibilidade": null
+  },
+  "unconfigured": {
+    "visivel": false,
+    "id": "geo-google-satellite",
+    "nome": "Google Satellite",
+    "atribuicao": "Imagens © Google",
+    "opacidade": 1.0,
+    "ordem": 2,
+    "tipo": "base",
+    "policy": "VIEW_ONLY",
+    "termos": "Uso sujeito aos termos do provedor",
+    "indisponibilidade": "Não configurada: defina NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL"
+  },
+  "cases": [
+    {
+      "input": "https://tiles.example.com/{z}/{x}/{y}.png",
+      "template": "https://tiles.example.com/{z}/{x}/{y}.png"
+    },
+    {
+      "input": "  https://tiles.example.com/{z}/{x}/{y}.png?key=example  ",
+      "template": "https://tiles.example.com/{z}/{x}/{y}.png?key=example"
+    },
+    {
+      "input": "HTTPS://tiles.example.com:8443/tiles?z={z}&x={x}&y={y}",
+      "template": "HTTPS://tiles.example.com:8443/tiles?z={z}&x={x}&y={y}"
+    },
+    {
+      "input": null,
+      "template": null
+    },
+    {
+      "input": false,
+      "template": null
+    },
+    {
+      "input": "",
+      "template": null
+    },
+    {
+      "input": "http://tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "//tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "javascript:{z}{x}{y}",
+      "template": null
+    },
+    {
+      "input": "data:text/plain,{z}{x}{y}",
+      "template": null
+    },
+    {
+      "input": "https://user:password@tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://user@tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://@tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com/{z}/{x}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com/{z}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://{z}.example.com/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https:///tiles.example.com/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com:65536/{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com\\{z}/{x}/{y}.png",
+      "template": null
+    },
+    {
+      "input": "https://tiles.example.com/tile.png#{z}{x}{y}",
+      "template": null
+    }
+  ]
+}
