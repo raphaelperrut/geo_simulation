@@ -4,16 +4,16 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["node_modules/**"],
+    ignores: ["node_modules/**", "**/node_modules/**", "apps/web/.next/**", "apps/web/next-env.d.ts"],
   },
   eslint.configs.recommended,
   ...tseslint.configs.strict,
   ...tseslint.configs.strictTypeChecked.map((config) => ({
     ...config,
-    files: ["tools/toolchain/fixtures/**/*.ts"],
+    files: ["tools/toolchain/fixtures/**/*.ts", "apps/web/**/*.{ts,tsx}"],
   })),
   {
-    files: ["tools/toolchain/fixtures/**/*.ts"],
+    files: ["tools/toolchain/fixtures/**/*.ts", "apps/web/**/*.{ts,tsx}"],
     languageOptions: {
       parserOptions: {
         project: "./tsconfig.base.json",
