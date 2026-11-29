@@ -103,6 +103,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("tenant_local.layer", "migration_role"),
             ("tenant_local.license_attestation", "migration_role"),
             ("tenant_local.project", "migration_role"),
+            ("tenant_local.run_artifact", "migration_role"),
             ("tenant_local.run_registry", "migration_role"),
             ("tenant_local.scene", "migration_role"),
         ]
