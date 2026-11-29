@@ -723,7 +723,7 @@ GEO-0205@1.2,GEO-0205,1.2,MODIFY_EXISTING,/08-delivery/file-plans/GEO-0205.md,Ca
 GEO-0205@1.2,GEO-0205,1.2,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0205/1.2/review.json,QA,PLANNED_NOT_CREATED,EVIDENCE,NO
 GEO-0205@1.2,GEO-0205,1.2,CREATE_OR_MODIFY,/apps/api/routes/geo_0205_endpoints_de_fonte_de_dados.py,API,PLANNED_NOT_CREATED,DELIVERY,NO
 GEO-0205@1.2,GEO-0205,1.2,CREATE_OR_MODIFY,/apps/api/schemas/geo_0205_endpoints_de_fonte_de_dados.py,API,EXISTS,DELIVERY,NO
-GEO-0205@1.2,GEO-0205,1.2,CREATE_OR_MODIFY,/tests/contract/api/test_geo_0205_endpoints_de_fonte_de_dados.py,QA/API,PLANNED_NOT_CREATED,DELIVERY,NO
+GEO-0205@1.2,GEO-0205,1.2,CREATE_OR_MODIFY,/tests/contract/api/test_geo_0205_endpoints_de_fonte_de_dados.py,QA/API,EXISTS,DELIVERY,NO
 GEO-0205@1.2,GEO-0205,1.2,CREATE_OR_MODIFY,/platform/geo-primitives/contracts/geo_0205_endpoints_de_fonte_de_dados.json,Geospatial Contract Owner,EXISTS,DELIVERY,NO
 GEO-0206@1.2,GEO-0206,1.2,MODIFY_EXISTING,/08-delivery/issues/GEO-0206.md,Processing,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-0206@1.2,GEO-0206,1.2,MODIFY_EXISTING,/08-delivery/test-plans/GEO-0206.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
