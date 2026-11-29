@@ -96,8 +96,15 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
         ).fetchall() == [
             ("platform.schema_migrations", "migration_role"),
             ("tenant_local.asset", "migration_role"),
+            ("tenant_local.audit_record", "migration_role"),
+            ("tenant_local.data_source", "migration_role"),
+            ("tenant_local.edit_job", "migration_role"),
+            ("tenant_local.editing_outbox", "migration_role"),
+            ("tenant_local.layer", "migration_role"),
+            ("tenant_local.license_attestation", "migration_role"),
             ("tenant_local.project", "migration_role"),
             ("tenant_local.run_registry", "migration_role"),
+            ("tenant_local.scene", "migration_role"),
         ]
         assert admin.execute(
             "SELECT version, content_sha256, lineage "
@@ -105,6 +112,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
         ).fetchall() == [
             ("0001", hashlib.sha256(setup.MIGRATION.read_bytes()).hexdigest(), "GEO-0202@0.1"),
             ("0002", hashlib.sha256(setup.MIGRATION_0002.read_bytes()).hexdigest(), "GEO-0202@1.2"),
+            ("0003", hashlib.sha256(setup.MIGRATION_0003.read_bytes()).hexdigest(), "GEO-0203@1.2"),
         ]
         assert admin.execute(
             """
