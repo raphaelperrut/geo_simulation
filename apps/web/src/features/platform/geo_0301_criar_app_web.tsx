@@ -8,6 +8,8 @@ export type LayersStatus = "empty" | "loading" | "error";
 export interface AppShellProps {
   readonly layers?: readonly string[];
   readonly layersStatus?: LayersStatus;
+  /** Conteúdo próprio do painel lateral (ex.: painel de camadas); substitui a lista simples. */
+  readonly panel?: ReactNode;
   readonly children?: ReactNode;
 }
 
@@ -71,12 +73,12 @@ function LayersList({ layers, status }: { layers: readonly string[]; status: Lay
   );
 }
 
-function SidePanel(props: { layers: readonly string[]; status: LayersStatus; open: boolean }) {
+function SidePanel(props: { layers: readonly string[]; status: LayersStatus; open: boolean; panel?: ReactNode }) {
   return (
     <aside id={PANEL_ID} className="geo-panel" aria-label="Painel lateral" data-open={String(props.open)}>
       <nav aria-label="Camadas">
         <h2>Camadas</h2>
-        <LayersList layers={props.layers} status={props.status} />
+        {props.panel ?? <LayersList layers={props.layers} status={props.status} />}
       </nav>
     </aside>
   );
@@ -92,7 +94,7 @@ function MapArea({ children }: { children: ReactNode }) {
   );
 }
 
-export function AppShell({ layers = [], layersStatus = "empty", children }: AppShellProps) {
+export function AppShell({ layers = [], layersStatus = "empty", panel, children }: AppShellProps) {
   const [open, setOpen] = useState(false);
   return (
     <div className="geo-shell">
@@ -107,7 +109,7 @@ export function AppShell({ layers = [], layersStatus = "empty", children }: AppS
       >
         {open ? "Fechar painel" : "Abrir painel"}
       </button>
-      <SidePanel layers={layers} status={layersStatus} open={open} />
+      <SidePanel layers={layers} status={layersStatus} open={open} panel={panel} />
       <MapArea>{children}</MapArea>
     </div>
   );

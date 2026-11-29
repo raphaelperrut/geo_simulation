@@ -34,9 +34,9 @@ test("mapa: controles, escala, coordenadas e troca de camada sem requisicoes ext
     await expect(page.getByRole("alert")).toContainText("WebGL");
   }
 
-  const select = map.getByRole("combobox", { name: "Camada" });
-  await expect(select.locator("option")).toHaveText(["Fundo plano", "Grade de referência"]);
-  await select.selectOption("grid");
-  await expect(select).toHaveValue("grid");
+  // A troca de camada agora vive no painel de camadas (GEO-0305).
+  const grid = page.getByRole("switch", { name: "Grade de referência" });
+  await grid.check();
+  await expect(grid).toBeChecked();
   expect(external).toEqual([]);
 });

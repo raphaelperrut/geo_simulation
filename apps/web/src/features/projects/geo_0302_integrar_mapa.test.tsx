@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -16,6 +16,8 @@ vi.mock("maplibre-gl", () => {
   class FakeMap {
     handlers = new Map<string, Handler[]>();
     visibility = new Map<string, string>();
+    paint = new Map<string, unknown>();
+    moves: string[] = [];
     zoom = 3;
     removed = false;
     layerIds: string[];
@@ -39,6 +41,8 @@ vi.mock("maplibre-gl", () => {
     zoomOut() { this.zoom -= 1; this.emit("move"); this.emit("zoomend"); }
     getLayer(id: string) { return this.layerIds.includes(id) ? { id } : undefined; }
     setLayoutProperty(...args: string[]) { this.visibility.set(args[0] ?? "", args[2] ?? ""); }
+    setPaintProperty(...args: unknown[]) { this.paint.set(String(args[0]) + ":" + String(args[1]), args[2]); }
+    moveLayer(id: string) { this.moves.push(id); }
     isStyleLoaded() { return true; }
     remove() { this.removed = true; }
   }
@@ -53,6 +57,7 @@ import {
   resolutionMetersPerPixel,
   scaleBar,
 } from "./geo_0302_integrar_mapa";
+import { createDefaultLayers, selectBase, setOpacity, setVisible } from "./geo_0305_painel_de_camadas";
 
 interface Manifest {
   relative_tolerance: number;
@@ -77,6 +82,8 @@ function close(actual: number, expected: number) {
 interface Fake {
   emit: (name: string, event?: { lngLat: { lng: number; lat: number } }) => void;
   visibility: Map<string, string>;
+  paint: Map<string, unknown>;
+  moves: string[];
   layerIds: string[];
   removed: boolean;
 }
@@ -167,16 +174,15 @@ describe("MapView", () => {
     expect(screen.getByTestId("cursor-readout")).toHaveTextContent("—");
   });
 
-  it("switches offline layers and has no XYZ layer without env", async () => {
-    render(<MapView />);
+  it("has no XYZ layer without env and applies the layer state from props", async () => {
+    const layers = createDefaultLayers(false);
+    const { rerender } = render(<MapView layers={layers} />);
     await waitFor(() => { expect(state.instances).toHaveLength(1); });
-    const select = screen.getByRole("combobox", { name: "Camada" });
-    expect([...select.querySelectorAll("option")].map((o) => o.textContent)).toEqual(["Fundo plano", "Grade de referência"]);
+    expect(screen.queryByRole("combobox")).toBeNull();
     expect(lastMap().layerIds).not.toContain("geo-xyz");
-    await userEvent.selectOptions(select, "grid");
+    rerender(<MapView layers={setVisible(setOpacity(layers, "geo-grid", 0.4), "geo-grid", true)} />);
     expect(lastMap().visibility.get("geo-grid")).toBe("visible");
-    await userEvent.selectOptions(select, "flat");
-    expect(lastMap().visibility.get("geo-grid")).toBe("none");
+    expect(lastMap().paint.get("geo-grid:line-opacity")).toBe(0.4);
   });
 
 });
@@ -187,11 +193,14 @@ describe("MapView layers and errors", () => {
     render(<MapView xyzUrl={url} />);
     await waitFor(() => { expect(state.instances).toHaveLength(1); });
     expect(lastMap().layerIds).toContain("geo-xyz");
-    const select = screen.getByRole("combobox", { name: "Camada" });
-    expect(select).toHaveTextContent("tiles.example.com");
     expect(document.body.textContent).not.toContain("segredo");
-    await userEvent.selectOptions(select, "xyz");
+    const layers = selectBase(createDefaultLayers(true), "geo-xyz");
+    cleanup();
+    render(<MapView xyzUrl={url} layers={layers} />);
+    await waitFor(() => { expect(state.instances).toHaveLength(2); });
+    act(() => { lastMap().emit("load"); });
     expect(lastMap().visibility.get("geo-xyz")).toBe("visible");
+    expect(lastMap().moves).toEqual(["geo-background", "geo-xyz", "geo-grid"]);
   });
 
   it("ignores an insecure XYZ URL", async () => {
@@ -205,7 +214,6 @@ describe("MapView layers and errors", () => {
     render(<MapView />);
     expect(await screen.findByRole("alert")).toHaveTextContent("WebGL");
     expect(screen.getByTestId("cursor-readout")).toHaveTextContent("EPSG:4326");
-    expect(screen.getByRole("combobox", { name: "Camada" })).toBeInTheDocument();
   });
 
   it("shows a generic message on tile errors and removes the map on unmount", async () => {

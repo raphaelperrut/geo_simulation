@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0305",
+  "github_issue": 148,
+  "reference": "Refs #148",
+  "occurrence": "GEO-0305@1.3",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe 798532d509ef",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T21:15:00Z",
+  "owner": "Projects",
+  "lineage": "GEO-0305@1.3 / vmpipe 798532d509ef / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/798532d509ef",
+  "base_branch": "main",
+  "baseline_sha": "59ad684",
+  "evidence_cutoff": "Diff local e arquivos novos da tarefa antes da publicação pelo vmpipe.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "dependencies": {
+    "occurrences": [
+      "GEO-0302@1.3"
+    ],
+    "github_issues": [
+      145
+    ],
+    "baseline_prs": [
+      405
+    ],
+    "evidence": "GEO-0302 (#145) entregue via PR #405."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "maplibre-gl": "6.20.0"
+  },
+  "summary": "Painel de camadas no painel lateral do AppShell: modelo LayerDescriptor tipado e exportado (id, nome pt-BR, tipo base|overlay, visivel, opacidade 0-1, ordem) e registro em memória (registerLayer/useLayerRegistry) para #146/#147. Bases em fieldset/radio exclusivo (sempre uma ativa); overlays com interruptor, slider de opacidade com rótulo dinâmico e botões Subir/Descer (>=44px, desabilitados nas pontas, foco preservado), anúncios em aria-live. O MapView aplica visibilidade, line-/raster-opacity e moveLayer a partir do mesmo estado. Sem API, sem localStorage, sem dependência nova, sem requisição externa além da XYZ https opcional.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0305@1.3.md",
+    "08-delivery/file-plans/GEO-0305.md",
+    "08-delivery/issues/GEO-0305.md",
+    "08-delivery/test-plans/GEO-0305.md",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0305/1.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0301_criar_app_web.spec.ts",
+    "apps/web/e2e/geo_0302_integrar_mapa.spec.ts",
+    "apps/web/e2e/geo_0305_painel_de_camadas.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/platform/geo_0301_criar_app_web.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.test.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.test.tsx",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.tsx"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-29T21:07:31Z",
+      "finished_at_utc": "2026-11-29T21:07:33Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint estrito (inclui apps/web) passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-29T21:07:33Z",
+      "finished_at_utc": "2026-11-29T21:07:35Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "tsc e mypy estrito passaram."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 test",
+      "started_at_utc": "2026-11-29T21:07:35Z",
+      "finished_at_utc": "2026-11-29T21:07:37Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "vitest run: 3 arquivos, 30 testes aprovados (5 GEO-0301, 14 GEO-0302, 11 GEO-0305)."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-29T21:07:58Z",
+      "finished_at_utc": "2026-11-29T21:08:47Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "make test passou com exit 0 (unittest de arquitetura, roadmap, segurança, contratos, 10-audit e bootstrap; validate_architecture_docs --check)."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 e2e",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox sem rede e sem browser do Playwright; o caso novo não foi executado. Não é PASS."
+    },
+    {
+      "command": "pytest -m geo",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "N/A",
+      "summary": "Seletor aspiracional do test plan: não há runtime Python/geo nesta issue de UI; nenhum código Python criado."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Diagnóstico reservado ao CI da PR pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI da PR pelo F10l."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 e2e (com browser)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Playwright com browser reservado ao CI da PR."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0305-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0305-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0305-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0305-GATE-03": "PASS",
+    "AC-GEO-0305-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0305-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "Opacidade 0 mantém a camada visível; liga/desliga é o interruptor explícito (premissa declarada).",
+    "geo-background permanece sempre visível; base 'Fundo plano' e XYZ opcional (só com NEXT_PUBLIC_GEO_BASE_XYZ_URL https) são mutuamente exclusivas.",
+    "Foco: ao mover uma sobreposição para a ponta, o foco vai ao botão vizinho habilitado (ou ao interruptor). Slider sem aria-label, nome vem do rótulo visível (Label in Name).",
+    "Contagens esperadas em 10-audit/occurrence_dependencies.py (só dado, gerado por make audit-sync): linhas do plano 2842->2848 (+6 ampliações MODIFY_EXISTING: geo_0302 .tsx/.test.tsx/spec.ts como DELIVERY; geo_0301 .tsx/e2e spec e page.tsx como PHASE_F_ADMIN); PHASE_F_ADMIN 1459->1462 (+3), DELIVERY 1100->1103 (+3), EVIDENCE 283 inalterado. Colisões: +3 linhas (FCR-077..079, arquivos da GEO-0302, serializados pela dependência direta GEO-0305->GEO-0302); os arquivos da GEO-0301 foram classificados PHASE_F_ADMIN para não criar colisão DELIVERY não serializada (a GEO-0305 não depende diretamente da GEO-0301). Nenhuma colisão removida.",
+    "playwright.config.ts, license-policy.yaml e .github/workflows não alterados."
+  ],
+  "rollback": "Antes da publicação, descartar o diff isolado da tarefa. Após integração, reverter o commit em PR revisada. Sem migrations ou dados.",
+  "handoff": "O vmpipe publica com Refs #148. CI da PR (incluindo Playwright com browser) e aprovação do Owner pendentes conforme ADR-084.",
+  "adrs": [
+    "ADR-001",
+    "ADR-073",
+    "ADR-084"
+  ]
+}
