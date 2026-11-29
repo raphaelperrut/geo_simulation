@@ -17,6 +17,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from apps.api.routes.geo_0201_configurar_fastapi import API_VERSION, router
+from apps.api.routes.geo_0204_endpoints_de_projeto import router as projects_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
@@ -90,6 +91,8 @@ app = FastAPI(
 app.include_router(router)
 app.include_router(router, prefix="/api/v1")
 app.include_router(router, prefix="/v1")
+for prefix in ("", "/api/v1", "/v1"):
+    app.include_router(projects_router, prefix=prefix)
 
 
 def main() -> None:

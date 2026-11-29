@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0204",
+  "github_issue": 140,
+  "reference": "Refs #140",
+  "occurrence": "GEO-0204@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe ccd78dd3c436",
+  "lineage": "GEO-0204@1.2",
+  "recorded_at_utc": "2026-11-29T03:18:10+00:00",
+  "writer": "vmpipe/codex",
+  "owner": "Projects",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/ccd78dd3c436",
+  "baseline_sha": "9b505e81572cd3c77ec3b52a1ec5be005119be2a",
+  "base_branch": "main",
+  "pr": null,
+  "surface": {
+    "api": "DIRECT",
+    "database": "N/A",
+    "frontend": "CONSUMER",
+    "geospatial": "N/A",
+    "ai": "N/A"
+  },
+  "summary": "Criar, listar, abrir, atualizar e arquivar projetos com escopo de servidor nos três mounts.",
+  "dependencies": [
+    {
+      "occurrence": "GEO-0201@1.2",
+      "github_issue": 128,
+      "baseline_integration": "33088fb"
+    },
+    {
+      "occurrence": "GEO-0203@1.2",
+      "github_issue": 139,
+      "baseline_integration": "9b505e8"
+    },
+    {
+      "occurrence": "GEO-0101@1.1",
+      "github_issue": 134,
+      "baseline_integration": "6fa8791"
+    }
+  ],
+  "adrs": [
+    "ADR-014",
+    "ADR-015",
+    "ADR-016",
+    "ADR-035",
+    "ADR-037",
+    "ADR-038",
+    "ADR-041",
+    "ADR-042",
+    "ADR-048",
+    "ADR-067",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "contracts": [
+    "openapi.json gerado por FastAPI app.openapi() com 5 operações em 3 mounts e 3 schemas de Projects.",
+    "FOUND-0051 para respostas RFC 9457 e autorização de servidor."
+  ],
+  "authentication": {
+    "dependency": "apps/api/dependencies.py",
+    "production": "Os endpoints ficam fechados em produção com 401 por padrão até o OIDC do FOUND-0051.",
+    "test_overrides": "Somente as fixtures de teste substituem get_tenant e get_principal."
+  },
+  "contract_exception": {
+    "authority": "Owner, tarefa vmpipe ccd78dd3c436 (29/11 03:08)",
+    "contract": "FOUND-0051",
+    "note": "Exceção temporária para Idempotency-Key, ETag/If-Match e paginação por cursor. O tratamento fica para tarefa própria do contrato. A listagem usa limit/offset com teto de 200 itens e offset máximo de 10.000."
+  },
+  "migrations": [
+    {
+      "version": "0004",
+      "path": "migrations/bootstrap/0004_geo_0204_arquivar_projeto.sql",
+      "lineage": "GEO-0204@1.2",
+      "scope": "Projects",
+      "operation": "ADD COLUMN IF NOT EXISTS archived_at timestamptz",
+      "ci_tenant": "local"
+    }
+  ],
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "waiver_controls": {
+    "cross_provider_ai_review": "PENDING_PUBLICATION",
+    "owner_approval": "PENDING_PUBLICATION",
+    "pipeline_checks": "PENDING_CI_RUN"
+  },
+  "environment": {
+    "os": "Linux x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "scope": "sandbox vmpipe",
+    "notes": "Cache do uv redirecionado para /tmp após tentativa inicial de audit-sync retornar erro de filesystem somente leitura. PostgreSQL, doctor e a suíte completa ficam para o CI conforme F10l."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0204@1.2.md",
+    "08-delivery/file-plans/GEO-0204.md",
+    "08-delivery/issues/GEO-0204.md",
+    "08-delivery/test-plans/GEO-0204.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0204/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/dependencies.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0204_endpoints_de_projeto.py",
+    "apps/api/schemas/geo_0204_endpoints_de_projeto.py",
+    "contexts/projects/adapters/persistence/project_repository.py",
+    "contexts/projects/domain/geo_0101_modelar_project_scene_e_layer.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0004_geo_0204_arquivar_projeto.sql",
+    "openapi.json",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "platform/test-harness/tests/integration/test_owner_scoped_repositories.py",
+    "tests/contract/api/test_geo_0204_endpoints_de_projeto.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-0204@1.2.md": "189ad34d5d09bf15c47467229deff36a410f261074a03e79937984c35bd6e327",
+    "08-delivery/file-plans/GEO-0204.md": "2185e3f84940f63950b06dfb3da56ccf2c2c10dafc7104f06c7debcc31508e86",
+    "08-delivery/issues/GEO-0204.md": "2d5ce40c79fb52f17b0cf9b32fea1caf5dbdf95202af7b759ca24c41e2ff6a66",
+    "08-delivery/test-plans/GEO-0204.md": "b6ef9c3875e486497f53711daeb66eb10a7146f6550764d8cc4fc8f013e99d2b",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "8c562df68440e256b365d6df03b7aef56d81df31f1455e54f04bbbe8e4a5473e",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "a66ddf387cf9af21b6e288990e75cfd5ef1959d661ca9b7e255b2c1610720f08",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "7924f575f58ea6a7a9ba0a0be02492b4079739e657495c161eccac2462f62d51",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "51ba2d0c0e8d59ae9de8f0153975d763ff1f316efa136930dcbd285b6c9ab30a",
+    "10-audit/architecture-doctor.json": "da78c2a0a53d68fcecc07c92575054563c213227d8954d2499487077e74ec627",
+    "10-audit/final-readiness-validation.json": "920e8959900f39db1fffadc053727e39347ca89e9f15c2dff25e8c693d2325a6",
+    "10-audit/occurrence_dependencies.py": "ae7cde42c0249315580e3e6e48c8a3bee0bb9d799825c2982bd474f0dafbbfb5",
+    "10-audit/phase-f-validation.json": "3ec655dbc9df90d0cf56b2b80c31e841a983e7099f1e4e1a3a0408c7b6a05f2d",
+    "apps/api/dependencies.py": "c9f9a341c2657edd832a8167f86a28a80ddd2fef6af524cb42ce2680d7e103ec",
+    "apps/api/main.py": "c28784bde1814ba0fdf74108a14a46017aba6e5b211ca4bfe963570912ba656f",
+    "apps/api/routes/geo_0204_endpoints_de_projeto.py": "152cd0ae71407ee17fa813bfc01002183abd2f273dda8365cd667fb2b33a4a24",
+    "apps/api/schemas/geo_0204_endpoints_de_projeto.py": "c8ee380903d0a9a60a6d09dda43695caacbdb6fbe23ef0ccf920bdd5d69013f8",
+    "contexts/projects/adapters/persistence/project_repository.py": "0bc7fa7a99c776a630265af38b4785f04f9f59e41e5ca73fa4cb52811d387543",
+    "contexts/projects/domain/geo_0101_modelar_project_scene_e_layer.py": "813b08d01d7fd2a852fb29efa31901f202dea760308b4135baada45002c01625",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py": "ac92b84a91b7a3334cb5fc5275acb6fa153b6172dd8850222ab77bc0e1d80598",
+    "migrations/bootstrap/0004_geo_0204_arquivar_projeto.sql": "82750c79a01bb3211d89ea5a4828dad957aff0f823e252bd6f6e0439455c29d8",
+    "openapi.json": "e9046593bd355803c2dd7f0a2fe99e318054572ede00834680f3436012d5ade4",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py": "31d3582f55fe20d96c2c4797333b7cdcddf7b7ce2eec9a58a5664478302998f4",
+    "platform/test-harness/tests/integration/test_owner_scoped_repositories.py": "1246e58d9d55f34bfa14d79d23cf1d3154cf431a23fd64660a9109c173b3a474",
+    "tests/contract/api/test_geo_0204_endpoints_de_projeto.py": "be3198f80a5ce22d9e9cf4ec29b386279b60f5f7dbbb29c6b3ee2c8ee4e49ae4",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "3e7cffb29709b3d0fbd40a14f624fac40cb3a9856485f4b4eccd51a49d698e25"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-29T03:16:13Z",
+      "finished_at_utc": "2026-11-29T03:16:15Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff retornaram zero."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-29T03:16:13Z",
+      "finished_at_utc": "2026-11-29T03:16:14Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy estrito passaram; mypy conferiu 170 fontes de produto."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-29T03:16:16Z",
+      "finished_at_utc": "2026-11-29T03:17:05Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest registrados, um skip previsto, e validate_architecture_docs.py --check com status PASS."
+    },
+    {
+      "command": "timeout 25s .venv/bin/python -m pytest -q -m contract_api tests/contract/api",
+      "started_at_utc": "2026-11-29T03:12:41Z",
+      "finished_at_utc": "2026-11-29T03:13:06Z",
+      "exit_code": 124,
+      "status": "PENDING_CI_RUN",
+      "summary": "Timeout local, exit 124, sem resultado de execução. Reexecutar no CI do PR."
+    },
+    {
+      "command": "timeout 15s .venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0204_endpoints_de_projeto.py",
+      "started_at_utc": "2026-11-29T03:16:13Z",
+      "finished_at_utc": "2026-11-29T03:16:28Z",
+      "exit_code": 124,
+      "status": "PENDING_CI_RUN",
+      "summary": "Timeout local do recorte da issue, exit 124, sem resultado de execução. Reexecutar no CI do PR."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q --collect-only tests/contract/api/test_geo_0204_endpoints_de_projeto.py",
+      "started_at_utc": "2026-11-29T03:13:47Z",
+      "finished_at_utc": "2026-11-29T03:13:48Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "33 casos coletados, incluindo um ciclo de vida com PostgreSQL."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact",
+      "started_at_utc": "2026-11-29T03:13:45Z",
+      "finished_at_utc": "2026-11-29T03:13:47Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "1 passou. O teste de paridade existente conferiu app.openapi() com openapi.json."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py::test_migrations_are_ordered_and_registered platform/test-harness/tests/integration/test_owner_scoped_repositories.py::test_project_aggregate_roundtrip_and_overlay_removal_never_deletes platform/test-harness/tests/integration/test_owner_scoped_repositories.py::test_project_save_is_by_id_scoped_to_the_tenant_schema contexts/projects/tests/test_geo_0101_modelar_project_scene_e_layer.py",
+      "started_at_utc": "2026-11-29T03:16:13Z",
+      "finished_at_utc": "2026-11-29T03:16:14Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "39 passaram, incluindo ordem e registro estático da migração, fixture SQLite e domínio de Projects."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-11-29T03:14:56Z",
+      "finished_at_utc": "2026-11-29T03:14:56Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "117 fontes e zero violações. Índice Git temporário incluiu os arquivos novos na leitura do checker; o índice da worktree permanece intacto."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-11-29T03:16:13Z",
+      "finished_at_utc": "2026-11-29T03:16:14Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Registros derivados reprocessados com 2.784 linhas no file plan global."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-29T03:16:14Z",
+      "finished_at_utc": "2026-11-29T03:16:15Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "160 entradas sincronizadas, sem diff nos manifestos de contratos."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T03:16:15Z",
+      "finished_at_utc": "2026-11-29T03:16:16Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Validador documental retornou zero, sem erros."
+    },
+    {
+      "command": "pytest -m contract_api",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor integral coberto pela suíte pytest do CI do PR."
+    },
+    {
+      "command": "make test-pytest",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte pytest do CI do PR inclui os casos PostgreSQL com GEO0202_TEST_DATABASE=1."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa a cargo do vmpipe e da validação do CI."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI conforme F10l."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0204-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Cinco operações implementadas. O ciclo HTTP/PostgreSQL, a cobertura negativa autenticada e o consumo visual do sprint têm evidência pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-0204-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Aguarda evidência de execução do requisito funcional."
+    },
+    {
+      "criterion_id": "AC-GEO-0204-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Lint, typecheck e make test passaram. CI ainda precisa executar doctor e pytest."
+    },
+    {
+      "criterion_id": "AC-GEO-0204-GATE-03",
+      "status": "PENDING_CI_RUN",
+      "note": "Snapshot e paridade passaram. A execução dos casos do contrato HTTP segue no CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0204-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "A evidência registra comandos e hashes. Validação integral no CI ainda pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-0204-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Waiver ADR-084. Publicação isolada, controles compensatórios e revisão do Owner seguem no vmpipe."
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Timeout dos testes HTTP com TestClient neste sandbox. Nenhum resultado de integração PostgreSQL foi observado localmente.",
+    "A execução visual do frontend é do sprint, como consumidor.",
+    "O snapshot OpenAPI mantém a versão da API e os paths de health."
+  ],
+  "handoff": {
+    "next_owner": "vmpipe para publicação com Refs #140, CI do PR e encaminhamento ao Owner.",
+    "rollback": "Antes da integração, reverter somente o diff desta ocorrência. Depois da integração, usar uma reversão revisada em branch dedicada. Se a migração 0004 já foi aplicada, preservar a coluna e o ledger para manter o histórico de arquivamento.",
+    "rollback_execution": "NOT_EXECUTED",
+    "evidence_cutoff": "Worktree sobre a baseline registrada, antes da publicação pelo vmpipe. O registro de evidência é excluído do próprio mapa de hashes."
+  }
+}

@@ -11,12 +11,18 @@ from typing import Any, Protocol
 from uuid import UUID
 
 from contexts.projects.domain.geo_0101_modelar_project_scene_e_layer import (
+    DomainError,
     LayerKind,
     LayerReference,
     Project,
     Scene,
     Scope,
+    require_id,
 )
+
+
+class ArchivedProjectError(DomainError):
+    """An archived project cannot be modified."""
 
 
 class Connection(Protocol):
@@ -54,7 +60,8 @@ class ProjectRepository:
     def save(self, project: Project) -> None:
         """Persist Project + Scene + Layer atomically (one transaction owned by the caller)."""
         pid = _uuid("project_id", project.scope.project_id)
-        self._queue(
+        self.flush()
+        saved = self._connection.execute(
             """
             INSERT INTO project (project_id, name, tenant_id, organization_id)
             VALUES (%s, %s, %s, %s)
@@ -62,12 +69,13 @@ class ProjectRepository:
                 SET name = excluded.name,
                     tenant_id = excluded.tenant_id,
                     organization_id = excluded.organization_id
+                WHERE project.archived_at IS NULL
+            RETURNING project_id
             """,
-            pid,
-            project.name,
-            project.scope.tenant_id,
-            project.scope.organization_id,
-        )
+            (pid, project.name, project.scope.tenant_id, project.scope.organization_id),
+        ).fetchone()
+        if saved is None:
+            raise ArchivedProjectError("Archived project.")
         scene_ids = [_uuid("scene_id", s.scene_id) for s in project.scenes]
         self._queue(
             "UPDATE scene SET active = false WHERE project_id = %s"
@@ -120,7 +128,8 @@ class ProjectRepository:
         self.flush()
         pid = _uuid("project_id", project_id)
         row = self._connection.execute(
-            "SELECT name, tenant_id, organization_id FROM project WHERE project_id = %s",
+            "SELECT name, tenant_id, organization_id, archived_at "
+            "FROM project WHERE project_id = %s",
             (pid,),
         ).fetchone()
         if row is None or row[1] is None or row[2] is None:
@@ -147,7 +156,7 @@ class ProjectRepository:
                 else:
                     overlays.append(layer)
             scenes.append(Scene(scope, str(scene_id), name, base, tuple(overlays)))
-        return Project(scope, row[0], tuple(scenes))
+        return Project(scope, row[0], tuple(scenes), archived_at=row[3])
 
     get = by_id
 
@@ -155,12 +164,85 @@ class ProjectRepository:
         self.flush()
         if name is None:
             rows = self._connection.execute(
-                "SELECT project_id FROM project ORDER BY created_at, project_id"
+                "SELECT project_id FROM project WHERE archived_at IS NULL "
+                "ORDER BY created_at, project_id"
             ).fetchall()
         else:
             rows = self._connection.execute(
-                "SELECT project_id FROM project WHERE name = %s ORDER BY created_at, project_id",
+                "SELECT project_id FROM project WHERE name = %s AND archived_at IS NULL "
+                "ORDER BY created_at, project_id",
                 (name,),
             ).fetchall()
         found = (self.by_id(str(r[0])) for r in rows)
         return [p for p in found if p is not None]
+
+    def create(self, scope: Scope, name: str) -> Project:
+        project = Project(scope, name)
+        self._connection.execute(
+            "INSERT INTO project (project_id, name, tenant_id, organization_id) "
+            "VALUES (%s, %s, %s, %s)",
+            (
+                _uuid("project_id", scope.project_id),
+                project.name,
+                scope.tenant_id,
+                scope.organization_id,
+            ),
+        )
+        return project
+
+    def list_active(
+        self, tenant_id: str, organization_id: str, *, limit: int, offset: int
+    ) -> list[Project]:
+        rows = self._connection.execute(
+            "SELECT project_id, name FROM project "
+            "WHERE tenant_id = %s AND organization_id = %s AND archived_at IS NULL "
+            "ORDER BY created_at, project_id LIMIT %s OFFSET %s",
+            (tenant_id, organization_id, limit, offset),
+        ).fetchall()
+        return [
+            Project(Scope(tenant_id, organization_id, str(project_id)), name)
+            for project_id, name in rows
+        ]
+
+    def open(self, scope: Scope) -> Project | None:
+        return self._scoped_project(scope, "SELECT name, archived_at FROM project WHERE ")
+
+    def _open_archived(self, scope: Scope) -> Project | None:
+        return self._scoped_project(
+            scope,
+            "SELECT name, archived_at FROM project WHERE ",
+            suffix=" AND archived_at IS NOT NULL",
+        )
+
+    def rename(self, scope: Scope, name: str) -> Project | None:
+        updated = self._scoped_project(
+            scope,
+            "UPDATE project SET name = %s WHERE ",
+            (require_id("name", name),),
+            " AND archived_at IS NULL RETURNING name, archived_at",
+        )
+        if updated is None and self._open_archived(scope) is not None:
+            raise ArchivedProjectError("Archived project.")
+        return updated
+
+    def archive(self, scope: Scope) -> Project | None:
+        archived = self._scoped_project(
+            scope,
+            "UPDATE project SET archived_at = CURRENT_TIMESTAMP WHERE ",
+            suffix=" AND archived_at IS NULL RETURNING name, archived_at",
+        )
+        return archived if archived is not None else self._open_archived(scope)
+
+    def _scoped_project(
+        self, scope: Scope, query: str, params: tuple[str, ...] = (), suffix: str = ""
+    ) -> Project | None:
+        row = self._connection.execute(
+            query + "project_id = %s AND tenant_id = %s AND organization_id = %s" + suffix,
+            (
+                *params,
+                _uuid("project_id", scope.project_id),
+                scope.tenant_id,
+                scope.organization_id,
+            ),
+        ).fetchone()
+        return None if row is None else Project(scope, row[0], archived_at=row[1])

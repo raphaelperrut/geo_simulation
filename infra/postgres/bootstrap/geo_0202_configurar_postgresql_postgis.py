@@ -1,4 +1,4 @@
-"""One-shot local database bootstrap for GEO-0202@0.1, GEO-0202@1.2 and GEO-0203@1.2."""
+"""One-shot local database bootstrap for the ordered migrations through GEO-0204@1.2."""
 
 import hashlib
 import sys
@@ -15,6 +15,7 @@ MIGRATIONS_DIR = Path(__file__).resolve().parents[3] / "migrations/bootstrap"
 MIGRATION = MIGRATIONS_DIR / "0001_geo_0202_configurar_postgresql_postgis.sql"
 MIGRATION_0002 = MIGRATIONS_DIR / "0002_geo_0202_schema_inicial.sql"
 MIGRATION_0003 = MIGRATIONS_DIR / "0003_geo_0203_implementar_repositorios.sql"
+MIGRATION_0004 = MIGRATIONS_DIR / "0004_geo_0204_arquivar_projeto.sql"
 VERSION = "0001"
 LINEAGE = "GEO-0202@0.1"
 LOCK_ID = 202_001
@@ -26,6 +27,7 @@ def _current_migrations() -> tuple[tuple[str, Path, str], ...]:
         (VERSION, MIGRATION, LINEAGE),
         ("0002", MIGRATION_0002, "GEO-0202@1.2"),
         ("0003", MIGRATION_0003, "GEO-0203@1.2"),
+        ("0004", MIGRATION_0004, "GEO-0204@1.2"),
     )
 
 
