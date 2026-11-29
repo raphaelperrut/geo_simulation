@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
+from datetime import datetime
 from enum import StrEnum
 
 
@@ -134,6 +135,7 @@ class Project:
     scope: Scope
     name: str
     scenes: tuple[Scene, ...] = ()
+    archived_at: datetime | None = None
 
     def __post_init__(self) -> None:
         require_id("name", self.name)

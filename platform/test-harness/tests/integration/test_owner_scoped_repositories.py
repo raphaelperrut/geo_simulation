@@ -82,7 +82,7 @@ REPOSITORY_FILES = [
 
 SCHEMA = """
 CREATE TABLE project (project_id TEXT PRIMARY KEY, name TEXT NOT NULL, tenant_id TEXT,
-    organization_id TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+    organization_id TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP, archived_at TIMESTAMP);
 CREATE TABLE asset (asset_id TEXT PRIMARY KEY, project_id TEXT NOT NULL, name TEXT NOT NULL,
     asset_type TEXT NOT NULL DEFAULT 'RASTER', epsg INTEGER, nodata REAL, content_sha256 TEXT,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP);
