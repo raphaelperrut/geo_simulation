@@ -388,7 +388,7 @@ def test_postgres_runtime_role_roundtrip_and_no_delete(runtime_database: Any) ->
     import psycopg
 
     project = _project()
-    with runtime_database.transaction("tenant_local") as connection:
+    with runtime_database.transaction("local") as connection:
         repo = ProjectRepository(connection)
         repo.save(project)
         assert repo.by_id(project.scope.project_id) == project
