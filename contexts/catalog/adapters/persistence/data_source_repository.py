@@ -132,3 +132,32 @@ class DataSourceRepository:
         return self._load(
             self._connection.execute(query + " ORDER BY source_id", params).fetchall()
         )
+
+    def list_sources(
+        self,
+        tenant_id: str,
+        organization_id: str,
+        *,
+        limit: int,
+        offset: int,
+        kind: SourceKind | None = None,
+    ) -> list[DataSource]:
+        self.flush()
+        query = f"SELECT {_COLUMNS} FROM data_source WHERE tenant_id = %s AND organization_id = %s"
+        params: tuple[Any, ...] = (tenant_id, organization_id)
+        if kind is not None:
+            query += " AND kind = %s"
+            params += (kind.value,)
+        rows = self._connection.execute(
+            query + " ORDER BY source_id LIMIT %s OFFSET %s", (*params, limit, offset)
+        ).fetchall()
+        return self._load(rows)
+
+    def open(self, scope: Scope, data_source_id: UUID) -> DataSource | None:
+        self.flush()
+        rows = self._connection.execute(
+            f"SELECT {_COLUMNS} FROM data_source "
+            "WHERE data_source_id = %s AND tenant_id = %s AND organization_id = %s",
+            (str(data_source_id), scope.tenant_id, scope.organization_id),
+        ).fetchall()
+        return self._load(rows)[0] if rows else None

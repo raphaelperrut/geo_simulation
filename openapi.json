@@ -1690,10 +1690,1228 @@
           }
         }
       }
+    },
+    "/data-sources": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "List Data Sources",
+        "operationId": "list_data_sources_data_sources_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SourceKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataSourceResponse"
+                  },
+                  "title": "Response List Data Sources Data Sources Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data-sources/remote": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Remote Source",
+        "operationId": "register_remote_source_data_sources_remote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoteSourceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data-sources/local-mosaic": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Local Mosaic",
+        "operationId": "register_local_mosaic_data_sources_local_mosaic_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalMosaicCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data-sources/{source_id}/policy": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Read Source Policy",
+        "operationId": "read_source_policy_data_sources__source_id__policy_get",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePolicyResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-sources": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "List Data Sources",
+        "operationId": "list_data_sources_api_v1_data_sources_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SourceKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataSourceResponse"
+                  },
+                  "title": "Response List Data Sources Api V1 Data Sources Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-sources/remote": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Remote Source",
+        "operationId": "register_remote_source_api_v1_data_sources_remote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoteSourceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-sources/local-mosaic": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Local Mosaic",
+        "operationId": "register_local_mosaic_api_v1_data_sources_local_mosaic_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalMosaicCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/data-sources/{source_id}/policy": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Read Source Policy",
+        "operationId": "read_source_policy_api_v1_data_sources__source_id__policy_get",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePolicyResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data-sources": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "List Data Sources",
+        "operationId": "list_data_sources_v1_data_sources_get",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SourceKind"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DataSourceResponse"
+                  },
+                  "title": "Response List Data Sources V1 Data Sources Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data-sources/remote": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Remote Source",
+        "operationId": "register_remote_source_v1_data_sources_remote_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoteSourceCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data-sources/local-mosaic": {
+      "post": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Register Local Mosaic",
+        "operationId": "register_local_mosaic_v1_data_sources_local_mosaic_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalMosaicCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataSourceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type"
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 200,
+                      "title": "Title"
+                    },
+                    "status": {
+                      "type": "integer",
+                      "maximum": 599.0,
+                      "minimum": 400.0,
+                      "title": "Status"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code"
+                    },
+                    "correlation_id": {
+                      "type": "string",
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id"
+                    },
+                    "detail": {
+                      "type": "string",
+                      "maxLength": 500,
+                      "title": "Detail"
+                    },
+                    "retryable": {
+                      "type": "boolean",
+                      "title": "Retryable",
+                      "default": false
+                    }
+                  },
+                  "additionalProperties": false,
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/data-sources/{source_id}/policy": {
+      "get": {
+        "tags": [
+          "data-sources"
+        ],
+        "summary": "Read Source Policy",
+        "operationId": "read_source_policy_v1_data_sources__source_id__policy_get",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourcePolicyResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "DataSourceResponse": {
+        "properties": {
+          "data_source_id": {
+            "type": "string",
+            "format": "uuid7",
+            "title": "Data Source Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/SourceKind"
+          },
+          "provider_id": {
+            "type": "string",
+            "title": "Provider Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "data_source_id",
+          "kind",
+          "provider_id"
+        ],
+        "title": "DataSourceResponse"
+      },
       "HealthResponse": {
         "properties": {
           "status": {
@@ -1720,6 +2938,131 @@
         ],
         "title": "HealthResponse",
         "description": "Resposta do healthcheck: estado, versão da API e timestamp UTC (RFC 3339)."
+      },
+      "LocalMosaicCreate": {
+        "properties": {
+          "provider_id": {
+            "type": "string",
+            "title": "Provider Id"
+          },
+          "provider_policy_id": {
+            "type": "string",
+            "title": "Provider Policy Id"
+          },
+          "epsg": {
+            "type": "integer",
+            "enum": [
+              4326,
+              3857
+            ],
+            "title": "Epsg"
+          },
+          "transform": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 6,
+            "title": "Transform"
+          },
+          "bounds": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bounds"
+          },
+          "nodata": {
+            "$ref": "#/components/schemas/NoDataPayload"
+          },
+          "kind": {
+            "type": "string",
+            "const": "LOCAL_MOSAIC",
+            "title": "Kind"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider_id",
+          "provider_policy_id",
+          "epsg",
+          "transform",
+          "bounds",
+          "nodata",
+          "kind",
+          "path"
+        ],
+        "title": "LocalMosaicCreate",
+        "description": "Cadastro local. A camada de cadastro verifica o caminho na raiz autorizada."
+      },
+      "NoDataMode": {
+        "type": "string",
+        "enum": [
+          "VALUE",
+          "NAN",
+          "ALPHA"
+        ],
+        "title": "NoDataMode"
+      },
+      "NoDataPayload": {
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/NoDataMode"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode"
+        ],
+        "title": "NoDataPayload"
       },
       "ProjectCreate": {
         "properties": {
@@ -1781,6 +3124,147 @@
           "name"
         ],
         "title": "ProjectUpdate"
+      },
+      "RemoteSourceCreate": {
+        "properties": {
+          "provider_id": {
+            "type": "string",
+            "title": "Provider Id"
+          },
+          "provider_policy_id": {
+            "type": "string",
+            "title": "Provider Policy Id"
+          },
+          "epsg": {
+            "type": "integer",
+            "enum": [
+              4326,
+              3857
+            ],
+            "title": "Epsg"
+          },
+          "transform": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 6,
+            "minItems": 6,
+            "title": "Transform"
+          },
+          "bounds": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bounds"
+          },
+          "nodata": {
+            "$ref": "#/components/schemas/NoDataPayload"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "WMS",
+              "WMTS",
+              "XYZ"
+            ],
+            "title": "Kind"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider_id",
+          "provider_policy_id",
+          "epsg",
+          "transform",
+          "bounds",
+          "nodata",
+          "kind",
+          "url"
+        ],
+        "title": "RemoteSourceCreate",
+        "description": "Cadastro remoto com validação sintática. O gateway verifica a rede."
+      },
+      "SourceKind": {
+        "type": "string",
+        "enum": [
+          "GOOGLE_SATELLITE",
+          "WMS",
+          "WMTS",
+          "XYZ",
+          "GEOTIFF",
+          "COG",
+          "MBTILES",
+          "LOCAL_MOSAIC"
+        ],
+        "title": "SourceKind"
+      },
+      "SourcePolicyResponse": {
+        "properties": {
+          "provider_policy_id": {
+            "type": "string",
+            "title": "Provider Policy Id"
+          },
+          "provider_id": {
+            "type": "string",
+            "title": "Provider Id"
+          },
+          "license_text_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License Text Hash"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "provider_policy_id",
+          "provider_id",
+          "license_text_hash"
+        ],
+        "title": "SourcePolicyResponse"
       }
     }
   }
