@@ -2884,10 +2884,1401 @@
           }
         }
       }
+    },
+    "/projects/{project_id}/runs": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_projects__project_id__runs_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{project_id}/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_projects__project_id__runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{project_id}/runs/{run_id}/artifacts": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "List Artifacts",
+        "operationId": "list_artifacts_projects__project_id__runs__run_id__artifacts_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtifactReferenceResponse"
+                  },
+                  "title": "Response List Artifacts Projects  Project Id  Runs  Run Id  Artifacts Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/projects/{project_id}/runs/{run_id}/artifacts/{artifact_id}/content": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Content",
+        "operationId": "get_content_projects__project_id__runs__run_id__artifacts__artifact_id__content_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Artifact Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/JsonValue"
+                  },
+                  "title": "Response Get Content Projects  Project Id  Runs  Run Id  Artifacts  Artifact Id  Content Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_api_v1_projects__project_id__runs_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_api_v1_projects__project_id__runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}/artifacts": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "List Artifacts",
+        "operationId": "list_artifacts_api_v1_projects__project_id__runs__run_id__artifacts_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtifactReferenceResponse"
+                  },
+                  "title": "Response List Artifacts Api V1 Projects  Project Id  Runs  Run Id  Artifacts Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/runs/{run_id}/artifacts/{artifact_id}/content": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Content",
+        "operationId": "get_content_api_v1_projects__project_id__runs__run_id__artifacts__artifact_id__content_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Artifact Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/JsonValue"
+                  },
+                  "title": "Response Get Content Api V1 Projects  Project Id  Runs  Run Id  Artifacts  Artifact Id  Content Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/runs": {
+      "post": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Create Run",
+        "operationId": "create_run_v1_projects__project_id__runs_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Run",
+        "operationId": "get_run_v1_projects__project_id__runs__run_id__get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/runs/{run_id}/artifacts": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "List Artifacts",
+        "operationId": "list_artifacts_v1_projects__project_id__runs__run_id__artifacts_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ArtifactReferenceResponse"
+                  },
+                  "title": "Response List Artifacts V1 Projects  Project Id  Runs  Run Id  Artifacts Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/runs/{run_id}/artifacts/{artifact_id}/content": {
+      "get": {
+        "tags": [
+          "runs"
+        ],
+        "summary": "Get Content",
+        "operationId": "get_content_v1_projects__project_id__runs__run_id__artifacts__artifact_id__content_get",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Artifact Id"
+            }
+          },
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/JsonValue"
+                  },
+                  "title": "Response Get Content V1 Projects  Project Id  Runs  Run Id  Artifacts  Artifact Id  Content Get"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "ArtifactReferenceResponse": {
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Artifact Id"
+          },
+          "artifact_type": {
+            "type": "string",
+            "enum": [
+              "RUN_METADATA",
+              "MODEL_METADATA",
+              "LOG",
+              "REFERENCE"
+            ],
+            "title": "Artifact Type"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "title": "Size Bytes"
+          },
+          "media_type": {
+            "type": "string",
+            "title": "Media Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "artifact_id",
+          "artifact_type",
+          "sha256",
+          "size_bytes",
+          "media_type"
+        ],
+        "title": "ArtifactReferenceResponse"
+      },
       "DataSourceResponse": {
         "properties": {
           "data_source_id": {
@@ -2939,6 +4330,7 @@
         "title": "HealthResponse",
         "description": "Resposta do healthcheck: estado, versão da API e timestamp UTC (RFC 3339)."
       },
+      "JsonValue": {},
       "LocalMosaicCreate": {
         "properties": {
           "provider_id": {
@@ -3220,6 +4612,60 @@
         ],
         "title": "RemoteSourceCreate",
         "description": "Cadastro remoto com validação sintática. O gateway verifica a rede."
+      },
+      "RunCreate": {
+        "properties": {
+          "workflow_name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "title": "Workflow Name"
+          },
+          "workflow_version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "title": "Workflow Version"
+          },
+          "inputs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "type": "object",
+            "title": "Inputs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "workflow_name",
+          "workflow_version"
+        ],
+        "title": "RunCreate"
+      },
+      "RunResponse": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "RUNNING",
+              "SUCCEEDED",
+              "FAILED"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "status"
+        ],
+        "title": "RunResponse"
       },
       "SourceKind": {
         "type": "string",

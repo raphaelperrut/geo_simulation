@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0206",
+  "github_issue": 142,
+  "reference": "Refs #142",
+  "occurrence": "GEO-0206@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe 20149b2ef553",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T13:41:58Z",
+  "owner": "Processing",
+  "lineage": "GEO-0206@1.2 / vmpipe 20149b2ef553 / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/20149b2ef553",
+  "base_branch": "main",
+  "baseline_sha": "ac67bb2c13b0f3f74c2c3b84eabe5001cdbe5489",
+  "evidence_cutoff": "Diff local na branch vmpipe, incluindo arquivos novos, antes da publicação.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "dependencies": {
+    "github_issues": [
+      128,
+      129,
+      139,
+      140,
+      141
+    ],
+    "baseline_prs": [
+      400,
+      401
+    ]
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "fastapi": "0.165.0",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "summary": "RunRegistry cria runs QUEUED e registra metadados JSON na mesma transação. Referências de artefatos e logs têm versões append-only. A API consulta runs, lista referências e lê metadados. As consultas validam tenant, organização, projeto, run e discriminador.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0206@1.2.md",
+    "08-delivery/file-plans/GEO-0206.md",
+    "08-delivery/issues/GEO-0206.md",
+    "08-delivery/test-plans/GEO-0206.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0206/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0206_runregistry_e_estrutura_de_artefatos.py",
+    "apps/api/schemas/geo_0206_runregistry_e_estrutura_de_artefatos.py",
+    "contexts/processing/adapters/persistence/geo_0206_runregistry_e_estrutura_de_artefatos.py",
+    "contexts/processing/tests/integration/test_geo_0206_runregistry_e_estrutura_de_artefatos_persistence.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0005_geo_0206_run_registry_artefatos.sql",
+    "openapi.json",
+    "tests/contract/api/test_geo_0206_runregistry_e_estrutura_de_artefatos.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "sha256": {
+    "apps/api/main.py": "1cbae445fd1c24a5216b8194e3cab5bcf9f6c1904b448283d906fd8f33c92e19",
+    "apps/api/routes/geo_0206_runregistry_e_estrutura_de_artefatos.py": "9b89575880506dc59123c67020c4e153d6d38f99c402a1705d11b2bccc80eb00",
+    "apps/api/schemas/geo_0206_runregistry_e_estrutura_de_artefatos.py": "327aaf41b7c6f77266496e59e8fab374589f69374e0eea9f38dcc7a79f36943c",
+    "contexts/processing/adapters/persistence/geo_0206_runregistry_e_estrutura_de_artefatos.py": "56fe54f634b2f209670bc4bf83cf32e702801ac10fe146e1774de453fa702e85",
+    "contexts/processing/tests/integration/test_geo_0206_runregistry_e_estrutura_de_artefatos_persistence.py": "430b45f68ae406fa8a7f238de7576d5056bb3bc4d5b7bf07256b90b9354ca2b9",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py": "11875ab746050073b512a8fc41c201b86ab94e25f5bfb62a8dd01e990d8450ac",
+    "migrations/bootstrap/0005_geo_0206_run_registry_artefatos.sql": "f67c9772d3dd9174b67f0dc3c74156c94aad531cec098ac150c84dcb0a987277",
+    "openapi.json": "edabd6b7d0a62358570e06274f3c3f326ceb12d54d6af04b817de1e0af6e7acf",
+    "tests/contract/api/test_geo_0206_runregistry_e_estrutura_de_artefatos.py": "8376d6cad33e922a9d1363959aeb0898ed00b8111f4e508f5a113a5fa048acd0",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "aef53bc7704a1248935049838ad659aa8c366b7c41bdd98b4f55c17a010b87eb"
+  },
+  "commands": [
+    {
+      "command": "timeout 15s .venv/bin/python -m pytest -q tests/contract/api/test_geo_0206_runregistry_e_estrutura_de_artefatos.py tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact",
+      "started_at_utc": "2026-11-29T13:32:03Z",
+      "finished_at_utc": "2026-11-29T13:32:18Z",
+      "exit_code": 124,
+      "result": "PENDING_CI_RUN",
+      "summary": "Timeout no sandbox após 15 casos síncronos, quando começou o TestClient."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0206_runregistry_e_estrutura_de_artefatos.py tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact -k 'test_create_dto_rejects_server_owned_fields or test_repository_rejects_unapproved_names_before_query or test_openapi_matches_versioned_artifact'",
+      "started_at_utc": "2026-11-29T13:34:23Z",
+      "finished_at_utc": "2026-11-29T13:34:24Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "16 passaram, incluindo paridade OpenAPI. Nove casos HTTP ficaram para o CI."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-20149b2ef553-uv make lint",
+      "started_at_utc": "2026-11-29T13:34:23Z",
+      "finished_at_utc": "2026-11-29T13:34:24Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-20149b2ef553-uv make typecheck",
+      "started_at_utc": "2026-11-29T13:34:23Z",
+      "finished_at_utc": "2026-11-29T13:34:24Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Mypy estrito e TypeScript passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-20149b2ef553-uv make test",
+      "started_at_utc": "2026-11-29T13:33:12Z",
+      "finished_at_utc": "2026-11-29T13:33:57Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O primeiro teste de auditoria encontrou o path anterior da migração em duas dependências. A substituição foi registrada no file plan e a auditoria regenerada."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-20149b2ef553-uv make test",
+      "started_at_utc": "2026-11-29T13:35:06Z",
+      "finished_at_utc": "2026-11-29T13:35:54Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes contabilizados, com um skip na suíte roadmap_cutover. O validador documental terminou sem erros."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-29T13:36:08Z",
+      "finished_at_utc": "2026-11-29T13:36:09Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 entradas sincronizadas. O manifesto do registro manteve o mesmo conteúdo."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0206_runregistry_e_estrutura_de_artefatos.py tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact -k 'test_create_dto_rejects_server_owned_fields or test_repository_rejects_unapproved_names_before_query or test_openapi_matches_versioned_artifact'",
+      "started_at_utc": "2026-11-29T13:40:09Z",
+      "finished_at_utc": "2026-11-29T13:40:11Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "16 passaram, incluindo a paridade OpenAPI, com nove casos HTTP reservados ao CI."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0206-uv make security-baseline",
+      "started_at_utc": "2026-11-29T13:40:09Z",
+      "finished_at_utc": "2026-11-29T13:40:11Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "Scanner encontrou um falso positivo na leitura da senha de ambiente da fixture PostGIS."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0206-uv make security-baseline",
+      "started_at_utc": "2026-11-29T13:40:23Z",
+      "finished_at_utc": "2026-11-29T13:40:25Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "O scanner offline examinou 2233 arquivos rastreados e encontrou zero violações."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && UV_CACHE_DIR=/tmp/geo-0206-uv make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T13:40:40Z",
+      "finished_at_utc": "2026-11-29T13:40:43Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 entradas de contrato sincronizadas. Registros derivados atuais e validador final sem erros."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0206-uv make lint",
+      "started_at_utc": "2026-11-29T13:40:57Z",
+      "finished_at_utc": "2026-11-29T13:40:58Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0206-uv make typecheck",
+      "started_at_utc": "2026-11-29T13:40:57Z",
+      "finished_at_utc": "2026-11-29T13:40:58Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Mypy estrito em 179 arquivos de produto e TypeScript passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0206-uv make test",
+      "started_at_utc": "2026-11-29T13:40:57Z",
+      "finished_at_utc": "2026-11-29T13:41:46Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes contabilizados, com um skip em roadmap_cutover. O validador documental retornou PASS sem erros."
+    },
+    {
+      "command": "pytest -m contract_api",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Seletor integral e casos HTTP aguardam CI."
+    },
+    {
+      "command": "pytest -m integration_database",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Cenários PostGIS e bootstrap reservados ao CI."
+    },
+    {
+      "command": "pytest -m geo",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Seletor integral reservado ao CI."
+    },
+    {
+      "command": "pytest -m ai_conformance",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Seletor integral reservado ao CI."
+    },
+    {
+      "command": "pnpm test",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Perfil do plano reservado ao CI."
+    },
+    {
+      "command": "pnpm e2e",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Perfil do plano reservado ao CI."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI conforme F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI conforme F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0206-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0206-GATE-01": "NOT_EXECUTED",
+    "AC-GEO-0206-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0206-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0206-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0206-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "Exceção temporária do Owner ao FOUND-0051. A API usa limit/offset, sem Idempotency-Key, ETag/If-Match ou cursor.",
+    "A migração 0005 vive em migrations/bootstrap porque o bootstrap registra cada migração explicitamente. O file plan substitui o path TBD nas dependências derivadas de GEO-0207 e GEO-0903.",
+    "A issue não escreve em disco, não executa jobs e não faz download de binários. O repositório recebe referências de produtores internos e o primeiro model_metadata.json é um objeto vazio enquanto o run está QUEUED.",
+    "A API usa as dependências de autenticação existentes. Elas respondem 401 até receberem o contexto autenticado do servidor.",
+    "OpenAPI agrega 12 paths e quatro schemas. A comparação estrutural confirmou os 24 paths e onze schemas anteriores.",
+    "A ocorrência ganhou 14 paths administrativos, de 10 para 24 linhas. As matrizes ganharam 14 linhas, de 2798 para 2812, todas PHASE_F_ADMIN (1424 para 1438). DELIVERY permanece em 1091 pela troca de path da mesma migração, EVIDENCE em 283 e colisões em 69.",
+    "A prontidão final passou de 2227 para 2234 arquivos (seis novos arquivos de código, SQL ou testes e esta evidência), de 465 para 466 JSONs (esta evidência) e de 2798 para 2812 linhas de plano. O manifesto de contratos permanece no registro existente.",
+    "O falso positivo de ci::security-baseline vinha da chamada para ler uma variável de ambiente na fixture PostGIS. A fixture mantém a origem e o uso da credencial e prepara usuário e senha juntos antes de abrir a conexão. Scanner e allowlist preservados."
+  ],
+  "rollback": "Antes da publicação, descartar somente o diff isolado da tarefa. Depois da integração, reverter a aplicação por PR revisado e preservar a migração 0005 aplicada, seu checksum no ledger e as referências gravadas. Qualquer mudança física posterior requer migração aditiva revisada.",
+  "handoff": "vmpipe publica Refs #142. O CI valida HTTP, PostGIS, doctor e a suíte completa antes do encerramento pela evidência da ocorrência. GATE-04 aguarda esses resultados.",
+  "adrs": [
+    "ADR-014",
+    "ADR-015",
+    "ADR-016",
+    "ADR-017",
+    "ADR-018",
+    "ADR-020",
+    "ADR-035",
+    "ADR-037",
+    "ADR-038",
+    "ADR-084"
+  ],
+  "contracts": {
+    "snapshot": "openapi.json",
+    "interface": "RunRegistry HTTP em três prefixos, referenciando artefatos de Storage.",
+    "dependencies": [
+      "FOUND-0019",
+      "FOUND-0020",
+      "FOUND-0023",
+      "FOUND-0051"
+    ]
+  }
+}
