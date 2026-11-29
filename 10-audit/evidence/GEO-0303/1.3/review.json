@@ -1,0 +1,493 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0303",
+  "github_issue": 146,
+  "reference": "Refs #146",
+  "occurrence": "GEO-0303@1.3",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe fa966b2e060f",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T22:17:31.819Z",
+  "owner": "Catalog",
+  "lineage": "GEO-0303@1.3 / vmpipe fa966b2e060f / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/fa966b2e060f",
+  "base_branch": "main",
+  "baseline_sha": "444510e757cb0dea25154eb7c940a6cf235c45bc",
+  "evidence_cutoff": "Diff local, incluindo arquivos novos, antes da publicação pelo vmpipe.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "dependencies": {
+    "required_occurrences": [
+      "GEO-0302@1.3",
+      "GEO-0102@1.1"
+    ],
+    "panel_occurrence": "GEO-0305@1.3",
+    "baseline_prs": [
+      405,
+      381,
+      406
+    ],
+    "sprint_gate": "1.3<-1.2"
+  },
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe com sockets locais bloqueados",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "maplibre_gl": "6.20.0"
+  },
+  "summary": "Base satélite padrão quando configurada com template XYZ HTTPS de origem fixa. Configuração ausente ou inválida mantém Fundo plano ativo. O painel exibe termos e disponibilidade e anuncia a troca. O mapa exibe atribuição da base ativa, carregamento e erro persistente com nova tentativa. O loader MapLibre usa somente os tiles configurados, sem armazenamento persistente, credenciais HTTP ou redirecionamento. A falha do satélite é limpa ao selecionar outra base e eventos tardios da fonte inativa são ignorados.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0303@1.3.md",
+    "08-delivery/file-plans/GEO-0303.md",
+    "08-delivery/issues/GEO-0303.md",
+    "08-delivery/test-plans/GEO-0303.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0303/1.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.test.tsx",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.tsx",
+    "contexts/catalog/application/geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+    "contexts/catalog/tests/geo/test_geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+    "tests/fixtures/geo/geo-0303/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/geo/test_geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+      "started_at_utc": "2026-11-29T22:04:28.229Z",
+      "finished_at_utc": "2026-11-29T22:04:28.800Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "22 testes geo aprovados."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:04:28.244Z",
+      "finished_at_utc": "2026-11-29T22:04:30.091Z",
+      "exit_code": 1,
+      "result": "FAIL",
+      "summary": "A leitura do oráculo usou uma URL não file no jsdom. O caminho foi corrigido e o seletor passou na reexecução."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-29T22:04:28.245Z",
+      "finished_at_utc": "2026-11-29T22:04:28.668Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O uv não conseguiu criar o lock no cache padrão somente leitura. Reexecutado com UV_CACHE_DIR gravável."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-29T22:04:28.245Z",
+      "finished_at_utc": "2026-11-29T22:04:28.684Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O uv não conseguiu criar o lock no cache padrão somente leitura. Reexecutado com UV_CACHE_DIR gravável."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:05:17.806Z",
+      "finished_at_utc": "2026-11-29T22:05:22.120Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint apontou acesso sem tipo no teste e limites de tamanho e complexidade de MapView. Ajustado e validado na reexecução."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:05:17.807Z",
+      "finished_at_utc": "2026-11-29T22:05:24.941Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:05:17.807Z",
+      "finished_at_utc": "2026-11-29T22:05:19.950Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "50 testes aprovados em três arquivos Vitest (25 GEO-0303, 14 GEO-0302 e 11 GEO-0305)."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-29T22:05:17.807Z",
+      "finished_at_utc": "2026-11-29T22:05:19.328Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 contratos sincronizados, sem diferenças versionadas no registro."
+    },
+    {
+      "command": "NEXT_PUBLIC_GEO_BASE_XYZ_URL='' NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL='' timeout 20s corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts",
+      "started_at_utc": "2026-11-29T22:05:17.807Z",
+      "finished_at_utc": "2026-11-29T22:05:19.913Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox Linux: o webServer do Playwright terminou com código 1 antes dos cenários."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:07:08.086Z",
+      "finished_at_utc": "2026-11-29T22:07:11.862Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint estrito e Ruff passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:07:08.086Z",
+      "finished_at_utc": "2026-11-29T22:07:10.926Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:07:08.086Z",
+      "finished_at_utc": "2026-11-29T22:07:10.186Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "50 testes aprovados em três arquivos Vitest (25 GEO-0303, 14 GEO-0302 e 11 GEO-0305)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/geo/test_geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+      "started_at_utc": "2026-11-29T22:07:08.086Z",
+      "finished_at_utc": "2026-11-29T22:07:08.696Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "22 testes geo aprovados."
+    },
+    {
+      "command": "DEBUG=pw:webserver NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GEO_BASE_XYZ_URL='' NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL='' timeout 20s corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts --output /tmp/geo-0303-playwright",
+      "started_at_utc": "2026-11-29T22:07:19.439Z",
+      "finished_at_utc": "2026-11-29T22:07:20.608Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox Linux: a verificação do webServer em 127.0.0.1:3100 recebeu connect EPERM. Playwright terminou durante a inicialização, antes dos cenários."
+    },
+    {
+      "command": "DEBUG=pw:webserver NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GEO_BASE_XYZ_URL='' NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL='https://tiles.example.com/{z}/{x}/{y}.png?key=example' timeout 20s corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts --output /tmp/geo-0303-playwright",
+      "started_at_utc": "2026-11-29T22:07:20.608Z",
+      "finished_at_utc": "2026-11-29T22:07:21.783Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox Linux: a verificação do webServer em 127.0.0.1:3100 recebeu connect EPERM. Playwright terminou durante a inicialização, antes dos cenários."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make audit-sync",
+      "started_at_utc": "2026-11-29T22:07:21.783Z",
+      "finished_at_utc": "2026-11-29T22:07:22.352Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Projeções de arquitetura sincronizadas, nenhuma diferença pendente nesta execução."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T22:07:22.352Z",
+      "finished_at_utc": "2026-11-29T22:07:22.939Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Prontidão documental A–G validada, sem erros, e attestation atualizada."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make test",
+      "started_at_utc": "2026-11-29T22:07:22.939Z",
+      "finished_at_utc": "2026-11-29T22:08:13.408Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes unittest coletados, um skip da suíte de roadmap, e validação documental --check sem erros."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:08:00.600Z",
+      "finished_at_utc": "2026-11-29T22:08:04.831Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint estrito e Ruff passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:08:00.600Z",
+      "finished_at_utc": "2026-11-29T22:08:03.820Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:08:00.600Z",
+      "finished_at_utc": "2026-11-29T22:08:02.816Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "50 testes aprovados em três arquivos Vitest (25 GEO-0303, 14 GEO-0302 e 11 GEO-0305)."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make audit-sync",
+      "started_at_utc": "2026-11-29T22:08:34.514Z",
+      "finished_at_utc": "2026-11-29T22:08:35.123Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Projeções de arquitetura sincronizadas, nenhuma diferença pendente nesta execução."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T22:08:35.123Z",
+      "finished_at_utc": "2026-11-29T22:08:35.716Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Prontidão documental A–G validada, sem erros, e attestation atualizada."
+    },
+    {
+      "command": "git diff --check",
+      "started_at_utc": "2026-11-29T22:08:35.716Z",
+      "finished_at_utc": "2026-11-29T22:08:35.860Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Diff sem erros de whitespace."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/geo/test_geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+      "started_at_utc": "2026-11-29T22:14:56.794Z",
+      "finished_at_utc": "2026-11-29T22:14:57.534Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "22 testes geo aprovados."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:14:56.795Z",
+      "finished_at_utc": "2026-11-29T22:14:59.325Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "51 testes aprovados em três arquivos Vitest."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:14:56.797Z",
+      "finished_at_utc": "2026-11-29T22:15:01.076Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint apontou excesso de linhas em useMapLibre. A implementação foi ajustada e verificada novamente."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:14:56.811Z",
+      "finished_at_utc": "2026-11-29T22:15:00.155Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-29T22:14:56.824Z",
+      "finished_at_utc": "2026-11-29T22:14:58.376Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Registro sincronizado. 160 entradas verificadas, sem erros e sem alterações no diff de contratos."
+    },
+    {
+      "command": "DEBUG=pw:webserver NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GEO_BASE_XYZ_URL='' NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL='' timeout 20s corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts --output /tmp/geo-0303-e2e-off",
+      "started_at_utc": "2026-11-29T22:14:56.833Z",
+      "finished_at_utc": "2026-11-29T22:14:59.089Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox Linux: connect EPERM para 127.0.0.1:3100 durante a inicialização do servidor, antes do cenário sem configuração."
+    },
+    {
+      "command": "DEBUG=pw:webserver NEXT_TELEMETRY_DISABLED=1 NEXT_PUBLIC_GEO_BASE_XYZ_URL='' NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL='https://tiles.example.com/{z}/{x}/{y}.png?key=example' timeout 20s corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0303_adicionar_google_satellite_como_camada_padrao.spec.ts --output /tmp/geo-0303-e2e-on",
+      "started_at_utc": "2026-11-29T22:15:12.922Z",
+      "finished_at_utc": "2026-11-29T22:15:14.090Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Sandbox Linux: connect EPERM para 127.0.0.1:3100 durante a inicialização do servidor, antes do cenário configurado."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make audit-sync",
+      "started_at_utc": "2026-11-29T22:15:12.923Z",
+      "finished_at_utc": "2026-11-29T22:15:13.500Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Registros derivados sincronizados. Nenhuma diferença emitida."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:15:36.148Z",
+      "finished_at_utc": "2026-11-29T22:15:39.903Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint ainda apontou excesso de linhas em useMapLibre. Houve novo ajuste."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:15:36.148Z",
+      "finished_at_utc": "2026-11-29T22:15:39.074Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:15:36.150Z",
+      "finished_at_utc": "2026-11-29T22:15:38.346Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "51 testes aprovados em três arquivos Vitest."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T22:15:36.168Z",
+      "finished_at_utc": "2026-11-29T22:15:36.988Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Validação A–G sem erros. A varredura incluiu dois JSON temporários do Next gerados pelo Playwright, removidos antes da nova execução."
+    },
+    {
+      "command": "git diff --check HEAD",
+      "started_at_utc": "2026-11-29T22:15:36.169Z",
+      "finished_at_utc": "2026-11-29T22:15:36.287Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Diff sem erros de whitespace."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:15:59.036Z",
+      "finished_at_utc": "2026-11-29T22:16:02.064Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:15:59.045Z",
+      "finished_at_utc": "2026-11-29T22:16:01.295Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "51 testes aprovados em três arquivos Vitest."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:15:59.047Z",
+      "finished_at_utc": "2026-11-29T22:16:02.766Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint apontou retorno de expressão void. A sincronização de camadas foi extraída e o lint foi repetido."
+    },
+    {
+      "command": "rm -- apps/web/.next/cache/_events_48_0d092d267b7bf348.json apps/web/.next/cache/_events_48_2b281a17b8aa3c3e.json && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T22:15:59.059Z",
+      "finished_at_utc": "2026-11-29T22:15:59.926Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Validação A–G sem erros após remover dois JSON temporários do Next. O resultado voltou a 2.266 arquivos e 475 JSON."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make test",
+      "started_at_utc": "2026-11-29T22:16:13.072Z",
+      "finished_at_utc": "2026-11-29T22:17:03.780Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes unittest coletados, um skip da suíte de roadmap e validate_architecture_docs.py --check aprovado."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make lint",
+      "started_at_utc": "2026-11-29T22:16:36.486Z",
+      "finished_at_utc": "2026-11-29T22:16:40.695Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint estrito e Ruff passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0303-uv make typecheck",
+      "started_at_utc": "2026-11-29T22:16:36.492Z",
+      "finished_at_utc": "2026-11-29T22:16:39.745Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram."
+    },
+    {
+      "command": "git diff --check HEAD",
+      "started_at_utc": "2026-11-29T22:16:36.502Z",
+      "finished_at_utc": "2026-11-29T22:16:36.651Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Diff sem erros de whitespace."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0303_adicionar_google_satellite_como_camada_padrao geo_0305_painel_de_camadas geo_0302_integrar_mapa",
+      "started_at_utc": "2026-11-29T22:16:36.512Z",
+      "finished_at_utc": "2026-11-29T22:16:38.743Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "51 testes aprovados: 26 GEO-0303, 14 GEO-0302 e 11 GEO-0305."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI da PR publicada pelo vmpipe, conforme F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI da PR publicada pelo vmpipe, conforme F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0303-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0303-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0303-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0303-GATE-03": "PASS",
+    "AC-GEO-0303-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0303-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "fixture": {
+    "path": "tests/fixtures/geo/geo-0303/manifest.json",
+    "sha256": "da418b6d2d120d35e446745526d2d464d64548b8d04ac2e56603831852ed9e45",
+    "relative_tolerance": 1e-09,
+    "generated_by": ".venv/bin/python -m contexts.catalog.tests.geo.test_geo_0303_adicionar_google_satellite_como_camada_padrao"
+  },
+  "notes": [
+    "Contagens derivadas de 2.848 para 2.861 linhas do plano (+13), todas PHASE_F_ADMIN (1.462 para 1.475): quatro arquivos de integração e nove saídas de auditoria. DELIVERY (1.103), EVIDENCE (283) e colisões (75) mantêm suas contagens. Seis entregas e uma evidência planejadas agora existem.",
+    "A prontidão contabiliza 2.266 arquivos (antes 2.259) e 475 JSON (antes 473): seis entregas e um review, sendo JSON o oráculo e o review.",
+    "Oráculo: 21 entradas (3 aceitas e 18 rejeitadas), dois descritores e tolerância para opacidade e ordem. O pytest acrescenta um teste de regeneração, totalizando 22.",
+    "A regressão de troca de base elevou a GEO-0303 de 25 para 26 testes Vitest e o seletor de 50 para 51. O E2E configurado ganhou asserções sem aumentar o total de dois cenários. As contagens do pytest e dos registros de auditoria permaneceram as mesmas.",
+    "Contratos publicados e migrations: N/A, pois a mudança é um adapter de apresentação e um oráculo local. A política VIEW_ONLY do ADR-009 permanece aplicável.",
+    "GATE-05 registra o waiver da revisão humana independente. A publicação, o commit e a proveniência da PR aguardam o vmpipe. Nenhuma mudança de gate de sprint ou produto decorre desta execução."
+  ],
+  "adrs": [
+    "ADR-001",
+    "ADR-009",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "rollback": "Desabilitar a fonte removendo a configuração pública e refazendo o build. Para reverter o código antes da integração, descartar o diff isolado. Após integração, reverter o commit da tarefa em PR revisada. Sem dados ou migrations.",
+  "handoff": "O vmpipe publica com Refs #146. O CI da PR executa a suíte completa, o doctor e os dois cenários Playwright conforme o plano de testes.",
+  "review_findings": [
+    {
+      "finding": "Alerta de falha de tiles permanece após a troca para Fundo plano.",
+      "disposition": "CORRECTED_LOCALLY",
+      "verification": "Teste de regressão Vitest aprovado. Playwright permanece NOT_EXECUTED devido a EPERM no sandbox."
+    }
+  ]
+}

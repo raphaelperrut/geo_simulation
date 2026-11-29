@@ -17,11 +17,16 @@ export interface LayerDescriptor {
   readonly opacidade: number;
   /** Posição na pilha do mapa (menor = mais abaixo). */
   readonly ordem: number;
+  readonly indisponibilidade?: string;
+  readonly termos?: string;
+  readonly atribuicao?: string;
+  readonly policy?: "VIEW_ONLY";
 }
 
 export const FLAT_LAYER_ID = "geo-background";
 export const XYZ_LAYER_ID = "geo-xyz";
 export const GRID_LAYER_ID = "geo-grid";
+export const SATELLITE_LAYER_ID = "geo-google-satellite";
 
 export function clampOpacity(value: number): number {
   if (!Number.isFinite(value)) {
@@ -50,21 +55,32 @@ export function registerLayer(layers: readonly LayerDescriptor[], layer: LayerDe
     throw new Error("camada já registrada");
   }
   const next = { ...layer, opacidade: clampOpacity(layer.opacidade) };
-  if (!isLayerDescriptor(next)) {
+  if (!isLayerDescriptor(next) || (next.visivel && next.indisponibilidade !== undefined)) {
     throw new TypeError("camada inválida");
   }
   const rest = next.tipo === "base" && next.visivel ? layers.map((item) => (item.tipo === "base" ? { ...item, visivel: false } : item)) : layers;
   return [...rest, next];
 }
 
-/** Camadas existentes (GEO-0302): bases "Fundo plano" e XYZ opcional; overlay "Grade de referência". */
-export function createDefaultLayers(hasXyz: boolean): readonly LayerDescriptor[] {
+export function createDefaultLayers(hasXyz: boolean, hasSatellite = false): readonly LayerDescriptor[] {
   let layers: readonly LayerDescriptor[] = [
     { id: FLAT_LAYER_ID, nome: "Fundo plano", tipo: "base", visivel: true, opacidade: 1, ordem: 0 },
   ];
   if (hasXyz) {
     layers = registerLayer(layers, { id: XYZ_LAYER_ID, nome: "Mapa base XYZ", tipo: "base", visivel: false, opacidade: 1, ordem: 1 });
   }
+  layers = registerLayer(layers, {
+    id: SATELLITE_LAYER_ID,
+    nome: "Google Satellite",
+    tipo: "base",
+    visivel: hasSatellite,
+    opacidade: 1,
+    ordem: 2,
+    termos: "Uso sujeito aos termos do provedor",
+    atribuicao: "Imagens © Google",
+    policy: "VIEW_ONLY",
+    ...(hasSatellite ? {} : { indisponibilidade: "Não configurada: defina NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL" }),
+  });
   return registerLayer(layers, { id: GRID_LAYER_ID, nome: "Grade de referência", tipo: "overlay", visivel: false, opacidade: 1, ordem: 2 });
 }
 
@@ -73,7 +89,7 @@ export const byOrder = (layers: readonly LayerDescriptor[]): readonly LayerDescr
 
 /** Seleção exclusiva: sempre exatamente uma base ativa. Id inválido ou não-base é ignorado. */
 export function selectBase(layers: readonly LayerDescriptor[], id: string): readonly LayerDescriptor[] {
-  if (!layers.some((item) => item.id === id && item.tipo === "base")) {
+  if (!layers.some((item) => item.id === id && item.tipo === "base" && item.indisponibilidade === undefined)) {
     return layers;
   }
   return layers.map((item) => (item.tipo === "base" ? { ...item, visivel: item.id === id } : item));
@@ -111,14 +127,18 @@ export interface LayerRegistry {
 }
 
 /** `extra`: camadas adicionais registradas no estado inicial (ponto de extensão para #146/#147). */
-export function useLayerRegistry(hasXyz: boolean, extra: readonly LayerDescriptor[] = []): LayerRegistry {
-  const [layers, setLayers] = useState<readonly LayerDescriptor[]>(() => extra.reduce(registerLayer, createDefaultLayers(hasXyz)));
-  const [announce, setAnnounce] = useState("");
+export function useLayerRegistry(hasXyz: boolean, extra: readonly LayerDescriptor[] = [], hasSatellite = false): LayerRegistry {
+  const [layers, setLayers] = useState<readonly LayerDescriptor[]>(() => extra.reduce(registerLayer, createDefaultLayers(hasXyz, hasSatellite)));
+  const activeBase = layers.find((item) => item.tipo === "base" && item.visivel);
+  const [announce, setAnnounce] = useState(hasSatellite && activeBase ? `Camada base: ${activeBase.nome}` : "");
   const nameOf = useCallback((id: string) => layers.find((item) => item.id === id)?.nome ?? "", [layers]);
   return {
     layers,
     announce,
     selectBase: (id) => {
+      if (selectBase(layers, id) === layers) {
+        return;
+      }
       setLayers((current) => selectBase(current, id));
       setAnnounce(`Camada base: ${nameOf(id)}`);
     },
@@ -161,6 +181,8 @@ const PANEL_CSS = `
 .geo-layer-panel__move{display:flex;flex-wrap:wrap;gap:0.5rem}
 .geo-layer-panel button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
 .geo-layer-panel button:disabled{color:var(--geo-muted);background:var(--geo-bg);cursor:not-allowed}
+.geo-layer-panel .geo-layer-panel__note{display:block;margin:0 0 calc(var(--geo-gap) / 2);color:var(--geo-fg);overflow-wrap:anywhere}
+.geo-layer-panel__terms{align-self:flex-start;margin:0;border:1px solid var(--geo-border);border-radius:var(--geo-radius);padding:calc(var(--geo-gap) / 4);color:var(--geo-fg);overflow-wrap:anywhere}
 .geo-layer-panel__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 `;
 
@@ -171,17 +193,26 @@ function BaseLayers({ registry }: { registry: LayerRegistry }) {
     <fieldset>
       <legend>Camadas base</legend>
       {bases.map((layer) => (
-        <label key={layer.id}>
-          <input
-            type="radio"
-            name={group}
-            checked={layer.visivel}
-            onChange={() => {
-              registry.selectBase(layer.id);
-            }}
-          />
-          {layer.nome}
-        </label>
+        <div key={layer.id}>
+          <label>
+            <input
+              type="radio"
+              name={group}
+              checked={layer.visivel}
+              disabled={layer.indisponibilidade !== undefined}
+              aria-disabled={layer.indisponibilidade !== undefined || undefined}
+              aria-describedby={layer.indisponibilidade === undefined ? undefined : `${group}-${layer.id}-note`}
+              onChange={() => {
+                registry.selectBase(layer.id);
+              }}
+            />
+            {layer.nome}
+          </label>
+          {layer.indisponibilidade !== undefined && (
+            <small id={`${group}-${layer.id}-note`} className="geo-layer-panel__note">{layer.indisponibilidade}</small>
+          )}
+          {layer.termos !== undefined && <small className="geo-layer-panel__terms" aria-hidden="true">{layer.termos}</small>}
+        </div>
       ))}
     </fieldset>
   );
@@ -290,9 +321,11 @@ function OverlayControls({ registry }: { registry: LayerRegistry }) {
 }
 
 export function LayerPanel({ registry }: { registry: LayerRegistry }) {
+  const terms = registry.layers.find((layer) => layer.id === SATELLITE_LAYER_ID)?.termos;
   return (
     <div className="geo-layer-panel" data-testid="layer-panel">
       <style>{PANEL_CSS}</style>
+      {terms !== undefined && <p className="geo-layer-panel__terms">{terms}</p>}
       <BaseLayers registry={registry} />
       <OverlayControls registry={registry} />
       <div className="geo-layer-panel__sr" aria-live="polite" data-testid="layers-live">

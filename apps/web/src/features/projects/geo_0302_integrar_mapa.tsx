@@ -1,8 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Map as MapLibreMap } from "maplibre-gl";
-import { GRID_LAYER_ID, XYZ_LAYER_ID, byOrder, createDefaultLayers } from "./geo_0305_painel_de_camadas";
+import type { Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
+import {
+  SATELLITE_PROTOCOL,
+  loadSatelliteTile,
+  parseSatelliteUrl,
+  parseXyzUrl,
+  satelliteTileTemplate,
+} from "../catalog/geo_0303_adicionar_google_satellite_como_camada_padrao";
+import { GRID_LAYER_ID, SATELLITE_LAYER_ID, XYZ_LAYER_ID, byOrder, createDefaultLayers } from "./geo_0305_painel_de_camadas";
 import type { LayerDescriptor } from "./geo_0305_painel_de_camadas";
 
 // --- Pure helpers (mirrored by contexts/projects/application/geo_0302_integrar_mapa.py) ---
@@ -67,26 +74,7 @@ export function formatCoordinates(longitudeDeg: number, latitudeDeg: number): st
   return `${wrapLongitude(longitudeDeg).toFixed(5)}, ${latitudeDeg.toFixed(5)}`;
 }
 
-const XYZ_PLACEHOLDERS = ["{z}", "{x}", "{y}"];
-
-function isSafeHttpsUrl(template: string): boolean {
-  try {
-    const url = new URL(template.replace(/\{[xyz]\}/g, "0"));
-    return url.protocol === "https:" && url.hostname !== "" && url.username === "" && url.password === "";
-  } catch {
-    return false;
-  }
-}
-
-/** Accepts only an absolute https:// XYZ template without credentials; otherwise undefined. */
-export function parseXyzUrl(raw: unknown): string | undefined {
-  if (typeof raw !== "string") {
-    return undefined;
-  }
-  const value = raw.trim();
-  const hasShape = /^https:\/\//i.test(value) && XYZ_PLACEHOLDERS.every((token) => value.includes(token));
-  return hasShape && isSafeHttpsUrl(value) ? value : undefined;
-}
+export { parseXyzUrl };
 
 /** Hostname only: the full URL may carry tokens and must never be logged or shown. */
 export function xyzHostname(url: string): string {
@@ -144,7 +132,11 @@ const MAP_CSS = `
 .geo-scale__bar{height:0.5rem;border:2px solid var(--geo-fg);border-top:none}
 .geo-readout{font-variant-numeric:tabular-nums;min-width:15rem;overflow-wrap:anywhere}
 .geo-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
-.geo-toolbar button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
+.geo-toolbar button,.geo-mapview__error button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
+.geo-mapview button:focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
+.geo-mapview__error button{margin-top:calc(var(--geo-gap) / 2)}
+.geo-mapview__notice:empty{display:none}
+.geo-mapview__notice{position:absolute;top:var(--geo-gap);left:var(--geo-gap);margin:0;overflow-wrap:anywhere}
 .geo-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .geo-mapview__error{position:absolute;left:var(--geo-gap);right:var(--geo-gap);top:var(--geo-gap);margin:0;background:var(--geo-surface);border:1px solid var(--geo-error);border-radius:var(--geo-radius);padding:var(--geo-gap);color:var(--geo-error);overflow-wrap:anywhere}
 @media (max-width:48rem){.geo-readout{min-width:0}}
@@ -153,6 +145,7 @@ const MAP_CSS = `
 export interface MapViewProps {
   /** Optional https XYZ template; defaults to NEXT_PUBLIC_GEO_BASE_XYZ_URL (build-time, public). */
   readonly xyzUrl?: string | undefined;
+  readonly satelliteUrl?: string | undefined;
   /** Layer state (single source of truth owned by the layer panel); defaults to the initial registry. */
   readonly layers?: readonly LayerDescriptor[] | undefined;
 }
@@ -171,14 +164,14 @@ function applyLayers(map: MapLibreMap, layers: readonly LayerDescriptor[]): void
     map.setLayoutProperty(layer.id, "visibility", visible ? "visible" : "none");
     if (layer.id === GRID_LAYER_ID) {
       map.setPaintProperty(layer.id, "line-opacity", layer.opacidade);
-    } else if (layer.id === XYZ_LAYER_ID) {
+    } else if (layer.id === XYZ_LAYER_ID || layer.id === SATELLITE_LAYER_ID) {
       map.setPaintProperty(layer.id, "raster-opacity", layer.opacidade);
     }
     map.moveLayer(layer.id);
   }
 }
 
-function buildStyle(xyz: string | undefined): never {
+function buildStyle(xyz: string | undefined, satellite: string | undefined, layersState: readonly LayerDescriptor[]): never {
   const sources: Record<string, object> = { "geo-grid": { type: "geojson", data: buildGridGeoJson() } };
   const layers: object[] = [
     { id: "geo-background", type: "background", paint: { "background-color": FLAT_COLOR } },
@@ -194,6 +187,15 @@ function buildStyle(xyz: string | undefined): never {
     sources["geo-xyz"] = { type: "raster", tiles: [xyz], tileSize: 256 };
     layers.push({ id: "geo-xyz", type: "raster", source: "geo-xyz", layout: { visibility: "none" } });
   }
+  if (satellite !== undefined) {
+    sources[SATELLITE_LAYER_ID] = { type: "raster", tiles: [satellite], tileSize: 256 };
+    layers.push({
+      id: SATELLITE_LAYER_ID,
+      type: "raster",
+      source: SATELLITE_LAYER_ID,
+      layout: { visibility: isSatelliteActive(layersState) ? "visible" : "none" },
+    });
+  }
   return { version: 8, sources, layers } as never;
 }
 
@@ -203,9 +205,15 @@ interface MapState {
   announce: string;
   cursor: string;
   error: string | null;
+  satelliteError: boolean;
+  satelliteLoading: boolean;
 }
 
 type MapSetter = (patch: Partial<MapState>) => void;
+
+function isSatelliteActive(layers: readonly LayerDescriptor[]): boolean {
+  return layers.some((layer) => layer.id === SATELLITE_LAYER_ID && layer.visivel);
+}
 
 function attachEvents(map: MapLibreMap, layersRef: { current: readonly LayerDescriptor[] }, set: MapSetter): void {
   const sync = () => {
@@ -225,8 +233,20 @@ function attachEvents(map: MapLibreMap, layersRef: { current: readonly LayerDesc
   map.on("mouseout", () => {
     set({ cursor: NO_CURSOR_TEXT });
   });
-  // Generic message only: the event may carry the tile URL (token/query).
-  map.on("error", () => {
+  map.on("sourcedataloading", (event) => {
+    if (event.sourceId === SATELLITE_LAYER_ID && isSatelliteActive(layersRef.current)) {
+      set({ satelliteLoading: true });
+    }
+  });
+  map.on("idle", () => {
+    set({ satelliteLoading: false });
+  });
+  // MapLibre source errors bubble with a sourceId and may carry the tile URL.
+  map.on("error", (event) => {
+    if ("sourceId" in event && event.sourceId === SATELLITE_LAYER_ID) {
+      if (isSatelliteActive(layersRef.current)) set({ satelliteError: true, satelliteLoading: false });
+      return;
+    }
     set({ error: TILE_ERROR_TEXT });
   });
 }
@@ -237,30 +257,66 @@ const INITIAL_STATE: MapState = {
   announce: `Zoom ${INITIAL_ZOOM.toFixed(1)}`,
   cursor: NO_CURSOR_TEXT,
   error: null,
+  satelliteError: false,
+  satelliteLoading: true,
 };
 
-function useMapLibre(xyz: string | undefined, layersRef: { current: readonly LayerDescriptor[] }) {
+function createMap(
+  maplibre: typeof import("maplibre-gl"),
+  container: HTMLDivElement,
+  xyz: string | undefined,
+  satellite: string | undefined,
+  layers: readonly LayerDescriptor[],
+): MapLibreMap {
+  if (satellite !== undefined) {
+    maplibre.addProtocol(SATELLITE_PROTOCOL, loadSatelliteTile);
+  }
+  return new maplibre.Map({
+    container,
+    style: buildStyle(xyz, satellite, layers),
+    center: INITIAL_CENTER,
+    zoom: INITIAL_ZOOM,
+    attributionControl: false,
+    ...(satellite === undefined ? {} : { maxTileCacheSize: 0 }),
+  });
+}
+
+function useMapLayers(
+  mapRef: { current: MapLibreMap | null },
+  layers: readonly LayerDescriptor[],
+  set: MapSetter,
+) {
+  const layersRef = useRef(layers);
+  useEffect(() => {
+    const wasSatelliteActive = isSatelliteActive(layersRef.current);
+    layersRef.current = layers;
+    if (wasSatelliteActive && !isSatelliteActive(layers)) {
+      set({ satelliteError: false, satelliteLoading: false });
+    }
+    if (mapRef.current !== null) {
+      applyLayers(mapRef.current, layers);
+    }
+  }, [layers, mapRef, set]);
+  return layersRef;
+}
+
+function useMapLibre(xyz: string | undefined, satellite: string | undefined, layers: readonly LayerDescriptor[]) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [state, setState] = useState<MapState>(INITIAL_STATE);
+  const set = useCallback<MapSetter>((patch) => {
+    setState((previous) => ({ ...previous, ...patch }));
+  }, []);
+  const layersRef = useMapLayers(mapRef, layers, set);
   useEffect(() => {
     let cancelled = false;
-    const set: MapSetter = (patch) => {
-      setState((previous) => ({ ...previous, ...patch }));
-    };
     const start = async () => {
       try {
         const maplibre = await import("maplibre-gl");
         if (cancelled || containerRef.current === null) {
           return;
         }
-        const map = new maplibre.Map({
-          container: containerRef.current,
-          style: buildStyle(xyz),
-          center: INITIAL_CENTER,
-          zoom: INITIAL_ZOOM,
-          attributionControl: false,
-        });
+        const map = createMap(maplibre, containerRef.current, xyz, satellite, layersRef.current);
         mapRef.current = map;
         attachEvents(map, layersRef, set);
       } catch {
@@ -273,8 +329,16 @@ function useMapLibre(xyz: string | undefined, layersRef: { current: readonly Lay
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [xyz, layersRef]);
-  return { containerRef, mapRef, state };
+  }, [xyz, satellite, layersRef, set]);
+
+  const retryTiles = () => {
+    const source = mapRef.current?.getSource<RasterTileSource>(SATELLITE_LAYER_ID);
+    if (source !== undefined && satellite !== undefined) {
+      set({ satelliteError: false, satelliteLoading: true });
+      source.setTiles([satellite]);
+    }
+  };
+  return { containerRef, mapRef, state, retryTiles };
 }
 
 function InfoPanel({ state }: { state: MapState }) {
@@ -309,19 +373,44 @@ function Toolbar({ onZoom }: ToolbarProps) {
   );
 }
 
-export function MapView({ xyzUrl, layers }: MapViewProps) {
-  const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
-  const defaults = useMemo(() => createDefaultLayers(xyz !== undefined), [xyz]);
-  const current = layers ?? defaults;
-  const layersRef = useRef<readonly LayerDescriptor[]>(current);
-  const { containerRef, mapRef, state } = useMapLibre(xyz, layersRef);
+function MapFeedback({
+  state,
+  satelliteActive,
+  retryTiles,
+}: {
+  state: MapState;
+  satelliteActive: boolean;
+  retryTiles: () => void;
+}) {
+  const satelliteFailed = satelliteActive && state.satelliteError;
+  const error = satelliteFailed ? TILE_ERROR_TEXT : state.error;
+  if (error !== null) {
+    return (
+      <div className="geo-mapview__error">
+        <div role="alert">{error}</div>
+        {satelliteFailed && (
+          <button type="button" onClick={retryTiles}>Tentar novamente</button>
+        )}
+      </div>
+    );
+  }
+  return (
+    <p className="geo-mapview__notice geo-mapview__chip" role="status">
+      {satelliteActive && state.satelliteLoading ? "Carregando imagens do mapa…" : ""}
+    </p>
+  );
+}
 
-  useEffect(() => {
-    layersRef.current = current;
-    if (mapRef.current?.isStyleLoaded() === true) {
-      applyLayers(mapRef.current, current);
-    }
-  }, [current, mapRef]);
+export function MapView({ xyzUrl, satelliteUrl, layers }: MapViewProps) {
+  const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
+  const template = parseSatelliteUrl(satelliteUrl);
+  const satellite = template === undefined ? undefined : satelliteTileTemplate(template);
+  const defaults = useMemo(() => createDefaultLayers(xyz !== undefined, satellite !== undefined), [xyz, satellite]);
+  const current = layers ?? defaults;
+  const activeSatellite = satellite === undefined
+    ? undefined
+    : current.find((layer) => layer.id === SATELLITE_LAYER_ID && layer.visivel);
+  const { containerRef, mapRef, state, retryTiles } = useMapLibre(xyz, satellite, current);
   const onZoom = useCallback(
     (delta: 1 | -1) => {
       if (delta === 1) {
@@ -337,13 +426,12 @@ export function MapView({ xyzUrl, layers }: MapViewProps) {
     <div className="geo-mapview" data-testid="map-view">
       <style>{MAP_CSS}</style>
       <div ref={containerRef} className="geo-mapview__canvas" data-testid="map-canvas" />
-      {state.error !== null && (
-        <p role="alert" className="geo-mapview__error">
-          {state.error}
-        </p>
-      )}
+      <MapFeedback state={state} satelliteActive={activeSatellite !== undefined} retryTiles={retryTiles} />
       <div className="geo-mapview__overlay">
         <InfoPanel state={state} />
+        {activeSatellite?.atribuicao !== undefined && (
+          <span className="geo-mapview__chip">{activeSatellite.atribuicao}</span>
+        )}
         <Toolbar onZoom={onZoom} />
       </div>
       <div className="geo-sr-only" aria-live="polite" data-testid="zoom-live">
