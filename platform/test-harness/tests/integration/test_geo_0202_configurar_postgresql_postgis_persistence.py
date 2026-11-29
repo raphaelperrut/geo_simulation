@@ -115,6 +115,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("0002", hashlib.sha256(setup.MIGRATION_0002.read_bytes()).hexdigest(), "GEO-0202@1.2"),
             ("0003", hashlib.sha256(setup.MIGRATION_0003.read_bytes()).hexdigest(), "GEO-0203@1.2"),
             ("0004", hashlib.sha256(setup.MIGRATION_0004.read_bytes()).hexdigest(), "GEO-0204@1.2"),
+            ("0005", hashlib.sha256(setup.MIGRATION_0005.read_bytes()).hexdigest(), "GEO-0206@1.2"),
         ]
         assert admin.execute(
             """
