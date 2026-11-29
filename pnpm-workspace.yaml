@@ -11,3 +11,7 @@ packages:
 overrides:
   "brace-expansion@>=4.0.0 <5.0.12": "^5.0.12"
   "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
+
+# Next.js image optimisation (sharp, LGPL libvips) is not used by the app shell; avoid the LGPL optional binaries (ADR-036).
+ignoredOptionalDependencies:
+  - sharp

@@ -263,7 +263,7 @@ def check_workspace_policy(package: dict[str, object]) -> list[Result]:
         return [Result("workspace:yaml-structure", False, str(exc))]
     allowed_keys = {"packages", "verifyDepsBeforeRun"}
     # Owner decision (2026-11-14): optional security overrides for transitive deps.
-    optional_keys = {"overrides"}
+    optional_keys = {"overrides", "ignoredOptionalDependencies"}
     overrides = workspace.get("overrides", {})
     return [
         Result("workspace:yaml-structure", True, "mapping"),
