@@ -30,7 +30,8 @@ body{margin:0;font-family:system-ui,sans-serif;background:var(--geo-bg);color:va
 .geo-error{color:var(--geo-error);overflow-wrap:anywhere}
 .geo-skeleton{height:var(--geo-gap);background:var(--geo-border);border-radius:var(--geo-radius)}
 .geo-main{min-width:0;display:flex}
-.geo-map{flex:1;min-width:0;min-height:20rem;display:flex;align-items:center;justify-content:center;text-align:center;padding:var(--geo-gap);background:var(--geo-surface);border:2px dashed var(--geo-border);border-radius:var(--geo-radius)}
+.geo-map{flex:1;min-width:0;min-height:20rem;display:flex;background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);overflow:hidden}
+.geo-map-empty{margin:auto;padding:var(--geo-gap);text-align:center}
 .geo-drawer-toggle{display:none;min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
 @media (max-width:48rem){
 .geo-shell{grid-template-columns:minmax(0,1fr)}
@@ -85,7 +86,7 @@ function MapArea({ children }: { children: ReactNode }) {
   return (
     <main id="conteudo-principal" className="geo-main" tabIndex={-1}>
       <div role="region" aria-label="Area do mapa" data-testid="map-area" className="geo-map">
-        {children ?? <p className="geo-muted">O mapa será exibido aqui (entra na issue #145).</p>}
+        {children ?? <p className="geo-muted geo-map-empty">Nenhum mapa carregado.</p>}
       </div>
     </main>
   );

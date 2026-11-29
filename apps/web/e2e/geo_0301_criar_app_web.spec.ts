@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("app abre com landmarks pt-BR e area de mapa vazia identificada", async ({ page }) => {
+test("app abre com landmarks pt-BR e area de mapa identificada", async ({ page }) => {
   const external: string[] = [];
   page.on("request", (request) => {
     if (!request.url().startsWith("http://127.0.0.1:3100")) {
@@ -17,7 +17,7 @@ test("app abre com landmarks pt-BR e area de mapa vazia identificada", async ({ 
   const map = page.getByRole("region", { name: "Area do mapa" });
   await expect(map).toBeVisible();
   await expect(map).toHaveAttribute("data-testid", "map-area");
-  await expect(page.locator("canvas")).toHaveCount(0);
+  await expect(map.getByTestId("map-view")).toBeVisible();
   expect(external).toEqual([]);
 });
 

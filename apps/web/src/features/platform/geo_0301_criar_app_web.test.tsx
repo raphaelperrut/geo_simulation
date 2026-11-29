@@ -4,13 +4,13 @@ import { describe, expect, it } from "vitest";
 import { AppShell, ShellStyles } from "./geo_0301_criar_app_web";
 
 describe("AppShell", () => {
-  it("renders side panel and empty identified map area without props", () => {
+  it("renders side panel and identified map area (no map content without children)", () => {
     const { container } = render(<AppShell />);
     expect(screen.getByRole("complementary", { name: "Painel lateral" })).toBeInTheDocument();
     expect(screen.getByRole("main")).toBeInTheDocument();
     const map = screen.getByRole("region", { name: "Area do mapa" });
     expect(map).toBe(screen.getByTestId("map-area"));
-    expect(map).toHaveTextContent("#145");
+    expect(map).toHaveTextContent("Nenhum mapa carregado");
     expect(container.querySelector("canvas")).toBeNull();
     expect(screen.getByText("Nenhuma camada")).toBeInTheDocument();
   });
