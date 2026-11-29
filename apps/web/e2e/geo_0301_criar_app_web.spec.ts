@@ -13,7 +13,7 @@ test("app abre com landmarks pt-BR e area de mapa identificada", async ({ page }
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(page.getByRole("complementary", { name: "Painel lateral" })).toBeVisible();
   await expect(page.getByRole("main")).toBeVisible();
-  await expect(page.getByText("Nenhuma camada")).toBeVisible();
+  await expect(page.getByTestId("layer-panel")).toBeVisible();
   const map = page.getByRole("region", { name: "Area do mapa" });
   await expect(map).toBeVisible();
   await expect(map).toHaveAttribute("data-testid", "map-area");

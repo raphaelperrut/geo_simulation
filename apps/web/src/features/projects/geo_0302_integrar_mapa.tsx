@@ -1,7 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
+import { GRID_LAYER_ID, XYZ_LAYER_ID, byOrder, createDefaultLayers } from "./geo_0305_painel_de_camadas";
+import type { LayerDescriptor } from "./geo_0305_painel_de_camadas";
 
 // --- Pure helpers (mirrored by contexts/projects/application/geo_0302_integrar_mapa.py) ---
 
@@ -120,8 +122,6 @@ export function buildGridGeoJson(stepDeg = 10): GridFeatureCollection {
 
 // --- Component ---
 
-export type BaseLayerId = "flat" | "grid" | "xyz";
-
 const INITIAL_CENTER: [number, number] = [-50, -15];
 const INITIAL_ZOOM = 3;
 const FLAT_COLOR = "#e8edf2";
@@ -144,8 +144,7 @@ const MAP_CSS = `
 .geo-scale__bar{height:0.5rem;border:2px solid var(--geo-fg);border-top:none}
 .geo-readout{font-variant-numeric:tabular-nums;min-width:15rem;overflow-wrap:anywhere}
 .geo-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
-.geo-toolbar button,.geo-toolbar select{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
-.geo-toolbar label{display:flex;align-items:center;gap:0.5rem}
+.geo-toolbar button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
 .geo-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .geo-mapview__error{position:absolute;left:var(--geo-gap);right:var(--geo-gap);top:var(--geo-gap);margin:0;background:var(--geo-surface);border:1px solid var(--geo-error);border-radius:var(--geo-radius);padding:var(--geo-gap);color:var(--geo-error);overflow-wrap:anywhere}
 @media (max-width:48rem){.geo-readout{min-width:0}}
@@ -154,16 +153,29 @@ const MAP_CSS = `
 export interface MapViewProps {
   /** Optional https XYZ template; defaults to NEXT_PUBLIC_GEO_BASE_XYZ_URL (build-time, public). */
   readonly xyzUrl?: string | undefined;
+  /** Layer state (single source of truth owned by the layer panel); defaults to the initial registry. */
+  readonly layers?: readonly LayerDescriptor[] | undefined;
 }
 
-function applyLayer(map: MapLibreMap, layer: BaseLayerId): void {
-  const setVisible = (id: string, on: boolean) => {
-    if (map.getLayer(id) !== undefined) {
-      map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+
+/** Applies visibility, opacity and stacking order from the layer state to the map. */
+function applyLayers(map: MapLibreMap, layers: readonly LayerDescriptor[]): void {
+  const bases = byOrder(layers.filter((layer) => layer.tipo === "base"));
+  const overlays = byOrder(layers.filter((layer) => layer.tipo === "overlay"));
+  for (const layer of [...bases, ...overlays]) {
+    if (map.getLayer(layer.id) === undefined) {
+      continue;
     }
-  };
-  setVisible("geo-grid", layer === "grid");
-  setVisible("geo-xyz", layer === "xyz");
+    // The flat background is always visible (it is the canvas base).
+    const visible = layer.id === "geo-background" || layer.visivel;
+    map.setLayoutProperty(layer.id, "visibility", visible ? "visible" : "none");
+    if (layer.id === GRID_LAYER_ID) {
+      map.setPaintProperty(layer.id, "line-opacity", layer.opacidade);
+    } else if (layer.id === XYZ_LAYER_ID) {
+      map.setPaintProperty(layer.id, "raster-opacity", layer.opacidade);
+    }
+    map.moveLayer(layer.id);
+  }
 }
 
 function buildStyle(xyz: string | undefined): never {
@@ -195,12 +207,12 @@ interface MapState {
 
 type MapSetter = (patch: Partial<MapState>) => void;
 
-function attachEvents(map: MapLibreMap, layerRef: { current: BaseLayerId }, set: MapSetter): void {
+function attachEvents(map: MapLibreMap, layersRef: { current: readonly LayerDescriptor[] }, set: MapSetter): void {
   const sync = () => {
     set({ zoom: map.getZoom(), latitude: map.getCenter().lat });
   };
   map.on("load", () => {
-    applyLayer(map, layerRef.current);
+    applyLayers(map, layersRef.current);
     sync();
   });
   map.on("move", sync);
@@ -227,7 +239,7 @@ const INITIAL_STATE: MapState = {
   error: null,
 };
 
-function useMapLibre(xyz: string | undefined, layerRef: { current: BaseLayerId }) {
+function useMapLibre(xyz: string | undefined, layersRef: { current: readonly LayerDescriptor[] }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const [state, setState] = useState<MapState>(INITIAL_STATE);
@@ -250,7 +262,7 @@ function useMapLibre(xyz: string | undefined, layerRef: { current: BaseLayerId }
           attributionControl: false,
         });
         mapRef.current = map;
-        attachEvents(map, layerRef, set);
+        attachEvents(map, layersRef, set);
       } catch {
         set({ error: WEBGL_ERROR_TEXT });
       }
@@ -261,7 +273,7 @@ function useMapLibre(xyz: string | undefined, layerRef: { current: BaseLayerId }
       mapRef.current?.remove();
       mapRef.current = null;
     };
-  }, [xyz, layerRef]);
+  }, [xyz, layersRef]);
   return { containerRef, mapRef, state };
 }
 
@@ -281,14 +293,10 @@ function InfoPanel({ state }: { state: MapState }) {
 }
 
 interface ToolbarProps {
-  readonly layer: BaseLayerId;
-  readonly xyz: string | undefined;
   readonly onZoom: (delta: 1 | -1) => void;
-  readonly onLayer: (layer: BaseLayerId) => void;
 }
 
-function Toolbar({ layer, xyz, onZoom, onLayer }: ToolbarProps) {
-  const selectId = useId();
+function Toolbar({ onZoom }: ToolbarProps) {
   return (
     <div className="geo-toolbar" role="toolbar" aria-label="Controles do mapa">
       <button type="button" onClick={() => { onZoom(1); }}>
@@ -297,34 +305,23 @@ function Toolbar({ layer, xyz, onZoom, onLayer }: ToolbarProps) {
       <button type="button" onClick={() => { onZoom(-1); }}>
         Afastar
       </button>
-      <label className="geo-mapview__chip" htmlFor={selectId}>
-        Camada
-        <select id={selectId} value={layer} onChange={(event) => { onLayer(event.target.value as BaseLayerId); }}>
-          <option value="flat">Fundo plano</option>
-          <option value="grid">Grade de referência</option>
-          {xyz !== undefined && <option value="xyz">Mapa base XYZ ({xyzHostname(xyz)})</option>}
-        </select>
-      </label>
     </div>
   );
 }
 
-export function MapView({ xyzUrl }: MapViewProps) {
+export function MapView({ xyzUrl, layers }: MapViewProps) {
   const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
-  const layerRef = useRef<BaseLayerId>("flat");
-  const [layer, setLayer] = useState<BaseLayerId>("flat");
-  const { containerRef, mapRef, state } = useMapLibre(xyz, layerRef);
+  const defaults = useMemo(() => createDefaultLayers(xyz !== undefined), [xyz]);
+  const current = layers ?? defaults;
+  const layersRef = useRef<readonly LayerDescriptor[]>(current);
+  const { containerRef, mapRef, state } = useMapLibre(xyz, layersRef);
 
-  const onLayer = useCallback(
-    (next: BaseLayerId) => {
-      layerRef.current = next;
-      setLayer(next);
-      if (mapRef.current?.isStyleLoaded() === true) {
-        applyLayer(mapRef.current, next);
-      }
-    },
-    [mapRef],
-  );
+  useEffect(() => {
+    layersRef.current = current;
+    if (mapRef.current?.isStyleLoaded() === true) {
+      applyLayers(mapRef.current, current);
+    }
+  }, [current, mapRef]);
   const onZoom = useCallback(
     (delta: 1 | -1) => {
       if (delta === 1) {
@@ -347,7 +344,7 @@ export function MapView({ xyzUrl }: MapViewProps) {
       )}
       <div className="geo-mapview__overlay">
         <InfoPanel state={state} />
-        <Toolbar layer={layer} xyz={xyz} onZoom={onZoom} onLayer={onLayer} />
+        <Toolbar onZoom={onZoom} />
       </div>
       <div className="geo-sr-only" aria-live="polite" data-testid="zoom-live">
         {state.announce}
