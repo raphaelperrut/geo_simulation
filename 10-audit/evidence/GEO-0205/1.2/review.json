@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0205",
+  "github_issue": 141,
+  "reference": "Refs #141",
+  "occurrence": "GEO-0205@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe 67b1a6be7131",
+  "part": 4,
+  "recorded_at_utc": "2026-11-29T04:57:22Z",
+  "owner": "Catalog",
+  "lineage": "GEO-0205@1.2 / vmpipe 67b1a6be7131 / parte 4",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/67b1a6be7131",
+  "base_branch": "main",
+  "baseline_sha": "89bb1f5459732d2d291893e7d2789eee9f9a023b",
+  "evidence_base_sha": "091f30629ee78ef145648e2393394e901c0f4998",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {"platform": "Linux x86_64", "python": "3.12.10", "node": "24.18.0", "pnpm": "11.15.0", "uv": "0.11.29"},
+  "summary": "Consultas do Catalog com tenant e organização no SQL, paginação por limit/offset e leitura por UUID. O router, a validação HTTP e os gates agregados pertencem à entrega integral.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0205@1.2.md",
+    "08-delivery/file-plans/GEO-0205.md",
+    "08-delivery/issues/GEO-0205.md",
+    "08-delivery/test-plans/GEO-0205.md",
+    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0205/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/adapters/persistence/data_source_repository.py",
+    "contexts/catalog/tests/test_data_source_repository.py"
+  ],
+  "sha256": {
+    "contexts/catalog/adapters/persistence/data_source_repository.py": "c3c34d23e2281ef205e5e0b4bb2923032d4db155ff87a1cf859f8d0caf47d087",
+    "contexts/catalog/tests/test_data_source_repository.py": "b60e5cc955c3246f19ed46fa9548030a451200c02b7a6fb47f7f3b846a02162d"
+  },
+  "commands": [
+    {"command": ".venv/bin/python -m pytest -q contexts/catalog/tests/test_data_source_repository.py platform/test-harness/tests/integration/test_owner_scoped_repositories.py::test_catalog_repositories_roundtrip_and_tenant_isolation", "started_at_utc": "2026-11-29T04:55:36Z", "finished_at_utc": "2026-11-29T04:55:36Z", "exit_code": 0, "result": "PASS", "summary": "Dois testes novos e uma regressão em SQLite passaram."},
+    {"command": "UV_CACHE_DIR=/tmp/vmpipe-67b1a6be7131-uv make lint", "started_at_utc": "2026-11-29T04:54:20Z", "finished_at_utc": "2026-11-29T04:54:22Z", "exit_code": 0, "result": "PASS", "summary": "Ruff e ESLint passaram."},
+    {"command": "UV_CACHE_DIR=/tmp/vmpipe-67b1a6be7131-uv make typecheck", "started_at_utc": "2026-11-29T04:54:20Z", "finished_at_utc": "2026-11-29T04:54:21Z", "exit_code": 0, "result": "PASS", "summary": "Mypy e TypeScript passaram."},
+    {"command": "UV_CACHE_DIR=/tmp/vmpipe-67b1a6be7131-uv make test", "started_at_utc": "2026-11-29T04:56:30Z", "finished_at_utc": "2026-11-29T04:57:18Z", "exit_code": 0, "result": "PASS", "summary": "272 testes contabilizados, com um skip na suíte roadmap_cutover. A validação documental passou. A tentativa anterior retornou 2 antes da reconciliação do status da extensão no plano."},
+    {"command": "make doctor", "exit_code": null, "result": "PENDING_CI_RUN", "summary": "Execução no CI do PR conforme F10l."},
+    {"command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors", "exit_code": null, "result": "PENDING_CI_RUN", "summary": "Execução no CI do PR conforme F10l."}
+  ],
+  "criteria": {
+    "AC-GEO-0205-FR-01": "PARTIAL_PERSISTENCE_TESTED",
+    "AC-GEO-0205-GATE-01": "NOT_EXECUTED",
+    "AC-GEO-0205-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0205-GATE-03": "NOT_EXECUTED",
+    "AC-GEO-0205-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0205-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "GEO-0205 usa limit/offset e dispensa Idempotency-Key, ETag/If-Match e cursor por exceção do Owner ao FOUND-0051.",
+    "A resolução completa da ProviderPolicy e o catálogo de fontes embutidas ficam para a sprint 1.4."
+  ],
+  "rollback": "Reverter o diff isolado da parte 4. Os métodos novos são consultas e dispensam rollback de dados ou migrations.",
+  "handoff": "Parte 5 consome list_sources e open na composição HTTP e consolida as evidências da ocorrência."
+}
