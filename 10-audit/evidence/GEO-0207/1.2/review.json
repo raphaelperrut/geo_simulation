@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0207",
+  "github_issue": 143,
+  "reference": "Refs #143",
+  "occurrence": "GEO-0207@1.2",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe 5d650c288f2e",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T15:35:06Z",
+  "owner": "PLATFORM",
+  "lineage": "GEO-0207@1.2 / vmpipe 5d650c288f2e / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/5d650c288f2e",
+  "base_branch": "main",
+  "baseline_sha": "c14d0e3482b7101367cf69f00dacb342279747bc",
+  "evidence_cutoff": "Diff local e arquivos novos da tarefa antes da publicação pelo vmpipe.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "dependencies": {
+    "occurrences": [
+      "GEO-0201@1.2",
+      "GEO-0204@1.2",
+      "GEO-0205@1.2",
+      "GEO-0206@1.2"
+    ],
+    "github_issues": [
+      128,
+      140,
+      141,
+      142
+    ],
+    "baseline_prs": [
+      398,
+      400,
+      401,
+      402
+    ],
+    "evidence": "Merges presentes na referência local origin/main. O Owner confirmou que não há dependência aberta. A consulta ao remoto não resolveu github.com neste ambiente."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "fastapi": "0.165.0",
+    "pyyaml": "6.0.3",
+    "jsonschema": "4.26.0",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "summary": "Contrato OpenAPI 3.1 em modo CONTRACT com sete recursos, oito operações PLANNED, 16 schemas versionados e erro 404 compartilhado. Banco e migrations: N/A para a entrega estática.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0207@1.2.md",
+    "08-delivery/file-plans/GEO-0207.md",
+    "08-delivery/issues/GEO-0207.md",
+    "08-delivery/test-plans/GEO-0207.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0207/1.2/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "platform/contracts-kernel/api/geo_0207_contratos_http_minimos.yaml",
+    "platform/contracts-kernel/tests/test_api_first_openapi.py",
+    "tests/contract/api/test_geo_0207_contratos_http_minimos.py"
+  ],
+  "owner_authorized_changes": {
+    "platform/contracts-kernel/tests/test_api_first_openapi.py": "Autorização explícita de 29/11 às 15:28 para substituir a única asserção sobre a ausência do diretório api/. As asserções sobre paths e webhooks foram preservadas."
+  },
+  "sha256": {
+    "platform/contracts-kernel/api/geo_0207_contratos_http_minimos.yaml": "4f10be1a6d4e7489616155db7e565abb806622a76c38d74331aa660312ec92e9",
+    "platform/contracts-kernel/tests/test_api_first_openapi.py": "cbf25e68d95a4f7c8871ec8b1a8e984f72f55d4f1ccfe6b0027d4717929b8639",
+    "tests/contract/api/test_geo_0207_contratos_http_minimos.py": "74360dcecd3fe3b179595ceb647c4e0b79158871038c5d749dfc697d687a6dbe"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0207_contratos_http_minimos.py tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:22Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "21 aprovados: 20 casos da GEO-0207 e 1 caso de paridade com openapi.json. Um aviso de depreciação do TestClient emitido na importação do teste de paridade."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q platform/contracts-kernel/tests/test_api_first_openapi.py",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:22Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "11 casos e 12 subtestes aprovados na regressão estrutural da FOUND-0051."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-5d650c288f2e-uv make lint",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:23Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-5d650c288f2e-uv make typecheck",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:24Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito passaram, incluindo 180 arquivos Python do produto."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-5d650c288f2e-uv make test",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:34:10Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes contabilizados, com um skip na suíte roadmap_cutover. O FAIL intermediário do validador de rastreabilidade é esperado pelo teste que remove a matriz de uma cópia temporária. A checagem documental final passou."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:21Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 fontes e projeções validadas, sem divergência no registro vigente."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-11-29T15:33:21Z",
+      "finished_at_utc": "2026-11-29T15:33:21Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Validação documental passou com 2823 linhas no plano e 69 colisões registradas."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Diagnóstico reservado ao CI da PR pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -m contract_api",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Seletor amplo reservado ao CI da PR. O seletor estático da ocorrência passou localmente."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Suíte completa e casos com banco reservados ao CI da PR pelo F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0207-FR-01": "PASS",
+    "AC-GEO-0207-FR-02": "PASS",
+    "AC-GEO-0207-GATE-01": "PASS",
+    "AC-GEO-0207-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0207-GATE-03": "PASS",
+    "AC-GEO-0207-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0207-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "Exceção temporária do Owner ao FOUND-0051. Listagens usam limit/offset com máximos 200/10000, sem Idempotency-Key, ETag/If-Match ou cursor.",
+    "A spec é o artefato de ocorrência no path autorizado. O registro público do FOUNDATION descobre fontes em contracts-public e as projeta em 05-contracts; a sincronização preservou suas 160 entradas.",
+    "A consulta de workflow documenta o acompanhamento da execução assíncrona. Assets e models usam listagem; jobs usa consulta por ID. As entradas GET são parâmetros com schemas versionados.",
+    "O plano ganhou 11 linhas PHASE_F_ADMIN (dois testes, uma ficha e oito registros derivados). A ocorrência passou de 5 para 16 linhas. O total passou de 2812 para 2823 e PHASE_F_ADMIN de 1438 para 1449. DELIVERY (1091), EVIDENCE (283) e colisões (69) mantiveram suas contagens.",
+    "A prontidão documental passou de 2234 para 2237 arquivos pelo YAML, pelo teste novo e por esta evidência. A evidência elevou o total de JSONs de 466 para 467. Nenhuma contagem de critérios ou lógica dos testes de auditoria mudou.",
+    "O primeiro mypy direcionado sinalizou a ausência de stubs do PyYAML, instalado no ambiente. A importação do teste recebeu uma supressão localizada e make typecheck passou."
+  ],
+  "rollback": "Antes da publicação, descartar apenas o diff isolado da tarefa. Após integração, reverter o commit da entrega em PR revisada e revalidar os registros derivados e as regressões da FOUND-0051 e da paridade OpenAPI. Não há migration aplicada ou dados a reverter.",
+  "handoff": "O vmpipe publica com Refs #143. CI da PR, revisão cruzada e aprovação do Owner seguem pendentes conforme ADR-084. A autoridade de encerramento fica com a ocorrência após os gates do CI e a publicação da evidência.",
+  "adrs": [
+    "ADR-014",
+    "ADR-015",
+    "ADR-016",
+    "ADR-017",
+    "ADR-018",
+    "ADR-020",
+    "ADR-035",
+    "ADR-037",
+    "ADR-038",
+    "ADR-042",
+    "ADR-048",
+    "ADR-067",
+    "ADR-084"
+  ]
+}

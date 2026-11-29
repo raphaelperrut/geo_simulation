@@ -46,7 +46,14 @@ class ApiFirstOpenApiTest(unittest.TestCase):
         self.assertTrue(spec["openapi"].startswith("3.1"))
         self.assertFalse(spec.get("paths"))
         self.assertFalse(spec.get("webhooks"))
-        self.assertFalse((ROOT / "platform/contracts-kernel/api").exists())
+        self.assertTrue(
+            not (ROOT / "platform/contracts-kernel/api").exists()
+            or {
+                (entry.name, entry.is_file(), entry.is_symlink())
+                for entry in (ROOT / "platform/contracts-kernel/api").iterdir()
+            }
+            == {("geo_0207_contratos_http_minimos.yaml", True, False)}
+        )
 
     def test_semver_and_base_path(self) -> None:
         spec = load()
