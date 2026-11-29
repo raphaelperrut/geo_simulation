@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0301",
+  "github_issue": 144,
+  "reference": "Refs #144",
+  "occurrence": "GEO-0301@1.3",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe ab787858b684",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T18:55:00Z",
+  "owner": "PLATFORM",
+  "lineage": "GEO-0301@1.3 / vmpipe ab787858b684 / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/ab787858b684",
+  "base_branch": "main",
+  "baseline_sha": "1a4264b",
+  "evidence_cutoff": "Diff local e arquivos novos da tarefa antes da publicação pelo vmpipe.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "dependencies": {
+    "occurrences": [
+      "GEO-0207@1.2"
+    ],
+    "github_issues": [
+      143
+    ],
+    "baseline_prs": [
+      403
+    ],
+    "evidence": "Sprint 1.2 concluído e mergeado (gate 1.3<-1.2)."
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1"
+  },
+  "summary": "Shell navegável do app web: header, painel lateral (aside/nav com estado vazio, loading e erro), main com área de mapa vazia identificada (role=region, aria-label, data-testid), skip-link, foco visível, pt-BR. Sem canvas, MapLibre, rede ou dados mockados.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0301@1.3.md",
+    "08-delivery/file-plans/GEO-0301.md",
+    "08-delivery/issues/GEO-0301.md",
+    "08-delivery/test-plans/GEO-0301.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0301/1.3/review.json",
+    "10-audit/evidence/GEO-0301/criteria/AC-GEO-0301-FR-01.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0301_criar_app_web.spec.ts",
+    "apps/web/package.json",
+    "playwright.config.ts",
+    "pnpm-lock.yaml"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-29T18:50:08Z",
+      "finished_at_utc": "2026-11-29T18:50:10Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Ruff e ESLint estrito type-aware (inclui apps/web) passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-29T18:50:10Z",
+      "finished_at_utc": "2026-11-29T18:50:12Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "tsc e mypy estrito passaram."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 test",
+      "started_at_utc": "2026-11-29T18:50:12Z",
+      "finished_at_utc": "2026-11-29T18:50:13Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "vitest run: 1 arquivo, 5 testes aprovados."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 e2e",
+      "started_at_utc": "2026-11-29T18:50:20Z",
+      "finished_at_utc": "2026-11-29T18:50:40Z",
+      "exit_code": 1,
+      "result": "NOT_EXECUTED",
+      "summary": "Ambiente: sandbox sem browser do Playwright. O webServer (next dev) subiu após declarar @types/node, mas os 2 casos falharam em browserType.launch: Executable doesn't exist (chromium_headless_shell-1255). Não é PASS."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-11-29T18:52:04Z",
+      "finished_at_utc": "2026-11-29T18:52:53Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "make test passou com exit 0 (testes unittest/arquitetura/governança 10-audit, incluindo validate_architecture_docs --check)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Diagnóstico reservado ao CI da PR pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI da PR pelo F10l."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 e2e (com browser)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Playwright com browser instalado reservado ao CI da PR."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0301-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0301-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0301-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0301-GATE-03": "PASS",
+    "AC-GEO-0301-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0301-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "playwright.config.ts: testDir './tests/e2e' -> './apps/web/e2e' (menor mudança; caminho do file plan); testMatch '**/*.spec.ts' não coleta *.test.tsx do Vitest; baseURL e webServer adicionados. Script e2e do app usa --config ../../playwright.config.ts.",
+    "@types/node 24.12.0 adicionado em apps/web porque o next dev tenta instalá-lo em runtime em projetos TypeScript.",
+    "Contagem esperada em 10-audit/occurrence_dependencies.py: linhas do plano 2835->2836 e PHASE_F_ADMIN 1455->1456 (nova linha /playwright.config.ts); DELIVERY (1097) e EVIDENCE (283) inalterados. Gerado por make audit-sync; só dado, nenhuma lógica alterada."
+  ],
+  "rollback": "Antes da publicação, descartar o diff isolado da tarefa. Após integração, reverter o commit em PR revisada. Sem migrations ou dados.",
+  "handoff": "O vmpipe publica com Refs #144. CI da PR (incluindo Playwright com browser) e aprovação do Owner pendentes conforme ADR-084.",
+  "adrs": [
+    "ADR-001",
+    "ADR-004",
+    "ADR-073",
+    "ADR-084"
+  ]
+}
