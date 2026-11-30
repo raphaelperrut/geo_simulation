@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0404",
+  "github_issue": 152,
+  "occurrence": "GEO-0404@1.4",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "3062e6644e1e",
+  "lineage": "vmpipe:3062e6644e1e",
+  "writer": "Codex/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-11-30T09:33:56Z",
+  "baseline_sha": "2210c50018a94774a4bb20bcf15e4349f4eef477",
+  "branch": "vmpipe/3062e6644e1e",
+  "commit": null,
+  "pr": null,
+  "pr_title": "feat(catalog): audit log de uso de fonte externa [GEO-0404]",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "postgresql_postgis": "GEO0202_TEST_DATABASE não habilitada. Os casos com PostGIS dedicado foram pulados."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0404@1.4.md",
+    "08-delivery/file-plans/GEO-0404.md",
+    "08-delivery/issues/GEO-0404.md",
+    "08-delivery/test-plans/GEO-0404.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0404/1.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/adapters/persistence/geo_0404_audit_log_de_fonte_externa.py",
+    "contexts/catalog/domain/source_usage_audit.py",
+    "contexts/catalog/tests/test_geo_0404_audit_log_de_fonte_externa.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0007_geo_0404_audit_log_de_fonte_externa.sql",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/database/test_geo_0404_audit_log_de_fonte_externa_persistence.py"
+  ],
+  "migration": {
+    "version": "0007",
+    "path": "migrations/bootstrap/0007_geo_0404_audit_log_de_fonte_externa.sql",
+    "lineage": "GEO-0404@1.4",
+    "sha256": "21798e7376b5c00d421956b0102b9a71c45142f6a13c6bbed23d656ea5f8261f",
+    "applied_to_postgis_in_sandbox": false
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-30T09:30:33Z",
+      "finished_at_utc": "2026-11-30T09:30:33Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Exit 2. O cache padrão de uv estava em sistema de arquivos somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-30T09:30:33Z",
+      "finished_at_utc": "2026-11-30T09:30:33Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Exit 2. O cache padrão de uv estava em sistema de arquivos somente leitura."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-11-30T09:30:41Z",
+      "finished_at_utc": "2026-11-30T09:30:48Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Exit 2. O mypy rejeitou o argumento de tipo inválido usado intencionalmente no teste negativo. O teste foi corrigido com supressão localizada."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-11-30T09:32:18Z",
+      "finished_at_utc": "2026-11-30T09:32:23Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram com o cache de uv desativado."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-11-30T09:32:18Z",
+      "finished_at_utc": "2026-11-30T09:32:22Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram. O mypy verificou 195 arquivos de produto."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m unit contexts/catalog/tests/test_geo_0404_audit_log_de_fonte_externa.py",
+      "started_at_utc": "2026-11-30T09:32:18Z",
+      "finished_at_utc": "2026-11-30T09:32:19Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "16 passed."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/test_geo_0404_audit_log_de_fonte_externa.py",
+      "started_at_utc": "2026-11-30T09:32:18Z",
+      "finished_at_utc": "2026-11-30T09:32:19Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "1 passed, 15 deselected. Caso também incluído no seletor unit."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/database/test_geo_0404_audit_log_de_fonte_externa_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-11-30T09:32:18Z",
+      "finished_at_utc": "2026-11-30T09:32:19Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passed, 12 skipped. Os quatro casos novos e oito casos GEO-0202 requerem PostGIS dedicado."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-30T09:30:41Z",
+      "finished_at_utc": "2026-11-30T09:30:42Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS. Sincronizou 160 projeções sem diff de contratos."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make audit-sync",
+      "started_at_utc": "2026-11-30T09:32:19Z",
+      "finished_at_utc": "2026-11-30T09:32:20Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Sincronizou os registros canônicos e a ficha da ocorrência. Total de 2.917 linhas no file plan."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-30T09:32:20Z",
+      "finished_at_utc": "2026-11-30T09:32:20Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS documental. 2.917 linhas de file plan e 75 colisões registradas."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-11-30T09:32:20Z",
+      "finished_at_utc": "2026-11-30T09:33:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suites unittest e validate_architecture_docs.py --check concluídos. Um skip na suíte roadmap cutover."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suite completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0404-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Invariantes do domínio verificadas localmente. Round-trip PostgreSQL, privilégios e FK aguardam PostGIS no CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0404-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "A demonstração funcional depende dos casos com PostGIS."
+    },
+    {
+      "criterion_id": "AC-GEO-0404-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "PostGIS, suíte pytest completa e make doctor aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0404-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan e test plan reconciliados. Registro público validado sem diff de contratos."
+    },
+    {
+      "criterion_id": "AC-GEO-0404-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Comandos locais finais concluídos. Resultados de CI pendentes."
+    },
+    {
+      "criterion_id": "AC-GEO-0404-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Publicação a cargo do vmpipe. Procedimento de rollback registrado, sem execução."
+    }
+  ],
+  "handoff": {
+    "summary": "Evento imutável e repositório append-only do Catalog, com persistência por tenant e dimensões geoespaciais opcionais.",
+    "dependencies": [
+      "GEO-0402@1.4",
+      "GEO-0203@1.2"
+    ],
+    "adrs": [
+      "ADR-009",
+      "ADR-015",
+      "ADR-024",
+      "ADR-036",
+      "ADR-041",
+      "ADR-049",
+      "ADR-084",
+      "ADR-085"
+    ],
+    "public_contract": "N/A. A matriz da Fase B indica NONE e a tarefa atua em domínio e persistência.",
+    "findings": [],
+    "pending": "CI com PostGIS, make doctor e suíte pytest completa. A guarda do Lote 4 será responsável por fornecer o escopo autorizado e gravar os eventos.",
+    "next_owner": "vmpipe para publicação/CI, depois Catalog para integração no Lote 4",
+    "rollback": {
+      "pre_merge": "Reverter o diff isolado da tarefa antes da integração.",
+      "post_merge": "Preparar reversão revisada em branch dedicada. Preservar a tabela, linhas e histórico da migração onde houver dados. O SQL de reversão da migração só se aplica ao scaffold local vazio, com remoção da tabela e do registro correspondente no ledger.",
+      "status": "NOT_EXECUTED"
+    }
+  }
+}
