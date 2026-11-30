@@ -4,8 +4,8 @@
 
 ## Implementação registrada nas specs
 
-- **Issues com status `DONE`:** 67/230.
-- **Ocorrências com status `DONE`:** 72/245.
+- **Issues com status `DONE`:** 68/230.
+- **Ocorrências com status `DONE`:** 73/245.
 - Issues excepcionais sem sprint ficam fora destas contagens.
 - Uma issue com entregas parciais pode ter ocorrências com status diferentes.
   A autoridade de encerramento consta na matriz de ocorrências.
@@ -24,7 +24,7 @@
 | 1.1 | 2/5 | [`GEO-0101@1.1`](../08-delivery/briefs/GEO-0101@1.1.md), [`GEO-0102@1.1`](../08-delivery/briefs/GEO-0102@1.1.md) |
 | 1.2 | 2/7 | [`GEO-0202@1.2`](../08-delivery/briefs/GEO-0202@1.2.md), [`GEO-0203@1.2`](../08-delivery/briefs/GEO-0203@1.2.md) |
 | 1.3 | 0/5 | — |
-| 1.4 | 0/7 | — |
+| 1.4 | 1/7 | [`GEO-0402@1.4`](../08-delivery/briefs/GEO-0402@1.4.md) |
 | 1.5 | 0/8 | — |
 | 1.6 | 0/5 | — |
 | 1.7 | 0/3 | — |

@@ -6,12 +6,20 @@ from datetime import datetime
 from typing import Any, Protocol
 from uuid import UUID
 
-from contexts.catalog.domain.provider_policy import LicenseAttestation
+from contexts.catalog.domain.provider_policy import (
+    CAPABILITIES,
+    BoundingPolygon,
+    LicenseAttestation,
+)
 
 _COLUMNS = (
     "attestation_id, provider_policy_id, provider_id, policy_version, attested_by, attested_at, "
-    "tenant_id, project_id, source_id, text_hash, valid_until"
+    "tenant_id, project_id, source_id, text_hash, valid_until, "
+    "terms_id, terms_version, accepted_capabilities"
 )
+# bbox is read as EWKT; writes bind EWKT text (untyped literal coerced to geometry(Polygon,4326)).
+_SELECT = _COLUMNS + ", ST_AsEWKT(bbox)"
+_INSERT = _COLUMNS + ", bbox"
 
 
 class Connection(Protocol):
@@ -39,8 +47,8 @@ class LicenseAttestationRepository:
         a = attestation
         self._pending.append(
             (
-                f"INSERT INTO license_attestation ({_COLUMNS}) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
+                f"INSERT INTO license_attestation ({_INSERT}) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) "
                 "ON CONFLICT (attestation_id) DO NOTHING",
                 (
                     str(a.attestation_id),
@@ -54,6 +62,13 @@ class LicenseAttestationRepository:
                     a.source_id,
                     a.text_hash,
                     a.valid_until.isoformat() if a.valid_until else None,
+                    a.terms_id,
+                    a.terms_version,
+                    # None (legacy) <-> NULL, never an empty array; canonical order on write.
+                    None
+                    if a.accepted_capabilities is None
+                    else [c for c in CAPABILITIES if c in a.accepted_capabilities],
+                    a.bbox.to_ewkt() if a.bbox is not None else None,
                 ),
             )
         )
@@ -73,6 +88,10 @@ class LicenseAttestationRepository:
                 source_id=r[8],
                 text_hash=r[9],
                 valid_until=_when(r[10]),
+                terms_id=r[11],
+                terms_version=r[12],
+                accepted_capabilities=None if r[13] is None else frozenset(r[13]),
+                bbox=None if r[14] is None else BoundingPolygon.from_ewkt(r[14]),
             )
             for r in rows
         ]
@@ -80,7 +99,7 @@ class LicenseAttestationRepository:
     def by_id(self, attestation_id: UUID) -> LicenseAttestation | None:
         self.flush()
         rows = self._connection.execute(
-            f"SELECT {_COLUMNS} FROM license_attestation WHERE attestation_id = %s",
+            f"SELECT {_SELECT} FROM license_attestation WHERE attestation_id = %s",
             (str(attestation_id),),
         ).fetchall()
         loaded = self._load(rows)
@@ -91,7 +110,7 @@ class LicenseAttestationRepository:
     def find(self, *, tenant_id: str, source_id: str) -> list[LicenseAttestation]:
         self.flush()
         rows = self._connection.execute(
-            f"SELECT {_COLUMNS} FROM license_attestation "
+            f"SELECT {_SELECT} FROM license_attestation "
             "WHERE tenant_id = %s AND source_id = %s ORDER BY attested_at, attestation_id",
             (tenant_id, source_id),
         ).fetchall()

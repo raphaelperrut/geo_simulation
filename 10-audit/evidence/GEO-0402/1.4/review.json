@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0402",
+  "github_issue": 150,
+  "occurrence": "GEO-0402@1.4",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "96789b2a8122",
+  "lineage": "vmpipe:96789b2a8122",
+  "writer": "Claude/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closes_issue": false,
+  "closure_authority": "YES",
+  "recorded_at_utc": "2026-11-30T12:00:00Z",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "postgresql_postgis": "Not available in sandbox. Live database cases skipped with recorded justification; CI of the PR is the evidence."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0402@1.4.md",
+    "08-delivery/file-plans/GEO-0402.md",
+    "08-delivery/issues/GEO-0402.md",
+    "08-delivery/test-plans/GEO-0402.md",
+    "09-status/PROJECT_STATUS.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0402/1.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/catalog/adapters/persistence/license_attestation_repository.py",
+    "contexts/catalog/adapters/persistence/source_terms_repository.py",
+    "contexts/catalog/domain/provider_policy.py",
+    "contexts/catalog/tests/test_geo_0402_license_attestation_terms.py",
+    "contexts/catalog/tests/test_provider_policy.py",
+    "contexts/catalog/tests/test_source_policy_catalog.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0006_geo_0402_persistir_licenseattestation.sql",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "platform/test-harness/tests/integration/test_owner_scoped_repositories.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/database/test_geo_0402_persistir_licenseattestation.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff check/format and eslint: all checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc ok; mypy --strict: no issues"
+    },
+    {
+      "command": "pytest -q contexts/catalog platform/test-harness/tests/integration tests/integration/database",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "341 passed, 10 skipped (live PostgreSQL cases need the CI database)"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest suites and validate_architecture_docs --check PASS after make audit-sync and validate_final_readiness.py --update"
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    },
+    {
+      "command": "pytest (suite completa)",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0402-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Domain (terms binding, capability gating, EPSG:4326 bbox) and persistence (source_terms append-only, license_attestation columns, composite FK) delivered with migration 0006; live DB cases run in CI. UI of GEO-2804 stays for Lote 6."
+    },
+    {
+      "criterion_id": "AC-GEO-0402-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Closure by @1.4 after CI confirms the DB cases."
+    },
+    {
+      "criterion_id": "AC-GEO-0402-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Full suite and doctor run in CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0402-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan, test plan reconciled; no public contract or schema changed (ADR-085)."
+    },
+    {
+      "criterion_id": "AC-GEO-0402-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Local commands exited zero; doctor and full suite PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-0402-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084."
+    }
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "contexts/catalog/adapters/persistence/license_attestation_repository.py": "99caf1ad5aa6935bd2b14230b3e87dee3f0e077ae08b6a1defbb966cf6b6f886",
+    "contexts/catalog/adapters/persistence/source_terms_repository.py": "8aad68ed43e7bbd383b53061c747eb425c0262b608078360bc6525e6a07b48fe",
+    "contexts/catalog/domain/provider_policy.py": "36eb83a63f4725fca4d3d074b94caa31aada91f03d4e7b2910d5269a68c387d0",
+    "contexts/catalog/tests/test_geo_0402_license_attestation_terms.py": "61216674750269d2dc6b2d665bd357532b1c4f246b7bc7fc44a5bc04f9acb0a4",
+    "contexts/catalog/tests/test_provider_policy.py": "39f9ebe30d1beb74235a1f79086afd07f2e4c032013bc1c66f91a30ec8ec76a6",
+    "contexts/catalog/tests/test_source_policy_catalog.py": "4b86c61b921e7b791455954a72a9e85150ce1019fee78d7b4b930b8334854126",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py": "1223bf6df6c78ee09eaaadf2018608c04b7f30b7a77b1dc4caa9707c8188fcd2",
+    "migrations/bootstrap/0006_geo_0402_persistir_licenseattestation.sql": "3817512a8b656cef010dd2b0eee8b388509e3e03a28ca82b5f72d28943e3dbb3",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py": "1dd43ef2af9bdfc9d873bfad68bfe65ab7a16a6967aaacb579da3f2a3ad673fb",
+    "platform/test-harness/tests/integration/test_owner_scoped_repositories.py": "a75eed1e9bf95d95ff0f0b891bfcb777c4570c1847c4708f5218f71b71320041",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "ccaef40fe2206ed47d10d1d1e6d1454e5894fb30c7f3c4f90589ae6ccae21763",
+    "tests/integration/database/test_geo_0402_persistir_licenseattestation.py": "83c8fb3012fa2a623cf97d57ba170e2aeac487da70aa28d7a6b5ee6eb4fd13b1"
+  },
+  "handoff": {
+    "scope": "Additive migration 0006: tenant_local.source_terms (append-only) and new nullable license_attestation columns with composite FK to the same-tenant, same-hash terms version; domain-only fields, no HTTP route, no public contract change.",
+    "pending": [
+      "Run live DB tests in CI.",
+      "Full pytest suite, make doctor in CI.",
+      "GEO-2804 UI in Lote 6."
+    ],
+    "next_owner": "Data/Migration Owner",
+    "rollback": "Revert the isolated commit; an applied migration stays in the ledger, so run the documented rollback block at the top of 0006 manually on a local stack if needed."
+  }
+}

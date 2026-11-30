@@ -6,6 +6,7 @@ and authorizing the caller. These value objects do not run workflows, store or s
 
 from __future__ import annotations
 
+import math
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -24,6 +25,96 @@ CAPABILITIES = (
 ARTIFACT_TYPE = "PROVIDER_POLICY"
 MEDIA_TYPE = "application/vnd.geosaas.provider-policy+json"
 TEXT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
+
+
+@dataclass(frozen=True)
+class BoundingPolygon:
+    """Closed simple polygon ring in EPSG:4326 (lon, lat); no other SRID is representable."""
+
+    ring: tuple[tuple[float, float], ...]
+    srid: int = 4326
+
+    def __post_init__(self) -> None:
+        if isinstance(self.srid, bool) or self.srid != 4326:
+            raise ValueError("bbox must use EPSG:4326")
+        ring = self.ring
+        if not isinstance(ring, tuple) or len(ring) < 4 or ring[0] != ring[-1]:
+            raise ValueError("bbox must be a closed ring of at least 4 points")
+        for point in ring:
+            if not isinstance(point, tuple) or len(point) != 2:
+                raise ValueError("bbox points must be (lon, lat)")
+            lon, lat = point
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in point):
+                raise ValueError("bbox coordinates must be numbers")
+            if not (math.isfinite(lon) and math.isfinite(lat)):
+                raise ValueError("bbox coordinates must be finite")
+            if not (-180 <= lon <= 180 and -90 <= lat <= 90):
+                raise ValueError("bbox coordinates outside EPSG:4326 range")
+        area2 = sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(ring, ring[1:], strict=False))
+        if area2 == 0 or _self_intersects(ring):
+            raise ValueError("bbox must be a valid (simple, non-degenerate) polygon")
+
+    def to_ewkt(self) -> str:
+        coords = ", ".join(f"{float(x)!r} {float(y)!r}" for x, y in self.ring)
+        return f"SRID=4326;POLYGON(({coords}))"
+
+    @classmethod
+    def from_ewkt(cls, text: str) -> BoundingPolygon:
+        match = _EWKT.fullmatch(text.strip())
+        if match is None:
+            raise ValueError("bbox must be an EPSG:4326 POLYGON")
+        pairs = tuple(
+            (float(a), float(b)) for a, b in (pair.split() for pair in match.group(1).split(","))
+        )
+        return cls(pairs)
+
+
+_EWKT = re.compile(r"SRID=4326;POLYGON\(\(([^()]*)\)\)")
+
+
+def _orient(a: tuple[float, float], b: tuple[float, float], c: tuple[float, float]) -> float:
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+
+def _on_segment(a: tuple[float, float], b: tuple[float, float], p: tuple[float, float]) -> bool:
+    return min(a[0], b[0]) <= p[0] <= max(a[0], b[0]) and min(a[1], b[1]) <= p[1] <= max(a[1], b[1])
+
+
+def _segments_touch(
+    a: tuple[float, float], b: tuple[float, float], c: tuple[float, float], d: tuple[float, float]
+) -> bool:
+    o1, o2, o3, o4 = _orient(a, b, c), _orient(a, b, d), _orient(c, d, a), _orient(c, d, b)
+    if (o1 > 0) != (o2 > 0) and o1 != 0 and o2 != 0 and (o3 > 0) != (o4 > 0) and o3 and o4:
+        return True
+    return (
+        (o1 == 0 and _on_segment(a, b, c))
+        or (o2 == 0 and _on_segment(a, b, d))
+        or (o3 == 0 and _on_segment(c, d, a))
+        or (o4 == 0 and _on_segment(c, d, b))
+    )
+
+
+def _self_intersects(ring: tuple[tuple[float, float], ...]) -> bool:
+    edges = list(zip(ring, ring[1:], strict=False))
+    count = len(edges)
+    for i in range(count):
+        for j in range(i + 1, count):
+            adjacent = j == i + 1 or (i == 0 and j == count - 1)
+            if adjacent:
+                # Adjacent edges may only share their common vertex (reject overlap/spikes).
+                a, b = edges[i]
+                c, d = edges[j]
+                shared = b if j == i + 1 else a
+                other_i = a if shared == b else b
+                other_j = d if j == i + 1 else c
+                if _orient(other_i, shared, other_j) == 0 and not _on_segment(
+                    other_i, other_j, shared
+                ):
+                    return True
+                continue
+            if _segments_touch(*edges[i], *edges[j]):
+                return True
+    return False
 
 
 def _require_uuid7(value: UUID, field: str) -> None:
@@ -159,6 +250,7 @@ class ProviderPolicy:
                 authorized_project_id=authorized_project_id,
                 source_id=source_id,
                 expected_text_hash=expected_text_hash,
+                capability=capability,
             ):
                 return "DENY"
         return "ALLOW"
@@ -179,6 +271,12 @@ class LicenseAttestation:
     source_id: str
     text_hash: str
     valid_until: datetime | None = None
+    # Terms binding (GEO-0402). None/None/None only for legacy attestations; the legacy form
+    # never covers a policy that declares attestation_gated_capabilities.
+    terms_id: str | None = None
+    terms_version: int | None = None
+    accepted_capabilities: frozenset[str] | None = None
+    bbox: BoundingPolygon | None = None  # None = whole project
 
     def __post_init__(self) -> None:
         _require_uuid7(self.attestation_id, "attestation_id")
@@ -194,12 +292,31 @@ class LicenseAttestation:
             "text_hash",
         )
         if not TEXT_HASH_PATTERN.fullmatch(self.text_hash):
-            raise ValueError("text_hash must be a lowercase hexadecimal HMAC-SHA-256 digest")
+            raise ValueError("text_hash must be a lowercase hexadecimal SHA-256 digest")
         _require_aware(self.attested_at, "attested_at")
         if self.valid_until is not None:
             _require_aware(self.valid_until, "valid_until")
             if self.valid_until <= self.attested_at:
                 raise ValueError("valid_until must be after attested_at")
+        terms = (self.terms_id, self.terms_version, self.accepted_capabilities)
+        if any(v is None for v in terms) and any(v is not None for v in terms):
+            raise ValueError("terms_id, terms_version and accepted_capabilities go together")
+        if self.accepted_capabilities is not None:
+            _require_text(self, "terms_id")
+            version = self.terms_version
+            if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+                raise ValueError("terms_version must be a positive integer")
+            caps = self.accepted_capabilities
+            if (
+                not isinstance(caps, frozenset)
+                or not caps
+                or not all(isinstance(c, str) and c in CAPABILITIES for c in caps)
+            ):
+                raise ValueError("accepted_capabilities must be a non-empty subset of CAPABILITIES")
+        elif self.bbox is not None:
+            raise ValueError("bbox requires the terms binding")
+        if self.bbox is not None and not isinstance(self.bbox, BoundingPolygon):
+            raise ValueError("bbox must be a BoundingPolygon (EPSG:4326)")
 
     def covers(
         self,
@@ -210,9 +327,22 @@ class LicenseAttestation:
         authorized_project_id: str | None = None,
         source_id: str | None = None,
         expected_text_hash: str | None = None,
+        capability: str | None = None,
     ) -> bool:
-        """Match the policy and trusted request binding within the attestation window."""
+        """Match the policy and trusted request binding within the attestation window.
+
+        A policy with ``attestation_gated_capabilities`` is covered only for a capability that
+        is both accepted here and gated there; legacy attestations never cover it.
+        """
         _require_aware(at, "at")
+        gated = policy.attestation_gated_capabilities
+        if gated is not None and (
+            self.accepted_capabilities is None
+            or capability is None
+            or capability not in self.accepted_capabilities
+            or capability not in gated
+        ):
+            return False
         return (
             (self.provider_policy_id, self.provider_id, self.policy_version)
             == (policy.provider_policy_id, policy.provider_id, policy.policy_version)

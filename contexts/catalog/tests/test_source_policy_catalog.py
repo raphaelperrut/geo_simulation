@@ -7,7 +7,11 @@ from uuid import UUID
 
 import pytest
 
-from contexts.catalog.domain.provider_policy import LicenseAttestation, ProviderPolicy
+from contexts.catalog.domain.provider_policy import (
+    CAPABILITIES,
+    LicenseAttestation,
+    ProviderPolicy,
+)
 from contexts.catalog.domain.source_policy_catalog import (
     SourcePolicyCatalog,
     SourcePolicyCategory,
@@ -38,6 +42,10 @@ def attestation(policy: ProviderPolicy = GOOGLE, **over: object) -> LicenseAttes
         "project_id": "p1",
         "source_id": "s1",
         "text_hash": "a" * 64,
+        # GEO-0402: legacy (no terms binding) attestations never cover gated policies.
+        "terms_id": "terms",
+        "terms_version": 1,
+        "accepted_capabilities": frozenset(CAPABILITIES),
     }
     base.update(over)
     return LicenseAttestation(**base)  # type: ignore[arg-type]
