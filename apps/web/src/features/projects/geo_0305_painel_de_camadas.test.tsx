@@ -18,8 +18,10 @@ import type { LayerDescriptor } from "./geo_0305_painel_de_camadas";
 
 const extra: LayerDescriptor = { id: "geo-extra", nome: "Camada extra", tipo: "overlay", visivel: true, opacidade: 1, ordem: 3 };
 
-function Harness({ xyz = false, withExtra = false }: { xyz?: boolean; withExtra?: boolean }) {
-  const registry = useLayerRegistry(xyz, withExtra ? [extra] : []);
+function Harness({ xyz = false, withExtra = false, satellite = false }: {
+  xyz?: boolean; withExtra?: boolean; satellite?: boolean;
+}) {
+  const registry = useLayerRegistry(xyz, withExtra ? [extra] : [], satellite);
   return <LayerPanel registry={registry} />;
 }
 
@@ -68,6 +70,19 @@ describe("modelo e registro", () => {
 });
 
 describe("LayerPanel (bases e overlays)", () => {
+  it("exibe os termos uma única vez quando o satélite está configurado", () => {
+    render(<Harness satellite />);
+    const terms = screen.getAllByText("Uso sujeito aos termos do provedor");
+    expect(terms).toHaveLength(1);
+    expect(terms[0]?.tagName).toBe("P");
+    expect(terms[0]?.closest('[aria-hidden="true"]')).toBeNull();
+  });
+
+  it("omite os termos quando o satélite não está configurado", () => {
+    render(<Harness />);
+    expect(screen.queryByText("Uso sujeito aos termos do provedor")).toBeNull();
+  });
+
   it("lista base e overlay com radio exclusivo e sem XYZ por padrão", () => {
     render(<Harness />);
     expect(screen.getByRole("group", { name: "Camadas base" })).toBeInTheDocument();

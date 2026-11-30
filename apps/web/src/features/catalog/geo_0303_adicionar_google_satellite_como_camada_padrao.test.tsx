@@ -98,9 +98,7 @@ it.each(["", "http://tiles.example.com/{z}/{x}/{y}.png"])("mantém o fundo plano
   expect(screen.getByRole("radio", { name: "Fundo plano" })).toBeChecked();
   const layers = createDefaultLayers(false);
   expect(selectBase(layers, SATELLITE_LAYER_ID)).toBe(layers);
-  const badges = screen.getAllByText(manifest.unconfigured.termos ?? "");
-  expect(badges).toHaveLength(2);
-  for (const badge of badges) expect(badge).toBeVisible();
+  expect(screen.queryAllByText(manifest.unconfigured.termos ?? "")).toHaveLength(0);
   expect(screen.queryByText(manifest.unconfigured.atribuicao ?? "")).not.toBeInTheDocument();
   expect(mock.options.mock.calls[0]?.[0].style.sources).not.toHaveProperty(SATELLITE_LAYER_ID);
   expect(mock.addProtocol).not.toHaveBeenCalled();
@@ -120,6 +118,7 @@ it("ativa a base configurada, atribui imagens e permite tentar novamente após f
 
   const radio = screen.getByRole("radio", { name: manifest.configured.nome });
   expect(radio).toBeChecked();
+  expect(screen.getAllByText(manifest.configured.termos ?? "")).toHaveLength(1);
   expect(screen.getByText(manifest.configured.atribuicao ?? "")).toBeVisible();
   expect(screen.getByText("Carregando imagens do mapa…")).toBeVisible();
   act(() => { mock.events.get("error")?.({ sourceId: SATELLITE_LAYER_ID }); });

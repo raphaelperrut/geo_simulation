@@ -239,7 +239,6 @@ function BaseLayers({ registry }: { registry: LayerRegistry }) {
           {layer.indisponibilidade !== undefined && (
             <small id={`${group}-${layer.id}-note`} className="geo-layer-panel__note">{layer.indisponibilidade}</small>
           )}
-          {layer.termos !== undefined && <small className="geo-layer-panel__terms" aria-hidden="true">{layer.termos}</small>}
           <RemoveLayer layer={layer} remove={registry.remove} />
         </div>
       ))}
@@ -354,7 +353,9 @@ export function LayerPanel({ registry, onRemove = registry.remove }: {
   registry: LayerRegistry;
   onRemove?: (id: string) => void;
 }) {
-  const terms = registry.layers.find((layer) => layer.id === SATELLITE_LAYER_ID)?.termos;
+  const terms = registry.layers.find(
+    (layer) => layer.id === SATELLITE_LAYER_ID && layer.indisponibilidade === undefined,
+  )?.termos;
   const controls = onRemove === undefined ? registry : { ...registry, remove: onRemove };
   return (
     <div className="geo-layer-panel" data-testid="layer-panel">
