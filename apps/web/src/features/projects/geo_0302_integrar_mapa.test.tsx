@@ -310,4 +310,26 @@ describe("Regressões do worker e do banner do mapa", () => {
     rerender(<MapView xyzUrl={xyzUrl} layers={selectBase(createDefaultLayers(true), "geo-background")} />);
     expect(screen.queryByRole("alert")).toBeNull();
   });
+
+  it("mantém o erro de tile ao renderizar novamente e ao alterar uma sobreposição", async () => {
+    const xyzUrl = "https://tiles.example.com/{z}/{x}/{y}.png";
+    const layers = selectBase(createDefaultLayers(true), "geo-xyz");
+    const { rerender } = render(<MapView xyzUrl={xyzUrl} layers={layers} />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    const map = lastMap();
+    act(() => { map.emit("error", { sourceId: "geo-xyz", error: new Error("falha") }); });
+    expect(await screen.findByRole("alert")).toHaveTextContent("não puderam ser carregadas");
+
+    act(() => { rerender(<MapView xyzUrl={xyzUrl} layers={[...layers]} />); });
+    expect(await screen.findByRole("alert")).toHaveTextContent("não puderam ser carregadas");
+
+    const withGrid = setVisible(setOpacity(layers, "geo-grid", 0.4), "geo-grid", true);
+    act(() => { rerender(<MapView xyzUrl={xyzUrl} layers={withGrid} />); });
+    expect(map.paint.get("geo-grid:line-opacity")).toBe(0.4);
+    expect(await screen.findByRole("alert")).toHaveTextContent("não puderam ser carregadas");
+
+    const withFlatBase = selectBase(withGrid, "geo-background");
+    act(() => { rerender(<MapView xyzUrl={xyzUrl} layers={withFlatBase} />); });
+    await waitFor(() => { expect(screen.queryByRole("alert")).toBeNull(); });
+  });
 });

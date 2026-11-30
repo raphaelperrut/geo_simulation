@@ -3,7 +3,8 @@
 import { useId, useState, type SubmitEvent } from "react";
 
 type TileType = "XYZ" | "WMS" | "WMTS";
-type Field = "name" | "url" | "layers" | "format" | "header" | "secret";
+type Field = "name" | "url" | "layers" | "format" | "header" | "secret" | "referrer";
+type TileReferrer = "none" | "origin";
 
 interface SourceInput {
   readonly url: string;
@@ -12,12 +13,14 @@ interface SourceInput {
   readonly format?: string;
   readonly header?: string;
   readonly secret?: string;
+  readonly referrer?: string;
 }
 
 export interface CustomTileSource {
   readonly template: string;
   readonly origin: string;
   readonly header?: readonly [string, string];
+  readonly referrer?: TileReferrer;
 }
 
 export class CustomTileInputError extends Error {
@@ -147,6 +150,7 @@ function wmtsTemplate(url: URL): string {
 }
 
 export function createCustomTileSource(input: SourceInput): CustomTileSource {
+  const referrer = configuredReferrer(input.referrer);
   const url = remoteUrl(input.url);
   const template = input.type === "WMS" ? wmsTemplate(url, input)
     : input.type === "WMTS" ? wmtsTemplate(url) : url.href.replace(TILE_MARKER, "{$1}");
@@ -156,7 +160,13 @@ export function createCustomTileSource(input: SourceInput): CustomTileSource {
   }
 
   const header = authenticationHeader(input.header ?? "", input.secret ?? "");
-  return { template, origin: url.origin, ...(header === undefined ? {} : { header }) };
+  return { template, origin: url.origin, ...(header === undefined ? {} : { header }), ...referrer };
+}
+
+function configuredReferrer(value: SourceInput["referrer"]): { referrer?: "origin" } {
+  if (value === undefined || value === "none") return {};
+  if (value === "origin") return { referrer: value };
+  throw new CustomTileInputError("referrer", "Escolha se deseja enviar a origem do site.");
 }
 
 function authenticationHeader(header: string, secret: string): CustomTileSource["header"] {
@@ -178,6 +188,11 @@ export class CustomTileAccessError extends Error {}
 
 const TILE_ERROR = "Não foi possível carregar as imagens da fonte.";
 const ACCESS_ERROR = "A fonte recusou o acesso. Confira o cabeçalho e o valor de autenticação.";
+const REFERRER_POLICY = { none: "no-referrer", origin: "origin" } as const;
+
+function tileReferrerPolicy(referrer: CustomTileSource["referrer"]): ReferrerPolicy {
+  return REFERRER_POLICY[referrer === "origin" ? "origin" : "none"];
+}
 
 function expandTile(template: string, path: string): URL {
   if (template.includes(BBOX)) {
@@ -201,7 +216,7 @@ export async function loadCustomTile(source: CustomTileSource, path: string, sig
       credentials: "omit",
       redirect: "error",
       cache: "no-store",
-      referrerPolicy: "no-referrer",
+      referrerPolicy: tileReferrerPolicy(source.referrer),
       signal,
     });
     if (response.status === 401 || response.status === 403) throw new CustomTileAccessError(ACCESS_ERROR);
@@ -250,7 +265,7 @@ function useCustomTileForm(onAdd: AddSource) {
       if (!name) throw new CustomTileInputError("name", "Informe o nome da fonte.");
       const source = createCustomTileSource({
         type, url: value("url"), layers: value("layers"), format: value("format").trim(),
-        header: value("header"), secret: value("secret"),
+        header: value("header"), secret: value("secret"), referrer: value("referrer"),
       });
       onAdd(name, value("kind") === "base" ? "base" : "overlay", source);
       form.reset();
@@ -267,6 +282,19 @@ function useCustomTileForm(onAdd: AddSource) {
     setType(value);
     setError(null);
   } };
+}
+
+function ReferrerField({ attributes, feedback }: Pick<ReturnType<typeof useCustomTileForm>, "attributes" | "feedback">) {
+  return (
+    <label>
+      Origem enviada ao provedor (Referer)
+      <select {...attributes("referrer")} defaultValue="none">
+        <option value="none">Não enviar (padrão)</option>
+        <option value="origin">Enviar só a origem do site</option>
+      </select>
+      {feedback("referrer")}
+    </label>
+  );
 }
 
 export function CustomTileForm({ onAdd }: { readonly onAdd: AddSource }) {
@@ -294,6 +322,7 @@ export function CustomTileForm({ onAdd }: { readonly onAdd: AddSource }) {
             <option value="overlay">Sobreposição</option><option value="base">Camada base</option>
           </select>
         </label>
+        <ReferrerField attributes={attributes} feedback={feedback} />
         <label>
           Cabeçalho de autenticação (opcional)
           <select {...attributes("header")}>

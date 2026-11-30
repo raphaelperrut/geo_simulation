@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   createCustomTileSource,
   CustomTileForm,
+  CustomTileInputError,
   customTileUrl,
   loadCustomTile,
 } from "./geo_0304_adicionar_wms_wmts_xyz_customizado";
@@ -50,6 +51,18 @@ describe("templates de tiles", () => {
 });
 
 describe("validação da fonte", () => {
+  it("omite a configuração de Referer por padrão", () => {
+    expect(createCustomTileSource({ url: XYZ, type: "XYZ" })).toEqual({
+      origin: "https://example.com", template: XYZ,
+    });
+  });
+
+  it("rejeita uma configuração de Referer fora das opções permitidas", () => {
+    const create = () => createCustomTileSource({ url: XYZ, type: "XYZ", referrer: "unsafe-url" });
+    expect(create).toThrow(CustomTileInputError);
+    expect(create).toThrow(expect.objectContaining({ field: "referrer" }));
+  });
+
   it.each([
     "http://example.com", "//example.com", "data:text/plain,foo", "javascript:foo",
     "https://localhost", "https://sub.localhost.", "https://127.1", "https://0x7f000001",
@@ -77,6 +90,20 @@ describe("validação da fonte", () => {
     expect(() => createCustomTileSource({ url: XYZ, type: "XYZ", header: "X-API-Key", secret: "exemplo\r\noutra linha" })).toThrow("quebras de linha");
     expect(() => createCustomTileSource({ url: "https://example.com", type: "XYZ" })).toThrow("coordenadas");
     expect(() => createCustomTileSource({ url: "https://example.com/wms", type: "WMS" })).toThrow("camadas WMS");
+  });
+});
+
+describe("política de Referer do loader", () => {
+  it.each([
+    ["none", "no-referrer"],
+    ["origin", "origin"],
+  ] as const)("mapeia Referer %s para a política %s", async (referrer, referrerPolicy) => {
+    const fetchTiles = vi.fn<typeof fetch>().mockResolvedValue(new Response("tile"));
+    vi.stubGlobal("fetch", fetchTiles);
+    const source = createCustomTileSource({ url: XYZ, type: "XYZ", referrer });
+    const loaderSource = { ...source, referrer: source.referrer ?? "none" };
+    await loadCustomTile(loaderSource, "5/7/12", new AbortController().signal);
+    expect(fetchTiles.mock.calls[0]?.[1]?.referrerPolicy).toBe(referrerPolicy);
   });
 });
 
@@ -153,4 +180,22 @@ it("valida o formulário junto ao campo e cadastra a sobreposição sem fazer fe
   });
   expect(authInput).toHaveValue("");
   expect(fetchTiles).not.toHaveBeenCalled();
+});
+
+it("cadastra a opção de enviar somente a origem pelo formulário", async () => {
+  const onAdd = vi.fn();
+  const user = userEvent.setup();
+  render(<CustomTileForm onAdd={onAdd} />);
+  await user.click(screen.getByText("Adicionar fonte de mapa"));
+  await user.type(screen.getByRole("textbox", { name: "Nome da fonte" }), "Cartografia");
+  await user.click(screen.getByRole("textbox", { name: "URL da fonte" }));
+  await user.paste(XYZ);
+  const referrer = screen.getByRole("combobox", { name: "Origem enviada ao provedor (Referer)" });
+  expect(referrer).toHaveValue("none");
+  await user.selectOptions(referrer, "origin");
+  await user.click(screen.getByRole("button", { name: "Adicionar fonte" }));
+  expect(onAdd).toHaveBeenCalledWith("Cartografia", "overlay", {
+    origin: "https://example.com", template: XYZ, referrer: "origin",
+  });
+  expect(referrer).toHaveValue("none");
 });

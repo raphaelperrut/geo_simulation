@@ -21,9 +21,7 @@ test("sem configuração, a base satélite é desabilitada e o mapa fica offline
   await expect(satellite).toBeDisabled();
   await expect(satellite).toHaveAccessibleDescription("Não configurada: defina NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL");
   await expect(page.getByRole("radio", { name: "Fundo plano" })).toBeChecked();
-  const badges = page.getByText(TERMS, { exact: true });
-  await expect(badges).toHaveCount(2);
-  await expect(badges.last()).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByText(TERMS, { exact: true })).toHaveCount(0);
   await expect(page.getByText("Imagens © Google")).toHaveCount(0);
   await expect(page.locator("canvas").or(page.getByRole("alert"))).toBeVisible();
   await expect(page.getByRole("button", { name: "Aproximar" })).toBeVisible();
@@ -52,6 +50,7 @@ test("com configuração, solicita somente tiles e mantém falha visível até n
 
   await page.goto("/");
   await expect(page.getByRole("radio", { name: "Google Satellite" })).toBeChecked();
+  await expect(page.getByText(TERMS, { exact: true })).toHaveCount(1);
   await expect(page.getByText("Imagens © Google")).toBeVisible();
   const alert = page.getByRole("alert");
   await expect(alert).toHaveText("Algumas imagens do mapa não puderam ser carregadas.");
