@@ -39,8 +39,8 @@
   },
   "result": {
     "counts": {
-      "file_plan_rows": 2943,
-      "phase_f_admin_rows": 1556,
+      "file_plan_rows": 2951,
+      "phase_f_admin_rows": 1564,
       "delivery_items": 1104,
       "evidence_rows": 283,
       "file_collision_paths": 75,
@@ -53,12 +53,12 @@
     "checksums": {
       "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "700a45abbfff6938dd829ec1710252c53b5f6968c413e6836c36a733731373b1",
       "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "69fe29a21721f01a637bf251065d9b510ecbe75d5b752fa8f802c02a031b6cf4",
-      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "aeebf11f229f4cafbdb47d23b24a4c6a7998a34693a12d1c681cb1d50871cbb3",
+      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "8849dbf60b25934390e19615e8841dc46b0543115f7fd5e08226e7534e0a5839",
       "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv": "fe588bf0ae53d0aea045617e8765823bbaa5e0aa3c2d3c81a399ed8e0726f6d5",
-      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "5a175108285dd9fd2daecafc6c3c528a463c6d7a84d867861de473f9b9daae0c",
-      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "0e40a8a51cf8e97daef395c83ee4504f5276174cd6b8d72cc790c504a67e9d4a",
-      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "b48a110cf066387a5cbd5375813db668cc7d66caa499f3372009de486e5d468e",
-      "10-audit/occurrence_dependencies.py": "06d52e04d1e59f31ecc39988e06dbc0750a72e052cd86a9e2be3aeac6fe08003",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "ce113fb5e848cb309c5a8855de6e0a51e1efa5b3176d43192c99d16444cafae9",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "be8800220dcea119f91dd47f896b1dba66a3f9c9fd27217a6c09be7e3c1cbcf1",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "1a98c3ecab0ee271a8170b64757558e384576b1f470c355489451304162ac40b",
+      "10-audit/occurrence_dependencies.py": "272a6a618f3cf25e22100c4d3d55efe51ba1649c560525c375531bb18e24c2a4",
       "10-audit/validate_traceability.py": "6ef06cddad5631c1fdf4a44b1b5613606fc1f06e7075380f845c555fe3e8f9ed"
     }
   }

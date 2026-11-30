@@ -1826,12 +1826,12 @@ GEO-2802@2.10,GEO-2802,2.10,CREATE_OR_MODIFY,/apps/web/e2e/geo_2802_bloqueios_de
 GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/08-delivery/issues/GEO-2803.md,Catalog,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/08-delivery/test-plans/GEO-2803.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/08-delivery/file-plans/GEO-2803.md,Catalog,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
-GEO-2803@1.4,GEO-2803,1.4,GENERATE_EVIDENCE,/10-audit/evidence/GEO-2803/1.4/review.json,QA,PLANNED_NOT_CREATED,EVIDENCE,NO
-GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/migrations/catalog/TBD_geo_2803_geo_2803_metadados_de_simulacao.sql,Data/Migration Owner,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/catalog/adapters/persistence/geo_2803_metadados_de_simulacao.py,Catalog,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/catalog/tests/integration/test_geo_2803_metadados_de_simulacao_persistence.py,QA/Data,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/platform/geo-primitives/contracts/geo_2803_metadados_de_simulacao.json,Geospatial Contract Owner,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json,AI Contract Owner,PLANNED_NOT_CREATED,DELIVERY,NO
+GEO-2803@1.4,GEO-2803,1.4,GENERATE_EVIDENCE,/10-audit/evidence/GEO-2803/1.4/review.json,QA,EXISTS,EVIDENCE,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql,Data/Migration Owner,EXISTS,DELIVERY,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/catalog/adapters/persistence/geo_2803_metadados_de_simulacao.py,Catalog,EXISTS,DELIVERY,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/tests/integration/database/test_geo_2803_metadados_de_simulacao_persistence.py,QA/Data,EXISTS,DELIVERY,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/platform/geo-primitives/contracts/geo_2803_metadados_de_simulacao.json,Geospatial Contract Owner,EXISTS,DELIVERY,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json,AI Contract Owner,EXISTS,DELIVERY,NO
 GEO-2804@1.4,GEO-2804,1.4,MODIFY_EXISTING,/08-delivery/issues/GEO-2804.md,Catalog,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-2804@1.4,GEO-2804,1.4,MODIFY_EXISTING,/08-delivery/test-plans/GEO-2804.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-2804@1.4,GEO-2804,1.4,MODIFY_EXISTING,/08-delivery/file-plans/GEO-2804.md,Catalog,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
@@ -2942,3 +2942,11 @@ GEO-0403@1.4,GEO-0403,1.4,MODIFY_EXISTING,/10-audit/architecture-doctor.json,QA,
 GEO-0403@1.4,GEO-0403,1.4,MODIFY_EXISTING,/10-audit/final-readiness-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0403@1.4,GEO-0403,1.4,MODIFY_EXISTING,/10-audit/occurrence_dependencies.py,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0403@1.4,GEO-0403,1.4,MODIFY_EXISTING,/10-audit/phase-f-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/catalog/domain/simulation_metadata.py,Catalog,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/contexts/catalog/tests/test_simulation_metadata.py,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py,Data/Migration Owner,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py,QA/Data,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py,QA/Data,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,CREATE_OR_MODIFY,/05-contracts/geo_2803_metadados_de_simulacao.json,AI Contract Owner,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/platform/contracts-kernel/contracts-manifest.json,API Contract Owner,EXISTS,PHASE_F_ADMIN,NO
+GEO-2803@1.4,GEO-2803,1.4,MODIFY_EXISTING,/08-delivery/briefs/GEO-2803@1.4.md,Catalog,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY

@@ -1,0 +1,26 @@
+{
+  "contract_id": "geo-2803-simulation-metadata",
+  "version": "1.0.0",
+  "issue": "GEO-2803",
+  "occurrence": "GEO-2803@1.4",
+  "criterion": "AC-GEO-2803-FR-01",
+  "owner_context": "Catalog",
+  "write_owner": "Catalog",
+  "source": "contexts/catalog/domain/simulation_metadata.py",
+  "persistence": "migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql",
+  "ai_contract": "contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json",
+  "append_only": true,
+  "label": "SYNTHETIC",
+  "fields": {
+    "simulation_id": "UUIDv7",
+    "output_sha256": "64 hexadecimal characters, optional",
+    "output_media_type": "text, optional",
+    "prompt_text": "text, 1 to 4000 characters",
+    "prompt_sha256": "SHA-256 of the exact UTF-8 bytes of prompt_text, required and verified",
+    "engine_name": "text, optional",
+    "engine_version": "text, optional",
+    "seed": "signed 64-bit integer, never boolean, float or text",
+    "parameters": "JSON object up to 16 KB; keys containing key, token, secret, password or authorization are rejected at any depth"
+  },
+  "evaluation": "A simulation output is always labelled SYNTHETIC. A prompt hash that does not match prompt_text rejects the record (fail-closed). Rows are never updated or deleted by the runtime role."
+}

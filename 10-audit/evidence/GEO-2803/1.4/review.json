@@ -1,0 +1,226 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-2803",
+  "github_issue": 154,
+  "occurrence": "GEO-2803@1.4",
+  "occurrence_role": "POLICY_OWNER",
+  "task": "5c67aa30f818",
+  "lineage": "vmpipe:5c67aa30f818",
+  "writer": "Claude/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-11-30T11:50:00Z",
+  "baseline_sha": "427ae66db49c6072c5868bceaad422621d7e3a13",
+  "branch": "vmpipe/5c67aa30f818",
+  "commit": null,
+  "pr": null,
+  "pr_title": "feat(catalog): metadados de simulacao rotulada [GEO-2803]",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "postgresql_postgis": "GEO0202_TEST_DATABASE não habilitada. Os casos com PostGIS dedicado foram pulados."
+  },
+  "changed_files": [
+    "05-contracts/geo_2803_metadados_de_simulacao.json",
+    "08-delivery/briefs/GEO-2803@1.4.md",
+    "08-delivery/file-plans/GEO-2803.md",
+    "08-delivery/issues/GEO-2803.md",
+    "08-delivery/test-plans/GEO-2803.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-2803/1.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json",
+    "contexts/catalog/adapters/persistence/geo_2803_metadados_de_simulacao.py",
+    "contexts/catalog/domain/simulation_metadata.py",
+    "contexts/catalog/tests/test_simulation_metadata.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql",
+    "platform/contracts-kernel/contracts-manifest.json",
+    "platform/geo-primitives/contracts/geo_2803_metadados_de_simulacao.json",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/database/test_geo_2803_metadados_de_simulacao_persistence.py"
+  ],
+  "migration": {
+    "version": "0008",
+    "path": "migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql",
+    "lineage": "GEO-2803@1.4",
+    "sha256": "01bab555e98ede9f03d03e2958530d00ae0d1ce43db24814c7d82be077e06599",
+    "applied_to_postgis_in_sandbox": false
+  },
+  "commands": [
+    {
+      "command": "UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-11-30T11:44:10Z",
+      "finished_at_utc": "2026-11-30T11:44:20Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-11-30T11:44:20Z",
+      "finished_at_utc": "2026-11-30T11:44:25Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram (203 arquivos)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m unit contexts/catalog/tests/test_simulation_metadata.py",
+      "started_at_utc": "2026-11-30T11:44:00Z",
+      "finished_at_utc": "2026-11-30T11:44:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "31 passed."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/database/test_geo_2803_metadados_de_simulacao_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-11-30T11:44:01Z",
+      "finished_at_utc": "2026-11-30T11:44:02Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passed, 11 skipped. Os casos com PostGIS dedicado aguardam o CI."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-30T11:43:00Z",
+      "finished_at_utc": "2026-11-30T11:43:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS. 162 projeções sincronizadas (161 + o contrato de metadados de simulação)."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-30T11:46:40Z",
+      "finished_at_utc": "2026-11-30T11:46:50Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registros canônicos regenerados; PASS documental."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-11-30T11:46:53Z",
+      "finished_at_utc": "2026-11-30T11:47:42Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suites unittest e validate_architecture_docs.py --check concluídos."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox (F10l)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suite completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox (F10l)."
+    },
+    {
+      "command": "pytest -m geo",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "N/A",
+      "summary": "Seletor aspiracional do test plan, sem runtime nesta issue."
+    },
+    {
+      "command": "pytest -m ai_conformance",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "N/A",
+      "summary": "Seletor aspiracional do test plan, sem runtime nesta issue."
+    },
+    {
+      "command": "pnpm test",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "N/A",
+      "summary": "Seletor aspiracional do test plan, sem runtime nesta issue."
+    },
+    {
+      "command": "pnpm e2e",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "N/A",
+      "summary": "Seletor aspiracional do test plan, sem runtime nesta issue."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-2803-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Invariantes do domínio verificadas localmente. Round-trip PostgreSQL, privilégios e isolamento por tenant aguardam PostGIS no CI."
+    },
+    {
+      "criterion_id": "AC-GEO-2803-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "A demonstração funcional depende dos casos com PostGIS."
+    },
+    {
+      "criterion_id": "AC-GEO-2803-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "PostGIS, suíte pytest completa e make doctor aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-2803-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan e test plan reconciliados. Registro público sincronizado sem diff."
+    },
+    {
+      "criterion_id": "AC-GEO-2803-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Comandos locais concluídos. Resultados de CI pendentes."
+    },
+    {
+      "criterion_id": "AC-GEO-2803-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Publicação a cargo do vmpipe. Procedimento de rollback registrado, sem execução."
+    }
+  ],
+  "handoff": {
+    "summary": "Value object SimulationMetadata, tabela append-only simulation_metadata e repositório por tenant, com contratos referenciando PROMPT_BUNDLE e MODEL_MANIFEST.",
+    "dependencies": [],
+    "adrs": [
+      "ADR-084"
+    ],
+    "public_contract": "contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json",
+    "findings": [],
+    "pending": "CI com PostGIS, make doctor e suíte pytest completa.",
+    "next_owner": "vmpipe para publicação/CI",
+    "rollback": {
+      "pre_merge": "Reverter o diff isolado da tarefa.",
+      "post_merge": "Reversão revisada em branch dedicada. O SQL de rollback da migração só vale para o scaffold local vazio.",
+      "status": "NOT_EXECUTED"
+    }
+  }
+}

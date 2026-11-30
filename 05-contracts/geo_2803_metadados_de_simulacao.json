@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v2/geo-2803-simulation-metadata-reference.schema.json",
+  "title": "Synthetic simulation metadata reference v1",
+  "description": "Catalog-owned record of a labelled synthetic simulation output. Prompt and engine vocabulary belong to the existing PROMPT_BUNDLE.md and MODEL_MANIFEST.md contracts and are referenced, never redeclared. No AI is executed by this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "simulation_id",
+    "label",
+    "prompt_sha256",
+    "seed",
+    "parameters"
+  ],
+  "properties": {
+    "simulation_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "label": {
+      "const": "SYNTHETIC"
+    },
+    "output_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "prompt_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$",
+      "description": "SHA-256 of the exact UTF-8 bytes of the prompt text. The PromptBundle shape is owned by contexts/ai/contracts-public/PROMPT_BUNDLE.md."
+    },
+    "prompt_bundle": {
+      "$ref": "https://schemas.geosaas.local/v2/prompt-bundle.schema.json"
+    },
+    "model_manifest": {
+      "$ref": "https://schemas.geosaas.local/v2/model-manifest.schema.json"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": -9223372036854775808,
+      "maximum": 9223372036854775807
+    },
+    "parameters": {
+      "type": "object",
+      "description": "JSON object up to 16 KB. Keys containing key, token, secret, password or authorization are rejected."
+    }
+  }
+}
