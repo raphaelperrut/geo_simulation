@@ -198,9 +198,8 @@ const PANEL_CSS = `
 .geo-layer-panel label{display:flex;align-items:center;gap:0.5rem;min-height:var(--geo-touch);overflow-wrap:anywhere}
 .geo-layer-panel input[type=radio],.geo-layer-panel input[type=checkbox]{width:1.25rem;height:1.25rem;flex:none}
 .geo-layer-panel input[type=range]{width:100%;min-height:var(--geo-touch)}
-.geo-layer-panel input:focus-visible,.geo-layer-panel button:focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
 .geo-layer-panel__move{display:flex;flex-wrap:wrap;gap:0.5rem}
-.geo-layer-panel button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
+.geo-layer-panel button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer}
 .geo-layer-panel button:disabled{color:var(--geo-muted);background:var(--geo-bg);cursor:not-allowed}
 .geo-layer-panel__remove{max-width:100%;overflow-wrap:anywhere}
 .geo-layer-panel .geo-layer-panel__note{display:block;margin:0 0 calc(var(--geo-gap) / 2);color:var(--geo-fg);overflow-wrap:anywhere}

@@ -230,12 +230,11 @@ export async function loadCustomTile(source: CustomTileSource, path: string, sig
 
 const FORM_CSS = `
 .geo-custom{min-width:0;margin-top:var(--geo-gap);overflow-wrap:anywhere}
-.geo-custom summary{display:list-item;align-content:center;min-height:var(--geo-touch);cursor:pointer;color:var(--geo-accent)}
+.geo-custom summary{display:list-item;align-content:center;min-height:var(--geo-touch);cursor:pointer;color:var(--geo-accent-text)}
 .geo-custom form,.geo-custom label{display:grid;min-width:0;gap:calc(var(--geo-gap) / 2)}
 .geo-custom form{margin-top:calc(var(--geo-gap) / 2)}
 .geo-custom input,.geo-custom select,.geo-custom button{box-sizing:border-box;min-width:0;min-height:var(--geo-touch);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);padding:0 calc(var(--geo-gap) / 2)}
-.geo-custom button{color:var(--geo-surface);background:var(--geo-accent);border-color:var(--geo-accent);cursor:pointer}
-.geo-custom :focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
+.geo-custom button{color:var(--geo-on-accent);background:var(--geo-accent);border-color:var(--geo-accent);cursor:pointer}
 `;
 
 type AddSource = (name: string, kind: "base" | "overlay", source: CustomTileSource) => void;
