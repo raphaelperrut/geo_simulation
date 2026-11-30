@@ -64,6 +64,8 @@ class ProviderPolicy:
     default_decision: str = "DENY"
     effective_until: datetime | None = None
     tenant_id: str | None = None
+    owner_exception: bool = False
+    attestation_gated_capabilities: frozenset[str] | None = None
 
     def __post_init__(self) -> None:
         _require_uuid7(self.artifact_id, "artifact_id")
@@ -83,6 +85,18 @@ class ProviderPolicy:
             raise ValueError("unsupported default_decision")
         if self.tenant_id is not None and not self.tenant_id.strip():
             raise ValueError("tenant_id must not be blank")
+        if not isinstance(self.owner_exception, bool):
+            raise ValueError("owner_exception must be boolean")
+        gated = self.attestation_gated_capabilities
+        if gated is not None and (
+            not isinstance(gated, frozenset)
+            or not all(isinstance(c, str) and c in CAPABILITIES for c in gated)
+        ):
+            raise ValueError("attestation_gated_capabilities must be a frozenset of CAPABILITIES")
+        if self.owner_exception and (
+            not self.required_attestation or self.default_decision == "ALLOW"
+        ):
+            raise ValueError("owner_exception requires required_attestation and never ALLOW")
 
     @property
     def is_visual_only(self) -> bool:
@@ -124,6 +138,11 @@ class ProviderPolicy:
         needs_attestation = (
             self.required_attestation or self.default_decision == "REQUIRE_ATTESTATION"
         )
+        gated = self.attestation_gated_capabilities
+        if gated is not None and capability not in gated:
+            # Domain-only scope: attestation is required just for the gated capabilities;
+            # the policy flag, not the attestation, still decides whether it exists at all.
+            needs_attestation = False
         if getattr(self, capability) is not True:
             return "DENY"
         if capability == "can_cache_temporarily" and not (

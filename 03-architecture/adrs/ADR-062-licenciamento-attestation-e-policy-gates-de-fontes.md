@@ -63,6 +63,20 @@ Policy anterior permanece para explicar decisões históricas, mas novas ações
 - policy-version replay
 - export denial audit
 
+## Changelog
+
+- data: 2026-11-30
+- motivo: exceção do dono para Google Satellite via URL mt1 não oficial
+- autor: dono (@raphaelperrut)
+- invariante mantido: aceite/attestation NUNCA amplia política; só satisfaz o pré-requisito de capacidades já concedidas pela política.
+- exceção: nova versão v2 da ProviderPolicy do Google com `owner_exception=true` e `required_attestation` obrigatório; `owner_exception` nunca implica `default_decision=ALLOW`. A v1 permanece para decisões históricas.
+- matriz v2: `can_view` ALLOW; `can_cache_temporarily` ALLOW (TTL curto, descarte forçado); `can_use_for_inference` e `can_create_derivative` ALLOW somente com aceite válido (REQUIRE_ATTESTATION sem aceite); `can_persist_source_pixels`, `can_export_composite` e `can_export_source_pixels` DENY sempre.
+- a exceção é decisão de política e não relaxa a validação de URL/fonte.
+- risco de termos de uso do provedor: assumido pelo dono.
+- `owner_exception` é campo exclusivo do domínio Python (ADR-085); contrato público e schema permanecem inalterados.
+- ajuste do dono (2026-11-30): todas as categorias do catálogo (Google, serviço de tiles custom, mosaico local, fonte pública, fonte do usuário) usam a matriz v2; `owner_exception=true` só no Google. O escopo do aceite é o campo exclusivo do domínio `attestation_gated_capabilities` (inferência e derivado); `owner_exception` não altera esse escopo.
+- `license_text_hash` dos termos internos é SHA-256 sem chave (hex minúsculo, 64) do texto UTF-8; hash nulo, malformado ou divergente é inválido (fail-closed).
+
 ## Rastreabilidade
 
 - requisitos: `02-product/REQUIREMENTS_BASELINE.md` e `06-quality/NON_FUNCTIONAL_REQUIREMENTS.md`;
