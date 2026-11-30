@@ -49,12 +49,14 @@ SCHEMA_CASES: dict[str, tuple[Any, Any]] = {
     "AssetResponseV1": (ASSET, {**ASSET, "storage_key": "private"}),
     "EditRequestV1": (
         {
+            "source_id": "src_0123456789",
             "scene_id": "scn_0123456789",
             "operation": "REFINE",
             "aoi_ref": "aoi_0123456789",
             "revision_target": "rev_0123456789",
         },
         {
+            "source_id": "src_0123456789",
             "scene_id": "scn_0123456789",
             "operation": "DELETE",
             "aoi_ref": "aoi_0123456789",
@@ -153,16 +155,26 @@ def test_openapi_structure_and_resource_coverage(spec: dict[str, Any]) -> None:
             request = operation["requestBody"]
             assert request["required"] is True
             resolve_component(spec, request["content"]["application/json"]["schema"], "schemas")
-        success = resolve_component(
-            spec, operation["responses"]["202" if method == "post" else "200"], "responses"
-        )
-        resolve_component(spec, success["content"]["application/json"]["schema"], "schemas")
+        responses = operation["responses"]
+        if operation["operationId"] == "submitEdit":
+            assert not any(code.startswith("2") for code in responses)
+            for code in ("403", "501"):
+                assert responses[code]["content"][PROBLEM_MEDIA]["schema"] == {
+                    "$ref": SCHEMA_PREFIX + "ProblemDetailsV1"
+                }
+        else:
+            success = resolve_component(
+                spec, responses["202" if method == "post" else "200"], "responses"
+            )
+            resolve_component(spec, success["content"]["application/json"]["schema"], "schemas")
 
 
-def test_contract_declares_all_operations_as_planned(spec: dict[str, Any]) -> None:
+def test_contract_declares_only_the_edit_guard_implemented(spec: dict[str, Any]) -> None:
     assert spec["x-api-mode"] == "CONTRACT"
     assert spec["x-implementation-status"] == "PLANNED"
-    assert all(op["x-implementation-status"] == "PLANNED" for op in operations(spec).values())
+    for operation in operations(spec).values():
+        expected = "GUARD_IMPLEMENTED" if operation["operationId"] == "submitEdit" else "PLANNED"
+        assert operation["x-implementation-status"] == expected
 
 
 def test_all_operations_share_the_same_scoped_not_found(spec: dict[str, Any]) -> None:
