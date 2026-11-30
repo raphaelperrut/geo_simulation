@@ -527,6 +527,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "ai-geo-2803-simulation-metadata-json",
+      "category": "schema",
+      "owner": "AI",
+      "source": "contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json",
+      "projection": "05-contracts/geo_2803_metadados_de_simulacao.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "ai-model-manifest-md",
       "category": "document",
       "owner": "AI",
