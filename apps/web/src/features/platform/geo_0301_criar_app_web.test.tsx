@@ -83,13 +83,11 @@ it.each([undefined, () => ({ matches: false })])("uses dark by default without a
   expectTheme("dark");
 });
 
-it("uses the system preference only as an initial choice without a saved theme", () => {
-  const matchMedia = vi.fn(() => ({ matches: true }));
-  vi.stubGlobal("matchMedia", matchMedia);
+it("stays dark without a saved theme even when matchMedia indicates light", () => {
+  vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true })));
   runThemeBootstrap();
   render(<ThemeToggle />);
-  expectTheme("light");
-  expect(matchMedia).toHaveBeenCalledWith("(prefers-color-scheme: light)");
+  expectTheme("dark");
   expect(localStorage.getItem("geo-theme")).toBeNull();
 });
 
@@ -122,10 +120,12 @@ it("falls back to dark when reading storage fails", () => {
   expectTheme("dark");
 });
 
-it("falls back to dark when writing storage fails", async () => {
+it("still switches themes when writing storage fails", async () => {
   vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("storage unavailable"); });
   runThemeBootstrap();
   render(<ThemeToggle />);
+  await userEvent.click(screen.getByRole("button", { name: "Tema escuro" }));
+  expectTheme("light");
   await userEvent.click(screen.getByRole("button", { name: "Tema escuro" }));
   expectTheme("dark");
   expect(localStorage.getItem("geo-theme")).toBeNull();

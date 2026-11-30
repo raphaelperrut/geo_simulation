@@ -78,11 +78,11 @@ export function ThemeToggle() {
   }, []);
 
   const toggle = () => {
-    let next: typeof theme = theme === "dark" ? "light" : "dark";
+    const next: typeof theme = theme === "dark" ? "light" : "dark";
     try {
       window.localStorage.setItem("geo-theme", next);
     } catch {
-      next = "dark";
+      // Falha ao gravar não impede a troca de tema.
     }
     document.documentElement.dataset.theme = next;
     setTheme(next);

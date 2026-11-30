@@ -14,8 +14,6 @@ const themeBootstrap = `
     const saved = window.localStorage.getItem("geo-theme");
     if (saved === "dark" || saved === "light") {
       theme = saved;
-    } else if (window.matchMedia?.("(prefers-color-scheme: light)").matches) {
-      theme = "light";
     }
   } catch {
     theme = "dark";
