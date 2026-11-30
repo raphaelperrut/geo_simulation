@@ -2,20 +2,21 @@
   "schema_version": "1.0.0",
   "issue": "GEO-0302",
   "github_issue": 145,
-  "reference": "Closes #145",
+  "tracking_epic": 302,
+  "reference": "Refs #302",
   "occurrence": "GEO-0302@1.3",
   "occurrence_role": "IMPLEMENTATION_OWNER",
   "closure_authority": "YES",
-  "task": "tarefa vmpipe 5cd5687b3039",
+  "task": "tarefa vmpipe e9d97ed8f105",
   "part": 1,
-  "recorded_at_utc": "2026-11-29T20:10:00Z",
+  "recorded_at_utc": "2026-11-30T01:20:20Z",
   "owner": "Projects",
-  "lineage": "GEO-0302@1.3 / vmpipe 5cd5687b3039 / parte 1",
+  "lineage": "GEO-0302@1.3 / vmpipe e9d97ed8f105 / parte 1",
   "implementation_status": "IMPLEMENTED_PENDING_CI",
-  "branch": "vmpipe/5cd5687b3039",
+  "branch": "vmpipe/e9d97ed8f105",
   "base_branch": "main",
-  "baseline_sha": "388011b",
-  "evidence_cutoff": "Diff local e arquivos novos da tarefa antes da publicação pelo vmpipe.",
+  "baseline_sha": "45c927ff2645abc4663c1720b329b465ae3bfc40",
+  "evidence_cutoff": "Diff local antes da publicação pelo vmpipe. A evidência da entrega original permanece no histórico desta ocorrência na baseline.",
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
   "dependencies": {
@@ -28,104 +29,91 @@
     "baseline_prs": [
       404
     ],
-    "evidence": "GEO-0301 (#144) CLOSED via PR #404."
+    "evidence": "GEO-0301 (#144) consta como encerrada no GitHub e está materializada na baseline. GEO-0302 (#145) também consta como encerrada."
   },
   "environment": {
     "platform": "Linux x86_64",
+    "python": "3.12.10",
+    "uv": "0.11.29",
     "node": "24.18.0",
     "pnpm": "11.15.0",
     "next": "16.4.6",
-    "react": "19.3.1",
-    "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "playwright": "1.65.1",
-    "maplibre-gl": "6.20.0"
+    "maplibre_gl": "6.20.0"
   },
-  "summary": "Mapa MapLibre GL JS (import dinamico em useEffect, só no navegador) na área data-testid=map-area: pan/zoom (arrastar, scroll, teclado, botões Aproximar/Afastar), barra de escala redonda por resolução m/px, coordenadas do cursor lon/lat com 5 casas e EPSG:4326, troca entre camadas base offline (Fundo plano, Grade de referência) e camada XYZ opcional só com NEXT_PUBLIC_GEO_BASE_XYZ_URL https. Erro de WebGL com role=alert. Matemática pura em Python gera o manifest que o teste TS confere (tolerância 1e-9). Sem requisição externa por padrão.",
+  "summary": "Configura a URL explícita do worker do MapLibre antes de instanciar o mapa. O banner genérico exige sourceId e é limpo quando o ID da camada base ativa muda. Três testes cobrem essas regressões e o mock de Catalog acompanha a nova chamada.",
   "changed_files": [
     "08-delivery/briefs/GEO-0302@1.3.md",
     "08-delivery/file-plans/GEO-0302.md",
     "08-delivery/issues/GEO-0302.md",
     "08-delivery/test-plans/GEO-0302.md",
-    "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv",
     "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
-    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
-    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-0302/1.3/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
-    "apps/web/e2e/geo_0301_criar_app_web.spec.ts",
-    "apps/web/e2e/geo_0302_integrar_mapa.spec.ts",
-    "apps/web/package.json",
-    "apps/web/src/app/page.tsx",
-    "apps/web/src/features/platform/geo_0301_criar_app_web.test.tsx",
-    "apps/web/src/features/platform/geo_0301_criar_app_web.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx",
     "apps/web/src/features/projects/geo_0302_integrar_mapa.test.tsx",
-    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx",
-    "contexts/projects/application/geo_0302_integrar_mapa.py",
-    "contexts/projects/tests/geo/test_geo_0302_integrar_mapa.py",
-    "pnpm-lock.yaml",
-    "tests/fixtures/geo/geo-0302/manifest.json"
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx"
   ],
   "commands": [
     {
       "command": "make lint",
-      "started_at_utc": "2026-11-29T20:04:16Z",
-      "finished_at_utc": "2026-11-29T20:04:19Z",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:38Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "Ruff e ESLint estrito type-aware (inclui apps/web) passaram."
+      "summary": "Ruff e ESLint passaram. O cache padrão do uv estava somente leitura; a reexecução usou /tmp/vmpipe-e9d97-uv."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-11-29T20:04:19Z",
-      "finished_at_utc": "2026-11-29T20:04:23Z",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:37Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "tsc e mypy estrito (inclui contexts/projects) passaram."
+      "summary": "TypeScript e mypy estrito passaram com cache gravável do uv."
     },
     {
-      "command": "cd apps/web && corepack pnpm@11.15.0 test",
-      "started_at_utc": "2026-11-29T20:04:23Z",
-      "finished_at_utc": "2026-11-29T20:04:25Z",
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test geo_0302_integrar_mapa geo_0303_adicionar_google_satellite_como_camada_padrao",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:36Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "vitest run: 2 arquivos, 19 testes aprovados (14 da GEO-0302, 5 da GEO-0301)."
+      "summary": "44 testes passaram em dois arquivos: 18 de GEO-0302 e 26 de GEO-0303."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m geo contexts/projects/tests/geo",
-      "started_at_utc": "2026-11-29T20:04:25Z",
-      "finished_at_utc": "2026-11-29T20:04:25Z",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:35Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "17 testes aprovados (matemática pura e manifest igual ao gerado)."
+      "summary": "17 testes geoespaciais de Projects passaram."
     },
     {
-      "command": "make supply-chain",
-      "started_at_utc": "2026-11-29T20:04:25Z",
-      "finished_at_utc": "2026-11-29T20:04:26Z",
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/geo/test_geo_0303_adicionar_google_satellite_como_camada_padrao.py",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:34Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "SBOM com 303 componentes; pinning exato e licenças permitidas (maplibre-gl 6.20.0 BSD-3-Clause)."
+      "summary": "22 testes geoespaciais de Catalog passaram."
     },
     {
-      "command": "cd apps/web && corepack pnpm@11.15.0 e2e",
-      "started_at_utc": "2026-11-29T20:03:20Z",
-      "finished_at_utc": "2026-11-29T20:03:40Z",
-      "exit_code": 1,
-      "result": "NOT_EXECUTED",
-      "summary": "Ambiente: sandbox sem browser do Playwright. O webServer subiu, mas os 3 casos falharam em browserType.launch (Executable doesn't exist; rodar playwright install). Não é PASS."
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-30T01:18:34Z",
+      "finished_at_utc": "2026-11-30T01:18:37Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Registro de contratos sincronizado, registros de arquitetura regenerados e validação de prontidão concluída sem erros."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-11-29T20:06:56Z",
-      "finished_at_utc": "2026-11-29T20:07:43Z",
+      "started_at_utc": "2026-11-30T01:18:48Z",
+      "finished_at_utc": "2026-11-30T01:19:41Z",
       "exit_code": 0,
       "result": "PASS",
-      "summary": "make test passou com exit 0 (unittest/arquitetura/governança 10-audit, incluindo validate_architecture_docs --check)."
+      "summary": "Seis suítes unittest coletaram 272 casos. 271 executados passaram e 1 caso de roadmap foi ignorado por falta do snapshot local previsto no teste. validate_architecture_docs.py --check passou."
     },
     {
       "command": "make doctor",
@@ -133,7 +121,7 @@
       "finished_at_utc": null,
       "exit_code": null,
       "result": "PENDING_CI_RUN",
-      "summary": "Diagnóstico reservado ao CI da PR pelo F10l."
+      "summary": "Reservado ao CI da PR pelo F10l."
     },
     {
       "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
@@ -144,12 +132,12 @@
       "summary": "Suíte completa reservada ao CI da PR pelo F10l."
     },
     {
-      "command": "cd apps/web && corepack pnpm@11.15.0 e2e (com browser)",
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web e2e geo_0302_integrar_mapa.spec.ts",
       "started_at_utc": null,
       "finished_at_utc": null,
       "exit_code": null,
-      "result": "PENDING_CI_RUN",
-      "summary": "Playwright com browser instalado reservado ao CI da PR."
+      "result": "NOT_EXECUTED",
+      "summary": "Execução em navegador reservada ao CI da PR."
     }
   ],
   "criteria": {
@@ -160,14 +148,18 @@
     "AC-GEO-0302-GATE-04": "PENDING_CI_RUN",
     "AC-GEO-0302-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
   },
+  "contracts": "N/A para o ajuste no adaptador de apresentação. Nenhum schema, API pública ou migration afetado.",
+  "fixture_sha256": {
+    "tests/fixtures/geo/geo-0302/manifest.json": "f5bcb795424e3b8856eac58b3fa0e58deb3b943d1b1cc72f918f53b6cdc4c107",
+    "tests/fixtures/geo/geo-0303/manifest.json": "da418b6d2d120d35e446745526d2d464d64548b8d04ac2e56603831852ed9e45"
+  },
   "notes": [
-    "maplibre-gl 6.20.0 exato; transitivas MIT/ISC/BSD (zustand, pbf, earcut etc.). license-policy.yaml não precisou de alteração: make supply-chain passa.",
-    "playwright.config.ts não alterado.",
-    "Contagens esperadas em 10-audit/occurrence_dependencies.py (só dado, gerado por make audit-sync): linhas do plano 2836->2842 (+6: 3 PHASE_F_ADMIN = apps/web/package.json, pnpm-lock.yaml, apps/web/src/app/page.tsx; 3 DELIVERY = geo_0301 .tsx/.test.tsx/spec.ts); PHASE_F_ADMIN 1456->1459, DELIVERY 1097->1100, EVIDENCE 283 inalterado. Registro de colisões: +3 linhas (FCR-074..076) para os arquivos da GEO-0301 compartilhados, vindas da seção Colisões reconciliadas do file plan; nenhuma colisão removida.",
-    "Camada XYZ: URL nunca exibida nem logada (só hostname); erros de tiles usam mensagem genérica."
+    "Vitest GEO-0302: 15 casos existentes e 3 regressões, total de 18. GEO-0303 mantém 26 casos.",
+    "Plano de arquivos: 2874 → 2882 linhas, com 1488 → 1496 linhas PHASE_F_ADMIN. As oito adições são o teste de Catalog, o brief de GEO-0302 e seis registros de auditoria derivados. DELIVERY permanece em 1103, EVIDENCE em 283 e colisões em 75.",
+    "Os testes do mapa usam mock. A resposta do worker no navegador e a renderização do mapa aguardam E2E."
   ],
-  "rollback": "Antes da publicação, descartar o diff isolado da tarefa. Após integração, reverter o commit em PR revisada. Sem migrations ou dados.",
-  "handoff": "O vmpipe publica com Closes #145. CI da PR (incluindo Playwright com browser) e aprovação do Owner pendentes conforme ADR-084.",
+  "rollback": "Antes da publicação, descartar apenas o diff isolado da tarefa. Após integração, reverter o commit em PR revisada. Sem migrations ou dados persistidos.",
+  "handoff": "Vmpipe publica com Refs #302. CI, revisão cruzada por IA e aprovação explícita do Owner ficam pendentes para integração conforme ADR-084.",
   "adrs": [
     "ADR-001",
     "ADR-073",

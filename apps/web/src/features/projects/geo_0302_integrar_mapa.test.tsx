@@ -12,6 +12,8 @@ const state = vi.hoisted(() => ({
   instances: [] as unknown[],
   fail: false,
   options: [] as Record<string, unknown>[],
+  order: [] as string[],
+  setWorkerUrl: vi.fn(),
   protocols: new Map<string, AddProtocolAction>(),
 }));
 
@@ -26,6 +28,7 @@ vi.mock("maplibre-gl", () => {
     layerIds: string[];
     sources = new Map<string, { tiles: string[]; setTiles: ReturnType<typeof vi.fn> }>();
     constructor(options: { style: { layers: { id: string }[] } } & Record<string, unknown>) {
+      state.order.push("map");
       if (state.fail) {
         throw new Error("WebGL indisponível");
       }
@@ -57,6 +60,7 @@ vi.mock("maplibre-gl", () => {
   }
   return {
     Map: FakeMap,
+    setWorkerUrl: state.setWorkerUrl,
     addProtocol: (protocol: string, loader: AddProtocolAction) => { state.protocols.set(protocol, loader); },
     removeProtocol: (protocol: string) => { state.protocols.delete(protocol); },
   };
@@ -107,6 +111,9 @@ const lastMap = () => state.instances[state.instances.length - 1] as Fake;
 beforeEach(() => {
   state.instances.length = 0;
   state.options.length = 0;
+  state.order.length = 0;
+  state.setWorkerUrl.mockReset();
+  state.setWorkerUrl.mockImplementation(() => { state.order.push("worker"); });
   state.fail = false;
 });
 
@@ -270,9 +277,37 @@ describe("MapView layers and errors", () => {
     const { unmount } = render(<MapView />);
     await waitFor(() => { expect(state.instances).toHaveLength(1); });
     const map = lastMap();
-    act(() => { map.emit("error"); });
+    act(() => { map.emit("error", { sourceId: "geo-xyz", error: new Error("falha") }); });
     expect(screen.getByRole("alert")).toHaveTextContent("não puderam ser carregadas");
     unmount();
     expect(map.removed).toBe(true);
+  });
+});
+
+describe("Regressões do worker e do banner do mapa", () => {
+  it("configura a URL do worker antes de criar o mapa", async () => {
+    render(<MapView />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    expect(state.setWorkerUrl).toHaveBeenCalledTimes(1);
+    expect(state.setWorkerUrl).toHaveBeenCalledWith(expect.stringMatching(/maplibre-gl-worker\.mjs$/));
+    expect(state.order).toEqual(["worker", "map"]);
+  });
+
+  it("não mostra o banner para erros sem sourceId", async () => {
+    render(<MapView />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    act(() => { lastMap().emit("error"); });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("mostra o banner para erro de tile e o limpa ao trocar a camada base", async () => {
+    const xyzUrl = "https://tiles.example.com/{z}/{x}/{y}.png";
+    const layers = selectBase(createDefaultLayers(true), "geo-xyz");
+    const { rerender } = render(<MapView xyzUrl={xyzUrl} layers={layers} />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    act(() => { lastMap().emit("error", { sourceId: "geo-xyz", error: new Error("falha") }); });
+    expect(screen.getByRole("alert")).toHaveTextContent("não puderam ser carregadas");
+    rerender(<MapView xyzUrl={xyzUrl} layers={selectBase(createDefaultLayers(true), "geo-background")} />);
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

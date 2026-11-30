@@ -34,6 +34,7 @@ interface MapOptions {
 const mock = vi.hoisted(() => ({
   options: vi.fn<(options: MapOptions) => void>(),
   addProtocol: vi.fn<(scheme: string, handler: AddProtocolAction) => void>(),
+  setWorkerUrl: vi.fn(),
   setTiles: vi.fn(),
   setLayoutProperty: vi.fn(),
   events: new Map<string, (event?: { sourceId: string }) => void>(),
@@ -41,6 +42,7 @@ const mock = vi.hoisted(() => ({
 
 vi.mock("maplibre-gl", () => ({
   addProtocol: mock.addProtocol,
+  setWorkerUrl: mock.setWorkerUrl,
   Map: class {
     constructor(options: MapOptions) { mock.options(options); }
     on(name: string, handler: (event?: { sourceId: string }) => void) { mock.events.set(name, handler); }
