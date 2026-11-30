@@ -21,6 +21,7 @@ CAPABILITIES = (
     "can_export_composite",
     "can_export_source_pixels",
 )
+OWNER_EXCEPTION_GATED = frozenset({"can_use_for_inference", "can_create_derivative"})
 ARTIFACT_TYPE = "PROVIDER_POLICY"
 MEDIA_TYPE = "application/vnd.geosaas.provider-policy+json"
 TEXT_HASH_PATTERN = re.compile(r"[0-9a-f]{64}")
@@ -64,6 +65,7 @@ class ProviderPolicy:
     default_decision: str = "DENY"
     effective_until: datetime | None = None
     tenant_id: str | None = None
+    owner_exception: bool = False
 
     def __post_init__(self) -> None:
         _require_uuid7(self.artifact_id, "artifact_id")
@@ -83,6 +85,12 @@ class ProviderPolicy:
             raise ValueError("unsupported default_decision")
         if self.tenant_id is not None and not self.tenant_id.strip():
             raise ValueError("tenant_id must not be blank")
+        if not isinstance(self.owner_exception, bool):
+            raise ValueError("owner_exception must be boolean")
+        if self.owner_exception and (
+            not self.required_attestation or self.default_decision == "ALLOW"
+        ):
+            raise ValueError("owner_exception requires required_attestation and never ALLOW")
 
     @property
     def is_visual_only(self) -> bool:
@@ -124,6 +132,10 @@ class ProviderPolicy:
         needs_attestation = (
             self.required_attestation or self.default_decision == "REQUIRE_ATTESTATION"
         )
+        if self.owner_exception and capability not in OWNER_EXCEPTION_GATED:
+            # Owner exception gates only inference/derivative; the policy flag, not the
+            # attestation, still decides whether the capability exists at all.
+            needs_attestation = False
         if getattr(self, capability) is not True:
             return "DENY"
         if capability == "can_cache_temporarily" and not (
