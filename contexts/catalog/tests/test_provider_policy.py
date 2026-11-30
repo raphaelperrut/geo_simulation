@@ -345,6 +345,9 @@ def test_license_acceptance_audit_record_and_versioned_outbox_payload(
     )
     for accepted in (attestation, renewed):
         row = asdict(accepted)
+        # ADR-085: terms binding fields are domain-only, absent from the public contract.
+        for domain_only in ("terms_id", "terms_version", "accepted_capabilities", "bbox"):
+            row.pop(domain_only)
         row.update(
             attestation_id=str(accepted.attestation_id),
             attested_at=accepted.attested_at.isoformat(),

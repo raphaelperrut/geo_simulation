@@ -103,7 +103,8 @@ CREATE TABLE data_source (data_source_id TEXT PRIMARY KEY, tenant_id TEXT NOT NU
     created_at TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE (tenant_id, source_id));
 CREATE TABLE license_attestation (attestation_id TEXT PRIMARY KEY, provider_policy_id TEXT,
     provider_id TEXT, policy_version TEXT, attested_by TEXT, attested_at TEXT, tenant_id TEXT,
-    project_id TEXT, source_id TEXT, text_hash TEXT, valid_until TEXT);
+    project_id TEXT, source_id TEXT, text_hash TEXT, valid_until TEXT, terms_id TEXT,
+    terms_version INTEGER, accepted_capabilities TEXT, bbox TEXT);
 CREATE TABLE edit_job (edit_job_id TEXT PRIMARY KEY, edit_session_id TEXT NOT NULL,
     tenant_id TEXT NOT NULL, organization_id TEXT NOT NULL, project_id TEXT NOT NULL,
     operation_kind TEXT NOT NULL, status TEXT NOT NULL, version INTEGER NOT NULL,
@@ -122,6 +123,7 @@ class PercentConnection:
 
     def __init__(self) -> None:
         self.raw = sqlite3.connect(":memory:")
+        self.raw.create_function("ST_AsEWKT", 1, lambda value: value)  # PostGIS function double
         self.raw.executescript(SCHEMA)
         self.statements: list[str] = []
 
