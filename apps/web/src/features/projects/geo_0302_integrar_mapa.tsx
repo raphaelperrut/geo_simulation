@@ -291,7 +291,7 @@ function attachEvents(
       if (isSatelliteActive(layersRef.current)) set({ satelliteError: true, satelliteLoading: false });
       return;
     }
-    set({ error: TILE_ERROR_TEXT });
+    if ("sourceId" in event) set({ error: TILE_ERROR_TEXT });
   });
 }
 
@@ -333,10 +333,15 @@ function useMapLayers(
 ) {
   const layersRef = useRef(layers);
   useEffect(() => {
-    const wasSatelliteActive = isSatelliteActive(layersRef.current);
+    const previous = layersRef.current;
+    const wasSatelliteActive = isSatelliteActive(previous);
+    const previousBase = previous.find((layer) => layer.tipo === "base" && layer.visivel)?.id;
     layersRef.current = layers;
     if (wasSatelliteActive && !isSatelliteActive(layers)) {
       set({ satelliteError: false, satelliteLoading: false });
+    }
+    if (layers.find((layer) => layer.tipo === "base" && layer.visivel)?.id !== previousBase) {
+      set({ error: null });
     }
     if (mapRef.current !== null) {
       syncCustom(layers);
@@ -456,6 +461,7 @@ function useMapLibre(
     const start = async () => {
       try {
         const maplibre = await import("maplibre-gl");
+        maplibre.setWorkerUrl(new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).toString());
         if (cancelled || containerRef.current === null) return;
         const map = createMap(maplibre, containerRef.current, xyz, satellite, layersRef.current);
         mapRef.current = map;
