@@ -69,7 +69,7 @@ describe("modal de responsabilidade (GEO-0401)", () => {
     expect(aceitarBtn).toBeDisabled();
   });
 
-  it("aceitar habilita Editar e devolve o foco a ele; clicar só mostra a mensagem, sem rede", async () => {
+  it("em fonte sem VIEW_ONLY, aceitar habilita Editar e clicar só mostra a mensagem, sem rede", async () => {
     const user = userEvent.setup();
     render(<Harness />);
     await aceitar(user);
@@ -125,7 +125,7 @@ describe("teclado e foco", () => {
 
 });
 
-describe("aceite por fonte e sem persistência", () => {
+describe("aceite por fonte", () => {
   it("troca de fonte zera o aceite, re-bloqueia Editar e avisa; A→B→A exige novo aceite", async () => {
     const user = userEvent.setup();
     render(<Harness />);
@@ -134,36 +134,50 @@ describe("aceite por fonte e sem persistência", () => {
     await user.click(screen.getByRole("button", { name: "trocar fonte" }));
     expect(editar()).toBeDisabled();
     expect(screen.getByTestId("editar-aviso")).toHaveTextContent("aceite foi zerado");
-    expect(editar()).toHaveAccessibleDescription(/Google Satellite/);
+    expect(abrir()).toHaveAccessibleName("Ler e aceitar os termos");
     await user.click(screen.getByRole("button", { name: "trocar fonte" }));
     expect(editar()).toBeDisabled();
     await aceitar(user);
     expect(editar()).toBeEnabled();
   });
 
-  it("aceite por fonte: Google Satellite informa VIEW_ONLY e não sugere permissão", async () => {
+  it("Google Satellite registra o aceite e mantém Editar desabilitado com o motivo VIEW_ONLY", async () => {
     const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(screen.getByRole("button", { name: "trocar fonte" }));
+    render(<ResponsibilityEditor source={B} />);
+    const motivo = "Camada somente visualização (VIEW_ONLY): edição indisponível.";
+    expect(editar()).toBeDisabled();
+    expect(editar()).toHaveAccessibleDescription(motivo);
     await user.click(abrir());
+    const dialog = screen.getByRole("dialog");
     const restricao = screen.getByTestId("modal-restricao");
-    expect(restricao).toHaveTextContent("somente visualização (VIEW_ONLY)");
+    expect(restricao).toHaveTextContent(motivo);
+    expect(restricao).toHaveTextContent("O botão Editar continua desabilitado após o aceite.");
     expect(restricao).toHaveTextContent("não habilita edição, captura nem exportação");
     expect(restricao).toHaveTextContent("403");
-  });
 
-  it("sem persistência: remontar zera o aceite", async () => {
-    const user = userEvent.setup();
-    const first = render(<Harness />);
-    await aceitar(user);
-    expect(editar()).toBeEnabled();
-    first.unmount();
-    render(<Harness />);
+    await waitFor(() => { expect(within(dialog).getByRole("checkbox")).toBeEnabled(); });
+    await user.click(within(dialog).getByRole("checkbox", { name: "Li e aceito os termos" }));
+    await user.click(within(dialog).getByRole("button", { name: "Aceitar" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    const rever = screen.getByRole("button", { name: "Rever termos" });
+    expect(rever).toHaveFocus();
     expect(editar()).toBeDisabled();
-    expect(localStorage.length).toBe(0);
-    expect(sessionStorage.length).toBe(0);
+    expect(editar()).toHaveAccessibleDescription(motivo);
+    await user.click(editar());
+    expect(screen.getByTestId("editar-status")).toBeEmptyDOMElement();
   });
+});
 
+it("sem persistência: remontar zera o aceite", async () => {
+  const user = userEvent.setup();
+  const first = render(<Harness />);
+  await aceitar(user);
+  expect(editar()).toBeEnabled();
+  first.unmount();
+  render(<Harness />);
+  expect(editar()).toBeDisabled();
+  expect(localStorage.length).toBe(0);
+  expect(sessionStorage.length).toBe(0);
 });
 
 describe("integridade dos termos", () => {

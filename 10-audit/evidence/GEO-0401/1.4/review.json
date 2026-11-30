@@ -12,7 +12,7 @@
   "closure_authority": "YES",
   "closes_issue": false,
   "scope": "Somente frontend; aceite em memória, sem chamadas de rede; proteção real = guarda do servidor (403).",
-  "recorded_at_utc": "2026-11-30T14:30:00Z",
+  "recorded_at_utc": "2026-11-30T15:54:35Z",
   "baseline_sha": "39dabe07c67ea6f153e9ea360954b9a1f88aa377",
   "branch": "vmpipe/1064db164736",
   "commit": null,

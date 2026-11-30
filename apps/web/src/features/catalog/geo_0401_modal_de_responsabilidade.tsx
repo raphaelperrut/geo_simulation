@@ -73,6 +73,7 @@ const MODAL_CSS = `
 `;
 
 const FOCUSABLE = "button:not(:disabled),input:not(:disabled),[href],[tabindex]:not([tabindex='-1'])";
+const VIEW_ONLY_REASON = "Camada somente visualização (VIEW_ONLY): edição indisponível.";
 
 function trapTab(event: KeyboardEvent<HTMLDivElement>, dialog: HTMLDivElement): void {
   const items = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)];
@@ -96,7 +97,7 @@ function Restriction({ source }: { readonly source: ResponsibilitySource }) {
     <p className="geo-resp__restriction" data-testid="modal-restricao">
       Fonte ativa: <strong>{source.nome}</strong>.{" "}
       {source.policy === "VIEW_ONLY"
-        ? "Esta fonte é somente visualização (VIEW_ONLY): edição, captura e exportação não são permitidas."
+        ? `${VIEW_ONLY_REASON} O botão Editar continua desabilitado após o aceite.`
         : "O aceite vale só para esta fonte, fica apenas nesta página e é perdido ao recarregar."}{" "}
       O aceite não habilita edição, captura nem exportação; a proteção real é a guarda do servidor (403).
     </p>
@@ -171,7 +172,7 @@ export function ResponsibilityModal({ source, terms = INTERNAL_TERMS, integrity,
   );
 }
 
-/** Foco: ao fechar o modal volta ao gatilho (cancelar) ou ao "Editar" (aceite). */
+/** Foco: ao fechar o modal volta ao gatilho ou ao "Editar" quando habilitado pelo aceite. */
 function useFocusReturn(open: boolean) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const editRef = useRef<HTMLButtonElement | null>(null);
@@ -191,6 +192,8 @@ export function ResponsibilityEditor({ source, terms = INTERNAL_TERMS }: {
 }) {
   const uid = useId();
   const gate = useResponsibilityGate(source.id, terms);
+  const viewOnly = source.policy === "VIEW_ONLY";
+  const canEdit = gate.accepted && !viewOnly;
   const [open, setOpen] = useState(false);
   const { triggerRef, editRef, returnTo } = useFocusReturn(open);
   const close = (after: "trigger" | "edit") => {
@@ -206,17 +209,17 @@ export function ResponsibilityEditor({ source, terms = INTERNAL_TERMS }: {
       <button ref={triggerRef} type="button" aria-haspopup="dialog" onClick={() => { setOpen(true); }}>
         {gate.accepted ? "Rever termos" : "Ler e aceitar os termos"}
       </button>
-      <button ref={editRef} type="button" disabled={!gate.accepted} aria-describedby={`${uid}-motivo`} onClick={gate.edit}>
+      <button ref={editRef} type="button" disabled={!canEdit} aria-describedby={`${uid}-motivo`} onClick={gate.edit}>
         Editar
       </button>
       <p id={`${uid}-motivo`} className="geo-resp__reason" data-testid="editar-motivo">
-        {gate.accepted ? `Termos aceitos para ${source.nome} (apenas nesta página).` : reason}
+        {viewOnly ? VIEW_ONLY_REASON : gate.accepted ? `Termos aceitos para ${source.nome} (apenas nesta página).` : reason}
       </p>
-      <p role="status" aria-live="polite" data-testid="editar-status">{gate.editClicked ? "Edição ainda não disponível" : ""}</p>
+      <p role="status" aria-live="polite" data-testid="editar-status">{canEdit && gate.editClicked ? "Edição ainda não disponível" : ""}</p>
       <p role="status" aria-live="polite" data-testid="editar-aviso">{gate.notice}</p>
       {open && (
         <ResponsibilityModal source={source} terms={terms} integrity={gate.integrity} onClose={() => { close("trigger"); }}
-          onAccept={() => { gate.accept(); close("edit"); }} />
+          onAccept={() => { gate.accept(); close(viewOnly ? "trigger" : "edit"); }} />
       )}
     </section>
   );
