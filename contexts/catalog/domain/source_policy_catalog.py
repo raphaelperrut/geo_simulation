@@ -14,6 +14,7 @@ from contexts.catalog.domain.provider_policy import ProviderPolicy
 
 _EFFECTIVE = datetime(2026, 11, 30, tzinfo=UTC)
 _SHORT_TTL = 300
+_GATED = frozenset({"can_use_for_inference", "can_create_derivative"})
 
 
 class SourcePolicyCategory(StrEnum):
@@ -41,6 +42,7 @@ def _google_v2() -> ProviderPolicy:
         maximum_cache_ttl_seconds=_SHORT_TTL,
         required_attestation=True,
         owner_exception=True,
+        attestation_gated_capabilities=_GATED,
     )
 
 
@@ -54,13 +56,14 @@ def _baseline(n: int, category: SourcePolicyCategory) -> ProviderPolicy:
         can_view=True,
         can_cache_temporarily=True,
         can_persist_source_pixels=False,
-        can_use_for_inference=False,
-        can_create_derivative=False,
+        can_use_for_inference=True,
+        can_create_derivative=True,
         can_export_composite=False,
         can_export_source_pixels=False,
         maximum_cache_ttl_seconds=_SHORT_TTL,
-        required_attestation=False,
+        required_attestation=True,
         default_decision="DENY",
+        attestation_gated_capabilities=_GATED,
     )
 
 

@@ -26,12 +26,12 @@ CTX: dict[str, Any] = {
 }
 
 
-def attestation(**over: object) -> LicenseAttestation:
+def attestation(policy: ProviderPolicy = GOOGLE, **over: object) -> LicenseAttestation:
     base = {
         "attestation_id": UUID("01930000-0000-7000-8000-000000009999"),
-        "provider_policy_id": GOOGLE.provider_policy_id,
-        "provider_id": GOOGLE.provider_id,
-        "policy_version": GOOGLE.policy_version,
+        "provider_policy_id": policy.provider_policy_id,
+        "provider_id": policy.provider_id,
+        "policy_version": policy.policy_version,
         "attested_by": "u1",
         "attested_at": datetime(2026, 11, 30, tzinfo=UTC),
         "tenant_id": "t1",
@@ -93,21 +93,41 @@ def test_cache_requires_short_ttl() -> None:
     assert GOOGLE.evaluate("can_cache_temporarily", AT, cache_age_seconds=ttl) == "DENY"
 
 
-def test_other_categories_conservative_baseline() -> None:
+def test_all_categories_use_v2_matrix() -> None:
     for category in SourcePolicyCategory:
-        if category is SourcePolicyCategory.GOOGLE_SATELLITE:
-            continue
         policy = CATALOG.for_category(category)
-        assert policy is not None and not policy.owner_exception
+        assert policy is not None
+        assert policy.owner_exception == (category is SourcePolicyCategory.GOOGLE_SATELLITE)
+        assert policy.required_attestation
+        assert policy.attestation_gated_capabilities == frozenset(
+            {"can_use_for_inference", "can_create_derivative"}
+        )
+        scoped = replace(policy, tenant_id="t1")
         assert policy.evaluate("can_view", AT) == "ALLOW"
+        assert policy.evaluate("can_cache_temporarily", AT, cache_age_seconds=1) == "ALLOW"
+        for cap in ("can_use_for_inference", "can_create_derivative"):
+            assert policy.evaluate(cap, AT) == "REQUIRE_ATTESTATION"
+            att = attestation(policy)
+            assert scoped.evaluate(cap, AT, att, expected_text_hash="a" * 64, **CTX) == "ALLOW"
         for cap in (
             "can_persist_source_pixels",
-            "can_use_for_inference",
-            "can_create_derivative",
             "can_export_composite",
             "can_export_source_pixels",
         ):
             assert policy.evaluate(cap, AT) == "DENY"
+            att = attestation(policy)
+            assert scoped.evaluate(cap, AT, att, expected_text_hash="a" * 64, **CTX) == "DENY"
+
+
+def test_policy_without_gated_field_keeps_legacy_behavior() -> None:
+    legacy = replace(GOOGLE, attestation_gated_capabilities=None, owner_exception=False)
+    assert legacy.evaluate("can_view", AT) == "REQUIRE_ATTESTATION"
+    assert legacy.evaluate("can_use_for_inference", AT) == "REQUIRE_ATTESTATION"
+
+
+def test_gated_capabilities_must_be_known() -> None:
+    with pytest.raises(ValueError):
+        replace(GOOGLE, attestation_gated_capabilities=frozenset({"bogus"}))
 
 
 def test_owner_exception_invariants() -> None:

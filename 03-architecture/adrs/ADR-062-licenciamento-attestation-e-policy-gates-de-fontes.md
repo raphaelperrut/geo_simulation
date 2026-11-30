@@ -74,6 +74,8 @@ Policy anterior permanece para explicar decisões históricas, mas novas ações
 - a exceção é decisão de política e não relaxa a validação de URL/fonte.
 - risco de termos de uso do provedor: assumido pelo dono.
 - `owner_exception` é campo exclusivo do domínio Python (ADR-085); contrato público e schema permanecem inalterados.
+- ajuste do dono (2026-11-30): todas as categorias do catálogo (Google, serviço de tiles custom, mosaico local, fonte pública, fonte do usuário) usam a matriz v2; `owner_exception=true` só no Google. O escopo do aceite é o campo exclusivo do domínio `attestation_gated_capabilities` (inferência e derivado); `owner_exception` não altera esse escopo.
+- `license_text_hash` dos termos internos é SHA-256 sem chave (hex minúsculo, 64) do texto UTF-8; hash nulo, malformado ou divergente é inválido (fail-closed).
 
 ## Rastreabilidade
 
