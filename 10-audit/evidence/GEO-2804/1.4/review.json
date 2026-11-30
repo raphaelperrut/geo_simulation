@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-2804",
+  "github_issue": 155,
+  "occurrence": "GEO-2804@1.4",
+  "occurrence_role": "POLICY_OWNER",
+  "task": "1064db164736",
+  "lineage": "vmpipe:1064db164736",
+  "writer": "Claude/vmpipe",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "scope": "Parte web apenas; persistência/banco/aceite por usuário no servidor adiados pelo dono (decisão 1).",
+  "recorded_at_utc": "2026-11-30T14:30:00Z",
+  "baseline_sha": "39dabe07c67ea6f153e9ea360954b9a1f88aa377",
+  "branch": "vmpipe/1064db164736",
+  "commit": null,
+  "pr": null,
+  "pr_title": "feat(web): modal de responsabilidade e termos versionados [GEO-0401]",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "browser": "indisponível; E2E NOT_EXECUTED"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0401@1.4.md",
+    "08-delivery/briefs/GEO-2804@1.4.md",
+    "08-delivery/file-plans/GEO-0401.md",
+    "08-delivery/file-plans/GEO-2804.md",
+    "08-delivery/issues/GEO-0401.md",
+    "08-delivery/issues/GEO-2804.md",
+    "08-delivery/test-plans/GEO-0401.md",
+    "08-delivery/test-plans/GEO-2804.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0401/1.4/review.json",
+    "10-audit/evidence/GEO-2804/1.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0401_modal_de_responsabilidade.spec.ts",
+    "apps/web/e2e/geo_2804_termos_internos.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0401_modal_de_responsabilidade.test.tsx",
+    "apps/web/src/features/catalog/geo_0401_modal_de_responsabilidade.tsx",
+    "apps/web/src/features/catalog/geo_2804_termos_internos.test.tsx",
+    "apps/web/src/features/catalog/geo_2804_termos_internos.tsx"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-30T14:18:58Z",
+      "finished_at_utc": "2026-11-30T14:19:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram (inclui os arquivos novos de apps/web)."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-30T14:19:01Z",
+      "finished_at_utc": "2026-11-30T14:19:04Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc e mypy --strict passaram."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run src/features/catalog/geo_0401_modal_de_responsabilidade.test.tsx src/features/catalog/geo_2804_termos_internos.test.tsx",
+      "started_at_utc": "2026-11-30T14:19:04Z",
+      "finished_at_utc": "2026-11-30T14:19:05Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "25 testes aprovados (13 + 12)."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run",
+      "started_at_utc": "2026-11-30T14:19:05Z",
+      "finished_at_utc": "2026-11-30T14:19:08Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "133 testes aprovados em 7 arquivos."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 exec next build",
+      "started_at_utc": "2026-11-30T14:19:08Z",
+      "finished_at_utc": "2026-11-30T14:19:11Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Build do Next.js concluído (rotas / e /_not-found)."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make audit-sync && .venv/bin/python 10-audit/sync_contract_registry.py && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-30T14:20:06Z",
+      "finished_at_utc": "2026-11-30T14:20:09Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registros derivados regenerados; PASS documental."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-11-30T14:20:09Z",
+      "finished_at_utc": "2026-11-30T14:20:57Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suites unittest e validate_architecture_docs.py --check concluídos (a saída 'matrix missing' é de caso negativo esperado)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox (F10l)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suite completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI por decisão do Owner para o sandbox (F10l)."
+    },
+    {
+      "command": "pnpm e2e (playwright)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "summary": "Specs criados; sem navegador no sandbox."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-2804-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Vitest local passou (modal/termos/hash/sem fetch). E2E NOT_EXECUTED. Persistência adiada."
+    },
+    {
+      "criterion_id": "AC-GEO-2804-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Depende do CI e do E2E. Parte de persistência da GEO-2804 não implementada."
+    },
+    {
+      "criterion_id": "AC-GEO-2804-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Suíte pytest completa e make doctor aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-2804-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan e test plan reconciliados; make audit-sync e make test sem diff."
+    },
+    {
+      "criterion_id": "AC-GEO-2804-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Comandos locais com exit 0; CI pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-2804-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Publicação a cargo do vmpipe. Rollback: reverter o diff isolado (NOT_EXECUTED)."
+    }
+  ],
+  "handoff": {
+    "summary": "Modal de responsabilidade, botão Editar e termos 0-provisorio com hash SHA-256 verificado (fail-closed), só frontend.",
+    "dependencies": [],
+    "adrs": [
+      "ADR-084"
+    ],
+    "public_contract": null,
+    "findings": [],
+    "pending": "CI (pytest completo, make doctor), E2E em navegador; persistência/banco da GEO-2804.",
+    "next_owner": "vmpipe para publicação/CI",
+    "rollback": {
+      "pre_merge": "Reverter o diff isolado da tarefa.",
+      "post_merge": "Reversão revisada em branch dedicada.",
+      "status": "NOT_EXECUTED"
+    }
+  }
+}
