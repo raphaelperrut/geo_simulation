@@ -24,7 +24,7 @@
     "doctor": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/toolchain/doctor.py",
     "premodularity": "node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\"",
     "modularity": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_modularity.py",
-    "presetup": "uv sync --locked --group dev --group audit --group api --group postgres --python 3.12.10 --no-python-downloads --no-managed-python",
+    "presetup": "uv sync --locked --group dev --group audit --group api --group postgres --group raster --python 3.12.10 --no-python-downloads --no-managed-python",
     "setup": "corepack pnpm@11.15.0 install --frozen-lockfile"
   },
   "devDependencies": {
