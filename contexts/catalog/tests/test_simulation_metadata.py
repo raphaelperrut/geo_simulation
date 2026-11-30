@@ -20,8 +20,12 @@ VALID = SimulationMetadata(
     project_id="proj",
     created_by="u1",
     created_at=datetime(2026, 1, 1, tzinfo=UTC),
+    output_sha256="a" * 64,
+    output_media_type="image/png",
     prompt_text=PROMPT,
     prompt_sha256=hashlib.sha256(PROMPT.encode("utf-8")).hexdigest(),
+    engine_name="engine",
+    engine_version="1.0",
     seed=42,
     parameters={"steps": 30, "nested": {"scale": [1, 2.5]}},
 )
@@ -36,10 +40,6 @@ def test_minimal_and_complete_records_build() -> None:
     full = replace(
         VALID,
         source_id="src",
-        output_sha256="A" * 64,
-        output_media_type="image/png",
-        engine_name="engine",
-        engine_version="1.0",
         correlation_id="corr",
         seed=-(2**63),
     )
@@ -60,12 +60,19 @@ def test_prompt_hash_must_match_prompt_text() -> None:
         replace(VALID, prompt_text=PROMPT + " ")
 
 
-@pytest.mark.parametrize("digest", ["abc", "g" * 64, "a" * 63, None])
-def test_digests_must_be_64_hex(digest: Any) -> None:
+@pytest.mark.parametrize("digest", ["abc", "g" * 64, "a" * 63, VALID.prompt_sha256.upper(), None])
+def test_digests_must_be_64_lowercase_hex(digest: Any) -> None:
     with pytest.raises(ValueError, match="SHA-256"):
         replace(VALID, prompt_sha256=digest)
     with pytest.raises(ValueError, match="SHA-256"):
-        replace(VALID, output_sha256=digest if digest is not None else "z")
+        replace(VALID, output_sha256=digest)
+
+
+@pytest.mark.parametrize("field", ["output_media_type", "engine_name", "engine_version"])
+@pytest.mark.parametrize("value", [None, " "])
+def test_output_and_engine_text_are_required(field: str, value: Any) -> None:
+    with pytest.raises(ValueError, match=field):
+        replace(VALID, **{field: value})
 
 
 @pytest.mark.parametrize("text", ["", "   "])
@@ -89,15 +96,26 @@ def test_seed_must_be_a_bigint(seed: Any) -> None:
     "parameters",
     [
         {"api_key": "x"},
-        {"Access_Token": "x"},
-        {"nested": {"client_secret": 1}},
+        {"accessToken": "x"},
+        {"nested": {"client-secret": 1}},
         {"items": [{"password": "x"}]},
         {"Authorization": "Bearer x"},
+        {"APIKEY": "x"},
+        {"db.passwd": "x"},
+        {"clientAuth": "x"},
+        {"clientCredential": "x"},
+        {"serviceCredentials": "x"},
     ],
 )
 def test_secret_like_parameter_keys_are_rejected(parameters: dict[str, Any]) -> None:
     with pytest.raises(ValueError, match="secret"):
         replace(VALID, parameters=parameters)
+
+
+@pytest.mark.parametrize("key", ["max_tokens", "keyframe", "monkey"])
+def test_keys_without_secret_parts_are_accepted(key: str) -> None:
+    parameters = {"nested": [{key: 1}]}
+    assert replace(VALID, parameters=parameters).parameters == parameters
 
 
 @pytest.mark.parametrize("parameters", [[1], "x", None, {"a": object()}, {"a": float("nan")}])
@@ -118,8 +136,6 @@ def test_identity_and_time_rules() -> None:
         replace(VALID, created_at=datetime(2026, 1, 1))
     with pytest.raises(ValueError, match="project_id"):
         replace(VALID, project_id=" ")
-    with pytest.raises(ValueError, match="engine_name"):
-        replace(VALID, engine_name="")
 
 
 def test_repository_is_append_only() -> None:

@@ -8,7 +8,11 @@
   "required": [
     "simulation_id",
     "label",
+    "output_sha256",
+    "output_media_type",
     "prompt_sha256",
+    "engine_name",
+    "engine_version",
     "seed",
     "parameters"
   ],
@@ -23,11 +27,17 @@
     },
     "output_sha256": {
       "type": "string",
-      "pattern": "^[0-9a-fA-F]{64}$"
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "output_media_type": {
+      "type": "string",
+      "pattern": "\\S"
     },
     "prompt_sha256": {
       "type": "string",
-      "pattern": "^[0-9a-fA-F]{64}$",
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$",
       "description": "SHA-256 of the exact UTF-8 bytes of the prompt text. The PromptBundle shape is owned by contexts/ai/contracts-public/PROMPT_BUNDLE.md."
     },
     "prompt_bundle": {
@@ -36,6 +46,16 @@
     "model_manifest": {
       "$ref": "https://schemas.geosaas.local/v2/model-manifest.schema.json"
     },
+    "engine_name": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Recorded engine name. See contexts/ai/contracts-public/MODEL_MANIFEST.md."
+    },
+    "engine_version": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Recorded engine version. See contexts/ai/contracts-public/MODEL_MANIFEST.md."
+    },
     "seed": {
       "type": "integer",
       "minimum": -9223372036854775808,
@@ -43,7 +63,7 @@
     },
     "parameters": {
       "type": "object",
-      "description": "JSON object up to 16 KB. Keys containing key, token, secret, password or authorization are rejected."
+      "description": "JSON object up to 16 KB. At any depth, split keys at underscores, hyphens, dots and camelCase boundaries and lowercase the parts. Reject parts equal to key, apikey, token, secret, password, passwd, authorization, auth, credential or credentials."
     }
   }
 }

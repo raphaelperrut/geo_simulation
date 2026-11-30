@@ -64,10 +64,6 @@ def test_round_trip_and_tenant_isolation(
         metadata,
         simulation_id=_uuid7(),
         source_id=None,
-        output_sha256=None,
-        output_media_type=None,
-        engine_name=None,
-        engine_version=None,
         correlation_id=None,
     )
     with transactions.transaction("local") as connection:

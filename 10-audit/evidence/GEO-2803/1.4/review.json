@@ -222,5 +222,108 @@
       "post_merge": "Reversão revisada em branch dedicada. O SQL de rollback da migração só vale para o scaffold local vazio.",
       "status": "NOT_EXECUTED"
     }
-  }
+  },
+  "adjustments": [
+    {
+      "id": "F10k",
+      "writer": "Codex/vmpipe",
+      "recorded_at_utc": "2026-11-30T12:18:42.669935Z",
+      "baseline_sha": "73068bc1f610a605e4c7af035dadac60a434c998",
+      "implementation_status": "IMPLEMENTED_PENDING_CI",
+      "summary": "Campos de saída e engine obrigatórios, hashes minúsculos e filtro de segredos por partes da chave.",
+      "changed_files": [
+        "05-contracts/geo_2803_metadados_de_simulacao.json",
+        "08-delivery/test-plans/GEO-2803.md",
+        "10-audit/evidence/GEO-2803/1.4/review.json",
+        "contexts/ai/contracts-public/geo_2803_metadados_de_simulacao.json",
+        "contexts/catalog/domain/simulation_metadata.py",
+        "contexts/catalog/tests/test_simulation_metadata.py",
+        "migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql",
+        "platform/geo-primitives/contracts/geo_2803_metadados_de_simulacao.json",
+        "tests/integration/database/test_geo_2803_metadados_de_simulacao_persistence.py"
+      ],
+      "migration": {
+        "version": "0008",
+        "path": "migrations/bootstrap/0008_geo_2803_metadados_de_simulacao.sql",
+        "lineage": "GEO-2803@1.4",
+        "sha256": "bb592061a4970fd24ee56d94a45ce7c2ba97eac9e5d0cb06c98cd07650780543",
+        "applied_to_postgis_in_sandbox": false
+      },
+      "commands": [
+        {
+          "command": "env UV_NO_CACHE=1 make lint",
+          "started_at_utc": "2026-11-30T12:17:23.891810828Z",
+          "finished_at_utc": "2026-11-30T12:17:27.549946522Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "Ruff e ESLint passaram."
+        },
+        {
+          "command": "env UV_NO_CACHE=1 make typecheck",
+          "started_at_utc": "2026-11-30T12:17:27.551895921Z",
+          "finished_at_utc": "2026-11-30T12:17:29.714240792Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "TypeScript e mypy --strict passaram (203 arquivos Python nos alvos de produto)."
+        },
+        {
+          "command": ".venv/bin/python -m pytest -q -m unit contexts/catalog/tests/test_simulation_metadata.py",
+          "started_at_utc": "2026-11-30T12:17:29.716416152Z",
+          "finished_at_utc": "2026-11-30T12:17:30.178389609Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "46 testes passaram em 0,04 s."
+        },
+        {
+          "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+          "started_at_utc": "2026-11-30T12:17:30.180365271Z",
+          "finished_at_utc": "2026-11-30T12:17:31.747785720Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "162 projeções públicas regeneradas e sincronizadas."
+        },
+        {
+          "command": "env UV_NO_CACHE=1 make audit-sync",
+          "started_at_utc": "2026-11-30T12:17:31.750494626Z",
+          "finished_at_utc": "2026-11-30T12:17:32.330660630Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "Sync dos derivados concluído com \"changed\": []."
+        },
+        {
+          "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+          "started_at_utc": "2026-11-30T12:17:32.332765569Z",
+          "finished_at_utc": "2026-11-30T12:17:32.886853396Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "Validação documental PASS, sem erros ou alterações no resultado versionado."
+        },
+        {
+          "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+          "started_at_utc": "2026-11-30T12:17:32.888782914Z",
+          "finished_at_utc": "2026-11-30T12:17:33.036598656Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "162 de 162 projeções correspondem às fontes, sem divergências."
+        },
+        {
+          "command": "env UV_NO_CACHE=1 make test",
+          "started_at_utc": "2026-11-30T12:17:33.133847146Z",
+          "finished_at_utc": "2026-11-30T12:18:23.028938931Z",
+          "exit_code": 0,
+          "executed": true,
+          "summary": "Suites unittest e validate_architecture_docs.py --check concluídos. O diff versionado foi idêntico antes e depois do comando."
+        },
+        {
+          "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/database/test_geo_2803_metadados_de_simulacao_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+          "started_at_utc": null,
+          "finished_at_utc": null,
+          "exit_code": null,
+          "executed": false,
+          "status": "NOT_EXECUTED",
+          "summary": "Integração PostgreSQL/PostGIS do ajuste F10k reservada ao CI."
+        }
+      ]
+    }
+  ]
 }

@@ -10,14 +10,14 @@ CREATE TABLE tenant_local.simulation_metadata (
     created_by text NOT NULL CHECK (btrim(created_by) <> ''),
     created_at timestamptz NOT NULL,
     label text NOT NULL CHECK (label = 'SYNTHETIC'),
-    output_sha256 text CHECK (output_sha256 IS NULL OR output_sha256 ~ '^[0-9a-fA-F]{64}$'),
-    output_media_type text CHECK (output_media_type IS NULL OR btrim(output_media_type) <> ''),
+    output_sha256 text NOT NULL CHECK (output_sha256 ~ '^[0-9a-f]{64}$'),
+    output_media_type text NOT NULL CHECK (btrim(output_media_type) <> ''),
     prompt_text text NOT NULL CHECK (
         btrim(prompt_text) <> '' AND char_length(prompt_text) BETWEEN 1 AND 4000
     ),
-    prompt_sha256 text NOT NULL CHECK (prompt_sha256 ~ '^[0-9a-fA-F]{64}$'),
-    engine_name text CHECK (engine_name IS NULL OR btrim(engine_name) <> ''),
-    engine_version text CHECK (engine_version IS NULL OR btrim(engine_version) <> ''),
+    prompt_sha256 text NOT NULL CHECK (prompt_sha256 ~ '^[0-9a-f]{64}$'),
+    engine_name text NOT NULL CHECK (btrim(engine_name) <> ''),
+    engine_version text NOT NULL CHECK (btrim(engine_version) <> ''),
     seed bigint NOT NULL,
     parameters jsonb NOT NULL CHECK (
         jsonb_typeof(parameters) = 'object' AND octet_length(parameters::text) <= 16384
