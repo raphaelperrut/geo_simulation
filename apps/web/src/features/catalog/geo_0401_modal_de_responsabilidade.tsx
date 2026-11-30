@@ -59,11 +59,10 @@ export function useResponsibilityGate(sourceId: string, terms: InternalTerms = I
 
 const MODAL_CSS = `
 .geo-resp{display:flex;flex-direction:column;gap:calc(var(--geo-gap) / 2);min-width:0;overflow-wrap:anywhere}
-.geo-resp button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.geo-resp button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer;max-width:100%;overflow-wrap:anywhere}
 .geo-resp button:disabled{color:var(--geo-muted);background:var(--geo-bg);cursor:not-allowed}
-.geo-resp button:focus-visible,.geo-resp input:focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
 .geo-resp__reason{margin:0;color:var(--geo-fg)}
-.geo-resp__backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--geo-gap);background:color-mix(in srgb,var(--geo-fg) 60%,transparent)}
+.geo-resp__backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--geo-gap);background:var(--geo-scrim)}
 .geo-resp__dialog{display:flex;flex-direction:column;gap:var(--geo-gap);box-sizing:border-box;width:min(100%,32rem);max-height:100%;overflow:auto;padding:var(--geo-gap);color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius)}
 .geo-resp__dialog h2{margin:0;font-size:1.125rem}
 .geo-resp__check{display:flex;align-items:center;gap:0.5rem;min-height:var(--geo-touch);cursor:pointer}

@@ -7,11 +7,12 @@ import type { AddProtocolAction } from "maplibre-gl";
 
 type MapEvent = { lngLat: { lng: number; lat: number } } | { sourceId: string; error: Error };
 type Handler = (event: MapEvent) => void;
+type MapOptions = { style: { layers: { id: string; paint?: object }[] } };
 
 const state = vi.hoisted(() => ({
   instances: [] as unknown[],
   fail: false,
-  options: [] as Record<string, unknown>[],
+  options: [] as MapOptions[],
   order: [] as string[],
   setWorkerUrl: vi.fn(),
   protocols: new Map<string, AddProtocolAction>(),
@@ -27,7 +28,7 @@ vi.mock("maplibre-gl", () => {
     removed = false;
     layerIds: string[];
     sources = new Map<string, { tiles: string[]; setTiles: ReturnType<typeof vi.fn> }>();
-    constructor(options: { style: { layers: { id: string }[] } } & Record<string, unknown>) {
+    constructor(options: MapOptions) {
       state.order.push("map");
       if (state.fail) {
         throw new Error("WebGL indisponível");
@@ -56,7 +57,7 @@ vi.mock("maplibre-gl", () => {
     setPaintProperty(...args: unknown[]) { this.paint.set(String(args[0]) + ":" + String(args[1]), args[2]); }
     moveLayer(id: string) { this.moves.push(id); }
     isStyleLoaded() { return true; }
-    remove() { this.removed = true; }
+    remove() { this.removed = true; this.emit("remove"); }
   }
   return {
     Map: FakeMap,
@@ -76,6 +77,7 @@ import {
 } from "./geo_0302_integrar_mapa";
 import { createDefaultLayers, registerLayer, selectBase, setOpacity, setVisible } from "./geo_0305_painel_de_camadas";
 import { createCustomTileSource, CustomTileAccessError } from "../catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
+import { ShellStyles } from "../platform/geo_0301_criar_app_web";
 
 interface Manifest {
   relative_tolerance: number;
@@ -115,6 +117,36 @@ beforeEach(() => {
   state.setWorkerUrl.mockReset();
   state.setWorkerUrl.mockImplementation(() => { state.order.push("worker"); });
   state.fail = false;
+});
+
+it("reads theme tokens at startup and repaints the loaded map in place", async () => {
+  const root = document.documentElement;
+  root.dataset.theme = "light";
+  const { unmount } = render(<><ShellStyles /><MapView /></>);
+  try {
+    await waitFor(() => {
+      const layers = state.options[0]?.style.layers;
+      expect(layers?.find(({ id }) => id === "geo-background")?.paint).toMatchObject({
+        "background-color": "#e8edf2",
+        "background-color-transition": { duration: 0, delay: 0 },
+      });
+      expect(layers?.find(({ id }) => id === "geo-grid")?.paint).toMatchObject({
+        "line-color": "#4a5565",
+        "line-color-transition": { duration: 0, delay: 0 },
+      });
+    });
+    const map = lastMap();
+    act(() => { map.emit("load"); });
+    root.dataset.theme = "dark";
+    await waitFor(() => {
+      expect(map.paint.get("geo-background:background-color")).toBe("#18222C");
+      expect(map.paint.get("geo-grid:line-color")).toBe("#9AA6B4");
+    });
+    expect(state.instances).toHaveLength(1);
+  } finally {
+    unmount();
+    root.removeAttribute("data-theme");
+  }
 });
 
 it("liga a fonte da sessão ao mapa existente e libera a camada, a fonte e o protocolo", async () => {

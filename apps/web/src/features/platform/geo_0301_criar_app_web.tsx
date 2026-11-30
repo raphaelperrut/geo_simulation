@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 
 export type LayersStatus = "empty" | "loading" | "error";
@@ -16,14 +16,32 @@ export interface AppShellProps {
 const PANEL_ID = "painel-lateral";
 
 const SHELL_CSS = `
-:root{--geo-gap:1rem;--geo-bg:#f6f7f9;--geo-surface:#fff;--geo-fg:#14181f;--geo-muted:#4a5565;--geo-border:#c4cad4;--geo-accent:#0b5cad;--geo-error:#a11d1d;--geo-panel-w:18rem;--geo-radius:0.5rem;--geo-touch:2.75rem}
+:root{
+  --geo-gap:1rem;--geo-panel-w:18rem;--geo-radius:0.5rem;--geo-touch:2.75rem;
+  --geo-accent:#2F6FEB;--geo-on-accent:#FFFFFF;--geo-focus:#4C8DFF;--geo-focus-offset:#0D1117;
+  --geo-scrim:rgba(13,17,23,0.6);
+}
+:root,:root[data-theme="dark"]{
+  color-scheme:dark;
+  --geo-bg:#0D1117;--geo-surface:#151B23;--geo-border:#2B3440;--geo-fg:#E6EDF3;--geo-muted:#9AA6B4;
+  --geo-accent-text:#82ADFF;--geo-accent-soft:rgba(47,111,235,0.14);--geo-warn:#F0A54A;--geo-error:#FF7B72;
+  --geo-map-bg:#18222C;--geo-map-grid:#9AA6B4;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --geo-bg:#F4F6F9;--geo-surface:#FFFFFF;--geo-border:#D5DCE4;--geo-fg:#14202B;--geo-muted:#566372;
+  --geo-accent-text:#2358BD;--geo-accent-soft:rgba(47,111,235,0.10);--geo-warn:#B45309;--geo-error:#A11D1D;
+  --geo-map-bg:#e8edf2;--geo-map-grid:#4a5565;
+}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--geo-bg);color:var(--geo-fg);min-height:100vh;display:flex;flex-direction:column}
-:where(a,button,[tabindex]):focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
-.geo-skip-link{position:absolute;left:var(--geo-gap);top:-4rem;background:var(--geo-surface);padding:var(--geo-gap);z-index:10}
+:root :where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2px solid var(--geo-focus);outline-offset:2px;box-shadow:0 0 0 2px var(--geo-focus-offset)}
+.geo-skip-link{position:absolute;left:var(--geo-gap);top:-4rem;background:var(--geo-surface);color:var(--geo-accent-text);padding:var(--geo-gap);z-index:10}
 .geo-skip-link:focus{top:var(--geo-gap)}
-.geo-header{display:flex;align-items:center;gap:var(--geo-gap);padding:0 var(--geo-gap);min-height:var(--geo-touch);background:var(--geo-surface);border-bottom:1px solid var(--geo-border)}
+.geo-header{display:flex;align-items:center;justify-content:space-between;gap:var(--geo-gap);padding:calc(var(--geo-gap) / 2) var(--geo-gap);min-height:var(--geo-touch);background:var(--geo-surface);border-bottom:1px solid var(--geo-border)}
 .geo-title{margin:0;font-size:1.125rem;min-width:0;overflow-wrap:anywhere}
+.geo-theme-toggle,.geo-drawer-toggle{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 calc(var(--geo-gap) / 2);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer;overflow-wrap:anywhere}
+.geo-theme-toggle[aria-pressed="true"]{background:var(--geo-accent-soft)}
 .geo-shell{display:grid;grid-template-columns:var(--geo-panel-w) minmax(0,1fr);gap:var(--geo-gap);padding:var(--geo-gap);flex:1}
 .geo-panel{min-width:0;overflow-y:auto;max-height:calc(100vh - 6rem);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);padding:var(--geo-gap)}
 .geo-panel h2{margin:0 0 var(--geo-gap);font-size:1rem}
@@ -34,7 +52,14 @@ body{margin:0;font-family:system-ui,sans-serif;background:var(--geo-bg);color:va
 .geo-main{min-width:0;display:flex}
 .geo-map{flex:1;min-width:0;min-height:20rem;display:flex;background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);overflow:hidden}
 .geo-map-empty{margin:auto;padding:var(--geo-gap);text-align:center}
-.geo-drawer-toggle{display:none;min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
+.geo-drawer-toggle{display:none;padding:0 var(--geo-gap)}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
 @media (max-width:48rem){
 .geo-shell{grid-template-columns:minmax(0,1fr)}
 .geo-drawer-toggle{display:inline-block}
@@ -44,6 +69,30 @@ body{margin:0;font-family:system-ui,sans-serif;background:var(--geo-bg);color:va
 
 export function ShellStyles() {
   return <style>{SHELL_CSS}</style>;
+}
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
+
+  const toggle = () => {
+    let next: typeof theme = theme === "dark" ? "light" : "dark";
+    try {
+      window.localStorage.setItem("geo-theme", next);
+    } catch {
+      next = "dark";
+    }
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
+  };
+
+  return (
+    <button type="button" className="geo-theme-toggle" aria-pressed={theme === "dark"} onClick={toggle}>
+      Tema escuro
+    </button>
+  );
 }
 
 function LayersList({ layers, status }: { layers: readonly string[]; status: LayersStatus }) {

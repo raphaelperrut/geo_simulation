@@ -113,28 +113,27 @@ export function buildGridGeoJson(stepDeg = 10): GridFeatureCollection {
 
 const INITIAL_CENTER: [number, number] = [-50, -15];
 const INITIAL_ZOOM = 3;
-const FLAT_COLOR = "#e8edf2";
-const GRID_COLOR = "#4a5565";
 
 export const WEBGL_ERROR_TEXT =
   "Não foi possível exibir o mapa. Seu navegador ou dispositivo pode não ter suporte a WebGL. Tente atualizar o navegador ou ativar a aceleração por hardware.";
 export const TILE_ERROR_TEXT = "Algumas imagens do mapa não puderam ser carregadas.";
 
 const MAP_CSS = `
-.geo-mapview{position:relative;flex:1;min-width:0;min-height:20rem;overflow:hidden;background:var(--geo-surface);border-radius:var(--geo-radius)}
+.geo-mapview{position:relative;flex:1;min-width:0;min-height:20rem;overflow:hidden;background:var(--geo-map-bg);border-radius:var(--geo-radius)}
 .geo-mapview__canvas{position:absolute;inset:0}
 .geo-mapview__canvas .maplibregl-canvas{position:absolute;left:0;top:0}
-.geo-mapview__canvas .maplibregl-canvas:focus-visible{outline:3px solid var(--geo-accent);outline-offset:-3px}
+.geo-mapview__canvas .maplibregl-canvas:focus-visible{outline:2px solid var(--geo-focus);outline-offset:-4px;box-shadow:none}
+.geo-mapview__canvas:has(.maplibregl-canvas:focus-visible)::after{content:"";position:absolute;inset:0;border:2px solid var(--geo-focus-offset);pointer-events:none}
 .geo-mapview__overlay{position:absolute;left:var(--geo-gap);right:var(--geo-gap);bottom:var(--geo-gap);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--geo-gap);pointer-events:none}
 .geo-mapview__overlay>*{pointer-events:auto;min-width:0}
 .geo-mapview__info{display:flex;flex-direction:column;gap:0.5rem}
-.geo-mapview__chip{background:rgba(255,255,255,0.92);border:1px solid var(--geo-border);border-radius:var(--geo-radius);padding:0.25rem 0.5rem;font-size:0.875rem;color:var(--geo-fg)}
+.geo-mapview__chip{background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);padding:0.25rem 0.5rem;font-size:0.875rem;color:var(--geo-fg);overflow-wrap:anywhere}
+.geo-scale,.geo-readout__coordinates{font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .geo-scale{display:inline-flex;flex-direction:column;gap:0.25rem;align-self:flex-start}
 .geo-scale__bar{height:0.5rem;border:2px solid var(--geo-fg);border-top:none}
-.geo-readout{font-variant-numeric:tabular-nums;min-width:15rem;overflow-wrap:anywhere}
+.geo-readout{min-width:15rem}
 .geo-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem}
-.geo-toolbar button,.geo-mapview__error button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
-.geo-mapview button:focus-visible{outline:3px solid var(--geo-accent);outline-offset:2px}
+.geo-toolbar button,.geo-mapview__error button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer}
 .geo-mapview__error button{margin-top:calc(var(--geo-gap) / 2)}
 .geo-mapview__notice:empty{display:none}
 .geo-mapview__notice{justify-self:start;margin:0;overflow-wrap:anywhere}
@@ -145,7 +144,7 @@ const MAP_CSS = `
 .geo-mapview__custom{justify-self:end;min-width:0;overflow-wrap:anywhere;background:var(--geo-surface);border-radius:var(--geo-radius)}
 .geo-mapview__custom:empty{display:none}
 .geo-mapview__custom>div{padding:calc(var(--geo-gap) / 2);border:1px solid var(--geo-border)}
-.geo-mapview__custom button{min-height:var(--geo-touch);margin-top:calc(var(--geo-gap) / 2);font:inherit;color:var(--geo-accent);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer}
+.geo-mapview__custom button{min-height:var(--geo-touch);min-width:var(--geo-touch);margin-top:calc(var(--geo-gap) / 2);font:inherit;color:var(--geo-accent-text);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer}
 @media (max-width:48rem){.geo-readout{min-width:0}}
 `;
 
@@ -208,15 +207,21 @@ function syncCustomSources(
 }
 
 function buildStyle(xyz: string | undefined, satellite: string | undefined, layersState: readonly LayerDescriptor[]): never {
+  const colors = mapThemeColors();
+  const themeTransition = { duration: 0, delay: 0 };
   const sources: Record<string, object> = { "geo-grid": { type: "geojson", data: buildGridGeoJson() } };
   const layers: object[] = [
-    { id: "geo-background", type: "background", paint: { "background-color": FLAT_COLOR } },
+    {
+      id: "geo-background",
+      type: "background",
+      paint: { "background-color": colors.background, "background-color-transition": themeTransition },
+    },
     {
       id: "geo-grid",
       type: "line",
       source: "geo-grid",
       layout: { visibility: "none" },
-      paint: { "line-color": GRID_COLOR, "line-width": 1 },
+      paint: { "line-color": colors.grid, "line-color-transition": themeTransition, "line-width": 1 },
     },
   ];
   if (xyz !== undefined) {
@@ -233,6 +238,28 @@ function buildStyle(xyz: string | undefined, satellite: string | undefined, laye
     });
   }
   return { version: 8, sources, layers } as never;
+}
+
+function mapThemeColors() {
+  const tokens = getComputedStyle(document.documentElement);
+  return {
+    background: tokens.getPropertyValue("--geo-map-bg").trim() || "#18222C",
+    grid: tokens.getPropertyValue("--geo-map-grid").trim() || "#9AA6B4",
+  };
+}
+
+function connectMapTheme(map: MapLibreMap): void {
+  const update = () => {
+    const { background, grid } = mapThemeColors();
+    map.setPaintProperty("geo-background", "background-color", background);
+    map.setPaintProperty(GRID_LAYER_ID, "line-color", grid);
+  };
+  const observer = new MutationObserver(update);
+  map.on("load", () => {
+    update();
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  });
+  map.on("remove", () => { observer.disconnect(); });
 }
 
 interface MapState {
@@ -315,7 +342,7 @@ function createMap(
   if (satellite !== undefined) {
     maplibre.addProtocol(SATELLITE_PROTOCOL, loadSatelliteTile);
   }
-  return new maplibre.Map({
+  const map = new maplibre.Map({
     container,
     style: buildStyle(xyz, satellite, layers),
     center: INITIAL_CENTER,
@@ -323,6 +350,8 @@ function createMap(
     attributionControl: false,
     ...(satellite === undefined ? {} : { maxTileCacheSize: 0 }),
   });
+  connectMapTheme(map);
+  return map;
 }
 
 function useMapLayers(
@@ -500,7 +529,7 @@ function InfoPanel({ state }: { state: MapState }) {
         <span>{bar.label}</span>
       </div>
       <div className="geo-readout geo-mapview__chip" data-testid="cursor-readout">
-        <span>{state.cursor}</span> <span>{CRS_LABEL}</span>
+        <span className="geo-readout__coordinates">{state.cursor}</span> <span>{CRS_LABEL}</span>
       </div>
     </div>
   );
