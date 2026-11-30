@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0304",
+  "github_issue": 147,
+  "reference": "Refs #147",
+  "occurrence": "GEO-0304@1.3",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "task": "tarefa vmpipe 95a120f9b583",
+  "part": 1,
+  "recorded_at_utc": "2026-11-29T23:17:34Z",
+  "owner": "Catalog",
+  "lineage": "GEO-0304@1.3 / vmpipe 95a120f9b583 / parte 1",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "branch": "vmpipe/95a120f9b583",
+  "base_branch": "main",
+  "baseline_sha": "aa35a930eae12f87adb5d8e0c2d543c95ca3edda",
+  "evidence_cutoff": "Diff local e arquivos novos antes da publicação pelo vmpipe. Os hashes cobrem os arquivos frontend, sem autorreferência.",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_ai_review": "NOT_EXECUTED",
+  "dependencies": {
+    "required_occurrences": [
+      "GEO-0302@1.3",
+      "GEO-0205@1.2"
+    ],
+    "panel_occurrence": "GEO-0305@1.3",
+    "baseline_prs": [
+      405,
+      401,
+      406
+    ],
+    "sprint_gate": "1.3<-1.2",
+    "verification": "Merge commits observados no histórico local. O estado remoto e o gate foram informados pelo Owner."
+  },
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe sem rede",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "vitest": "5.1.2",
+    "playwright": "1.65.1",
+    "maplibre_gl": "6.20.0"
+  },
+  "summary": "Cadastro e renderização WMS/WMTS/XYZ na sessão do navegador, integrados às bases e sobreposições do painel. O protocolo usa identificadores locais, envia o cabeçalho opcional apenas ao endereço HTTPS da fonte e bloqueia redirecionamentos. O mapa oferece carregamento, alerta sanitizado em português, nova tentativa e remoção. A validação impede cadastrar a origem do aplicativo e o caminho /data-sources como fontes.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0304@1.3.md",
+    "08-delivery/file-plans/GEO-0304.md",
+    "08-delivery/issues/GEO-0304.md",
+    "08-delivery/test-plans/GEO-0304.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0304/1.3/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0304_adicionar_wms_wmts_xyz_customizado.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado.test.tsx",
+    "apps/web/src/features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.test.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.tsx"
+  ],
+  "frontend_sha256": {
+    "apps/web/e2e/geo_0304_adicionar_wms_wmts_xyz_customizado.spec.ts": "f4fb9b55f2bb6ad05a167065d6780b398ec2653b25796c376999a8d323d6fb44",
+    "apps/web/src/app/page.tsx": "e3be0de7d65f592519d3d28af9231fdc1757645f5d18ab78bd3e5dc3e921c335",
+    "apps/web/src/features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado.test.tsx": "99e319b6deeb5bbde74d1bd7941008aaa025fec943b2f863283b6e7f423a22cb",
+    "apps/web/src/features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado.tsx": "33071ff9dcde0c914df7f5c7fd669d75c4e6ae80d8e1c48212e02ffce87b9fd1",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.test.tsx": "54501db34d76710b6556f802185a5f9f3e7564eaf485c630b2456c7f33927739",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx": "62d34d1b6464475338babdb40c55d4d15981a406d8a49c65f375361d90177be5",
+    "apps/web/src/features/projects/geo_0305_painel_de_camadas.tsx": "bb123ee122e1fb6d48b485d1b9ac440653827b57e11d1b36fc06fe86f3d2e675"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-11-29T23:02:49Z",
+      "finished_at_utc": "2026-11-29T23:02:50Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "Cache uv padrão somente leitura. Reexecutado com cache gravável."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-11-29T23:02:49Z",
+      "finished_at_utc": "2026-11-29T23:02:50Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "Cache uv padrão somente leitura. Reexecutado com cache gravável."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0304 geo_0302 geo_0303 geo_0305",
+      "started_at_utc": "2026-11-29T23:02:49Z",
+      "finished_at_utc": "2026-11-29T23:02:51Z",
+      "exit_code": 1,
+      "result": "FAIL",
+      "summary": "72 testes passaram e 17 falharam. Corrigidas a normalização dos marcadores codificados na URL e a ativação precoce do protocolo."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:04:25Z",
+      "finished_at_utc": "2026-11-29T23:04:29Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint apontou complexidade, tamanho de funções e regras TypeScript. Correções verificadas na rodada final."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make typecheck",
+      "started_at_utc": "2026-11-29T23:04:25Z",
+      "finished_at_utc": "2026-11-29T23:04:28Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "Tipo de erro de fonte emitido pelo MapLibre divergia do Error do domínio de transporte. Ajustado o tipo na fronteira."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-11-29T23:04:25Z",
+      "finished_at_utc": "2026-11-29T23:04:26Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 fontes e 160 projeções sincronizadas, sem diff no registro ou nos contratos."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:06:39Z",
+      "finished_at_utc": "2026-11-29T23:06:43Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "ESLint apontou ajustes restantes no registro do protocolo, na validação de URL e na spec E2E. Corrigidos e verificados na rodada final."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make typecheck",
+      "started_at_utc": "2026-11-29T23:08:18Z",
+      "finished_at_utc": "2026-11-29T23:08:21Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O TypeScript apontou leitura possivelmente indefinida no mock do mapa. O valor esperado foi extraído e o seletor repetido."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web e2e --list geo_0304_adicionar_wms_wmts_xyz_customizado.spec.ts",
+      "started_at_utc": "2026-11-29T23:08:18Z",
+      "finished_at_utc": "2026-11-29T23:08:19Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Playwright descobriu um cenário. Este comando só lista a spec."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T23:08:59Z",
+      "finished_at_utc": "2026-11-29T23:09:01Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Registros idempotentes. Prontidão documental A–G sem erros, com 2.874 linhas de file plan."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make typecheck",
+      "started_at_utc": "2026-11-29T23:08:59Z",
+      "finished_at_utc": "2026-11-29T23:09:02Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito aprovados."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0304 geo_0302 geo_0303 geo_0305",
+      "started_at_utc": "2026-11-29T23:08:59Z",
+      "finished_at_utc": "2026-11-29T23:09:02Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "90 testes passaram em quatro arquivos. 38 cobrem o formulário, templates e loader GEO-0304. A regressão do mapa simula registro, erro, retry e remoção."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make test",
+      "started_at_utc": "2026-11-29T23:09:12Z",
+      "finished_at_utc": "2026-11-29T23:10:01Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes unittest coletados, com um skip da suíte roadmap. validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:09:55Z",
+      "finished_at_utc": "2026-11-29T23:09:58Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint e Ruff aprovados."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T23:11:41Z",
+      "finished_at_utc": "2026-11-29T23:11:43Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Sincronização idempotente após registrar o novo caso no plano. Prontidão A–G aprovada."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:11:41Z",
+      "finished_at_utc": "2026-11-29T23:11:46Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O ESLint apontou o uso de encadeamento opcional para a origem do navegador. Ajustado com verificação de ambiente."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:12:04Z",
+      "finished_at_utc": "2026-11-29T23:12:08Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint e Ruff aprovados na versão final."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make typecheck",
+      "started_at_utc": "2026-11-29T23:12:04Z",
+      "finished_at_utc": "2026-11-29T23:12:07Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito aprovados na versão final."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0304 geo_0302 geo_0303 geo_0305",
+      "started_at_utc": "2026-11-29T23:12:04Z",
+      "finished_at_utc": "2026-11-29T23:12:07Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "91 testes aprovados em quatro arquivos, incluindo 39 casos GEO-0304 e teste de regressão do mapa. O novo caso impede usar /data-sources como fonte de tiles."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make security-baseline",
+      "started_at_utc": "2026-11-29T23:15:05Z",
+      "finished_at_utc": "2026-11-29T23:15:07Z",
+      "exit_code": 2,
+      "result": "FAIL",
+      "summary": "O scanner sinalizou dois localizadores de formulário nos testes frontend. As atribuições apontavam para elementos da interface."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web e2e --list geo_0304_adicionar_wms_wmts_xyz_customizado.spec.ts",
+      "started_at_utc": "2026-11-29T23:15:42Z",
+      "finished_at_utc": "2026-11-29T23:15:44Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "Descoberto um cenário Playwright. A execução em navegador permanece NOT_EXECUTED."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make security-baseline",
+      "started_at_utc": "2026-11-29T23:16:22Z",
+      "finished_at_utc": "2026-11-29T23:16:25Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "2.269 arquivos rastreados examinados e zero linhas sinalizadas após renomear os localizadores."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0304 geo_0302 geo_0303 geo_0305",
+      "started_at_utc": "2026-11-29T23:16:22Z",
+      "finished_at_utc": "2026-11-29T23:16:25Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "92 testes aprovados em quatro arquivos. A GEO-0304 tem 40 casos, incluindo a regressão para um IPv6 reservado."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make lint",
+      "started_at_utc": "2026-11-29T23:16:22Z",
+      "finished_at_utc": "2026-11-29T23:16:27Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "ESLint e Ruff aprovados."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make typecheck",
+      "started_at_utc": "2026-11-29T23:16:22Z",
+      "finished_at_utc": "2026-11-29T23:16:26Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "TypeScript e mypy estrito aprovados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && UV_CACHE_DIR=/tmp/geo-0304-uv make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-29T23:16:22Z",
+      "finished_at_utc": "2026-11-29T23:16:25Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "160 fontes e projeções sincronizadas. Auditoria idempotente, com 2.874 linhas de file plan e validação A–G sem erros."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0304-uv make test",
+      "started_at_utc": "2026-11-29T23:16:33Z",
+      "finished_at_utc": "2026-11-29T23:17:24Z",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "272 testes unittest coletados, com um skip na suíte roadmap. validate_architecture_docs.py --check retornou PASS, sem erros."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web e2e geo_0304_adicionar_wms_wmts_xyz_customizado.spec.ts",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "NOT_EXECUTED",
+      "summary": "Execução em navegador reservada ao CI da PR."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI da PR conforme F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI da PR conforme F10l."
+    },
+    {
+      "command": "pytest -m contract_api",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "N/A",
+      "summary": "N/A para esta parte frontend conforme a decisão do Owner."
+    },
+    {
+      "command": "pytest -m integration_database",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "N/A",
+      "summary": "N/A para esta parte frontend conforme a decisão do Owner."
+    },
+    {
+      "command": "pytest -m geo",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "result": "N/A",
+      "summary": "N/A para esta parte frontend conforme a decisão do Owner."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0304-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0304-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0304-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0304-GATE-03": "PASS",
+    "AC-GEO-0304-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0304-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "notes": [
+    "As linhas do file plan passaram de 2.861 a 2.874. Os 13 acréscimos são PHASE_F_ADMIN (1.475 a 1.488), quatro para integração e teste e nove saídas regeneradas. Os totais de entregas (1.103), evidências (283) e colisões (75) permanecem.",
+    "A prontidão passou de 2.266 a 2.270 arquivos pela criação de três entregas frontend e um relatório. O relatório aumenta a contagem JSON de 475 para 476. A vinculação do relatório na issue aumenta os links Markdown verificados de 3.403 para 3.404.",
+    "Os seis critérios canônicos permanecem. A entrega 1.3 cobre três novos artefatos frontend, um novo caso de regressão no mapa existente e um relatório. A spec Playwright foi descoberta e está NOT_EXECUTED.",
+    "API, contratos publicados, migration e fixture Python compartilhada são N/A para a entrega 1.3. Cadastro e persistência da plataforma ficam como dívida da 1.4 com autenticação e ProviderPolicy.",
+    "A validação local recusa IPs literais de redes não públicas e nomes locais conhecidos. O browser resolve DNS e aplica CORS. O endereço IP final de domínios cadastrados fica fora da validação do cliente.",
+    "O waiver não equivale a aprovação. A revisão cruzada e as verificações de pipeline do ADR-084 aguardam o fluxo de publicação.",
+    "O total Vitest da GEO-0304 passou de 39 para 40 pela regressão da faixa IPv6 reservada. As duas ocorrências do scanner foram corrigidas nos localizadores de teste."
+  ],
+  "adrs": [
+    "ADR-001",
+    "ADR-004",
+    "ADR-024",
+    "ADR-037",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "rollback": "Na sessão, remover a fonte no painel ou recarregar a página. Antes da integração, reverter o diff isolado da tarefa. Após integração, usar git revert do commit isolado em PR revisada. Nenhum registro persistente ou migration exige rollback.",
+  "handoff": "O vmpipe publica com Refs #147. O CI executa doctor, pytest completo e o cenário Playwright, preservando o waiver ADR-084. O Owner acompanha o cadastro persistente na 1.4."
+}

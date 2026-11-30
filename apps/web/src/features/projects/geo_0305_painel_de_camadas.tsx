@@ -21,6 +21,7 @@ export interface LayerDescriptor {
   readonly termos?: string;
   readonly atribuicao?: string;
   readonly policy?: "VIEW_ONLY";
+  readonly removivel?: boolean;
 }
 
 export const FLAT_LAYER_ID = "geo-background";
@@ -116,6 +117,11 @@ export function moveOverlay(layers: readonly LayerDescriptor[], id: string, dire
   return layers.map((item) => (item.id === a.id ? { ...item, ordem: b.ordem } : item.id === b.id ? { ...item, ordem: a.ordem } : item));
 }
 
+function removeCustomLayer(layers: readonly LayerDescriptor[], id: string): readonly LayerDescriptor[] {
+  const remaining = layers.filter((item) => item.id !== id);
+  return remaining.some((item) => item.tipo === "base" && item.visivel) ? remaining : selectBase(remaining, FLAT_LAYER_ID);
+}
+
 export interface LayerRegistry {
   readonly layers: readonly LayerDescriptor[];
   readonly announce: string;
@@ -124,10 +130,12 @@ export interface LayerRegistry {
   readonly setOpacity: (id: string, opacidade: number) => void;
   readonly announceOpacity: (id: string) => void;
   readonly move: (id: string, direction: "up" | "down") => void;
+  readonly add?: (layer: LayerDescriptor) => void;
+  readonly remove?: (id: string) => void;
 }
 
 /** `extra`: camadas adicionais registradas no estado inicial (ponto de extensão para #146/#147). */
-export function useLayerRegistry(hasXyz: boolean, extra: readonly LayerDescriptor[] = [], hasSatellite = false): LayerRegistry {
+export function useLayerRegistry(hasXyz: boolean, extra: readonly LayerDescriptor[] = [], hasSatellite = false) {
   const [layers, setLayers] = useState<readonly LayerDescriptor[]>(() => extra.reduce(registerLayer, createDefaultLayers(hasXyz, hasSatellite)));
   const activeBase = layers.find((item) => item.tipo === "base" && item.visivel);
   const [announce, setAnnounce] = useState(hasSatellite && activeBase ? `Camada base: ${activeBase.nome}` : "");
@@ -135,27 +143,40 @@ export function useLayerRegistry(hasXyz: boolean, extra: readonly LayerDescripto
   return {
     layers,
     announce,
-    selectBase: (id) => {
+    add: (layer: LayerDescriptor) => {
+      setLayers((current) => registerLayer(current, {
+        ...layer,
+        ordem: Math.max(0, ...current.map((item) => item.ordem)) + 1,
+      }));
+      setAnnounce(`${layer.nome} adicionada`);
+    },
+    remove: (id: string) => {
+      const layer = layers.find((item) => item.id === id && item.removivel);
+      if (layer === undefined) return;
+      setLayers((current) => removeCustomLayer(current, id));
+      setAnnounce(`${layer.nome} removida`);
+    },
+    selectBase: (id: string) => {
       if (selectBase(layers, id) === layers) {
         return;
       }
       setLayers((current) => selectBase(current, id));
       setAnnounce(`Camada base: ${nameOf(id)}`);
     },
-    setVisible: (id, visivel) => {
+    setVisible: (id: string, visivel: boolean) => {
       setLayers((current) => setVisible(current, id, visivel));
       setAnnounce(`${nameOf(id)} ${visivel ? "ativada" : "desativada"}`);
     },
-    setOpacity: (id, opacidade) => {
+    setOpacity: (id: string, opacidade: number) => {
       setLayers((current) => setOpacity(current, id, opacidade));
     },
-    announceOpacity: (id) => {
+    announceOpacity: (id: string) => {
       const item = layers.find((layer) => layer.id === id);
       if (item !== undefined) {
         setAnnounce(`${item.nome}: opacidade ${percent(item.opacidade)}%`);
       }
     },
-    move: (id, direction) => {
+    move: (id: string, direction: "up" | "down") => {
       setLayers((current) => moveOverlay(current, id, direction));
       setAnnounce(`Ordem alterada: ${nameOf(id)} ${direction === "up" ? "subiu" : "desceu"}`);
     },
@@ -181,10 +202,17 @@ const PANEL_CSS = `
 .geo-layer-panel__move{display:flex;flex-wrap:wrap;gap:0.5rem}
 .geo-layer-panel button{min-height:var(--geo-touch);min-width:var(--geo-touch);padding:0 var(--geo-gap);font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-border);border-radius:var(--geo-radius);cursor:pointer}
 .geo-layer-panel button:disabled{color:var(--geo-muted);background:var(--geo-bg);cursor:not-allowed}
+.geo-layer-panel__remove{max-width:100%;overflow-wrap:anywhere}
 .geo-layer-panel .geo-layer-panel__note{display:block;margin:0 0 calc(var(--geo-gap) / 2);color:var(--geo-fg);overflow-wrap:anywhere}
 .geo-layer-panel__terms{align-self:flex-start;margin:0;border:1px solid var(--geo-border);border-radius:var(--geo-radius);padding:calc(var(--geo-gap) / 4);color:var(--geo-fg);overflow-wrap:anywhere}
 .geo-layer-panel__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 `;
+
+function RemoveLayer({ layer, remove }: { layer: LayerDescriptor; remove: LayerRegistry["remove"] }) {
+  if (!layer.removivel || remove === undefined) return null;
+  return <button className="geo-layer-panel__remove" type="button" aria-label={`Remover ${layer.nome}`}
+    onClick={() => { remove(layer.id); }}>Remover</button>;
+}
 
 function BaseLayers({ registry }: { registry: LayerRegistry }) {
   const group = useId();
@@ -212,6 +240,7 @@ function BaseLayers({ registry }: { registry: LayerRegistry }) {
             <small id={`${group}-${layer.id}-note`} className="geo-layer-panel__note">{layer.indisponibilidade}</small>
           )}
           {layer.termos !== undefined && <small className="geo-layer-panel__terms" aria-hidden="true">{layer.termos}</small>}
+          <RemoveLayer layer={layer} remove={registry.remove} />
         </div>
       ))}
     </fieldset>
@@ -268,6 +297,7 @@ function OverlayItem({ layer, position, total, registry }: OverlayItemProps) {
         <button type="button" data-move="down" disabled={position === total - 1} onClick={() => { registry.move(layer.id, "down"); }}>
           Descer
         </button>
+        <RemoveLayer layer={layer} remove={registry.remove} />
       </div>
     </li>
   );
@@ -320,14 +350,18 @@ function OverlayControls({ registry }: { registry: LayerRegistry }) {
   );
 }
 
-export function LayerPanel({ registry }: { registry: LayerRegistry }) {
+export function LayerPanel({ registry, onRemove = registry.remove }: {
+  registry: LayerRegistry;
+  onRemove?: (id: string) => void;
+}) {
   const terms = registry.layers.find((layer) => layer.id === SATELLITE_LAYER_ID)?.termos;
+  const controls = onRemove === undefined ? registry : { ...registry, remove: onRemove };
   return (
     <div className="geo-layer-panel" data-testid="layer-panel">
       <style>{PANEL_CSS}</style>
       {terms !== undefined && <p className="geo-layer-panel__terms">{terms}</p>}
-      <BaseLayers registry={registry} />
-      <OverlayControls registry={registry} />
+      <BaseLayers registry={controls} />
+      <OverlayControls registry={controls} />
       <div className="geo-layer-panel__sr" aria-live="polite" data-testid="layers-live">
         {registry.announce}
       </div>

@@ -3,13 +3,16 @@ import { resolve } from "node:path";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { AddProtocolAction } from "maplibre-gl";
 
-type Handler = (event: { lngLat: { lng: number; lat: number } }) => void;
+type MapEvent = { lngLat: { lng: number; lat: number } } | { sourceId: string; error: Error };
+type Handler = (event: MapEvent) => void;
 
 const state = vi.hoisted(() => ({
   instances: [] as unknown[],
   fail: false,
   options: [] as Record<string, unknown>[],
+  protocols: new Map<string, AddProtocolAction>(),
 }));
 
 vi.mock("maplibre-gl", () => {
@@ -21,6 +24,7 @@ vi.mock("maplibre-gl", () => {
     zoom = 3;
     removed = false;
     layerIds: string[];
+    sources = new Map<string, { tiles: string[]; setTiles: ReturnType<typeof vi.fn> }>();
     constructor(options: { style: { layers: { id: string }[] } } & Record<string, unknown>) {
       if (state.fail) {
         throw new Error("WebGL indisponível");
@@ -32,7 +36,7 @@ vi.mock("maplibre-gl", () => {
     on(name: string, handler: Handler) {
       this.handlers.set(name, [...(this.handlers.get(name) ?? []), handler]);
     }
-    emit(name: string, event: { lngLat: { lng: number; lat: number } } = { lngLat: { lng: 0, lat: 0 } }) {
+    emit(name: string, event: MapEvent = { lngLat: { lng: 0, lat: 0 } }) {
       for (const handler of this.handlers.get(name) ?? []) handler(event);
     }
     getZoom() { return this.zoom; }
@@ -40,13 +44,22 @@ vi.mock("maplibre-gl", () => {
     zoomIn() { this.zoom += 1; this.emit("move"); this.emit("zoomend"); }
     zoomOut() { this.zoom -= 1; this.emit("move"); this.emit("zoomend"); }
     getLayer(id: string) { return this.layerIds.includes(id) ? { id } : undefined; }
+    addLayer({ id }: { id: string }) { this.layerIds.push(id); }
+    removeLayer(id: string) { this.layerIds = this.layerIds.filter((layer) => layer !== id); }
+    addSource(id: string, { tiles }: { tiles: string[] }) { this.sources.set(id, { tiles, setTiles: vi.fn() }); }
+    removeSource(id: string) { this.sources.delete(id); }
+    getSource(id: string) { return this.sources.get(id); }
     setLayoutProperty(...args: string[]) { this.visibility.set(args[0] ?? "", args[2] ?? ""); }
     setPaintProperty(...args: unknown[]) { this.paint.set(String(args[0]) + ":" + String(args[1]), args[2]); }
     moveLayer(id: string) { this.moves.push(id); }
     isStyleLoaded() { return true; }
     remove() { this.removed = true; }
   }
-  return { Map: FakeMap };
+  return {
+    Map: FakeMap,
+    addProtocol: (protocol: string, loader: AddProtocolAction) => { state.protocols.set(protocol, loader); },
+    removeProtocol: (protocol: string) => { state.protocols.delete(protocol); },
+  };
 });
 
 import {
@@ -57,7 +70,8 @@ import {
   resolutionMetersPerPixel,
   scaleBar,
 } from "./geo_0302_integrar_mapa";
-import { createDefaultLayers, selectBase, setOpacity, setVisible } from "./geo_0305_painel_de_camadas";
+import { createDefaultLayers, registerLayer, selectBase, setOpacity, setVisible } from "./geo_0305_painel_de_camadas";
+import { createCustomTileSource, CustomTileAccessError } from "../catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
 
 interface Manifest {
   relative_tolerance: number;
@@ -80,12 +94,13 @@ function close(actual: number, expected: number) {
 }
 
 interface Fake {
-  emit: (name: string, event?: { lngLat: { lng: number; lat: number } }) => void;
+  emit: (name: string, event?: MapEvent) => void;
   visibility: Map<string, string>;
   paint: Map<string, unknown>;
   moves: string[];
   layerIds: string[];
   removed: boolean;
+  sources: Map<string, { tiles: string[]; setTiles: ReturnType<typeof vi.fn> }>;
 }
 const lastMap = () => state.instances[state.instances.length - 1] as Fake;
 
@@ -93,6 +108,41 @@ beforeEach(() => {
   state.instances.length = 0;
   state.options.length = 0;
   state.fail = false;
+});
+
+it("liga a fonte da sessão ao mapa existente e libera a camada, a fonte e o protocolo", async () => {
+  const defaults = createDefaultLayers(false);
+  const { rerender, unmount } = render(<MapView layers={defaults} />);
+  await waitFor(() => { expect(state.instances).toHaveLength(1); });
+  const map = lastMap();
+  act(() => { map.emit("load"); });
+  expect(state.protocols.size).toBe(0);
+
+  const id = "geo-custom-1";
+  const layers = registerLayer(defaults, { id, nome: "Cartografia", tipo: "overlay", visivel: true, ordem: 3, opacidade: 0.4, removivel: true });
+  const source = createCustomTileSource({ url: "https://example.com/{z}/{x}/{y}", type: "XYZ" });
+  rerender(<MapView layers={layers} customSources={new Map([[id, source]])} />);
+  expect(lastMap()).toBe(map);
+  const [protocol] = state.protocols.keys();
+  const raster = map.sources.get(id);
+  const tileTemplate = `${protocol ?? ""}://geo-custom-1/{z}/{y}/{x}`;
+  expect(raster?.tiles).toEqual([tileTemplate]);
+  expect(map.paint.get(`${id}:raster-opacity`)).toBe(0.4);
+
+  act(() => { map.emit("error", { sourceId: id, error: new CustomTileAccessError("dados internos") }); });
+  expect(screen.getByRole("alert")).toHaveTextContent("A fonte recusou o acesso. Confira a autenticação. (https://example.com)");
+  await userEvent.click(screen.getByRole("button", { name: "Tentar novamente: Cartografia" }));
+  expect(raster?.setTiles).toHaveBeenCalledWith([tileTemplate]);
+  expect(screen.getByRole("status")).toHaveTextContent("Carregando imagens");
+
+  rerender(<MapView layers={defaults} customSources={new Map()} />);
+  expect(map.layerIds).not.toContain(id);
+  expect(map.sources.has(id)).toBe(false);
+  const loader = state.protocols.get(protocol ?? "");
+  expect(loader).toBeDefined();
+  await expect(loader?.({ url: `${protocol ?? ""}://geo-custom-1/1/0/0` }, new AbortController())).rejects.toThrow("Fonte de mapa indisponível");
+  unmount();
+  expect(state.protocols.size).toBe(0);
 });
 
 describe("pure functions vs Python-generated manifest", () => {
