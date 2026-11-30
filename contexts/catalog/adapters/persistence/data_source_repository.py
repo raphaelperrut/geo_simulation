@@ -161,3 +161,12 @@ class DataSourceRepository:
             (str(data_source_id), scope.tenant_id, scope.organization_id),
         ).fetchall()
         return self._load(rows)[0] if rows else None
+
+    def open_by_source_id(self, scope: Scope, source_id: str) -> DataSource | None:
+        self.flush()
+        rows = self._connection.execute(
+            f"SELECT {_COLUMNS} FROM data_source "
+            "WHERE tenant_id = %s AND source_id = %s AND organization_id = %s",
+            (scope.tenant_id, source_id, scope.organization_id),
+        ).fetchall()
+        return self._load(rows)[0] if rows else None

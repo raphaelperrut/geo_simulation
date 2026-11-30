@@ -55,7 +55,8 @@ def _baseline(n: int, category: SourcePolicyCategory) -> ProviderPolicy:
         effective_from=_EFFECTIVE,
         can_view=True,
         can_cache_temporarily=True,
-        can_persist_source_pixels=False,
+        can_persist_source_pixels=category
+        in (SourcePolicyCategory.USER_OWNED_SOURCE, SourcePolicyCategory.LOCAL_MOSAIC),
         can_use_for_inference=True,
         can_create_derivative=True,
         can_export_composite=False,

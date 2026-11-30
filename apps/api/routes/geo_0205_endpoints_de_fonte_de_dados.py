@@ -3,15 +3,13 @@
 import os
 from ipaddress import IPv6Address, ip_address
 from pathlib import Path
-from secrets import randbits
-from time import time_ns
 from typing import Annotated
 from urllib.parse import urlsplit
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from apps.api.dependencies import Principal, get_principal, get_tenant
+from apps.api.dependencies import Principal, get_principal, get_tenant, new_uuid7
 from apps.api.schemas.geo_0205_endpoints_de_fonte_de_dados import (
     DataSourceResponse,
     LocalMosaicCreate,
@@ -29,18 +27,10 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
 
 router = APIRouter(prefix="/data-sources", tags=["data-sources"])
 _uow = UnitOfWork(TransactionManager(ConnectionFactory(TenantResolver())))
+_new_source_id = new_uuid7
 
 Tenant = Annotated[str, Depends(get_tenant)]
 AuthenticatedPrincipal = Annotated[Principal, Depends(get_principal)]
-
-
-def _new_source_id() -> UUID:
-    # RFC 9562 UUIDv7: timestamp de 48 bits, versão, 12 bits aleatórios,
-    # variante RFC 9562 e 62 bits aleatórios. Python 3.12 ainda não tem uuid7().
-    milliseconds = time_ns() // 1_000_000
-    return UUID(
-        int=(milliseconds << 80) | (7 << 76) | (randbits(12) << 64) | (2 << 62) | randbits(62)
-    )
 
 
 def _response(source: DataSource) -> DataSourceResponse:

@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0403",
+  "github_issue": 151,
+  "occurrence": "GEO-0403@1.4",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "883a7b7dec28",
+  "lineage": "vmpipe:883a7b7dec28",
+  "owner": "Catalog",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "recorded_at_utc": "2026-11-30T11:10:16Z",
+  "baseline_sha": "967dde7a98549ae411e1d20cda8d8c2331b59103",
+  "branch": "vmpipe/883a7b7dec28",
+  "commit": null,
+  "pr": null,
+  "pr_title": "feat(catalog): bloqueio server-side de edição sem aceite [GEO-0403]",
+  "pr_body": "Refs #151 #153 #58",
+  "commit_message": "Refs #151 #153 #58",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "changed_files": [
+    "03-architecture/adrs/ADR-062-licenciamento-attestation-e-policy-gates-de-fontes.md",
+    "05-contracts/geo_2801_revisar_politicas_por_fonte_persistence.json",
+    "08-delivery/briefs/GEO-0403@1.4.md",
+    "08-delivery/briefs/GEO-2801@1.4.md",
+    "08-delivery/file-plans/GEO-0403.md",
+    "08-delivery/file-plans/GEO-2801.md",
+    "08-delivery/issues/GEO-0403.md",
+    "08-delivery/issues/GEO-2801.md",
+    "08-delivery/test-plans/GEO-0403.md",
+    "08-delivery/test-plans/GEO-2801.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0403/1.4/review.json",
+    "10-audit/evidence/GEO-2801/1.4/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/dependencies.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0205_endpoints_de_fonte_de_dados.py",
+    "apps/api/routes/geo_0403_bloqueio_server_side.py",
+    "apps/api/schemas/geo_0403_bloqueio_server_side.py",
+    "contexts/catalog/adapters/persistence/data_source_repository.py",
+    "contexts/catalog/application/geo_0403_bloqueio_server_side.py",
+    "contexts/catalog/contracts-public/geo_2801_revisar_politicas_por_fonte_persistence.json",
+    "contexts/catalog/domain/data_source.py",
+    "contexts/catalog/domain/source_policy_catalog.py",
+    "contexts/catalog/tests/test_data_source_repository.py",
+    "contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+    "contexts/catalog/tests/test_source_policy_catalog.py",
+    "openapi.json",
+    "platform/contracts-kernel/api/geo_0207_contratos_http_minimos.yaml",
+    "platform/contracts-kernel/contracts-manifest.json",
+    "platform/geo-primitives/contracts/geo_2801_revisar_politicas_por_fonte.json",
+    "tests/contract/api/test_geo_0207_contratos_http_minimos.py",
+    "tests/contract/api/test_geo_0403_bloqueio_server_side.py"
+  ],
+  "contracts": [
+    {
+      "path": "platform/contracts-kernel/api/geo_0207_contratos_http_minimos.yaml",
+      "sha256": "601825c223d811f3e2a43898ef0b63488e1c805138f38cdf07c851ba55db104b"
+    },
+    {
+      "path": "openapi.json",
+      "sha256": "174431d9676937d54c0911f535279ad4a56438e67bd24ef04ae96e7cb3f00618"
+    }
+  ],
+  "audit_counts": {
+    "rows_before": 2917,
+    "rows_after": 2943,
+    "phase_f_admin_before": 1530,
+    "phase_f_admin_after": 1556,
+    "reason": "23 inclusões administrativas em GEO-0403 e 3 em GEO-2801. Permanecem 1.104 entregas, 283 evidências e 75 colisões. A prontidão passou de 2.285 para 2.294 arquivos (9 novos), de 478 para 483 JSON (2 contratos, 1 projeção, 2 evidências) e de 3.406 para 3.407 links Markdown (referência entre file plans)."
+  },
+  "commands": [
+    {
+      "command": "timeout 30 .venv/bin/python -m pytest -q tests/contract/api/test_geo_0403_bloqueio_server_side.py",
+      "started_at_utc": "2026-11-30T11:04:05Z",
+      "finished_at_utc": "2026-11-30T11:04:35Z",
+      "exit_code": 124,
+      "executed": true,
+      "summary": "O TestClient ficou bloqueado na espera do loop antes do primeiro resultado. A reexecução com polling limitado passou."
+    },
+    {
+      "command": "timeout 55 .venv/bin/python - tests/contract/api/test_geo_0403_bloqueio_server_side.py tests/contract/api/test_geo_0201_configurar_fastapi.py tests/contract/api/test_geo_0207_contratos_http_minimos.py tests/contract/api/test_geo_0205_endpoints_de_fonte_de_dados.py <<'PY'\nimport asyncio\nimport sys\nimport pytest\nrun_once = asyncio.SelectorEventLoop._run_once\ndef bounded_poll(loop):\n    tick = loop.call_later(0.02, lambda: None)\n    try:\n        run_once(loop)\n    finally:\n        tick.cancel()\nasyncio.SelectorEventLoop._run_once = bounded_poll\nraise SystemExit(pytest.main([\"-q\", \"-rs\", \"-m\", \"contract_api\", *sys.argv[1:]]))\nPY",
+      "started_at_utc": "2026-11-30T11:07:50Z",
+      "finished_at_utc": "2026-11-30T11:08:02Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "103 aprovados, 1 omitido por falta do PostGIS dedicado. A paridade do OpenAPI passou. O polling limitado do loop foi aplicado apenas ao processo de testes do sandbox."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/catalog/tests/test_geo_0102_modelar_datasource_e_providerpolicy.py",
+      "started_at_utc": "2026-11-30T11:07:50Z",
+      "finished_at_utc": "2026-11-30T11:07:51Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "101 aprovados."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m unit contexts/catalog/tests/test_geo_0402_license_attestation_terms.py contexts/catalog/tests/test_geo_0404_audit_log_de_fonte_externa.py",
+      "started_at_utc": "2026-11-30T11:07:50Z",
+      "finished_at_utc": "2026-11-30T11:07:50Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "35 aprovados."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rs -m integration_database contexts/catalog/tests/test_data_source_repository.py tests/integration/database/test_geo_0404_audit_log_de_fonte_externa_persistence.py",
+      "started_at_utc": "2026-11-30T11:06:46Z",
+      "finished_at_utc": "2026-11-30T11:06:47Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "2 aprovados e 4 omitidos por falta do PostGIS dedicado."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "started_at_utc": "2026-11-30T11:06:46Z",
+      "finished_at_utc": "2026-11-30T11:06:46Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS. 161 fontes, entradas e projeções sincronizadas."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-11-30T11:08:31Z",
+      "finished_at_utc": "2026-11-30T11:08:32Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Sync idempotente e prontidão documental PASS com 2.943 linhas de file plan e 75 colisões."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-11-30T11:07:50Z",
+      "finished_at_utc": "2026-11-30T11:07:54Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-11-30T11:07:50Z",
+      "finished_at_utc": "2026-11-30T11:07:53Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram. O mypy verificou 199 arquivos de produto."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-11-30T11:08:37Z",
+      "finished_at_utc": "2026-11-30T11:09:27Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "As seis suítes unittest e validate_architecture_docs.py --check passaram. A suíte de roadmap registrou uma omissão."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI do vmpipe pela decisão F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI do vmpipe pela decisão F10l."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0403-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Decisão, isolamento e auditoria validados no contrato HTTP com repositórios de teste. Os casos PostGIS aguardam o ambiente de CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-FR-02",
+      "status": "PASS",
+      "note": "O contrato HTTP rejeitou o aceite forjado no payload. A validação antecede a avaliação de política."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-GATE-01",
+      "status": "PENDING_CI_RUN",
+      "note": "A entrega local está materializada e aguarda CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Suíte completa e doctor aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-GATE-03",
+      "status": "PASS",
+      "note": "Planos, contrato e projeções aplicáveis reconciliados e validados."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Evidência local registrada. Resultado completo do CI pendente."
+    },
+    {
+      "criterion_id": "AC-GEO-0403-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Publicação pelo vmpipe. Procedimento de rollback registrado."
+    }
+  ],
+  "handoff": {
+    "summary": "Guarda HTTP de edição com política do Catalog, auditoria transacional e resposta 501 após aceite válido.",
+    "dependencies": [
+      "GEO-0402",
+      "GEO-0205",
+      "GEO-0201",
+      "GEO-0404 (auditoria existente)"
+    ],
+    "adrs": [
+      "ADR-062",
+      "ADR-084",
+      "ADR-085"
+    ],
+    "migrations": [],
+    "findings_and_pending": [
+      "A suíte completa e o doctor ficam pendentes de CI.",
+      "Revisão humana independente dispensada pelo Owner no regime de desenvolvedor solo do ADR-084.",
+      "As dependências existentes de autenticação negam em produção até a integração OIDC. Testes usam dependency_overrides.",
+      "O path fornece authorized_project_id para LicenseAttestation.covers. O Catalog não tem serviço de posse de projeto.",
+      "A guarda procura o source_id persistido no formato OpaqueIdV1. Cadastros GEO-0205 que persistem UUID cru como source_id ficam fora desse formato.",
+      "Tentativas rejeitadas na autenticação, validação ou resolução da fonte não produzem decisão de política. Uma auditoria que falhe impede a autorização.",
+      "O contrato HTTP usa repositórios de teste e os cenários de PostGIS dedicado foram omitidos no sandbox."
+    ],
+    "next_owner": "vmpipe/CI para publicar o PR e registrar as verificações restantes.",
+    "rollback": "Antes da integração, reverter somente as alterações da tarefa. Após integração, usar git revert revisado em branch dedicada e preservar os registros append-only de auditoria."
+  }
+}

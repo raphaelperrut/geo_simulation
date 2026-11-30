@@ -596,7 +596,6 @@ def test_check_policy_is_fail_closed_on_validity_attestation_and_capability(
     with pytest.raises(PolicyViolationError):
         src.check_policy(needs, NOW)
     src = replace(src, license_text_hash="a" * 64)
-    caller = {"authenticated_principal_id": "owner", "authorized_project_id": "project-1"}
     att = LicenseAttestation(
         UUID("01900000-0000-7000-8000-000000000104"),
         "pol-1",
@@ -609,12 +608,35 @@ def test_check_policy_is_fail_closed_on_validity_attestation_and_capability(
         src.source_id,
         "a" * 64,
     )
-    src.check_policy(needs, NOW, att, **caller)
-    with pytest.raises(PolicyViolationError):
-        src.check_policy(replace(needs, can_view=False), NOW, att, **caller)
-    with pytest.raises(PolicyViolationError):
-        src.check_policy(replace(needs, policy_version="2"), NOW, att, **caller)
+    src.check_policy(
+        needs, NOW, att, authenticated_principal_id="owner", authorized_project_id="project-1"
+    )
+    for blocked in (replace(needs, can_view=False), replace(needs, policy_version="2")):
+        with pytest.raises(PolicyViolationError):
+            src.check_policy(
+                blocked,
+                NOW,
+                att,
+                authenticated_principal_id="owner",
+                authorized_project_id="project-1",
+            )
     assert policy().evaluate("unknown_capability", NOW) == "DENY"
+
+
+def test_check_policy_requires_operation_capabilities_in_addition_to_kind(tmp_path: Path) -> None:
+    src = source(SourceKind.GEOTIFF, tmp_path)
+    edit = ("can_view", "can_use_for_inference", "can_create_derivative")
+    blocked = policy(can_create_derivative=False)
+
+    src.check_policy(blocked, NOW)
+    with pytest.raises(PolicyViolationError) as caught:
+        src.check_policy(blocked, NOW, operation_capabilities=edit)
+    assert (caught.value.capability, caught.value.decision) == ("can_create_derivative", "DENY")
+
+    with pytest.raises(PolicyViolationError) as caught:
+        src.check_policy(policy(can_persist_source_pixels=False), NOW, operation_capabilities=edit)
+    assert (caught.value.capability, caught.value.decision) == ("can_persist_source_pixels", "DENY")
+    src.check_policy(policy(), NOW, operation_capabilities=edit)
 
 
 def test_data_source_keeps_published_identity_invariants(tmp_path: Path) -> None:

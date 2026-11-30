@@ -1,7 +1,9 @@
 """GEO-2801: source policy catalog and Google v2 owner exception matrix."""
 
+import json
 from dataclasses import replace
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 from uuid import UUID
 
@@ -19,6 +21,10 @@ from contexts.catalog.domain.source_policy_catalog import (
 
 AT = datetime(2026, 12, 1, tzinfo=UTC)
 CATALOG = SourcePolicyCatalog.default()
+MATRIX = (
+    Path(__file__).resolve().parents[3]
+    / "platform/geo-primitives/contracts/geo_2801_revisar_politicas_por_fonte.json"
+)
 _G = CATALOG.for_category(SourcePolicyCategory.GOOGLE_SATELLITE)
 assert _G is not None
 GOOGLE: ProviderPolicy = _G
@@ -117,8 +123,14 @@ def test_all_categories_use_v2_matrix() -> None:
             assert policy.evaluate(cap, AT) == "REQUIRE_ATTESTATION"
             att = attestation(policy)
             assert scoped.evaluate(cap, AT, att, expected_text_hash="a" * 64, **CTX) == "ALLOW"
+        persistence = (
+            "ALLOW"
+            if category
+            in (SourcePolicyCategory.USER_OWNED_SOURCE, SourcePolicyCategory.LOCAL_MOSAIC)
+            else "DENY"
+        )
+        assert policy.evaluate("can_persist_source_pixels", AT) == persistence
         for cap in (
-            "can_persist_source_pixels",
             "can_export_composite",
             "can_export_source_pixels",
         ):
@@ -131,6 +143,26 @@ def test_policy_without_gated_field_keeps_legacy_behavior() -> None:
     legacy = replace(GOOGLE, attestation_gated_capabilities=None, owner_exception=False)
     assert legacy.evaluate("can_view", AT) == "REQUIRE_ATTESTATION"
     assert legacy.evaluate("can_use_for_inference", AT) == "REQUIRE_ATTESTATION"
+
+
+def test_published_matrix_matches_every_catalog_policy() -> None:
+    matrix = json.loads(MATRIX.read_text(encoding="utf-8"))
+    assert set(matrix["categories"]) == set(SourcePolicyCategory)
+    for category, policy in CATALOG.entries:
+        row = matrix["categories"][category]
+        assert row["provider_policy_id"] == policy.provider_policy_id
+        assert row["policy_version"] == policy.policy_version
+        assert row["owner_exception"] == policy.owner_exception
+        assert policy.default_decision == matrix["default_decision"]
+        assert policy.effective_from == datetime.fromisoformat(matrix["effective_from"])
+        assert policy.maximum_cache_ttl_seconds == matrix["maximum_cache_ttl_seconds"]
+        expected = {
+            **matrix["shared_decisions_without_attestation"],
+            "can_persist_source_pixels": row["can_persist_source_pixels"],
+        }
+        assert expected == {
+            capability: policy.evaluate(capability, AT) for capability in CAPABILITIES
+        }
 
 
 def test_gated_capabilities_must_be_known() -> None:

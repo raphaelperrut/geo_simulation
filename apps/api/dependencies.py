@@ -5,8 +5,19 @@ testes as substituem por contexto de servidor com dependency_overrides.
 """
 
 from dataclasses import dataclass
+from secrets import randbits
+from time import time_ns
+from uuid import UUID
 
 from fastapi import HTTPException
+
+
+def new_uuid7() -> UUID:
+    # RFC 9562 UUIDv7 on Python 3.12: timestamp, version, variant and random bits.
+    milliseconds = time_ns() // 1_000_000
+    return UUID(
+        int=(milliseconds << 80) | (7 << 76) | (randbits(12) << 64) | (2 << 62) | randbits(62)
+    )
 
 
 @dataclass(frozen=True, slots=True)

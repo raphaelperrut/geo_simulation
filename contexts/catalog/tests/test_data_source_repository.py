@@ -101,3 +101,7 @@ def test_open_checks_both_scope_fields_and_the_source_id(repository: DataSourceR
     assert repository.open(OTHER_ORGANIZATION, source.data_source_id) is None
     assert repository.open(OTHER_TENANT, source.data_source_id) is None
     assert repository.open(SCOPE, _source(2, SCOPE).data_source_id) is None
+    assert repository.open_by_source_id(SCOPE, source.source_id) == source
+    assert repository.open_by_source_id(OTHER_ORGANIZATION, source.source_id) is None
+    assert repository.open_by_source_id(OTHER_TENANT, source.source_id) is None
+    assert repository.open_by_source_id(SCOPE, "missing") is None

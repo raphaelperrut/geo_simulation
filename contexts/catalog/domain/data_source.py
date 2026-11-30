@@ -56,7 +56,12 @@ class InvalidGeoSpecError(DomainError):
 
 
 class PolicyViolationError(DomainError):
-    pass
+    def __init__(
+        self, message: str, *, capability: str = "can_view", decision: str = "DENY"
+    ) -> None:
+        super().__init__(message)
+        self.capability = capability
+        self.decision = decision
 
 
 class CrossTenantAccessError(PermissionError):
@@ -311,8 +316,9 @@ class DataSource:
         *,
         authenticated_principal_id: str | None = None,
         authorized_project_id: str | None = None,
+        operation_capabilities: tuple[str, ...] = (),
     ) -> None:
-        """Single enforcement point; raises unless every capability of the kind is ALLOWed."""
+        """Require ALLOW for every capability of the kind and the requested operation."""
         if policy.tenant_id != self.scope.tenant_id:
             raise CrossTenantAccessError("policy belongs to another tenant")
         if (policy.provider_policy_id, policy.provider_id) != (
@@ -323,7 +329,7 @@ class DataSource:
         required = KIND_CAPABILITIES.get(self.kind)
         if not required:
             raise PolicyViolationError(f"no permission rule for {self.kind}")
-        for capability in required:
+        for capability in dict.fromkeys((*required, *operation_capabilities)):
             decision = policy.evaluate(
                 capability,
                 at,
@@ -336,5 +342,7 @@ class DataSource:
             if decision != "ALLOW":
                 raise PolicyViolationError(
                     f"policy {policy.provider_policy_id} denies {capability} for {self.kind}: "
-                    f"{decision}"
+                    f"{decision}",
+                    capability=capability,
+                    decision=decision,
                 )

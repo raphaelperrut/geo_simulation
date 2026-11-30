@@ -20,6 +20,8 @@ from apps.api.routes.geo_0201_configurar_fastapi import API_VERSION, router
 from apps.api.routes.geo_0204_endpoints_de_projeto import router as projects_router
 from apps.api.routes.geo_0205_endpoints_de_fonte_de_dados import router as data_sources_router
 from apps.api.routes.geo_0206_runregistry_e_estrutura_de_artefatos import router as runs_router
+from apps.api.routes.geo_0403_bloqueio_server_side import EDIT_UNAVAILABLE, submit_edit
+from apps.api.routes.geo_0403_bloqueio_server_side import router as edit_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
@@ -31,6 +33,8 @@ def problem_response(
     title: str,
     detail: str,
     headers: Mapping[str, str] | None = None,
+    *,
+    correlation_id: str | None = None,
 ) -> JSONResponse:
     problem = ProblemDetails(
         type=f"urn:geosim:problem:v1:{code.lower()}",
@@ -38,7 +42,7 @@ def problem_response(
         code=code,
         title=title,
         detail=detail,
-        correlation_id=f"cor_{uuid4().hex}",
+        correlation_id=correlation_id or f"cor_{uuid4().hex}",
     )
     return JSONResponse(
         problem.model_dump(),
@@ -57,10 +61,23 @@ async def handle_http_error(request: Request, exc: HTTPException) -> Response:
     if not 400 <= status <= 599:
         return await http_exception_handler(request, exc)
     title = HTTPStatus(status).phrase if status in HTTPStatus else "HTTP Error"
-    return problem_response(status, f"HTTP_{status}", title, title, exc.headers)
+    is_edit = request.scope.get("endpoint") is submit_edit
+    detail = EDIT_UNAVAILABLE if is_edit and status == 501 else title
+    return problem_response(
+        status,
+        f"HTTP_{status}",
+        title,
+        detail,
+        exc.headers,
+        correlation_id=getattr(request.state, "correlation_id", None) if is_edit else None,
+    )
 
 
-async def handle_validation_error(_request: Request, _exc: RequestValidationError) -> Response:
+async def handle_validation_error(request: Request, exc: RequestValidationError) -> Response:
+    if request.scope.get("endpoint") is submit_edit and any(
+        error["type"] == "extra_forbidden" for error in exc.errors()
+    ):
+        return await handle_http_error(request, HTTPException(status_code=403))
     return problem_response(
         422,
         "VALIDATION_FAILED",
@@ -99,6 +116,7 @@ for prefix in ("", "/api/v1", "/v1"):
     app.include_router(data_sources_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(runs_router, prefix=prefix)
+    app.include_router(edit_router, prefix=prefix)
 
 
 def main() -> None:

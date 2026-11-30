@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/geo-2801-source-policy-persistence.schema.json",
+  "title": "Catalog source policy persistence contract v1",
+  "description": "GEO-2801@1.4, AC-GEO-2801-FR-01. The DataSource stores the reference to a policy in the Catalog source policy matrix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id", "organization_id", "source_id", "provider_policy_id"],
+  "properties": {
+    "tenant_id": {"$ref": "#/$defs/opaque_id"},
+    "organization_id": {"$ref": "#/$defs/opaque_id"},
+    "source_id": {"$ref": "#/$defs/opaque_id"},
+    "provider_policy_id": {"$ref": "#/$defs/opaque_id"}
+  },
+  "$defs": {
+    "opaque_id": {"type": "string", "pattern": "^\\S(?:.*\\S)?$"}
+  },
+  "x-persistence": {
+    "owner": "Catalog",
+    "mode": "CONTRACT",
+    "table": "data_source",
+    "key": ["tenant_id", "source_id"],
+    "scope": ["tenant_id", "organization_id"],
+    "provider_policy_contract": "contexts/catalog/contracts-public/PROVIDER_POLICY.md",
+    "matrix": "platform/geo-primitives/contracts/geo_2801_revisar_politicas_por_fonte.json",
+    "resolution": "Resolve provider_policy_id in SourcePolicyCatalog. Bind the selected policy to the DataSource tenant without mutating the shared catalog. Unknown ids deny.",
+    "audit": "Append usage decisions to source_usage_audit with the policy id and version, operation, and the attestation id when used."
+  }
+}
