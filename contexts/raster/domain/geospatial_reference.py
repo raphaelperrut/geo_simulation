@@ -95,3 +95,19 @@ class MissingCrsError(GeoTiffReadError):
 
 class MissingGeoreferenceError(GeoTiffReadError):
     """The raster has an absent, identity or non-finite geotransform."""
+
+
+class CoordinateConversionError(Exception):
+    """Base domain error for pixel/world and CRS conversion (GEO-0503)."""
+
+
+class InvalidCoordinateError(CoordinateConversionError):
+    """A coordinate or pixel index is NaN, infinite or otherwise unusable."""
+
+
+class UnknownCrsError(CoordinateConversionError):
+    """A CRS identifier cannot be resolved."""
+
+
+class CrsTransformError(CoordinateConversionError):
+    """The transformation between two CRS failed."""
