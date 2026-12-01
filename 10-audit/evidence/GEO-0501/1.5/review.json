@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0501",
+  "github_issue": 156,
+  "occurrence": "GEO-0501@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "bac37d4864e0",
+  "lineage": "vmpipe:bac37d4864e0",
+  "writer": "Claude/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-01T01:04:25Z",
+  "baseline_sha": "77076a9",
+  "branch": "vmpipe/bac37d4864e0",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "rasterio": "1.5.2",
+    "numpy": "2.5.5",
+    "pyproj": "3.8.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0501@1.5.md",
+    "08-delivery/file-plans/GEO-0501.md",
+    "08-delivery/issues/GEO-0501.md",
+    "08-delivery/test-plans/GEO-0501.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0501/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "Makefile",
+    "contexts/raster/adapters/geo_0501_leitura_de_geotiff.py",
+    "contexts/raster/application/geo_0501_leitura_de_geotiff.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0501_leitura_de_geotiff.py",
+    "tests/fixtures/geo/geo-0501/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-01T01:03:18.733999Z",
+      "finished_at_utc": "2026-12-01T01:03:22.612468Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint: All checks passed."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-01T01:03:22.613676Z",
+      "finished_at_utc": "2026-12-01T01:03:24.942151Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy --strict: sem problemas em 206 arquivos; tsc sem erros."
+    },
+    {
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "started_at_utc": "2026-12-01T01:03:24.943423Z",
+      "finished_at_utc": "2026-12-01T01:03:27.775865Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Coleta fecha: 996/1610 coletados (614 deselecionados), com --ignore dos dois testes geo antigos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0501_leitura_de_geotiff.py",
+      "started_at_utc": "2026-12-01T01:03:27.777255Z",
+      "finished_at_utc": "2026-12-01T01:03:28.594450Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "10 passed, 4 warnings (NotGeoreferencedWarning esperados nos cenarios negativos); adapter real com fixtures sinteticas."
+    },
+    {
+      "command": "uv run --no-sync python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-01T00:45:03.148472Z",
+      "finished_at_utc": "2026-12-01T00:45:03.882981Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "violations=0 (application sem rasterio/numpy; I/O no adapter)."
+    },
+    {
+      "command": "make audit-sync && validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-01T00:45:03.884774Z",
+      "finished_at_utc": "2026-12-01T00:45:04.974484Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registros derivados regenerados; file plan 2964 linhas (PHASE_F_ADMIN 1577, DELIVERY 1104, EVIDENCE 283). final-readiness: repository_files 2316 e json_files_checked 491 sao a contagem da arvore limpa (HEAD guardava 2485/529 de uma arvore local com arquivos nao rastreados); planned_file_rows 2964."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-01T01:03:28.595667Z",
+      "finished_at_utc": "2026-12-01T01:04:19.705749Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Passou (arquitetura, governanca e checks documentais; final-readiness --check sem erros)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suite completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN: nao executada no sandbox (F10l); o CI do PR e a evidencia."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN: nao executado no sandbox (F10l); o CI do PR e a evidencia."
+    }
+  ],
+  "fixtures": {
+    "generation": "synthetic_in_test",
+    "seed": 501,
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0501/manifest.json"
+  },
+  "criteria": {
+    "AC-GEO-0501-FR-01": "EXECUTED",
+    "AC-GEO-0501-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0501-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0501-GATE-03": "PASS",
+    "AC-GEO-0501-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0501-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suite pytest completa e make doctor ficam PENDING_CI_RUN (F10l).",
+    "GDAL no CI e workflows nao alterados (diferido pelo dono).",
+    "tests/geo/test_geo_2705_harness_de_captura_exportacao.py e platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py ficam fora do CI (--ignore no Makefile) por falta de GDAL nativo/PostGIS (pre-existente, diferido)."
+  ]
+}

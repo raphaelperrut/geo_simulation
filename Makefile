@@ -51,7 +51,8 @@ test:
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --check
 
 test-pytest:
-	$(UV_RUN) python -m pytest -m "unit or contract_api or integration_database or ai_conformance" $(PYTEST_ARGS)
+	# GDAL nativo/PostGIS ainda fora do CI (diferido): testes geo antigos ignorados.
+	$(UV_RUN) python -m pytest -m "unit or contract_api or integration_database or ai_conformance or geo" --ignore=tests/geo/test_geo_2705_harness_de_captura_exportacao.py --ignore=platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py $(PYTEST_ARGS)
 
 audit-sync:
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --sync
