@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0501",
+  "generation": "synthetic_in_test",
+  "generator": "contexts/raster/tests/geo/test_geo_0501_leitura_de_geotiff.py::_write",
+  "seed": 501,
+  "prng": "numpy.random.default_rng",
+  "network": false,
+  "files_on_disk": [],
+  "sha256": {},
+  "note": "Fixtures are GeoTIFFs generated deterministically into pytest tmp_path with explicit dtype/dimensions. No binary fixture is versioned, so there are no file hashes to record."
+}

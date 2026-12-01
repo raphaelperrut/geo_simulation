@@ -79,3 +79,19 @@ class RasterDataset:
     partial_pixel_policy: str
     antimeridian_strategy: str
     polar_strategy: str
+
+
+class GeoTiffReadError(Exception):
+    """Base domain error for GeoTIFF reading (GEO-0501)."""
+
+
+class InvalidGeoTiffError(GeoTiffReadError):
+    """The file cannot be opened or is not a readable GeoTIFF."""
+
+
+class MissingCrsError(GeoTiffReadError):
+    """The raster has no CRS (crs is None)."""
+
+
+class MissingGeoreferenceError(GeoTiffReadError):
+    """The raster has an absent, identity or non-finite geotransform."""
