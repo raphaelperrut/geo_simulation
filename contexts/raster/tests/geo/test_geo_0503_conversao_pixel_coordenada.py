@@ -101,8 +101,13 @@ def test_non_finite_rejected(bad: float) -> None:
         convert_coordinate(_factory(), "A", "B", (0.0, bad))  # type: ignore[arg-type]
 
 
-def test_accepts_coefficient_tuple() -> None:
-    assert pixel_to_world(GRID.transform, (0, 0)) == pixel_to_world(GRID, (0, 0))
+def test_rotated_grid_and_coefficient_tuple() -> None:
+    grid = GridSpec(GRID.crs, (30.0, 4.0, 100.0, 6.0, -20.0, 200.0), W, H, True)
+    pixel = (2, 1)
+    world = (181.0, 185.0)
+    assert pixel_to_world(grid, pixel) == world
+    assert pixel_to_world(grid.transform, pixel) == world
+    assert world_to_pixel(grid, world) == pixel
 
 
 def test_fake_factory_roundtrip() -> None:
@@ -192,6 +197,11 @@ def test_pyproj_reference_and_roundtrip(
         if point == "central-pixel":
             world = pixel_to_world(GRID, (W // 2, H // 2))
         assert world == references[source_crs]
+        # A comparison in metres distinguishes the two UTM CRSs at these points.
+        sirgas = convert_coordinate(pyproj_crs_transform_factory, source_crs, "EPSG:31983", world)
+        assert sirgas == pytest.approx(
+            references["EPSG:31983"], abs=COORDINATE_ROUNDTRIP_TOLERANCE_METRES, rel=0
+        )
     else:
         world = references[source_crs]
 
