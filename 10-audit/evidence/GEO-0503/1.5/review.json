@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0503",
+  "github_issue": 158,
+  "occurrence": "GEO-0503@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "c4f2c579cd7a",
+  "lineage": "vmpipe:c4f2c579cd7a",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-01T03:48:24.116108078Z",
+  "baseline_sha": "5ee8728deb6bc23a69ec7d37d64a0311700823cd",
+  "evidence_cutoff_sha": "b84fc6cf8dc1208bec527a2fe373487c6d5e97b3",
+  "base_branch": "origin/main",
+  "branch": "vmpipe/c4f2c579cd7a",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "rasterio": "1.5.2",
+    "numpy": "2.5.5",
+    "pyproj": "3.8.0",
+    "proj": "9.8.1",
+    "cache": "UV_CACHE_DIR gravável em /tmp. Python do .venv"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0503@1.5.md",
+    "08-delivery/file-plans/GEO-0503.md",
+    "08-delivery/issues/GEO-0503.md",
+    "08-delivery/test-plans/GEO-0503.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0503/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0503_conversao_pixel_coordenada.py",
+    "contexts/raster/application/geo_0503_conversao_pixel_coordenada.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0503_conversao_pixel_coordenada.py",
+    "tests/fixtures/geo/geo-0503/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0503_conversao_pixel_coordenada.py",
+      "started_at_utc": "2026-12-01T03:43:15.949699226Z",
+      "finished_at_utc": "2026-12-01T03:43:17.056172981Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "36 passed in 0.56s"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-01T03:43:25.418885512Z",
+      "finished_at_utc": "2026-12-01T03:43:30.655629337Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Lint do workspace e Ruff aprovados."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-01T03:43:25.419527945Z",
+      "finished_at_utc": "2026-12-01T03:43:29.025166624Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Typecheck do workspace aprovado. Mypy strict sem erros em 209 arquivos."
+    },
+    {
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "started_at_utc": "2026-12-01T03:43:25.415414644Z",
+      "finished_at_utc": "2026-12-01T03:43:29.294385686Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "1.032 de 1.646 casos selecionados (614 desmarcados), incluindo 36 casos da GEO-0503. Apenas coleta."
+    },
+    {
+      "command": "python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-01T03:45:31.303847405Z",
+      "finished_at_utc": "2026-12-01T03:45:32.672385117Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS: 162 fontes e 162 projeções sincronizadas, sem diferenças no diff."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-01T03:46:25.206623187Z",
+      "finished_at_utc": "2026-12-01T03:46:25.881263397Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief, matrizes, contagens e checksums atualizados. Plano com 2.975 linhas: 1.588 administrativas, 1.104 de entrega e 283 de evidência."
+    },
+    {
+      "command": "python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-01T03:46:25.884343118Z",
+      "finished_at_utc": "2026-12-01T03:46:26.524462317Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS: validação final atualizada."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-01T03:46:34.290707234Z",
+      "finished_at_utc": "2026-12-01T03:47:32.503339639Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest aprovados em seis suítes. Validação documental PASS, sem erros."
+    },
+    {
+      "command": "python -m pytest -q 10-audit/tests/test_phase_f_shared_path_validation.py 10-audit/tests/test_final_readiness_cli.py",
+      "started_at_utc": "2026-12-01T03:47:32.505571819Z",
+      "finished_at_utc": "2026-12-01T03:48:10.388505461Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "56 passed, 135 subtests passed in 37.42s"
+    },
+    {
+      "command": "python -m pytest (suíte completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN"
+    }
+  ],
+  "test_counts": {
+    "issue_by_path": {
+      "contexts/raster/tests/geo/test_geo_0503_conversao_pixel_coordenada.py": 36
+    },
+    "collection_selected": 1032,
+    "collection_total": 1646,
+    "collection_deselected": 614
+  },
+  "fixtures": {
+    "generation": "GEO_NUMERIC_FIXTURE",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0503/manifest.json",
+    "sha256": "b4fb62abe15ad568110e382461d44659d0b5f0dbd6f8240fd7c53fa1097c57b6"
+  },
+  "roundtrip": {
+    "measured_at_utc": "2026-12-01T03:45:31.438906971Z",
+    "degrees_tolerance": 1e-09,
+    "metres_tolerance": 1e-06,
+    "absolute_error_per_axis_max": {
+      "EPSG:4326_via_EPSG:3857_degrees": 3.552713678800501e-15,
+      "EPSG:3857_via_EPSG:4326_metres": 4.656612873077393e-10,
+      "EPSG:32723_via_EPSG:4326_metres": 5.820766091346741e-11,
+      "EPSG:31983_via_EPSG:4326_metres": 0.0
+    }
+  },
+  "criteria": {
+    "AC-GEO-0503-FR-01": "EXECUTED",
+    "AC-GEO-0503-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0503-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0503-GATE-03": "PASS",
+    "AC-GEO-0503-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0503-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Tentativas iniciais de lint, typecheck e coleta retornaram 2 porque o cache padrão do uv era somente leitura. Reexecuções com cache temporário gravável constam nos comandos.",
+    "A suíte pytest completa e make doctor ficam PENDING_CI_RUN (F10l).",
+    "Contratos públicos e migrations: N/A nesta entrega de conversão interna sobre a grade existente.",
+    "Publicação, controles compensatórios de revisão do ADR-084 e checks pendentes seguem no vmpipe."
+  ],
+  "rollback": "Antes da integração, reverter somente as mudanças isoladas desta ocorrência. Após integração, usar git revert em branch dedicada com revisão, preservar evidência histórica e regenerar e validar os registros derivados. Sem migration ou dados persistidos pela conversão."
+}
