@@ -10,11 +10,11 @@
     "F": "PASS",
     "G": "PASS"
   },
-  "repository_files": 2321,
+  "repository_files": 2322,
   "json_files_checked": 493,
   "csv_files_checked": 44,
   "markdown_links_checked": 3410,
-  "planned_file_rows": 2975,
+  "planned_file_rows": 2983,
   "duplicate_delivery_paths": 75,
   "collision_register_rows": 75,
   "pseudo_context_paths": 0,
