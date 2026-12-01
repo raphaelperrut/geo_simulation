@@ -1,0 +1,52 @@
+{
+  "issue_id": "GEO-0507",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "files_on_disk": [],
+  "pyproj_version": "3.8.0",
+  "proj_version": "9.8.1",
+  "always_xy": true,
+  "native_resolution_rule": "max(native_resolution_x, native_resolution_y)",
+  "comparison_rule": "A request is compatible when requested_resolution >= native_resolution - (native_resolution * tolerance.comparison_relative). A request below that threshold triggers an alert.",
+  "geographic_method": "WGS84 Geod.inv distances across one pixel centred on the affine grid midpoint, with the other axis held fixed.",
+  "tolerance": {
+    "metres": 1e-6,
+    "comparison_relative": 1e-6
+  },
+  "projected": {
+    "crs": ["EPSG:32723", "EPSG:3857", "EPSG:31983"],
+    "transform": [12.0, 3.0, 500000.0, 4.0, -30.0, 7000000.0],
+    "width": 20,
+    "height": 10,
+    "pixel_is_area": true,
+    "native_resolution_x": 12.0,
+    "native_resolution_y": 30.0,
+    "native_resolution": 30.0,
+    "comparisons": {
+      "equal": {"requested_resolution": 30.0, "compatible": true},
+      "finer": {"requested_resolution": 20.0, "compatible": false},
+      "coarser": {"requested_resolution": 40.0, "compatible": true}
+    }
+  },
+  "geographic": {
+    "crs": "EPSG:4326",
+    "width": 200,
+    "height": 1000,
+    "pixel_is_area": false,
+    "cases": {
+      "equator": {
+        "transform": [0.01, 0.0, -48.0, 0.0, -0.01, 5.0],
+        "midpoint": [-47.0, 0.0],
+        "native_resolution_x": 1113.1949079333053,
+        "native_resolution_y": 1105.7427582441287,
+        "native_resolution": 1113.1949079333053
+      },
+      "60-degrees-south": {
+        "transform": [0.01, 0.0, -48.0, 0.0, -0.01, -55.0],
+        "midpoint": [-47.0, -60.0],
+        "native_resolution_x": 558.00001519347,
+        "native_resolution_y": 1114.1228745637075,
+        "native_resolution": 1114.1228745637075
+      }
+    }
+  }
+}
