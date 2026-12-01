@@ -19,9 +19,9 @@ from contexts.raster.domain.screen_map_raster_pixel import PIXEL_IS_AREA, Affine
 
 # PIXEL_IS_AREA (domain): a pixel is an area, so its centre is index + 0.5.
 PIXEL_OFFSET = 0.5 if PIXEL_IS_AREA == "PIXEL_IS_AREA" else 0.0
-# Provisional round-trip tolerances; measurement and final adjustment happen in part 2.
+# Absolute error per axis. See test plan GEO-0503 for the measured round trips.
 COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES = 1e-9
-COORDINATE_ROUNDTRIP_TOLERANCE_METRES = 1e-2
+COORDINATE_ROUNDTRIP_TOLERANCE_METRES = 1e-6
 
 Coordinate = tuple[float, float]
 Pixel = tuple[int, int]

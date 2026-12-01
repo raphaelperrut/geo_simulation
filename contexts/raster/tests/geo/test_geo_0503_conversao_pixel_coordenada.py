@@ -1,16 +1,21 @@
-"""GEO-0503: pixel <-> world conversion core (pure, fake CRS port)."""
+"""GEO-0503: pixel/world conversion and CRS transforms."""
 
 import ast
+import json
 import math
 from pathlib import Path
 
 import pytest
 
+from contexts.raster.adapters.geo_0503_conversao_pixel_coordenada import (
+    pyproj_crs_transform_factory,
+)
 from contexts.raster.application import geo_0503_conversao_pixel_coordenada as application_module
 from contexts.raster.application.geo_0503_conversao_pixel_coordenada import (
     COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES,
     COORDINATE_ROUNDTRIP_TOLERANCE_METRES,
     PIXEL_OFFSET,
+    Coordinate,
     convert_coordinate,
     pixel_to_world,
     roundtrip_coordinate,
@@ -32,8 +37,6 @@ GRID = GridSpec("EPSG:32723", (30.0, 0.0, 500000.0, 0.0, -30.0, 7000000.0), W, H
 
 def test_constants() -> None:
     assert PIXEL_OFFSET == 0.5
-    assert COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES == 1e-9
-    assert COORDINATE_ROUNDTRIP_TOLERANCE_METRES == 1e-2
 
 
 def test_first_pixel_centre() -> None:
@@ -137,3 +140,83 @@ def test_application_module_has_no_engine_imports() -> None:
         elif isinstance(node, ast.ImportFrom) and node.module:
             roots.add(node.module.split(".")[0])
     assert not roots & {"pyproj", "numpy", "rasterio"}
+
+
+@pytest.fixture(scope="module")
+def crs_reference_points() -> dict[str, dict[str, Coordinate]]:
+    path = Path(__file__).resolve().parents[4] / "tests/fixtures/geo/geo-0503/manifest.json"
+    # Fixed x/y references generated with pyproj 3.8.0 and PROJ 9.8.1.
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    assert manifest["tolerance"] == {
+        "degrees": COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES,
+        "metres": COORDINATE_ROUNDTRIP_TOLERANCE_METRES,
+    }
+    return {
+        point: {crs: (x, y) for crs, (x, y) in references.items()}
+        for point, references in manifest["points"].items()
+    }
+
+
+@pytest.mark.parametrize("point", ["grid-origin", "central-pixel"])
+@pytest.mark.parametrize(
+    ("source_crs", "target_crs", "source_tolerance", "target_tolerance"),
+    [
+        (
+            "EPSG:4326",
+            "EPSG:3857",
+            COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES,
+            COORDINATE_ROUNDTRIP_TOLERANCE_METRES,
+        ),
+        *[
+            (
+                f"EPSG:{epsg}",
+                "EPSG:4326",
+                COORDINATE_ROUNDTRIP_TOLERANCE_METRES,
+                COORDINATE_ROUNDTRIP_TOLERANCE_DEGREES,
+            )
+            for epsg in (3857, 32723, 31983)
+        ],
+    ],
+)
+def test_pyproj_reference_and_roundtrip(
+    crs_reference_points: dict[str, dict[str, Coordinate]],
+    point: str,
+    source_crs: str,
+    target_crs: str,
+    source_tolerance: float,
+    target_tolerance: float,
+) -> None:
+    references = crs_reference_points[point]
+    if source_crs == GRID.crs:
+        world = GRID.transform[2], GRID.transform[5]
+        if point == "central-pixel":
+            world = pixel_to_world(GRID, (W // 2, H // 2))
+        assert world == references[source_crs]
+    else:
+        world = references[source_crs]
+
+    forward = convert_coordinate(pyproj_crs_transform_factory, source_crs, target_crs, world)
+    assert forward == pytest.approx(references[target_crs], abs=target_tolerance, rel=0)
+    back = convert_coordinate(pyproj_crs_transform_factory, target_crs, source_crs, forward)
+    assert back == pytest.approx(world, abs=source_tolerance, rel=0)
+
+
+@pytest.mark.parametrize("bad_crs", ["EPSG:99999", "not-a-crs"])
+@pytest.mark.parametrize("invalid_source", [True, False], ids=["source", "target"])
+def test_pyproj_rejects_unknown_crs(bad_crs: str, invalid_source: bool) -> None:
+    valid_crs = "EPSG:4326"
+    source, target = (bad_crs, valid_crs) if invalid_source else (valid_crs, bad_crs)
+    with pytest.raises(UnknownCrsError) as info:
+        pyproj_crs_transform_factory(source, target)
+    assert str(info.value) == "unknown CRS"
+    assert info.value.__cause__ is None
+    assert info.value.__context__ is None
+
+
+def test_pyproj_transform_failure_raises_domain_error() -> None:
+    transform = pyproj_crs_transform_factory("EPSG:4326", "EPSG:3857")
+    with pytest.raises(CrsTransformError) as info:
+        transform.transform(-45.0, -100.0)
+    assert str(info.value) == "CRS transformation failed"
+    assert info.value.__cause__ is None
+    assert info.value.__context__ is None
