@@ -111,3 +111,7 @@ class UnknownCrsError(CoordinateConversionError):
 
 class CrsTransformError(CoordinateConversionError):
     """The transformation between two CRS failed."""
+
+
+class InvalidResolutionError(ValueError):
+    """A requested ground resolution is <= 0, NaN or infinite (GEO-0507)."""
