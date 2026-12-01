@@ -11,7 +11,7 @@
   "implementation_status": "IMPLEMENTED_PENDING_CI",
   "closure_authority": "YES",
   "closes_issue": false,
-  "recorded_at_utc": "2026-12-01T00:45:58Z",
+  "recorded_at_utc": "2026-12-01T01:04:25Z",
   "baseline_sha": "77076a9",
   "branch": "vmpipe/bac37d4864e0",
   "commit": null,
@@ -53,24 +53,32 @@
   "commands": [
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-01T00:44:56.488688Z",
-      "finished_at_utc": "2026-12-01T00:45:00.079749Z",
+      "started_at_utc": "2026-12-01T01:03:18.733999Z",
+      "finished_at_utc": "2026-12-01T01:03:22.612468Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Ruff e ESLint: All checks passed."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-01T00:45:00.081333Z",
-      "finished_at_utc": "2026-12-01T00:45:02.381659Z",
+      "started_at_utc": "2026-12-01T01:03:22.613676Z",
+      "finished_at_utc": "2026-12-01T01:03:24.942151Z",
       "exit_code": 0,
       "executed": true,
       "summary": "mypy --strict: sem problemas em 206 arquivos; tsc sem erros."
     },
     {
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "started_at_utc": "2026-12-01T01:03:24.943423Z",
+      "finished_at_utc": "2026-12-01T01:03:27.775865Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Coleta fecha: 996/1610 coletados (614 deselecionados), com --ignore dos dois testes geo antigos."
+    },
+    {
       "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0501_leitura_de_geotiff.py",
-      "started_at_utc": "2026-12-01T00:45:02.383398Z",
-      "finished_at_utc": "2026-12-01T00:45:03.146565Z",
+      "started_at_utc": "2026-12-01T01:03:27.777255Z",
+      "finished_at_utc": "2026-12-01T01:03:28.594450Z",
       "exit_code": 0,
       "executed": true,
       "summary": "10 passed, 4 warnings (NotGeoreferencedWarning esperados nos cenarios negativos); adapter real com fixtures sinteticas."
@@ -93,8 +101,8 @@
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-01T00:45:04.976323Z",
-      "finished_at_utc": "2026-12-01T00:45:54.155646Z",
+      "started_at_utc": "2026-12-01T01:03:28.595667Z",
+      "finished_at_utc": "2026-12-01T01:04:19.705749Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Passou (arquitetura, governanca e checks documentais; final-readiness --check sem erros)."
@@ -132,6 +140,7 @@
   },
   "limitations": [
     "Suite pytest completa e make doctor ficam PENDING_CI_RUN (F10l).",
-    "GDAL no CI e workflows nao alterados (diferido pelo dono)."
+    "GDAL no CI e workflows nao alterados (diferido pelo dono).",
+    "tests/geo/test_geo_2705_harness_de_captura_exportacao.py e platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py ficam fora do CI (--ignore no Makefile) por falta de GDAL nativo/PostGIS (pre-existente, diferido)."
   ]
 }
