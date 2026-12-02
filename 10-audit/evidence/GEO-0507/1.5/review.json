@@ -11,7 +11,7 @@
   "implementation_status": "IMPLEMENTED_PENDING_CI",
   "closure_authority": "YES",
   "closes_issue": false,
-  "recorded_at_utc": "2026-12-01T19:39:02.801045Z",
+  "recorded_at_utc": "2026-12-02T00:06:24.526283844Z",
   "baseline_sha": "835a5400225d9a83c43cf37b080d63954e4c4327",
   "branch": "vmpipe/796568e03452",
   "commit": null,
@@ -46,49 +46,41 @@
     "contexts/raster/application/geo_0507_estimativa_de_resolucao_nativa.py",
     "contexts/raster/domain/geospatial_reference.py",
     "contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa.py",
+    "contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa_application.py",
     "tests/fixtures/geo/geo-0507/manifest.json"
   ],
   "commands": [
     {
-      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa.py",
-      "started_at_utc": "2026-12-01T19:38:22.591599209Z",
-      "finished_at_utc": "2026-12-01T19:38:23.105936014Z",
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa.py contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa_application.py",
+      "started_at_utc": "2026-12-02T00:05:19.138149043Z",
+      "finished_at_utc": "2026-12-02T00:05:19.695955993Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "9 casos passaram."
+      "summary": "35 casos passaram: 9 do adapter e 26 da aplicação."
     },
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-01T19:36:35.137437912Z",
-      "finished_at_utc": "2026-12-01T19:36:39.909587007Z",
+      "started_at_utc": "2026-12-02T00:05:19.696704613Z",
+      "finished_at_utc": "2026-12-02T00:05:23.587302155Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Ruff e ESLint passaram."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-01T19:36:35.138745250Z",
-      "finished_at_utc": "2026-12-01T19:36:38.654021083Z",
+      "started_at_utc": "2026-12-02T00:05:23.587967321Z",
+      "finished_at_utc": "2026-12-02T00:05:25.935846324Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "TypeScript e mypy --strict passaram. O mypy verificou 212 arquivos de produto."
+      "summary": "TypeScript e mypy --strict passaram."
     },
     {
-      "command": ".venv/bin/python -m pytest -q --collect-only -m 'unit or contract_api or integration_database or ai_conformance or geo' --ignore=tests/geo/test_geo_2705_harness_de_captura_exportacao.py --ignore=platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
-      "started_at_utc": "2026-12-01T19:36:35.159870741Z",
-      "finished_at_utc": "2026-12-01T19:36:38.725912962Z",
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "started_at_utc": "2026-12-02T00:14:08.310813395Z",
+      "finished_at_utc": "2026-12-02T00:14:11.233058356Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "1.041 de 1.655 casos selecionados, 614 desmarcados. Somente coleta."
-    },
-    {
-      "command": "bash /tmp/geo0507-checks.wIdCGf/application-check.sh",
-      "started_at_utc": "2026-12-01T19:36:35.138206874Z",
-      "finished_at_utc": "2026-12-01T19:36:35.296809046Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "13 verificações passaram. Para 30 m, tolerância de 0,00003 m e limite de 29,99997 m.",
-      "script": ".venv/bin/python - <<'PY'\nfrom math import inf, nan, nextafter\nfrom contexts.raster.adapters.geo_0507_estimativa_de_resolucao_nativa import pyproj_native_resolution\nfrom contexts.raster.application.geo_0507_estimativa_de_resolucao_nativa import (\n    RESOLUTION_COMPARISON_TOLERANCE,\n    ResolutionAlert,\n    estimate_native_resolution,\n)\nfrom contexts.raster.domain.geospatial_reference import (\n    GridSpec, InvalidCoordinateError, InvalidResolutionError, UnknownCrsError,\n)\n\ngrid = GridSpec(\"EPSG:32723\", (12.0, 0.0, 0.0, 0.0, -30.0, 0.0), 20, 10, False)\ndef assess(requested, source=grid):\n    return estimate_native_resolution(source, requested, pyproj_native_resolution)\n\nlimit = 30.0 - 30.0 * RESOLUTION_COMPARISON_TOLERANCE\nfor requested in (30.0, 60.0, limit):\n    result = assess(requested)\n    assert result.compatible and result.alert is None\n    assert (result.native_resolution_x, result.native_resolution_y, result.native_resolution) == (12, 30, 30)\n    assert (result.requested_resolution, result.crs, result.is_geographic) == (requested, grid.crs, False)\n\nfor requested in (15.0, nextafter(limit, -inf)):\n    result = assess(requested)\n    assert not result.compatible and isinstance(result.alert, ResolutionAlert)\n    assert (result.alert.level, result.alert.requested_resolution, result.alert.native_resolution) == (\"WARNING\", requested, 30)\n    assert result.alert.message\n\ngeo = GridSpec(\"EPSG:4326\", (0.01, 0.0, -48.0, 0.0, -0.01, -55.0), 200, 1000, False)\nresult = assess(1000.0, geo)\nassert result.is_geographic and not result.compatible and result.alert is not None\nassert abs(result.native_resolution - 1114.1228745637075) < 1e-6\n\nfor requested in (0.0, -1.0, nan, inf, -inf):\n    try:\n        assess(requested)\n    except InvalidResolutionError:\n        pass\n    else:\n        raise AssertionError(requested)\n\nfor source, error in (\n    (GridSpec(\"EPSG:999999\", grid.transform, 20, 10, False), UnknownCrsError),\n    (GridSpec(grid.crs, (nan, 0.0, 0.0, 0.0, -30.0, 0.0), 20, 10, False), InvalidCoordinateError),\n):\n    try:\n        assess(30.0, source)\n    except error as exc:\n        assert exc.__cause__ is None\n    else:\n        raise AssertionError(error)\n\nprint(f\"13 application cases passed; tolerance at 30 m = {30.0 - limit:.8f} m; cutoff = {limit:.8f} m\")\nPY\n"
+      "summary": "1.067 de 1.681 casos selecionados, 614 desmarcados. Somente coleta (reexecutada em 2026-12-02 às 00:14 UTC)."
     },
     {
       "command": "make security-baseline",
@@ -116,27 +108,27 @@
     },
     {
       "command": "make audit-sync",
-      "started_at_utc": "2026-12-01T19:37:54.897420349Z",
-      "finished_at_utc": "2026-12-01T19:37:55.475734157Z",
+      "started_at_utc": "2026-12-02T00:05:17.964646921Z",
+      "finished_at_utc": "2026-12-02T00:05:18.580871947Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Plano, matrizes, atestação e ficha regenerados."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-01T19:38:01.254147939Z",
-      "finished_at_utc": "2026-12-01T19:38:01.847232870Z",
+      "started_at_utc": "2026-12-02T00:05:18.581755770Z",
+      "finished_at_utc": "2026-12-02T00:05:19.137409611Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "PASS. Em relação à parte 3, dois arquivos a mais (aplicação e evidência), um JSON a mais (evidência) e um link Markdown a mais (bundle). A matriz passou de 2.983 a 2.986 linhas."
+      "summary": "PASS."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-01T19:38:01.875269103Z",
-      "finished_at_utc": "2026-12-01T19:38:52.952730575Z",
+      "started_at_utc": "2026-12-02T00:05:25.936511068Z",
+      "finished_at_utc": "2026-12-02T00:06:16.911599916Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Validações locais de arquitetura, contratos e governança concluídas. O unittest de roadmap registrou um skip."
+      "summary": "Validações locais de arquitetura, contratos e governança concluídas."
     },
     {
       "command": ".venv/bin/python -m pytest (suíte completa)",
