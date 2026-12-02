@@ -1,0 +1,24 @@
+{
+  "issue_id": "GEO-0502",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "seed": 502,
+  "cog": {
+    "driver": "GTiff",
+    "layout": "tiled, internal overviews built with build_overviews",
+    "crs": "EPSG:32723",
+    "width": 256,
+    "height": 192,
+    "blocksize": 64,
+    "overview_factors": [2, 4],
+    "transform": [10.0, 0.0, 500000.0, 0.0, -10.0, 7000000.0],
+    "pixel_is_area": true,
+    "dtype": "uint16",
+    "nodata": 0
+  },
+  "window_budget": {
+    "MAX_WINDOW_SAMPLES": 16777216
+  }
+}
