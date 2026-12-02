@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0507",
+  "github_issue": 162,
+  "occurrence": "GEO-0507@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "796568e03452",
+  "lineage": "vmpipe:796568e03452",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-02T00:06:24.526283844Z",
+  "baseline_sha": "835a5400225d9a83c43cf37b080d63954e4c4327",
+  "branch": "vmpipe/796568e03452",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pyproj": "3.8.0",
+    "pytest": "9.2.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0507@1.5.md",
+    "08-delivery/file-plans/GEO-0507.md",
+    "08-delivery/issues/GEO-0507.md",
+    "08-delivery/test-plans/GEO-0507.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0507/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0507_estimativa_de_resolucao_nativa.py",
+    "contexts/raster/application/geo_0507_estimativa_de_resolucao_nativa.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa.py",
+    "contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa_application.py",
+    "tests/fixtures/geo/geo-0507/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa.py contexts/raster/tests/geo/test_geo_0507_estimativa_de_resolucao_nativa_application.py",
+      "started_at_utc": "2026-12-02T00:05:19.138149043Z",
+      "finished_at_utc": "2026-12-02T00:05:19.695955993Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "35 casos passaram: 9 do adapter e 26 da aplicação."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-02T00:05:19.696704613Z",
+      "finished_at_utc": "2026-12-02T00:05:23.587302155Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-02T00:05:23.587967321Z",
+      "finished_at_utc": "2026-12-02T00:05:25.935846324Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram."
+    },
+    {
+      "command": "make test-pytest PYTEST_ARGS=--collect-only",
+      "started_at_utc": "2026-12-02T00:14:08.310813395Z",
+      "finished_at_utc": "2026-12-02T00:14:11.233058356Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "1.067 de 1.681 casos selecionados, 614 desmarcados. Somente coleta (reexecutada em 2026-12-02 às 00:14 UTC)."
+    },
+    {
+      "command": "make security-baseline",
+      "started_at_utc": "2026-12-01T19:38:41.296504554Z",
+      "finished_at_utc": "2026-12-01T19:38:43.164536031Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "2.324 arquivos rastreados verificados. Zero violações. UV_CACHE_DIR apontou para um cache gravável."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-01T19:38:16.306978138Z",
+      "finished_at_utc": "2026-12-01T19:38:17.057181664Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Zero violações, incluindo DEP003."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-01T19:36:35.153668128Z",
+      "finished_at_utc": "2026-12-01T19:36:36.742283458Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS, sem alteração versionada."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-02T00:05:17.964646921Z",
+      "finished_at_utc": "2026-12-02T00:05:18.580871947Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Plano, matrizes, atestação e ficha regenerados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-02T00:05:18.581755770Z",
+      "finished_at_utc": "2026-12-02T00:05:19.137409611Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-02T00:05:25.936511068Z",
+      "finished_at_utc": "2026-12-02T00:06:16.911599916Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validações locais de arquitetura, contratos e governança concluídas."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suíte completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    }
+  ],
+  "fixtures": {
+    "generation": "numeric_in_test",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0507/manifest.json",
+    "sha256": "e0ae57fb33c8984b16f6f1218d0290b6abdf2523d777fe9f15bb56412590745a"
+  },
+  "criteria": {
+    "AC-GEO-0507-FR-01": "EXECUTED",
+    "AC-GEO-0507-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0507-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0507-GATE-03": "PASS",
+    "AC-GEO-0507-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0507-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor aguardam CI (F10l)."
+  ],
+  "handoff": {
+    "summary": "A aplicação avalia a resolução por meio do port implementado pelo adapter existente e emite alerta estruturado.",
+    "dependency": "GEO-0501@1.5",
+    "adr": [
+      "ADR-023",
+      "ADR-050",
+      "ADR-084"
+    ],
+    "contracts_and_migrations": "N/A. Sem alterações em contratos publicados ou persistência.",
+    "next_owner": "Raster, com resultados do CI da PR.",
+    "rollback": "Antes da integração, descartar as alterações isoladas da tarefa. Após a integração, usar git revert revisado em branch dedicada."
+  }
+}
