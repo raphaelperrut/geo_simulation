@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0502",
+  "github_issue": 157,
+  "occurrence": "GEO-0502@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "d97f26bc176b",
+  "lineage": "vmpipe:d97f26bc176b",
+  "writer": "Claude/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-02T01:50:30.000000000Z",
+  "baseline_sha": "992bf7eb1d9f7be0a07833a9a471626bd64f1f07",
+  "branch": "vmpipe/d97f26bc176b",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pytest": "9.2.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0502@1.5.md",
+    "08-delivery/file-plans/GEO-0502.md",
+    "08-delivery/issues/GEO-0502.md",
+    "08-delivery/test-plans/GEO-0502.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0502/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0502_leitura_de_cog_por_janela.py",
+    "contexts/raster/application/geo_0502_leitura_de_cog_por_janela.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0502_leitura_de_cog_por_janela.py",
+    "tests/fixtures/geo/geo-0502/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0502_leitura_de_cog_por_janela.py",
+      "started_at_utc": "2026-12-02T01:48:34.084345528Z",
+      "finished_at_utc": "2026-12-02T01:48:34.980659826Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "49 casos passaram, todos com COG gerado no teste."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-02T01:48:34.981920530Z",
+      "finished_at_utc": "2026-12-02T01:48:38.574489215Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-02T01:48:38.575631701Z",
+      "finished_at_utc": "2026-12-02T01:48:40.857055387Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram em 216 arquivos."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-02T01:48:40.858331669Z",
+      "finished_at_utc": "2026-12-02T01:48:41.634224851Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Zero violações, incluindo DEP003."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-02T01:49:00.886963854Z",
+      "finished_at_utc": "2026-12-02T01:49:01.447435324Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Matrizes, atestação e ficha regenerados; segunda execução sem alterações."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-02T01:49:02.030022119Z",
+      "finished_at_utc": "2026-12-02T01:49:02.586012224Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS, sem erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-02T01:49:05.910212414Z",
+      "finished_at_utc": "2026-12-02T01:49:56.567524963Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validações locais de arquitetura, contratos e governança concluídas (PASS)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suíte completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    }
+  ],
+  "fixtures": {
+    "generation": "synthetic_in_test",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0502/manifest.json",
+    "sha256": "e706ebf588bc7d9cc56adab9fae4a00e509fbb484f3906a7a23b7753bbc641f5"
+  },
+  "criteria": {
+    "AC-GEO-0502-FR-01": "EXECUTED",
+    "AC-GEO-0502-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0502-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0502-GATE-03": "PASS",
+    "AC-GEO-0502-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0502-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor aguardam CI (F10l).",
+    "Nenhum teste usa um CRS desconhecido por nome; a ausência de CRS é coberta por MissingCrsError."
+  ],
+  "handoff": {
+    "summary": "A aplicação valida a janela e o nível de overview e calcula o transform local por meio do port WindowSource, implementado pelo adapter rasterio.",
+    "dependency": "GEO-0501@1.5",
+    "adr": [
+      "ADR-023",
+      "ADR-050",
+      "ADR-084"
+    ],
+    "contracts_and_migrations": "N/A. Sem alterações em contratos publicados ou persistência.",
+    "next_owner": "Raster, com resultados do CI da PR.",
+    "rollback": "Antes da integração, descartar as alterações isoladas da tarefa. Após a integração, usar git revert revisado em branch dedicada."
+  }
+}

@@ -115,3 +115,19 @@ class CrsTransformError(CoordinateConversionError):
 
 class InvalidResolutionError(ValueError):
     """A requested ground resolution is <= 0, NaN or infinite (GEO-0507)."""
+
+
+class WindowReadError(Exception):
+    """Base domain error for COG/GeoTIFF window reads (GEO-0502)."""
+
+
+class InvalidWindowError(WindowReadError):
+    """The window is non-integer, negative, empty or outside the level grid."""
+
+
+class WindowTooLargeError(WindowReadError):
+    """The window exceeds the named sample budget (MAX_WINDOW_SAMPLES)."""
+
+
+class InvalidOverviewLevelError(WindowReadError):
+    """The requested overview level is outside the real TilePyramid."""
