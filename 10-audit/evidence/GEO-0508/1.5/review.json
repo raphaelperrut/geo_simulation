@@ -26,41 +26,9 @@
     "pnpm": "11.15.0",
     "uv": "0.11.29",
     "pytest": "9.2.0",
-    "UV_CACHE_DIR": "/tmp/vmpipe-geo-0508.l9mUAY/uv"
+    "UV_CACHE_DIR": "/tmp/vmpipe-geo-0508-f10k.KhVrwR/uv"
   },
   "commands": [
-    {
-      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0508*.py",
-      "started_at_utc": "2026-12-03T13:28:47.149353938Z",
-      "finished_at_utc": "2026-12-03T13:28:47.878258953Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "56 testes GEO-0508 passaram, incluindo dois casos AST de DEP003."
-    },
-    {
-      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0505*.py",
-      "started_at_utc": "2026-12-03T13:28:47.156301216Z",
-      "finished_at_utc": "2026-12-03T13:28:48.364562350Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "24 testes de regressão GEO-0505 passaram."
-    },
-    {
-      "command": "make lint",
-      "started_at_utc": "2026-12-03T13:28:47.150719469Z",
-      "finished_at_utc": "2026-12-03T13:28:51.599496284Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "Ruff e ESLint passaram."
-    },
-    {
-      "command": "make typecheck",
-      "started_at_utc": "2026-12-03T13:28:47.154245838Z",
-      "finished_at_utc": "2026-12-03T13:28:50.280441936Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "TypeScript e mypy passaram. Mypy verificou 228 arquivos de produto e 2 da toolchain."
-    },
     {
       "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
       "started_at_utc": "2026-12-03T13:28:31.091517213Z",
@@ -70,28 +38,75 @@
       "summary": "PASS. Foram sincronizadas 162 entradas. O diff de contratos ficou vazio."
     },
     {
-      "command": "make audit-sync",
-      "started_at_utc": "2026-12-03T13:28:47.167298413Z",
-      "finished_at_utc": "2026-12-03T13:28:48.082563371Z",
+      "command": ".venv/bin/python -m pytest -q --collect-only -m geo contexts/raster/tests/geo/test_geo_0505*.py contexts/raster/tests/geo/test_geo_0508*.py",
+      "started_at_utc": "2026-12-03T14:19:15.787522Z",
+      "finished_at_utc": "2026-12-03T14:19:16.533924Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Regenerou oito artefatos derivados, incluindo a ficha da ocorrência."
+      "files": {
+        "contexts/raster/tests/geo/test_geo_0505_escrita_de_geotiff_composto.py": 24,
+        "contexts/raster/tests/geo/test_geo_0508_pixel_budget_e_tamanho_adaptativo_de_patch.py": 61,
+        "contexts/raster/tests/geo/test_geo_0508_pixel_budget_e_tamanho_adaptativo_de_patch_application.py": 2
+      },
+      "params": 12,
+      "nan_test": 1,
+      "summary": "87 casos coletados. GEO-0505: 24. GEO-0508: 61 no arquivo principal e 2 AST de DEP003 no arquivo _application.py. Dos 56 casos originais, 54 estavam no arquivo principal e 2 no arquivo AST. O teste test_composite_rejects_invalid_samples passou de 6 para 12 parametrizações, e test_composite_accepts_nan_as_float_nodata acrescentou 1 caso. Coleta confirmada na rodada F10k: 61 + 2 = 63 casos GEO-0508 (collect-only por arquivo)."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T14:30:01.988640326Z",
+      "finished_at_utc": "2026-12-03T14:30:06.084626256Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T14:30:06.085396111Z",
+      "finished_at_utc": "2026-12-03T14:30:08.477951132Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram. Mypy verificou 228 arquivos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0505*.py",
+      "started_at_utc": "2026-12-03T14:30:08.478652602Z",
+      "finished_at_utc": "2026-12-03T14:30:09.460545577Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "24 testes de regressão GEO-0505 passaram."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0508*.py",
+      "started_at_utc": "2026-12-03T14:30:09.461261557Z",
+      "finished_at_utc": "2026-12-03T14:30:09.999052622Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "63 casos GEO-0508 passaram, incluindo os 2 testes AST de DEP003."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T14:30:09.999796035Z",
+      "finished_at_utc": "2026-12-03T14:30:10.579866684Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Sincronização concluída sem divergências nos registros gerenciados por make audit-sync (changed=[])."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-03T13:28:48.151075721Z",
-      "finished_at_utc": "2026-12-03T13:28:48.832664431Z",
+      "started_at_utc": "2026-12-03T14:30:10.580680377Z",
+      "finished_at_utc": "2026-12-03T14:30:11.128962160Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Exit 0, sem erros, com 3.041 linhas no plano e 75 colisões registradas."
+      "summary": "Validação final PASS, sem erros, com 3.041 linhas no plano e 75 colisões registradas."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-03T13:28:53.460685127Z",
-      "finished_at_utc": "2026-12-03T13:29:44.730589081Z",
+      "started_at_utc": "2026-12-03T14:30:11.129762847Z",
+      "finished_at_utc": "2026-12-03T14:31:02.660856650Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "272 casos unittest registrados, com 1 skip da suíte de roadmap. Validação documental de arquitetura PASS."
+      "summary": "272 casos unittest contabilizados, com 1 skip da suíte de roadmap. Validação documental de arquitetura PASS."
     },
     {
       "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
@@ -145,7 +160,7 @@
     "Publicação, revisão cruzada por IA de outro fornecedor e aprovação solo do Owner aguardam integração."
   ],
   "handoff": {
-    "summary": "Dimensionamento de patch com orçamento de pixels e bandas, headroom, proporção, alinhamento e escolha explícita do overview mais grosso compatível com a resolução. A escrita composta valida amostras antes da conversão para o dtype.",
+    "summary": "Dimensionamento de patch com orçamento de pixels e bandas, headroom, proporção, alinhamento e escolha explícita do overview mais grosso compatível com a resolução. A escrita composta valida amostras antes da conversão para o dtype. A validação aceita NaN somente para dtype flutuante com nodata NaN.",
     "dependencies": [
       "GEO-0502@1.5",
       "GEO-0504@1.5",
@@ -177,6 +192,7 @@
     "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
     "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/SHA256SUMS.txt",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-0508/1.5/review.json",
     "10-audit/final-readiness-validation.json",
@@ -196,5 +212,8 @@
     "manifest": "tests/fixtures/geo/geo-0508/manifest.json",
     "sha256": "fe76d239b9658cee08534f908b3c686efa9cf2be69f36129ecc48a677c05fd9a"
   },
-  "recorded_at_utc": "2026-12-03T13:30:09.119472+00:00"
+  "recorded_at_utc": "2026-12-03T14:31:08.641172Z",
+  "observations": [
+    "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono 03/12 14:29): inventario fora do escopo e nao regenerado por make audit-sync; revisor nao deve reprovar por ele."
+  ]
 }

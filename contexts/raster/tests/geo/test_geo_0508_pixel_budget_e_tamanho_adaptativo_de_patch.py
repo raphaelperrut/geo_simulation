@@ -210,23 +210,34 @@ def test_finer_than_native_resolution_is_rejected() -> None:
 
 
 @pytest.mark.parametrize(
-    ("dtype", "value"),
+    ("dtype", "value", "nodata"),
     [
-        ("uint8", -1),
-        ("uint8", 256),
-        ("float32", 4e38),
-        ("float64", math.nan),
-        ("float64", math.inf),
-        ("float32", -math.inf),
+        ("uint8", -1, None),
+        ("uint8", 256, None),
+        ("uint16", 70000.0, None),
+        ("uint16", math.nan, math.nan),
+        ("float32", 4e38, None),
+        ("float32", math.nan, None),
+        ("float32", math.nan, 0.0),
+        ("float32", math.inf, math.nan),
+        ("float32", -math.inf, math.nan),
+        ("float64", math.nan, None),
+        ("float64", math.inf, None),
+        ("float32", -math.inf, None),
     ],
 )
-def test_composite_rejects_invalid_samples(dtype: str, value: float) -> None:
+def test_composite_rejects_invalid_samples(dtype: str, value: float, nodata: float | None) -> None:
     with pytest.raises(
         IncompatiblePatchError, match="patch samples must be finite and fit the dtype"
     ):
-        validate_patch_values((((value,),),), dtype)
+        validate_patch_values((((value,),),), dtype, nodata)
 
 
 def test_composite_accepts_dtype_limits() -> None:
     validate_patch_values((((0.0, 255.0),),), "uint8")
+    validate_patch_values((((65535.0,),),), "uint16")
     validate_patch_values((((-3.4028234663852886e38, 3.4028234663852886e38),),), "float32")
+
+
+def test_composite_accepts_nan_as_float_nodata() -> None:
+    validate_patch_values((((math.nan,),),), "float32", math.nan)
