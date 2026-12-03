@@ -227,3 +227,27 @@ class InvalidFeatherError(OverlayAlphaError):
 
 class AlphaLeakError(OverlayAlphaError):
     """A pixel outside the mask has alpha greater than zero."""
+
+
+class TilePatchError(Exception):
+    """Base error for patch extraction from tiled sources."""
+
+
+class TilePatchPolicyDeniedError(TilePatchError):
+    """The source policy did not explicitly allow the capabilities needed (fail-closed)."""
+
+
+class InvalidTilePatchRoiError(TilePatchError):
+    """The ROI, zoom or margin is malformed, crosses the antimeridian or exceeds the poles."""
+
+
+class TilePatchBudgetExceededError(TilePatchError):
+    """The patch or its tile set exceeds the sample or tile budget."""
+
+
+class TileFetchError(TilePatchError):
+    """A tile could not be fetched; no partial mosaic is ever returned."""
+
+
+class UnexpectedTileFormatError(TilePatchError):
+    """A fetched tile is not 256x256 uint8 with 3 or 4 bands."""
