@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0601",
+  "github_issue": 164,
+  "reference": "Refs #164",
+  "occurrence": "GEO-0601@1.6",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "bf544ec4c0cb",
+  "lineage": "vmpipe:bf544ec4c0cb",
+  "writer": "Claude/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "6c9f925bc1ebdab1a5c1501f3f5ca279a55784c8",
+  "branch": "vmpipe/bf544ec4c0cb",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T15:51:14.859703828Z",
+      "finished_at_utc": "2026-12-03T15:51:18.325541831Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T15:51:18.326809964Z",
+      "finished_at_utc": "2026-12-03T15:51:20.609691021Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram (231 arquivos). Uma rodada anterior falhou por tipos e foi corrigida."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0601*.py",
+      "started_at_utc": "2026-12-03T15:51:20.610950869Z",
+      "finished_at_utc": "2026-12-03T15:51:21.125346313Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "64 casos passaram: 63 no arquivo principal e 1 AST DEP003."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q --collect-only -m geo contexts/raster/tests/geo/test_geo_0601*.py",
+      "started_at_utc": "2026-12-03T15:51:21.126929828Z",
+      "finished_at_utc": "2026-12-03T15:51:21.614588464Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "64 casos coletados (63 + 1)."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T15:51:21.616001705Z",
+      "finished_at_utc": "2026-12-03T15:51:22.170035628Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Sem divergências nos registros gerenciados (changed=[]) na rodada final."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T15:51:22.171275994Z",
+      "finished_at_utc": "2026-12-03T15:51:22.718125632Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validação final sem erros; 3.052 linhas no plano."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T15:51:22.719297941Z",
+      "finished_at_utc": "2026-12-03T15:52:11.795388800Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Todas as suítes unittest passaram (93, 11 com 1 skip, 14, 17 e 132 casos) e a validação de arquitetura PASS."
+    },
+    {
+      "command": "uv run --no-sync python tools/architecture/check_duplicate_types.py",
+      "started_at_utc": "2026-12-03T15:52:11.796665811Z",
+      "finished_at_utc": "2026-12-03T15:52:11.892491037Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "duplicate-type check passed; sem conflito com TileAddress, TileMatrixSet ou exceções."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make typecheck",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "mypy: _check_lonlat com parâmetros object e retorno Any no teste. Anotações corrigidas; typecheck final passou."
+    }
+  ],
+  "decisions": {
+    "naming": "TileMatrixSet em vez de TilePyramid; o TilePyramid do domain (overviews, GEO-0502) não foi tocado. Arquivo application mantém o nome do file plan. check_duplicate_types.py passou sem conflito.",
+    "MAX_TILE_ZOOM": "24: 2^24 tiles por eixo (~1,2 cm/pixel no equador), índices exatos em float64, sem necessidade de zoom maior.",
+    "MAX_TILES_PER_REQUEST": "4096 (64x64), configurável por TileMatrixSet(max_tiles=...); excesso levanta TileLimitExceededError antes de enumerar.",
+    "bordas": "Aresta compartilhada pertence ao tile leste/sul; lon=180 e lat=-MAX_LATITUDE pertencem ao último tile. Erro de ponto flutuante no polo (MAX_LATITUDE arredondado) é absorvido por clamp de índice em [0, n-1]. Latitude/longitude fora do WebMercator levantam erro, sem clamp.",
+    "bbox": "west<=east e south<=north; bbox que cruza o antimeridiano é rejeitado (InvalidTileBboxError). Aresta máxima exatamente em fronteira de tile não inclui o vizinho.",
+    "adapter": "Nenhum; cálculo puro só com stdlib (DEP003 verificado por teste AST)."
+  },
+  "audit_counts": {
+    "file_plan_rows": "3041 → 3052 (+11): 4 caminhos planejados mudaram de estado e 11 linhas de ampliação PHASE_F_ADMIN foram adicionadas (domain, teste AST, ficha, 8 registros de auditoria; contando as linhas já existentes da própria issue).",
+    "planned_file_rows": "3041 → 3052 conforme final-readiness-validation.json.",
+    "repository_files": "2352 → 2357 pelo módulo application, dois módulos de teste, manifesto e evidência.",
+    "json_files_checked": "505 → 507 pelo manifesto e pela evidência.",
+    "markdown_links_checked": "3416 → 3417 pelo vínculo da issue com o bundle.",
+    "collisions": "Nenhuma colisão removida."
+  },
+  "criteria": {
+    "AC-GEO-0601-FR-01": "PASS",
+    "AC-GEO-0601-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0601-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0601-GATE-03": "PASS",
+    "AC-GEO-0601-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0601-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor reservados ao CI pelo F10l.",
+    "GATE-04 permanece PENDING_CI_RUN porque a suíte completa e o doctor não foram executados.",
+    "10-audit/SHA256SUMS.txt não foi editado, por determinação do dono.",
+    "Cache/download/rede ficam para a Sprint 1.7; este módulo é cálculo puro."
+  ],
+  "handoff": {
+    "summary": "TileAddress(z,x,y) XYZ 256px EPSG:3857 com bbox em metros e graus, tile por lon/lat, pai e filhos; TileMatrixSet com resolução m/px e tiles por bbox com teto explícito.",
+    "dependencies": [
+      "GEO-0503@1.5"
+    ],
+    "adr": [
+      "ADR-012",
+      "ADR-084"
+    ],
+    "contracts": "N/A. Cálculo interno.",
+    "migrations": "N/A.",
+    "findings": [],
+    "next_owner": "vmpipe para publicação e CI, seguido do Owner.",
+    "rollback": "Antes da integração, descartar os caminhos da tarefa. Após integração, git revert em branch dedicada. Sem migration."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0601@1.6.md",
+    "08-delivery/file-plans/GEO-0601.md",
+    "08-delivery/issues/GEO-0601.md",
+    "08-delivery/test-plans/GEO-0601.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0601/1.6/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/application/geo_0601_criar_tileaddress_e_tilepyramid.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0601_criar_tileaddress_e_tilepyramid.py",
+    "contexts/raster/tests/geo/test_geo_0601_criar_tileaddress_e_tilepyramid_application.py",
+    "tests/fixtures/geo/geo-0601/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0601/manifest.json",
+    "sha256": "5d8eb2a6f12de45b339cdcf733cc82daf9fb77df7036b5ab85fa42494cafd3b3"
+  },
+  "recorded_at_utc": "2026-12-03T15:52:33.646523Z",
+  "observations": [
+    "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono): revisor nao deve reprovar por ele."
+  ]
+}

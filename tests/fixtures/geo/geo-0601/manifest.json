@@ -1,0 +1,25 @@
+{
+  "issue_id": "GEO-0601",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "files_on_disk": [],
+  "crs": "EPSG:3857",
+  "scheme": "XYZ",
+  "tile_size": 256,
+  "max_tile_zoom": 24,
+  "max_tiles_per_request": 4096,
+  "origin_shift_m": 20037508.342789244,
+  "max_latitude": 85.0511287798066,
+  "resolution_z0_m_per_px": 156543.03392804097,
+  "resolution_z10_m_per_px": 152.8740565703525,
+  "tolerance": {
+    "metres": 1e-6,
+    "degrees": 1e-9,
+    "resolution_relative": 1e-12
+  },
+  "z2_row1_north_latitude": 66.51326044311186,
+  "bbox_cases": {
+    "z1_whole_world_tiles": 4,
+    "z2_equator_straddle_tiles": 4,
+    "z3_exact_boundary_tiles": 1
+  }
+}
