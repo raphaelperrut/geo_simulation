@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0506",
+  "github_issue": 161,
+  "reference": "Refs #161",
+  "occurrence": "GEO-0506@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "ac9fab956cf1",
+  "lineage": "vmpipe:ac9fab956cf1",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-03T02:22:56.019427+00:00",
+  "baseline_sha": "856a833d441177fe8a80942701ad391a32d477d0",
+  "branch": "vmpipe/ac9fab956cf1",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pytest": "9.2.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0506@1.5.md",
+    "08-delivery/file-plans/GEO-0506.md",
+    "08-delivery/issues/GEO-0506.md",
+    "08-delivery/test-plans/GEO-0506.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0506/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0506_capturevalidator_geoespacial.py",
+    "contexts/raster/application/geo_0506_capturevalidator_geoespacial.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0506_capturevalidator_geoespacial.py",
+    "tests/fixtures/geo/geo-0506/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0506_capturevalidator_geoespacial.py",
+      "started_at_utc": "2026-12-03T02:21:43.210826328Z",
+      "finished_at_utc": "2026-12-03T02:21:44.207377945Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "39 testes passaram."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T02:21:43.213370571Z",
+      "finished_at_utc": "2026-12-03T02:21:47.709790020Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo-0506.B6GKk4/uv"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T02:21:43.211320219Z",
+      "finished_at_utc": "2026-12-03T02:21:46.421496489Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram. Mypy verificou 225 arquivos de produto e 2 da toolchain.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo-0506.B6GKk4/uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-03T02:21:02.316632575Z",
+      "finished_at_utc": "2026-12-03T02:21:03.697563287Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS com 162 entradas. Nenhuma alteração no diff de contratos."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T02:21:13.164617552Z",
+      "finished_at_utc": "2026-12-03T02:21:13.748203713Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou a ficha e sete registros de auditoria.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo-0506.B6GKk4/uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T02:21:13.749671606Z",
+      "finished_at_utc": "2026-12-03T02:21:14.347801953Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS com 3.029 linhas de plano e 75 colisões registradas."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T02:21:14.349240793Z",
+      "finished_at_utc": "2026-12-03T02:22:05.231920711Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 casos do unittest, 1 skip da suíte de roadmap. O check de arquitetura documental passou.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo-0506.B6GKk4/uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T02:21:02.311064505Z",
+      "finished_at_utc": "2026-12-03T02:21:02.772606049Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache compartilhado do uv em filesystem somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T02:21:02.312124236Z",
+      "finished_at_utc": "2026-12-03T02:21:02.781578307Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache compartilhado do uv em filesystem somente leitura."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T02:21:03.699464341Z",
+      "finished_at_utc": "2026-12-03T02:21:03.715788663Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache compartilhado do uv em filesystem somente leitura."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T02:21:04.303192867Z",
+      "finished_at_utc": "2026-12-03T02:21:04.317107318Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache compartilhado do uv em filesystem somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T02:21:08.360695412Z",
+      "finished_at_utc": "2026-12-03T02:21:16.848615189Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Mypy detectou import indireto no teste. Corrigido para importar da GEO-0504.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/geo-0506.B6GKk4/uv"
+      }
+    }
+  ],
+  "fixtures": {
+    "generation": "synthetic_in_test",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0506/manifest.json",
+    "sha256": "e67c8f761a0e8f1473430098be4d65509ac316401d999b25df734a427666d466"
+  },
+  "audit_counts": {
+    "file_plan_rows": "3018 → 3029 pelos onze caminhos adicionados ao plano.",
+    "phase_f_admin_rows": "1631 → 1642 pela classificação PHASE_F_ADMIN desses onze caminhos.",
+    "repository_files": "2342 → 2347 pelos três módulos Python novos, manifesto e evidência.",
+    "json_files_checked": "501 → 503 pelo manifesto e pela evidência.",
+    "markdown_links_checked": "3414 → 3415 pelo link da issue para esta evidência."
+  },
+  "criteria": {
+    "AC-GEO-0506-FR-01": "PASS",
+    "AC-GEO-0506-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0506-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0506-GATE-03": "PASS",
+    "AC-GEO-0506-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0506-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor aguardam CI pelo F10l.",
+    "A validação verifica estratégias declaradas. Split, wrap e reprojeção polar ficam a cargo do fluxo que aplica a estratégia.",
+    "Publicação, revisão cruzada por IA de outro fornecedor e aprovação solo do Owner aguardam integração."
+  ],
+  "handoff": {
+    "summary": "CaptureValidator verifica CRS/EPSG, afim, limites da ROI e estratégias geográficas antes de delegar a extração. Adapter pyproj usa cache limitado de pares canônicos.",
+    "dependencies": [
+      "GEO-0501@1.5",
+      "GEO-0502@1.5",
+      "GEO-0503@1.5",
+      "GEO-0504@1.5"
+    ],
+    "adr": [
+      "ADR-020",
+      "ADR-022",
+      "ADR-023",
+      "ADR-024",
+      "ADR-032",
+      "ADR-050",
+      "ADR-084"
+    ],
+    "contracts": "Geospatial Reference Contract v1 aplicado sem alteração de schema.",
+    "migrations": "N/A, sem alteração de persistência.",
+    "findings": "Nenhum erro nos resultados finais dos comandos executados localmente.",
+    "next_owner": "Raster, para CI e publicação pelo vmpipe com os controles do ADR-084.",
+    "rollback": "Antes da integração, reverter as mudanças isoladas desta tarefa. Após integração, usar git revert revisado em branch dedicada, preservando evidência e histórico."
+  }
+}

@@ -131,3 +131,39 @@ class WindowTooLargeError(WindowReadError):
 
 class InvalidOverviewLevelError(WindowReadError):
     """The requested overview level is outside the real TilePyramid."""
+
+
+class CaptureValidationError(Exception):
+    """Base domain error for a rejected geospatial capture (GEO-0506)."""
+
+
+class InvalidCaptureCrsError(CaptureValidationError):
+    """The capture CRS cannot be parsed."""
+
+
+class MissingEpsgError(CaptureValidationError):
+    """The capture policy requires an explicit EPSG code."""
+
+
+class InvalidCaptureTransformError(CaptureValidationError):
+    """The capture affine is non-finite, singular or inconsistent."""
+
+
+class RotatedMapError(CaptureValidationError):
+    """The grid requires rectification before capture."""
+
+
+class AntimeridianError(CaptureValidationError):
+    """The antimeridian strategy is missing or invalid."""
+
+
+class PolarLatitudeError(CaptureValidationError):
+    """The polar strategy is missing, invalid or requires rejection."""
+
+
+class RoiTooLargeError(CaptureValidationError):
+    """The requested ROI exceeds the pixel index or area budget."""
+
+
+class RoiWithoutAreaError(CaptureValidationError):
+    """The ROI is empty, non-finite, invalid or outside the raster."""

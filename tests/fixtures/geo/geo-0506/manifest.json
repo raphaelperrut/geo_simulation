@@ -1,0 +1,19 @@
+{
+  "issue_id": "GEO-0506",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "raster": {
+    "crs": "EPSG:4326",
+    "transform": [0.125, 0, 10, 0, -0.125, 50],
+    "width": 32,
+    "height": 32,
+    "nodata": 0
+  },
+  "case": {
+    "pixels": [4, 8, 6, 4],
+    "bounds": [10.5, 48.5, 11.25, 49],
+    "transform": [0.125, 0, 10.5, 0, -0.125, 49]
+  }
+}
