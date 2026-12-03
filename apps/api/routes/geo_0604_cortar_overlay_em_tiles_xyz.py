@@ -8,7 +8,7 @@ No default index or object store exists; unconfigured bindings answer 503 (no fa
 from typing import Annotated, Any, NoReturn
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Response
 
 from apps.api.dependencies import Principal, get_principal, get_tenant
 from apps.api.schemas.geo_0604_cortar_overlay_em_tiles_xyz import (
@@ -97,13 +97,6 @@ def _scope(
 Scope = Annotated[OverlayScope, Depends(_scope)]
 
 
-def _matches(if_none_match: str | None, etag: str) -> bool:
-    if if_none_match is None:
-        return False
-    tokens = [t.strip().removeprefix("W/") for t in if_none_match.split(",")]
-    return "*" in tokens or etag in tokens
-
-
 @router.get(
     "/{z}/{x}/{y}.png",
     response_class=Response,
@@ -119,7 +112,6 @@ def get_overlay_tile(
     scope: Scope,
     index: Annotated[OverlayTileIndex, Depends(get_overlay_tile_index)],
     store: Annotated[ObjectStorePort, Depends(get_tile_object_store)],
-    if_none_match: Annotated[str | None, Header()] = None,
 ) -> Response:
     try:
         address = TileAddress(z, x, y)  # canonical, validated integers
@@ -143,8 +135,6 @@ def get_overlay_tile(
             _unavailable()  # index and stored object disagree: never serve or cache it
         etag = f'"{info.sha256}"'
         headers = {"ETag": etag, "Cache-Control": TILE_CACHE_CONTROL}
-        if _matches(if_none_match, etag):
-            return Response(status_code=304, headers=headers)
         url = store.get_signed_url(scope.tenant_id, entry.storage_uri, TILE_URL_TTL_SECONDS)
     except ObjectNotFoundError:
         raise HTTPException(status_code=404) from None

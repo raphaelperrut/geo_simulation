@@ -5450,22 +5450,6 @@
               "format": "uuid",
               "title": "Project Id"
             }
-          },
-          {
-            "name": "if-none-match",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "If-None-Match"
-            }
           }
         ],
         "responses": {
@@ -5479,13 +5463,13 @@
                 }
               },
               "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
+                "description": "sha256 of the PNG bytes, quoted (informational).",
                 "schema": {
                   "type": "string"
                 }
               },
               "Cache-Control": {
-                "description": "Immutable.",
+                "description": "private, no-store.",
                 "schema": {
                   "type": "string"
                 }
@@ -5547,23 +5531,6 @@
                   ],
                   "title": "ProblemDetails",
                   "type": "object"
-                }
-              }
-            }
-          },
-          "304": {
-            "description": "If-None-Match matches the tile ETag.",
-            "headers": {
-              "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Cache-Control": {
-                "description": "Immutable.",
-                "schema": {
-                  "type": "string"
                 }
               }
             }
@@ -5920,22 +5887,6 @@
               "format": "uuid",
               "title": "Project Id"
             }
-          },
-          {
-            "name": "if-none-match",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "If-None-Match"
-            }
           }
         ],
         "responses": {
@@ -5949,13 +5900,13 @@
                 }
               },
               "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
+                "description": "sha256 of the PNG bytes, quoted (informational).",
                 "schema": {
                   "type": "string"
                 }
               },
               "Cache-Control": {
-                "description": "Immutable.",
+                "description": "private, no-store.",
                 "schema": {
                   "type": "string"
                 }
@@ -6017,23 +5968,6 @@
                   ],
                   "title": "ProblemDetails",
                   "type": "object"
-                }
-              }
-            }
-          },
-          "304": {
-            "description": "If-None-Match matches the tile ETag.",
-            "headers": {
-              "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Cache-Control": {
-                "description": "Immutable.",
-                "schema": {
-                  "type": "string"
                 }
               }
             }
@@ -6390,22 +6324,6 @@
               "format": "uuid",
               "title": "Project Id"
             }
-          },
-          {
-            "name": "if-none-match",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "If-None-Match"
-            }
           }
         ],
         "responses": {
@@ -6419,13 +6337,13 @@
                 }
               },
               "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
+                "description": "sha256 of the PNG bytes, quoted (informational).",
                 "schema": {
                   "type": "string"
                 }
               },
               "Cache-Control": {
-                "description": "Immutable.",
+                "description": "private, no-store.",
                 "schema": {
                   "type": "string"
                 }
@@ -6487,23 +6405,6 @@
                   ],
                   "title": "ProblemDetails",
                   "type": "object"
-                }
-              }
-            }
-          },
-          "304": {
-            "description": "If-None-Match matches the tile ETag.",
-            "headers": {
-              "ETag": {
-                "description": "sha256 of the PNG bytes, quoted.",
-                "schema": {
-                  "type": "string"
-                }
-              },
-              "Cache-Control": {
-                "description": "Immutable.",
-                "schema": {
-                  "type": "string"
                 }
               }
             }

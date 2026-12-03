@@ -112,7 +112,7 @@ def test_requires_server_authentication(client: TestClient) -> None:
 
 
 @pytest.mark.parametrize("prefix", ["", "/api/v1", "/v1"])
-def test_tile_redirects_to_short_lived_signed_url_with_immutable_headers(
+def test_tile_redirects_to_short_lived_signed_url_with_no_store_headers(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, store: StoreStub, prefix: str
 ) -> None:
     _authenticate(monkeypatch)
@@ -120,28 +120,40 @@ def test_tile_redirects_to_short_lived_signed_url_with_immutable_headers(
     assert response.status_code == 307
     assert response.headers["location"] == SIGNED
     assert response.headers["etag"] == f'"{SHA}"'
-    cache_control = response.headers["cache-control"]
-    assert "immutable" in cache_control and "max-age=31536000" in cache_control
+    assert response.headers["cache-control"] == "private, no-store"
     assert response.content == b""
     assert store.heads[-1] == (TENANT, URI)
     assert store.urls[-1] == (TENANT, URI, 60)
 
 
-@pytest.mark.parametrize("header", [f'"{SHA}"', f'W/"{SHA}"', f'"x", "{SHA}"', "*"])
-def test_if_none_match_returns_304_without_signing(
+@pytest.mark.parametrize("header", [f'"{SHA}"', f'W/"{SHA}"', "*", '"other"'])
+def test_if_none_match_never_yields_304(
     client: TestClient, monkeypatch: pytest.MonkeyPatch, store: StoreStub, header: str
 ) -> None:
     _authenticate(monkeypatch)
     response = client.get(URL, headers={"If-None-Match": header})
-    assert response.status_code == 304
-    assert response.headers["etag"] == f'"{SHA}"'
-    assert "immutable" in response.headers["cache-control"]
-    assert response.content == b"" and store.urls == []
+    assert response.status_code == 307
+    assert response.headers["location"] == SIGNED
+    assert response.headers["cache-control"] == "private, no-store"
+    assert len(store.urls) == 1
 
 
-def test_other_etag_is_served_normally(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_each_request_generates_a_fresh_signed_url(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch, store: StoreStub
+) -> None:
     _authenticate(monkeypatch)
-    assert client.get(URL, headers={"If-None-Match": '"other"'}).status_code == 307
+    urls = iter(["https://storage.example/signed?sig=1", "https://storage.example/signed?sig=2"])
+
+    def sign(tenant_id: UUID, storage_uri: str, ttl_seconds: int) -> str:
+        store.urls.append((tenant_id, storage_uri, ttl_seconds))
+        return next(urls)
+
+    monkeypatch.setattr(store, "get_signed_url", sign)
+    first = client.get(URL)
+    second = client.get(URL)
+    assert (first.status_code, second.status_code) == (307, 307)
+    assert first.headers["location"] != second.headers["location"]
+    assert len(store.urls) == 2
 
 
 def test_response_never_leaks_storage_uri(
@@ -296,7 +308,8 @@ def test_openapi_documents_the_tile_route() -> None:
     operation = document["paths"][
         "/v1/projects/{project_id}/overlays/{overlay_id}/tiles/{z}/{x}/{y}.png"
     ]["get"]
-    assert {"307", "304", "400", "401", "404", "422", "503"} <= set(operation["responses"])
+    assert {"307", "400", "401", "404", "422", "503"} <= set(operation["responses"])
+    assert "304" not in operation["responses"]
 
 
 def test_route_module_has_no_projection_or_storage_backend_imports() -> None:

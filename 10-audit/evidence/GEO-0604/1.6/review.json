@@ -29,56 +29,56 @@
   "commands": [
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-03T23:30:33.330662Z",
-      "finished_at_utc": "2026-12-03T23:30:37.078696Z",
+      "started_at_utc": "2026-12-03T23:47:20.168353Z",
+      "finished_at_utc": "2026-12-03T23:47:23.675509Z",
       "exit_code": 0,
       "executed": true,
       "summary": "ESLint e Ruff passaram."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-03T23:30:37.079801Z",
-      "finished_at_utc": "2026-12-03T23:30:39.302693Z",
+      "started_at_utc": "2026-12-03T23:47:23.676728Z",
+      "finished_at_utc": "2026-12-03T23:47:26.011329Z",
       "exit_code": 0,
       "executed": true,
       "summary": "TypeScript e mypy --strict passaram (244 arquivos)."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0604*.py",
-      "started_at_utc": "2026-12-03T23:30:39.303714Z",
-      "finished_at_utc": "2026-12-03T23:30:41.258205Z",
+      "started_at_utc": "2026-12-03T23:47:26.012617Z",
+      "finished_at_utc": "2026-12-03T23:47:28.066162Z",
       "exit_code": 0,
       "executed": true,
       "summary": "43 testes passaram (42 principais + 1 AST DEP003)."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0604_cortar_overlay_em_tiles_xyz.py",
-      "started_at_utc": "2026-12-03T23:30:41.259347Z",
-      "finished_at_utc": "2026-12-03T23:30:42.627046Z",
+      "started_at_utc": "2026-12-03T23:47:28.067314Z",
+      "finished_at_utc": "2026-12-03T23:47:29.468055Z",
       "exit_code": 0,
       "executed": true,
       "summary": "45 testes de contrato passaram."
     },
     {
       "command": "make audit-sync",
-      "started_at_utc": "2026-12-03T23:30:42.628333Z",
-      "finished_at_utc": "2026-12-03T23:30:43.168696Z",
+      "started_at_utc": "2026-12-03T23:47:29.469410Z",
+      "finished_at_utc": "2026-12-03T23:47:30.032602Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Registros derivados regenerados."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-03T23:30:43.169828Z",
-      "finished_at_utc": "2026-12-03T23:30:43.707326Z",
+      "started_at_utc": "2026-12-03T23:47:30.034076Z",
+      "finished_at_utc": "2026-12-03T23:47:30.576216Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Validação final PASS, sem erros."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-03T23:30:43.708400Z",
-      "finished_at_utc": "2026-12-03T23:31:32.474121Z",
+      "started_at_utc": "2026-12-03T23:47:30.577425Z",
+      "finished_at_utc": "2026-12-03T23:48:20.207914Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Suítes unittest e validate_architecture_docs.py --check PASS."
@@ -121,10 +121,11 @@
   "decisions": [
     "DECISAO DO DONO (03/12 23:20): tile PNG gravado via put_staged + promote (image/png, INTERNAL), idempotency_key derivada de overlay_id/z/x/y; regravar igual = idempotente, conteudo diferente = conflito. Chaves opacas do adaptador (storage_uri); sem chave z/x/y.",
     "DECISAO DO DONO: indice (overlay_id,z,x,y)->(storage_uri,sha256) em manifesto do overlay via porta injetavel OverlayTileIndex (save_manifest, lookup). Sem backend padrao.",
-    "DECISAO DO DONO: leitura = lookup no indice, head() para sha256, 307 para get_signed_url (TTL curto), ETag=sha256, Cache-Control imutavel; tile omitido/inexistente = 404; indice OU storage nao configurado = 503 explicito, sem fallback em memoria/disco em producao (duble so em teste). Prevalece sobre a diretriz de proxy/stream.",
+    "DECISAO DO DONO: leitura = lookup no indice, head() para sha256, 307 para get_signed_url (TTL curto), ETag=sha256 (informativo), Cache-Control do 307 = \"private, no-store\", sem If-None-Match/304 (o cache imutavel pertence ao objeto final do storage); tile omitido/inexistente = 404; indice OU storage nao configurado = 503 explicito, sem fallback em memoria/disco em producao (duble so em teste). Prevalece sobre a diretriz de proxy/stream.",
     "DECISAO DO DONO: rota sem pyproj/Transformer; z/x/y validados por TileAddress. contexts/storage e ObjectStorePort nao alterados.",
     "MAX_OVERLAY_PIXELS = 2048*2048 (4,19 Mpx), menor que o teto da 0603 e que MAX_PATCH_SAMPLES da 0508; MAX_OVERLAY_TILES=512 candidatos somados em todos os zooms. Conservador: processamento tile a tile, memoria limitada ao overlay RGBA (16 MiB).",
-    "Excecoes em familia propria OverlayTilingError (geospatial_reference.py), sem alterar classes existentes. PNG codificado com zlib/struct no modulo, nivel de compressao fixo para determinismo; GEO-0504 intocada."
+    "Excecoes em familia propria OverlayTilingError (geospatial_reference.py), sem alterar classes existentes. PNG codificado com zlib/struct no modulo, nivel de compressao fixo para determinismo; GEO-0504 intocada.",
+    "AJUSTE DO DONO (03/12 23:46): 307 nunca cacheavel alem da URL assinada (Cache-Control private, no-store); caminho If-None-Match/304 removido; get_signed_url chamado a cada requisicao."
   ],
   "changed_files": [
     "08-delivery/briefs/GEO-0604@1.6.md",
@@ -162,10 +163,11 @@
   "limitations": [
     "Suíte pytest completa e make doctor reservados ao CI pelo F10l.",
     "Sem backend padrao de indice/storage: a rota responde 503 ate haver binding.",
-    "Publicação e aprovação solo do Owner aguardam integração."
+    "Publicação e aprovação solo do Owner aguardam integração.",
+    "Publicacao interrompida no meio deixa objetos ja promovidos sem manifesto salvo (orfaos); limpeza nao implementada nesta entrega."
   ],
   "observations": [
     "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono); revisor nao deve reprovar por ele."
   ],
-  "recorded_at_utc": "2026-12-03T23:31:53.991417Z"
+  "recorded_at_utc": "2026-12-03T23:48:26.482848Z"
 }

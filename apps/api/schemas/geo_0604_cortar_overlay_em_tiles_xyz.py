@@ -5,14 +5,18 @@ from typing import Any
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 TILE_MEDIA_TYPE = "image/png"
-# Tile bytes are immutable per (overlay, z, x, y): the ETag is their sha256.
-TILE_CACHE_CONTROL = "private, max-age=31536000, immutable"
+# The 307 must not outlive its signed URL: never cacheable. Immutable caching belongs to the
+# final storage object response; the ETag (sha256) is informational only here.
+TILE_CACHE_CONTROL = "private, no-store"
 TILE_URL_TTL_SECONDS = 60  # short-lived signed URL carried only by the 307 Location
 
 _PROBLEM = {"application/problem+json": {"schema": ProblemDetails.model_json_schema()}}
 _VALIDATORS = {
-    "ETag": {"description": "sha256 of the PNG bytes, quoted.", "schema": {"type": "string"}},
-    "Cache-Control": {"description": "Immutable.", "schema": {"type": "string"}},
+    "ETag": {
+        "description": "sha256 of the PNG bytes, quoted (informational).",
+        "schema": {"type": "string"},
+    },
+    "Cache-Control": {"description": "private, no-store.", "schema": {"type": "string"}},
 }
 
 TILE_RESPONSES: dict[int | str, dict[str, Any]] = {
@@ -23,7 +27,6 @@ TILE_RESPONSES: dict[int | str, dict[str, Any]] = {
             **_VALIDATORS,
         },
     },
-    304: {"description": "If-None-Match matches the tile ETag.", "headers": _VALIDATORS},
     400: {"description": "Invalid z/x/y.", "content": _PROBLEM},
     401: {"description": "Autenticação necessária.", "content": _PROBLEM},
     404: {"description": "Tile omitted, missing or out of scope.", "content": _PROBLEM},
