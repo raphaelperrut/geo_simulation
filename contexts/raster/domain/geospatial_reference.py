@@ -207,3 +207,23 @@ class InvalidTileBboxError(TileAddressError):
 
 class TileLimitExceededError(TileAddressError):
     """The bounding box would cover more tiles than the declared ceiling."""
+
+
+class OverlayAlphaError(Exception):
+    """Base error for alpha overlay generation."""
+
+
+class InvalidOverlayMaskError(OverlayAlphaError):
+    """The mask or the patch is malformed or outside the supported size limits."""
+
+
+class MaskDimensionMismatchError(OverlayAlphaError):
+    """The mask size does not match the patch rows and columns."""
+
+
+class InvalidFeatherError(OverlayAlphaError):
+    """The feather is not an integer inside [0, MAX_FEATHER_PIXELS]."""
+
+
+class AlphaLeakError(OverlayAlphaError):
+    """A pixel outside the mask has alpha greater than zero."""

@@ -1,0 +1,33 @@
+{
+  "issue_id": "GEO-0603",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "height": 7,
+  "width": 9,
+  "feathers": [0, 1, 3],
+  "max_feather_pixels": 255,
+  "alpha_rule": "outside=0; inside depth d (L1 to nearest outside pixel, image border is not an edge): 255 if d>feather else round_half_up(255*d/(feather+1))",
+  "tolerance": {"alpha": 0},
+  "masks": {
+    "island": [
+      ".........",
+      "..#####..",
+      "..#####..",
+      "..#####..",
+      "..#####..",
+      "..#####..",
+      "........."
+    ],
+    "image_edge": [
+      "####.....",
+      "####.....",
+      "####.....",
+      "####.....",
+      ".........",
+      "......###",
+      "......###"
+    ]
+  }
+}
