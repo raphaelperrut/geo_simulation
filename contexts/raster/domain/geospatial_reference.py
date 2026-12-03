@@ -114,7 +114,7 @@ class CrsTransformError(CoordinateConversionError):
 
 
 class InvalidResolutionError(ValueError):
-    """A requested ground resolution is <= 0, NaN or infinite (GEO-0507)."""
+    """A ground resolution or resolution assessment is invalid for the operation."""
 
 
 class WindowReadError(Exception):
@@ -167,3 +167,19 @@ class RoiTooLargeError(CaptureValidationError):
 
 class RoiWithoutAreaError(CaptureValidationError):
     """The ROI is empty, non-finite, invalid or outside the raster."""
+
+
+class InvalidPixelBudgetError(ValueError):
+    """The pixel or band budget is invalid or cannot fit a patch."""
+
+
+class InvalidPatchAspectRatioError(ValueError):
+    """The requested aspect ratio is outside the supported range."""
+
+
+class InvalidPatchAlignmentError(ValueError):
+    """The alignment is invalid or incompatible with the grid."""
+
+
+class InvalidPatchHeadroomError(ValueError):
+    """The reserved budget fraction is outside [0, 1)."""

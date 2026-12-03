@@ -23,6 +23,8 @@ from dataclasses import dataclass
 from typing import Protocol
 
 from contexts.raster.application.geo_0501_leitura_de_geotiff import (
+    _FLOAT_MAX,
+    _INT_RANGES,
     MAX_BANDS,
     GeoTiffSource,
     PreviewBand,
@@ -245,6 +247,29 @@ def check_readback(spec: CompositeSpec, back: CompositeReadback) -> None:
         raise RereadMismatchError("output does not match the base profile")
 
 
+def validate_patch_values(
+    data: tuple[PreviewBand, ...], dtype: str, nodata: float | None = None
+) -> None:
+    """Check the dtype's finite range, allowing NaN only as floating-point nodata."""
+    allow_nan = False
+    low: float
+    high: float
+    if dtype in _INT_RANGES:
+        low, high = _INT_RANGES[dtype]
+    elif dtype in _FLOAT_MAX:
+        low, high = -_FLOAT_MAX[dtype], _FLOAT_MAX[dtype]
+        allow_nan = nodata is not None and math.isnan(nodata)
+    else:
+        raise IncompatiblePatchError("unsupported patch dtype")
+    if any(
+        not (low <= value <= high or (allow_nan and math.isnan(value)))
+        for band in data
+        for row in band
+        for value in row
+    ):
+        raise IncompatiblePatchError("patch samples must be finite and fit the dtype")
+
+
 def compose_geotiff(
     src: GeoTiffSource,
     base_path: str,
@@ -266,6 +291,7 @@ def compose_geotiff(
         nodata=meta.nodata,
     )
     window = _check_patch(grid, spec, patch)
+    validate_patch_values(patch.data, spec.dtype, spec.nodata)
     back = writer.write_composite(base_path, target, spec, window, patch.data)
     check_readback(spec, back)
     return CompositeResult(spec=spec, window=window, bands_written=patch.metadata.band_count)
