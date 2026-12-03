@@ -2,12 +2,15 @@
 
 import json
 import math
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from uuid import UUID
 
 import pytest
 
+from contexts.catalog.domain.provider_policy import CAPABILITIES, LicenseAttestation
 from contexts.catalog.domain.source_policy_catalog import (
     SourcePolicyCatalog,
     SourcePolicyCategory,
@@ -38,12 +41,46 @@ pytestmark = pytest.mark.geo
 MANIFEST = json.loads(
     (Path(__file__).parents[4] / "tests/fixtures/geo/geo-0602/manifest.json").read_text("utf-8")
 )
-CATALOG = SourcePolicyCatalog.default()
+BASE_CATALOG = SourcePolicyCatalog.default()
+# Tenant-scoped copy (test data only): attestations are bound to a tenant, defaults have none.
+CATALOG = SourcePolicyCatalog(
+    tuple((c, replace(p, tenant_id="t1")) for c, p in BASE_CATALOG.entries)
+)
 POLICY = CATALOG.for_category(SourcePolicyCategory.LOCAL_MOSAIC)
 assert POLICY is not None
 POLICY_ID = POLICY.provider_policy_id
 AT = datetime(2026, 12, 1, tzinfo=UTC)
 LAT_MAX = 85.0511287798066
+
+
+def make_ctx(policy_id: str) -> dict[str, object]:
+    pol = CATALOG.resolve(policy_id)
+    assert pol is not None
+    att = LicenseAttestation(
+        attestation_id=UUID("01930000-0000-7000-8000-000000009999"),
+        provider_policy_id=pol.provider_policy_id,
+        provider_id=pol.provider_id,
+        policy_version=pol.policy_version,
+        attested_by="u1",
+        attested_at=datetime(2026, 11, 30, tzinfo=UTC),
+        tenant_id="t1",
+        project_id="p1",
+        source_id="s1",
+        text_hash="a" * 64,
+        terms_id="terms",
+        terms_version=1,
+        accepted_capabilities=frozenset(CAPABILITIES),
+    )
+    return {
+        "attestation": att,
+        "authenticated_principal_id": "u1",
+        "authorized_project_id": "p1",
+        "source_id": "s1",
+        "expected_text_hash": "a" * 64,
+    }
+
+
+CTX = make_ctx(POLICY_ID)
 
 
 def value(x: int, y: int, band: int) -> int:
@@ -88,7 +125,7 @@ def py(lat: float, z: int) -> float:
 def run(source: Any, roi: Any, zoom: Any, margin: Any, bands: Any = 3, **kw: Any) -> TilePatch:
     return extract_tile_patch(
         source, roi, zoom, margin, bands=bands, catalog=CATALOG,
-        provider_policy_id=POLICY_ID, at=AT, **kw,
+        provider_policy_id=POLICY_ID, at=AT, **{"decision_context": CTX, **kw},
     )  # fmt: skip
 
 
@@ -167,6 +204,34 @@ def test_policy_denied_makes_zero_calls() -> None:
             provider_policy_id=POLICY_ID, at=datetime(2026, 12, 1),
         )  # fmt: skip
     assert src.calls == []
+
+
+def test_missing_attestation_is_denied_with_zero_calls() -> None:
+    src = FakeSource()
+    google = CATALOG.for_category(SourcePolicyCategory.GOOGLE_SATELLITE)
+    assert google is not None
+    for category in SourcePolicyCategory:  # every category requires the attestation
+        pol = CATALOG.for_category(category)
+        assert pol is not None
+        with pytest.raises(TilePatchPolicyDeniedError):
+            extract_tile_patch(
+                src, (0.0, 0.0, 1.0, 1.0), 5, 0, bands=3, catalog=CATALOG,
+                provider_policy_id=pol.provider_policy_id, at=AT,
+            )  # fmt: skip
+    assert src.calls == []
+
+
+def test_valid_attestation_allows_every_category() -> None:
+    for category in SourcePolicyCategory:
+        pol = CATALOG.for_category(category)
+        assert pol is not None
+        src = FakeSource()
+        patch = extract_tile_patch(
+            src, (0.0, 0.0, 1.0, 1.0), 5, 0, bands=3, catalog=CATALOG,
+            provider_policy_id=pol.provider_policy_id, at=AT,
+            decision_context=make_ctx(pol.provider_policy_id),
+        )  # fmt: skip
+        assert patch.tiles and len(src.calls) == len(patch.tiles)
 
 
 def test_tile_failure_is_explicit_without_result() -> None:

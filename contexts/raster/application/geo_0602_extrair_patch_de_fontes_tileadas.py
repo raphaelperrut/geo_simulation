@@ -38,7 +38,8 @@ from contexts.raster.domain.geospatial_reference import (
 )
 
 SUPPORTED_BANDS = (3, 4)
-REQUIRED_CAPABILITIES = ("can_view", "can_cache_temporarily")  # in-memory temporary mosaic
+# can_use_for_inference is attestation-gated: the owner attestation arrives via decision_context.
+REQUIRED_CAPABILITIES = ("can_view", "can_cache_temporarily", "can_use_for_inference")
 MAX_MARGIN_PIXELS = 1 << 16
 _TILE_PIXELS = TILE_SIZE * TILE_SIZE
 

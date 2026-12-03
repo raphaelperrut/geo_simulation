@@ -29,56 +29,56 @@
   "commands": [
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-03T20:15:03.106634Z",
-      "finished_at_utc": "2026-12-03T20:15:06.651208Z",
+      "started_at_utc": "2026-12-03T21:52:50.322105Z",
+      "finished_at_utc": "2026-12-03T21:52:53.846522Z",
       "exit_code": 0,
       "executed": true,
       "summary": "ESLint e Ruff passaram."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-03T20:15:06.651208Z",
-      "finished_at_utc": "2026-12-03T20:15:08.928711Z",
+      "started_at_utc": "2026-12-03T21:52:53.847248Z",
+      "finished_at_utc": "2026-12-03T21:52:56.077803Z",
       "exit_code": 0,
       "executed": true,
       "summary": "TypeScript e mypy --strict passaram."
     },
     {
       "command": ".venv/bin/python -m pytest -q --collect-only -m geo contexts/raster/tests/geo/test_geo_0602*.py",
-      "started_at_utc": "2026-12-03T20:15:08.928711Z",
-      "finished_at_utc": "2026-12-03T20:15:09.417650Z",
+      "started_at_utc": "2026-12-03T21:52:56.078492Z",
+      "finished_at_utc": "2026-12-03T21:52:56.569624Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "14 casos coletados: 13 no arquivo principal e 1 AST de DEP003."
+      "summary": "16 casos coletados: 15 no arquivo principal e 1 AST de DEP003."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0602*.py",
-      "started_at_utc": "2026-12-03T20:15:09.417650Z",
-      "finished_at_utc": "2026-12-03T20:15:10.479608Z",
+      "started_at_utc": "2026-12-03T21:52:56.570290Z",
+      "finished_at_utc": "2026-12-03T21:52:57.764836Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "14 testes GEO-0602 passaram, incluindo o teste AST de DEP003."
+      "summary": "16 testes GEO-0602 passaram, incluindo o teste AST de DEP003."
     },
     {
       "command": "make audit-sync",
-      "started_at_utc": "2026-12-03T20:15:10.479608Z",
-      "finished_at_utc": "2026-12-03T20:15:11.042807Z",
+      "started_at_utc": "2026-12-03T21:52:57.765486Z",
+      "finished_at_utc": "2026-12-03T21:52:58.343886Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Sincronização sem divergências (changed=[])."
+      "summary": "Sincronização concluída."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-03T20:15:11.042807Z",
-      "finished_at_utc": "2026-12-03T20:15:11.584104Z",
+      "started_at_utc": "2026-12-03T21:52:58.344579Z",
+      "finished_at_utc": "2026-12-03T21:52:58.898652Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Validação final PASS, sem erros."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-03T20:15:11.584104Z",
-      "finished_at_utc": "2026-12-03T20:16:01.629626Z",
+      "started_at_utc": "2026-12-03T21:52:58.899467Z",
+      "finished_at_utc": "2026-12-03T21:53:48.500367Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Suítes unittest e validate_architecture_docs.py --check PASS."
@@ -120,7 +120,7 @@
   },
   "decisions": [
     "Família nova TilePatchError (política negada, ROI/zoom/margem inválidos incl. antimeridiano e polar, orçamento, falha de busca, formato de tile); exceções existentes intactas.",
-    "Política fail-closed via SourcePolicyCatalog.decide para can_view e can_cache_temporarily (mosaico temporário em memória) antes de qualquer read_tile; qualquer erro de avaliação = negado.",
+    "Política fail-closed via SourcePolicyCatalog.decide para can_view, can_cache_temporarily e can_use_for_inference (gated; sem atestado = REQUIRE_ATTESTATION = negado) antes de qualquer read_tile; a atestação chega por decision_context; qualquer erro de avaliação = negado.",
     "TileSource.read_tile devolve bytes 256x256 intercalados (3 ou 4 bandas), validados e copiados; o chamador declara as bandas para checar pixels x bandas <= MAX_PATCH_SAMPLES antes de buscar. Teto de tiles = min(max_tiles do TMS, MAX_TILES_PER_REQUEST, teto do orçamento).",
     "ROI em pixels globais usa os helpers de projeção da GEO-0601 (sem reimplementar WebMercator); o recorte é escrito direto no buffer ROI+margem (mosaico só em memória), com margem real por lado nas bordas do mundo.",
     "Falha de qualquer tile vira TileFetchError (causa preservada em __cause__), sem mosaico parcial. Antimeridiano e polar são recusados; sem SPLIT/WRAP, rede, cache de AOI ou SSRF (Sprint 1.7)."
@@ -159,5 +159,21 @@
   "observations": [
     "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono); revisor nao deve reprovar por ele."
   ],
-  "recorded_at_utc": "2026-12-03T20:20:37.000000Z"
+  "recorded_at_utc": "2026-12-03T21:53:48.511313Z",
+  "previous_attempts": [
+    {
+      "attempt": "ci::arch-boundaries",
+      "failed_checks": [
+        "test_boundaries",
+        "test_dependency_direction"
+      ],
+      "cause": "O módulo de application importava o catálogo diretamente, violando a direção de dependência entre contextos.",
+      "fix": "SourcePolicyPort estrutural (Protocol) no módulo de application; o catálogo é injetado pelo chamador, sem import cruzado."
+    },
+    {
+      "attempt": "F10k-ajuste-2026-12-03",
+      "cause": "Google v2 tem can_cache_temporarily sem atestado e passava na extração sem aceite do dono.",
+      "fix": "REQUIRED_CAPABILITIES passou a incluir can_use_for_inference; testes cobrem negado sem atestado (zero chamadas) e permitido com atestado."
+    }
+  ]
 }
