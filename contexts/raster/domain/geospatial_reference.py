@@ -183,3 +183,27 @@ class InvalidPatchAlignmentError(ValueError):
 
 class InvalidPatchHeadroomError(ValueError):
     """The reserved budget fraction is outside [0, 1)."""
+
+
+class TileAddressError(Exception):
+    """Base error for XYZ tile addressing and tile matrix calculations."""
+
+
+class InvalidTileZoomError(TileAddressError):
+    """The zoom level is not an integer inside the supported range."""
+
+
+class InvalidTileIndexError(TileAddressError):
+    """The tile x/y is not an integer inside [0, 2^z)."""
+
+
+class TileCoordinateOutOfRangeError(TileAddressError):
+    """The lon/lat is non-finite or outside the WebMercator extent."""
+
+
+class InvalidTileBboxError(TileAddressError):
+    """The lon/lat bounding box is malformed, inverted or crosses the antimeridian."""
+
+
+class TileLimitExceededError(TileAddressError):
+    """The bounding box would cover more tiles than the declared ceiling."""
