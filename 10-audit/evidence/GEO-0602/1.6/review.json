@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0602",
+  "github_issue": 165,
+  "reference": "Refs #165",
+  "occurrence": "GEO-0602@1.6",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "7ef4901a9ba3",
+  "lineage": "vmpipe:7ef4901a9ba3",
+  "writer": "Claude/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "7f8ed15a91a531585be1f1d3014f46474f4a8757",
+  "branch": "vmpipe/7ef4901a9ba3",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T20:15:03.106634Z",
+      "finished_at_utc": "2026-12-03T20:15:06.651208Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T20:15:06.651208Z",
+      "finished_at_utc": "2026-12-03T20:15:08.928711Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q --collect-only -m geo contexts/raster/tests/geo/test_geo_0602*.py",
+      "started_at_utc": "2026-12-03T20:15:08.928711Z",
+      "finished_at_utc": "2026-12-03T20:15:09.417650Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "14 casos coletados: 13 no arquivo principal e 1 AST de DEP003."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0602*.py",
+      "started_at_utc": "2026-12-03T20:15:09.417650Z",
+      "finished_at_utc": "2026-12-03T20:15:10.479608Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "14 testes GEO-0602 passaram, incluindo o teste AST de DEP003."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T20:15:10.479608Z",
+      "finished_at_utc": "2026-12-03T20:15:11.042807Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Sincronização sem divergências (changed=[])."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T20:15:11.042807Z",
+      "finished_at_utc": "2026-12-03T20:15:11.584104Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validação final PASS, sem erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T20:15:11.584104Z",
+      "finished_at_utc": "2026-12-03T20:16:01.629626Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suítes unittest e validate_architecture_docs.py --check PASS."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": "3063 → 3074 pelos 11 caminhos PHASE_F_ADMIN registrados no file plan (domínio, teste AST, brief e 8 registros derivados do 10-audit).",
+    "phase_f_admin_rows": "1676 → 1687 pela classificação dos mesmos 11 caminhos.",
+    "repository_files": "2362 → 2367 pelo módulo de aplicação, dois módulos de teste, manifesto e evidência.",
+    "json_files_checked": "509 → 511 pelo manifesto e pela evidência.",
+    "markdown_links_checked": "3418 → 3419 pelo vínculo da issue com o bundle.",
+    "unchanged": "1104 entregas e 283 evidências; os caminhos originais já estavam planejados. Nenhuma colisão removida."
+  },
+  "criteria": {
+    "AC-GEO-0602-FR-01": "PASS",
+    "AC-GEO-0602-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0602-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0602-GATE-03": "PASS",
+    "AC-GEO-0602-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0602-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "decisions": [
+    "Família nova TilePatchError (política negada, ROI/zoom/margem inválidos incl. antimeridiano e polar, orçamento, falha de busca, formato de tile); exceções existentes intactas.",
+    "Política fail-closed via SourcePolicyCatalog.decide para can_view e can_cache_temporarily (mosaico temporário em memória) antes de qualquer read_tile; qualquer erro de avaliação = negado.",
+    "TileSource.read_tile devolve bytes 256x256 intercalados (3 ou 4 bandas), validados e copiados; o chamador declara as bandas para checar pixels x bandas <= MAX_PATCH_SAMPLES antes de buscar. Teto de tiles = min(max_tiles do TMS, MAX_TILES_PER_REQUEST, teto do orçamento).",
+    "ROI em pixels globais usa os helpers de projeção da GEO-0601 (sem reimplementar WebMercator); o recorte é escrito direto no buffer ROI+margem (mosaico só em memória), com margem real por lado nas bordas do mundo.",
+    "Falha de qualquer tile vira TileFetchError (causa preservada em __cause__), sem mosaico parcial. Antimeridiano e polar são recusados; sem SPLIT/WRAP, rede, cache de AOI ou SSRF (Sprint 1.7)."
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-0602@1.6.md",
+    "08-delivery/file-plans/GEO-0602.md",
+    "08-delivery/issues/GEO-0602.md",
+    "08-delivery/test-plans/GEO-0602.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0602/1.6/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/application/geo_0602_extrair_patch_de_fontes_tileadas.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0602_extrair_patch_de_fontes_tileadas.py",
+    "contexts/raster/tests/geo/test_geo_0602_extrair_patch_de_fontes_tileadas_application.py",
+    "tests/fixtures/geo/geo-0602/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0602/manifest.json",
+    "sha256": "70017f425f5358e23be3bb94aa377c83179275f9703e472f6005e94ba7a533ed"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor reservados ao CI pelo F10l.",
+    "Publicação e aprovação solo do Owner aguardam integração."
+  ],
+  "observations": [
+    "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono); revisor nao deve reprovar por ele."
+  ],
+  "recorded_at_utc": "2026-12-03T20:20:37.000000Z"
+}

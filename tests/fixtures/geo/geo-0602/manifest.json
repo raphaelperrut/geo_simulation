@@ -1,0 +1,15 @@
+{
+  "issue_id": "GEO-0602",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "tile_size": 256,
+  "pixel_rule": "value(x, y, band) = (7*x + 13*y + 31*band) mod 256, with x and y global pixels at the zoom",
+  "tolerance": {"pixel": 0},
+  "cases": {
+    "interior_z10": {"zoom": 10, "roi": [-46.64, -23.56, -46.62, -23.54], "bands": 3},
+    "world_corner_z2": {"zoom": 2, "roi": [-180.0, 80.0, -100.0, 85.0511287798066], "bands": 4},
+    "rejected": ["antimeridian", "polar", "policy_denied", "tile_failure", "bad_format"]
+  }
+}
