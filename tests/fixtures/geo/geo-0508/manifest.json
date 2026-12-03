@@ -1,0 +1,25 @@
+{
+  "issue_id": "GEO-0508",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "files_on_disk": [],
+  "grid": [1024, 512],
+  "factors": [4, 2],
+  "overview_sizes": [[256, 128], [512, 256]],
+  "cases": [
+    {
+      "requested_resolution": 2.0,
+      "inputs": {"pixel_limit": 8192, "aspect_ratio": 2.0, "alignment": 16, "headroom": 0.0, "bands": 3},
+      "expected": {"width": 128, "height": 64, "overview_level": null, "decimation": 1, "usable_pixels": 8192}
+    },
+    {
+      "requested_resolution": 4.0,
+      "inputs": {"pixel_limit": 16384, "aspect_ratio": 2.0, "alignment": 16, "headroom": 0.5, "bands": 3},
+      "expected": {"width": 128, "height": 64, "overview_level": 1, "decimation": 2, "usable_pixels": 8192}
+    },
+    {
+      "requested_resolution": 8.0,
+      "inputs": {"pixel_limit": 131072, "aspect_ratio": 2.0, "alignment": 16, "headroom": 0.0, "bands": 3},
+      "expected": {"width": 256, "height": 128, "overview_level": 0, "decimation": 4, "usable_pixels": 131072}
+    }
+  ]
+}

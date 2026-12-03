@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0508",
+  "github_issue": 163,
+  "reference": "Refs #163",
+  "occurrence": "GEO-0508@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "084632303709",
+  "lineage": "vmpipe:084632303709",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "a355dd0054e95e68ebe23040bb19e6aaaf89c338",
+  "branch": "vmpipe/084632303709",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pytest": "9.2.0",
+    "UV_CACHE_DIR": "/tmp/vmpipe-geo-0508.l9mUAY/uv"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0508*.py",
+      "started_at_utc": "2026-12-03T13:28:47.149353938Z",
+      "finished_at_utc": "2026-12-03T13:28:47.878258953Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "56 testes GEO-0508 passaram, incluindo dois casos AST de DEP003."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0505*.py",
+      "started_at_utc": "2026-12-03T13:28:47.156301216Z",
+      "finished_at_utc": "2026-12-03T13:28:48.364562350Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "24 testes de regressão GEO-0505 passaram."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T13:28:47.150719469Z",
+      "finished_at_utc": "2026-12-03T13:28:51.599496284Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T13:28:47.154245838Z",
+      "finished_at_utc": "2026-12-03T13:28:50.280441936Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram. Mypy verificou 228 arquivos de produto e 2 da toolchain."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-03T13:28:31.091517213Z",
+      "finished_at_utc": "2026-12-03T13:28:32.515545765Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS. Foram sincronizadas 162 entradas. O diff de contratos ficou vazio."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T13:28:47.167298413Z",
+      "finished_at_utc": "2026-12-03T13:28:48.082563371Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou oito artefatos derivados, incluindo a ficha da ocorrência."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T13:28:48.151075721Z",
+      "finished_at_utc": "2026-12-03T13:28:48.832664431Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Exit 0, sem erros, com 3.041 linhas no plano e 75 colisões registradas."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T13:28:53.460685127Z",
+      "finished_at_utc": "2026-12-03T13:29:44.730589081Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 casos unittest registrados, com 1 skip da suíte de roadmap. Validação documental de arquitetura PASS."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T13:28:31.115380011Z",
+      "finished_at_utc": "2026-12-03T13:28:37.756468008Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Mypy detectou a inferência de int nos limites de dtype. As anotações foram corrigidas e o typecheck final passou."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": "3029 → 3041 pelos 12 caminhos de ampliação registrados no file plan.",
+    "phase_f_admin_rows": "1642 → 1654 pela classificação dos mesmos 12 caminhos.",
+    "repository_files": "2347 → 2352 pelo módulo de aplicação, dois módulos de teste, manifesto e evidência.",
+    "json_files_checked": "503 → 505 pelo manifesto e pela evidência.",
+    "markdown_links_checked": "3415 → 3416 pelo vínculo da issue com o bundle.",
+    "unchanged": "1104 entregas, 283 evidências e 75 colisões. Os caminhos originais de entrega e evidência já estavam planejados e nenhuma colisão foi removida."
+  },
+  "criteria": {
+    "AC-GEO-0508-FR-01": "PASS",
+    "AC-GEO-0508-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0508-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0508-GATE-03": "PASS",
+    "AC-GEO-0508-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0508-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor reservados ao CI pelo F10l.",
+    "MAX_WINDOW_SAMPLES (GEO-0502) foi reutilizado sem reavaliar seu valor. O teto documenta amostras float64 brutas e não mede a sobrecarga dos contêineres Python.",
+    "O cálculo é puro e dispensa adapter. A avaliação GEO-0507 e as dimensões medidas via WindowSource são fornecidas pelo chamador.",
+    "Publicação, revisão cruzada por IA de outro fornecedor e aprovação solo do Owner aguardam integração."
+  ],
+  "handoff": {
+    "summary": "Dimensionamento de patch com orçamento de pixels e bandas, headroom, proporção, alinhamento e escolha explícita do overview mais grosso compatível com a resolução. A escrita composta valida amostras antes da conversão para o dtype.",
+    "dependencies": [
+      "GEO-0502@1.5",
+      "GEO-0504@1.5",
+      "GEO-0505@1.5",
+      "GEO-0507@1.5"
+    ],
+    "adr": [
+      "ADR-020",
+      "ADR-022",
+      "ADR-023",
+      "ADR-024",
+      "ADR-032",
+      "ADR-041",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contracts": "N/A. O cálculo interno usa GridSpec, TilePyramid, WindowSource e ResolutionAssessment vigentes.",
+    "migrations": "N/A. Sem alteração persistente de schema.",
+    "findings": [],
+    "next_owner": "vmpipe para publicação e CI, seguido do Owner para revisão e integração.",
+    "rollback": "Antes da integração, descartar somente os caminhos isolados da tarefa. Após integração, usar git revert revisado em branch dedicada, preservando o histórico e a evidência. Não há migration a reverter."
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0508@1.5.md",
+    "08-delivery/file-plans/GEO-0508.md",
+    "08-delivery/issues/GEO-0508.md",
+    "08-delivery/test-plans/GEO-0508.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0508/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/application/geo_0505_escrita_de_geotiff_composto.py",
+    "contexts/raster/application/geo_0508_pixel_budget_e_tamanho_adaptativo_de_patch.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0508_pixel_budget_e_tamanho_adaptativo_de_patch.py",
+    "contexts/raster/tests/geo/test_geo_0508_pixel_budget_e_tamanho_adaptativo_de_patch_application.py",
+    "tests/fixtures/geo/geo-0508/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0508/manifest.json",
+    "sha256": "fe76d239b9658cee08534f908b3c686efa9cf2be69f36129ecc48a677c05fd9a"
+  },
+  "recorded_at_utc": "2026-12-03T13:30:09.119472+00:00"
+}
