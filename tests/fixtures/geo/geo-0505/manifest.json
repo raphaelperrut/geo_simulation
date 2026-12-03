@@ -1,0 +1,27 @@
+{
+  "issue_id": "GEO-0505",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "seed": 505,
+  "raster": {
+    "crs": "EPSG:32723",
+    "transform": [10.0, 0.0, 500000.0, 0.0, -10.0, 7000000.0],
+    "width": 300,
+    "height": 280,
+    "dtype": "uint16",
+    "nodata": 0,
+    "bands": 3
+  },
+  "tolerances": {
+    "TRANSFORM_REL_TOL": 1e-9,
+    "TRANSFORM_ABS_TOL": 1e-9,
+    "NODATA_REL_TOL": 1e-6,
+    "NODATA_ABS_TOL": 1e-9
+  },
+  "cases": {
+    "inner_patch": {"pixels": [100, 80, 20, 10], "margin": 5, "window": [95, 75, 30, 20]},
+    "cross_tile_patch": {"pixels": [250, 250, 20, 20], "margin": 0, "window": [250, 250, 20, 20]}
+  }
+}

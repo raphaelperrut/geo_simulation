@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0505",
+  "github_issue": 160,
+  "occurrence": "GEO-0505@1.5",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "9573e94f8d3a",
+  "lineage": "vmpipe:9573e94f8d3a",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "recorded_at_utc": "2026-12-03T00:10:58.349758877Z",
+  "baseline_sha": "abef7c38e167b53d337665165302023ac4725b95",
+  "branch": "vmpipe/9573e94f8d3a",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "pytest": "9.2.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0505@1.5.md",
+    "08-delivery/file-plans/GEO-0505.md",
+    "08-delivery/issues/GEO-0505.md",
+    "08-delivery/test-plans/GEO-0505.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0505/1.5/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0505_escrita_de_geotiff_composto.py",
+    "contexts/raster/application/geo_0505_escrita_de_geotiff_composto.py",
+    "contexts/raster/tests/geo/test_geo_0505_escrita_de_geotiff_composto.py",
+    "tests/fixtures/geo/geo-0505/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0505_escrita_de_geotiff_composto.py",
+      "started_at_utc": "2026-12-03T00:09:52.805885045Z",
+      "finished_at_utc": "2026-12-03T00:09:53.783848855Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "24 casos passaram, sem rede e sem GDAL nativo."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T00:09:53.785409370Z",
+      "finished_at_utc": "2026-12-03T00:09:57.807692863Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T00:09:57.808969723Z",
+      "finished_at_utc": "2026-12-03T00:10:03.896504199Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram (222 arquivos)."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-03T00:10:03.897876227Z",
+      "finished_at_utc": "2026-12-03T00:10:04.702426217Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Zero violações, incluindo DEP003."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-03T00:10:04.703668859Z",
+      "finished_at_utc": "2026-12-03T00:10:06.076115684Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T00:10:06.077393720Z",
+      "finished_at_utc": "2026-12-03T00:10:06.659874074Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Plano, matrizes, atestação e ficha regenerados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T00:10:06.661219670Z",
+      "finished_at_utc": "2026-12-03T00:10:07.228299557Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T00:10:07.229507942Z",
+      "finished_at_utc": "2026-12-03T00:10:58.349758877Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validações locais de arquitetura, contratos e governança concluídas."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suíte completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (F10l)."
+    }
+  ],
+  "fixtures": {
+    "generation": "synthetic_in_test",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0505/manifest.json",
+    "sha256": "d0fbf6120fc04f9e19f134ec91e8b7eb19d98b0601d6e9022cd8ec9b479a5c22"
+  },
+  "criteria": {
+    "AC-GEO-0505-FR-01": "EXECUTED",
+    "AC-GEO-0505-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0505-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0505-GATE-03": "PASS",
+    "AC-GEO-0505-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0505-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor aguardam CI (F10l).",
+    "Dois escritores no mesmo destino são last-write-wins; sem lock."
+  ],
+  "handoff": {
+    "summary": "Escrita de GeoTIFF composto (patch sobre a base) preservando CRS, transform, resolução e nodata; base imutável, saída==entrada recusada por st_dev+st_ino, escrita atômica com temporário no diretório do destino e releitura por handle com tolerâncias nomeadas.",
+    "dependency": "GEO-0501@1.5; GEO-0502@1.5; GEO-0503@1.5; GEO-0504@1.5",
+    "adr": [
+      "ADR-023",
+      "ADR-050",
+      "ADR-084"
+    ],
+    "contracts_and_migrations": "N/A. Sem alterações em contratos publicados ou persistência.",
+    "next_owner": "Raster, com resultados do CI da PR.",
+    "rollback": "Antes da integração, descartar as alterações isoladas da tarefa. Após a integração, usar git revert revisado em branch dedicada."
+  }
+}
