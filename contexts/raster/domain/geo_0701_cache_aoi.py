@@ -3,6 +3,7 @@
 Pure domain: stdlib only, no network, no disk.
 """
 
+import hashlib
 import math
 import re
 from collections.abc import Mapping
@@ -108,6 +109,10 @@ def _check_id(name: str, value: object) -> None:
         raise InvalidAoiError(f"{name} is not a safe identifier")
 
 
+def validate_cache_tenant(tenant: str) -> None:
+    _check_id("tenant", tenant)
+
+
 def _is_number(value: object) -> bool:
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
@@ -121,7 +126,7 @@ class AoiRequest:
     zoom: int
 
     def __post_init__(self) -> None:
-        _check_id("tenant", self.tenant)
+        validate_cache_tenant(self.tenant)
         _check_id("project", self.project)
         _check_id("source_id", self.source_id)
         if (
@@ -203,7 +208,8 @@ class CacheEntry:
 
 
 def make_cache_key(
-    tenant: str, project: str, source_id: str, zoom: int, address: TileCoordinate
+    tenant: str, project: str, source_id: str, zoom: int, address: TileCoordinate, url_template: str
 ) -> str:
-    """Logical key; components are already validated, so no path traversal."""
-    return f"{tenant}/{project}/{source_id}/{zoom}/{address.x}/{address.y}"
+    """Build a logical key from validated identifiers and a sanitized URL template."""
+    template_hash = hashlib.sha256(url_template.encode()).hexdigest()
+    return f"{tenant}/{project}/{source_id}/{zoom}/{address.x}/{address.y}/{template_hash}"

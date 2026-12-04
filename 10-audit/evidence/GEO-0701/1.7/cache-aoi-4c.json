@@ -1,0 +1,426 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "4c (cache da AOI em disco e expiração)",
+  "task": "f35e23d1b95b",
+  "lineage": "vmpipe:f35e23d1b95b",
+  "writer": "Codex, executor da correção da tarefa vmpipe f35e23d1b95b",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "6fe48db90ab1490b79870095606cb36684563bea",
+  "base_branch": "main",
+  "origin_main_sha": "6fe48db90ab1490b79870095606cb36684563bea",
+  "branch": "vmpipe/f35e23d1b95b",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T19:29:45.300935Z",
+      "finished_at_utc": "2026-12-04T19:29:45.895068Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Gerador canônico confirmou os registros derivados já materializados.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv",
+        "npm_config_verify_deps_before_run": "false"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T19:29:45.895271Z",
+      "finished_at_utc": "2026-12-04T19:29:46.492449Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Fases A a G com PASS, 3.146 linhas do file plan, 75 linhas no registro de colisões e zero erros. Snapshot antes da evidência 4c."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-04T19:29:46.492647Z",
+      "finished_at_utc": "2026-12-04T19:29:47.514672Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "21 passed; seletor geo do lote 4c."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py",
+      "started_at_utc": "2026-12-04T19:29:47.514943Z",
+      "finished_at_utc": "2026-12-04T19:29:48.138725Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "27 passed; seletor geo do lote 4a."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py",
+      "started_at_utc": "2026-12-04T19:29:48.139002Z",
+      "finished_at_utc": "2026-12-04T19:29:48.695270Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "55 passed; seletor geo do lote 4b."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T19:29:48.695494Z",
+      "finished_at_utc": "2026-12-04T19:29:53.133909Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv",
+        "npm_config_verify_deps_before_run": "false"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T19:29:53.134150Z",
+      "finished_at_utc": "2026-12-04T19:29:55.688608Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram, incluindo 268 arquivos Python de produto.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv",
+        "npm_config_verify_deps_before_run": "false"
+      }
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T19:31:01.580123Z",
+      "finished_at_utc": "2026-12-04T19:31:52.550729Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "6 suítes unittest passaram (272 casos, 1 skip por falta do snapshot local do Project). validate_architecture_docs.py --check passou.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv",
+        "npm_config_verify_deps_before_run": "false"
+      }
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T19:22:00.057672Z",
+      "finished_at_utc": "2026-12-04T19:22:05.015735Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Ruff encontrou três linhas acima de 100 caracteres e um tratamento de FileExistsError que exigia contextlib.suppress.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "primeira rodada local",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-04T19:22:00.059618Z",
+      "finished_at_utc": "2026-12-04T19:22:00.866837Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "...................                                                      [100%]\n19 passed in 0.34s",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "primeira rodada local",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T19:22:00.069036Z",
+      "finished_at_utc": "2026-12-04T19:22:09.088401Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram na primeira versão.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "primeira rodada local",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-04T19:23:17.561501Z",
+      "finished_at_utc": "2026-12-04T19:23:18.561244Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "...................                                                      [100%]\n19 passed in 0.38s",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py",
+      "started_at_utc": "2026-12-04T19:23:17.558446Z",
+      "finished_at_utc": "2026-12-04T19:23:18.269980Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "...........................                                              [100%]\n27 passed in 0.19s",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py",
+      "started_at_utc": "2026-12-04T19:23:17.570430Z",
+      "finished_at_utc": "2026-12-04T19:23:18.329530Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": ".......................................................                  [100%]\n55 passed in 0.11s",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T19:23:17.582560Z",
+      "finished_at_utc": "2026-12-04T19:23:22.346821Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T19:23:17.588161Z",
+      "finished_at_utc": "2026-12-04T19:23:20.833882Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram, com 268 arquivos Python de produto.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "PARALLEL"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T19:23:22.597051Z",
+      "finished_at_utc": "2026-12-04T19:23:23.144523Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou o brief, a matriz de file plan, occurrence_dependencies.py, a validação F, a attestation e architecture-doctor.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T19:23:25.771451Z",
+      "finished_at_utc": "2026-12-04T19:23:26.353502Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Fases A a G com PASS, 3.146 linhas do file plan, 75 colisões registradas e zero erros.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T19:23:40.361430Z",
+      "finished_at_utc": "2026-12-04T19:24:31.474990Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Seis suítes unittest executadas, 272 casos, 1 skip por falta de snapshot local do Project. validate_architecture_docs.py --check passou.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv"
+      },
+      "attempt": "rodada submetida à revisão",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "method": "Revisão da tentativa anterior fornecida pelo vmpipe (Claude)",
+      "outcome": "REJECTED",
+      "findings": [
+        "Atribuição incorreta de repository_files e json_files_checked ao JSON do lote 4b, que já estava em main.",
+        "Identidade e participação do writer sem confirmação explícita.",
+        "Execuções sobrepostas sem indicação de paralelismo.",
+        "put_tile recusava a entrada corrompida e dependia de get_tile para removê-la."
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py -k put_replaces_corrupt_entry",
+      "started_at_utc": "2026-12-04T19:29:01.163406Z",
+      "finished_at_utc": "2026-12-04T19:29:01.799922Z",
+      "exit_code": 1,
+      "executed": true,
+      "summary": "2 falhas esperadas e 19 casos desmarcados. O candidato recebido levantava FileExistsError com payload ou cabeçalho corrompido."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T19:29:55.688808Z",
+      "finished_at_utc": "2026-12-04T19:30:46.149839Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Exit 2. Quatro testes da Fase F falharam porque o arquivo 4c ainda estava fora do snapshot de auditoria. A versão recebida foi restaurada para a reexecução antes de gravar esta evidência.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-f35e23d1b95b/uv",
+        "npm_config_verify_deps_before_run": "false"
+      }
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3143,
+      "after": 3146,
+      "reason": "Três novos paths no plano: adapter, teste e evidência do lote 4c."
+    },
+    "phase_f_admin_rows": {
+      "before": 1756,
+      "after": 1759,
+      "reason": "As três novas linhas usam PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2416,
+      "after": 2419,
+      "reason": "O diff acrescentou dois arquivos Python no cutoff. O scanner também incluiu build/sbom/sbom.cdx.json, artefato local preexistente e ignorado pelo Git. A evidência 4c foi gravada após o cutoff."
+    },
+    "json_files_checked": {
+      "before": 522,
+      "after": 523,
+      "reason": "O acréscimo observado é o SBOM local ignorado. cache-aoi-4b.json já é versionado em main. O JSON 4c fica após o cutoff."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os três novos paths administrativos preservam as 75 colisões registradas de DELIVERY."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3143,
+        "PHASE_F_ADMIN": 1756,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3146,
+        "PHASE_F_ADMIN": 1759,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "A expectativa do gerador soma três linhas ao total e a PHASE_F_ADMIN. DELIVERY e EVIDENCE preservam seus totais."
+    }
+  },
+  "test_counts": {
+    "pytest_geo_lote_4c": 21,
+    "pytest_geo_lote_4a_regression": 27,
+    "pytest_geo_lote_4b_regression": 55,
+    "pytest_geo_total": 103,
+    "make_test_unittest_total": 272,
+    "make_test_unittest_skipped": 1,
+    "pytest_full": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/issues/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4c.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0701_cache_aoi_store.py",
+    "contexts/raster/application/geo_0701_cache_aoi.py",
+    "contexts/raster/domain/geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-0701@1.7.md": "7df558244b077a6a36821240bb694ce95ea0aeeac957ae4cc7a1641d0133a885",
+    "08-delivery/file-plans/GEO-0701.md": "b8f2b43c35ad400c813d59d07913f00d96bdf9bceb26b4dd33670066c31a01e4",
+    "08-delivery/issues/GEO-0701.md": "72a3de868995ba46c5d9fa93de3c158ca203e490ba84efe4f34e1d4708203afd",
+    "08-delivery/test-plans/GEO-0701.md": "83d04d78bcd55c99e937119782f13cf143ea9c4341e5ee707f774c71b579f31c",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "f9b9665fd7e4c1587e079b8bc4df49444f9b29190dd9ebc559e7f27b07db4b27",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "f92e77d1de66d0cb911b973d6abef082f4554c96bf0f5647bf49b987f91c32d7",
+    "10-audit/architecture-doctor.json": "ecda4169fbb5ebc590c8a9b9f1ae69df54c2862fc0625bd5dc2f39b79231b1de",
+    "10-audit/final-readiness-validation.json": "98309d225641deb63c840cb8beefd0a70c8721b58d50f1db9647f1d4970cedbb",
+    "10-audit/occurrence_dependencies.py": "19418bab6cb1a7cdfccda1e3a6fa7198ad6c204ed51ce99e8c87bac9dd836317",
+    "10-audit/phase-f-validation.json": "079f4429b675403df709d0726f484b88ddc654a2e3390a717702be40df2e4ca4",
+    "contexts/raster/adapters/geo_0701_cache_aoi_store.py": "a66c623b506caf138b26b09f1ad75b205f0c46d4987b3c679faf6ebbd6c5a89b",
+    "contexts/raster/application/geo_0701_cache_aoi.py": "6dfc6b9101254711d96ef9d7f3fa7e3dbebba1b06728ab48906c71c231da1f8e",
+    "contexts/raster/domain/geo_0701_cache_aoi.py": "93e97f0519d62d558c4d8ead2f1de6635b9bbdcf79df48751181c210e7fc5cb2",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi.py": "1a5b7745683aa5d90484b5f21d5503e176b4115d873adfe13d0d32c9bddb69e4",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py": "bc482575b5b7411f47433c0e574f15dd06cd81f9307d01e4c05a79a20a9cba30"
+  },
+  "handoff": {
+    "summary": "Implementa cache local por tenant, publicação atômica, SHA-256, recuperação de corrupção no put, TTL de inatividade e renovação da AOI inteira.",
+    "dependencies": [
+      "GEO-0302@1.3 (sequenciamento Fase F, sem dependência de runtime)",
+      "TileCacheStore e Clock do lote 4a",
+      "Linux com /proc/self/fd e filesystem com hard links"
+    ],
+    "adrs": [
+      "ADR-041",
+      "ADR-051",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contracts": "N/A para contrato público. O port interno TileCacheStore aceita o instante de uso em touch.",
+    "migrations": "N/A. Primeiro adapter em disco para a AOI.",
+    "findings": "Os achados da revisão fornecida foram tratados localmente. A revisão do candidato final permanece pendente. Waiver humano conforme ADR-084.",
+    "next_owner": "Owner para o OK. vmpipe para publicação, CI e validação dos gates.",
+    "rollback": "Descartar somente o diff do lote antes da integração. Após integração, reverter o commit em branch dedicada com review e preservar a evidência."
+  },
+  "limitations": [
+    "Operação local em Linux, com proteções e travessia por descritores. Rede, API e web ficam fora do lote.",
+    "A recuperação concorrente é coordenada entre instâncias no mesmo processo.",
+    "O mosaico GeoTIFF fica para o sprint 1.8.",
+    "Suíte pytest completa, make doctor e publicação pendem do CI e do fluxo vmpipe. GATE-04 permanece PENDING_CI_RUN.",
+    "GitHub CLOSED conforme informação do Owner. A baseline foi verificada pelas refs locais main e origin/main."
+  ],
+  "recorded_at_utc": "2026-12-04T19:32:21.694464Z",
+  "writer_provenance": "O vmpipe forneceu a primeira implementação no índice. Nesta execução, Codex alterou o adapter, o teste do lote 4c e seu test plan, executou os geradores e gravou a evidência revisada.",
+  "execution_order": "Os comandos desta execução foram sequenciais. A seção previous_attempts marca a sobreposição das execuções da tentativa recebida."
+}
