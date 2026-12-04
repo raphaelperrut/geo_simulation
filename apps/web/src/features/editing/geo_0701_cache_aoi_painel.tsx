@@ -1,0 +1,243 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import type { LayerDescriptor } from "../projects/geo_0305_painel_de_camadas";
+import type { SelectionOutput } from "./geo_0701_brush_poligono_e_retangulo";
+
+// GEO-0701 (lote 4e2, parte web): painel "Cache da área". Chama a API de cache da AOI por caminho
+// relativo (/api/v1/..., via rewrite do Next). Nunca exibe URL, caminho ou IP vindos da API.
+// Limitação: project_id fixo "local".
+
+export const CACHE_PROJECT_ID = "local";
+export const PRELOAD_URL = `/api/v1/projects/${CACHE_PROJECT_ID}/aoi-cache/preloads`;
+export const CLEAR_URL = "/api/v1/aoi-cache";
+export const POLL_INTERVAL_MS = 1000;
+export const MAX_ZOOM = 30;
+export const UNAVAILABLE_TEXT = "Cache indisponível";
+export const TERMS_TEXT = "Uso sujeito aos termos da fonte";
+
+export type Bbox = readonly [west: number, south: number, east: number, north: number];
+
+const ERROR_TEXT: Readonly<Record<number, string>> = {
+  400: "Área inválida",
+  422: "Área grande demais: diminua a área ou o zoom (máx. 1024 tiles)",
+  403: "Esta fonte não permite cache",
+  429: "Já existe uma pré-carga em andamento",
+  401: "Sem autenticação (use o modo local)",
+  503: UNAVAILABLE_TEXT,
+};
+
+export function selectionBbox(selection: SelectionOutput): Bbox {
+  const points = selection.tipo === "brush" ? selection.pontos : selection.vertices;
+  const lngs = points.map(([lng]) => lng);
+  const lats = points.map(([, lat]) => lat);
+  return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+}
+
+export function clampZoom(zoom: number | undefined): number {
+  const value = zoom === undefined || !Number.isFinite(zoom) ? 0 : Math.round(zoom);
+  return Math.min(MAX_ZOOM, Math.max(0, value));
+}
+
+export function errorText(status: number): string {
+  return ERROR_TEXT[status] ?? UNAVAILABLE_TEXT;
+}
+
+const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|\+00:00)$/;
+const count = (value: unknown): number => (typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : 0);
+
+type Phase = "idle" | "running" | "complete" | "incomplete" | "error";
+interface State {
+  readonly phase: Phase;
+  readonly obtained: number;
+  readonly expected: number;
+  readonly fetchedAt?: string | undefined;
+  readonly text: string;
+}
+const IDLE: State = { phase: "idle", obtained: 0, expected: 0, text: "" };
+const failure = (text: string): State => ({ ...IDLE, phase: "error", text });
+
+interface Reply { readonly status: number; readonly body: Record<string, unknown> }
+
+/** Nunca lança: falha de rede vira status 0 (→ "Cache indisponível"). */
+async function call(url: string, init?: RequestInit): Promise<Reply> {
+  try {
+    const res = init === undefined ? await fetch(url) : await fetch(url, init);
+    const body = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    return { status: res.status, body };
+  } catch {
+    return { status: 0, body: {} };
+  }
+}
+const isOk = (reply: Reply): boolean => reply.status >= 200 && reply.status < 300;
+
+/** Só lê números, o status e uma data ISO validada: nada textual da API chega à tela. */
+function statusState(body: Record<string, unknown>): State {
+  const obtained = count(body["obtained"]);
+  const expected = count(body["expected"]);
+  const at = (body["provenance"] as Record<string, unknown> | null | undefined)?.["fetched_at_utc"];
+  const fetchedAt = typeof at === "string" && ISO_UTC.test(at) ? at : undefined;
+  switch (body["status"]) {
+    case "running": return { phase: "running", obtained, expected, text: "Pré-carga em andamento" };
+    case "complete": return { phase: "complete", obtained, expected, fetchedAt, text: `Área pronta (${String(obtained)} tiles)` };
+    case "incomplete":
+      return { phase: "incomplete", obtained, expected, fetchedAt, text: `Faltaram ${String(Math.max(0, expected - obtained))} tiles` };
+    default: return failure(UNAVAILABLE_TEXT);
+  }
+}
+
+export interface CacheAoiPanelProps {
+  readonly selection: SelectionOutput | undefined;
+  readonly activeBase: LayerDescriptor | undefined;
+  readonly zoom: number | undefined;
+}
+
+const CSS = `
+.geo-cache{--ck-fg:var(--geo-fg,#14202B);--ck-surface:var(--geo-surface,#FFFFFF);--ck-border:var(--geo-border,#D5DCE4);--ck-muted:var(--geo-muted,#566372);
+--ck-accent:var(--geo-accent-text,#2358BD);--ck-error:var(--geo-error,#A11D1D);--ck-focus:var(--geo-focus,#4C8DFF);
+--ck-touch:var(--geo-touch,2.75rem);--ck-gap:var(--geo-gap,1rem);--ck-radius:var(--geo-radius,0.5rem);
+display:flex;flex-direction:column;gap:var(--ck-gap);min-width:0;color:var(--ck-fg);background:var(--ck-surface);border:1px solid var(--ck-border);border-radius:var(--ck-radius);padding:var(--ck-gap)}
+.geo-cache h2{margin:0;font-size:1.1rem}
+.geo-cache__row{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--ck-gap) / 2);min-width:0}
+.geo-cache button{min-height:var(--ck-touch);min-width:var(--ck-touch);font:inherit;color:var(--ck-fg);background:var(--ck-surface);border:2px solid var(--ck-muted);border-radius:var(--ck-radius);padding:0 var(--ck-gap);cursor:pointer;overflow-wrap:anywhere}
+.geo-cache button:disabled{cursor:not-allowed;opacity:0.7;border-style:dashed}
+.geo-cache button:focus-visible{outline:3px solid var(--ck-focus);outline-offset:2px}
+.geo-cache__bar{width:100%;height:var(--ck-gap);border:2px solid var(--ck-muted);border-radius:var(--ck-radius);overflow:hidden;background:var(--ck-surface)}
+.geo-cache__bar>span{display:block;height:100%;background:var(--ck-accent)}
+.geo-cache__status,.geo-cache__note{margin:0;overflow-wrap:anywhere;color:var(--ck-muted)}
+.geo-cache__status{color:var(--ck-fg);font-weight:700}
+.geo-cache__status[data-kind="error"]{color:var(--ck-error);border-left:4px solid var(--ck-error);padding-left:calc(var(--ck-gap) / 2)}
+`;
+
+function usePreload(setState: (state: State) => void) {
+  const alive = useRef(true);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const stop = () => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+  };
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      stop();
+    };
+  }, []);
+  const tick = async (id: string) => {
+    const reply = await call(`${PRELOAD_URL}/${encodeURIComponent(id)}`);
+    if (!alive.current) return;
+    const next = isOk(reply) ? statusState(reply.body) : failure(errorText(reply.status));
+    setState(next);
+    if (next.phase === "running") poll(id);
+  };
+  const poll = (id: string) => {
+    timer.current = setTimeout(() => { void tick(id); }, POLL_INTERVAL_MS);
+  };
+  const start = async (selection: SelectionOutput, sourceId: string, zoom: number | undefined) => {
+    stop();
+    setState({ phase: "running", obtained: 0, expected: 0, text: "Pré-carga iniciada" });
+    const reply = await call(PRELOAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ source_id: sourceId, bbox: selectionBbox(selection), zoom: clampZoom(zoom) }),
+    });
+    if (!alive.current) return;
+    const id = reply.body["preload_id"];
+    if (isOk(reply) && typeof id === "string") poll(id);
+    else setState(failure(isOk(reply) ? UNAVAILABLE_TEXT : errorText(reply.status)));
+  };
+  return { start, alive };
+}
+
+function useCachePanel({ selection, activeBase, zoom }: CacheAoiPanelProps) {
+  const [state, setState] = useState<State>(IDLE);
+  const [confirming, setConfirming] = useState(false);
+  const [cleared, setCleared] = useState("");
+  const { start, alive } = usePreload(setState);
+  const preload = async () => {
+    if (selection === undefined || activeBase === undefined) return;
+    setCleared("");
+    setConfirming(false);
+    await start(selection, activeBase.id, zoom);
+  };
+  const clear = async () => {
+    setConfirming(false);
+    const reply = await call(CLEAR_URL, { method: "DELETE" });
+    if (!alive.current) return;
+    setCleared(isOk(reply) ? `${String(count(reply.body["deleted"]))} tiles apagados` : errorText(reply.status));
+  };
+  return { state, confirming, setConfirming, cleared, preload, clear };
+}
+
+interface ControlsProps {
+  readonly state: State;
+  readonly canStart: boolean;
+  readonly confirming: boolean;
+  readonly onPreload: () => void;
+  readonly onAskClear: () => void;
+}
+
+function Controls({ state, canStart, confirming, onPreload, onAskClear }: ControlsProps) {
+  const running = state.phase === "running";
+  return (
+    <div className="geo-cache__row">
+      <button type="button" disabled={!canStart || running} onClick={onPreload}>
+        {state.phase === "incomplete" ? "Tentar de novo" : "Pré-carregar área"}
+      </button>
+      {!confirming && <button type="button" disabled={running} onClick={onAskClear}>Limpar cache</button>}
+    </div>
+  );
+}
+
+function Progress({ state }: { readonly state: State }) {
+  if (state.phase === "idle" || state.phase === "error") return null;
+  const percent = state.expected > 0 ? Math.min(100, Math.round((state.obtained / state.expected) * 100)) : 0;
+  return (
+    <div className="geo-cache__bar" role="progressbar" aria-label="Progresso da pré-carga" aria-valuemin={0}
+      aria-valuemax={state.expected} aria-valuenow={state.obtained}
+      aria-valuetext={`${String(state.obtained)} de ${String(state.expected)} tiles`}>
+      <span style={{ width: `${String(percent)}%` }} />
+    </div>
+  );
+}
+
+function termsText(base: LayerDescriptor | undefined): string {
+  if (base === undefined) return TERMS_TEXT;
+  return `${TERMS_TEXT}: ${base.nome}${base.atribuicao === undefined ? "" : ` — ${base.atribuicao}`}`;
+}
+
+interface ConfirmProps { readonly busy: boolean; readonly onConfirm: () => void; readonly onCancel: () => void }
+
+function ConfirmClear({ busy, onConfirm, onCancel }: ConfirmProps) {
+  return (
+    <div className="geo-cache__row" role="group" aria-label="Confirmar limpeza do cache">
+      <span>Apagar todo o cache?</span>
+      <button type="button" disabled={busy} onClick={onConfirm}>Confirmar limpeza</button>
+      <button type="button" onClick={onCancel}>Cancelar</button>
+    </div>
+  );
+}
+
+export function CacheAoiPanel(props: CacheAoiPanelProps) {
+  const { selection, activeBase } = props;
+  const { state, confirming, setConfirming, cleared, preload, clear } = useCachePanel(props);
+  return (
+    <section className="geo-cache" aria-labelledby="geo-cache-title" data-testid="cache-aoi-panel">
+      <style>{CSS}</style>
+      <h2 id="geo-cache-title">Cache da área</h2>
+      <p className="geo-cache__note">{termsText(activeBase)}</p>
+      <Controls state={state} canStart={selection !== undefined && activeBase !== undefined} confirming={confirming}
+        onPreload={() => { void preload(); }} onAskClear={() => { setConfirming(true); }} />
+      {selection === undefined && <p className="geo-cache__note">Desenhe uma área para pré-carregar.</p>}
+      {confirming && <ConfirmClear busy={state.phase === "running"} onConfirm={() => { void clear(); }} onCancel={() => { setConfirming(false); }} />}
+      <Progress state={state} />
+      <p className="geo-cache__status" role="status" aria-live="polite" data-kind={state.phase === "error" ? "error" : "info"}>
+        {state.phase === "error" ? `Falha: ${state.text}` : state.text}
+      </p>
+      {state.fetchedAt !== undefined && activeBase !== undefined && (
+        <p className="geo-cache__note">Fonte: {activeBase.nome} — baixado em {state.fetchedAt}</p>
+      )}
+      <p className="geo-cache__note" aria-live="polite">{cleared}</p>
+    </section>
+  );
+}

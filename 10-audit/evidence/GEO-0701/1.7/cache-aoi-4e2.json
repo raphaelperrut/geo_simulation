@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "tarefa vmpipe 3b9c1d183163, Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "4e2 (parte web do cache da AOI, sem backend)",
+  "task": "3b9c1d183163",
+  "lineage": "vmpipe:3b9c1d183163",
+  "writer": "Claude Sonnet 5.5",
+  "owner": "Frontend",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "54e30bcd58dcf6e2831d8a49f3be13997c7f8989",
+  "base_branch": "main",
+  "branch": "vmpipe/3b9c1d183163",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T23:21:27.794166763Z",
+      "finished_at_utc": "2026-12-04T23:21:28.361836366Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou matrizes, contagens e attestation: o gerador alterou só o brief na 1ª passada deste ciclo e nada na repetição final."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T23:21:28.363356059Z",
+      "finished_at_utc": "2026-12-04T23:21:28.906412477Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Snapshot atualizado: repository_files 2430, json_files_checked 527, planned_file_rows 3163, errors []."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T23:21:28.907752505Z",
+      "finished_at_utc": "2026-12-04T23:21:33.081191783Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ruff e eslint --max-warnings 0 sem erros."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T23:21:33.082563423Z",
+      "finished_at_utc": "2026-12-04T23:21:35.605129651Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "mypy --strict e tsc --noEmit sem erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T23:21:35.606744989Z",
+      "finished_at_utc": "2026-12-04T23:22:27.052499154Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest (1 skipped), OK, incluindo validate_architecture_docs --check."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run src/features/editing/geo_0701_cache_aoi_painel.test.tsx",
+      "started_at_utc": "2026-12-04T23:22:27.054046668Z",
+      "finished_at_utc": "2026-12-04T23:22:28.141027074Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "1 arquivo, 18 testes passaram."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-04T23:22:28.142469740Z",
+      "finished_at_utc": "2026-12-04T23:22:33.341471675Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "vitest COMPLETO do apps/web: 11 arquivos, 202 testes passaram."
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR (F10l); navegador indisponível no sandbox para o e2e."
+    },
+    {
+      "command": "pytest completo (make test-pytest)",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR (F10l); navegador indisponível no sandbox para o e2e."
+    },
+    {
+      "command": "e2e Playwright apps/web/e2e/geo_0701_cache_aoi.spec.ts",
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "summary": "Reservado ao CI do PR (F10l); navegador indisponível no sandbox para o e2e."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "vitest run geo_0701_cache_aoi_painel.test.tsx",
+      "started_at_utc": "2026-12-04T23:17:11Z",
+      "finished_at_utc": null,
+      "exit_code": 1,
+      "executed": true,
+      "summary": "1 falha de 18: helper de teste com parâmetro default substituía undefined pela seleção; corrigido no teste.",
+      "time_not_captured": true
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": 2,
+      "executed": true,
+      "summary": "20 erros eslint (complexity, max-lines-per-function, no-confusing-void-expression) no painel e no teste; refatorado em funções menores.",
+      "time_not_captured": true
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T23:19:33.304081122Z",
+      "finished_at_utc": "2026-12-04T23:20:21.595608320Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "4 falhas em test_phase_f_shared_path_validation: cache-aoi-4e2.json marcado EXISTS no file plan ainda ausente (a evidência só é gerada após audit-sync/validate). Resolvido criando a evidência e repetindo audit-sync, validate --update e make test."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3155,
+      "after": 3163,
+      "reason": "Oito linhas PHASE_F_ADMIN novas: painel, teste do painel, e2e, next.config.ts, page.tsx, geo_0302_integrar_mapa.tsx, .env.example e esta evidência."
+    },
+    "phase_f_admin_rows": {
+      "before": 1768,
+      "after": 1776,
+      "reason": "As oito linhas novas usam PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2426,
+      "after": 2430,
+      "reason": "Quatro arquivos novos: painel, teste do painel, e2e e cache-aoi-4e2.json. O cache-aoi-4e1.json do lote anterior já estava no snapshot de 2426."
+    },
+    "json_files_checked": {
+      "before": 526,
+      "after": 527,
+      "reason": "O único JSON novo é cache-aoi-4e2.json."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "As ampliações são administrativas; nenhuma colisão DELIVERY foi alterada."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3155,
+        "PHASE_F_ADMIN": 1768,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3163,
+        "PHASE_F_ADMIN": 1776,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "Valores de 10-audit/occurrence_dependencies.py regenerados por make audit-sync: só o total e PHASE_F_ADMIN aumentam, ambos em oito."
+    }
+  },
+  "test_counts": {
+    "vitest_painel_cases": 18,
+    "vitest_painel_files": 1,
+    "vitest_full_files": 11,
+    "vitest_full_tests": 202,
+    "e2e_cases": 1,
+    "e2e": "NOT_EXECUTED",
+    "pytest_full": "PENDING_CI_RUN",
+    "make_test_unittest_total": 272,
+    "make_test_unittest_skipped": 1
+  },
+  "criteria": {
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    ".env.example",
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4e2.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0701_cache_aoi.spec.ts",
+    "apps/web/next.config.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.test.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx"
+  ],
+  "limitations": [
+    "project_id fixo 'local' no painel.",
+    "Sem GEO_API_URL (somente servidor) o rewrite fica desligado e o painel mostra 'Cache indisponível'.",
+    "e2e Playwright NOT_EXECUTED (navegador indisponível no sandbox).",
+    "Pytest completo e make doctor em PENDING_CI_RUN; o CI do PR é a evidência.",
+    "Não altera apps/api nem contexts/; a API do cache segue em memória e sem jobs da 1.8.",
+    "Nada textual da API é exibido: só números, o status e uma data ISO validada."
+  ],
+  "notes": "Lote incremental; não encerra a issue (Refs #169).",
+  "recorded_at_utc": "2026-12-04T23:23:48.568417Z"
+}
