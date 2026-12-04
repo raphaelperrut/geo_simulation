@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "tarefa vmpipe e7c7a11e8436, Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "4a (cache persistente da AOI, domain + application)",
+  "task": "e7c7a11e8436",
+  "lineage": "vmpipe:e7c7a11e8436",
+  "writer": "Claude/vmpipe (Claude Sonnet 5.5, tarefa e7c7a11e8436)",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "0c36623c398ffd5b4914c5affb474a6dac4ef26d",
+  "branch": "vmpipe/e7c7a11e8436",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T15:15:23.972672Z",
+      "finished_at_utc": "2026-12-04T15:15:25.044034Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou matriz de file plan, occurrence_dependencies, validações da fase F, attestation, architecture-doctor e brief; validate_final_readiness --update sem erros. Janela única (não por comando). Reexecutado após correção do domain (make audit-sync + --update, rc=0)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py",
+      "started_at_utc": "2026-12-04T15:22:15.447206Z",
+      "finished_at_utc": "2026-12-04T15:22:16.035678Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "27 testes geo passaram (26 de comportamento + 1 AST/DEP003)."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T15:22:16.035699Z",
+      "finished_at_utc": "2026-12-04T15:22:20.098100Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T15:22:20.098119Z",
+      "finished_at_utc": "2026-12-04T15:22:22.476124Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc e mypy --strict passaram (264 arquivos Python)."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T15:22:22.476145Z",
+      "finished_at_utc": "2026-12-04T15:23:11.518105Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest de arquitetura e roadmap (incl. check_duplicate_types) e validate_architecture_docs.py --check passaram. Execuções anteriores falharam: boundaries (domain importava application) e TileAddress duplicado; corrigido com Protocol TileCoordinate no domain."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3136,
+      "after": 3140,
+      "reason": "4 novas linhas PHASE_F_ADMIN: domínio, aplicação e 2 testes do lote 4a."
+    },
+    "phase_f_admin_rows": {
+      "before": 1749,
+      "after": 1753,
+      "reason": "4 ampliações de runtime/teste, sem colisões DELIVERY novas."
+    },
+    "repository_files": {
+      "before": 2408,
+      "after": 2413,
+      "reason": "5 arquivos novos: 4 Python do lote 4a e esta evidência (cache-aoi-4a.json)."
+    },
+    "json_files_checked": {
+      "before": 520,
+      "after": 521,
+      "reason": "1 JSON novo: cache-aoi-4a.json."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3136,
+        "PHASE_F_ADMIN": 1749,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3140,
+        "PHASE_F_ADMIN": 1753,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "Contagens esperadas em 10-audit/occurrence_dependencies.py regeneradas por make audit-sync: +4 linhas, todas PHASE_F_ADMIN; DELIVERY e EVIDENCE inalterados."
+    }
+  },
+  "test_counts": {
+    "pytest_geo_lote_4a": 27,
+    "pytest_behavior_file": 26,
+    "pytest_ast_file": 1,
+    "pytest_full": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4a.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/application/geo_0701_cache_aoi.py",
+    "contexts/raster/domain/geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py"
+  ],
+  "fixtures": {
+    "type": "IN_MEMORY_FAKES",
+    "files_on_disk": [],
+    "network": false
+  },
+  "handoff": {
+    "summary": "Cache da AOI (domain+application): plano de tiles com limite de 1024 recusado antes de qualquer busca, política de fonte fail-closed com exceção do dono por configuração, pré-carga com concorrência <=4, <=10 req/s, retry com backoff (3), manifesto sha256, proveniência sem credenciais, expiração por 15 dias sem uso e limpeza por tenant. Reutiliza SourcePolicyPort de geo_0602.",
+    "dependencies": [
+      "GEO-0601",
+      "GEO-0602"
+    ],
+    "adrs": [
+      "ADR-084"
+    ],
+    "contracts": "N/A. Sem rota de API nem schema.",
+    "migrations": "N/A.",
+    "findings": "Nenhum finding de revisão separada registrado.",
+    "next_owner": "vmpipe para publicação e CI; dono para aprovação.",
+    "rollback": "Descartar o diff isolado; após integração, git revert do commit em branch dedicada, mantendo evidências."
+  },
+  "limitations": [
+    "Esta parte não tem rede, disco, API nem web: apenas domain + application com ports e fakes em memória.",
+    "Adaptadores (HTTP/S3/banco), rotas e UI ficam para lotes futuros.",
+    "Rate limiter serializa a espera sob lock; garante <=10 inícios por janela de 1s medida pelo Clock injetado (25+ tiles => >=2.0s simulados).",
+    "Suíte pytest completa e make doctor: PENDING_CI_RUN."
+  ],
+  "recorded_at_utc": "2026-12-04T15:23:11.518133Z"
+}
