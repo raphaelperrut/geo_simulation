@@ -1,0 +1,13 @@
+{
+  "issue": "GEO-0704",
+  "synthetic": true,
+  "grid": {
+    "crs": "EPSG:31983",
+    "transform": [2, 0, 380000, 0, -3, 7400000],
+    "width": 5,
+    "height": 4
+  },
+  "mask_rows": ["10101", "00001", "01010", "11000"],
+  "preview": {"width": 513, "height": 301, "selected_column": 512},
+  "geotiff_nodata": 255
+}
