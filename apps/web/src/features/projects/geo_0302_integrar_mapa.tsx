@@ -10,6 +10,10 @@ import {
   satelliteTileTemplate,
 } from "../catalog/geo_0303_adicionar_google_satellite_como_camada_padrao";
 import { CustomTileAccessError, customTileUrl, loadCustomTile, type CustomTileSource } from "../catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
+import {
+  OVERLAY_ERROR_TEXT, clampOverlayOpacity, overlayLayer,
+  registerRasterTileLayer, useOverlayTiles, type OverlayTileSource,
+} from "../raster/geo_0605_renderizar_overlay_no_mapa";
 import { GRID_LAYER_ID, SATELLITE_LAYER_ID, XYZ_LAYER_ID, byOrder, createDefaultLayers } from "./geo_0305_painel_de_camadas";
 import type { LayerDescriptor } from "./geo_0305_painel_de_camadas";
 
@@ -119,7 +123,8 @@ export const WEBGL_ERROR_TEXT =
 export const TILE_ERROR_TEXT = "Algumas imagens do mapa não puderam ser carregadas.";
 
 const MAP_CSS = `
-.geo-mapview{position:relative;flex:1;min-width:0;min-height:20rem;overflow:hidden;background:var(--geo-map-bg);border-radius:var(--geo-radius)}
+.geo-mapview{display:flex;flex-direction:column;gap:var(--geo-gap);flex:1;min-width:0}
+.geo-mapview__stage{position:relative;flex:1;min-width:0;min-height:20rem;overflow:hidden;background:var(--geo-map-bg);border-radius:var(--geo-radius)}
 .geo-mapview__canvas{position:absolute;inset:0}
 .geo-mapview__canvas .maplibregl-canvas{position:absolute;left:0;top:0}
 .geo-mapview__canvas .maplibregl-canvas:focus-visible{outline:2px solid var(--geo-focus);outline-offset:-4px;box-shadow:none}
@@ -155,11 +160,16 @@ export interface MapViewProps {
   /** Layer state (single source of truth owned by the layer panel); defaults to the initial registry. */
   readonly layers?: readonly LayerDescriptor[] | undefined;
   readonly customSources?: ReadonlyMap<string, CustomTileSource> | undefined;
+  readonly overlaySources?: ReadonlyMap<string, OverlayTileSource> | undefined;
 }
 
 
 /** Applies visibility, opacity and stacking order from the layer state to the map. */
-function applyLayers(map: MapLibreMap, layers: readonly LayerDescriptor[]): void {
+function applyLayers(
+  map: MapLibreMap,
+  layers: readonly LayerDescriptor[],
+  overlaySources: MapViewProps["overlaySources"],
+): void {
   const bases = byOrder(layers.filter((layer) => layer.tipo === "base"));
   const overlays = byOrder(layers.filter((layer) => layer.tipo === "overlay"));
   for (const layer of [...bases, ...overlays]) {
@@ -171,10 +181,17 @@ function applyLayers(map: MapLibreMap, layers: readonly LayerDescriptor[]): void
     map.setLayoutProperty(layer.id, "visibility", visible ? "visible" : "none");
     if (layer.id === GRID_LAYER_ID) {
       map.setPaintProperty(layer.id, "line-opacity", layer.opacidade);
-    } else if (layer.id === XYZ_LAYER_ID || layer.id === SATELLITE_LAYER_ID || layer.removivel) {
-      map.setPaintProperty(layer.id, "raster-opacity", layer.opacidade);
+    } else {
+      applyRasterOpacity(map, layer, overlaySources?.has(layer.id) === true);
     }
     map.moveLayer(layer.id);
+  }
+}
+
+function applyRasterOpacity(map: MapLibreMap, layer: LayerDescriptor, overlay: boolean): void {
+  if (overlay || layer.id === XYZ_LAYER_ID || layer.id === SATELLITE_LAYER_ID || layer.removivel) {
+    const opacity = overlay ? clampOverlayOpacity(layer.opacidade) : layer.opacidade;
+    map.setPaintProperty(layer.id, "raster-opacity", opacity);
   }
 }
 
@@ -197,12 +214,7 @@ function syncCustomSources(
     if (source === undefined || registered.has(layer.id)) continue;
     const id = layer.id;
     registered.add(id);
-    map.addSource(id, { type: "raster", tiles: [customTileUrl(protocol, id, source)], tileSize: 256 });
-    map.addLayer({
-      id, type: "raster", source: id,
-      layout: { visibility: layer.visivel ? "visible" : "none" },
-      paint: { "raster-opacity": layer.opacidade },
-    });
+    registerRasterTileLayer(map, layer, customTileUrl(protocol, id, source));
   }
 }
 
@@ -282,15 +294,14 @@ function attachEvents(
   map: MapLibreMap,
   layersRef: { current: readonly LayerDescriptor[] },
   set: MapSetter,
-  customFailure: (id: string, error: unknown) => boolean,
-  syncCustom: (layers: readonly LayerDescriptor[]) => void,
+  sourceFailure: (id: string, error: unknown) => boolean,
+  apply: (layers: readonly LayerDescriptor[]) => void,
 ): void {
   const sync = () => {
     set({ zoom: map.getZoom(), latitude: map.getCenter().lat });
   };
   map.on("load", () => {
-    syncCustom(layersRef.current);
-    applyLayers(map, layersRef.current);
+    apply(layersRef.current);
     sync();
   });
   map.on("move", sync);
@@ -313,7 +324,7 @@ function attachEvents(
   });
   // MapLibre source errors bubble with a sourceId and may carry the tile URL.
   map.on("error", (event) => {
-    if ("sourceId" in event && typeof event.sourceId === "string" && customFailure(event.sourceId, event.error)) return;
+    if ("sourceId" in event && typeof event.sourceId === "string" && sourceFailure(event.sourceId, event.error)) return;
     if ("sourceId" in event && event.sourceId === SATELLITE_LAYER_ID) {
       if (isSatelliteActive(layersRef.current)) set({ satelliteError: true, satelliteLoading: false });
       return;
@@ -355,10 +366,9 @@ function createMap(
 }
 
 function useMapLayers(
-  mapRef: { current: MapLibreMap | null },
   layers: readonly LayerDescriptor[],
   set: MapSetter,
-  syncCustom: (layers: readonly LayerDescriptor[]) => void,
+  apply: (layers: readonly LayerDescriptor[]) => void,
 ) {
   const layersRef = useRef(layers);
   useEffect(() => {
@@ -372,11 +382,8 @@ function useMapLayers(
     if (layers.find((layer) => layer.tipo === "base" && layer.visivel)?.id !== previousBase) {
       set({ error: null });
     }
-    if (mapRef.current !== null) {
-      syncCustom(layers);
-      applyLayers(mapRef.current, layers);
-    }
-  }, [layers, mapRef, set, syncCustom]);
+    apply(layers);
+  }, [layers, set, apply]);
   return layersRef;
 }
 
@@ -470,20 +477,15 @@ function useCustomTiles(customSources: MapViewProps["customSources"]) {
   return { feedback, sync, connect, retry: (id: string) => { session.current?.retry(id); } };
 }
 
-function useMapLibre(
-  xyz: string | undefined,
-  satellite: string | undefined,
-  layers: readonly LayerDescriptor[],
-  customSources: MapViewProps["customSources"],
-) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const mapRef = useRef<MapLibreMap | null>(null);
-  const [state, setState] = useState<MapState>(INITIAL_STATE);
-  const set = useCallback<MapSetter>((patch) => {
-    setState((previous) => ({ ...previous, ...patch }));
-  }, []);
-  const { feedback, sync, connect, retry } = useCustomTiles(customSources);
-  const layersRef = useMapLayers(mapRef, layers, set, sync);
+function useMapLifecycle({ xyz, satellite, layersRef, set, connect, mapRef, containerRef }: {
+  xyz: string | undefined;
+  satellite: string | undefined;
+  layersRef: { current: readonly LayerDescriptor[] };
+  set: MapSetter;
+  connect: (maplibre: typeof import("maplibre-gl"), map: MapLibreMap) => () => void;
+  mapRef: { current: MapLibreMap | null };
+  containerRef: { current: HTMLDivElement | null };
+}) {
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
@@ -494,9 +496,7 @@ function useMapLibre(
         if (cancelled || containerRef.current === null) return;
         const map = createMap(maplibre, containerRef.current, xyz, satellite, layersRef.current);
         mapRef.current = map;
-        const custom = connect(maplibre, map);
-        dispose = custom.dispose;
-        attachEvents(map, layersRef, set, custom.failure, custom.sync);
+        dispose = connect(maplibre, map);
       } catch {
         set({ error: WEBGL_ERROR_TEXT });
       }
@@ -508,7 +508,48 @@ function useMapLibre(
       mapRef.current = null;
       dispose?.();
     };
-  }, [xyz, satellite, layersRef, set, connect]);
+  }, [xyz, satellite, layersRef, set, connect, mapRef, containerRef]);
+}
+
+function useMapLibre(
+  xyz: string | undefined,
+  satellite: string | undefined,
+  layers: readonly LayerDescriptor[],
+  customSources: MapViewProps["customSources"],
+  overlaySources: MapViewProps["overlaySources"],
+) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const [state, setState] = useState<MapState>(INITIAL_STATE);
+  const set = useCallback<MapSetter>((patch) => { setState((previous) => ({ ...previous, ...patch })); }, []);
+  const { feedback, sync, connect, retry } = useCustomTiles(customSources);
+  const { connect: connectOverlay, failures } = useOverlayTiles(overlaySources);
+  const overlaySession = useRef<ReturnType<typeof connectOverlay> | null>(null);
+  const apply = useCallback((current: readonly LayerDescriptor[]) => {
+    const map = mapRef.current;
+    if (map === null) return;
+    sync(current);
+    overlaySession.current?.sync(current);
+    applyLayers(map, current, overlaySources);
+  }, [sync, overlaySources]);
+  const applyRef = useRef(apply);
+  useEffect(() => { applyRef.current = apply; }, [apply]);
+  const layersRef = useMapLayers(layers, set, apply);
+  const connectSources = useCallback((maplibre: typeof import("maplibre-gl"), map: MapLibreMap) => {
+    const custom = connect(maplibre, map);
+    const overlay = connectOverlay(maplibre, map);
+    map.on("load", () => { overlaySession.current = overlay; });
+    attachEvents(map, layersRef, set,
+      (id, error) => overlay.failure(id, error) || custom.failure(id, error),
+      (current) => { applyRef.current(current); },
+    );
+    return () => {
+      overlaySession.current = null;
+      overlay.dispose();
+      custom.dispose();
+    };
+  }, [connect, connectOverlay, layersRef, set]);
+  useMapLifecycle({ xyz, satellite, layersRef, set, connect: connectSources, mapRef, containerRef });
 
   const retryTiles = () => {
     const source = mapRef.current?.getSource<RasterTileSource>(SATELLITE_LAYER_ID);
@@ -517,7 +558,7 @@ function useMapLibre(
       source.setTiles([satellite]);
     }
   };
-  return { containerRef, mapRef, state, retryTiles, customFeedback: feedback, retryCustom: retry };
+  return { containerRef, mapRef, state, retryTiles, customFeedback: feedback, retryCustom: retry, overlayFailures: failures };
 }
 
 function InfoPanel({ state }: { state: MapState }) {
@@ -607,44 +648,60 @@ function CustomMapFeedback({ layers, sources, feedback, retry }: {
   );
 }
 
-export function MapView({ xyzUrl, satelliteUrl, layers, customSources }: MapViewProps) {
+function useDefaultMapLayers(
+  xyz: string | undefined,
+  satellite: string | undefined,
+  overlaySources: MapViewProps["overlaySources"],
+) {
+  return useMemo(() => {
+    const base = createDefaultLayers(xyz !== undefined, satellite !== undefined);
+    const highest = Math.max(...base.map(({ ordem }) => ordem));
+    const overlays = [...(overlaySources?.values() ?? [])].map((source, index) => overlayLayer(source, highest + index + 1));
+    return [...base, ...overlays];
+  }, [xyz, satellite, overlaySources]);
+}
+
+export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources }: MapViewProps) {
   const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const template = parseSatelliteUrl(satelliteUrl);
   const satellite = template === undefined ? undefined : satelliteTileTemplate(template);
-  const defaults = useMemo(() => createDefaultLayers(xyz !== undefined, satellite !== undefined), [xyz, satellite]);
+  const defaults = useDefaultMapLayers(xyz, satellite, overlaySources);
   const current = layers ?? defaults;
   const activeSatellite = satellite === undefined
     ? undefined
     : current.find((layer) => layer.id === SATELLITE_LAYER_ID && layer.visivel);
-  const { containerRef, mapRef, state, retryTiles, customFeedback, retryCustom } = useMapLibre(xyz, satellite, current, customSources);
-  const onZoom = useCallback(
-    (delta: 1 | -1) => {
-      if (delta === 1) {
-        mapRef.current?.zoomIn();
-      } else {
-        mapRef.current?.zoomOut();
-      }
-    },
-    [mapRef],
+  const { containerRef, mapRef, state, retryTiles, customFeedback, retryCustom, overlayFailures } = useMapLibre(
+    xyz, satellite, current, customSources, overlaySources,
   );
+  const overlayFailed = current.some(({ id, visivel }) => {
+    const template = overlaySources?.get(id)?.template;
+    return visivel && template !== undefined && overlayFailures.get(id) === template;
+  });
+  const onZoom = (delta: 1 | -1) => {
+    if (delta === 1) mapRef.current?.zoomIn();
+    else mapRef.current?.zoomOut();
+  };
 
   return (
     <div className="geo-mapview" data-testid="map-view">
       <style>{MAP_CSS}</style>
-      <div ref={containerRef} className="geo-mapview__canvas" data-testid="map-canvas" />
-      <div className="geo-mapview__feedback">
-        <MapFeedback state={state} satelliteActive={activeSatellite !== undefined} retryTiles={retryTiles} />
-        <CustomMapFeedback layers={current} sources={customSources} feedback={customFeedback} retry={retryCustom} />
-      </div>
-      <div className="geo-mapview__overlay">
-        <InfoPanel state={state} />
-        {activeSatellite?.atribuicao !== undefined && (
-          <span className="geo-mapview__chip">{activeSatellite.atribuicao}</span>
-        )}
-        <Toolbar onZoom={onZoom} />
-      </div>
-      <div className="geo-sr-only" aria-live="polite" data-testid="zoom-live">
-        {state.announce}
+      {overlayFailed && <p className="geo-mapview__error" role="alert">{OVERLAY_ERROR_TEXT}</p>}
+      <div className="geo-mapview__stage">
+        <div ref={containerRef} className="geo-mapview__canvas" data-testid="map-canvas" />
+        <div className="geo-mapview__feedback">
+          <MapFeedback state={state} satelliteActive={activeSatellite !== undefined} retryTiles={retryTiles} />
+          <CustomMapFeedback layers={current} sources={customSources} feedback={customFeedback} retry={retryCustom} />
+        </div>
+        <div className="geo-mapview__overlay">
+          <InfoPanel state={state} />
+          {activeSatellite?.atribuicao !== undefined && (
+            <span className="geo-mapview__chip">{activeSatellite.atribuicao}</span>
+          )}
+          <Toolbar onZoom={onZoom} />
+        </div>
+        <div className="geo-sr-only" aria-live="polite" data-testid="zoom-live">
+          {state.announce}
+        </div>
       </div>
     </div>
   );
