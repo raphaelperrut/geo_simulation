@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "tarefa vmpipe 49171593a8ef, Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "49171593a8ef",
+  "lineage": "vmpipe:49171593a8ef",
+  "writer": "Claude/vmpipe",
+  "owner": "Editing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "ce6cab8f47f9443183c4bfd533fca34bb002260d",
+  "branch": "vmpipe/49171593a8ef",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T02:32:12.915859Z",
+      "finished_at_utc": "2026-12-04T02:32:14.020494Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou o brief e sete registros de auditoria; validate_final_readiness --update sem erros. Executados em sequência numa única janela (horários da janela, não por comando)."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T02:32:19.201417Z",
+      "finished_at_utc": "2026-12-04T02:32:23.038976Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint (max-warnings 0) e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T02:32:23.039626Z",
+      "finished_at_utc": "2026-12-04T02:32:28.779746Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc e mypy --strict passaram (251 arquivos Python)."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T02:32:28.780521Z",
+      "finished_at_utc": "2026-12-04T02:33:18.206408Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest de arquitetura e roadmap passaram; validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-04T02:33:18.207108Z",
+      "finished_at_utc": "2026-12-04T02:33:21.376162Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suíte web completa: 163 testes passaram em 9 arquivos (16 novos da GEO-0701)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
+      "started_at_utc": "2026-12-04T02:33:21.376823Z",
+      "finished_at_utc": "2026-12-04T02:33:21.962733Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "29 testes geo passaram, incluindo o teste AST (sem engine nem Raster em application/domain)."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pelo F10l."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web run e2e geo_0701_brush_poligono_e_retangulo.spec.ts",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "summary": "Sandbox sem navegador."
+    }
+  ],
+  "previous_attempts": [],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3100,
+      "after": 3111,
+      "reason": "11 novas linhas PHASE_F_ADMIN: domínio, adapter, brief e 8 saídas de auditoria. Os 7 paths planejados (6 DELIVERY + 1 EVIDENCE) passaram a EXISTS."
+    },
+    "phase_f_admin_rows": {
+      "before": 1713,
+      "after": 1724,
+      "reason": "11 ampliações: 2 paths de runtime, 1 brief e 8 saídas geradas de auditoria."
+    },
+    "repository_files": {
+      "before": 2384,
+      "after": 2393,
+      "reason": "9 novos arquivos: 3 Web, 4 Python (domínio, aplicação, adapter, teste), 1 fixture e 1 evidência."
+    },
+    "json_files_checked": {
+      "before": 515,
+      "after": 517,
+      "reason": "2 JSONs novos: manifesto da fixture e review.json."
+    },
+    "markdown_links_checked": {
+      "before": 3421,
+      "after": 3422,
+      "reason": "1 link na issue para o bundle de evidência."
+    }
+  },
+  "test_counts": {
+    "pytest_geo_issue": 29,
+    "vitest_new_file": 16,
+    "vitest_full": 163,
+    "vitest_full_files": 9,
+    "e2e": "NOT_EXECUTED"
+  },
+  "criteria": {
+    "AC-GEO-0701-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-03": "PASS",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/issues/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0701_brush_poligono_e_retangulo.spec.ts",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.tsx",
+    "contexts/editing/adapters/geo_0701_brush_poligono_e_retangulo.py",
+    "contexts/editing/application/geo_0701_brush_poligono_e_retangulo.py",
+    "contexts/editing/domain/geo_0701_selecao_e_mascara.py",
+    "contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
+    "tests/fixtures/geo/geo-0701/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0701/manifest.json",
+    "sha256": "e9280d62fa59e444c27fb47c5e5437e80a392692384790fbfd456559003f38a8"
+  },
+  "handoff": {
+    "summary": "Seleção por retângulo, polígono e brush: domínio (SelectionError, PatchGrid, Mask), rasterização por centro de pixel (par-ímpar, borda fechada à esquerda/topo) na aplicação sem engine, adapter pyproj always_xy sem vazar causa, e componente web SelectionTools autônomo.",
+    "dependencies": [
+      "GEO-0302@1.3 (dependência derivada, sem import)"
+    ],
+    "adrs": [
+      "ADR-005",
+      "ADR-023",
+      "ADR-084"
+    ],
+    "contracts": "N/A. Sem rota de API nem schema novo.",
+    "migrations": "N/A.",
+    "findings": "Nenhum finding de revisão separada registrado. Aguarda o OK do dono.",
+    "next_owner": "vmpipe para publicação e CI; dono para aprovação.",
+    "rollback": "Descartar o diff isolado antes da integração. Após integração, git revert do commit aprovado em branch dedicada, mantendo evidências, e repetir os seletores no CI."
+  },
+  "limitations": [
+    "O componente web não chama a API: não há rota no plano. A máscara em pixels é calculada só no Python (rasterize_selection); a UI mostra contagem de vértices/pontos, não de pixels.",
+    "SelectionTools não está montado na página nem em geo_0302 (fora do escopo).",
+    "O E2E Playwright (geo_0701) é NOT_EXECUTED: sandbox sem navegador.",
+    "No brush, a UI não verifica 'toda fora do patch' (o raio em pixels do patch depende da grade); o erro autoritativo é SelectionOutsidePatchError na aplicação.",
+    "A checagem de autointerseção do polígono no Python é feita sobre os vértices na grade do patch (varredura em x); a UI não a replica.",
+    "Suíte pytest completa e make doctor estão reservados ao CI (PENDING_CI_RUN). SHA256SUMS.txt não foi editado, conforme o dono."
+  ],
+  "recorded_at_utc": "2026-12-04T02:33:49.215194Z"
+}

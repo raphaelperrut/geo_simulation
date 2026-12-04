@@ -1,0 +1,15 @@
+{
+  "issue_id": "GEO-0701",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "map_crs": "EPSG:4326",
+  "grid": { "crs": "EPSG:4326", "transform": [0.0009765625, 0, -46.0, 0, -0.0009765625, -23.0], "width": 8, "height": 6 },
+  "step": 0.0009765625,
+  "origin": [-46.0, -23.0],
+  "rectangle": { "cell_corners": [[1, 1], [5, 4]], "expected_count": 12, "expected_bbox": [1, 1, 4, 3] },
+  "limits": { "brush_points": 10000, "polygon_vertices": 4096, "radius": [1, 256], "mask_side": 4096 },
+  "crs_cases": ["EPSG:4326", "EPSG:3857", "EPSG:32723"],
+  "invalid_coordinates": ["NaN", "Infinity", "-Infinity"]
+}
