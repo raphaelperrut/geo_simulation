@@ -110,9 +110,9 @@ class FakeStore:
         item = self.data.get(key)
         return item[1] if item else None
 
-    def touch(self, key: str) -> None:
+    def touch(self, key: str, *, at: datetime | None = None) -> None:
         entry, content = self.data[key]
-        self.data[key] = (CacheEntry(key, entry.created_at, self.clock.now()), content)
+        self.data[key] = (CacheEntry(key, entry.created_at, at or self.clock.now()), content)
 
     def list_expired(self, now: datetime) -> tuple[str, ...]:
         return tuple(k for k, (e, _) in self.data.items() if e.is_expired(now))
@@ -384,7 +384,9 @@ def test_unsafe_identifiers_refused(bad: str) -> None:
 
 
 def test_cache_key_is_logical_and_error_family() -> None:
-    assert make_cache_key("t", "p", "s", 5, TileAddress(5, 3, 4)) == "t/p/s/5/3/4"
+    template = "https://h/{z}/{x}/{y}"
+    key = make_cache_key("t", "p", "s", 5, TileAddress(5, 3, 4), template)
+    assert key == f"t/p/s/5/3/4/{hashlib.sha256(template.encode()).hexdigest()}"
     assert issubclass(PreloadIncompleteError, AoiCacheError)
     assert issubclass(AoiTooLargeError, AoiCacheError)
 

@@ -53,7 +53,7 @@ class TileFetcher(Protocol):
 class TileCacheStore(Protocol):
     def put_tile(self, key: str, content: bytes) -> None: ...
     def get_tile(self, key: str) -> bytes | None: ...
-    def touch(self, key: str) -> None: ...
+    def touch(self, key: str, *, at: datetime | None = None) -> None: ...
     def list_expired(self, now: datetime) -> tuple[str, ...]: ...
     def delete(self, key: str) -> None: ...
     def delete_tenant(self, tenant: str) -> int: ...
@@ -122,6 +122,12 @@ class PreloadResult:
     provenance: Provenance
 
 
+def _tile_key(request: AoiRequest, address: TileAddress, template: str) -> str:
+    return make_cache_key(
+        request.tenant, request.project, request.source_id, request.zoom, address, template
+    )
+
+
 class _RateLimiter:
     """Sliding 1s window: at most max_rps fetch starts per second."""
 
@@ -172,13 +178,12 @@ def preload_aoi(
     if not decision.allowed:
         raise CacheNotAllowedError("cache not allowed by source policy")
     plan = plan_aoi_tiles(request)
+    sanitized_template = sanitize_url_template(url_template)
     fetched_at = clock.now()
     obtained: dict[TileAddress, str] = {}
     missing: list[tuple[TileAddress, str]] = []
     for address in plan.tiles:
-        key = make_cache_key(
-            request.tenant, request.project, request.source_id, request.zoom, address
-        )
+        key = _tile_key(request, address, sanitized_template)
         content = store.get_tile(key)
         if content is None:
             missing.append((address, key))
@@ -210,13 +215,21 @@ def preload_aoi(
         raise PreloadIncompleteError(manifest)
     provenance = Provenance(
         source_id=request.source_id,
-        url_template=sanitize_url_template(url_template),
+        url_template=sanitized_template,
         fetched_at_utc=fetched_at,
         provider_policy_id=decision.provider_policy_id,
         license_text_hash=decision.license_text_hash,
         owner_exception=decision.owner_exception,
     )
     return PreloadResult(manifest, provenance)
+
+
+def touch_aoi(request: AoiRequest, url_template: str, store: TileCacheStore, clock: Clock) -> None:
+    """Refresh the cached tiles of the AOI using one observation of the clock."""
+    sanitized_template = sanitize_url_template(url_template)
+    now = clock.now()
+    for address in plan_aoi_tiles(request).tiles:
+        store.touch(_tile_key(request, address, sanitized_template), at=now)
 
 
 def sanitize_url_template(url: str) -> str:
