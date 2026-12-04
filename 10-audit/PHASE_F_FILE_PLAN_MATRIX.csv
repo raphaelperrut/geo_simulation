@@ -966,9 +966,9 @@ GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/08-delivery/issues/GEO-0703.md,Editin
 GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/08-delivery/test-plans/GEO-0703.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/08-delivery/file-plans/GEO-0703.md,Editing,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
 GEO-0703@1.7,GEO-0703,1.7,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0703/1.7/review.json,QA,EXISTS,EVIDENCE,NO
-GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/src/features/editing/geo_0703_editor_de_mascara.tsx,Frontend,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/src/features/editing/geo_0703_editor_de_mascara.test.tsx,Frontend/QA,PLANNED_NOT_CREATED,DELIVERY,NO
-GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/e2e/geo_0703_editor_de_mascara.spec.ts,QA,PLANNED_NOT_CREATED,DELIVERY,NO
+GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/src/features/editing/geo_0703_editor_de_mascara.tsx,Frontend,EXISTS,DELIVERY,NO
+GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/src/features/editing/geo_0703_editor_de_mascara.test.tsx,Frontend/QA,EXISTS,DELIVERY,NO
+GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/apps/web/e2e/geo_0703_editor_de_mascara.spec.ts,QA,EXISTS,DELIVERY,NO
 GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/contexts/editing/application/geo_0703_editor_de_mascara.py,Editing,EXISTS,DELIVERY,NO
 GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py,QA/Geo,EXISTS,DELIVERY,NO
 GEO-0703@1.7,GEO-0703,1.7,CREATE_OR_MODIFY,/tests/fixtures/geo/geo-0703/manifest.json,QA/Geo,EXISTS,DELIVERY,NO
@@ -3120,3 +3120,5 @@ GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/10-audit/architecture-doctor.json,QA,
 GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/10-audit/final-readiness-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/10-audit/occurrence_dependencies.py,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/10-audit/phase-f-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/apps/web/src/features/projects/geo_0302_integrar_mapa.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0703@1.7,GEO-0703,1.7,MODIFY_EXISTING,/apps/web/src/app/page.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO

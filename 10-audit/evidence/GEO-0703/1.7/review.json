@@ -2,19 +2,19 @@
   "schema_version": "1.0.0",
   "issue": "GEO-0703",
   "github_issue": 170,
-  "reference": "tarefa vmpipe f75b2ee7508b (Refs #170)",
+  "reference": "tarefa vmpipe f75b2ee7508b (backend) e tarefa vmpipe 6e06392ec849 (web), Refs #170",
   "occurrence": "GEO-0703@1.7",
   "occurrence_role": "IMPLEMENTATION_OWNER",
-  "task": "f75b2ee7508b",
-  "lineage": "vmpipe:f75b2ee7508b",
+  "task": "6e06392ec849",
+  "lineage": "vmpipe:6e06392ec849",
   "writer": "Codex/vmpipe",
   "owner": "Editing",
   "implementation_status": "IMPLEMENTED_PENDING_CI",
-  "scope": "BACKEND_PARTIAL",
+  "scope": "BACKEND_E_WEB",
   "closure_authority": "YES",
   "closes_issue": false,
-  "baseline_sha": "f894c4f976f331d3e160ec86d2d8b6b4ba81c8e1",
-  "branch": "vmpipe/f75b2ee7508b",
+  "baseline_sha": "836aea63286b19d0c9acc8a058dc7b4c0ae0d38f",
+  "branch": "vmpipe/6e06392ec849",
   "commit": null,
   "pr": null,
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
@@ -70,11 +70,67 @@
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make test",
-      "started_at_utc": "2026-12-04T04:01:39.059743Z",
-      "finished_at_utc": "2026-12-04T04:02:29.837049Z",
+      "started_at_utc": "2026-12-04T10:02:31.120663Z",
+      "finished_at_utc": "2026-12-04T10:03:20.044584Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "272 casos unittest contabilizados, com 1 caso pulado. O teste de snapshot do Project exige GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING. validate_architecture_docs.py --check passou."
+      "summary": "unittest OK e validate_architecture_docs.py --check PASS, executados após o audit-sync e a escrita do review.json."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make lint",
+      "started_at_utc": "2026-12-04T10:01:50.158009Z",
+      "finished_at_utc": "2026-12-04T10:01:54.165902Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint (max-warnings 0) concluídos sem erros nos arquivos web novos."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make typecheck",
+      "started_at_utc": "2026-12-04T10:01:54.166522Z",
+      "finished_at_utc": "2026-12-04T10:01:56.522321Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc noEmit e mypy strict concluídos (254 arquivos de produto)."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run src/features/editing/geo_0703",
+      "started_at_utc": "2026-12-04T10:01:56.522996Z",
+      "finished_at_utc": "2026-12-04T10:02:01.130302Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "1 arquivo, 18 casos passaram."
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run",
+      "started_at_utc": "2026-12-04T10:02:01.130973Z",
+      "finished_at_utc": "2026-12-04T10:02:06.109649Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "vitest completo do apps/web: 10 arquivos, 181 casos passaram. Aviso de jsdom sobre canvas.getContext nos testes da página (sem falha)."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make audit-sync",
+      "started_at_utc": "2026-12-04T10:00:34Z",
+      "finished_at_utc": "2026-12-04T10:00:35Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief e cinco registros regenerados (matriz de file plan, occurrence_dependencies.py, phase-f-validation, attestation, architecture-doctor)."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T10:00:35Z",
+      "finished_at_utc": "2026-12-04T10:00:35Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registro final regenerado com status PASS e sem erros."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make test",
+      "started_at_utc": "2026-12-04T10:02:31.120663Z",
+      "finished_at_utc": "2026-12-04T10:03:20.044584Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest OK e validate_architecture_docs.py --check PASS, executados após o audit-sync e a escrita do review.json."
     },
     {
       "command": "make doctor",
@@ -115,39 +171,54 @@
   ],
   "audit_counts": {
     "file_plan_rows": {
-      "before": 3111,
-      "after": 3121,
-      "reason": "10 novas linhas PHASE_F_ADMIN para o domínio, o brief e oito saídas da auditoria."
+      "before": 3121,
+      "after": 3123,
+      "reason": "2 novas linhas PHASE_F_ADMIN na parte web: geo_0302_integrar_mapa.tsx e app/page.tsx. Os três arquivos web planejados já tinham linha DELIVERY e só mudaram de estado."
     },
     "phase_f_admin_rows": {
-      "before": 1724,
-      "after": 1734,
-      "reason": "As 10 ampliações do file plan são administrativas."
-    },
-    "repository_files": {
-      "before": 2393,
-      "after": 2398,
-      "reason": "5 novos arquivos: domínio, aplicação, teste, fixture e evidência."
-    },
-    "json_files_checked": {
-      "before": 517,
-      "after": 519,
-      "reason": "2 JSONs novos: manifesto da fixture e review.json."
-    },
-    "markdown_links_checked": {
-      "before": 3422,
-      "after": 3423,
-      "reason": "1 link novo na issue para a evidência parcial."
+      "before": 1734,
+      "after": 1736,
+      "reason": "As 2 ampliações do file plan (geo_0302 e page.tsx) são administrativas."
     },
     "planned_file_rows": {
-      "before": 3111,
-      "after": 3121,
-      "reason": "As 10 novas linhas do file plan entram no total da matriz."
+      "before": 3121,
+      "after": 3123,
+      "reason": "As 2 novas linhas do file plan entram no total da matriz."
+    },
+    "repository_files": {
+      "before": 2398,
+      "after": 2401,
+      "reason": "3 novos arquivos: editor web, teste vitest e spec E2E."
+    },
+    "json_files_checked": {
+      "before": 519,
+      "after": 519,
+      "reason": "Sem JSON novo nesta parte: o review.json já existia."
+    },
+    "markdown_links_checked": {
+      "before": 3423,
+      "after": 3423,
+      "reason": "Sem link novo nesta parte."
+    },
+    "occurrence_dependencies_expected_counts": {
+      "before": {
+        "file_rows": 3121,
+        "PHASE_F_ADMIN": 1734
+      },
+      "after": {
+        "file_rows": 3123,
+        "PHASE_F_ADMIN": 1736
+      },
+      "reason": "As contagens esperadas em 10-audit/occurrence_dependencies.py acompanham as 2 novas linhas PHASE_F_ADMIN; DELIVERY=1104 e EVIDENCE=283 não mudaram."
     }
   },
   "test_counts": {
     "pytest_geo_issue": 30,
-    "web": "PENDING_CI_RUN"
+    "vitest_geo_0703": 18,
+    "vitest_apps_web_total": 181,
+    "vitest_apps_web_files": 10,
+    "e2e": "NOT_EXECUTED",
+    "full_pytest_and_doctor": "PENDING_CI_RUN"
   },
   "benchmark_seconds": 0.274,
   "criteria": {
@@ -164,18 +235,17 @@
     "08-delivery/issues/GEO-0703.md",
     "08-delivery/test-plans/GEO-0703.md",
     "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
-    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
-    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-0703/1.7/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
-    "contexts/editing/application/geo_0703_editor_de_mascara.py",
-    "contexts/editing/domain/geo_0703_operacoes_de_mascara.py",
-    "contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py",
-    "tests/fixtures/geo/geo-0703/manifest.json"
+    "apps/web/e2e/geo_0703_editor_de_mascara.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/editing/geo_0703_editor_de_mascara.test.tsx",
+    "apps/web/src/features/editing/geo_0703_editor_de_mascara.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx"
   ],
   "fixtures": {
     "type": "GEO_NUMERIC_FIXTURE",
@@ -184,25 +254,24 @@
     "sha256": "6acfe6dbc41c4dc8ccef30ea41f3435600303e01c5fc8a450d0b9cdf93e651be"
   },
   "sha256": {
-    "08-delivery/briefs/GEO-0703@1.7.md": "728b762f37ac020679d2d41c26a7e52c0bbfc00664d43b5e9951ca766e5dd59d",
-    "08-delivery/file-plans/GEO-0703.md": "f17ae04228eee00ce511faa39ba81abe7786ccc3228707918b008d3d57516f56",
-    "08-delivery/issues/GEO-0703.md": "19adc6fe5c3c255270c516da236325c00643718a17bea31018357690af477291",
-    "08-delivery/test-plans/GEO-0703.md": "c20ea46e7b6584b40a76d042d9068fa7e13cd203cd5ba47872b2b7a5aebdf78c",
-    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "21a3790ef7568dcf2c68e8e6bb5cf355fdc2ec4b159ede96288d988a5fc61af8",
-    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "60619b3fc8d5e57f8a6492fcd15fcc736e29d30ac396965f5334dd6b746fe37e",
-    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "9a2f86e7cbae90d24919a49c6268f3734f469d3fc25ad30f95dfde1b3a9dd97f",
-    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "44b2af77082548bfd09e2632c9c6d24e6faab63b0fde192db67d09c055bec4f6",
-    "10-audit/architecture-doctor.json": "0369a37dd2712e719a35972c51a3a18fe7f741125b63a5ee0e4aaa0729454170",
-    "10-audit/final-readiness-validation.json": "13fe1bb3039021f3a8f4c3db878f3c5ee2ea88324f9b9e461477d78981a99d10",
-    "10-audit/occurrence_dependencies.py": "e06f83d6709412d1d01f80804f7607ac78daddde251ac43f77089d0c2e5cab6e",
-    "10-audit/phase-f-validation.json": "1f78637630e9c03470665063e494bb99614182d7ed2a3c25bcd074579f2de966",
-    "contexts/editing/application/geo_0703_editor_de_mascara.py": "fcba859fbb2a11e6068b79f990993bbae60dc4a5b49d1498fab2542b066b71fa",
-    "contexts/editing/domain/geo_0703_operacoes_de_mascara.py": "e0ccf4061da09e32f39351b3b74b7f9483f5799fea135ed2f55d951463c0c78d",
-    "contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py": "7f106d3f46abb561ee705f35f8955e751d1fc9b1c153155db290ca3b0aced2cb",
-    "tests/fixtures/geo/geo-0703/manifest.json": "6acfe6dbc41c4dc8ccef30ea41f3435600303e01c5fc8a450d0b9cdf93e651be"
+    "08-delivery/briefs/GEO-0703@1.7.md": "b96926478c0325bad54cfb2ce4ccdd337d79473e11d314f23e21017e7910bb60",
+    "08-delivery/file-plans/GEO-0703.md": "bed5c7fc80cbbb759988b8d8fc8952b40f5688edf087a4db51aeeca977e61e00",
+    "08-delivery/issues/GEO-0703.md": "aaaf25a68c11c46e7c909179f00ddb80ca1410a9273ec7107b3aeecb417f5c23",
+    "08-delivery/test-plans/GEO-0703.md": "bd3509846bd9c37d5ce28c3084485b736dcfdd518630b24395a178271e601ee3",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "b7f976c049d3802e8f05f8e65da2bd3f9cb825e30eddcf2c89673006ed43936c",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "b9c39c57b722f6e8cfe62d1f5cdc80b9b3973a1ef5112d4c0301834af4699414",
+    "10-audit/architecture-doctor.json": "cb1f5f979e72db3040291bfedfcb084118f6ca444c835c1005a1a6b1edc615e3",
+    "10-audit/final-readiness-validation.json": "014b71f1179873abe7abfc6795c7b695bc9515a5672ac07f35bd2c5805806dfc",
+    "10-audit/occurrence_dependencies.py": "b009384d070869b12d42f37ab2e9e68f1a03641d216863d2602498f1aa50de5f",
+    "10-audit/phase-f-validation.json": "d6fe6a75194d1728231e6e64bb6bdab0dc39f556f1b643a47f948e4cae49a574",
+    "apps/web/e2e/geo_0703_editor_de_mascara.spec.ts": "a728affb846b632fbdc6d91afcd557a254dc5eee063e0ad1337d89574fb302c5",
+    "apps/web/src/app/page.tsx": "4d488a803c713998d1f778f710241d9b90192142acdb74a0c8a79a696ab79c6e",
+    "apps/web/src/features/editing/geo_0703_editor_de_mascara.test.tsx": "129caffceadb24496fdb67de5947932c9218bcd2e7920dfb06fe1908af6b6db6",
+    "apps/web/src/features/editing/geo_0703_editor_de_mascara.tsx": "a8eab73f3bdd6fa26fbe661a3f2081593c12c9816fb8c50e2b08d8ee4a0399b0",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx": "ac4bc0d1ace0ad1bf7c72567d0fb61f008555aab33b230f0cb0d2ad0e7788c04"
   },
   "handoff": {
-    "summary": "Operações imutáveis de máscara, EditPlan ordenado e fechamento seguido de abertura com disco binário.",
+    "summary": "Operações imutáveis de máscara, EditPlan ordenado e fechamento seguido de abertura com disco binário no backend. No web, editor de máscara com lista de passos, prévia aproximada e montagem na página.",
     "dependencies": [
       "GEO-0701@1.7, PR #433, para Mask, PatchGrid, seleções e port de CRS."
     ],
@@ -219,9 +288,12 @@
     "rollback": "Antes de integrar, descartar o diff isolado da tarefa. Após integração, usar git revert em branch dedicada com revisão, preservar a evidência e repetir as validações. Sem efeitos em dados persistidos."
   },
   "limitations": [
-    "web/editor na tarefa 2b",
-    "Suíte pytest completa e make doctor em PENDING_CI_RUN.",
-    "Evidência parcial do backend. Commit, PR e CI a cargo do vmpipe."
+    "Suíte pytest completa e make doctor em PENDING_CI_RUN (F10l).",
+    "E2E apps/web/e2e/geo_0703_editor_de_mascara.spec.ts criado e NOT_EXECUTED no sandbox (sem navegador); o CI do PR é a evidência.",
+    "Sem patch real: a prévia usa patch padrão de 256 x 256 px ajustado à caixa dos passos. Prévia aproximada; Suavizar nunca é desenhado; a máscara oficial é a do Python.",
+    "O plano web usa os nomes de operação do domínio, mas as seleções mantêm os campos do SelectionTools (tipo/vertices/pontos/raio). Sem rota de API nesta issue, o mapeamento ao servidor fica para a integração futura.",
+    "Sem undo/redo e sem GEO-0702. Desenhar a seleção não habilita Editar; a lógica de aceite/política não mudou.",
+    "Commit, PR e CI a cargo do vmpipe."
   ],
-  "recorded_at_utc": "2026-12-04T04:03:18.767355Z"
+  "recorded_at_utc": "2026-12-04T10:03:20.581076Z"
 }

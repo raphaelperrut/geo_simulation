@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import type { SelectionMap } from "../editing/geo_0701_brush_poligono_e_retangulo";
 import type { AddProtocolAction, Map as MapLibreMap, RasterTileSource } from "maplibre-gl";
 import {
   SATELLITE_PROTOCOL,
@@ -150,6 +152,8 @@ const MAP_CSS = `
 .geo-mapview__custom:empty{display:none}
 .geo-mapview__custom>div{padding:calc(var(--geo-gap) / 2);border:1px solid var(--geo-border)}
 .geo-mapview__custom button{min-height:var(--geo-touch);min-width:var(--geo-touch);margin-top:calc(var(--geo-gap) / 2);font:inherit;color:var(--geo-accent-text);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);cursor:pointer}
+.geo-mapview__selection{position:absolute;inset:0 0 6rem 0;pointer-events:none}
+.geo-mapview__selection>*{pointer-events:auto}
 @media (max-width:48rem){.geo-readout{min-width:0}}
 `;
 
@@ -161,6 +165,8 @@ export interface MapViewProps {
   readonly layers?: readonly LayerDescriptor[] | undefined;
   readonly customSources?: ReadonlyMap<string, CustomTileSource> | undefined;
   readonly overlaySources?: ReadonlyMap<string, OverlayTileSource> | undefined;
+  /** GEO-0703: camada de seleção (SelectionTools) montada sobre o mapa; recebe um adaptador do mapa. */
+  readonly selectionLayer?: ((map: SelectionMap) => ReactNode) | undefined;
 }
 
 
@@ -661,7 +667,15 @@ function useDefaultMapLayers(
   }, [xyz, satellite, overlaySources]);
 }
 
-export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources }: MapViewProps) {
+/** GEO-0703: adaptador estável (lê o mapa no momento da chamada) para o SelectionTools. */
+function selectionAdapter(mapRef: { current: MapLibreMap | null }): SelectionMap {
+  return {
+    unproject: (point) => mapRef.current?.unproject(point) ?? { lng: Number.NaN, lat: Number.NaN },
+    project: (lngLat) => mapRef.current?.project(lngLat) ?? { x: Number.NaN, y: Number.NaN },
+  };
+}
+
+export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources, selectionLayer }: MapViewProps) {
   const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const template = parseSatelliteUrl(satelliteUrl);
   const satellite = template === undefined ? undefined : satelliteTileTemplate(template);
@@ -682,6 +696,8 @@ export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySo
     else mapRef.current?.zoomOut();
   };
 
+  const selectionMap = selectionAdapter(mapRef);
+
   return (
     <div className="geo-mapview" data-testid="map-view">
       <style>{MAP_CSS}</style>
@@ -692,6 +708,7 @@ export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySo
           <MapFeedback state={state} satelliteActive={activeSatellite !== undefined} retryTiles={retryTiles} />
           <CustomMapFeedback layers={current} sources={customSources} feedback={customFeedback} retry={retryCustom} />
         </div>
+        {selectionLayer !== undefined && <div className="geo-mapview__selection">{selectionLayer(selectionMap)}</div>}
         <div className="geo-mapview__overlay">
           <InfoPanel state={state} />
           {activeSatellite?.atribuicao !== undefined && (

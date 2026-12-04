@@ -5,6 +5,8 @@ import { parseSatelliteUrl } from "../features/catalog/geo_0303_adicionar_google
 import { ResponsibilityEditor } from "../features/catalog/geo_0401_modal_de_responsabilidade";
 import { CustomTileForm, type CustomTileSource } from "../features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
 import { AppShell } from "../features/platform/geo_0301_criar_app_web";
+import { MaskEditor } from "../features/editing/geo_0703_editor_de_mascara";
+import { SelectionTools, type SelectionOutput } from "../features/editing/geo_0701_brush_poligono_e_retangulo";
 import { MapView, parseXyzUrl } from "../features/projects/geo_0302_integrar_mapa";
 import { LayerPanel, useLayerRegistry, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
 
@@ -27,16 +29,22 @@ export default function HomePage() {
     });
     registry.remove(id);
   };
+  const [selection, setSelection] = useState<SelectionOutput | undefined>(undefined);
   const activeBase = registry.layers.find((layer) => layer.tipo === "base" && layer.visivel);
   return (
     <AppShell panel={<>
       <LayerPanel registry={registry} onRemove={removeSource} />
       {activeBase !== undefined && (
-        <ResponsibilityEditor source={{ id: activeBase.id, nome: activeBase.nome, ...(activeBase.policy === undefined ? {} : { policy: activeBase.policy }) }} />
+        <>
+          <ResponsibilityEditor source={{ id: activeBase.id, nome: activeBase.nome, ...(activeBase.policy === undefined ? {} : { policy: activeBase.policy }) }} />
+          <p>Desenhar a área não habilita a edição.</p>
+        </>
       )}
+      <MaskEditor selection={selection} />
       <CustomTileForm onAdd={addSource} />
     </>}>
-      <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} />
+      <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources}
+        selectionLayer={(map) => <SelectionTools map={map} onSelectionChange={setSelection} />} />
     </AppShell>
   );
 }
