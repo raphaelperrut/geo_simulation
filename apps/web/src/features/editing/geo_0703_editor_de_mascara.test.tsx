@@ -4,7 +4,7 @@ import { useState } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import type { SelectionOutput } from "./geo_0701_brush_poligono_e_retangulo";
 import {
-  MAX_PLAN_STEPS, MaskEditor, parseSmoothRadius, stepLabel, type EditPlan,
+  drawPreview, MAX_PLAN_STEPS, MaskEditor, parseSmoothRadius, stepLabel, type EditPlan,
 } from "./geo_0703_editor_de_mascara";
 
 let fetchSpy: MockInstance<typeof fetch>;
@@ -202,5 +202,14 @@ describe("selo, nota e acessibilidade", () => {
     ].map((s) => stepLabel(s as Parameters<typeof stepLabel>[0]))).toEqual([
       "Inverter", "Limpar", "Suavizar raio 3 — aplicado no servidor", "⊕ Adicionar brush (2 ponto(s), raio 8)",
     ]);
+  });
+});
+
+describe("prévia grande", () => {
+  it("desenha 300 000 pontos no total sem lançar erro", () => {
+    const pontos = [...Array(100_000).keys()].map((i) => [-46 + i * 1e-6, -23 - i * 1e-6] as const);
+    const big: SelectionOutput = { tipo: "brush", pontos, raio: 8 };
+    const items = [1, 2, 3].map((key) => ({ key, step: { operation: "add_selection", selection: big } }));
+    expect(() => { drawPreview(ctxMock as unknown as CanvasRenderingContext2D, items as unknown as Parameters<typeof drawPreview>[1], undefined, 256); }).not.toThrow();
   });
 });

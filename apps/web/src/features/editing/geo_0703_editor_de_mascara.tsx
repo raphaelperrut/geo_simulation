@@ -70,12 +70,23 @@ function pointsOf(selection: SelectionOutput): readonly LngLat[] {
   return selection.tipo === "brush" ? selection.pontos : selection.vertices;
 }
 
+function pointsBox(items: readonly Item[]): PatchBounds | undefined {
+  let box: { west: number; east: number; south: number; north: number } | undefined;
+  for (const { step } of items) {
+    if (step.operation !== "add_selection" && step.operation !== "remove_selection") continue;
+    for (const [lng, lat] of pointsOf(step.selection)) {
+      box ??= { west: lng, east: lng, south: lat, north: lat };
+      box.west = lng < box.west ? lng : box.west;
+      box.east = lng > box.east ? lng : box.east;
+      box.south = lat < box.south ? lat : box.south;
+      box.north = lat > box.north ? lat : box.north;
+    }
+  }
+  return box;
+}
+
 function frameFor(items: readonly Item[], patch: PatchBounds | undefined, size: number): Frame {
-  const points = items.flatMap(({ step }) => (step.operation === "add_selection" || step.operation === "remove_selection" ? pointsOf(step.selection) : []));
-  const lngs = points.map(([lng]) => lng);
-  const lats = points.map(([, lat]) => lat);
-  const box = patch ?? (points.length === 0 ? { west: 0, east: 1, south: 0, north: 1 }
-    : { west: Math.min(...lngs), east: Math.max(...lngs), south: Math.min(...lats), north: Math.max(...lats) });
+  const box = patch ?? pointsBox(items) ?? { west: 0, east: 1, south: 0, north: 1 };
   const spanX = Math.max(box.east - box.west, 1e-6);
   const spanY = Math.max(box.north - box.south, 1e-6);
   const scale = (patch === undefined ? 0.8 : 1) * size / Math.max(spanX, spanY);

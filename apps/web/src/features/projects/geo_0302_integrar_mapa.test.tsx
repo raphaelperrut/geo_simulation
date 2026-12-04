@@ -75,6 +75,7 @@ import {
   resolutionMetersPerPixel,
   scaleBar,
 } from "./geo_0302_integrar_mapa";
+import { SelectionTools } from "../editing/geo_0701_brush_poligono_e_retangulo";
 import { createDefaultLayers, registerLayer, selectBase, setOpacity, setVisible } from "./geo_0305_painel_de_camadas";
 import { createCustomTileSource, CustomTileAccessError } from "../catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
 import { ShellStyles } from "../platform/geo_0301_criar_app_web";
@@ -274,6 +275,27 @@ describe("MapView", () => {
     expect(lastMap().paint.get("geo-grid:line-opacity")).toBe(0.4);
   });
 
+});
+
+describe("MapView selectionLayer", () => {
+  it("entrega um adaptador estável entre renders", async () => {
+    const seen: unknown[] = [];
+    const layer = (map: unknown) => { seen.push(map); return null; };
+    const { rerender } = render(<MapView selectionLayer={layer} />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    rerender(<MapView selectionLayer={layer} />);
+    expect(seen.length).toBeGreaterThan(1);
+    expect(new Set(seen).size).toBe(1);
+  });
+
+  it("sem ferramenta ativa o SelectionTools não captura eventos do mapa", async () => {
+    render(<MapView selectionLayer={(map) => <SelectionTools map={map} />} />);
+    await waitFor(() => { expect(state.instances).toHaveLength(1); });
+    const root = screen.getByTestId("selection-tools");
+    expect(getComputedStyle(root).position).toBe("absolute");
+    expect(getComputedStyle(root).pointerEvents).toBe("none");
+    expect(getComputedStyle(screen.getByTestId("selection-surface")).pointerEvents).toBe("none");
+  });
 });
 
 describe("MapView layers and errors", () => {

@@ -696,7 +696,7 @@ export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySo
     else mapRef.current?.zoomOut();
   };
 
-  const selectionMap = selectionAdapter(mapRef);
+  const selectionMap = useMemo(() => selectionAdapter(mapRef), [mapRef]);
 
   return (
     <div className="geo-mapview" data-testid="map-view">

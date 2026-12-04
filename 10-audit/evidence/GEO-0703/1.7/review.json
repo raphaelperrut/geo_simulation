@@ -7,7 +7,7 @@
   "occurrence_role": "IMPLEMENTATION_OWNER",
   "task": "6e06392ec849",
   "lineage": "vmpipe:6e06392ec849",
-  "writer": "Codex/vmpipe",
+  "writer": "Claude Sonnet 5.5 (Claude Code)/vmpipe",
   "owner": "Editing",
   "implementation_status": "IMPLEMENTED_PENDING_CI",
   "scope": "BACKEND_E_WEB",
@@ -70,67 +70,67 @@
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make test",
-      "started_at_utc": "2026-12-04T10:02:31.120663Z",
-      "finished_at_utc": "2026-12-04T10:03:20.044584Z",
+      "started_at_utc": "2026-12-04T04:01:39.059743Z",
+      "finished_at_utc": "2026-12-04T04:02:29.837049Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "unittest OK e validate_architecture_docs.py --check PASS, executados após o audit-sync e a escrita do review.json."
+      "summary": "272 casos unittest contabilizados, com 1 caso pulado. O teste de snapshot do Project exige GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING. validate_architecture_docs.py --check passou."
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make lint",
-      "started_at_utc": "2026-12-04T10:01:50.158009Z",
-      "finished_at_utc": "2026-12-04T10:01:54.165902Z",
+      "started_at_utc": "2026-12-04T12:04:24.105830Z",
+      "finished_at_utc": "2026-12-04T12:04:28.161985Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Ruff e ESLint (max-warnings 0) concluídos sem erros nos arquivos web novos."
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make typecheck",
-      "started_at_utc": "2026-12-04T10:01:54.166522Z",
-      "finished_at_utc": "2026-12-04T10:01:56.522321Z",
+      "started_at_utc": "2026-12-04T12:04:28.169208Z",
+      "finished_at_utc": "2026-12-04T12:04:30.552524Z",
       "exit_code": 0,
       "executed": true,
       "summary": "tsc noEmit e mypy strict concluídos (254 arquivos de produto)."
     },
     {
       "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run src/features/editing/geo_0703",
-      "started_at_utc": "2026-12-04T10:01:56.522996Z",
-      "finished_at_utc": "2026-12-04T10:02:01.130302Z",
+      "started_at_utc": "2026-12-04T12:04:30.559286Z",
+      "finished_at_utc": "2026-12-04T12:04:35.351981Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "1 arquivo, 18 casos passaram."
+      "summary": "2 arquivos (editor 0703 + geo_0302), 41 casos passaram."
     },
     {
       "command": "cd apps/web && corepack pnpm@11.15.0 exec vitest run",
-      "started_at_utc": "2026-12-04T10:02:01.130973Z",
-      "finished_at_utc": "2026-12-04T10:02:06.109649Z",
+      "started_at_utc": "2026-12-04T12:04:36.490766Z",
+      "finished_at_utc": "2026-12-04T12:04:41.518964Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "vitest completo do apps/web: 10 arquivos, 181 casos passaram. Aviso de jsdom sobre canvas.getContext nos testes da página (sem falha)."
+      "summary": "vitest completo do apps/web: 10 arquivos, 184 casos passaram (antes 181). Aviso de jsdom sobre canvas.getContext nos testes da página (sem falha)."
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make audit-sync",
-      "started_at_utc": "2026-12-04T10:00:34Z",
-      "finished_at_utc": "2026-12-04T10:00:35Z",
+      "started_at_utc": "2026-12-04T12:04:35.359085Z",
+      "finished_at_utc": "2026-12-04T12:04:35.945440Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Brief e cinco registros regenerados (matriz de file plan, occurrence_dependencies.py, phase-f-validation, attestation, architecture-doctor)."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-04T10:00:35Z",
-      "finished_at_utc": "2026-12-04T10:00:35Z",
+      "started_at_utc": "2026-12-04T12:04:35.952281Z",
+      "finished_at_utc": "2026-12-04T12:04:36.483941Z",
       "exit_code": 0,
       "executed": true,
       "summary": "Registro final regenerado com status PASS e sem erros."
     },
     {
       "command": "env UV_CACHE_DIR=/tmp/geo-0703-web/uv make test",
-      "started_at_utc": "2026-12-04T10:02:31.120663Z",
-      "finished_at_utc": "2026-12-04T10:03:20.044584Z",
+      "started_at_utc": "2026-12-04T12:04:41.526013Z",
+      "finished_at_utc": "2026-12-04T12:05:30.687888Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "unittest OK e validate_architecture_docs.py --check PASS, executados após o audit-sync e a escrita do review.json."
+      "summary": "unittest OK e validate_architecture_docs.py --check PASS (web, após audit-sync e vitest completo)."
     },
     {
       "command": "make doctor",
@@ -293,7 +293,8 @@
     "Sem patch real: a prévia usa patch padrão de 256 x 256 px ajustado à caixa dos passos. Prévia aproximada; Suavizar nunca é desenhado; a máscara oficial é a do Python.",
     "O plano web usa os nomes de operação do domínio, mas as seleções mantêm os campos do SelectionTools (tipo/vertices/pontos/raio). Sem rota de API nesta issue, o mapeamento ao servidor fica para a integração futura.",
     "Sem undo/redo e sem GEO-0702. Desenhar a seleção não habilita Editar; a lógica de aceite/política não mudou.",
-    "Commit, PR e CI a cargo do vmpipe."
+    "Commit, PR e CI a cargo do vmpipe.",
+    "Horários desta rodada medidos com microssegundos; os comandos de validação do backend (pytest geo, lint, typecheck, audit-sync, update, make test) mantêm os registros originais do PR #434."
   ],
-  "recorded_at_utc": "2026-12-04T10:03:20.581076Z"
+  "recorded_at_utc": "2026-12-04T12:05:42.025440Z"
 }
