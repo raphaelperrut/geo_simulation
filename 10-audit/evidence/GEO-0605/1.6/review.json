@@ -28,38 +28,6 @@
   },
   "commands": [
     {
-      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run src/features/raster/geo_0605_renderizar_overlay_no_mapa.test.tsx",
-      "started_at_utc": "2026-12-04T00:52:03.137522Z",
-      "finished_at_utc": "2026-12-04T00:52:04.382049Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "3 testes Vitest passaram em 1 arquivo."
-    },
-    {
-      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa.py contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa_application.py",
-      "started_at_utc": "2026-12-04T00:52:30.524340Z",
-      "finished_at_utc": "2026-12-04T00:52:30.990605Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "21 testes geo passaram, incluindo 1 teste AST DEP003."
-    },
-    {
-      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
-      "started_at_utc": "2026-12-04T00:52:31.009377Z",
-      "finished_at_utc": "2026-12-04T00:52:34.715997Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "ESLint e Ruff passaram."
-    },
-    {
-      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make typecheck",
-      "started_at_utc": "2026-12-04T00:52:34.735990Z",
-      "finished_at_utc": "2026-12-04T00:52:37.035116Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "TypeScript e mypy --strict passaram. mypy de produto verificou 247 arquivos."
-    },
-    {
       "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
       "started_at_utc": "2026-12-04T00:52:37.052566Z",
       "finished_at_utc": "2026-12-04T00:52:38.631037Z",
@@ -84,12 +52,60 @@
       "summary": "PASS documental, sem erros. Contagens observadas registradas na atestação."
     },
     {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-04T01:22:08.177934Z",
+      "finished_at_utc": "2026-12-04T01:22:11.251872Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suíte web completa: 147 testes passaram em 8 arquivos, incluindo GEO-0302 a GEO-0305 e GEO-0605."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_diagnostic_bundle.py::test_secrets_never_leave -k eyJhbGci",
+      "started_at_utc": "2026-12-04T01:23:12.815177Z",
+      "finished_at_utc": "2026-12-04T01:23:13.426508Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Caso JWT reexecutado isoladamente: 1 teste passou e 3 casos do mesmo teste foram desmarcados pelo filtro. A falha anterior relatada pelo Owner não se repetiu."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa.py contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa_application.py",
+      "started_at_utc": "2026-12-04T01:23:13.426749Z",
+      "finished_at_utc": "2026-12-04T01:23:13.929215Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "21 testes geo passaram, incluindo 1 teste AST DEP003."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
+      "started_at_utc": "2026-12-04T01:23:13.929438Z",
+      "finished_at_utc": "2026-12-04T01:23:18.044284Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make typecheck",
+      "started_at_utc": "2026-12-04T01:23:18.044473Z",
+      "finished_at_utc": "2026-12-04T01:23:20.477788Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram. mypy de produto verificou 247 arquivos."
+    },
+    {
       "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make test",
-      "started_at_utc": "2026-12-04T00:52:39.867744Z",
-      "finished_at_utc": "2026-12-04T00:53:31.536326Z",
+      "started_at_utc": "2026-12-04T01:23:20.477995Z",
+      "finished_at_utc": "2026-12-04T01:24:13.562663Z",
       "exit_code": 0,
       "executed": true,
       "summary": "271 testes unittest passaram, 1 skip esperado por ausência de snapshot local de Projects. validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-04T01:24:13.562916Z",
+      "finished_at_utc": "2026-12-04T01:24:14.173063Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Attestation de prontidão documental conferida com PASS e sem erros."
     },
     {
       "command": "make doctor",
@@ -267,7 +283,8 @@
     "migrations": "N/A. Nenhuma alteração de dados, schema ou storage.",
     "findings": "Nenhum finding de revisão separada registrado. A revisão cruzada do ADR-084 e a aprovação do Owner aguardam o fluxo do vmpipe.",
     "next_owner": "vmpipe para publicação e CI. QA e Owner para revisão e aprovação aplicáveis.",
-    "rollback": "Descartar o diff isolado antes da integração. Após integração, usar branch dedicada e git revert do commit aprovado, manter evidências e repetir os seletores no CI."
+    "rollback": "Descartar o diff isolado antes da integração. Após integração, usar branch dedicada e git revert do commit aprovado, manter evidências e repetir os seletores no CI.",
+    "f10k_selector_inspection": "Inspeção estática dos E2E GEO-0302 a GEO-0305: a classe .geo-mapview, o canvas e os data-testid map-area, scale-bar, cursor-readout, layer-panel e layers-live foram preservados. A suíte web passou com a implementação da parte 1."
   },
   "limitations": [
     "A home ainda não recebe um overlay publicado. O consumidor pode passar overlaySources ao MapView e os descritores ao useLayerRegistry.",
@@ -276,5 +293,5 @@
     "O storage em outra origem precisa permitir CORS. A validação do redirect 307 e do cabeçalho no navegador aguarda o E2E.",
     "A suíte pytest completa e make doctor estão reservados ao CI pelo F10l."
   ],
-  "recorded_at_utc": "2026-12-04T00:54:47.605438Z"
+  "recorded_at_utc": "2026-12-04T01:24:57.413008Z"
 }
