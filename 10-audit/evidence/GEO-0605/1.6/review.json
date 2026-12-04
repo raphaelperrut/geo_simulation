@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0605",
+  "github_issue": 168,
+  "reference": "tarefa vmpipe 0bd2cef60274, Refs #168",
+  "occurrence": "GEO-0605@1.6",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "0bd2cef60274",
+  "lineage": "vmpipe:0bd2cef60274",
+  "writer": "Codex/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "beae6b10ebab94bcee454d89dd8b7a0aecc2d8fd",
+  "branch": "vmpipe/0bd2cef60274",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-04T00:52:37.052566Z",
+      "finished_at_utc": "2026-12-04T00:52:38.631037Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS. 162 entradas sincronizadas, sem diff de contratos ou do manifesto de contratos."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make audit-sync",
+      "started_at_utc": "2026-12-04T00:52:38.649350Z",
+      "finished_at_utc": "2026-12-04T00:52:39.218855Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou o brief e sete registros de auditoria."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T00:52:39.236472Z",
+      "finished_at_utc": "2026-12-04T00:52:39.849361Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS documental, sem erros. Contagens observadas registradas na atestação."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-04T01:22:08.177934Z",
+      "finished_at_utc": "2026-12-04T01:22:11.251872Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suíte web completa: 147 testes passaram em 8 arquivos, incluindo GEO-0302 a GEO-0305 e GEO-0605."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_diagnostic_bundle.py::test_secrets_never_leave -k eyJhbGci",
+      "started_at_utc": "2026-12-04T01:23:12.815177Z",
+      "finished_at_utc": "2026-12-04T01:23:13.426508Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Caso JWT reexecutado isoladamente: 1 teste passou e 3 casos do mesmo teste foram desmarcados pelo filtro. A falha anterior relatada pelo Owner não se repetiu."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa.py contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa_application.py",
+      "started_at_utc": "2026-12-04T01:23:13.426749Z",
+      "finished_at_utc": "2026-12-04T01:23:13.929215Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "21 testes geo passaram, incluindo 1 teste AST DEP003."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
+      "started_at_utc": "2026-12-04T01:23:13.929438Z",
+      "finished_at_utc": "2026-12-04T01:23:18.044284Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make typecheck",
+      "started_at_utc": "2026-12-04T01:23:18.044473Z",
+      "finished_at_utc": "2026-12-04T01:23:20.477788Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram. mypy de produto verificou 247 arquivos."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make test",
+      "started_at_utc": "2026-12-04T01:23:20.477995Z",
+      "finished_at_utc": "2026-12-04T01:24:13.562663Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "271 testes unittest passaram, 1 skip esperado por ausência de snapshot local de Projects. validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-04T01:24:13.562916Z",
+      "finished_at_utc": "2026-12-04T01:24:14.173063Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Attestation de prontidão documental conferida com PASS e sem erros."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pelo F10l."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web run e2e geo_0605_renderizar_overlay_no_mapa.spec.ts",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "summary": "Sandbox sem navegador. Cenário depende de Chromium e WebGL."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run src/features/raster/geo_0605_renderizar_overlay_no_mapa.test.tsx",
+      "started_at_utc": "2026-12-04T00:48:36.597247Z",
+      "finished_at_utc": "2026-12-04T00:48:37.776284Z",
+      "exit_code": 1,
+      "executed": true,
+      "summary": "O Vitest não coletou testes porque a fixture foi resolvida como URL do jsdom. A leitura passou a usar o padrão de paths da GEO-0302."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T00:48:37.795124Z",
+      "finished_at_utc": "2026-12-04T00:48:38.109812Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O cache de uv era somente leitura. Nova tentativa usou UV_CACHE_DIR gravável em /tmp."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T00:48:38.127854Z",
+      "finished_at_utc": "2026-12-04T00:48:38.447014Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O cache de uv era somente leitura. Nova tentativa usou UV_CACHE_DIR gravável em /tmp."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
+      "started_at_utc": "2026-12-04T00:49:20.982277Z",
+      "finished_at_utc": "2026-12-04T00:49:24.805260Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "ESLint apontou complexidade, tamanho de funções, argumentos não usados e assertions de tipo nos arquivos alterados."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make typecheck",
+      "started_at_utc": "2026-12-04T00:49:24.823196Z",
+      "finished_at_utc": "2026-12-04T00:49:26.982058Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "TypeScript rejeitou acesso a byteLength no tipo união da resposta do protocolo do MapLibre."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
+      "started_at_utc": "2026-12-04T00:51:04.750252Z",
+      "finished_at_utc": "2026-12-04T00:51:08.459999Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "ESLint apontou função acima de 49 linhas e retorno explícito de expressão void no E2E."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0605-uv make lint",
+      "started_at_utc": "2026-12-04T00:52:04.407839Z",
+      "finished_at_utc": "2026-12-04T00:52:08.113291Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Ruff SIM300 apontou a ordem dos operandos no assert da grade da fixture geo."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3088,
+      "after": 3100,
+      "reason": "12 novas linhas PHASE_F_ADMIN. Os sete paths já planejados foram materializados."
+    },
+    "phase_f_admin_rows": {
+      "before": 1701,
+      "after": 1713,
+      "reason": "2 paths de runtime, 1 teste AST, 1 brief e 8 saídas geradas de auditoria."
+    },
+    "repository_files": {
+      "before": 2376,
+      "after": 2384,
+      "reason": "8 novos arquivos: 3 Web, 3 Python, 1 fixture e 1 evidência."
+    },
+    "json_files_checked": {
+      "before": 513,
+      "after": 515,
+      "reason": "2 JSONs novos: manifesto compartilhado da fixture e evidencia review.json."
+    },
+    "markdown_links_checked": {
+      "before": 3420,
+      "after": 3421,
+      "reason": "1 link na issue para o bundle de evidência."
+    },
+    "preserved": {
+      "delivery_items": 1104,
+      "evidence_rows": 283,
+      "file_collision_paths": 75,
+      "resolved_file_collisions": 75
+    }
+  },
+  "criteria": {
+    "AC-GEO-0605-FR-01": "PASS",
+    "AC-GEO-0605-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0605-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0605-GATE-03": "PASS",
+    "AC-GEO-0605-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0605-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0605@1.6.md",
+    "08-delivery/file-plans/GEO-0605.md",
+    "08-delivery/issues/GEO-0605.md",
+    "08-delivery/test-plans/GEO-0605.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0605/1.6/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0605_renderizar_overlay_no_mapa.spec.ts",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx",
+    "apps/web/src/features/raster/geo_0605_renderizar_overlay_no_mapa.test.tsx",
+    "apps/web/src/features/raster/geo_0605_renderizar_overlay_no_mapa.tsx",
+    "contexts/raster/application/geo_0605_renderizar_overlay_no_mapa.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa.py",
+    "contexts/raster/tests/geo/test_geo_0605_renderizar_overlay_no_mapa_application.py",
+    "tests/fixtures/geo/geo-0605/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0605/manifest.json",
+    "sha256": "5c49212d7b7e8c82b74d374dd26524acebd3dad65def85e40516a42fe8dc1bd9"
+  },
+  "handoff": {
+    "summary": "Overlay raster XYZ no MapView acima da base, integrado à ordem, opacidade e visibilidade do LayerPanel. O 404 da GEO-0604 é transparente e as falhas de carregamento usam um único alerta de overlay.",
+    "dependencies": [
+      "GEO-0302@1.3 (incluída na baseline pelo PR #417)",
+      "GEO-0604@1.6 (incluída na baseline pelo PR #431)",
+      "GEO-0305 e GEO-0601 para reuso"
+    ],
+    "adrs": [
+      "ADR-001",
+      "ADR-023",
+      "ADR-052",
+      "ADR-073",
+      "ADR-084"
+    ],
+    "contracts": "N/A para contrato novo. Reuso do GET /v1/projects/{project_id}/overlays/{overlay_id}/tiles/{z}/{x}/{y}.png e da grade GEO-0601.",
+    "migrations": "N/A. Nenhuma alteração de dados, schema ou storage.",
+    "findings": "Nenhum finding de revisão separada registrado. A revisão cruzada do ADR-084 e a aprovação do Owner aguardam o fluxo do vmpipe.",
+    "next_owner": "vmpipe para publicação e CI. QA e Owner para revisão e aprovação aplicáveis.",
+    "rollback": "Descartar o diff isolado antes da integração. Após integração, usar branch dedicada e git revert do commit aprovado, manter evidências e repetir os seletores no CI.",
+    "f10k_selector_inspection": "Inspeção estática dos E2E GEO-0302 a GEO-0305: a classe .geo-mapview, o canvas e os data-testid map-area, scale-bar, cursor-readout, layer-panel e layers-live foram preservados. A suíte web passou com a implementação da parte 1."
+  },
+  "limitations": [
+    "A home ainda não recebe um overlay publicado. O consumidor pode passar overlaySources ao MapView e os descritores ao useLayerRegistry.",
+    "As dependências de autenticação da API ainda retornam 401 até a integração OIDC. O carregador aceita Authorization e fetch injetáveis.",
+    "O endpoint da GEO-0604 depende de binding de índice e storage para responder com tiles.",
+    "O storage em outra origem precisa permitir CORS. A validação do redirect 307 e do cabeçalho no navegador aguarda o E2E.",
+    "A suíte pytest completa e make doctor estão reservados ao CI pelo F10l."
+  ],
+  "recorded_at_utc": "2026-12-04T01:24:57.413008Z"
+}

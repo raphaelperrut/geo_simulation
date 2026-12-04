@@ -275,3 +275,15 @@ class OverlayTileStorageUnavailableError(OverlayTilingError):
 
 class OverlayTileConflictError(OverlayTilingError):
     """A tile key already holds different content; published tiles are immutable."""
+
+
+class OverlayRenderError(ValueError):
+    """Invalid parameters for rendering a raster overlay."""
+
+
+class InvalidOverlayIdError(OverlayRenderError):
+    """An overlay ID is not a canonical UUID."""
+
+
+class InvalidOverlayOpacityError(OverlayRenderError):
+    """An overlay opacity is not finite."""
