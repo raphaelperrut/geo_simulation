@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "tarefa vmpipe 91594e329e5e, Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "4b (gateway HTTP do cache de AOI)",
+  "task": "91594e329e5e",
+  "lineage": "vmpipe:91594e329e5e",
+  "writer": "Codex (GPT-6), agente principal da tarefa vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "b6769df5ca98933940b1032cc9fa461526f72917",
+  "base_branch": "main",
+  "origin_main_sha": "b6769df5ca98933940b1032cc9fa461526f72917",
+  "branch": "vmpipe/91594e329e5e",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T17:30:25.257725Z",
+      "finished_at_utc": "2026-12-04T17:30:25.916145Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou 6 arquivos: brief, matriz de file plan, occurrence_dependencies.py, validação da Fase F, attestation e architecture-doctor.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T17:30:25.940336Z",
+      "finished_at_utc": "2026-12-04T17:30:26.606453Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS para as fases A a G; 0 erros e 3.143 linhas no file plan.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py",
+      "started_at_utc": "2026-12-04T17:31:11.275202Z",
+      "finished_at_utc": "2026-12-04T17:31:11.885678Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "55 passed; transporte, DNS e TLS simulados.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T17:31:11.275892Z",
+      "finished_at_utc": "2026-12-04T17:31:16.657176Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T17:31:11.283705Z",
+      "finished_at_utc": "2026-12-04T17:31:14.969441Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram; 266 arquivos Python na verificação de produto.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py",
+      "started_at_utc": "2026-12-04T17:31:11.915949Z",
+      "finished_at_utc": "2026-12-04T17:31:12.677915Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "27 passed na regressão do lote 4a.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T17:32:52.430878Z",
+      "finished_at_utc": "2026-12-04T17:33:43.564620Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Seis suítes unittest concluídas sem falhas (272 casos, 1 skip por falta de snapshot local do Project), seguidas de validate_architecture_docs.py --check.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI do PR pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py",
+      "started_at_utc": "2026-12-04T17:29:23.294268Z",
+      "finished_at_utc": "2026-12-04T17:29:23.817823Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "55 passed; transporte, DNS e TLS simulados."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T17:29:28.990680Z",
+      "finished_at_utc": "2026-12-04T17:29:29.424877Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O uv não criou o lock no cache padrão somente leitura."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T17:29:28.991788Z",
+      "finished_at_utc": "2026-12-04T17:29:29.422123Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O uv não criou o lock no cache padrão somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T17:29:39.416971Z",
+      "finished_at_utc": "2026-12-04T17:29:48.094831Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "mypy encontrou cinco erros de tipagem no resolver e no arquivo de testes.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T17:29:39.417151Z",
+      "finished_at_utc": "2026-12-04T17:29:44.277571Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Ruff encontrou duas linhas acima do limite de 100 caracteres nos testes.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T17:30:25.260938Z",
+      "finished_at_utc": "2026-12-04T17:30:30.062455Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py",
+      "started_at_utc": "2026-12-04T17:30:25.271424Z",
+      "finished_at_utc": "2026-12-04T17:30:25.916550Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "55 passed; transporte, DNS e TLS simulados.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T17:30:25.281034Z",
+      "finished_at_utc": "2026-12-04T17:30:28.570227Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram; 266 arquivos Python na verificação de produto.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py",
+      "started_at_utc": "2026-12-04T17:30:25.946749Z",
+      "finished_at_utc": "2026-12-04T17:30:26.689650Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "27 passed na regressão do lote 4a.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T17:30:32.386363Z",
+      "finished_at_utc": "2026-12-04T17:30:36.695360Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "93 testes de arquitetura executados, com 1 falha: nome de classe TileFetchError duplicado no Raster. O domínio da AOI passou a exportar TileFetchError como alias da classe AoiTileFetchError.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T17:31:11.271806Z",
+      "finished_at_utc": "2026-12-04T17:32:02.609072Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "132 testes do 10-audit executados, com 4 falhas porque a evidência listada como EXISTS ainda não havia sido gravada.",
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/vmpipe-91594e329e5e-uv"
+      }
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3140,
+      "after": 3143,
+      "reason": "Três paths novos: adapter, teste e evidência complementar."
+    },
+    "phase_f_admin_rows": {
+      "before": 1753,
+      "after": 1756,
+      "reason": "As três novas linhas pertencem a PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2414,
+      "after": 2416,
+      "reason": "Dois Python novos no cutoff de validate_final_readiness.py --update. Esta evidência foi gravada após o cutoff observacional."
+    },
+    "json_files_checked": {
+      "before": 522,
+      "after": 522,
+      "reason": "O JSON de evidência foi gravado após o cutoff observacional."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os três novos paths PHASE_F_ADMIN não são linhas DELIVERY."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3140,
+        "PHASE_F_ADMIN": 1753,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3143,
+        "PHASE_F_ADMIN": 1756,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "make audit-sync acrescentou três linhas à expectativa total e à categoria PHASE_F_ADMIN. DELIVERY e EVIDENCE mantêm suas contagens."
+    }
+  },
+  "test_counts": {
+    "pytest_geo_lote_4b": 55,
+    "pytest_geo_lote_4a_regression": 27,
+    "pytest_full": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/issues/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4b.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0701_cache_aoi_gateway.py",
+    "contexts/raster/domain/geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-0701@1.7.md": "38ef9408748a94895cfe7cf0e752212bcbbd82a83147d315779eabaf8db9aa23",
+    "08-delivery/file-plans/GEO-0701.md": "9c8d798ad75f04ebf9dbe431c327bc9a2deb52728654ed5fb7c0d978e417c8a9",
+    "08-delivery/issues/GEO-0701.md": "36629d7da321e839cf01918e3dc4b7f7eb7a2f8e80df72e6adce19700e3358bd",
+    "08-delivery/test-plans/GEO-0701.md": "9df316de10bccd802b929dc019fbe5b2067f68106a384395fe38cb3fa1bbb799",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "4afd0c8a2c041ea3564c46ab41f705cd95f5c77b60563b4bb8afcc5641cd1dc4",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "a0fc05968935aeff5613a7159fd5f29bce4d766dd522a5c9c81b53c2def8b9a4",
+    "10-audit/architecture-doctor.json": "ae7b499157db10287b6b7809cccd479024a3f7a9f13469482dfe6f80138e90d3",
+    "10-audit/final-readiness-validation.json": "b76fc5f5b68a159619a068d67a0da506de76a10ac550066a4cf7dde06356ec54",
+    "10-audit/occurrence_dependencies.py": "02af25d3a415c13d23c840f548378e3d0978f9ffe12a2a81ce466e5c9bfaa167",
+    "10-audit/phase-f-validation.json": "a0551e715e7134b7d34f87c4c860dc237f28c6f248e92b2c105e68c0757c5e18",
+    "contexts/raster/adapters/geo_0701_cache_aoi_gateway.py": "0d9792740db51b7607618ceb6827dc7b073827260daea4efdbf8fa5aaef4e217",
+    "contexts/raster/domain/geo_0701_cache_aoi.py": "ec5172b8fed9e8291757f68b70eb8cc54bcb8b49542f83b4f4c9859512c83d5a",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py": "fcd66b1c7d847692f3de738041fb6ee019aefe1ce69807c385782ee3ab962a73"
+  },
+  "handoff": {
+    "summary": "Gateway HTTPS do port TileFetcher com validação da fonte, DNS único e conexão fixada no IP público validado, TLS verificado e resposta com formato e tamanho limitados.",
+    "dependencies": [
+      "GEO-0302@1.3 (sequenciamento Fase F)",
+      "TileAddress (GEO-0601)",
+      "TileFetcher (lote 4a)"
+    ],
+    "adrs": [
+      "ADR-024",
+      "ADR-041",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contracts": "N/A. Reutiliza o port TileFetcher; nenhuma interface pública de API ou evento.",
+    "migrations": "N/A. Escopo de transporte em memória.",
+    "next_owner": "vmpipe para publicação e CI; Owner para os controles de integração do ADR-084.",
+    "rollback": "Antes da integração, descartar somente o diff isolado desta tarefa. Após integração, reverter o commit em branch dedicada com review, preservando evidências e executando novamente as validações aplicáveis."
+  },
+  "limitations": [
+    "Testes offline com Resolver e Connector simulados; nenhuma resolução DNS externa ou sessão TLS real foi exercitada.",
+    "Escopo do lote limitado ao transporte HTTPS, sem persistência em disco, rotas de API, integração web ou dependências novas.",
+    "Suíte pytest completa, make doctor e controles de integração do ADR-084 pendentes do CI/publicação. GATE-04 permanece PENDING_CI_RUN.",
+    "O snapshot de prontidão contou arquivos antes da gravação desta evidência complementar, conforme a ordem de integração do lote."
+  ],
+  "recorded_at_utc": "2026-12-04T17:33:57.218318Z"
+}
