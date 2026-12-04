@@ -32,6 +32,9 @@ MAX_CONCURRENCY = 4
 MAX_RPS = 10
 MAX_RETRIES = 3
 CACHE_IDLE_TTL = timedelta(days=15)
+CONNECT_TIMEOUT_S = 5
+READ_TIMEOUT_S = 10
+MAX_TILE_BYTES = 2 * 1024 * 1024
 
 CREDENTIAL_QUERY_PARAMS = frozenset(
     {
@@ -55,6 +58,26 @@ _SAFE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 class AoiCacheError(Exception):
     """Base of the AOI cache errors."""
+
+
+class AoiTileFetchError(AoiCacheError):
+    """Permanent failure while fetching a tile."""
+
+
+# Keep the AOI port's import name distinct from the patch error's class definition.
+TileFetchError = AoiTileFetchError
+
+
+class UnsafeDestinationError(TileFetchError):
+    """The destination cannot be reached safely."""
+
+
+class DisallowedHostError(TileFetchError):
+    """The host is outside the registered source allowlist."""
+
+
+class InvalidTileResponseError(TileFetchError):
+    """The provider response is not an acceptable tile."""
 
 
 class InvalidAoiError(AoiCacheError):

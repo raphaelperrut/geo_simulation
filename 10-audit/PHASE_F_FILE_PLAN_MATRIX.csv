@@ -3139,3 +3139,6 @@ GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/domain/geo_0701_cach
 GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/application/geo_0701_cache_aoi.py,Raster,EXISTS,PHASE_F_ADMIN,NO
 GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0701_cache_aoi.py,QA/Geo,EXISTS,PHASE_F_ADMIN,NO
 GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py,QA/Geo,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/adapters/geo_0701_cache_aoi_gateway.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py,QA/Geo,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0701/1.7/cache-aoi-4b.json,QA,EXISTS,PHASE_F_ADMIN,NO
