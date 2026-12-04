@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0604",
+  "github_issue": 167,
+  "reference": "Refs #167",
+  "occurrence": "GEO-0604@1.6",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "7e11667e05b7",
+  "lineage": "vmpipe:7e11667e05b7",
+  "writer": "Claude/vmpipe",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "4b2244d",
+  "branch": "vmpipe/7e11667e05b7",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-03T23:47:20.168353Z",
+      "finished_at_utc": "2026-12-03T23:47:23.675509Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-03T23:47:23.676728Z",
+      "finished_at_utc": "2026-12-03T23:47:26.011329Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy --strict passaram (244 arquivos)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0604*.py",
+      "started_at_utc": "2026-12-03T23:47:26.012617Z",
+      "finished_at_utc": "2026-12-03T23:47:28.066162Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "43 testes passaram (42 principais + 1 AST DEP003)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0604_cortar_overlay_em_tiles_xyz.py",
+      "started_at_utc": "2026-12-03T23:47:28.067314Z",
+      "finished_at_utc": "2026-12-03T23:47:29.468055Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "45 testes de contrato passaram."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-03T23:47:29.469410Z",
+      "finished_at_utc": "2026-12-03T23:47:30.032602Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registros derivados regenerados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-03T23:47:30.034076Z",
+      "finished_at_utc": "2026-12-03T23:47:30.576216Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Validação final PASS, sem erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-03T23:47:30.577425Z",
+      "finished_at_utc": "2026-12-03T23:48:20.207914Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Suítes unittest e validate_architecture_docs.py --check PASS."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": "3074 → 3088 (+14): linhas de PHASE_F_ADMIN adicionadas ao file plan (domínio, teste AST, openapi.json, main.py, tests/contract/api/__init__.py, brief e 8 registros derivados) menos as já contadas; valor lido de architecture-doctor.json.",
+    "phase_f_admin_rows": "1687 → 1701 (+14) pela classificação das mesmas linhas.",
+    "repository_files": "2367 → 2376 (+9): módulo de aplicação, rota, schema, 2 testes geo, teste de contrato, __init__.py, manifesto e evidência.",
+    "json_files_checked": "511 → 513 (+2): manifesto e evidência.",
+    "markdown_links_checked": "3419 → 3420 (+1) pelo vínculo da issue com o bundle.",
+    "unchanged": "Nenhuma colisão removida."
+  },
+  "criteria": {
+    "AC-GEO-0604-FR-01": "PASS",
+    "AC-GEO-0604-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0604-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0604-GATE-03": "PASS",
+    "AC-GEO-0604-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0604-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "decisions": [
+    "DECISAO DO DONO (03/12 23:20): tile PNG gravado via put_staged + promote (image/png, INTERNAL), idempotency_key derivada de overlay_id/z/x/y; regravar igual = idempotente, conteudo diferente = conflito. Chaves opacas do adaptador (storage_uri); sem chave z/x/y.",
+    "DECISAO DO DONO: indice (overlay_id,z,x,y)->(storage_uri,sha256) em manifesto do overlay via porta injetavel OverlayTileIndex (save_manifest, lookup). Sem backend padrao.",
+    "DECISAO DO DONO: leitura = lookup no indice, head() para sha256, 307 para get_signed_url (TTL curto), ETag=sha256 (informativo), Cache-Control do 307 = \"private, no-store\", sem If-None-Match/304 (o cache imutavel pertence ao objeto final do storage); tile omitido/inexistente = 404; indice OU storage nao configurado = 503 explicito, sem fallback em memoria/disco em producao (duble so em teste). Prevalece sobre a diretriz de proxy/stream.",
+    "DECISAO DO DONO: rota sem pyproj/Transformer; z/x/y validados por TileAddress. contexts/storage e ObjectStorePort nao alterados.",
+    "MAX_OVERLAY_PIXELS = 2048*2048 (4,19 Mpx), menor que o teto da 0603 e que MAX_PATCH_SAMPLES da 0508; MAX_OVERLAY_TILES=512 candidatos somados em todos os zooms. Conservador: processamento tile a tile, memoria limitada ao overlay RGBA (16 MiB).",
+    "Excecoes em familia propria OverlayTilingError (geospatial_reference.py), sem alterar classes existentes. PNG codificado com zlib/struct no modulo, nivel de compressao fixo para determinismo; GEO-0504 intocada.",
+    "AJUSTE DO DONO (03/12 23:46): 307 nunca cacheavel alem da URL assinada (Cache-Control private, no-store); caminho If-None-Match/304 removido; get_signed_url chamado a cada requisicao."
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-0604@1.6.md",
+    "08-delivery/file-plans/GEO-0604.md",
+    "08-delivery/issues/GEO-0604.md",
+    "08-delivery/test-plans/GEO-0604.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0604/1.6/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0604_cortar_overlay_em_tiles_xyz.py",
+    "apps/api/schemas/geo_0604_cortar_overlay_em_tiles_xyz.py",
+    "contexts/raster/application/geo_0604_cortar_overlay_em_tiles_xyz.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0604_cortar_overlay_em_tiles_xyz.py",
+    "contexts/raster/tests/geo/test_geo_0604_cortar_overlay_em_tiles_xyz_application.py",
+    "openapi.json",
+    "tests/contract/api/__init__.py",
+    "tests/contract/api/test_geo_0604_cortar_overlay_em_tiles_xyz.py",
+    "tests/fixtures/geo/geo-0604/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "files_on_disk": [],
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0604/manifest.json",
+    "sha256": "c15584cef9d147b1c4b1d1c3a23de3984213f02449a4fd7906f0e25b7333b67b"
+  },
+  "limitations": [
+    "Suíte pytest completa e make doctor reservados ao CI pelo F10l.",
+    "Sem backend padrao de indice/storage: a rota responde 503 ate haver binding.",
+    "Publicação e aprovação solo do Owner aguardam integração.",
+    "Publicacao interrompida no meio deixa objetos ja promovidos sem manifesto salvo (orfaos); limpeza nao implementada nesta entrega."
+  ],
+  "observations": [
+    "10-audit/SHA256SUMS.txt NAO foi editado (decisao do dono); revisor nao deve reprovar por ele."
+  ],
+  "recorded_at_utc": "2026-12-03T23:48:26.482848Z"
+}

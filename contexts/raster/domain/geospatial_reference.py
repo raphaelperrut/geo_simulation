@@ -251,3 +251,27 @@ class TileFetchError(TilePatchError):
 
 class UnexpectedTileFormatError(TilePatchError):
     """A fetched tile is not 256x256 uint8 with 3 or 4 bands."""
+
+
+class OverlayTilingError(Exception):
+    """Base error for cutting an RGBA overlay into XYZ tiles."""
+
+
+class InvalidTilingOverlayError(OverlayTilingError):
+    """The overlay raster or its bounds are malformed or outside the WebMercator extent."""
+
+
+class OverlayTilingLimitExceededError(OverlayTilingError):
+    """The overlay pixels or the tile count exceed the tiling ceiling."""
+
+
+class InvalidOverlayTileError(OverlayTilingError):
+    """A tile address, tile raster or tile payload is invalid."""
+
+
+class OverlayTileStorageUnavailableError(OverlayTilingError):
+    """The tile object store or the overlay tile index is unavailable."""
+
+
+class OverlayTileConflictError(OverlayTilingError):
+    """A tile key already holds different content; published tiles are immutable."""

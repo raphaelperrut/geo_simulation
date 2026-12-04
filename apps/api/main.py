@@ -22,6 +22,7 @@ from apps.api.routes.geo_0205_endpoints_de_fonte_de_dados import router as data_
 from apps.api.routes.geo_0206_runregistry_e_estrutura_de_artefatos import router as runs_router
 from apps.api.routes.geo_0403_bloqueio_server_side import EDIT_UNAVAILABLE, submit_edit
 from apps.api.routes.geo_0403_bloqueio_server_side import router as edit_router
+from apps.api.routes.geo_0604_cortar_overlay_em_tiles_xyz import router as overlay_tiles_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
@@ -117,6 +118,8 @@ for prefix in ("", "/api/v1", "/v1"):
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(runs_router, prefix=prefix)
     app.include_router(edit_router, prefix=prefix)
+for prefix in ("", "/api/v1", "/v1"):
+    app.include_router(overlay_tiles_router, prefix=prefix)
 
 
 def main() -> None:
