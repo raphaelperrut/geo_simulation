@@ -9,6 +9,7 @@ import pytest
 
 from contexts.raster.application.geo_0601_criar_tileaddress_e_tilepyramid import TileAddress
 from contexts.raster.application.geo_0701_cache_aoi import (
+    CacheDecision,
     PreloadResult,
     TransientFetchError,
     clear_tenant_cache,
@@ -396,3 +397,22 @@ def test_request_rejects_bad_types() -> None:
         AoiRequest("t", "p", "s", (1.0, 2.0, 3.0), 2)  # type: ignore[arg-type]
     with pytest.raises(InvalidAoiError):
         AoiRequest("t", "p", "s", BBOX, 2.5)  # type: ignore[arg-type]
+
+
+def test_total_deadline_checked_by_clock_between_tiles_makes_preload_incomplete() -> None:
+    clock, sleeper, store = _env()
+    decision = CacheDecision(True, "pol", None, owner_exception=False)
+    kwargs = {
+        "store": store,
+        "clock": clock,
+        "sleeper": sleeper,
+        "url_template": URL,
+        "decision": decision,
+    }
+    expired = FakeFetcher()
+    with pytest.raises(PreloadIncompleteError) as info:
+        preload_aoi(_request(), fetcher=expired, deadline_s=0, **kwargs)  # type: ignore[arg-type]
+    assert info.value.manifest.obtained == 0
+    assert expired.calls == []
+    in_time = preload_aoi(_request(), fetcher=FakeFetcher(), deadline_s=600, **kwargs)  # type: ignore[arg-type]
+    assert in_time.manifest.complete

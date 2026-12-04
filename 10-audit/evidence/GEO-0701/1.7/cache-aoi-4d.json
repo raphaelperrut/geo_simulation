@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "4d (rotas da API do cache da AOI)",
+  "task": "e4b1a9c2f20e",
+  "lineage": "vmpipe:e4b1a9c2f20e",
+  "writer": "Claude Sonnet 5.5, agente que implementou o lote 4d na tarefa vmpipe e4b1a9c2f20e",
+  "owner": "Raster",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "be7422b6a291b364d26be4964ffad8a867208b98",
+  "base_branch": "main",
+  "origin_main_sha": "be7422b6a291b364d26be4964ffad8a867208b98",
+  "branch": "vmpipe/e4b1a9c2f20e",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T20:12:00Z (aprox.)",
+      "finished_at_utc": null,
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Gerador canônico regenerou 5 registros derivados e o brief (PHASE_F_FILE_PLAN_MATRIX, occurrence_dependencies, phase-f-validation, attestation, architecture-doctor)."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T20:12:00Z (aprox.)",
+      "finished_at_utc": null,
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Fases A a G com PASS, 3.152 linhas do file plan, 75 linhas no registro de colisões e zero erros. Snapshot antes da evidência 4d final."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T20:16:08.696599Z",
+      "finished_at_utc": "2026-12-04T20:16:13.036577Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T20:16:13.038028Z",
+      "finished_at_utc": "2026-12-04T20:16:17.406531Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Success: no issues found in 271 source files"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T20:16:17.408144Z",
+      "finished_at_utc": "2026-12-04T20:17:06.396757Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest somados dos 5 runners, 1 skipped, validate_architecture_docs --check sem erro. Uma reexecução posterior também saiu com 0."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T20:17:06.398743Z",
+      "finished_at_utc": "2026-12-04T20:17:07.812050Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "21 passed; seletor contract_api do lote 4d."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-04T20:17:07.813376Z",
+      "finished_at_utc": "2026-12-04T20:17:08.983534Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "104 passed; seletores geo dos lotes 4a a 4c com o caso novo de prazo."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suíte completa)",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "ruff check apps contexts (direto)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "Falhou com import não usado e try/except/pass (SIM105) na rota nova; corrigido com contextlib.suppress. Exit code não registrado.",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "mypy --strict nas rotas",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "Falhou por tuple[float, ...] em AoiRequest; corrigido passando body.bbox. Exit code não registrado.",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "2 violações RES001 porque os arquivos novos ainda não estavam rastreados pelo git; resolvido com git add -N (intent-to-add). Depois: violations=0.",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "pytest -q tests/contract/api/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi.py",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "1 failed, 48 passed: o teste de configuração usou template com userinfo, que o gateway recusa (503). Corrigido no teste com template sem userinfo.",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "mypy --strict no teste de contrato",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "2 erros attr-defined por atributos reexportados implicitamente; corrigidos com type: ignore[attr-defined].",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "regeneração do openapi.json por app.openapi()",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "A primeira gravação reordenou caminhos existentes (657 remoções); regravado preservando a ordem do arquivo anterior, resultando apenas em adições (3.316 linhas).",
+      "attempt": "desenvolvimento local, antes dos geradores",
+      "execution": "SEQUENTIAL"
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3146,
+      "after": 3152,
+      "reason": "Seis novas linhas no plano: rota, schema, main.py, openapi.json, teste de contrato e evidência 4d."
+    },
+    "phase_f_admin_rows": {
+      "before": 1759,
+      "after": 1765,
+      "reason": "As seis novas linhas usam PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2419,
+      "after": 2424,
+      "reason": "+5: três arquivos novos (rota, schema, teste de contrato), o cache-aoi-4c.json do lote anterior (entra no snapshot seguinte) e o arquivo cache-aoi-4d.json já existente durante a geração. Valor lido de final-readiness-validation.json."
+    },
+    "json_files_checked": {
+      "before": 523,
+      "after": 525,
+      "reason": "+2: cache-aoi-4c.json do lote anterior e cache-aoi-4d.json presente durante a geração. Valor lido de final-readiness-validation.json."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "As seis novas linhas são PHASE_F_ADMIN e não criam nem removem colisões DELIVERY; o registro continua com 75 linhas."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3146,
+        "PHASE_F_ADMIN": 1759,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3152,
+        "PHASE_F_ADMIN": 1765,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "Valores gerados em occurrence_dependencies.py por make audit-sync: total e PHASE_F_ADMIN somam seis; DELIVERY e EVIDENCE se mantêm."
+    }
+  },
+  "test_counts": {
+    "pytest_contract_api_lote_4d": 21,
+    "pytest_geo_caso_novo_prazo": 1,
+    "pytest_geo_lotes_4a_4b_4c_total": 104,
+    "make_test_unittest_total": 272,
+    "make_test_unittest_skipped": 1,
+    "pytest_full": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/issues/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4d.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0701_cache_aoi.py",
+    "apps/api/schemas/geo_0701_cache_aoi.py",
+    "contexts/raster/application/geo_0701_cache_aoi.py",
+    "contexts/raster/domain/geo_0701_cache_aoi.py",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_0701_cache_aoi.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-0701@1.7.md": "7613c2b8e221ef6bafa4700e96323fc7ecf14b05ed0018913b47290e59040efa",
+    "08-delivery/file-plans/GEO-0701.md": "d35b74016e5f94248e4511891b2c9627e4b50a93f937d248eb87aebe01891746",
+    "08-delivery/issues/GEO-0701.md": "0a35656db53571cbd0b5d21d3a547e561d747eea95cc3a4635a2de13d5497ff2",
+    "08-delivery/test-plans/GEO-0701.md": "5233d08b45b6109cdcaa2a1b6c20006f77d7520613c69333275ca00dfd21a15a",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "4d57828cbfb8cba8fae257ef7978034e19048fabbbeb5438e57a10a20f77d977",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "c833f34d3955d5cafc30df76a280d104c675b440758f17d01d70910fa6cdc55d",
+    "10-audit/architecture-doctor.json": "827691940f358415dc145b1c631eee97205f9da1482c0a6704c1e4a7ea4821e3",
+    "10-audit/final-readiness-validation.json": "bc9d40db6b57c363adc3148ace87b424bf744a24fbc662374bd0ed8a478ac4e3",
+    "10-audit/occurrence_dependencies.py": "33b0a2f459b7d6a790f8995a937f92e57dcf9ad0580b785a217cc1c7b7b9bd7d",
+    "10-audit/phase-f-validation.json": "d8c878080d77c2d7a17dd1cdc71946cc0eaf788df5303918735ddba8efa62063",
+    "apps/api/main.py": "1a277922865e036b3b04eff77e9743a6760fabe8232ce06ebd0abe9f5c1a4161",
+    "apps/api/routes/geo_0701_cache_aoi.py": "c025c8850708b692d7c79af7ea507eec4cf91ad2c2082fd56dc5a4c9aed61028",
+    "apps/api/schemas/geo_0701_cache_aoi.py": "76d6019e37ca2982ab8c5a8f7726d07c8cddb582a9bd30e21a851d72f7645297",
+    "contexts/raster/application/geo_0701_cache_aoi.py": "85cbcaadc5c0b1ae759abf22354d6f60e14f22b9582341f59493915a842e113a",
+    "contexts/raster/domain/geo_0701_cache_aoi.py": "ef55645203041995197d48ddb3205337101dc10bce10e126b9315e5bec94e649",
+    "contexts/raster/tests/geo/test_geo_0701_cache_aoi.py": "b4c07de2c237bb6ba726036704f88acd27e727e30bc399dd3599980b822c2192",
+    "openapi.json": "d0d2f9189549136e6ce282dbf7880c92d5919a81231caa0c5cd9ebe7405c968f",
+    "tests/contract/api/test_geo_0701_cache_aoi.py": "81adce81f21fa4fa36be213333ec5eb3ab99805c02fd73a7a9414b85e49261f5"
+  },
+  "handoff": {
+    "summary": "Rotas POST/GET de pré-carga e DELETE do cache por tenant, com pré-carga em thread do processo, status em memória, 1 ativa por tenant (429), prazo total de 600 s checado pelo Clock e expiração ao subir a API e a cada pré-carga.",
+    "dependencies": [
+      "Lotes 4a, 4b e 4c da GEO-0701",
+      "get_tenant e get_principal de apps/api/dependencies.py",
+      "GEO_MOSAIC_ROOT, GEO_AOI_CACHE_SOURCES e GEO_AOI_CACHE_OWNER_EXCEPTION_SOURCES"
+    ],
+    "adrs": [
+      "ADR-041",
+      "ADR-051",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contracts": "openapi.json regenerado: POST /projects/{project_id}/aoi-cache/preloads, GET .../preloads/{preload_id} e DELETE /aoi-cache, nos três prefixos. Apenas adições.",
+    "migrations": "N/A.",
+    "findings": "Sem achados abertos. Waiver humano conforme ADR-084.",
+    "next_owner": "Owner para o OK. vmpipe para publicação, CI e validação dos gates.",
+    "rollback": "Descartar somente o diff do lote antes da integração. Após integração, reverter o commit em branch dedicada com review e preservar a evidência."
+  },
+  "limitations": [
+    "O status das pré-cargas fica em memória do processo e some ao reiniciar; repetir o POST retoma só os tiles faltantes.",
+    "Sem jobs da 1.8 e sem web neste lote.",
+    "Testes de API usam fakes de rede e disco; nenhum acesso a rede real foi feito.",
+    "Suíte pytest completa e make doctor pendem do CI (PENDING_CI_RUN); GATE-04 permanece PENDING_CI_RUN.",
+    "Horários de make audit-sync e validate_final_readiness.py --update são aproximados e os das tentativas anteriores não foram capturados."
+  ],
+  "recorded_at_utc": "2026-12-04T20:19:43.742542Z",
+  "writer_provenance": "Claude Sonnet 5.5 escreveu a rota, o schema, a montagem, os testes, os documentos e esta evidência na tarefa vmpipe e4b1a9c2f20e.",
+  "execution_order": "Comandos sequenciais; os geradores rodaram antes de make lint, make typecheck, make test e dos seletores pytest."
+}
