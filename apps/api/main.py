@@ -6,7 +6,8 @@ Host/porta vêm de variáveis de ambiente (API_HOST/API_PORT); nenhum segredo é
 from __future__ import annotations
 
 import os
-from collections.abc import Mapping
+from collections.abc import AsyncIterator, Mapping
+from contextlib import asynccontextmanager
 from http import HTTPStatus
 from uuid import uuid4
 
@@ -23,6 +24,8 @@ from apps.api.routes.geo_0206_runregistry_e_estrutura_de_artefatos import router
 from apps.api.routes.geo_0403_bloqueio_server_side import EDIT_UNAVAILABLE, submit_edit
 from apps.api.routes.geo_0403_bloqueio_server_side import router as edit_router
 from apps.api.routes.geo_0604_cortar_overlay_em_tiles_xyz import router as overlay_tiles_router
+from apps.api.routes.geo_0701_cache_aoi import expire_on_startup
+from apps.api.routes.geo_0701_cache_aoi import router as aoi_cache_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
@@ -93,7 +96,14 @@ async def handle_internal_error(_request: Request, _exc: Exception) -> Response:
     )
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    expire_on_startup()  # GEO-0701: expire idle AOI cache entries when the API starts
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Geo Simulation API",
     version=API_VERSION,
     exception_handlers={
@@ -120,6 +130,7 @@ for prefix in ("", "/api/v1", "/v1"):
     app.include_router(edit_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(overlay_tiles_router, prefix=prefix)
+    app.include_router(aoi_cache_router, prefix=prefix)
 
 
 def main() -> None:

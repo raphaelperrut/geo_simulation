@@ -5,7 +5,7 @@ import threading
 from collections.abc import Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Protocol
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -174,12 +174,14 @@ def preload_aoi(
     sleeper: Sleeper,
     url_template: str,
     decision: CacheDecision,
+    deadline_s: float | None = None,
 ) -> PreloadResult:
     if not decision.allowed:
         raise CacheNotAllowedError("cache not allowed by source policy")
     plan = plan_aoi_tiles(request)
     sanitized_template = sanitize_url_template(url_template)
     fetched_at = clock.now()
+    deadline = None if deadline_s is None else fetched_at + timedelta(seconds=deadline_s)
     obtained: dict[TileAddress, str] = {}
     missing: list[tuple[TileAddress, str]] = []
     for address in plan.tiles:
@@ -196,6 +198,8 @@ def preload_aoi(
 
     def work(item: tuple[TileAddress, str]) -> None:
         address, key = item
+        if deadline is not None and clock.now() >= deadline:
+            return  # total deadline reached: the tile stays missing (incomplete preload)
         try:
             content = _fetch_with_retry(fetcher, address, limiter, sleeper)
             digest = hashlib.sha256(content).hexdigest()
