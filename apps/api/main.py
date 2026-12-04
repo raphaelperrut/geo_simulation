@@ -5,6 +5,7 @@ Host/porta vêm de variáveis de ambiente (API_HOST/API_PORT); nenhum segredo é
 
 from __future__ import annotations
 
+import logging
 import os
 from collections.abc import AsyncIterator, Mapping
 from contextlib import asynccontextmanager
@@ -29,6 +30,7 @@ from apps.api.routes.geo_0701_cache_aoi import router as aoi_cache_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
+_LOGGER = logging.getLogger("uvicorn.error")
 
 
 def problem_response(
@@ -97,9 +99,16 @@ async def handle_internal_error(_request: Request, _exc: Exception) -> Response:
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, bool]]:
+    dev_local_auth = getattr(app.state, "dev_local_auth", None)
+    if dev_local_auth is None:
+        if os.environ.get("GEO_DEV_LOCAL_AUTH") == "1":
+            raise RuntimeError("Para o modo local, use python -m apps.api.main.")
+        dev_local_auth = False
+    if dev_local_auth:
+        _LOGGER.warning("modo de desenvolvimento local ATIVO; não usar em servidor")
     expire_on_startup()  # GEO-0701: expire idle AOI cache entries when the API starts
-    yield
+    yield {"dev_local_auth": dev_local_auth}
 
 
 app = FastAPI(
@@ -136,11 +145,23 @@ for prefix in ("", "/api/v1", "/v1"):
 def main() -> None:
     import uvicorn
 
-    uvicorn.run(
-        app,
-        host=os.environ.get("API_HOST", "127.0.0.1"),
-        port=int(os.environ.get("API_PORT", "8000")),
-    )
+    host = os.environ.get("API_HOST", "127.0.0.1")
+    dev_local_auth = os.environ.get("GEO_DEV_LOCAL_AUTH") == "1"
+    if dev_local_auth and host not in {"127.0.0.1", "::1", "localhost"}:
+        _LOGGER.error("Modo local exige API_HOST em loopback (IPv4, IPv6 ou localhost).")
+        raise SystemExit(1)
+
+    app.state.dev_local_auth = dev_local_auth
+    try:
+        # No modo local, o Uvicorn deve manter o endereço do peer TCP no scope ASGI.
+        uvicorn.run(
+            app,
+            host="127.0.0.1" if dev_local_auth and host == "localhost" else host,
+            port=int(os.environ.get("API_PORT", "8000")),
+            proxy_headers=not dev_local_auth,
+        )
+    finally:
+        del app.state.dev_local_auth
 
 
 if __name__ == "__main__":

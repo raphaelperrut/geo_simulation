@@ -1,7 +1,7 @@
 """Ponto único para conectar a autenticação OIDC do FOUND-0051.
 
-Até essa integração, as dependências retornam 401 em produção. Somente os
-testes as substituem por contexto de servidor com dependency_overrides.
+Até essa integração, as dependências retornam 401 por padrão. A inicialização
+local da API pode habilitar uma identidade de teste restrita a loopback.
 """
 
 from dataclasses import dataclass
@@ -9,7 +9,7 @@ from secrets import randbits
 from time import time_ns
 from uuid import UUID
 
-from fastapi import HTTPException
+from fastapi import HTTPException, Request
 
 
 def new_uuid7() -> UUID:
@@ -26,9 +26,19 @@ class Principal:
     organization_id: str
 
 
-async def get_tenant() -> str:
+_DEV_LOCAL_PRINCIPAL = Principal("dev-local", "dev-local")
+_LOOPBACK_PEERS = frozenset({"127.0.0.1", "::1", "::ffff:127.0.0.1", "::ffff:7f00:1"})
+
+
+async def get_principal(request: Request) -> Principal:
+    if (
+        getattr(request.state, "dev_local_auth", False)
+        and request.client is not None
+        and request.client.host in _LOOPBACK_PEERS
+    ):
+        return _DEV_LOCAL_PRINCIPAL
     raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Bearer"})
 
 
-async def get_principal() -> Principal:
-    raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Bearer"})
+async def get_tenant(request: Request) -> str:
+    return (await get_principal(request)).organization_id
