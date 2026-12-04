@@ -32,59 +32,59 @@
   "commands": [
     {
       "command": "make audit-sync",
-      "started_at_utc": "2026-12-04T21:02:45.774836047Z",
-      "finished_at_utc": "2026-12-04T21:02:46.363527268Z",
+      "started_at_utc": "2026-12-04T21:32:42.668978959Z",
+      "finished_at_utc": "2026-12-04T21:32:43.257076371Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Gerador canônico executado após as edições. changed: []. Os derivados do lote já estavam sincronizados."
+      "summary": "Gerador canônico retornou changed: []. A linha EVIDENCE da tabela canônica já constava da matriz. A linha recuperada pertence à tabela descritiva da ampliação."
     },
     {
       "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-04T21:02:46.365470484Z",
-      "finished_at_utc": "2026-12-04T21:02:46.949292578Z",
+      "started_at_utc": "2026-12-04T21:32:43.258399302Z",
+      "finished_at_utc": "2026-12-04T21:32:43.843369016Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Snapshot atualizado. Fases A a G com PASS e zero erros."
+      "summary": "Snapshot de prontidão regenerado com PASS, zero erros e 3155 linhas no plano."
     },
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-04T21:02:46.951360321Z",
-      "finished_at_utc": "2026-12-04T21:02:53.421825339Z",
+      "started_at_utc": "2026-12-04T21:32:52.650605177Z",
+      "finished_at_utc": "2026-12-04T21:32:58.541622154Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "ESLint e Ruff passaram."
+      "summary": "Ruff e ESLint passaram."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-04T21:02:46.951476393Z",
-      "finished_at_utc": "2026-12-04T21:02:51.745076162Z",
+      "started_at_utc": "2026-12-04T21:32:52.653238416Z",
+      "finished_at_utc": "2026-12-04T21:32:56.647225401Z",
       "exit_code": 0,
       "executed": true,
       "summary": "TypeScript e mypy passaram. O mypy de produto verificou 271 arquivos."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-04T21:02:46.952966219Z",
-      "finished_at_utc": "2026-12-04T21:03:40.105416027Z",
+      "started_at_utc": "2026-12-04T21:32:52.645655828Z",
+      "finished_at_utc": "2026-12-04T21:33:45.437141387Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Seis runners unittest, 272 casos no total, 1 skip. validate_architecture_docs.py --check com PASS."
+      "summary": "Seis runners unittest, 272 casos, 1 ignorado. validate_architecture_docs.py --check com PASS."
     },
     {
       "command": ".venv/bin/python -m pytest --collect-only -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
-      "started_at_utc": "2026-12-04T21:02:46.952068266Z",
-      "finished_at_utc": "2026-12-04T21:02:49.299314645Z",
+      "started_at_utc": "2026-12-04T21:32:52.661603674Z",
+      "finished_at_utc": "2026-12-04T21:32:54.447289104Z",
       "exit_code": 0,
       "executed": true,
       "summary": "35 casos contract_api coletados."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py -k 'refuses_non_loopback_bind or openapi_documents_the_cache_routes'",
-      "started_at_utc": "2026-12-04T21:02:46.952699406Z",
-      "finished_at_utc": "2026-12-04T21:02:49.721700856Z",
+      "started_at_utc": "2026-12-04T21:32:52.656373360Z",
+      "finished_at_utc": "2026-12-04T21:32:54.506462546Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "4 passaram, 31 desmarcados. Inclui os três binds recusados e a igualdade integral com openapi.json."
+      "summary": "4 passaram, 31 desmarcados e um aviso de depreciação. Inclui três binds recusados e a igualdade com openapi.json."
     },
     {
       "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
@@ -221,18 +221,162 @@
       "exit_code": 124,
       "executed": true,
       "summary": "Exit 124. O traceback registra espera no portal do AnyIO na primeira requisição do TestClient. Nenhum caso concluído nesta tentativa."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T21:02:45.774836047Z",
+      "finished_at_utc": "2026-12-04T21:02:46.363527268Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Gerador canônico executado após as edições. changed: []. Os derivados do lote já estavam sincronizados.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T21:02:46.365470484Z",
+      "finished_at_utc": "2026-12-04T21:02:46.949292578Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Snapshot atualizado. Fases A a G com PASS e zero erros.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T21:02:46.951360321Z",
+      "finished_at_utc": "2026-12-04T21:02:53.421825339Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T21:02:46.951476393Z",
+      "finished_at_utc": "2026-12-04T21:02:51.745076162Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram. O mypy de produto verificou 271 arquivos.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T21:02:46.952966219Z",
+      "finished_at_utc": "2026-12-04T21:03:40.105416027Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Seis runners unittest, 272 casos no total, 1 skip. validate_architecture_docs.py --check com PASS.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py -k 'refuses_non_loopback_bind or openapi_documents_the_cache_routes'",
+      "started_at_utc": "2026-12-04T21:02:46.952699406Z",
+      "finished_at_utc": "2026-12-04T21:02:49.721700856Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "4 passaram, 31 desmarcados. Inclui os três binds recusados e a igualdade integral com openapi.json.",
+      "phase": "validação anterior ao ajuste F10k"
+    },
+    {
+      "command": "git diff --exit-code origin/main -- 10-audit/evidence/GEO-0701/1.7/review.json",
+      "started_at_utc": "2026-12-04T21:28:02.047367255Z",
+      "finished_at_utc": "2026-12-04T21:28:02.049863288Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ajuste F10k do Owner: o review.json do Lote 1 foi restaurado de origin/main. A verificação confirmou igualdade com a baseline. O file plan passou a indicar apenas a evidência complementar para o lote 4e1.",
+      "phase": "correção do lote 4e1 solicitada pelo Owner"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T21:27:26.715876784Z",
+      "finished_at_utc": "2026-12-04T21:27:27.323404393Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Gerador canônico executado após a restauração e o ajuste do file plan. changed: [].",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T21:27:27.324825400Z",
+      "finished_at_utc": "2026-12-04T21:27:27.939575500Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Snapshot atualizado. Fases A a G com PASS e zero erros.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T21:27:39.758451075Z",
+      "finished_at_utc": "2026-12-04T21:27:45.346203798Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint passaram.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T21:27:39.756368950Z",
+      "finished_at_utc": "2026-12-04T21:27:43.476337418Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram. O mypy de produto verificou 271 arquivos.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T21:27:39.756299242Z",
+      "finished_at_utc": "2026-12-04T21:28:33.001897042Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Seis runners unittest, 272 casos no total, 1 skip. validate_architecture_docs.py --check com PASS.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": ".venv/bin/python -m pytest --collect-only -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T21:02:46.952068266Z",
+      "finished_at_utc": "2026-12-04T21:02:49.299314645Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "35 casos contract_api coletados.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py -k 'refuses_non_loopback_bind or openapi_documents_the_cache_routes'",
+      "started_at_utc": "2026-12-04T21:27:39.756390456Z",
+      "finished_at_utc": "2026-12-04T21:27:41.325259495Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "4 passaram, 31 desmarcados. Inclui os três binds recusados e a igualdade integral com openapi.json.",
+      "phase": "validação anterior à correção da referência histórica no file plan"
+    },
+    {
+      "command": "git diff --exit-code origin/main -- 10-audit/evidence/GEO-0701/1.7/review.json",
+      "started_at_utc": "2026-12-04T21:32:42.647651001Z",
+      "finished_at_utc": "2026-12-04T21:32:42.649973791Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Confirmada a restauração já presente no workspace. O review.json do Lote 1 coincide com origin/main.",
+      "phase": "correção F10k da referência histórica no file plan"
+    },
+    {
+      "command": "Edição pontual de 08-delivery/file-plans/GEO-0701.md",
+      "started_at_utc": "2026-12-04T21:32:42.651130055Z",
+      "finished_at_utc": "2026-12-04T21:32:42.667542884Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Reposta a referência a review.json na ampliação 4e1 como evidência histórica do Lote 1. A linha canônica EVIDENCE permaneceu no plano.",
+      "phase": "correção F10k da referência histórica no file plan"
     }
   ],
   "audit_counts": {
     "file_plan_rows": {
       "before": 3152,
       "after": 3155,
-      "reason": "Três linhas novas para dependências de autenticação, roteiro e evidência complementar."
+      "reason": "As três linhas canônicas novas cobrem dependências de autenticação, roteiro e evidência complementar. A referência descritiva recuperada aponta para a linha EVIDENCE preexistente de review.json."
     },
     "phase_f_admin_rows": {
       "before": 1765,
       "after": 1768,
-      "reason": "As três linhas novas usam PHASE_F_ADMIN. O review.json já constava no plano."
+      "reason": "As três linhas novas usam PHASE_F_ADMIN. A alteração descritiva da ampliação 4e1 preserva as categorias da tabela canônica."
     },
     "repository_files": {
       "before": 2424,
@@ -288,7 +432,6 @@
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-0701/1.7/cache-aoi-4e1.json",
-    "10-audit/evidence/GEO-0701/1.7/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
@@ -313,7 +456,7 @@
     ],
     "contracts": "N/A. As rotas e os schemas públicos do lote 4d seguem vigentes.",
     "migrations": "N/A.",
-    "findings": "A revisão cruzada da tentativa anterior solicitou completar o review.json e justificar o status incremental. O seletor ASGI integral permanece pendente no CI.",
+    "findings": "A decisão F10k preserva o review.json do Lote 1 e concentra a evidência do lote 4e1 neste arquivo complementar. O plano mantém a autorização histórica de review.json. O seletor ASGI integral permanece pendente no CI.",
     "next_owner": "Owner para o OK e teste local. vmpipe para publicação e CI após autorização.",
     "rollback": "Remover GEO_DEV_LOCAL_AUTH e reiniciar. Para reverter código, isolar o diff do lote antes da integração ou fazer git revert revisado depois, preservando evidência."
   },
@@ -323,14 +466,15 @@
     "Suíte pytest completa e make doctor permanecem PENDING_CI_RUN. GATE-04 permanece PENDING_CI_RUN.",
     "O roteiro PowerShell pressupõe WSL2, pois o store atual usa operações POSIX. O roteiro e o acesso ao provedor real aguardam o teste no PC do Owner.",
     "O lote é incremental. O status documental da ocorrência continua IMPLEMENTED_PENDING_CI.",
-    "Os dois arquivos finais de evidência ficam fora do mapa de hashes para evitar referências circulares e autorreferentes."
+    "A evidência complementar fica fora do mapa de hashes para evitar referência autorreferente.",
+    "A cópia inicial de review.json não foi cronometrada. A confirmação da igualdade com origin/main e a reinclusão da referência no plano têm horários medidos nesta correção."
   ],
-  "recorded_at_utc": "2026-12-04T21:04:31.425206Z",
-  "writer_provenance": "Codex escreveu o lote 4e1 na tentativa anterior e, nesta retomada da mesma tarefa, completou os registros e reforçou o teste de OpenAPI.",
-  "execution_order": "Os geradores canônicos rodaram em sequência após as edições. As verificações independentes rodaram em paralelo, conforme horários medidos, e precederam a redação final das evidências.",
+  "recorded_at_utc": "2026-12-04T21:34:15.378187Z",
+  "writer_provenance": "Codex escreveu o lote 4e1 nas tentativas anteriores e atualizou o plano e a evidência complementar no ajuste F10k.",
+  "execution_order": "A igualdade de review.json com origin/main e a reinclusão da referência histórica precederam make audit-sync e o update de prontidão. As validações medidas terminaram antes da atualização desta evidência. Os testes geo preservam os resultados medidos na execução anterior.",
   "sha256": {
     "08-delivery/briefs/GEO-0701@1.7.md": "f021440fd83e991650b562bd2098869e1715ef88ab7c9aa4fff3fd992b21388c",
-    "08-delivery/file-plans/GEO-0701.md": "c3a750334f759494cf6ca41e5a87dd7b6b2b8e7a47fd6e66ca73b3229f1a8b26",
+    "08-delivery/file-plans/GEO-0701.md": "ca3015f6b65b8b763646456742a53783eb3774db6bae1a94b3a8e7678b2f2f81",
     "08-delivery/test-plans/GEO-0701.md": "406d66c3b031274df4cf2bd35c319bf57f0f4163c8071951e6aab8996caaf5c9",
     "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "8c29fdd3519cc3df8764f6f88c219f9d428c11adf7d981f9a1e1ec43033a2eca",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "92cfe97771b0ebf094ed938b7f3f39790fa3ed376fff2755c4a0a86e0e370983",
