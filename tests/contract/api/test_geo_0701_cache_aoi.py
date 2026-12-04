@@ -1,15 +1,20 @@
-"""GEO-0701 (lote 4d) HTTP contract: AOI cache preload, status and tenant purge."""
+"""GEO-0701 HTTP contract: AOI cache preload, status, purge and local development."""
 
 import ast
+import json
 import threading
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
+import uvicorn
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+import apps.api.main as api
 from apps.api.dependencies import Principal, get_principal, get_tenant
 from apps.api.main import app
 from apps.api.routes import geo_0701_cache_aoi as routes
@@ -157,6 +162,97 @@ def test_requires_server_authentication(client: TestClient) -> None:
     delete = client.delete("/aoi-cache")
     assert delete.status_code == 401
     assert delete.headers["www-authenticate"] == "Bearer"
+
+
+@pytest.mark.parametrize(
+    ("flag", "bind", "peer", "allowed"),
+    [
+        (None, "127.0.0.1", "127.0.0.1", False),
+        ("true", "127.0.0.1", "127.0.0.1", False),
+        ("yes", "127.0.0.1", "127.0.0.1", False),
+        ("TRUE", "127.0.0.1", "127.0.0.1", False),
+        (" 1 ", "127.0.0.1", "127.0.0.1", False),
+        ("1", "127.0.0.1", "192.0.2.10", False),
+        ("1", "localhost", "127.0.0.1", True),
+        ("1", "::1", "::1", True),
+        ("1", "::1", "::ffff:127.0.0.1", True),
+        ("1", "::1", "::ffff:7f00:1", True),
+    ],
+)
+def test_local_auth_and_cache_routes(
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+    flag: str | None,
+    bind: str,
+    peer: str,
+    allowed: bool,
+) -> None:
+    source = "geo-google-satellite"
+    current = Env()
+    service = current.build(owner=frozenset({source}), policy=GOOGLE, source=source)
+    settings = {"API_HOST": bind}
+    if flag is not None:
+        settings["GEO_DEV_LOCAL_AUTH"] = flag
+    monkeypatch.setattr(api, "os", SimpleNamespace(environ=settings))
+    monkeypatch.setattr(routes, "_service", service)
+
+    def run(application: FastAPI, *, host: str, port: int, proxy_headers: bool) -> None:
+        assert host == ("127.0.0.1" if bind == "localhost" else bind)
+        assert (port, proxy_headers) == (8000, flag != "1")
+        # Starlette sets scope["client"] from this argument, without a TCP socket.
+        with TestClient(application, client=(peer, 50000)) as local:
+            settings["GEO_DEV_LOCAL_AUTH"] = "0" if flag == "1" else "1"
+            response = local.post(
+                "/projects/p1/aoi-cache/preloads",
+                json={**BODY, "source_id": source},
+                headers={"X-Forwarded-For": "127.0.0.1", "Host": "localhost"},
+            )
+            if not allowed:
+                assert response.status_code == 401
+                assert response.headers["www-authenticate"] == "Bearer"
+                assert current.fetcher.calls == [] and current.store.data == {}
+                return
+
+            assert response.status_code == 202
+            status = _status(local, response.json()["preload_id"])
+            assert status.status_code == 200
+            assert status.json()["status"] == "complete"
+            assert status.json()["provenance"]["source_id"] == source
+            assert len(current.fetcher.calls) == len(current.store.data) == 4
+            assert all(key.startswith(f"dev-local/p1/{source}/") for key in current.store.data)
+            assert local.delete("/aoi-cache").json() == {"deleted": 4}
+            assert current.store.data == {}
+
+    monkeypatch.setattr(uvicorn, "run", run)
+    api.main()
+    warning = "modo de desenvolvimento local ATIVO; não usar em servidor"
+    assert caplog.messages.count(warning) == (1 if flag == "1" else 0)
+
+
+@pytest.mark.parametrize("host", ["0.0.0.0", "::", "192.0.2.10"])
+def test_local_auth_refuses_non_loopback_bind(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture, host: str
+) -> None:
+    settings = {"API_HOST": host, "GEO_DEV_LOCAL_AUTH": "1"}
+    monkeypatch.setattr(api, "os", SimpleNamespace(environ=settings))
+
+    def run(*args: Any, **kwargs: Any) -> None:
+        pytest.fail("Uvicorn não pode iniciar em bind de rede com modo local ativo.")
+
+    monkeypatch.setattr(uvicorn, "run", run)
+    with pytest.raises(SystemExit, match="^1$"):
+        api.main()
+    assert "Modo local exige API_HOST" in caplog.text
+    assert host not in caplog.text
+
+
+def test_local_auth_refuses_launcher_without_verified_bind(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    settings = {"API_HOST": "127.0.0.1", "GEO_DEV_LOCAL_AUTH": "1"}
+    monkeypatch.setattr(api, "os", SimpleNamespace(environ=settings))
+    with pytest.raises(RuntimeError, match=r"python -m apps\.api\.main"), TestClient(app):
+        pytest.fail("A API iniciou sem validar o bind efetivo.")
 
 
 @pytest.mark.parametrize("prefix", ["", "/api/v1", "/v1"])
@@ -368,12 +464,15 @@ def test_configuration_builds_service_from_env_and_derives_allowed_hosts(
 
 
 def test_openapi_documents_the_cache_routes() -> None:
-    paths = app.openapi()["paths"]
+    schema_document = app.openapi()
+    published = Path(__file__).resolve().parents[3] / "openapi.json"
+    assert schema_document == json.loads(published.read_text(encoding="utf-8"))
+    paths = schema_document["paths"]
     create = paths["/projects/{project_id}/aoi-cache/preloads"]["post"]["responses"]
     assert {"202", "400", "401", "403", "422", "429", "503"} <= set(create)
     assert "get" in paths["/projects/{project_id}/aoi-cache/preloads/{preload_id}"]
     assert "delete" in paths["/aoi-cache"]
-    schema = app.openapi()["components"]["schemas"]["PreloadRequestBody"]
+    schema = schema_document["components"]["schemas"]["PreloadRequestBody"]
     assert set(schema["properties"]) == {"source_id", "bbox", "zoom"}
     assert schema["additionalProperties"] is False
 

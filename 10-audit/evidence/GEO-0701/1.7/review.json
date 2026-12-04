@@ -2,87 +2,106 @@
   "schema_version": "1.0.0",
   "issue": "GEO-0701",
   "github_issue": 169,
-  "reference": "tarefa vmpipe 49171593a8ef, Refs #169",
+  "reference": "tarefa vmpipe 5d1bb3967deb, Refs #169",
   "occurrence": "GEO-0701@1.7",
   "occurrence_role": "IMPLEMENTATION_OWNER",
-  "task": "49171593a8ef",
-  "lineage": "vmpipe:49171593a8ef",
-  "writer": "Claude/vmpipe",
-  "owner": "Editing",
+  "batch": "4e1 (modo local da API e roteiro do cache da AOI)",
+  "task": "5d1bb3967deb",
+  "lineage": "vmpipe:5d1bb3967deb",
+  "writer": "Codex",
+  "owner": "API",
   "implementation_status": "IMPLEMENTED_PENDING_CI",
   "closure_authority": "YES",
   "closes_issue": false,
-  "baseline_sha": "ce6cab8f47f9443183c4bfd533fca34bb002260d",
-  "branch": "vmpipe/49171593a8ef",
+  "baseline_sha": "d7ea49c89d59dcb5c6704483ffc898cc96829020",
+  "base_branch": "main",
+  "origin_main_sha": "d7ea49c89d59dcb5c6704483ffc898cc96829020",
+  "branch": "vmpipe/5d1bb3967deb",
   "commit": null,
   "pr": null,
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
-  "independent_review_pass": false,
   "environment": {
     "platform": "Linux x86_64 (sandbox vmpipe)",
     "python": "3.12.10",
     "node": "24.18.0",
     "pnpm": "11.15.0",
-    "uv": "0.11.29"
+    "uv": "0.11.29",
+    "uv_cache": "Cache temporário gravável para os comandos make após as primeiras tentativas."
   },
   "commands": [
     {
-      "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-04T02:32:12.915859Z",
-      "finished_at_utc": "2026-12-04T02:32:14.020494Z",
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T21:02:45.774836047Z",
+      "finished_at_utc": "2026-12-04T21:02:46.363527268Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Regenerou o brief e sete registros de auditoria; validate_final_readiness --update sem erros. Executados em sequência numa única janela (horários da janela, não por comando)."
+      "summary": "Gerador canônico executado após as edições. changed: []. Os derivados do lote já estavam sincronizados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T21:02:46.365470484Z",
+      "finished_at_utc": "2026-12-04T21:02:46.949292578Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Snapshot atualizado. Fases A a G com PASS e zero erros."
     },
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-04T02:32:19.201417Z",
-      "finished_at_utc": "2026-12-04T02:32:23.038976Z",
+      "started_at_utc": "2026-12-04T21:02:46.951360321Z",
+      "finished_at_utc": "2026-12-04T21:02:53.421825339Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "ESLint (max-warnings 0) e Ruff passaram."
+      "summary": "ESLint e Ruff passaram."
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-04T02:32:23.039626Z",
-      "finished_at_utc": "2026-12-04T02:32:28.779746Z",
+      "started_at_utc": "2026-12-04T21:02:46.951476393Z",
+      "finished_at_utc": "2026-12-04T21:02:51.745076162Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "tsc e mypy --strict passaram (251 arquivos Python)."
+      "summary": "TypeScript e mypy passaram. O mypy de produto verificou 271 arquivos."
     },
     {
       "command": "make test",
-      "started_at_utc": "2026-12-04T02:32:28.780521Z",
-      "finished_at_utc": "2026-12-04T02:33:18.206408Z",
+      "started_at_utc": "2026-12-04T21:02:46.952966219Z",
+      "finished_at_utc": "2026-12-04T21:03:40.105416027Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "unittest de arquitetura e roadmap passaram; validate_architecture_docs.py --check retornou PASS."
+      "summary": "Seis runners unittest, 272 casos no total, 1 skip. validate_architecture_docs.py --check com PASS."
     },
     {
-      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
-      "started_at_utc": "2026-12-04T02:33:18.207108Z",
-      "finished_at_utc": "2026-12-04T02:33:21.376162Z",
+      "command": ".venv/bin/python -m pytest --collect-only -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T21:02:46.952068266Z",
+      "finished_at_utc": "2026-12-04T21:02:49.299314645Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "Suíte web completa: 163 testes passaram em 9 arquivos (16 novos da GEO-0701)."
+      "summary": "35 casos contract_api coletados."
     },
     {
-      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
-      "started_at_utc": "2026-12-04T02:33:21.376823Z",
-      "finished_at_utc": "2026-12-04T02:33:21.962733Z",
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py -k 'refuses_non_loopback_bind or openapi_documents_the_cache_routes'",
+      "started_at_utc": "2026-12-04T21:02:46.952699406Z",
+      "finished_at_utc": "2026-12-04T21:02:49.721700856Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "29 testes geo passaram, incluindo o teste AST (sem engine nem Raster em application/domain)."
+      "summary": "4 passaram, 31 desmarcados. Inclui os três binds recusados e a igualdade integral com openapi.json."
     },
     {
-      "command": "make doctor",
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_gateway.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-04T21:02:46.952533203Z",
+      "finished_at_utc": "2026-12-04T21:02:48.963705811Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "104 testes geo do cache passaram nos quatro arquivos dos lotes 4a a 4d."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
       "started_at_utc": null,
       "finished_at_utc": null,
       "exit_code": null,
       "executed": false,
       "status": "PENDING_CI_RUN",
-      "summary": "Execução reservada ao CI pelo F10l."
+      "summary": "31 casos que usam TestClient pendem do CI. O seletor integral travou no sandbox, conforme previous_attempts."
     },
     {
       "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
@@ -94,111 +113,439 @@
       "summary": "Suíte completa reservada ao CI pelo F10l."
     },
     {
-      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web run e2e geo_0701_brush_poligono_e_retangulo.spec.ts",
+      "command": "make doctor",
       "started_at_utc": null,
       "finished_at_utc": null,
       "exit_code": null,
       "executed": false,
-      "status": "NOT_EXECUTED",
-      "summary": "Sandbox sem navegador."
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
     }
   ],
-  "previous_attempts": [],
+  "previous_attempts": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T20:53:47.605751Z",
+      "finished_at_utc": null,
+      "exit_code": 130,
+      "executed": true,
+      "summary": "Interrompido no primeiro TestClient, exit code 130 observado na sessão. Fim não cronometrado.",
+      "time_not_captured": true,
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T20:53:47.605811Z",
+      "finished_at_utc": "2026-12-04T20:53:47.962474Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache padrão do uv somente leitura. Repetido com UV_CACHE_DIR gravável.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T20:53:47.607466Z",
+      "finished_at_utc": "2026-12-04T20:53:47.979614Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Cache padrão do uv somente leitura. Repetido com UV_CACHE_DIR gravável.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-04T20:54:37.165242Z",
+      "finished_at_utc": "2026-12-04T20:54:37.772446Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou o brief, a matriz de file plan, occurrence_dependencies, phase-f-validation, attestation e architecture-doctor.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T20:54:37.774527Z",
+      "finished_at_utc": "2026-12-04T20:54:38.383385Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "O primeiro snapshot apresentou PASS e zero erros.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T20:54:41.084898Z",
+      "finished_at_utc": "2026-12-04T20:54:46.673415Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Passou antes do ajuste final na mensagem de bind.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T20:54:41.084933Z",
+      "finished_at_utc": "2026-12-04T20:54:50.940159Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Passou antes do ajuste final na mensagem de bind.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py -k 'refuses_non_loopback_bind or openapi'",
+      "started_at_utc": "2026-12-04T20:54:54.877207Z",
+      "finished_at_utc": "2026-12-04T20:54:56.266044Z",
+      "exit_code": 1,
+      "executed": true,
+      "summary": "3 passaram e 1 falhou: a mensagem listava ::1, que contém o bind recusado ::. Ajustada para descrever binds admitidos sem citar IP.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-04T20:54:41.084761Z",
+      "finished_at_utc": "2026-12-04T20:55:33.991867Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "4 testes de Fase F falharam porque a evidência 4e1 marcada EXISTS ainda não estava presente.",
+      "phase": "tentativa anterior do lote 4e1"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T21:01:32.570146815Z",
+      "finished_at_utc": null,
+      "exit_code": 130,
+      "executed": true,
+      "time_not_captured": true,
+      "summary": "Processo interrompido após travar no primeiro teste, sem resultado emitido."
+    },
+    {
+      "command": "timeout --kill-after=3s 8s .venv/bin/python -m pytest -q -o faulthandler_timeout=3 -m contract_api tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-04T21:02:46.954891921Z",
+      "finished_at_utc": "2026-12-04T21:02:54.959584438Z",
+      "exit_code": 124,
+      "executed": true,
+      "summary": "Exit 124. O traceback registra espera no portal do AnyIO na primeira requisição do TestClient. Nenhum caso concluído nesta tentativa."
+    }
+  ],
   "audit_counts": {
     "file_plan_rows": {
-      "before": 3100,
-      "after": 3111,
-      "reason": "11 novas linhas PHASE_F_ADMIN: domínio, adapter, brief e 8 saídas de auditoria. Os 7 paths planejados (6 DELIVERY + 1 EVIDENCE) passaram a EXISTS."
+      "before": 3152,
+      "after": 3155,
+      "reason": "Três linhas novas para dependências de autenticação, roteiro e evidência complementar."
     },
     "phase_f_admin_rows": {
-      "before": 1713,
-      "after": 1724,
-      "reason": "11 ampliações: 2 paths de runtime, 1 brief e 8 saídas geradas de auditoria."
+      "before": 1765,
+      "after": 1768,
+      "reason": "As três linhas novas usam PHASE_F_ADMIN. O review.json já constava no plano."
     },
     "repository_files": {
-      "before": 2384,
-      "after": 2393,
-      "reason": "9 novos arquivos: 3 Web, 4 Python (domínio, aplicação, adapter, teste), 1 fixture e 1 evidência."
+      "before": 2424,
+      "after": 2426,
+      "reason": "O snapshot inclui dois paths criados no lote, o roteiro e cache-aoi-4e1.json, já presente no workspace na hora do update."
     },
     "json_files_checked": {
-      "before": 515,
-      "after": 517,
-      "reason": "2 JSONs novos: manifesto da fixture e review.json."
+      "before": 525,
+      "after": 526,
+      "reason": "O snapshot inclui o JSON adicional cache-aoi-4e1.json. O review.json já existia."
     },
-    "markdown_links_checked": {
-      "before": 3421,
-      "after": 3422,
-      "reason": "1 link na issue para o bundle de evidência."
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "As ampliações são administrativas e preservam o registro DELIVERY."
+    },
+    "occurrence_dependencies_expected": {
+      "before": {
+        "file_plan_rows": 3152,
+        "PHASE_F_ADMIN": 1765,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_plan_rows": 3155,
+        "PHASE_F_ADMIN": 1768,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "Valores dos registros derivados. Apenas o total e PHASE_F_ADMIN aumentam, ambos em três."
     }
   },
   "test_counts": {
-    "pytest_geo_issue": 29,
-    "vitest_new_file": 16,
-    "vitest_full": 163,
-    "vitest_full_files": 9,
-    "e2e": "NOT_EXECUTED"
+    "pytest_contract_api_lote_4e1_collected": 35,
+    "pytest_contract_api_cases_added": 14,
+    "pytest_contract_api_passed_in_sandbox": 4,
+    "pytest_contract_api_pending_ci": 31,
+    "pytest_geo_lotes_4a_4b_4c_total": 104,
+    "pytest_full": "PENDING_CI_RUN",
+    "make_test_unittest_total": 272,
+    "make_test_unittest_skipped": 1
   },
   "criteria": {
-    "AC-GEO-0701-FR-01": "PENDING_CI_RUN",
-    "AC-GEO-0701-GATE-01": "PENDING_CI_RUN",
     "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
-    "AC-GEO-0701-GATE-03": "PASS",
     "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
     "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
   },
   "changed_files": [
     "08-delivery/briefs/GEO-0701@1.7.md",
     "08-delivery/file-plans/GEO-0701.md",
-    "08-delivery/issues/GEO-0701.md",
     "08-delivery/test-plans/GEO-0701.md",
     "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
-    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
-    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
     "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/cache-aoi-4e1.json",
     "10-audit/evidence/GEO-0701/1.7/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
-    "apps/web/e2e/geo_0701_brush_poligono_e_retangulo.spec.ts",
-    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx",
-    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.tsx",
-    "contexts/editing/adapters/geo_0701_brush_poligono_e_retangulo.py",
-    "contexts/editing/application/geo_0701_brush_poligono_e_retangulo.py",
-    "contexts/editing/domain/geo_0701_selecao_e_mascara.py",
-    "contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
-    "tests/fixtures/geo/geo-0701/manifest.json"
+    "apps/api/dependencies.py",
+    "apps/api/main.py",
+    "docs/dev/geo_0701_cache_aoi_local.md",
+    "tests/contract/api/test_geo_0701_cache_aoi.py"
   ],
-  "fixtures": {
-    "type": "GEO_NUMERIC_FIXTURE",
-    "files_on_disk": [],
-    "network": false,
-    "manifest": "tests/fixtures/geo/geo-0701/manifest.json",
-    "sha256": "e9280d62fa59e444c27fb47c5e5437e80a392692384790fbfd456559003f38a8"
-  },
   "handoff": {
-    "summary": "Seleção por retângulo, polígono e brush: domínio (SelectionError, PatchGrid, Mask), rasterização por centro de pixel (par-ímpar, borda fechada à esquerda/topo) na aplicação sem engine, adapter pyproj always_xy sem vazar causa, e componente web SelectionTools autônomo.",
+    "summary": "Opt-in estrito no entrypoint da API, bind local, identidade dev-local e roteiro PowerShell com WSL2.",
     "dependencies": [
-      "GEO-0302@1.3 (dependência derivada, sem import)"
+      "Lotes 4a a 4d de GEO-0701",
+      "FOUND-0051 pendente",
+      "Camada geo-google-satellite no web",
+      "GEO-0302@1.3, dependência documental da ocorrência"
     ],
     "adrs": [
-      "ADR-005",
-      "ADR-023",
+      "ADR-007",
+      "ADR-051",
+      "ADR-083",
       "ADR-084"
     ],
-    "contracts": "N/A. Sem rota de API nem schema novo.",
+    "contracts": "N/A. As rotas e os schemas públicos do lote 4d seguem vigentes.",
     "migrations": "N/A.",
-    "findings": "Nenhum finding de revisão separada registrado. Aguarda o OK do dono.",
-    "next_owner": "vmpipe para publicação e CI; dono para aprovação.",
-    "rollback": "Descartar o diff isolado antes da integração. Após integração, git revert do commit aprovado em branch dedicada, mantendo evidências, e repetir os seletores no CI."
+    "findings": "A revisão cruzada da tentativa anterior solicitou completar o review.json e justificar o status incremental. O seletor ASGI integral permanece pendente no CI.",
+    "next_owner": "Owner para o OK e teste local. vmpipe para publicação e CI após autorização.",
+    "rollback": "Remover GEO_DEV_LOCAL_AUTH e reiniciar. Para reverter código, isolar o diff do lote antes da integração ou fazer git revert revisado depois, preservando evidência."
   },
   "limitations": [
-    "O componente web não chama a API: não há rota no plano. A máscara em pixels é calculada só no Python (rasterize_selection); a UI mostra contagem de vértices/pontos, não de pixels.",
-    "SelectionTools não está montado na página nem em geo_0302 (fora do escopo).",
-    "O E2E Playwright (geo_0701) é NOT_EXECUTED: sandbox sem navegador.",
-    "No brush, a UI não verifica 'toda fora do patch' (o raio em pixels do patch depende da grade); o erro autoritativo é SelectionOutsidePatchError na aplicação.",
-    "A checagem de autointerseção do polígono no Python é feita sobre os vértices na grade do patch (varredura em x); a UI não a replica.",
-    "Suíte pytest completa e make doctor estão reservados ao CI (PENDING_CI_RUN). SHA256SUMS.txt não foi editado, conforme o dono."
+    "A primeira execução de contrato nesta retomada foi interrompida. O horário da interrupção não foi capturado. A repetição com timeout tem ambos os horários medidos.",
+    "O TestClient travou no portal do AnyIO no sandbox. Os 31 casos que usam esse portal, incluindo o fluxo de cache ponta a ponta com fakes, permanecem PENDING_CI_RUN.",
+    "Suíte pytest completa e make doctor permanecem PENDING_CI_RUN. GATE-04 permanece PENDING_CI_RUN.",
+    "O roteiro PowerShell pressupõe WSL2, pois o store atual usa operações POSIX. O roteiro e o acesso ao provedor real aguardam o teste no PC do Owner.",
+    "O lote é incremental. O status documental da ocorrência continua IMPLEMENTED_PENDING_CI.",
+    "Os dois arquivos finais de evidência ficam fora do mapa de hashes para evitar referências circulares e autorreferentes."
   ],
-  "recorded_at_utc": "2026-12-04T02:33:49.215194Z"
+  "recorded_at_utc": "2026-12-04T21:04:31.425206Z",
+  "writer_provenance": "Codex escreveu o lote 4e1 na tentativa anterior e, nesta retomada da mesma tarefa, completou os registros e reforçou o teste de OpenAPI.",
+  "execution_order": "Os geradores canônicos rodaram em sequência após as edições. As verificações independentes rodaram em paralelo, conforme horários medidos, e precederam a redação final das evidências.",
+  "sha256": {
+    "08-delivery/briefs/GEO-0701@1.7.md": "f021440fd83e991650b562bd2098869e1715ef88ab7c9aa4fff3fd992b21388c",
+    "08-delivery/file-plans/GEO-0701.md": "c3a750334f759494cf6ca41e5a87dd7b6b2b8e7a47fd6e66ca73b3229f1a8b26",
+    "08-delivery/test-plans/GEO-0701.md": "406d66c3b031274df4cf2bd35c319bf57f0f4163c8071951e6aab8996caaf5c9",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "8c29fdd3519cc3df8764f6f88c219f9d428c11adf7d981f9a1e1ec43033a2eca",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "92cfe97771b0ebf094ed938b7f3f39790fa3ed376fff2755c4a0a86e0e370983",
+    "10-audit/architecture-doctor.json": "a84644c33d5377d910e954731f35ee7c31853ed6795cd1f75744dd458c2bf681",
+    "10-audit/final-readiness-validation.json": "169119301d675b17ed3dd1eb99082cf349a6492e51116426f9e18ba48631242d",
+    "10-audit/occurrence_dependencies.py": "5533f325c6ca2cf4996a50a2bf8bce85df92d987d2f1f3312c8fa2c7dd38dd03",
+    "10-audit/phase-f-validation.json": "4a37eac4f6a905b2b212def0fd567439f43ceee34c3685b12d40dc20c8ed8b56",
+    "apps/api/dependencies.py": "35d0adaf0a37e62add1013c28094b8297137798ac3c015f6b3f4c35925f44929",
+    "apps/api/main.py": "f09dc6c5b82763a8c86bfda790600903e5f6e03b8de79d8378d2e5f259e04608",
+    "docs/dev/geo_0701_cache_aoi_local.md": "086490b1199aa28d7c2c00d3f8f6f65d8769c873fa9e823a77c718bf0f04b842",
+    "tests/contract/api/test_geo_0701_cache_aoi.py": "28a8992e36b28c35b263ef776148d357d107b36ad956bd1d97cc5d36dfc7f046"
+  },
+  "independent_review_pass": false,
+  "previous_review": {
+    "schema_version": "1.0.0",
+    "issue": "GEO-0701",
+    "github_issue": 169,
+    "reference": "tarefa vmpipe 49171593a8ef, Refs #169",
+    "occurrence": "GEO-0701@1.7",
+    "occurrence_role": "IMPLEMENTATION_OWNER",
+    "task": "49171593a8ef",
+    "lineage": "vmpipe:49171593a8ef",
+    "writer": "Claude/vmpipe",
+    "owner": "Editing",
+    "implementation_status": "IMPLEMENTED_PENDING_CI",
+    "closure_authority": "YES",
+    "closes_issue": false,
+    "baseline_sha": "ce6cab8f47f9443183c4bfd533fca34bb002260d",
+    "branch": "vmpipe/49171593a8ef",
+    "commit": null,
+    "pr": null,
+    "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+    "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+    "independent_review_pass": false,
+    "environment": {
+      "platform": "Linux x86_64 (sandbox vmpipe)",
+      "python": "3.12.10",
+      "node": "24.18.0",
+      "pnpm": "11.15.0",
+      "uv": "0.11.29"
+    },
+    "commands": [
+      {
+        "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+        "started_at_utc": "2026-12-04T02:32:12.915859Z",
+        "finished_at_utc": "2026-12-04T02:32:14.020494Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "Regenerou o brief e sete registros de auditoria; validate_final_readiness --update sem erros. Executados em sequência numa única janela (horários da janela, não por comando)."
+      },
+      {
+        "command": "make lint",
+        "started_at_utc": "2026-12-04T02:32:19.201417Z",
+        "finished_at_utc": "2026-12-04T02:32:23.038976Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "ESLint (max-warnings 0) e Ruff passaram."
+      },
+      {
+        "command": "make typecheck",
+        "started_at_utc": "2026-12-04T02:32:23.039626Z",
+        "finished_at_utc": "2026-12-04T02:32:28.779746Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "tsc e mypy --strict passaram (251 arquivos Python)."
+      },
+      {
+        "command": "make test",
+        "started_at_utc": "2026-12-04T02:32:28.780521Z",
+        "finished_at_utc": "2026-12-04T02:33:18.206408Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "unittest de arquitetura e roadmap passaram; validate_architecture_docs.py --check retornou PASS."
+      },
+      {
+        "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+        "started_at_utc": "2026-12-04T02:33:18.207108Z",
+        "finished_at_utc": "2026-12-04T02:33:21.376162Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "Suíte web completa: 163 testes passaram em 9 arquivos (16 novos da GEO-0701)."
+      },
+      {
+        "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
+        "started_at_utc": "2026-12-04T02:33:21.376823Z",
+        "finished_at_utc": "2026-12-04T02:33:21.962733Z",
+        "exit_code": 0,
+        "executed": true,
+        "summary": "29 testes geo passaram, incluindo o teste AST (sem engine nem Raster em application/domain)."
+      },
+      {
+        "command": "make doctor",
+        "started_at_utc": null,
+        "finished_at_utc": null,
+        "exit_code": null,
+        "executed": false,
+        "status": "PENDING_CI_RUN",
+        "summary": "Execução reservada ao CI pelo F10l."
+      },
+      {
+        "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+        "started_at_utc": null,
+        "finished_at_utc": null,
+        "exit_code": null,
+        "executed": false,
+        "status": "PENDING_CI_RUN",
+        "summary": "Suíte completa reservada ao CI pelo F10l."
+      },
+      {
+        "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web run e2e geo_0701_brush_poligono_e_retangulo.spec.ts",
+        "started_at_utc": null,
+        "finished_at_utc": null,
+        "exit_code": null,
+        "executed": false,
+        "status": "NOT_EXECUTED",
+        "summary": "Sandbox sem navegador."
+      }
+    ],
+    "previous_attempts": [],
+    "audit_counts": {
+      "file_plan_rows": {
+        "before": 3100,
+        "after": 3111,
+        "reason": "11 novas linhas PHASE_F_ADMIN: domínio, adapter, brief e 8 saídas de auditoria. Os 7 paths planejados (6 DELIVERY + 1 EVIDENCE) passaram a EXISTS."
+      },
+      "phase_f_admin_rows": {
+        "before": 1713,
+        "after": 1724,
+        "reason": "11 ampliações: 2 paths de runtime, 1 brief e 8 saídas geradas de auditoria."
+      },
+      "repository_files": {
+        "before": 2384,
+        "after": 2393,
+        "reason": "9 novos arquivos: 3 Web, 4 Python (domínio, aplicação, adapter, teste), 1 fixture e 1 evidência."
+      },
+      "json_files_checked": {
+        "before": 515,
+        "after": 517,
+        "reason": "2 JSONs novos: manifesto da fixture e review.json."
+      },
+      "markdown_links_checked": {
+        "before": 3421,
+        "after": 3422,
+        "reason": "1 link na issue para o bundle de evidência."
+      }
+    },
+    "test_counts": {
+      "pytest_geo_issue": 29,
+      "vitest_new_file": 16,
+      "vitest_full": 163,
+      "vitest_full_files": 9,
+      "e2e": "NOT_EXECUTED"
+    },
+    "criteria": {
+      "AC-GEO-0701-FR-01": "PENDING_CI_RUN",
+      "AC-GEO-0701-GATE-01": "PENDING_CI_RUN",
+      "AC-GEO-0701-GATE-02": "PENDING_CI_RUN",
+      "AC-GEO-0701-GATE-03": "PASS",
+      "AC-GEO-0701-GATE-04": "PENDING_CI_RUN",
+      "AC-GEO-0701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+    },
+    "changed_files": [
+      "08-delivery/briefs/GEO-0701@1.7.md",
+      "08-delivery/file-plans/GEO-0701.md",
+      "08-delivery/issues/GEO-0701.md",
+      "08-delivery/test-plans/GEO-0701.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+      "10-audit/architecture-doctor.json",
+      "10-audit/evidence/GEO-0701/1.7/review.json",
+      "10-audit/final-readiness-validation.json",
+      "10-audit/occurrence_dependencies.py",
+      "10-audit/phase-f-validation.json",
+      "apps/web/e2e/geo_0701_brush_poligono_e_retangulo.spec.ts",
+      "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx",
+      "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.tsx",
+      "contexts/editing/adapters/geo_0701_brush_poligono_e_retangulo.py",
+      "contexts/editing/application/geo_0701_brush_poligono_e_retangulo.py",
+      "contexts/editing/domain/geo_0701_selecao_e_mascara.py",
+      "contexts/editing/tests/geo/test_geo_0701_brush_poligono_e_retangulo.py",
+      "tests/fixtures/geo/geo-0701/manifest.json"
+    ],
+    "fixtures": {
+      "type": "GEO_NUMERIC_FIXTURE",
+      "files_on_disk": [],
+      "network": false,
+      "manifest": "tests/fixtures/geo/geo-0701/manifest.json",
+      "sha256": "e9280d62fa59e444c27fb47c5e5437e80a392692384790fbfd456559003f38a8"
+    },
+    "handoff": {
+      "summary": "Seleção por retângulo, polígono e brush: domínio (SelectionError, PatchGrid, Mask), rasterização por centro de pixel (par-ímpar, borda fechada à esquerda/topo) na aplicação sem engine, adapter pyproj always_xy sem vazar causa, e componente web SelectionTools autônomo.",
+      "dependencies": [
+        "GEO-0302@1.3 (dependência derivada, sem import)"
+      ],
+      "adrs": [
+        "ADR-005",
+        "ADR-023",
+        "ADR-084"
+      ],
+      "contracts": "N/A. Sem rota de API nem schema novo.",
+      "migrations": "N/A.",
+      "findings": "Nenhum finding de revisão separada registrado. Aguarda o OK do dono.",
+      "next_owner": "vmpipe para publicação e CI; dono para aprovação.",
+      "rollback": "Descartar o diff isolado antes da integração. Após integração, git revert do commit aprovado em branch dedicada, mantendo evidências, e repetir os seletores no CI."
+    },
+    "limitations": [
+      "O componente web não chama a API: não há rota no plano. A máscara em pixels é calculada só no Python (rasterize_selection); a UI mostra contagem de vértices/pontos, não de pixels.",
+      "SelectionTools não está montado na página nem em geo_0302 (fora do escopo).",
+      "O E2E Playwright (geo_0701) é NOT_EXECUTED: sandbox sem navegador.",
+      "No brush, a UI não verifica 'toda fora do patch' (o raio em pixels do patch depende da grade); o erro autoritativo é SelectionOutsidePatchError na aplicação.",
+      "A checagem de autointerseção do polígono no Python é feita sobre os vértices na grade do patch (varredura em x); a UI não a replica.",
+      "Suíte pytest completa e make doctor estão reservados ao CI (PENDING_CI_RUN). SHA256SUMS.txt não foi editado, conforme o dono."
+    ],
+    "recorded_at_utc": "2026-12-04T02:33:49.215194Z"
+  }
 }
