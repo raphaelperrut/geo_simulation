@@ -3135,3 +3135,7 @@ GEO-0704@1.7,GEO-0704,1.7,MODIFY_EXISTING,/10-audit/architecture-doctor.json,QA,
 GEO-0704@1.7,GEO-0704,1.7,MODIFY_EXISTING,/10-audit/final-readiness-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0704@1.7,GEO-0704,1.7,MODIFY_EXISTING,/10-audit/occurrence_dependencies.py,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0704@1.7,GEO-0704,1.7,MODIFY_EXISTING,/10-audit/phase-f-validation.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/domain/geo_0701_cache_aoi.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/application/geo_0701_cache_aoi.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0701_cache_aoi.py,QA/Geo,EXISTS,PHASE_F_ADMIN,NO
+GEO-0701@1.7,GEO-0701,1.7,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py,QA/Geo,EXISTS,PHASE_F_ADMIN,NO
