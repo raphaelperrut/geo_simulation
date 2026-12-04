@@ -167,6 +167,8 @@ export interface MapViewProps {
   readonly overlaySources?: ReadonlyMap<string, OverlayTileSource> | undefined;
   /** GEO-0703: camada de seleção (SelectionTools) montada sobre o mapa; recebe um adaptador do mapa. */
   readonly selectionLayer?: ((map: SelectionMap) => ReactNode) | undefined;
+  /** GEO-0701: reporta o zoom atual do mapa a cada mudança. */
+  readonly onZoomChange?: ((zoom: number) => void) | undefined;
 }
 
 
@@ -675,7 +677,7 @@ function selectionAdapter(mapRef: { current: MapLibreMap | null }): SelectionMap
   };
 }
 
-export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources, selectionLayer }: MapViewProps) {
+export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources, selectionLayer, onZoomChange }: MapViewProps) {
   const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const template = parseSatelliteUrl(satelliteUrl);
   const satellite = template === undefined ? undefined : satelliteTileTemplate(template);
@@ -691,6 +693,7 @@ export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySo
     const template = overlaySources?.get(id)?.template;
     return visivel && template !== undefined && overlayFailures.get(id) === template;
   });
+  useEffect(() => { onZoomChange?.(state.zoom); }, [onZoomChange, state.zoom]);
   const onZoom = (delta: 1 | -1) => {
     if (delta === 1) mapRef.current?.zoomIn();
     else mapRef.current?.zoomOut();
