@@ -1,0 +1,227 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0703",
+  "github_issue": 170,
+  "reference": "tarefa vmpipe f75b2ee7508b (Refs #170)",
+  "occurrence": "GEO-0703@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "f75b2ee7508b",
+  "lineage": "vmpipe:f75b2ee7508b",
+  "writer": "Codex/vmpipe",
+  "owner": "Editing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "scope": "BACKEND_PARTIAL",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "f894c4f976f331d3e160ec86d2d8b6b4ba81c8e1",
+  "branch": "vmpipe/f75b2ee7508b",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q -s -m geo contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py",
+      "started_at_utc": "2026-12-04T04:00:24.444440Z",
+      "finished_at_utc": "2026-12-04T04:00:25.305014Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "30 casos geo passaram. Benchmark 4096 × 4096, raio 32, em 0.274 s."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make lint",
+      "started_at_utc": "2026-12-04T04:00:35.680149Z",
+      "finished_at_utc": "2026-12-04T04:00:40.280346Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint concluídos. Cache gravável do uv."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make typecheck",
+      "started_at_utc": "2026-12-04T04:00:35.679043Z",
+      "finished_at_utc": "2026-12-04T04:00:44.224498Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript noEmit e mypy strict concluídos. Mypy verificou 254 arquivos de produto."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make audit-sync",
+      "started_at_utc": "2026-12-04T04:01:29.676717Z",
+      "finished_at_utc": "2026-12-04T04:01:30.234063Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief e sete registros de auditoria regenerados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T04:01:30.254408Z",
+      "finished_at_utc": "2026-12-04T04:01:30.839759Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Attestation documental regenerada com PASS e sem erros."
+    },
+    {
+      "command": "env UV_CACHE_DIR=/tmp/geo-0703-validation/uv make test",
+      "started_at_utc": "2026-12-04T04:01:39.059743Z",
+      "finished_at_utc": "2026-12-04T04:02:29.837049Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 casos unittest contabilizados, com 1 caso pulado. O teste de snapshot do Project exige GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING. validate_architecture_docs.py --check passou."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-04T04:00:24.445154Z",
+      "finished_at_utc": "2026-12-04T04:00:24.915351Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O uv tentou criar um lock em /var/cache/vmpipe/uv, que é somente leitura. Repetido com cache gravável."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-04T04:00:24.445819Z",
+      "finished_at_utc": "2026-12-04T04:00:24.922384Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "O uv tentou criar um lock em /var/cache/vmpipe/uv, que é somente leitura. Repetido com cache gravável."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3111,
+      "after": 3121,
+      "reason": "10 novas linhas PHASE_F_ADMIN para o domínio, o brief e oito saídas da auditoria."
+    },
+    "phase_f_admin_rows": {
+      "before": 1724,
+      "after": 1734,
+      "reason": "As 10 ampliações do file plan são administrativas."
+    },
+    "repository_files": {
+      "before": 2393,
+      "after": 2398,
+      "reason": "5 novos arquivos: domínio, aplicação, teste, fixture e evidência."
+    },
+    "json_files_checked": {
+      "before": 517,
+      "after": 519,
+      "reason": "2 JSONs novos: manifesto da fixture e review.json."
+    },
+    "markdown_links_checked": {
+      "before": 3422,
+      "after": 3423,
+      "reason": "1 link novo na issue para a evidência parcial."
+    },
+    "planned_file_rows": {
+      "before": 3111,
+      "after": 3121,
+      "reason": "As 10 novas linhas do file plan entram no total da matriz."
+    }
+  },
+  "test_counts": {
+    "pytest_geo_issue": 30,
+    "web": "PENDING_CI_RUN"
+  },
+  "benchmark_seconds": 0.274,
+  "criteria": {
+    "AC-GEO-0703-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0703-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0703-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0703-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0703-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0703-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0703@1.7.md",
+    "08-delivery/file-plans/GEO-0703.md",
+    "08-delivery/issues/GEO-0703.md",
+    "08-delivery/test-plans/GEO-0703.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0703/1.7/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/application/geo_0703_editor_de_mascara.py",
+    "contexts/editing/domain/geo_0703_operacoes_de_mascara.py",
+    "contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py",
+    "tests/fixtures/geo/geo-0703/manifest.json"
+  ],
+  "fixtures": {
+    "type": "GEO_NUMERIC_FIXTURE",
+    "network": false,
+    "manifest": "tests/fixtures/geo/geo-0703/manifest.json",
+    "sha256": "6acfe6dbc41c4dc8ccef30ea41f3435600303e01c5fc8a450d0b9cdf93e651be"
+  },
+  "sha256": {
+    "08-delivery/briefs/GEO-0703@1.7.md": "728b762f37ac020679d2d41c26a7e52c0bbfc00664d43b5e9951ca766e5dd59d",
+    "08-delivery/file-plans/GEO-0703.md": "f17ae04228eee00ce511faa39ba81abe7786ccc3228707918b008d3d57516f56",
+    "08-delivery/issues/GEO-0703.md": "19adc6fe5c3c255270c516da236325c00643718a17bea31018357690af477291",
+    "08-delivery/test-plans/GEO-0703.md": "c20ea46e7b6584b40a76d042d9068fa7e13cd203cd5ba47872b2b7a5aebdf78c",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "21a3790ef7568dcf2c68e8e6bb5cf355fdc2ec4b159ede96288d988a5fc61af8",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "60619b3fc8d5e57f8a6492fcd15fcc736e29d30ac396965f5334dd6b746fe37e",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "9a2f86e7cbae90d24919a49c6268f3734f469d3fc25ad30f95dfde1b3a9dd97f",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "44b2af77082548bfd09e2632c9c6d24e6faab63b0fde192db67d09c055bec4f6",
+    "10-audit/architecture-doctor.json": "0369a37dd2712e719a35972c51a3a18fe7f741125b63a5ee0e4aaa0729454170",
+    "10-audit/final-readiness-validation.json": "13fe1bb3039021f3a8f4c3db878f3c5ee2ea88324f9b9e461477d78981a99d10",
+    "10-audit/occurrence_dependencies.py": "e06f83d6709412d1d01f80804f7607ac78daddde251ac43f77089d0c2e5cab6e",
+    "10-audit/phase-f-validation.json": "1f78637630e9c03470665063e494bb99614182d7ed2a3c25bcd074579f2de966",
+    "contexts/editing/application/geo_0703_editor_de_mascara.py": "fcba859fbb2a11e6068b79f990993bbae60dc4a5b49d1498fab2542b066b71fa",
+    "contexts/editing/domain/geo_0703_operacoes_de_mascara.py": "e0ccf4061da09e32f39351b3b74b7f9483f5799fea135ed2f55d951463c0c78d",
+    "contexts/editing/tests/geo/test_geo_0703_editor_de_mascara.py": "7f106d3f46abb561ee705f35f8955e751d1fc9b1c153155db290ca3b0aced2cb",
+    "tests/fixtures/geo/geo-0703/manifest.json": "6acfe6dbc41c4dc8ccef30ea41f3435600303e01c5fc8a450d0b9cdf93e651be"
+  },
+  "handoff": {
+    "summary": "Operações imutáveis de máscara, EditPlan ordenado e fechamento seguido de abertura com disco binário.",
+    "dependencies": [
+      "GEO-0701@1.7, PR #433, para Mask, PatchGrid, seleções e port de CRS."
+    ],
+    "adrs": [
+      "ADR-005",
+      "ADR-023",
+      "ADR-041",
+      "ADR-084"
+    ],
+    "contracts": "N/A. API e Banco são N/A na issue. O plano serializável usa tipos internos de Editing.",
+    "migrations": "N/A. Operações em memória.",
+    "findings": "Revisão cruzada por IA, aprovação do Owner e publicação seguem pendentes.",
+    "next_owner": "Owner para aprovação e vmpipe para publicação e CI.",
+    "rollback": "Antes de integrar, descartar o diff isolado da tarefa. Após integração, usar git revert em branch dedicada com revisão, preservar a evidência e repetir as validações. Sem efeitos em dados persistidos."
+  },
+  "limitations": [
+    "web/editor na tarefa 2b",
+    "Suíte pytest completa e make doctor em PENDING_CI_RUN.",
+    "Evidência parcial do backend. Commit, PR e CI a cargo do vmpipe."
+  ],
+  "recorded_at_utc": "2026-12-04T04:03:18.767355Z"
+}
