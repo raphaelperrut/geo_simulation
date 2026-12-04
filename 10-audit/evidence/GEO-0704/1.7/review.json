@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0704",
+  "github_issue": 171,
+  "reference": "tarefa vmpipe 6385c014c14d, Refs #171",
+  "occurrence": "GEO-0704@1.7",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "6385c014c14d",
+  "lineage": "vmpipe:6385c014c14d",
+  "writer": "Codex (GPT-6)",
+  "owner": "Editing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "BACKEND_EDITING",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "05202fd665c10f5481f86e492b54fd62475ccc26",
+  "branch": "vmpipe/6385c014c14d",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0 (toolchain fixado)",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29 (toolchain fixado)"
+  },
+  "commands": [
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv .venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_0704_export_de_mascara.py",
+      "started_at_utc": "2026-12-04T14:28:20.048780Z",
+      "finished_at_utc": "2026-12-04T14:28:21.100983Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passed in 0.56s."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv make typecheck",
+      "started_at_utc": "2026-12-04T14:28:20.049202Z",
+      "finished_at_utc": "2026-12-04T14:28:23.116438Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript noEmit concluído e mypy strict sem erros em 260 arquivos de produto."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv make lint",
+      "started_at_utc": "2026-12-04T14:28:20.049343Z",
+      "finished_at_utc": "2026-12-04T14:28:24.594129Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint concluídos com exit 0."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv .venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-04T14:29:15.591899Z",
+      "finished_at_utc": "2026-12-04T14:29:16.992114Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registro de 162 contratos sincronizado, sem erros e sem diff no catálogo."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv make audit-sync",
+      "started_at_utc": "2026-12-04T14:29:20.498456Z",
+      "finished_at_utc": "2026-12-04T14:29:21.071132Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief e sete registros de auditoria regenerados."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-04T14:29:23.134363Z",
+      "finished_at_utc": "2026-12-04T14:29:23.728568Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Prontidão documental PASS, zero erros. O cutoff precede o review."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv make test",
+      "started_at_utc": "2026-12-04T14:29:25.425084Z",
+      "finished_at_utc": "2026-12-04T14:30:15.659581Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Quatro testes da Fase F falharam porque o review listado como EXISTS ainda precisava ser materializado após os geradores."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/geo-0704-uv make test",
+      "started_at_utc": "2026-12-04T14:31:01.631384Z",
+      "finished_at_utc": "2026-12-04T14:31:52.621148Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 casos unittest contabilizados, 271 passaram e 1 foi pulado. O snapshot do Project exige GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING. validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR conforme decisão do Owner."
+    },
+    {
+      "command": "make test-pytest",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR conforme decisão do Owner."
+    }
+  ],
+  "test_counts": {
+    "pytest_geo_issue": 13,
+    "pytest_geo_issue_passed": 13,
+    "make_test_total": 272,
+    "make_test_passed": 271,
+    "make_test_skipped": 1,
+    "full_pytest_and_doctor": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-0704-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0704-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0704-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0704-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0704-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0704-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0704@1.7.md",
+    "08-delivery/file-plans/GEO-0704.md",
+    "08-delivery/issues/GEO-0704.md",
+    "08-delivery/test-plans/GEO-0704.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0704/1.7/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/adapters/geo_0704_geotiff.py",
+    "contexts/editing/adapters/geo_0704_png.py",
+    "contexts/editing/adapters/geo_0704_temp_session.py",
+    "contexts/editing/application/geo_0704_export_de_mascara.py",
+    "contexts/editing/domain/geo_0704_export_errors.py",
+    "contexts/editing/tests/geo/test_geo_0704_export_de_mascara.py",
+    "tests/fixtures/geo/geo-0704/manifest.json"
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3123,
+      "after": 3136,
+      "reason": "13 novas linhas PHASE_F_ADMIN. As linhas preexistentes de aplicação, teste, fixture e evidência foram reconciliadas sem mudar o total dessas categorias."
+    },
+    "phase_f_admin_rows": {
+      "before": 1736,
+      "after": 1749,
+      "reason": "4 caminhos novos de código de Editing, 1 brief atualizado e 8 registros de auditoria gerados."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "Aplicação e teste renomeados, fixture materializada e mesmas 3 linhas de entrega."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "O review ocupa a linha de evidência já planejada."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os caminhos novos e renomeados são exclusivos."
+    },
+    "resolved_file_collisions": {
+      "before": 75,
+      "after": 75,
+      "reason": "O registro de colisões não precisou ser alterado."
+    },
+    "occurrence_dependencies_expected_counts": {
+      "before": {
+        "file_rows": 3123,
+        "PHASE_F_ADMIN": 1736,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "after": {
+        "file_rows": 3136,
+        "PHASE_F_ADMIN": 1749,
+        "DELIVERY": 1104,
+        "EVIDENCE": 283
+      },
+      "reason": "O gerador aplica ao validador as 13 novas linhas PHASE_F_ADMIN e o novo total da matriz. DELIVERY e EVIDENCE preservam os totais."
+    },
+    "planned_file_rows": {
+      "before": 3123,
+      "after": 3136,
+      "reason": "As 13 novas linhas administrativas são incluídas no total da matriz."
+    },
+    "repository_files": {
+      "before": 2401,
+      "after": 2408,
+      "reason": "6 arquivos Python da issue e 1 manifest existentes no cutoff do update, antes da criação do review."
+    },
+    "json_files_checked": {
+      "before": 519,
+      "after": 520,
+      "reason": "O manifest é o JSON adicional no cutoff. O review é gerado após esse comando e adiciona um segundo JSON à árvore final."
+    },
+    "csv_files_checked": {
+      "before": 44,
+      "after": 44,
+      "reason": "As matrizes atualizadas já existiam."
+    },
+    "markdown_links_checked": {
+      "before": 3423,
+      "after": 3423,
+      "reason": "Os documentos novos ou atualizados não mudaram o total de links locais."
+    }
+  },
+  "fixtures": {
+    "manifest": "tests/fixtures/geo/geo-0704/manifest.json",
+    "synthetic": true,
+    "sha256": "4d0884e5d35b473feed40ee84dc10334dc80a6dc0004a2a22da9286ac07b2f42"
+  },
+  "rollback": "Antes da integração, descartar o diff isolado da tarefa. Após integração, reverter o commit em branch dedicada com review. Migrações e dados persistidos são N/A.",
+  "next_owner": "Owner humano para revisão do diff e autorização de publicação.",
+  "recorded_at_utc": "2026-12-04T14:32:09.775629Z"
+}
