@@ -229,3 +229,15 @@ def test_domain_and_application_do_not_import_celery_or_redis(layer: str) -> Non
                 else []
             )
             assert not any(n.split(".")[0] in {"celery", "redis", "kombu"} for n in names), path
+
+
+def test_celery_app_declares_workload_queues_as_kombu_queues() -> None:
+    from kombu import Queue
+
+    from workers.main import load_redis_adapter
+
+    app = load_redis_adapter().build_celery_app("redis://127.0.0.1:6379/0")
+    declared = app.conf.task_queues
+    assert all(isinstance(queue, Queue) for queue in declared)
+    assert [queue.name for queue in declared] == list(QUEUES)
+    assert set(app.amqp.queues) == set(QUEUES)  # Celery builds its queue map without a broker

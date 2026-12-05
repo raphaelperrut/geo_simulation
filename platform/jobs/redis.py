@@ -13,6 +13,7 @@ from uuid import UUID
 
 import yaml  # type: ignore[import-untyped]
 from celery import Celery
+from kombu import Queue
 from kombu.exceptions import KombuError
 from redis.exceptions import RedisError
 
@@ -50,7 +51,7 @@ def build_celery_app(url: str | None = None, *, config: dict[str, Any] | None = 
         worker_prefetch_multiplier=int(worker["prefetch_multiplier"]),
         worker_concurrency=int(worker["concurrency"]),
         task_default_queue="cpu",
-        task_queues=list(settings["queues"]),
+        task_queues=[Queue(name) for name in settings["queues"]],
         task_ignore_result=True,
         broker_connection_retry_on_startup=True,
         broker_transport_options={"socket_connect_timeout": 2, "socket_timeout": 2},
