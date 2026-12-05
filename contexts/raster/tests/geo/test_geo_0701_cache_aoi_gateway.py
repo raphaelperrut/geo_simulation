@@ -290,7 +290,18 @@ def test_default_connector_pins_socket_and_preserves_verified_tls_host(
     tls_context.wrap_socket.assert_called_once_with(raw_socket, server_hostname=HOST)
     secured_socket.settimeout.assert_called_once_with(10)
     assert connection.sock is secured_socket
-    connection.request.assert_called_once_with("GET", "/3/4/5?scale=2", headers={"Host": HOST})
+    connection.request.assert_called_once_with(
+        "GET",
+        "/3/4/5?scale=2",
+        headers={
+            "Host": HOST,
+            "User-Agent": "GeoSimulation/0.1",
+            "Accept": "image/png, image/jpeg, image/webp",
+        },
+    )
+    sent = connection.request.call_args.kwargs["headers"]
+    assert set(sent) == {"Host", "User-Agent", "Accept"}
+    assert all("\r" not in v and "\n" not in v for v in sent.values())
     connection.close.assert_called_once_with()
 
 

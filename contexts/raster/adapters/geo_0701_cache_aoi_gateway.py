@@ -16,12 +16,14 @@ from contexts.raster.domain.geo_0701_cache_aoi import (
     CONNECT_TIMEOUT_S,
     MAX_TILE_BYTES,
     READ_TIMEOUT_S,
+    TILE_USER_AGENT,
     DisallowedHostError,
     InvalidTileResponseError,
     UnsafeDestinationError,
 )
 
 IPAddress = ipaddress.IPv4Address | ipaddress.IPv6Address
+_TILE_ACCEPT = "image/png, image/jpeg, image/webp"
 _TILE_FIELD = re.compile(r"\{[zxy]\}")
 
 
@@ -99,7 +101,15 @@ def _connect(
             connection = http.client.HTTPConnection(host, port)
             connection.sock = secured
             try:
-                connection.request("GET", target, headers={"Host": _host_header(host, port)})
+                connection.request(
+                    "GET",
+                    target,
+                    headers={
+                        "Host": _host_header(host, port),
+                        "User-Agent": TILE_USER_AGENT,
+                        "Accept": _TILE_ACCEPT,
+                    },
+                )
                 with connection.getresponse() as response:
                     yield response
             finally:
