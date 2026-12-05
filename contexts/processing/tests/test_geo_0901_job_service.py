@@ -1,0 +1,231 @@
+"""GEO-0901: job service and noop_check worker over in-memory fakes (no Redis, no Postgres)."""
+
+import ast
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from uuid import UUID
+
+import pytest
+
+from contexts.processing.application.geo_0901_job_service import (
+    QUEUES,
+    IdempotencyConflictError,
+    JobNotFoundError,
+    JobRecord,
+    JobService,
+    JobVersionConflictError,
+    QueueUnavailableError,
+    RetryNotAllowedError,
+    new_uuid7,
+)
+from contexts.processing.domain.job_state_machine import InvalidTransitionError
+from workers.main import SKIPPED, execute_job
+
+pytestmark = pytest.mark.unit
+
+T0 = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
+TENANT, OTHER_TENANT, ORG = new_uuid7(), new_uuid7(), new_uuid7()
+ROOT = Path(__file__).resolve().parents[3]
+
+
+class FakeRepository:
+    def __init__(self) -> None:
+        self.rows: dict[UUID, JobRecord] = {}
+
+    def insert(self, record: JobRecord) -> None:
+        self.rows[record.job_id] = record
+
+    def get(self, tenant_id: UUID, job_id: UUID) -> JobRecord | None:
+        row = self.rows.get(job_id)
+        return row if row is not None and row.tenant_id == tenant_id else None
+
+    def find_by_idempotency_key(self, tenant_id: UUID, idempotency_key: str) -> JobRecord | None:
+        for row in self.rows.values():
+            if row.tenant_id == tenant_id and row.job.idempotency_key == idempotency_key:
+                return row
+        return None
+
+    def save(self, record: JobRecord, expected_version: int) -> None:
+        current = self.rows.get(record.job_id)
+        if current is None or current.version != expected_version:
+            raise JobVersionConflictError("stale")
+        self.rows[record.job_id] = record
+
+    def list_lease_expired(self, now: datetime) -> list[JobRecord]:
+        return [
+            r
+            for r in self.rows.values()
+            if r.state in ("RUNNING", "CANCEL_REQUESTED")
+            and r.lease_expires_at is not None
+            and r.lease_expires_at <= now
+        ]
+
+
+@dataclass
+class FakeQueue:
+    sent: list[tuple[UUID, str]] = field(default_factory=list)
+    revoked: list[UUID] = field(default_factory=list)
+    down: bool = False
+
+    def enqueue(self, tenant_id: UUID, job_id: UUID, queue: str) -> None:
+        if self.down:
+            raise QueueUnavailableError("down")
+        self.sent.append((job_id, queue))
+
+    def cancel(self, tenant_id: UUID, job_id: UUID) -> None:
+        if self.down:
+            raise QueueUnavailableError("down")
+        self.revoked.append(job_id)
+
+
+def make() -> tuple[JobService, FakeRepository, FakeQueue]:
+    repo, queue = FakeRepository(), FakeQueue()
+    return JobService(repo, queue), repo, queue
+
+
+def create(
+    service: JobService,
+    key: str = "key-00000001",
+    job_type: str = "noop_check",
+    tenant: UUID = TENANT,
+    **kwargs: int,
+) -> JobRecord:
+    return service.create_job(
+        tenant_id=tenant,
+        organization_id=ORG,
+        project_id=None,
+        job_type=job_type,
+        queue="cpu",
+        payload={"a": 1},
+        idempotency_key=key,
+        now=T0,
+        **kwargs,
+    )
+
+
+def test_queues_are_constants_per_workload() -> None:
+    assert QUEUES == ("cpu", "gpu", "export", "analysis", "maintenance")
+
+
+def test_create_persists_then_queues_and_replays_idempotently() -> None:
+    service, repo, queue = make()
+    record = create(service)
+    assert record.state == "QUEUED"
+    assert repo.rows[record.job_id].state == "QUEUED"
+    assert queue.sent == [(record.job_id, "cpu")]
+    assert create(service).job_id == record.job_id
+    assert len(queue.sent) == 1
+    with pytest.raises(IdempotencyConflictError):
+        create(service, job_type="other_type")
+
+
+def test_broker_down_keeps_authoritative_state() -> None:
+    service, repo, queue = make()
+    queue.down = True
+    record = create(service)
+    assert repo.rows[record.job_id].state == "QUEUED"
+    queue.down = False
+    service.republish(TENANT, record.job_id)
+    assert queue.sent == [(record.job_id, "cpu")]
+
+
+def test_tenant_isolation() -> None:
+    service, _, _ = make()
+    record = create(service)
+    with pytest.raises(JobNotFoundError):
+        service.get_status(OTHER_TENANT, record.job_id)
+    with pytest.raises(JobNotFoundError):
+        service.request_cancel(OTHER_TENANT, record.job_id)
+    assert create(service, tenant=OTHER_TENANT).job_id != record.job_id
+
+
+def test_cancel_before_start_cancels_and_worker_skips() -> None:
+    service, _, queue = make()
+    record = create(service)
+    assert service.request_cancel(TENANT, record.job_id, T0).state == "CANCELLED"
+    assert queue.revoked == [record.job_id]
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == SKIPPED
+    assert service.request_cancel(TENANT, record.job_id, T0).state == "CANCELLED"
+
+
+def test_worker_runs_noop_check_to_succeeded() -> None:
+    service, repo, _ = make()
+    record = create(service)
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "SUCCEEDED"
+    done = repo.rows[record.job_id]
+    assert (done.attempts, done.worker_id, done.completion_disposition) == (1, None, "NORMAL")
+
+
+def test_cancel_during_run_is_confirmed_by_the_executor() -> None:
+    service, repo, _ = make()
+    record = create(service)
+
+    def hook(checkpoint: str) -> None:
+        if checkpoint == "BEFORE_MODEL_LOAD":
+            service.request_cancel(TENANT, record.job_id, T0)
+            assert repo.rows[record.job_id].state == "CANCEL_REQUESTED"
+
+    assert execute_job(service, TENANT, record.job_id, "w1", step_hook=hook, now=lambda: T0) == (
+        "CANCELLED"
+    )
+
+
+def test_retry_only_after_failure_until_max_attempts() -> None:
+    service, repo, queue = make()
+    record = create(service, job_type="unknown_type", max_attempts=2)
+    with pytest.raises(RetryNotAllowedError):
+        service.retry(TENANT, record.job_id, T0)
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "FAILED"
+    assert repo.rows[record.job_id].error_code == "UNSUPPORTED_JOB_TYPE"
+    retried = service.retry(TENANT, record.job_id, T0)
+    assert (retried.state, retried.attempts, retried.error_code) == ("QUEUED", 1, None)
+    assert len(queue.sent) == 2
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "FAILED"
+    assert repo.rows[record.job_id].attempts == 2
+    with pytest.raises(RetryNotAllowedError):
+        service.retry(TENANT, record.job_id, T0)
+
+
+def test_expire_leases_times_out_running_jobs() -> None:
+    service, repo, _ = make()
+    record = create(service, timeout_seconds=60)
+    running = service.start(TENANT, record.job_id, "w1", T0)
+    assert running is not None and running.lease_expires_at == T0 + timedelta(seconds=60)
+    assert service.expire_leases(T0 + timedelta(seconds=59)) == []
+    expired = service.expire_leases(T0 + timedelta(seconds=60))
+    assert [r.state for r in expired] == ["TIMED_OUT"]
+    assert repo.rows[record.job_id].worker_id is None
+    retried = service.retry(TENANT, record.job_id, T0)
+    assert retried.state == "QUEUED"
+
+
+def test_late_worker_cannot_overwrite_timed_out_job() -> None:
+    service, repo, _ = make()
+    record = create(service, timeout_seconds=1)
+    service.start(TENANT, record.job_id, "w1", T0)
+    service.expire_leases(T0 + timedelta(seconds=5))
+    with pytest.raises(InvalidTransitionError):
+        service.finish_success(TENANT, record.job_id, T0)
+    assert repo.rows[record.job_id].state == "TIMED_OUT"
+
+
+def test_stale_version_is_a_clear_conflict() -> None:
+    service, repo, _ = make()
+    record = create(service)
+    with pytest.raises(JobVersionConflictError):
+        repo.save(record, record.version - 1)
+
+
+@pytest.mark.parametrize("layer", ["domain", "application"])
+def test_domain_and_application_do_not_import_celery_or_redis(layer: str) -> None:
+    for path in (ROOT / "contexts/processing" / layer).glob("*.py"):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            names = (
+                [a.name for a in node.names]
+                if isinstance(node, ast.Import)
+                else [node.module or ""]
+                if isinstance(node, ast.ImportFrom)
+                else []
+            )
+            assert not any(n.split(".")[0] in {"celery", "redis", "kombu"} for n in names), path

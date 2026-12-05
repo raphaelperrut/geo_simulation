@@ -1,7 +1,7 @@
 .PHONY: help setup doctor lint format format-check typecheck test test-pytest modularity security-baseline supply-chain audit-sync
 
 PNPM := corepack pnpm@11.15.0
-PRODUCT_PYTHON := contexts apps infra platform tests
+PRODUCT_PYTHON := contexts apps infra platform tests workers
 UV_RUN := uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python
 
 help:
