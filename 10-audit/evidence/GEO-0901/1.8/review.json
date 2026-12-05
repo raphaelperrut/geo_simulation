@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0901",
+  "github_issue": 172,
+  "reference": "tarefa vmpipe bcc48097de69, Refs #172",
+  "occurrence": "GEO-0901@1.8",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "bcc48097de69",
+  "lineage": "vmpipe:bcc48097de69",
+  "writer": "Claude/vmpipe",
+  "owner": "Processing",
+  "scope": "PARTIAL_BACKEND_LOT_1A",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "d8681bcfdea16584b28afce546c9588a9ed879b0",
+  "branch": "vmpipe/bcc48097de69",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-05T22:58:56.264123Z",
+      "finished_at_utc": "2026-12-05T22:58:57.358601Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou o brief e sete registros de auditoria; validate_final_readiness --update sem erros (status PASS). Segunda execução, depois de criar o review.json, porque os contadores de arquivos o incluem; a primeira (22:58:44Z a 22:58:45Z) deu o mesmo resultado, exceto repository_files e json_files_checked."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-05T22:59:01.299489Z",
+      "finished_at_utc": "2026-12-05T22:59:05.748243Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint (max-warnings 0) e Ruff (contexts apps infra platform tests workers) passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-05T22:59:05.749599Z",
+      "finished_at_utc": "2026-12-05T22:59:08.329499Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc e mypy --strict passaram (278 arquivos Python)."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-05T22:59:08.330978Z",
+      "finished_at_utc": "2026-12-05T22:59:57.934932Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest de arquitetura e roadmap passaram; validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py",
+      "started_at_utc": "2026-12-05T22:59:57.936343Z",
+      "finished_at_utc": "2026-12-05T22:59:58.659296Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 testes unitários passaram, incluindo o teste AST (domain e application sem celery, redis e kombu)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rs -m integration_database tests/integration/jobs/test_redis_worker.py",
+      "started_at_utc": "2026-12-05T22:59:58.660730Z",
+      "finished_at_utc": "2026-12-05T22:59:59.323795Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "7 testes pulados com skip explícito (sem GEO_TEST_REDIS_URL e sem GEO0202_TEST_DATABASE=1). NOT_EXECUTED no sandbox: Redis e Postgres reais só no CI."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rs tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-12-05T22:59:59.325197Z",
+      "finished_at_utc": "2026-12-05T22:59:59.786498Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 passaram e 8 pularam (os que exigem o PostGIS do CI). O teste de ordem das migrações (lista com a 0009) executou e passou; o ledger e a lista de tabelas só rodam no CI."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução reservada ao CI pelo F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pelo F10l."
+    },
+    {
+      "command": "pytest -m integration_database tests/integration/jobs/test_redis_worker.py (Redis e Postgres reais)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "NOT_EXECUTED no sandbox; o CI do PR (GEO_TEST_REDIS_URL e PostGIS) é a evidência."
+    },
+    {
+      "command": "pytest -m contract_api (rotas da API)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "summary": "Pertence ao lote 1b; as rotas, os schemas e o teste de contrato não fazem parte deste diff."
+    }
+  ],
+  "previous_attempts": [],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3163,
+      "after": 3181,
+      "reason": "18 novas linhas PHASE_F_ADMIN: 5 de runtime e teste de Processing, 4 MODIFY_EXISTING fora do 10-audit, 1 brief e 8 saídas geradas de auditoria. As 4 linhas DELIVERY de runtime e teste e a 1 linha EVIDENCE passaram a EXISTS sem mudar a contagem; as 3 linhas DELIVERY de API continuam PLANNED_NOT_CREATED."
+    },
+    "phase_f_admin_rows": {
+      "before": 1776,
+      "after": 1794,
+      "reason": "18 ampliações PHASE_F_ADMIN; ajustou as contagens esperadas em 10-audit/occurrence_dependencies.py (3163 para 3181 linhas e PHASE_F_ADMIN 1776 para 1794; DELIVERY=1104 e EVIDENCE=283 inalterados)."
+    },
+    "repository_files": {
+      "before": 2430,
+      "after": 2440,
+      "reason": "10 arquivos novos: migração 0009, repositório, serviço, teste unitário, __init__ do pacote de integração, platform/jobs/redis.py, workers/main.py, config/worker.yaml, test_redis_worker.py e o review.json."
+    },
+    "json_files_checked": {
+      "before": 527,
+      "after": 528,
+      "reason": "1 JSON novo: o review.json."
+    },
+    "markdown_links_checked": {
+      "before": 3423,
+      "after": 3423,
+      "reason": "Nenhum link novo nos documentos alterados."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "Nenhuma colisão DELIVERY criada ou removida."
+    }
+  },
+  "test_counts": {
+    "pytest_unit_issue": 13,
+    "pytest_integration_issue": 7,
+    "pytest_integration_issue_executed": 0,
+    "integration_status": "NOT_EXECUTED"
+  },
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "Makefile",
+    "config/worker.yaml",
+    "contexts/processing/adapters/persistence/geo_0901_processing_job_repository.py",
+    "contexts/processing/application/geo_0901_job_service.py",
+    "contexts/processing/tests/test_geo_0901_job_service.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0009_geo_0901_configurar_redis_worker.sql",
+    "platform/jobs/redis.py",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/jobs/__init__.py",
+    "tests/integration/jobs/test_redis_worker.py",
+    "workers/main.py"
+  ],
+  "handoff": {
+    "summary": "Lote 1a (backend): migração 0009 com tenant_local.processing_job (estado autoritativo, CAS por version), repositório PostgreSQL com escopo de tenant, serviço de aplicação (create_job com idempotência, get_status, request_cancel cooperativo, retry até max_attempts, expire_leases) sobre a máquina de estados FOUND-0022, adapter Celery/Redis com filas por workload, acks_late e prefetch 1, e worker noop_check que respeita o CancelToken.",
+    "dependencies": [
+      "GEO-0201@1.2",
+      "FOUND-0019@A0.2",
+      "FOUND-0020@A0.2"
+    ],
+    "adrs": [
+      "ADR-002",
+      "ADR-084"
+    ],
+    "rollback": "Reverter o commit; o SQL da 0009 traz o rollback manual comentado (DROP TABLE e DELETE do ledger), válido só em scaffold local vazio."
+  },
+  "limitations": [
+    "Entrega parcial: rotas, schemas e teste de contrato da API (3 linhas DELIVERY) ficam para o lote 1b; closes_issue é false e a issue permanece aberta.",
+    "Os 7 testes de integração com Redis e Postgres reais não executaram no sandbox (skip explícito); o CI do PR é a evidência. A migração 0009 não foi aplicada em um PostgreSQL real aqui.",
+    "Retry reinicia o mesmo Job em QUEUED como novo attempt sem usar o mapa de transições, porque FAILED e TIMED_OUT são terminais; o log de transições e os rótulos do ciclo de vida são da GEO-0902.",
+    "Falha do broker ao enfileirar mantém o job QUEUED no Postgres; a republicação é manual via JobService.republish e não há varredura automática.",
+    "platform/jobs/redis.py é carregado por caminho (importlib) porque o nome platform colide com a stdlib; o Makefile passou a incluir workers em PRODUCT_PYTHON (ampliação registrada no file plan).",
+    "Dívida herdada do lru_cache do Transformer do pyproj (thread-safety) é candidata e está fora deste lote: o worker só roda noop_check.",
+    "Suíte pytest completa e make doctor ficam PENDING_CI_RUN (F10l)."
+  ],
+  "recorded_at_utc": "2026-12-05T23:00:27.140761Z"
+}

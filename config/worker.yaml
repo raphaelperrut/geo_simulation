@@ -1,0 +1,20 @@
+# GEO-0901: worker configuration (no secrets; the broker URL comes from GEO_REDIS_URL).
+broker:
+  url_env: GEO_REDIS_URL
+  test_url_env: GEO_TEST_REDIS_URL
+queues:
+  - cpu
+  - gpu
+  - export
+  - analysis
+  - maintenance
+worker:
+  concurrency: 1
+  prefetch_multiplier: 1
+  acks_late: true
+  lease_seconds: 300
+jobs:
+  default_timeout_seconds: 300
+  default_max_attempts: 3
+  retry:
+    max_attempts: 3
