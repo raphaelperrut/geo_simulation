@@ -36,6 +36,11 @@ audit = [
   "jsonschema==4.26.0",
   "PyYAML==6.0.3",
 ]
+jobs = [
+  "celery==5.7.0",
+  "celery-types==0.26.0",
+  "redis==8.2.0",
+]
 
 [tool.ruff]
 line-length = 100
