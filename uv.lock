@@ -235,7 +235,6 @@ audit = [
     { name = "pyyaml" },
 ]
 dev = [
-    { name = "celery-types" },
     { name = "import-linter" },
     { name = "mypy" },
     { name = "pytest" },
@@ -243,6 +242,7 @@ dev = [
 ]
 jobs = [
     { name = "celery" },
+    { name = "celery-types" },
     { name = "redis" },
 ]
 postgres = [
@@ -268,7 +268,6 @@ audit = [
     { name = "pyyaml", specifier = "==6.0.3" },
 ]
 dev = [
-    { name = "celery-types", specifier = "==0.26.0" },
     { name = "import-linter", specifier = "==2.13" },
     { name = "mypy", specifier = "==2.3.0" },
     { name = "pytest", specifier = "==9.2.0" },
@@ -276,6 +275,7 @@ dev = [
 ]
 jobs = [
     { name = "celery", specifier = "==5.7.0" },
+    { name = "celery-types", specifier = "==0.26.0" },
     { name = "redis", specifier = "==8.2.0" },
 ]
 postgres = [{ name = "psycopg", specifier = "==3.3.9" }]

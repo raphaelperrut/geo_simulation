@@ -13,7 +13,6 @@ python-preference = "only-system"
 
 [dependency-groups]
 dev = [
-  "celery-types==0.26.0",
   "import-linter==2.13",
   "mypy==2.3.0",
   "pytest==9.2.0",
@@ -39,6 +38,7 @@ audit = [
 ]
 jobs = [
   "celery==5.7.0",
+  "celery-types==0.26.0",
   "redis==8.2.0",
 ]
 
