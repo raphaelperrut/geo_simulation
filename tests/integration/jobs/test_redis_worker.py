@@ -137,6 +137,28 @@ def test_expired_lease_times_out(
     assert service.get_status(tenant, record.job_id).state == "TIMED_OUT"
 
 
+def test_sweep_recovers_stalled_pending_and_times_out_expired_lease(
+    transactions: TransactionManager, app: Celery, tenant: UUID
+) -> None:
+    from dataclasses import replace
+
+    repository = ProcessingJobRepository(transactions)
+    service = JobService(repository, load_redis_adapter().CeleryJobQueue(app))
+    stalled = _create(service, tenant)
+    job = replace(stalled.job, state="PENDING", version=stalled.version + 1)
+    pending = replace(stalled, job=job)
+    repository.save(pending, stalled.version)
+    leased = _create(service, tenant, timeout_seconds=1)
+    started = datetime.now(UTC)
+    assert service.start(tenant, leased.job_id, "worker-it", started) is not None
+    later = started + timedelta(seconds=120)
+    summary = service.recover_stalled(later)
+    assert summary.recovered >= 1 and summary.expired >= 1
+    assert service.get_status(tenant, stalled.job_id).state == "QUEUED"
+    assert service.get_status(tenant, leased.job_id).state == "TIMED_OUT"
+    assert execute_job(service, tenant, stalled.job_id, "worker-it") == "SUCCEEDED"
+
+
 def test_unavailable_redis_keeps_postgres_state(
     transactions: TransactionManager, tenant: UUID
 ) -> None:

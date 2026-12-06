@@ -18,3 +18,7 @@ jobs:
   default_max_attempts: 3
   retry:
     max_attempts: 3
+maintenance:
+  sweep_interval_seconds: 60
+  stalled_after_seconds: 60
+  sweep_limit: 100

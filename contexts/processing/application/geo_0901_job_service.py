@@ -41,6 +41,8 @@ QUEUES = (QUEUE_CPU, QUEUE_GPU, QUEUE_EXPORT, QUEUE_ANALYSIS, QUEUE_MAINTENANCE)
 
 DEFAULT_MAX_ATTEMPTS = 3
 DEFAULT_TIMEOUT_SECONDS = 300
+DEFAULT_STALLED_AFTER_SECONDS = 60
+DEFAULT_SWEEP_LIMIT = 100
 RETRYABLE_STATES = frozenset({"FAILED", "TIMED_OUT"})
 UNSTARTED_STATES = frozenset({"PENDING", "QUEUED", "BLOCKED"})
 
@@ -125,6 +127,12 @@ class JobRepository(Protocol):
 
     def list_lease_expired(self, now: datetime) -> list[JobRecord]: ...
 
+    def list_stalled(
+        self, states: tuple[str, ...], older_than: datetime, limit: int
+    ) -> list[JobRecord]:
+        """Maintenance scan: rows in ``states`` with updated_at <= older_than, oldest first."""
+        ...
+
 
 class JobQueue(Protocol):
     """Transport port; implementations may raise QueueUnavailableError."""
@@ -132,6 +140,15 @@ class JobQueue(Protocol):
     def enqueue(self, tenant_id: UUID, job_id: UUID, queue: str) -> None: ...
 
     def cancel(self, tenant_id: UUID, job_id: UUID) -> None: ...
+
+
+@dataclass(frozen=True)
+class SweepSummary:
+    """Outcome of one maintenance sweep."""
+
+    recovered: int = 0
+    republished: int = 0
+    expired: int = 0
 
 
 @dataclass
@@ -350,6 +367,38 @@ class JobService:
             except JobVersionConflictError:
                 continue  # the worker finished or renewed concurrently
         return expired
+
+    def recover_stalled(
+        self,
+        now: datetime | None = None,
+        *,
+        stalled_after_seconds: int = DEFAULT_STALLED_AFTER_SECONDS,
+        limit: int = DEFAULT_SWEEP_LIMIT,
+    ) -> SweepSummary:
+        """Maintenance sweep: PENDING -> QUEUED (CAS) and republish; republish stalled QUEUED.
+
+        Republishing QUEUED is safe because the worker only starts QUEUED jobs (CAS on start).
+        A lost compare-and-set means someone else moved the job: it is skipped, not an error.
+        """
+        moment = now or _utcnow()
+        threshold = moment - timedelta(seconds=stalled_after_seconds)
+        recovered = republished = 0
+        for record in self._repository.list_stalled(("PENDING", "QUEUED"), threshold, limit):
+            if record.state == "PENDING":
+                try:
+                    queued = self._move(record, "QUEUED", moment, "stalled PENDING recovered")
+                except JobVersionConflictError:
+                    continue
+                self._publish(queued)
+                recovered += 1
+            elif record.state == "QUEUED":
+                try:
+                    self._queue.enqueue(record.tenant_id, record.job_id, record.queue)
+                except QueueUnavailableError:
+                    continue
+                republished += 1
+        expired = len(self.expire_leases(moment))
+        return SweepSummary(recovered, republished, expired)
 
     # --- executor side (used by the worker) ---------------------------------------------------
 

@@ -167,3 +167,20 @@ class ProcessingJobRepository:
                 (now,),
             )
         )
+
+    def list_stalled(
+        self, states: tuple[str, ...], older_than: datetime, limit: int
+    ) -> list[JobRecord]:
+        """Maintenance sweep across tenants: only stalled PENDING/QUEUED rows."""
+        allowed = [state for state in states if state in ("PENDING", "QUEUED")]
+        if not allowed or limit < 1:
+            return []
+        marks = ", ".join(["%s"] * len(allowed))
+        return list(
+            self._rows(
+                f"SELECT {_COLUMNS} FROM processing_job "
+                f"WHERE state IN ({marks}) AND updated_at <= %s "
+                "ORDER BY updated_at, job_id LIMIT %s",
+                (*allowed, older_than, limit),
+            )
+        )
