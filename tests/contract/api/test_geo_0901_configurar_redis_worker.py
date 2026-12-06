@@ -20,6 +20,7 @@ from contexts.processing.application.geo_0901_job_service import (
     JobVersionConflictError,
     QueueUnavailableError,
 )
+from contexts.processing.domain.job import JobState
 
 pytestmark = pytest.mark.contract_api
 
@@ -61,6 +62,11 @@ class Repo:
         if current is None or current.version != expected_version:
             raise JobVersionConflictError("conflict")
         self.rows[record.job_id] = record
+
+    def save_transition(
+        self, record: JobRecord, expected_version: int, from_state: JobState, reason: str
+    ) -> None:
+        self.save(record, expected_version)
 
     def list_lease_expired(self, now: datetime) -> list[JobRecord]:
         return []
@@ -183,7 +189,7 @@ def test_tenant_comes_from_auth_and_never_from_the_body(env: Env, client: TestCl
     assert row.queue == "maintenance"
 
 
-def test_get_shows_state_and_phase_separately(env: Env, client: TestClient) -> None:
+def test_get_shows_state_phase_and_lifecycle_separately(env: Env, client: TestClient) -> None:
     job_id = _post(client).json()["job_id"]
     response = _get(client, job_id)
     assert response.status_code == 200
@@ -192,6 +198,7 @@ def test_get_shows_state_and_phase_separately(env: Env, client: TestClient) -> N
         "job_id",
         "state",
         "progress_phase",
+        "lifecycle",
         "attempts",
         "max_attempts",
         "error_code",
@@ -199,10 +206,15 @@ def test_get_shows_state_and_phase_separately(env: Env, client: TestClient) -> N
         "updated_at",
     }
     assert (data["state"], data["progress_phase"], data["attempts"]) == ("QUEUED", None, 0)
+    assert data["lifecycle"] == "pending"
     assert data["max_attempts"] == 3
     _force(env, job_id, "RUNNING", progress_phase="EXECUTING")
     running = _get(client, job_id).json()
-    assert (running["state"], running["progress_phase"]) == ("RUNNING", "EXECUTING")
+    assert (running["state"], running["progress_phase"], running["lifecycle"]) == (
+        "RUNNING",
+        "EXECUTING",
+        "running",
+    )
 
 
 def test_isolation_between_tenants_and_projects_is_a_uniform_404(
@@ -421,6 +433,18 @@ def test_openapi_documents_the_job_routes() -> None:
     document = app.openapi()
     published = Path(__file__).resolve().parents[3] / "openapi.json"
     assert document == json.loads(published.read_text(encoding="utf-8"))
+    status = document["components"]["schemas"]["JobStatus"]
+    assert "lifecycle" in status["required"]
+    assert set(status["properties"]["lifecycle"]["enum"]) == {
+        "pending",
+        "preparing",
+        "running",
+        "compositing",
+        "publishing",
+        "completed",
+        "failed",
+        "cancelled",
+    }
     paths = document["paths"]
     for prefix in ("", "/api/v1", "/v1"):
         create = paths[f"{prefix}/projects/{{project_id}}/jobs"]["post"]["responses"]

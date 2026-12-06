@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
 
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
+from contexts.processing.domain.job import LifecycleLabel
 
 _PROBLEM = {"application/problem+json": {"schema": ProblemDetails.model_json_schema()}}
 
@@ -48,6 +49,7 @@ class JobStatus(BaseModel):
     job_id: UUID
     state: str
     progress_phase: str | None
+    lifecycle: LifecycleLabel
     attempts: int
     max_attempts: int
     error_code: str | None

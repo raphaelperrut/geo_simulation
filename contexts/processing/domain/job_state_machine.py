@@ -136,29 +136,29 @@ def transition_job(
     job: Job,
     target: JobState,
     now: datetime,
-    audit: AuditSink,
+    audit: AuditSink | None = None,
     *,
     reason: str,
     completion_disposition: str | None = None,
     executor_confirmed: bool = False,
 ) -> Job:
-    """Validated server-side transition; rejected transitions are audited and raise."""
+    """Validate a Job transition and report the decision when an audit sink is supplied."""
     _require_aware(now, "now")
     _require_text(reason, "reason")
     problem = _decide(job.state, target, completion_disposition, executor_confirmed)
-    ok = problem is None
-    _audit(
-        audit,
-        "Job",
-        job.job_id,
-        job.tenant_id,
-        job.state,
-        target,
-        reason if ok else problem or "",
-        now,
-        completion_disposition,
-        ok,
-    )
+    if audit is not None:
+        _audit(
+            audit,
+            "Job",
+            job.job_id,
+            job.tenant_id,
+            job.state,
+            target,
+            reason if problem is None else problem,
+            now,
+            completion_disposition,
+            problem is None,
+        )
     if problem is not None:
         raise InvalidTransitionError(problem)
     return job.transition(target, now)

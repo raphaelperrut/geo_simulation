@@ -44,6 +44,46 @@ TASK_ATTEMPT_TERMINAL_STATES = JOB_TERMINAL_STATES
 PROGRESS_PHASES = frozenset({"PREPARING", "EXECUTING", "COMPOSITING", "PUBLISHING", "CANCELLING"})
 COMPLETION_DISPOSITIONS = frozenset({"NORMAL", "COMPLETED_AFTER_CANCEL_REQUEST"})
 
+LifecycleLabel = Literal[
+    "pending",
+    "preparing",
+    "running",
+    "compositing",
+    "publishing",
+    "completed",
+    "failed",
+    "cancelled",
+]
+_LIFECYCLE_BY_STATE: dict[JobState, LifecycleLabel] = {
+    "PENDING": "pending",
+    "QUEUED": "pending",
+    "BLOCKED": "pending",
+    "RUNNING": "running",
+    "CANCEL_REQUESTED": "running",
+    "SUCCEEDED": "completed",
+    "FAILED": "failed",
+    "TIMED_OUT": "failed",
+    "CANCELLED": "cancelled",
+}
+_LIFECYCLE_BY_RUNNING_PHASE: dict[str, LifecycleLabel] = {
+    "PREPARING": "preparing",
+    "EXECUTING": "running",
+    "COMPOSITING": "compositing",
+    "PUBLISHING": "publishing",
+}
+
+
+def lifecycle_label(state: JobState, progress_phase: str | None) -> LifecycleLabel:
+    """Project the canonical state and phase onto the public EditJob lifecycle.
+
+    QUEUED and BLOCKED are pending while they wait. CANCEL_REQUESTED remains running
+    until resolved, with CANCELLING exposed separately as a phase. TIMED_OUT is failed.
+    Only RUNNING uses execution phases to refine its label.
+    """
+    if state == "RUNNING" and progress_phase is not None:
+        return _LIFECYCLE_BY_RUNNING_PHASE.get(progress_phase, "running")
+    return _LIFECYCLE_BY_STATE[state]
+
 
 @dataclass(frozen=True)
 class TaskAttempt:

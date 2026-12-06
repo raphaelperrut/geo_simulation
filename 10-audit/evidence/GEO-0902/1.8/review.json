@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0902",
+  "github_issue": 173,
+  "sprint": "1.8",
+  "reference": "tarefa vmpipe 6eba3c2df859 (Refs #173)",
+  "occurrence": "GEO-0902@1.8",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "6eba3c2df859",
+  "lineage": "vmpipe:6eba3c2df859",
+  "writer": "Codex/vmpipe (codexrunner)",
+  "owner": "Processing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "94c1d5e827ed196bb03165b065b64713be198d41",
+  "branch": "vmpipe/6eba3c2df859",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "passed": false,
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-06T02:43:23.727100399Z",
+      "finished_at_utc": "2026-12-06T02:43:25.204314983Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "PASS, 162 entradas sincronizadas. O registry não gerou diff."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T02:43:41.531260030Z",
+      "finished_at_utc": "2026-12-06T02:43:46.659679975Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "ESLint e Ruff passaram.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make lint 'PNPM=corepack pnpm@11.15.0 --config.verify-deps-before-run=false'"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T02:43:41.532197417Z",
+      "finished_at_utc": "2026-12-06T02:43:44.977453128Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "TypeScript noEmit e mypy --strict passaram, com 283 arquivos no alvo Python de produto.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make typecheck 'PNPM=corepack pnpm@11.15.0 --config.verify-deps-before-run=false'"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py contexts/processing/tests/test_job_state_machine.py",
+      "started_at_utc": "2026-12-06T02:44:12.394886986Z",
+      "finished_at_utc": "2026-12-06T02:44:13.631783138Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "126 passed: 29 do serviço e 97 da máquina."
+    },
+    {
+      "command": "timeout -k 3s 12s .venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+      "started_at_utc": "2026-12-06T02:42:10.473153285Z",
+      "finished_at_utc": "2026-12-06T02:42:22.482424668Z",
+      "exit_code": 124,
+      "executed": true,
+      "status": "TIMEOUT",
+      "summary": "O seletor completo dos contratos de jobs atingiu o timeout sem emitir resultado no sandbox."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0901_configurar_redis_worker.py -k openapi",
+      "started_at_utc": "2026-12-06T02:43:33.226127208Z",
+      "finished_at_utc": "2026-12-06T02:43:35.035475261Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "1 passou, 28 deselected. app.openapi() coincide com o snapshot, lifecycle é obrigatório e enumera 8 rótulos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rs -m integration_database contexts/processing/tests/integration/test_geo_0902_lifecycle_de_editjob_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-12-06T02:43:33.240128572Z",
+      "finished_at_utc": "2026-12-06T02:43:33.977333617Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS_WITH_SKIPS",
+      "summary": "13 checks locais passaram e 14 casos de PostGIS foram pulados (6 GEO-0902 + 8 GEO-0202).",
+      "sandbox_invocation": "env -u GEO0202_TEST_DATABASE .venv/bin/python -m pytest -q -rs -m integration_database contexts/processing/tests/integration/test_geo_0902_lifecycle_de_editjob_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T02:45:03.123756189Z",
+      "finished_at_utc": "2026-12-06T02:45:03.709287947Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Brief atualizado após ajuste do seletor de testes; matrizes já incorporavam os 22 paths e a substituição da migração.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make audit-sync"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T02:45:03.711017693Z",
+      "finished_at_utc": "2026-12-06T02:45:04.333288452Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "PASS com 3206 linhas de file plan, 75 colisões registradas e zero erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T02:45:04.334860236Z",
+      "finished_at_utc": "2026-12-06T02:45:58.595017592Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "271 passaram, 1 skip existente de roadmap; 132 testes do 10-audit passaram e validate_architecture_docs.py --check retornou PASS.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make test"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução HTTP via TestClient e o caso que exige Redis e PostGIS ficam para o CI."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pelo F10l."
+    },
+    {
+      "command": "make test-pytest",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pelo F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "writer": "Claude/vmpipe",
+      "status": "INCOMPLETE",
+      "source": "Relato do Owner",
+      "summary": "Limite de turnos atingido. O checkout entregue para esta execução iniciou limpo."
+    },
+    {
+      "writer": "Claude/vmpipe",
+      "reviewer": "DeepSeek",
+      "status": "CHANGES_REQUESTED",
+      "source": "Relato do Owner",
+      "summary": "Faltava a tabela nos dois inventários, a matriz de dependências no diff da evidência e a projeção das linhas PHASE_F_ADMIN. As três divergências foram reconciliadas."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T02:43:25.206189142Z",
+      "finished_at_utc": "2026-12-06T02:43:25.236068750Z",
+      "exit_code": 2,
+      "executed": true,
+      "status": "FAIL",
+      "summary": "Cache padrão do uv somente leitura. Reexecutado com UV_CACHE_DIR gravável."
+    },
+    {
+      "command": "make lint 'PNPM=corepack pnpm@11.15.0 --config.verify-deps-before-run=false'",
+      "started_at_utc": "2026-12-06T02:43:33.212205846Z",
+      "finished_at_utc": "2026-12-06T02:43:33.911439727Z",
+      "exit_code": 2,
+      "executed": true,
+      "status": "FAIL",
+      "summary": "Falhou somente no lock do cache padrão do uv. Reexecutado com UV_CACHE_DIR gravável."
+    },
+    {
+      "command": "make typecheck 'PNPM=corepack pnpm@11.15.0 --config.verify-deps-before-run=false'",
+      "started_at_utc": "2026-12-06T02:43:33.216658391Z",
+      "finished_at_utc": "2026-12-06T02:43:33.849257312Z",
+      "exit_code": 2,
+      "executed": true,
+      "status": "FAIL",
+      "summary": "Falhou somente no lock do cache padrão do uv. Reexecutado com UV_CACHE_DIR gravável."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T02:43:41.536355371Z",
+      "finished_at_utc": "2026-12-06T02:43:42.215655675Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "Gerou as linhas PHASE_F_ADMIN. A substituição do caminho nas dependências exigiu a tabela de substituições no file plan.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make audit-sync"
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T02:43:54.813205995Z",
+      "finished_at_utc": "2026-12-06T02:43:55.377538876Z",
+      "exit_code": 0,
+      "executed": true,
+      "status": "PASS",
+      "summary": "A tabela de substituições propagou o caminho 0010 em 11 linhas da matriz de dependências derivadas.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make audit-sync"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T02:43:55.980491765Z",
+      "finished_at_utc": "2026-12-06T02:44:49.176544359Z",
+      "exit_code": 2,
+      "executed": true,
+      "status": "FAIL",
+      "summary": "Cinco falhas: quatro casos exigiam que o arquivo de evidência declarado EXISTS já existisse, e um detectou o brief anterior ao ajuste do seletor. O caminho foi reservado com JSON vazio, a auditoria e o make test foram repetidos, e esta evidência foi preenchida após o cutoff.",
+      "sandbox_invocation": "env UV_CACHE_DIR=/tmp/geo0902-uv-cache make test"
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3184,
+      "after": 3206,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "22 caminhos adicionados como PHASE_F_ADMIN: 12 de implementação, testes, bootstrap ou OpenAPI e 10 de documentação e auditoria derivadas."
+    },
+    "phase_f_admin_rows": {
+      "before": 1797,
+      "after": 1819,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "22 linhas ingeridas da segunda tabela da ocorrência no file plan, além das três linhas administrativas anteriores."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "Os três itens existentes no plano passaram a EXISTS. O caminho da migração foi substituído na mesma linha."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "A linha existente de evidência 1.8 passou a EXISTS."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "A migração substitui um caminho exclusivo. Os caminhos compartilhados acrescidos nesta ocorrência são PHASE_F_ADMIN."
+    },
+    "resolved_file_collisions": {
+      "before": 75,
+      "after": 75,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "Nenhuma colisão DELIVERY foi criada ou removida."
+    },
+    "dependency_edges": {
+      "before": 385,
+      "after": 385,
+      "source": "10-audit/architecture-doctor.json",
+      "reason": "A substituição da migração atualizou o caminho do artefato em 11 linhas de dependência derivada e preservou as arestas."
+    },
+    "repository_files": {
+      "before": 2444,
+      "after": 2448,
+      "source": "10-audit/final-readiness-validation.json",
+      "reason": "4 arquivos criados: adapter, migração, teste de integração e evidência 1.8."
+    },
+    "json_files_checked": {
+      "before": 529,
+      "after": 530,
+      "source": "10-audit/final-readiness-validation.json",
+      "reason": "A evidência 1.8 é o único JSON novo. O snapshot OpenAPI foi regenerado no caminho existente."
+    },
+    "markdown_links_checked": {
+      "before": 3423,
+      "after": 3423,
+      "source": "10-audit/final-readiness-validation.json",
+      "reason": "A integração preservou a quantidade de links Markdown verificados."
+    },
+    "planned_file_rows": {
+      "before": 3184,
+      "after": 3206,
+      "source": "10-audit/final-readiness-validation.json",
+      "reason": "As 22 linhas PHASE_F_ADMIN acrescentadas formam a diferença na matriz derivada."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "source": "10-audit/final-readiness-validation.json",
+      "reason": "Nenhuma linha de colisão DELIVERY foi criada ou removida."
+    }
+  },
+  "test_counts": {
+    "unit": 126,
+    "contract_collected": 29,
+    "contract_passed": 1,
+    "geo_0902_postgis": 6,
+    "geo_0202_static_passed": 13,
+    "geo_0202_postgis": 8,
+    "integration_status": "NOT_EXECUTED"
+  },
+  "criteria": {
+    "AC-GEO-0902-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0902-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0902-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0902-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0902-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0902-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0902@1.8.md",
+    "08-delivery/file-plans/GEO-0902.md",
+    "08-delivery/issues/GEO-0902.md",
+    "08-delivery/test-plans/GEO-0902.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0902/1.8/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/routes/geo_0901_configurar_redis_worker.py",
+    "apps/api/schemas/geo_0901_configurar_redis_worker.py",
+    "contexts/processing/adapters/persistence/geo_0901_processing_job_repository.py",
+    "contexts/processing/adapters/persistence/geo_0902_lifecycle_de_editjob.py",
+    "contexts/processing/application/geo_0901_job_service.py",
+    "contexts/processing/domain/job.py",
+    "contexts/processing/domain/job_state_machine.py",
+    "contexts/processing/tests/integration/test_geo_0902_lifecycle_de_editjob_persistence.py",
+    "contexts/processing/tests/test_geo_0901_job_service.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0010_geo_0902_lifecycle_de_editjob.sql",
+    "openapi.json",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "sha256": {
+    "migrations/bootstrap/0010_geo_0902_lifecycle_de_editjob.sql": "2cf7073b55c6f6e54f7e65333ed751e66a5645621841814b11a38398a17674aa",
+    "openapi.json": "a74e3973f68a847fbeb04baab0ce175e4cf86402df2ad42c681a6b608c3027d3"
+  },
+  "limitations": [
+    "PostGIS real NOT_EXECUTED no sandbox. Asserções dos dois inventários, do ledger e do histórico passam pelo CI.",
+    "O seletor HTTP integral atingiu timeout no sandbox. O teste estático do contrato passou localmente.",
+    "Suíte pytest completa e make doctor em PENDING_CI_RUN, conforme F10l.",
+    "A evidência 1.7 mencionada no pedido não estava presente no checkout entregue.",
+    "Histórico disponível para transições confirmadas após a migração 0010."
+  ],
+  "handoff": {
+    "summary": "Projeção pura do ciclo de vida, campo aditivo JobStatus.lifecycle e histórico de transições por tenant. A mesma transação registra o UPDATE com CAS e o append, incluindo retry de FAILED ou TIMED_OUT.",
+    "dependencies": [
+      "GEO-0901@1.8",
+      "GEO-0104@1.1"
+    ],
+    "adrs": [
+      "ADR-002",
+      "ADR-019",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "contract": "JobStatus nos endpoints de status, cancelamento e retry; openapi.json gerado por app.openapi().",
+    "migration": "migrations/bootstrap/0010_geo_0902_lifecycle_de_editjob.sql",
+    "next_owner": "vmpipe para publicação com Refs #173, seguido do CI do PR.",
+    "rollback": "Reverter o diff isolado antes da integração. Após a integração usar git revert revisado em branch dedicada e preservar histórico. O SQL comenta a remoção manual da 0010 apenas para scaffold local vazio."
+  },
+  "recorded_at_utc": "2026-12-06T02:47:08.838717Z"
+}
