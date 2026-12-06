@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from uuid import UUID
 
 ZONES = frozenset({"staging", "objects"})
-URI_SCHEMES = frozenset({"s3", "minio"})
+URI_SCHEMES = frozenset({"s3", "minio", "artifact"})  # "artifact": local-disk adapter (GEO-0903)
 _KEY = re.compile(
     r"^(?P<tenant>[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{12})"
     r"/(?P<zone>staging|objects)/(?P<token>[0-9a-f]{32})$"
