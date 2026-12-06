@@ -1,0 +1,207 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "5e-1",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe 42d34d028e9f",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "baseline_sha": "6923802d9b79ab90fe9a1c28e67dbe531ef1b92f",
+  "branch": "vmpipe/42d34d028e9f",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64. Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Make usou cache uv gravável em /tmp, sem instalar dependências.",
+  "lineage": "GEO-0701 (cache AOI), GEO-0901 lotes 5b a 5d (mosaico, payload, pipeline e handler), GEO-0902 (status e checkpoints), GEO-0903 (artefatos) e GEO-0904 (SSE).",
+  "requirements": [
+    "ADR-002",
+    "ADR-041",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2"
+  ],
+  "public_contract": {
+    "path": "openapi.json",
+    "method": "POST /projects/{project_id}/previews",
+    "prefixes": [
+      "",
+      "/api/v1",
+      "/v1"
+    ],
+    "sha256": "3a3cbd6c7ebb405401bf58f25bb85b20db120b95629a00712eb67f719171043e"
+  },
+  "migrations": "N/A. Reutiliza as tabelas e a coluna payload vigentes.",
+  "commands": [
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-42d34-uv make lint",
+      "started_at_utc": "2026-12-06T21:41:24Z",
+      "finished_at_utc": "2026-12-06T21:41:30Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff concluídos."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-42d34-uv make typecheck",
+      "started_at_utc": "2026-12-06T21:41:24Z",
+      "finished_at_utc": "2026-12-06T21:41:28Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "tsc e mypy passaram. Mypy verificou 315 arquivos no conjunto de produto."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-42d34-uv make test",
+      "started_at_utc": "2026-12-06T21:38:44Z",
+      "finished_at_utc": "2026-12-06T21:39:36Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest, com um skip, e validação dos registros derivados com zero erros."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra tests/geo/test_geo_0901_identidade_derivada.py tests/geo/test_geo_0901_handler_previa.py",
+      "started_at_utc": "2026-12-06T21:41:24Z",
+      "finished_at_utc": "2026-12-06T21:41:27Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "42 aprovados, sendo 4 da equivalência dos UUIDv7 e 38 do handler. A regressão em disco leu tiles sob tenant-a e publicou os quatro artefatos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra tests/contract/api/test_geo_0901_previa.py tests/contract/api/test_geo_0901_configurar_redis_worker.py tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-06T21:38:00Z",
+      "finished_at_utc": "2026-12-06T21:38:02Z",
+      "exit_code": 0,
+      "status": "PASS_WITH_JUSTIFIED_SKIP",
+      "summary": "Executado via pytest.main com event loop em memória usando pipe POSIX para acordar a thread do TestClient, sem sockets de rede. 82 aprovados e um pulado por exigir Redis/Postgres. A tentativa com o loop padrão foi interrompida (exit 130)."
+    },
+    {
+      "command": "env -u GEO_TEST_REDIS_URL -u GEO0202_TEST_DATABASE .venv/bin/python -m pytest -q -ra -m integration_database tests/integration/jobs/test_previa_api_worker.py tests/integration/jobs/test_prepare_preview_worker.py",
+      "started_at_utc": "2026-12-06T21:41:24Z",
+      "finished_at_utc": "2026-12-06T21:41:27Z",
+      "exit_code": 0,
+      "status": "NOT_EXECUTED",
+      "summary": "Oito casos coletados e pulados. Redis e Postgres reais ficam para o CI. Inclui quatro casos do lote 5e-1."
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/vmpipe-42d34-uv make audit-sync",
+      "started_at_utc": "2026-12-06T21:38:00Z",
+      "finished_at_utc": "2026-12-06T21:38:00Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Regenerou o brief, a matriz de file plan, a attestation, o relatório da Fase F e o relatório de arquitetura."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T21:38:11Z",
+      "finished_at_utc": "2026-12-06T21:38:14Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 projeções sincronizadas sem diff no manifesto. Prontidão documental com zero erros."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-06T21:39:09Z",
+      "finished_at_utc": "2026-12-06T21:39:10Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "231 fontes rastreadas, nenhuma violação. Índice Git temporário incluiu os arquivos novos sem modificar o índice real."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pela regra F10l."
+    },
+    {
+      "command": "Suíte pytest completa",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservada ao CI pela regra F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3271,
+      "after": 3279,
+      "reason": "Sete arquivos novos e um path existente do cache acrescentam oito linhas."
+    },
+    "phase_f_admin_rows": {
+      "before": 1884,
+      "after": 1892,
+      "reason": "As oito linhas pertencem a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "As linhas acrescentadas são administrativas."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar consta em PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "As linhas de DELIVERY ficam preservadas e não há mudança no registro de colisões."
+    },
+    "repository_files": {
+      "before": 2488,
+      "after": 2495,
+      "reason": "Seis arquivos Python e uma evidência JSON."
+    },
+    "json_files_checked": {
+      "before": 539,
+      "after": 540,
+      "reason": "api-previa.json acrescenta um JSON ao snapshot seguinte."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/api-previa.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0701_cache_aoi.py",
+    "apps/api/routes/geo_0901_configurar_redis_worker.py",
+    "apps/api/routes/geo_0901_previa.py",
+    "apps/api/schemas/geo_0901_previa.py",
+    "contexts/processing/domain/geo_0901_identidade_derivada.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_0901_previa.py",
+    "tests/geo/test_geo_0901_handler_previa.py",
+    "tests/geo/test_geo_0901_identidade_derivada.py",
+    "tests/integration/jobs/test_prepare_preview_worker.py",
+    "tests/integration/jobs/test_previa_api_worker.py",
+    "workers/pipeline/geo_0901_handler_previa.py"
+  ],
+  "handoff": {
+    "findings": [],
+    "remaining": "Confirmar no CI o consumo da fila cpu com Postgres/Redis, os quatro artefatos e o isolamento entre tenants. Review cruzado e aprovação do Owner permanecem pendentes.",
+    "residual_risk": "O handler usa o UUID de projeto do payload criado pela API para registrar os artefatos. O vínculo do tenant com o cache é validado antes de ler tiles.",
+    "next_owner": "vmpipe para preparação do PR com Refs #172 e execução de CI, seguido do Owner.",
+    "rollback": "Antes da integração, descartar somente o diff isolado. Após a integração, usar git revert do commit do lote em branch dedicada com review, preservar dados e evidências e reexecutar os seletores do plano."
+  }
+}

@@ -3270,3 +3270,11 @@ GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/workers/pipeline/geo_0901_handler_pr
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/geo/test_geo_0901_handler_previa.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/integration/jobs/test_prepare_preview_worker.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/handler-previa.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/processing/domain/geo_0901_identidade_derivada.py,Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/api/routes/geo_0701_cache_aoi.py,API,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/api/routes/geo_0901_previa.py,API,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/api/schemas/geo_0901_previa.py,API,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/contract/api/test_geo_0901_previa.py,QA/API,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/geo/test_geo_0901_identidade_derivada.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/integration/jobs/test_previa_api_worker.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/api-previa.json,QA,EXISTS,PHASE_F_ADMIN,NO

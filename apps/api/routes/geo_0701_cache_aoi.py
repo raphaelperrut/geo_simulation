@@ -200,14 +200,12 @@ def _unavailable() -> NoReturn:
 
 def _load_sources() -> dict[str, CacheSource]:
     try:
-        raw = json.loads(os.environ.get("GEO_AOI_CACHE_SOURCES", ""))
+        raw = json.loads(os.environ.get("GEO_AOI_CACHE_SOURCES", "{}"))
         sources = {
             str(source_id): CacheSource(str(cfg["url_template"]), cfg.get("provider_policy_id"))
             for source_id, cfg in raw.items()
         }
     except (ValueError, TypeError, KeyError, AttributeError):
-        _unavailable()
-    if not sources:
         _unavailable()
     return sources
 
@@ -217,6 +215,8 @@ def _build_service() -> AoiCacheService:
     if not root:
         _unavailable()
     sources = _load_sources()
+    if not sources:
+        _unavailable()
     try:
         owner = json.loads(os.environ.get("GEO_AOI_CACHE_OWNER_EXCEPTION_SOURCES", "[]"))
         if not isinstance(owner, list) or not all(isinstance(s, str) for s in owner):

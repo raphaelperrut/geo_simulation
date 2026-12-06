@@ -28,6 +28,7 @@ from apps.api.routes.geo_0604_cortar_overlay_em_tiles_xyz import router as overl
 from apps.api.routes.geo_0701_cache_aoi import expire_on_startup
 from apps.api.routes.geo_0701_cache_aoi import router as aoi_cache_router
 from apps.api.routes.geo_0901_configurar_redis_worker import router as jobs_router
+from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 
@@ -145,6 +146,8 @@ for prefix in ("", "/api/v1", "/v1"):
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(jobs_router, prefix=prefix)
     app.include_router(job_events_router, prefix=prefix)
+for prefix in ("", "/api/v1", "/v1"):
+    app.include_router(previews_router, prefix=prefix)
 
 
 def main() -> None:

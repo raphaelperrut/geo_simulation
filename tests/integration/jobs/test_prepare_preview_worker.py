@@ -1,26 +1,20 @@
 """GEO-0901 preview worker with a real PostgreSQL registry and Redis broker in CI."""
 
-import warnings
 from collections.abc import Iterator
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
 
-import numpy as np
 import pytest
 from celery import Celery
-from rasterio.errors import NotGeoreferencedWarning  # type: ignore[import-untyped]
-from rasterio.io import MemoryFile  # type: ignore[import-untyped]
 
 from apps.api.routes.geo_0901_configurar_redis_worker import _status
 from contexts.processing.adapters.persistence.geo_0901_processing_job_repository import (
     ProcessingJobRepository,
 )
 from contexts.processing.application.geo_0901_job_service import JobRecord, JobService, new_uuid7
-from contexts.raster.adapters.geo_0701_cache_aoi_store import DiskTileCacheStore
-from contexts.raster.application.geo_0601_criar_tileaddress_e_tilepyramid import TileAddress
-from contexts.raster.domain.geo_0701_cache_aoi import make_cache_key
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job import (
     JobArtifactRepository,
 )
@@ -33,15 +27,14 @@ from tests.geo.test_geo_0901_handler_previa import (
     EXPECTED,
     GOOGLE_POLICY,
     PRIVATE,
-    SOURCE,
-    TEMPLATE,
     payload,
+    populate_cache,
     settings,
 )
 from tests.integration.jobs.test_redis_worker import redis_url as redis_url
 from tests.integration.jobs.test_redis_worker import transactions as transactions
 from workers.main import HANDLERS, build_service, build_worker_app, execute_job
-from workers.pipeline.geo_0901_handler_previa import PREPARE_PREVIEW_JOB_TYPE, SystemClock
+from workers.pipeline.geo_0901_handler_previa import PREPARE_PREVIEW_JOB_TYPE
 
 pytestmark = pytest.mark.integration_database
 
@@ -55,6 +48,7 @@ class PreviewRun:
     artifact_root: Path
     tenant: UUID
     project: UUID
+    cache_tenant: str
 
 
 @pytest.fixture
@@ -64,16 +58,11 @@ def preview(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> Iterator[PreviewRun]:
-    tenant, project = new_uuid7(), new_uuid7()
+    cache_tenant, project = f"tenant-{new_uuid7()}", new_uuid7()
+    tenant = derive_uuid7("tenant", cache_tenant)
     cache_root, artifact_root = tmp_path / "cache", tmp_path / "artifacts"
     cache_root.mkdir()
-    cache = DiskTileCacheStore(cache_root, SystemClock())
-    with MemoryFile() as memory, warnings.catch_warnings():
-        warnings.simplefilter("ignore", NotGeoreferencedWarning)
-        with memory.open(driver="PNG", width=256, height=256, count=3, dtype="uint8") as tile:
-            tile.write(np.full((3, 256, 256), 90, dtype=np.uint8))
-        key = make_cache_key(str(tenant), str(project), SOURCE, 2, TileAddress(2, 2, 1), TEMPLATE)
-        cache.put_tile(key, memory.read())
+    populate_cache(cache_root, cache_tenant, project)
 
     for name, value in settings(cache_root, artifact_root, GOOGLE_POLICY, owner=True).items():
         monkeypatch.setenv(name, value)
@@ -94,6 +83,7 @@ def preview(
             artifact_root,
             tenant,
             project,
+            cache_tenant,
         )
     finally:
         HANDLERS.pop(PREPARE_PREVIEW_JOB_TYPE, None)
@@ -107,7 +97,7 @@ def create_job(run: PreviewRun, **extra: object) -> JobRecord:
         project_id=run.project,
         job_type=PREPARE_PREVIEW_JOB_TYPE,
         queue="cpu",
-        payload=payload(run.tenant, run.project) | extra,
+        payload=payload(run.cache_tenant, run.project) | extra,
         idempotency_key=str(new_uuid7()),
     )
 
