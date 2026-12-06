@@ -56,6 +56,13 @@ def _lat_from_fraction(fraction: float) -> float:
     return math.degrees(math.atan(math.sinh(math.pi * (1.0 - 2.0 * fraction))))
 
 
+def _grid_y(latitude: float, size: int) -> float:
+    """Recover exact row edges when inverse projection rounds across a grid line."""
+    row = _fraction_y(latitude) * size
+    edge = round(row)
+    return float(edge) if latitude == _lat_from_fraction(edge / size) else row
+
+
 @dataclass(frozen=True)
 class TileAddress:
     """XYZ tile: y grows downward from the north edge; 256 px; EPSG:3857."""
@@ -121,10 +128,10 @@ class TileAddress:
 
 
 def _span(low: float, high: float, n: int) -> tuple[int, int]:
-    """Inclusive index range of tiles intersecting [low, high] (fractions of the world)."""
-    first = min(max(math.floor(low * n), 0), n - 1)
+    """Inclusive index range of tiles intersecting [low, high] in tile units."""
+    first = min(max(math.floor(low), 0), n - 1)
     # A max edge exactly on a tile boundary does not pull in the next tile.
-    last = math.ceil(high * n) - 1 if high > low else first
+    last = math.ceil(high) - 1 if high > low else first
     return first, min(max(last, first), n - 1)
 
 
@@ -166,8 +173,8 @@ class TileMatrixSet:
                 "bbox must satisfy west <= east and south <= north (antimeridian unsupported)"
             )
         n = 1 << z
-        x0, x1 = _span(_fraction_x(west), _fraction_x(east), n)
-        y0, y1 = _span(_fraction_y(north), _fraction_y(south), n)
+        x0, x1 = _span(_fraction_x(west) * n, _fraction_x(east) * n, n)
+        y0, y1 = _span(_grid_y(north, n), _grid_y(south, n), n)
         count = (x1 - x0 + 1) * (y1 - y0 + 1)
         if count > self.max_tiles:
             raise TileLimitExceededError(f"bbox covers {count} tiles, limit is {self.max_tiles}")

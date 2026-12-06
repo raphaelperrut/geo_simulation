@@ -21,6 +21,7 @@ from contexts.raster.domain.geo_0701_cache_aoi import (
     InvalidAoiError,
     validate_cache_tenant,
 )
+from contexts.raster.domain.geospatial_reference import InvalidTileError
 
 _CACHE_DIR = "aoi-cache"
 _DIR_FLAGS = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
@@ -208,7 +209,8 @@ class DiskTileCacheStore(TileCacheStore):
                     raise FileExistsError("immutable cache entry already exists")
                 return
 
-    def get_tile(self, key: str) -> bytes | None:
+    def get_tile(self, key: str, *, require_integrity: bool = False) -> bytes | None:
+        """Strict reads distinguish a damaged entry from an absent or expired one."""
         tenant, name = _tenant(key), _digest(key)
         with self._lock, self._shard(tenant, name) as folder:
             if folder is None:
@@ -217,6 +219,8 @@ class DiskTileCacheStore(TileCacheStore):
                 if stream is None:
                     return None
                 entry = _read_entry(stream, tenant, name)
+                if entry is None and require_integrity:
+                    raise InvalidTileError("cached tile failed integrity validation")
                 if entry is not None and not entry[0].is_expired(self._clock.now()):
                     return entry[1]
                 os.unlink(name, dir_fd=folder)

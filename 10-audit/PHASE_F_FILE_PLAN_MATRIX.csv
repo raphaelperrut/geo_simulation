@@ -3245,3 +3245,12 @@ GEO-0904@1.8,GEO-0904,1.8,MODIFY_EXISTING,/10-audit/phase-f-validation.json,QA,E
 GEO-0701@1.7,GEO-0701,1.7,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0701/1.7/ui-ajustes.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/migrations/bootstrap/0012_geo_0901_payload_do_job.sql,Processing,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/payload.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/raster/application/geo_0901_mosaico_do_cache.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/raster/adapters/geo_0901_decodificador_de_tiles.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/raster/adapters/geo_0901_geotiff_do_mosaico.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/adapters/geo_0701_cache_aoi_store.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/application/geo_0601_criar_tileaddress_e_tilepyramid.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/application/geo_0602_extrair_patch_de_fontes_tileadas.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/domain/geospatial_reference.py,Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py,QA/Raster,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/mosaico.json,QA,EXISTS,PHASE_F_ADMIN,NO

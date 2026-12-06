@@ -26,7 +26,7 @@ from contexts.raster.application.geo_0601_criar_tileaddress_e_tilepyramid import
     TileAddress,
     TileMatrixSet,
     _fraction_x,  # pyright: ignore[reportPrivateUsage]
-    _fraction_y,  # pyright: ignore[reportPrivateUsage]
+    _grid_y,  # pyright: ignore[reportPrivateUsage]
     _lat_from_fraction,  # pyright: ignore[reportPrivateUsage]
 )
 from contexts.raster.domain.geospatial_reference import (
@@ -139,6 +139,55 @@ def _validate_tile(tile: object, address: TileAddress, bands: int) -> bytes:
     return bytes(tile)  # copy: never retain a reference to the source buffer
 
 
+def _pixel_window(roi: LonLatRoi, zoom: int) -> tuple[int, int, int, int]:
+    west, south, east, north = roi
+    world = TILE_SIZE << zoom
+    x0 = min(max(math.floor(_fraction_x(west) * world), 0), world - 1)
+    x1 = min(max(math.ceil(_fraction_x(east) * world), x0 + 1), world)
+    y0 = min(max(math.floor(_grid_y(north, world)), 0), world - 1)
+    y1 = min(max(math.ceil(_grid_y(south, world)), y0 + 1), world)
+    return x0, y0, x1, y1
+
+
+def _copy_tile(
+    out: bytearray,
+    data: bytes,
+    address: TileAddress,
+    window: tuple[int, int, int, int],
+    bands: int,
+) -> None:
+    x0, y0, x1, y1 = window
+    width = x1 - x0
+    gx, gy = address.x * TILE_SIZE, address.y * TILE_SIZE
+    ix0, ix1 = max(x0, gx), min(x1, gx + TILE_SIZE)
+    iy0, iy1 = max(y0, gy), min(y1, gy + TILE_SIZE)
+    span = (ix1 - ix0) * bands
+    for gy_row in range(iy0, iy1):
+        src = ((gy_row - gy) * TILE_SIZE + (ix0 - gx)) * bands
+        dst = ((gy_row - y0) * width + (ix0 - x0)) * bands
+        out[dst : dst + span] = data[src : src + span]
+
+
+def _window_bounds(
+    window: tuple[int, int, int, int], zoom: int, resolution: float
+) -> tuple[tuple[float, float, float, float], LonLatRoi]:
+    x0, y0, x1, y1 = window
+    world = TILE_SIZE << zoom
+    bounds_3857 = (
+        -ORIGIN_SHIFT_M + x0 * resolution,
+        ORIGIN_SHIFT_M - y1 * resolution,
+        -ORIGIN_SHIFT_M + x1 * resolution,
+        ORIGIN_SHIFT_M - y0 * resolution,
+    )
+    bounds_lonlat = (
+        x0 / world * 360.0 - MAX_LONGITUDE,
+        _lat_from_fraction(y1 / world),
+        x1 / world * 360.0 - MAX_LONGITUDE,
+        _lat_from_fraction(y0 / world),
+    )
+    return bounds_3857, bounds_lonlat
+
+
 def extract_tile_patch(
     source: TileSource,
     roi: LonLatRoi,
@@ -154,16 +203,13 @@ def extract_tile_patch(
 ) -> TilePatch:
     """Extract exactly ROI + margin (clipped at the world edges) from ``source``."""
     _check_policy(catalog, provider_policy_id, at, decision_context)
-    west, south, east, north = _check_roi(roi)
+    roi = _check_roi(roi)
     matrix = tms if tms is not None else TileMatrixSet(0, MAX_TILE_ZOOM)
     _check_request(zoom, margin_pixels, bands, matrix)
     resolution = matrix.resolution(zoom)
 
     world = TILE_SIZE << zoom
-    x0 = min(max(math.floor(_fraction_x(west) * world), 0), world - 1)
-    x1 = min(max(math.ceil(_fraction_x(east) * world), x0 + 1), world)
-    y0 = min(max(math.floor(_fraction_y(north) * world), 0), world - 1)
-    y1 = min(max(math.ceil(_fraction_y(south) * world), y0 + 1), world)
+    x0, y0, x1, y1 = _pixel_window(roi, zoom)
 
     cx0, cy0 = max(x0 - margin_pixels, 0), max(y0 - margin_pixels, 0)
     cx1, cy1 = min(x1 + margin_pixels, world), min(y1 + margin_pixels, world)
@@ -184,6 +230,7 @@ def extract_tile_patch(
     )
 
     out = bytearray(width * height * bands)
+    window = (cx0, cy0, cx1, cy1)
     for address in tiles:
         try:
             raw = source.read_tile(address)
@@ -192,27 +239,9 @@ def extract_tile_patch(
                 f"tile {address.z}/{address.x}/{address.y} could not be fetched"
             ) from exc
         data = _validate_tile(raw, address, bands)
-        gx, gy = address.x * TILE_SIZE, address.y * TILE_SIZE
-        ix0, ix1 = max(cx0, gx), min(cx1, gx + TILE_SIZE)
-        iy0, iy1 = max(cy0, gy), min(cy1, gy + TILE_SIZE)
-        span = (ix1 - ix0) * bands
-        for gy_row in range(iy0, iy1):
-            src = ((gy_row - gy) * TILE_SIZE + (ix0 - gx)) * bands
-            dst = ((gy_row - cy0) * width + (ix0 - cx0)) * bands
-            out[dst : dst + span] = data[src : src + span]
+        _copy_tile(out, data, address, window, bands)
 
-    bounds_3857 = (
-        -ORIGIN_SHIFT_M + cx0 * resolution,
-        ORIGIN_SHIFT_M - cy1 * resolution,
-        -ORIGIN_SHIFT_M + cx1 * resolution,
-        ORIGIN_SHIFT_M - cy0 * resolution,
-    )
-    bounds_lonlat = (
-        cx0 / world * 360.0 - MAX_LONGITUDE,
-        _lat_from_fraction(cy1 / world),
-        cx1 / world * 360.0 - MAX_LONGITUDE,
-        _lat_from_fraction(cy0 / world),
-    )
+    bounds_3857, bounds_lonlat = _window_bounds(window, zoom, resolution)
     return TilePatch(
         pixels=bytes(out),
         width=width,

@@ -253,6 +253,38 @@ class UnexpectedTileFormatError(TilePatchError):
     """A fetched tile is not 256x256 uint8 with 3 or 4 bands."""
 
 
+class MosaicError(Exception):
+    """Base error for assembling or writing an offline mosaic."""
+
+
+class MosaicPolicyDeniedError(MosaicError):
+    """The source policy did not explicitly allow viewing and temporary caching."""
+
+
+class MosaicTooLargeError(MosaicError):
+    """The mosaic exceeds its tile or pixel budget."""
+
+
+class MosaicIncompleteError(MosaicError):
+    """At least one required tile is absent or expired."""
+
+    def __init__(self, missing_count: int) -> None:
+        self.missing_count = missing_count
+        super().__init__(f"mosaic is missing {missing_count} cached tiles")
+
+
+class InvalidTileError(MosaicError):
+    """A cached tile failed integrity checks or decoding."""
+
+
+class MosaicCacheReadError(MosaicError):
+    """The cache could not be read."""
+
+
+class MosaicWriteError(MosaicError):
+    """The GeoTIFF could not be written."""
+
+
 class OverlayTilingError(Exception):
     """Base error for cutting an RGBA overlay into XYZ tiles."""
 

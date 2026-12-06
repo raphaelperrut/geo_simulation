@@ -1,0 +1,233 @@
+{
+  "issue": "GEO-0901",
+  "sprint": "1.8",
+  "batch": "5b",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe 3db5c3bf3bc6",
+  "writer": "Codex/vmpipe",
+  "baseline_sha": "5c1bba726d329b286397124d9d51830c40ff7454",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64 com Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Comandos make com UV_OFFLINE=1 e UV_CACHE_DIR=.venv/uv-cache.",
+  "scope": "Raster monta um mosaico RGB a partir do cache GEO-0701 por tenant, projeto, fonte, bbox e zoom. O GeoTIFF interno usa EPSG:3857 e deflate.",
+  "lineage": "Chave e política de leitura rastreáveis ao GEO-0701, grade e recorte ao GEO-0601 e GEO-0602. Testes geram tiles via Rasterio e verificam os pixels e o SHA-256 do GeoTIFF relido.",
+  "requirements": [
+    "ADR-022",
+    "ADR-041",
+    "ADR-051",
+    "ADR-084",
+    "Provider Policy Contract v1"
+  ],
+  "public_contracts": "N/A: aplicação e adapters internos.",
+  "migrations": "N/A: reaproveitamento do cache existente e do mesmo formato em disco.",
+  "commands": [
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-06T15:54:44.304929912Z",
+      "finished_at_utc": "2026-12-06T15:54:45.907112861Z",
+      "exit_code": 0,
+      "summary": "162 projeções sincronizadas. O registro e o manifesto de contratos ficaram sem diff."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-06T15:54:50.204551147Z",
+      "finished_at_utc": "2026-12-06T15:54:51.160926231Z",
+      "exit_code": 0,
+      "summary": "227 fontes verificadas, Import Linter executado e zero violações."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T15:55:16.428276228Z",
+      "finished_at_utc": "2026-12-06T15:55:16.998169982Z",
+      "exit_code": 0,
+      "summary": "Regenerou brief, matriz de ocorrência e architecture-doctor após a correção do campo de status do lote."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T15:55:16.999702224Z",
+      "finished_at_utc": "2026-12-06T15:55:21.429109948Z",
+      "exit_code": 0,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T15:55:21.430352690Z",
+      "finished_at_utc": "2026-12-06T15:55:24.023843538Z",
+      "exit_code": 0,
+      "summary": "TypeScript e mypy passaram. Mypy checou 296 arquivos do produto."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T15:55:24.025288423Z",
+      "finished_at_utc": "2026-12-06T15:56:15.731120189Z",
+      "exit_code": 0,
+      "summary": "272 testes unittest, com 1 skip previsto. validate_architecture_docs.py --check passou."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T15:56:15.732490647Z",
+      "finished_at_utc": "2026-12-06T15:56:16.297390873Z",
+      "exit_code": 0,
+      "summary": "Recalculou as matrizes, o doctor e a attestation derivados. Confirmou correspondência byte a byte, sem novas mudanças."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T15:56:16.298935566Z",
+      "finished_at_utc": "2026-12-06T15:56:16.890665718Z",
+      "exit_code": 0,
+      "summary": "Regenerou final-readiness-validation.json com status documental PASS."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-06T15:56:16.892140051Z",
+      "finished_at_utc": "2026-12-06T15:56:17.477833798Z",
+      "exit_code": 0,
+      "summary": "Prontidão documental PASS, sem divergências na projeção."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py",
+      "started_at_utc": "2026-12-06T15:56:17.479238059Z",
+      "finished_at_utc": "2026-12-06T15:56:18.533009871Z",
+      "exit_code": 0,
+      "summary": "29 testes passaram. Inclui política, limites, recorte, integridade e GeoTIFF."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0601*.py contexts/raster/tests/geo/test_geo_0602*.py contexts/raster/tests/geo/test_geo_0701_cache_aoi.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_application.py contexts/raster/tests/geo/test_geo_0701_cache_aoi_store.py",
+      "started_at_utc": "2026-12-06T15:56:18.534599284Z",
+      "finished_at_utc": "2026-12-06T15:56:20.465404780Z",
+      "exit_code": 0,
+      "summary": "129 testes passaram. Cobre grade, recorte existente e cache."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor de lote anterior, fora das mudanças Raster do lote 5b."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/jobs/test_redis_worker.py",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor de lote anterior, fora das mudanças Raster do lote 5b."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor de lote anterior, fora das mudanças Raster do lote 5b."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor de lote anterior, fora das mudanças Raster do lote 5b."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI pela regra F10l."
+    },
+    {
+      "command": "suíte pytest completa",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI pela regra F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3246,
+      "after": 3255,
+      "reason": "5 arquivos novos e 4 ajustes Raster geram 9 linhas. O lote reutiliza 10 linhas administrativas preexistentes."
+    },
+    "phase_f_admin_rows": {
+      "before": 1859,
+      "after": 1868,
+      "reason": "As 9 inclusões no file plan são da categoria PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "As 9 inclusões são administrativas para o lote ampliado."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar é registrada como PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "O lote acrescenta somente paths PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2467,
+      "after": 2472,
+      "reason": "Adição do módulo de aplicação, dois adapters, teste e evidência."
+    },
+    "json_files_checked": {
+      "before": 535,
+      "after": 536,
+      "reason": "Adição de mosaico.json."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/mosaico.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/raster/adapters/geo_0701_cache_aoi_store.py",
+    "contexts/raster/adapters/geo_0901_decodificador_de_tiles.py",
+    "contexts/raster/adapters/geo_0901_geotiff_do_mosaico.py",
+    "contexts/raster/application/geo_0601_criar_tileaddress_e_tilepyramid.py",
+    "contexts/raster/application/geo_0602_extrair_patch_de_fontes_tileadas.py",
+    "contexts/raster/application/geo_0901_mosaico_do_cache.py",
+    "contexts/raster/domain/geospatial_reference.py",
+    "contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py"
+  ],
+  "source_sha256": {
+    "contexts/raster/adapters/geo_0701_cache_aoi_store.py": "c0c32e106e7b346a6430fb0733b4a7cd90e3168d745457cd43df706b222db4ba",
+    "contexts/raster/adapters/geo_0901_decodificador_de_tiles.py": "bb2e533ce95242564d3d9025f23174a18859ed9e6b40c744287abd0a7caad035",
+    "contexts/raster/adapters/geo_0901_geotiff_do_mosaico.py": "cc7ff5534646a3178046b333e37d6f0375f8e54395998b3e84486264f77a9006",
+    "contexts/raster/application/geo_0601_criar_tileaddress_e_tilepyramid.py": "4c812f1458a346ffcd5c80c25138f4fb8ec42d0af8f6a9ea2e4f4f6a36a5e68b",
+    "contexts/raster/application/geo_0602_extrair_patch_de_fontes_tileadas.py": "6c542506555acfb2bd963ec0d61ccc22f43b525f7f21c401e7fc331087954f6e",
+    "contexts/raster/application/geo_0901_mosaico_do_cache.py": "3301f201a0d1e517c108e94bd61ab1ad737ee54b7b0d24e43bddf27aec92887f",
+    "contexts/raster/domain/geospatial_reference.py": "9c63d6373fd18220ddab1102f6dd930acf0ae6950397796311ae51d28b490e6c",
+    "contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py": "607fc1dc5e26060573d4c63effd5ea98cb28872f825644f5831fd97ffdf3de9d"
+  },
+  "limitations": [
+    "O snapshot de evidências seguinte incorporará mosaico.json (+1). occurrence_dependencies.py mudou somente as duas contagens do file plan.",
+    "Processing segue como contexto primário da issue. A ampliação opera em Raster, conforme ADR-051.",
+    "Handler e API pertencem aos lotes 5c e 5d. A suíte completa, o doctor e os seletores históricos de Processing e API aguardam CI.",
+    "O caminho usa substituição atômica. A saída em stream exige um stream vazio com seek e truncate."
+  ],
+  "next_owner": "vmpipe para publicação e coleta do CI. Rodapé do PR com Refs #172.",
+  "rollback": "Antes da integração, reverter somente o diff isolado do lote. Após integração, usar git revert revisado em branch dedicada e preservar a evidência. Nenhuma migração ou mudança de formato do cache.",
+  "validation_retry": {
+    "command": "make test",
+    "started_at_utc": "2026-12-06T15:53:52.301491184Z",
+    "finished_at_utc": "2026-12-06T15:54:43.706289875Z",
+    "exit_code": 2,
+    "summary": "A primeira execução encontrou projeções divergentes. O campo canônico do lote voltou a declarar IMPLEMENTED_PENDING_CI e make audit-sync atualizou os derivados antes da nova execução."
+  },
+  "original_issue_status": "DONE",
+  "status_basis": "F10l rege o lote 5b e seus registros derivados. A issue #172 está fechada."
+}
