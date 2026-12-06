@@ -12,7 +12,6 @@ import os
 import threading
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
-from hashlib import sha256
 from typing import Annotated, NoReturn
 from uuid import UUID
 
@@ -44,6 +43,7 @@ from contexts.processing.application.geo_0901_job_service import (
     JobVersionConflictError,
     RetryNotAllowedError,
 )
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.processing.domain.job import JOB_TERMINAL_STATES, lifecycle_label
 from contexts.processing.domain.job_state_machine import InvalidTransitionError
 from contexts.projects.adapters.persistence.project_repository import ProjectRepository
@@ -61,18 +61,11 @@ _LOGGER = logging.getLogger("uvicorn.error")
 _STORAGE_TENANT = "local"
 
 ProjectGate = Callable[[str, str, UUID], bool]
+_derive_uuid7 = derive_uuid7  # Existing jobs and SSE callers share this binding.
 
 
 def _unavailable() -> NoReturn:
     raise HTTPException(status_code=503)
-
-
-def _derive_uuid7(kind: str, value: str) -> UUID:
-    """Stable UUIDv7-shaped identifier of an authenticated string id (the domain requires v7)."""
-    raw = bytearray(sha256(f"geo-0901:{kind}:{value}".encode()).digest()[:16])
-    raw[6] = (raw[6] & 0x0F) | 0x70
-    raw[8] = (raw[8] & 0x3F) | 0x80
-    return UUID(bytes=bytes(raw))
 
 
 def _project_exists(tenant: str, organization: str, project_id: UUID) -> bool:
@@ -166,6 +159,8 @@ async def _read_body(request: Request, _tenant_id: Tenant) -> CreateJobRequest:
         body = CreateJobRequest.model_validate(json.loads(b"".join(chunks)))
     except (ValueError, ValidationError, RecursionError):
         raise HTTPException(status_code=422) from None
+    if body.job_type == "prepare_preview":
+        raise HTTPException(status_code=422)
     if len(json.dumps(body.payload, separators=(",", ":")).encode()) > MAX_PAYLOAD_BYTES:
         raise HTTPException(status_code=413)
     model = PAYLOAD_MODELS.get(body.job_type)
@@ -198,8 +193,8 @@ def _check_project(gate: ProjectGate, tenant: str, organization: str, project_id
 
 
 def _owned(service: JobService, tenant: str, project_id: UUID, job_id: UUID) -> JobRecord:
-    record = service.get_status(_derive_uuid7("tenant", tenant), job_id)
-    if record.job.project_id != _derive_uuid7("project", str(project_id)):
+    record = service.get_status(derive_uuid7("tenant", tenant), job_id)
+    if record.job.project_id != derive_uuid7("project", str(project_id)):
         raise JobNotFoundError("job not found")
     return record
 
@@ -232,9 +227,9 @@ def create_job(
     with _guarded():
         _check_project(gate, tenant, principal.organization_id, project_id)
         record = service.create_job(
-            tenant_id=_derive_uuid7("tenant", tenant),
-            organization_id=_derive_uuid7("organization", principal.organization_id),
-            project_id=_derive_uuid7("project", str(project_id)),
+            tenant_id=derive_uuid7("tenant", tenant),
+            organization_id=derive_uuid7("organization", principal.organization_id),
+            project_id=derive_uuid7("project", str(project_id)),
             job_type=body.job_type,
             queue=JOB_QUEUES[body.job_type],
             payload=body.payload,
@@ -282,7 +277,7 @@ def cancel_job(
         current = _owned(service, tenant, project_id, job_id)
         if current.state in JOB_TERMINAL_STATES:
             raise HTTPException(status_code=409)
-        return _status(service.request_cancel(_derive_uuid7("tenant", tenant), job_id))
+        return _status(service.request_cancel(derive_uuid7("tenant", tenant), job_id))
 
 
 @router.post(
@@ -302,4 +297,4 @@ def retry_job(
     with _guarded():
         _check_project(gate, tenant, principal.organization_id, project_id)
         _owned(service, tenant, project_id, job_id)
-        return _status(service.retry(_derive_uuid7("tenant", tenant), job_id))
+        return _status(service.retry(derive_uuid7("tenant", tenant), job_id))

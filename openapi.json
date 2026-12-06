@@ -16120,6 +16120,1425 @@
           }
         }
       }
+    },
+    "/projects/{project_id}/previews": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Create Preview",
+        "operationId": "create_preview_projects__project_id__previews_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._~:-]{8,128}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticação necessária.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisição inválida.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Projeto inexistente ou fora do tenant.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency-Key reutilizada com outro corpo.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload acima de 16 KB.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/projects/{project_id}/previews": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Create Preview",
+        "operationId": "create_preview_api_v1_projects__project_id__previews_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._~:-]{8,128}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticação necessária.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisição inválida.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Projeto inexistente ou fora do tenant.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency-Key reutilizada com outro corpo.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload acima de 16 KB.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/projects/{project_id}/previews": {
+      "post": {
+        "tags": [
+          "jobs"
+        ],
+        "summary": "Create Preview",
+        "operationId": "create_preview_v1_projects__project_id__previews_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Project Id"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._~:-]{8,128}$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePreviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autenticação necessária.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisição inválida.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Projeto inexistente ou fora do tenant.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency-Key reutilizada com outro corpo.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload acima de 16 KB.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -16177,6 +17596,54 @@
           "deleted"
         ],
         "title": "CacheCleared"
+      },
+      "CreatePreviewRequest": {
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Source Id"
+          },
+          "bbox": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bbox"
+          },
+          "zoom": {
+            "type": "integer",
+            "maximum": 22.0,
+            "minimum": 0.0,
+            "title": "Zoom"
+          },
+          "edit_plan": {
+            "$ref": "#/components/schemas/PreviewEditPlan"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_id",
+          "bbox",
+          "zoom",
+          "edit_plan"
+        ],
+        "title": "CreatePreviewRequest"
       },
       "DataSourceResponse": {
         "properties": {
@@ -16617,6 +18084,25 @@
           "obtained"
         ],
         "title": "PreloadStatus"
+      },
+      "PreviewEditPlan": {
+        "properties": {
+          "steps": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Steps"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "steps"
+        ],
+        "title": "PreviewEditPlan"
       },
       "ProjectCreate": {
         "properties": {

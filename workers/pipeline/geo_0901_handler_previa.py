@@ -7,6 +7,7 @@ from uuid import UUID
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
 from contexts.editing.application.geo_0901_plano_de_edicao_json import InvalidEditPlanPayloadError
 from contexts.editing.domain.geo_0701_selecao_e_mascara import MaskTooLargeError
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.raster.adapters.geo_0701_cache_aoi_store import DiskTileCacheStore
 from contexts.raster.adapters.geo_0901_decodificador_de_tiles import RasterioTileDecoder
 from contexts.raster.application.geo_0701_cache_aoi import Clock
@@ -82,7 +83,7 @@ def build_prepare_preview_handler(
         except InvalidEditPlanPayloadError:
             raise JobFailure("INVALID_JOB") from None
         source = config.sources.get(request.source_id)
-        if source is None or request.cache_tenant != str(ctx.tenant_id):
+        if source is None or derive_uuid7("tenant", request.cache_tenant) != ctx.tenant_id:
             raise JobFailure("INVALID_JOB")
 
         if request.source_id not in config.owner_exception_source_ids:

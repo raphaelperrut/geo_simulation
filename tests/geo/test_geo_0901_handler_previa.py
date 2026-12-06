@@ -1,21 +1,29 @@
 """Offline tests of the worker registry, preview policy and publication checkpoints."""
 
 import json
+import warnings
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
 from uuid import UUID
 
+import numpy as np
 import pytest
+from rasterio.errors import NotGeoreferencedWarning  # type: ignore[import-untyped]
+from rasterio.io import MemoryFile  # type: ignore[import-untyped]
 
 from apps.api.routes.geo_0701_cache_aoi import _load_sources
 from apps.api.routes.geo_0901_configurar_redis_worker import _status
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
 from contexts.editing.domain.geo_0704_export_errors import ExportWriteError
 from contexts.processing.application.geo_0901_job_service import JobRecord, JobService, new_uuid7
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.processing.domain.job import JobState
 from contexts.processing.tests.test_geo_0901_job_service import FakeQueue, FakeRepository
+from contexts.raster.adapters.geo_0701_cache_aoi_store import DiskTileCacheStore
+from contexts.raster.application.geo_0601_criar_tileaddress_e_tilepyramid import TileAddress
+from contexts.raster.domain.geo_0701_cache_aoi import make_cache_key
 from contexts.raster.domain.geospatial_reference import (
     InvalidTileError,
     MosaicTooLargeError,
@@ -34,11 +42,13 @@ from workers.pipeline import geo_0901_handler_previa as preview_handler
 from workers.pipeline.geo_0901_config_previa import PreviewNotConfiguredError, load_preview_config
 from workers.pipeline.geo_0901_handler_previa import (
     PREPARE_PREVIEW_JOB_TYPE,
+    SystemClock,
     build_prepare_preview_handler,
 )
 
 pytestmark = [pytest.mark.unit, pytest.mark.geo]
-TENANT, PROJECT = new_uuid7(), new_uuid7()
+CACHE_TENANT = "tenant-a"
+TENANT, PROJECT = derive_uuid7("tenant", CACHE_TENANT), new_uuid7()
 NOW = datetime(2026, 12, 6, tzinfo=UTC)
 TEMPLATE = "https://tiles.invalid/{z}/{x}/{y}.png"
 SOURCE = "source"
@@ -53,9 +63,9 @@ EXPECTED = {
 }
 
 
-def payload(tenant: UUID, project: UUID) -> dict[str, Any]:
+def payload(cache_tenant: str, project: UUID) -> dict[str, Any]:
     return {
-        "cache_tenant": str(tenant),
+        "cache_tenant": cache_tenant,
         "project_id": str(project),
         "source_id": SOURCE,
         "bbox": [1, 1, 2, 2],
@@ -85,6 +95,16 @@ def settings(
         ),
         "GEO_AOI_CACHE_OWNER_EXCEPTION_SOURCES": json.dumps([SOURCE] if owner else []),
     }
+
+
+def populate_cache(root: Path, cache_tenant: str, project: UUID) -> None:
+    cache = DiskTileCacheStore(root, SystemClock())
+    with MemoryFile() as memory, warnings.catch_warnings():
+        warnings.simplefilter("ignore", NotGeoreferencedWarning)
+        with memory.open(driver="PNG", width=256, height=256, count=3, dtype="uint8") as tile:
+            tile.write(np.full((3, 256, 256), 90, dtype=np.uint8))
+        key = make_cache_key(cache_tenant, str(project), SOURCE, 2, TileAddress(2, 2, 1), TEMPLATE)
+        cache.put_tile(key, memory.read())
 
 
 class FixedClock:
@@ -187,7 +207,7 @@ class Harness:
             project_id=PROJECT,
             job_type=job_type,
             queue="cpu",
-            payload=payload(TENANT, PROJECT) | (fields or {}),
+            payload=payload(CACHE_TENANT, PROJECT) | (fields or {}),
             idempotency_key=str(new_uuid7()),
             now=NOW,
         )
@@ -277,6 +297,21 @@ def test_authorized_preview_publishes_all_roles(harness: Harness, policy: str, o
         for r in rows
     )
     assert harness.jobs.phases == ["PREPARING", "EXECUTING", "COMPOSITING", "PUBLISHING"]
+    harness.assert_objects_match_rows(job.job_id)
+
+
+def test_preview_reads_disk_tiles_under_text_tenant(harness: Harness, tmp_path: Path) -> None:
+    cache_root = tmp_path / "cache"
+    cache_root.mkdir()
+    populate_cache(cache_root, CACHE_TENANT, PROJECT)
+    config = load_preview_config(settings(cache_root, harness.root))
+    handler = build_prepare_preview_handler(
+        config, JobArtifactService(harness.store, harness.artifacts)
+    )
+    harness.monkeypatch.setitem(HANDLERS, PREPARE_PREVIEW_JOB_TYPE, handler)
+    job = harness.create()
+    assert execute_job(harness.service, TENANT, job.job_id, "worker") == "SUCCEEDED"
+    assert {row.role for row in harness.artifacts.list_by_job(TENANT, job.job_id)} == set(EXPECTED)
     harness.assert_objects_match_rows(job.job_id)
 
 
