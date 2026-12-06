@@ -124,14 +124,15 @@ def test_info_and_debug_carry_no_error_data() -> None:
 
 
 def test_exception_is_logged_as_type_and_code_only() -> None:
-    exc = RuntimeError("secret=abc Traceback (most recent call last) /srv/app/x.py")
+    # Sentinel with non-hex letters: random hex ids in the record can never contain it.
+    exc = RuntimeError("secret=zqxsentinel Traceback (most recent call last) /srv/app/x.py")
     built = new_entry(
         envelope(), LogLevel.ERROR, "step failed", NOW, exception_fields(exc, "INTERNAL_ERROR")
     )
     record = built.to_record()
     assert record["error_type"] == "RuntimeError"
     assert record["error_code"] == "INTERNAL_ERROR"
-    assert "abc" not in built.to_json() and "/srv" not in built.to_json()
+    assert "zqxsentinel" not in built.to_json() and "/srv" not in built.to_json()
 
 
 def test_tenant_is_mandatory_and_never_mixed() -> None:
