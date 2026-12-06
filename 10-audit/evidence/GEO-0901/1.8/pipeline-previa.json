@@ -1,0 +1,251 @@
+{
+  "issue": "GEO-0901",
+  "sprint": "1.8",
+  "batch": "5c-2",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe 479704f45aa3",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "baseline_sha": "d4034777eda7e11accaaeaa41152685131096a18",
+  "branch": "vmpipe/479704f45aa3",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64, Python 3.12.10, Node 24.18.0, pnpm 11.15.0, uv 0.11.29. Comandos make com UV_OFFLINE=1 e cache uv em /tmp.",
+  "scope": "Prévia offline de PreviewRequest com mosaico RGB, máscara editada e quatro artefatos em bytes com SHA-256.",
+  "lineage": "Lote 5c-1 (PreviewRequest), lote 5b (cache AOI e GeoTIFF), GEO-0602 (janela de pixels), GEO-0701 e GEO-0703 (grade e plano), GEO-0704 (exports temporários de máscara).",
+  "requirements": [
+    "ADR-020",
+    "ADR-022",
+    "ADR-041",
+    "ADR-051",
+    "ADR-083",
+    "ADR-084",
+    "Provider Policy Contract v1"
+  ],
+  "dependencies": {
+    "GEO-0201@1.2": "GitHub #128 closed/completed.",
+    "FOUND-0019@A0.2": "GitHub #87 closed/completed.",
+    "FOUND-0020@A0.2": "GitHub #88 closed/completed."
+  },
+  "public_contracts": "N/A, interfaces internas.",
+  "migrations": "N/A, reuso do cache existente.",
+  "roles": {
+    "mosaic_geotiff": "patch",
+    "mask_png": "mask",
+    "mask_geotiff": "output",
+    "preview_png": "overlay"
+  },
+  "verification": {
+    "fixture": "Tile sintético PNG RGB uint8 em memória, com recorte 8 × 6 em EPSG:3857 e máscara retangular de 12 pixels.",
+    "artifacts": "Os testes decodificaram os quatro artefatos e conferiram os SHA-256 dos bytes, CRS, affine, bounds, contagem da máscara e cor do overlay.",
+    "temporary_files": "A sessão foi conferida após sucesso, cancelamento e corrupção dos exports."
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T17:57:12.173819230Z",
+      "finished_at_utc": "2026-12-06T17:57:13.104922732Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Regenerou seis projeções do plano e da auditoria, incluindo o brief."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-06T17:57:12.182758677Z",
+      "finished_at_utc": "2026-12-06T17:57:14.039235082Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Sincronizou 162 projeções sem alterações no diff dos contratos."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T17:57:19.866475201Z",
+      "finished_at_utc": "2026-12-06T17:57:20.471407907Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "PASS nas fases A–G, com 2.483 arquivos, 538 JSON e 3.266 linhas no plano."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T17:57:12.157630630Z",
+      "finished_at_utc": "2026-12-06T17:57:18.068969177Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T17:57:12.162997218Z",
+      "finished_at_utc": "2026-12-06T17:57:21.742463229Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy passaram. Mypy verificou 305 arquivos Python de produto."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0901_transformacao_mercator.py tests/geo/test_geo_0901_preparar_previa.py",
+      "started_at_utc": "2026-12-06T17:57:12.171118691Z",
+      "finished_at_utc": "2026-12-06T17:57:13.691840467Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "36 testes passaram (12 Mercator e 24 pipeline)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py",
+      "started_at_utc": "2026-12-06T17:57:12.185044831Z",
+      "finished_at_utc": "2026-12-06T17:57:13.967367196Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "29 testes do lote 5b passaram."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+      "started_at_utc": "2026-12-06T17:57:12.194106388Z",
+      "finished_at_utc": "2026-12-06T17:57:13.128119984Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "113 testes dos parsers do lote 5c-1 passaram."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T17:57:26.316880502Z",
+      "finished_at_utc": "2026-12-06T17:58:18.270479382Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Unittest passou (272 casos, um skip). validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução no CI conforme F10l."
+    },
+    {
+      "command": "suíte pytest completa",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução no CI conforme F10l."
+    }
+  ],
+  "revalidation_after_review_restore": {
+    "review_blob_on_main_and_in_worktree": "30cc81eea28664dcf4ab1fb0d101a99e5d8ae11b",
+    "environment": "Mesmo sandbox vmpipe, com UV_OFFLINE=1 e UV_CACHE_DIR gravável em /tmp para os comandos make. A primeira execução dos três targets make retornou código 2 por causa do cache padrão somente leitura.",
+    "commands": [
+      {
+        "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0901_transformacao_mercator.py tests/geo/test_geo_0901_preparar_previa.py contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+        "started_at_utc": "2026-12-06T19:18:41Z",
+        "finished_at_utc": "2026-12-06T19:18:42Z",
+        "exit_code": 0,
+        "summary": "178 passaram (36 do lote 5c-2, 29 do 5b e 113 do 5c-1)."
+      },
+      {
+        "command": "make lint",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:18:54Z",
+        "exit_code": 0,
+        "summary": "Ruff e ESLint passaram."
+      },
+      {
+        "command": "make typecheck",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:18:52Z",
+        "exit_code": 0,
+        "summary": "TypeScript e mypy passaram."
+      },
+      {
+        "command": "make test",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:19:41Z",
+        "exit_code": 0,
+        "summary": "272 casos unittest, com um skip. O validador de documentos retornou PASS."
+      },
+      {
+        "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check && for phase in a b c d e f g; do .venv/bin/python \"10-audit/validate_phase_${phase}.py\" || exit; done && .venv/bin/python 10-audit/validate_final_readiness.py --check",
+        "started_at_utc": "2026-12-06T19:19:09Z",
+        "finished_at_utc": "2026-12-06T19:19:16Z",
+        "exit_code": 0,
+        "summary": "Registro de contratos, fases A–G e prontidão final passaram com review.json idêntico ao de main."
+      }
+    ]
+  },
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3261,
+      "after": 3266,
+      "reason": "Cinco arquivos novos acrescentam cinco linhas ao plano."
+    },
+    "phase_f_admin_rows": {
+      "before": 1874,
+      "after": 1879,
+      "reason": "As cinco inclusões têm categoria PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "O lote acrescenta linhas da categoria PHASE_F_ADMIN."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar integra PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os paths novos são exclusivos do lote."
+    },
+    "repository_files": {
+      "before": 2478,
+      "after": 2483,
+      "reason": "Adição de dois módulos, dois testes e uma evidência complementar."
+    },
+    "json_files_checked": {
+      "before": 537,
+      "after": 538,
+      "reason": "Adição de pipeline-previa.json ao snapshot seguinte."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/pipeline-previa.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "tests/geo/test_geo_0901_preparar_previa.py",
+    "tests/geo/test_geo_0901_transformacao_mercator.py",
+    "workers/pipeline/geo_0901_preparar_previa.py",
+    "workers/pipeline/geo_0901_transformacao_mercator.py"
+  ],
+  "source_sha256": {
+    "tests/geo/test_geo_0901_preparar_previa.py": "05c3cd847d3416a91d03d957fa36af12823d64e28f85f6fd48afebc6aa17cf5c",
+    "tests/geo/test_geo_0901_transformacao_mercator.py": "3928b9f1f87363b7d728175451e612f8ec4d938408f1738b310be6dbbbf73f2b",
+    "workers/pipeline/geo_0901_preparar_previa.py": "68cea5ba1bcf83290fce8200a6790d0b94b1ebb2f92b8a78c4420bb92fa449ac",
+    "workers/pipeline/geo_0901_transformacao_mercator.py": "f64b945bc44e98d05ab73af2794863b77c484402ab0d05e0da86bcfb3c33f534"
+  },
+  "snapshot": "A evidência complementar acrescenta um JSON ao snapshot seguinte.",
+  "findings": [
+    "occurrence_dependencies.py muda somente os totais de linhas e PHASE_F_ADMIN."
+  ],
+  "limitations": [
+    "Suíte pytest completa e make doctor pendentes no CI pela F10l.",
+    "Revisão cruzada e aprovação do Owner pendentes na publicação."
+  ],
+  "next_owner": "vmpipe para publicação de um PR, com rodapé Refs #172.",
+  "rollback": "Antes da integração, reverter somente o diff isolado do lote. Depois da integração, usar revert revisado em branch dedicada e preservar as evidências.",
+  "recorded_at_utc": "2026-12-06T18:00:03.733485Z"
+}
