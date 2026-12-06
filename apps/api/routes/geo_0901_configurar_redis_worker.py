@@ -42,11 +42,10 @@ from contexts.processing.application.geo_0901_job_service import (
     JobRecord,
     JobService,
     JobVersionConflictError,
-    ListAuditSink,
     RetryNotAllowedError,
 )
-from contexts.processing.domain.job import JOB_TERMINAL_STATES
-from contexts.processing.domain.job_state_machine import InvalidTransitionError, TransitionAudit
+from contexts.processing.domain.job import JOB_TERMINAL_STATES, lifecycle_label
+from contexts.processing.domain.job_state_machine import InvalidTransitionError
 from contexts.projects.adapters.persistence.project_repository import ProjectRepository
 from contexts.projects.domain.geo_0101_modelar_project_scene_e_layer import Scope
 from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
@@ -62,13 +61,6 @@ _LOGGER = logging.getLogger("uvicorn.error")
 _STORAGE_TENANT = "local"
 
 ProjectGate = Callable[[str, str, UUID], bool]
-
-
-class _DiscardAudit(ListAuditSink):
-    """The durable transition log is GEO-0902; the API process keeps no in-memory history."""
-
-    def record(self, entry: TransitionAudit) -> None:
-        return None
 
 
 def _unavailable() -> NoReturn:
@@ -113,7 +105,6 @@ def get_job_service() -> JobService:
                 _service = JobService(
                     ProcessingJobRepository(transactions),
                     adapter.CeleryJobQueue(adapter.build_celery_app(url)),
-                    _DiscardAudit(),
                 )
                 _service_url = url
             except Exception as error:
@@ -192,6 +183,7 @@ def _status(record: JobRecord) -> JobStatus:
         job_id=record.job_id,
         state=record.state,
         progress_phase=record.progress_phase,
+        lifecycle=lifecycle_label(record.state, record.progress_phase),
         attempts=record.attempts,
         max_attempts=record.max_attempts,
         error_code=record.error_code,

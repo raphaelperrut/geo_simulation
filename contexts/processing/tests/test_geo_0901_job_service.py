@@ -21,6 +21,7 @@ from contexts.processing.application.geo_0901_job_service import (
     RetryNotAllowedError,
     new_uuid7,
 )
+from contexts.processing.domain.job import JOB_STATES, PROGRESS_PHASES, JobState, lifecycle_label
 from contexts.processing.domain.job_state_machine import InvalidTransitionError
 from workers.main import SKIPPED, execute_job
 
@@ -34,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[3]
 class FakeRepository:
     def __init__(self) -> None:
         self.rows: dict[UUID, JobRecord] = {}
+        self.history: list[tuple[JobState, JobState, str, int]] = []
 
     def insert(self, record: JobRecord) -> None:
         self.rows[record.job_id] = record
@@ -53,6 +55,12 @@ class FakeRepository:
         if current is None or current.version != expected_version:
             raise JobVersionConflictError("stale")
         self.rows[record.job_id] = record
+
+    def save_transition(
+        self, record: JobRecord, expected_version: int, from_state: JobState, reason: str
+    ) -> None:
+        self.save(record, expected_version)
+        self.history.append((from_state, record.state, reason, record.version))
 
     def list_lease_expired(self, now: datetime) -> list[JobRecord]:
         return [
@@ -191,6 +199,7 @@ def test_retry_only_after_failure_until_max_attempts() -> None:
     retried = service.retry(TENANT, record.job_id, T0)
     assert (retried.state, retried.attempts, retried.error_code) == ("QUEUED", 1, None)
     assert len(queue.sent) == 2
+    assert repo.history[-1] == ("FAILED", "QUEUED", "retry", retried.version)
     assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "FAILED"
     assert repo.rows[record.job_id].attempts == 2
     with pytest.raises(RetryNotAllowedError):
@@ -208,6 +217,7 @@ def test_expire_leases_times_out_running_jobs() -> None:
     assert repo.rows[record.job_id].worker_id is None
     retried = service.retry(TENANT, record.job_id, T0)
     assert retried.state == "QUEUED"
+    assert repo.history[-1] == ("TIMED_OUT", "QUEUED", "retry", retried.version)
 
 
 def test_late_worker_cannot_overwrite_timed_out_job() -> None:
@@ -218,6 +228,7 @@ def test_late_worker_cannot_overwrite_timed_out_job() -> None:
     with pytest.raises(InvalidTransitionError):
         service.finish_success(TENANT, record.job_id, T0)
     assert repo.rows[record.job_id].state == "TIMED_OUT"
+    assert [target for _, target, _, _ in repo.history] == ["QUEUED", "RUNNING", "TIMED_OUT"]
 
 
 def test_stale_version_is_a_clear_conflict() -> None:
@@ -296,6 +307,7 @@ def test_recover_stalled_skips_version_conflict() -> None:
     pending = _pending(repo, service)
     queue.sent.clear()
     original_save = repo.save
+    history_before = repo.history.copy()
 
     def racing_save(record: JobRecord, expected_version: int) -> None:
         repo.rows[pending.job_id] = replace(
@@ -307,6 +319,7 @@ def test_recover_stalled_skips_version_conflict() -> None:
     summary = service.recover_stalled(T0 + timedelta(seconds=120))
     assert summary.recovered == 0
     assert queue.sent == []
+    assert repo.history == history_before
 
 
 def test_recover_stalled_respects_limit_and_expires_leases() -> None:
@@ -347,3 +360,25 @@ def build_worker_app_for_test(factory: Callable[[], Celery]) -> Celery:
             del os.environ["GEO_REDIS_URL"]
         else:
             os.environ["GEO_REDIS_URL"] = previous
+
+
+# Columns: absent phase, PREPARING, EXECUTING, COMPOSITING, PUBLISHING, CANCELLING.
+_LABEL_PHASES = (None, "PREPARING", "EXECUTING", "COMPOSITING", "PUBLISHING", "CANCELLING")
+_LABEL_CASES: dict[JobState, tuple[str, ...]] = {
+    "PENDING": ("pending",) * 6,
+    "QUEUED": ("pending",) * 6,
+    "BLOCKED": ("pending",) * 6,
+    "RUNNING": ("running", "preparing", "running", "compositing", "publishing", "running"),
+    "CANCEL_REQUESTED": ("running",) * 6,
+    "SUCCEEDED": ("completed",) * 6,
+    "FAILED": ("failed",) * 6,
+    "TIMED_OUT": ("failed",) * 6,
+    "CANCELLED": ("cancelled",) * 6,
+}
+
+
+@pytest.mark.parametrize("state", _LABEL_CASES)
+def test_lifecycle_label_table(state: JobState) -> None:
+    assert set(_LABEL_CASES) == JOB_STATES
+    assert set(_LABEL_PHASES) == {None, *PROGRESS_PHASES}
+    assert tuple(lifecycle_label(state, phase) for phase in _LABEL_PHASES) == _LABEL_CASES[state]

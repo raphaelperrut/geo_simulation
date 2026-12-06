@@ -15085,6 +15085,20 @@
             ],
             "title": "Progress Phase"
           },
+          "lifecycle": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "preparing",
+              "running",
+              "compositing",
+              "publishing",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "title": "Lifecycle"
+          },
           "attempts": {
             "type": "integer",
             "title": "Attempts"
@@ -15120,6 +15134,7 @@
           "job_id",
           "state",
           "progress_phase",
+          "lifecycle",
           "attempts",
           "max_attempts",
           "error_code",

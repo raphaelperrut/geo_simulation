@@ -11,7 +11,7 @@ finished attempt, so the new attempt re-enters QUEUED without using the transiti
 import contextlib
 import secrets
 import time
-from dataclasses import dataclass, field, replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
 from uuid import UUID
@@ -28,7 +28,6 @@ from contexts.processing.domain.idempotency import (
 from contexts.processing.domain.job import Job, JobState
 from contexts.processing.domain.job_state_machine import (
     AFTER_CANCEL,
-    TransitionAudit,
     transition_job,
 )
 
@@ -104,7 +103,7 @@ class JobRecord:
         return self.job.tenant_id
 
     @property
-    def state(self) -> str:
+    def state(self) -> JobState:
         return self.job.state
 
     @property
@@ -123,6 +122,12 @@ class JobRepository(Protocol):
 
     def save(self, record: JobRecord, expected_version: int) -> None:
         """Compare-and-set; raises JobVersionConflictError instead of overwriting."""
+        ...
+
+    def save_transition(
+        self, record: JobRecord, expected_version: int, from_state: JobState, reason: str
+    ) -> None:
+        """Persist the state change and its history in one compare-and-set transaction."""
         ...
 
     def list_lease_expired(self, now: datetime) -> list[JobRecord]: ...
@@ -151,16 +156,6 @@ class SweepSummary:
     expired: int = 0
 
 
-@dataclass
-class ListAuditSink:
-    """In-memory sink; durable transition log is GEO-0902."""
-
-    entries: list[TransitionAudit] = field(default_factory=list)
-
-    def record(self, entry: TransitionAudit) -> None:
-        self.entries.append(entry)
-
-
 def new_uuid7(now_ms: int | None = None) -> UUID:
     """Time-ordered UUIDv7 (RFC 9562) without clock side effects in the domain."""
     millis = int(time.time() * 1000) if now_ms is None else now_ms
@@ -179,12 +174,10 @@ class JobService:
         self,
         repository: JobRepository,
         queue: JobQueue,
-        audit: ListAuditSink | None = None,
         dedup_policy: DedupPolicy | None = None,
     ) -> None:
         self._repository = repository
         self._queue = queue
-        self._audit = audit if audit is not None else ListAuditSink()
         self._dedup_policy = dedup_policy or DedupPolicy()
 
     # --- helpers ---------------------------------------------------------------------------
@@ -210,13 +203,12 @@ class JobService:
             record.job,
             target,
             now,
-            self._audit,
             reason=reason,
             completion_disposition=disposition,
             executor_confirmed=executor_confirmed,
         )
         moved = replace(record, job=job, **changes)  # type: ignore[arg-type]
-        self._repository.save(moved, record.version)
+        self._repository.save_transition(moved, record.version, record.state, reason)
         return moved
 
     # --- use cases -------------------------------------------------------------------------
@@ -343,7 +335,7 @@ class JobService:
             lease_expires_at=None,
             error_code=None,
         )
-        self._repository.save(fresh, record.version)
+        self._repository.save_transition(fresh, record.version, record.state, "retry")
         self._publish(fresh)
         return fresh
 

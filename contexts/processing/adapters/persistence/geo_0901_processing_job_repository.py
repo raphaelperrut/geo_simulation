@@ -11,11 +11,17 @@ from datetime import datetime
 from typing import Any, Protocol
 from uuid import UUID
 
+from contexts.processing.adapters.persistence.geo_0902_lifecycle_de_editjob import (
+    Connection,
+    JobTransition,
+    append_transition,
+    read_transitions,
+)
 from contexts.processing.application.geo_0901_job_service import (
     JobRecord,
     JobVersionConflictError,
 )
-from contexts.processing.domain.job import Job
+from contexts.processing.domain.job import Job, JobState
 
 TENANT = "local"
 _COLUMNS = (
@@ -24,10 +30,6 @@ _COLUMNS = (
     "version, attempts, max_attempts, timeout_seconds, worker_id, lease_expires_at, error_code, "
     "created_at, updated_at"
 )
-
-
-class Connection(Protocol):
-    def execute(self, query: str, params: Any = ...) -> Any: ...
 
 
 class Transactions(Protocol):
@@ -131,30 +133,44 @@ class ProcessingJobRepository:
         return found[0] if found else None
 
     def save(self, record: JobRecord, expected_version: int) -> None:
-        job = record.job
         with self._transactions.transaction(TENANT) as connection:
-            cursor = connection.execute(
-                "UPDATE processing_job SET state = %s, progress_phase = %s, "
-                "completion_disposition = %s, version = %s, attempts = %s, worker_id = %s, "
-                "lease_expires_at = %s, error_code = %s, updated_at = %s "
-                "WHERE tenant_id = %s AND job_id = %s AND version = %s",
-                (
-                    job.state,
-                    record.progress_phase,
-                    record.completion_disposition,
-                    job.version,
-                    record.attempts,
-                    record.worker_id,
-                    record.lease_expires_at,
-                    record.error_code,
-                    job.updated_at,
-                    str(job.tenant_id),
-                    str(job.job_id),
-                    expected_version,
-                ),
-            )
-            if cursor.rowcount != 1:
-                raise JobVersionConflictError("job changed concurrently or does not exist")
+            self._update(connection, record, expected_version)
+
+    def save_transition(
+        self, record: JobRecord, expected_version: int, from_state: JobState, reason: str
+    ) -> None:
+        with self._transactions.transaction(TENANT) as connection:
+            self._update(connection, record, expected_version)
+            append_transition(connection, record, from_state, reason)
+
+    def list_transitions(self, tenant_id: UUID, job_id: UUID) -> list[JobTransition]:
+        with self._transactions.transaction(TENANT) as connection:
+            return read_transitions(connection, tenant_id, job_id)
+
+    def _update(self, connection: Connection, record: JobRecord, expected_version: int) -> None:
+        job = record.job
+        cursor = connection.execute(
+            "UPDATE processing_job SET state = %s, progress_phase = %s, "
+            "completion_disposition = %s, version = %s, attempts = %s, worker_id = %s, "
+            "lease_expires_at = %s, error_code = %s, updated_at = %s "
+            "WHERE tenant_id = %s AND job_id = %s AND version = %s",
+            (
+                job.state,
+                record.progress_phase,
+                record.completion_disposition,
+                job.version,
+                record.attempts,
+                record.worker_id,
+                record.lease_expires_at,
+                record.error_code,
+                job.updated_at,
+                str(job.tenant_id),
+                str(job.job_id),
+                expected_version,
+            ),
+        )
+        if cursor.rowcount != 1:
+            raise JobVersionConflictError("job changed concurrently or does not exist")
 
     def list_lease_expired(self, now: datetime) -> list[JobRecord]:
         """Maintenance sweep across tenants: only rows holding an expired lease."""
