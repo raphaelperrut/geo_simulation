@@ -37,9 +37,17 @@ const tool = (name: string) => screen.getByRole("button", { name });
 const at = (x: number, y: number) => ({ clientX: x, clientY: y, button: 0, pointerId: 1 });
 const lngLat = (x: number, y: number): LngLat => [-46 + x / 1000, -23 - y / 1000];
 
+function expectInactive(surface: HTMLElement, name: string) {
+  expect(tool(name)).toHaveAttribute("aria-pressed", "false");
+  expect(surface).toHaveAttribute("data-active", "false");
+  expect(surface).toHaveStyle({ pointerEvents: "none" });
+  expect(surface).toHaveAttribute("tabindex", "-1");
+}
+
 it("retângulo: press-drag-release converte tela→mapa e emite objeto serializável", async () => {
   const { onSelectionChange, surface } = setup();
   await userEvent.click(tool("Retângulo"));
+  expect(surface).toHaveStyle({ pointerEvents: "auto" });
   fireEvent.pointerDown(surface, at(10, 20));
   fireEvent.pointerMove(surface, at(60, 90));
   expect(surface.querySelector("rect[data-preview='true']")).toHaveAttribute("stroke-dasharray");
@@ -50,6 +58,8 @@ it("retângulo: press-drag-release converte tela→mapa e emite objeto serializ�
   expect(selection).toEqual({ tipo: "retangulo", vertices: [lngLat(10, 20), lngLat(110, 80)] });
   expect(JSON.parse(JSON.stringify(selection))).toEqual(selection);
   expect(screen.getByTestId("selection-legend")).toHaveTextContent("Retângulo: 2 vértice(s)");
+  expectInactive(surface, "Retângulo");
+  expect(screen.getByText("Seleção confirmada. Clique numa ferramenta para desenhar de novo.")).toBeVisible();
 });
 
 it("polígono: clique por vértice e duplo clique fecha, consolidando duplicatas", async () => {
@@ -65,6 +75,7 @@ it("polígono: clique por vértice e duplo clique fecha, consolidando duplicatas
   expect(onSelectionChange.mock.calls[0]?.[0]).toEqual({
     tipo: "poligono", vertices: [lngLat(10, 10), lngLat(100, 10), lngLat(100, 100), lngLat(50, 100)],
   });
+  expectInactive(surface, "Polígono");
 });
 
 it("polígono com menos de 3 vértices mostra erro explícito e não emite", async () => {
@@ -89,6 +100,7 @@ it("brush: arrastar mostra prévia do raio em tempo real e emite pontos e raio",
   fireEvent.pointerMove(surface, at(50, 40));
   fireEvent.pointerUp(surface, at(50, 40));
   expect(onSelectionChange.mock.calls[0]?.[0]).toEqual({ tipo: "brush", pontos: [lngLat(20, 20), lngLat(50, 40)], raio: 5 });
+  expectInactive(surface, "Brush");
 });
 
 it("raio é limitado a inteiro 1..256", () => {
@@ -100,12 +112,19 @@ it("raio é limitado a inteiro 1..256", () => {
   expect(input).toHaveValue(1);
 });
 
-it("Esc cancela o rascunho sem disparar onSelectionChange", async () => {
+it("Esc cancela o rascunho, libera o ponteiro e desativa sem disparar onSelectionChange", async () => {
   const { onSelectionChange, surface } = setup();
+  let captured = false;
+  surface.setPointerCapture = vi.fn(() => { captured = true; });
+  surface.hasPointerCapture = vi.fn(() => captured);
+  const releasePointerCapture = vi.fn(() => { captured = false; });
+  surface.releasePointerCapture = releasePointerCapture;
   await userEvent.click(tool("Retângulo"));
   fireEvent.pointerDown(surface, at(10, 20));
   fireEvent.pointerMove(surface, at(60, 90));
   fireEvent.keyDown(surface, { key: "Escape" });
+  expect(releasePointerCapture).toHaveBeenCalledWith(1);
+  expectInactive(surface, "Retângulo");
   fireEvent.pointerUp(surface, at(60, 90));
   expect(onSelectionChange).not.toHaveBeenCalled();
   expect(surface.querySelector("rect")).toBeNull();
@@ -129,6 +148,7 @@ it("teclado: Tab/foco, setas ajustam o canto e Enter confirma; Espaço inicia", 
   fireEvent.keyDown(surface, { key: "Enter" });
   // Cursor inicial no centro 200x150; segundo canto = +8+1 em x, +8 em y.
   expect(onSelectionChange.mock.calls[0]?.[0]).toEqual({ tipo: "retangulo", vertices: [lngLat(200, 150), lngLat(209, 158)] });
+  expectInactive(surface, "Retângulo");
 });
 
 it("teclado: polígono com Espaço e setas, Enter fecha; brush desloca com setas", () => {
@@ -145,12 +165,13 @@ it("teclado: polígono com Espaço e setas, Enter fecha; brush desloca com setas
   expect(onSelectionChange.mock.calls[0]?.[0]).toEqual({
     tipo: "poligono", vertices: [lngLat(208, 150), lngLat(208, 158), lngLat(200, 158)],
   });
-  fireEvent.click(tool("Polígono"));
+  expectInactive(surface, "Polígono");
   fireEvent.click(tool("Brush"));
   fireEvent.keyDown(surface, { key: " " });
   fireEvent.keyDown(surface, { key: "ArrowRight" });
   fireEvent.keyDown(surface, { key: "Enter" });
   expect(onSelectionChange.mock.calls[1]?.[0]).toEqual({ tipo: "brush", pontos: [lngLat(200, 158), lngLat(208, 158)], raio: 8 });
+  expectInactive(surface, "Brush");
 });
 
 it("seleção toda fora do patch gera erro (cor + texto + role=alert) e não emite; parcial emite", async () => {
