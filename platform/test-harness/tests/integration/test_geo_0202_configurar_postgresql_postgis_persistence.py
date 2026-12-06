@@ -128,7 +128,13 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("0009", hashlib.sha256(setup.MIGRATION_0009.read_bytes()).hexdigest(), "GEO-0901@1.8"),
             ("0010", hashlib.sha256(setup.MIGRATION_0010.read_bytes()).hexdigest(), "GEO-0902@1.8"),
             ("0011", hashlib.sha256(setup.MIGRATION_0011.read_bytes()).hexdigest(), "GEO-0903@1.8"),
+            ("0012", hashlib.sha256(setup.MIGRATION_0012.read_bytes()).hexdigest(), "GEO-0901@1.8"),
         ]
+        assert admin.execute(
+            "SELECT data_type, is_nullable, column_default FROM information_schema.columns "
+            "WHERE table_schema = 'tenant_local' AND table_name = 'processing_job' "
+            "AND column_name = 'payload'"
+        ).fetchone() == ("jsonb", "NO", "'{}'::jsonb")
         assert admin.execute(
             """
             SELECT nspname FROM pg_extension e JOIN pg_namespace n ON n.oid = e.extnamespace
