@@ -128,6 +128,47 @@
       "summary": "Execução no CI conforme F10l."
     }
   ],
+  "revalidation_after_review_restore": {
+    "review_blob_on_main_and_in_worktree": "30cc81eea28664dcf4ab1fb0d101a99e5d8ae11b",
+    "environment": "Mesmo sandbox vmpipe, com UV_OFFLINE=1 e UV_CACHE_DIR gravável em /tmp para os comandos make. A primeira execução dos três targets make retornou código 2 por causa do cache padrão somente leitura.",
+    "commands": [
+      {
+        "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0901_transformacao_mercator.py tests/geo/test_geo_0901_preparar_previa.py contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+        "started_at_utc": "2026-12-06T19:18:41Z",
+        "finished_at_utc": "2026-12-06T19:18:42Z",
+        "exit_code": 0,
+        "summary": "178 passaram (36 do lote 5c-2, 29 do 5b e 113 do 5c-1)."
+      },
+      {
+        "command": "make lint",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:18:54Z",
+        "exit_code": 0,
+        "summary": "Ruff e ESLint passaram."
+      },
+      {
+        "command": "make typecheck",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:18:52Z",
+        "exit_code": 0,
+        "summary": "TypeScript e mypy passaram."
+      },
+      {
+        "command": "make test",
+        "started_at_utc": "2026-12-06T19:18:48Z",
+        "finished_at_utc": "2026-12-06T19:19:41Z",
+        "exit_code": 0,
+        "summary": "272 casos unittest, com um skip. O validador de documentos retornou PASS."
+      },
+      {
+        "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check && for phase in a b c d e f g; do .venv/bin/python \"10-audit/validate_phase_${phase}.py\" || exit; done && .venv/bin/python 10-audit/validate_final_readiness.py --check",
+        "started_at_utc": "2026-12-06T19:19:09Z",
+        "finished_at_utc": "2026-12-06T19:19:16Z",
+        "exit_code": 0,
+        "summary": "Registro de contratos, fases A–G e prontidão final passaram com review.json idêntico ao de main."
+      }
+    ]
+  },
   "criteria": {
     "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
     "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
@@ -182,7 +223,6 @@
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-0901/1.8/pipeline-previa.json",
-    "10-audit/evidence/GEO-0901/1.8/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
