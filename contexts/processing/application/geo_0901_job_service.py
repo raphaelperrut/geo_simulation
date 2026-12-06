@@ -11,9 +11,10 @@ finished attempt, so the new attempt re-enters QUEUED without using the transiti
 import contextlib
 import secrets
 import time
-from dataclasses import dataclass, replace
+from copy import deepcopy
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
-from typing import Protocol
+from typing import Any, Literal, Protocol
 from uuid import UUID
 
 from contexts.processing.domain.idempotency import (
@@ -25,9 +26,10 @@ from contexts.processing.domain.idempotency import (
     compute_operation_fingerprint,
     decide_dedup,
 )
-from contexts.processing.domain.job import Job, JobState
+from contexts.processing.domain.job import PROGRESS_PHASES, Job, JobState
 from contexts.processing.domain.job_state_machine import (
     AFTER_CANCEL,
+    InvalidTransitionError,
     transition_job,
 )
 
@@ -44,6 +46,8 @@ DEFAULT_STALLED_AFTER_SECONDS = 60
 DEFAULT_SWEEP_LIMIT = 100
 RETRYABLE_STATES = frozenset({"FAILED", "TIMED_OUT"})
 UNSTARTED_STATES = frozenset({"PENDING", "QUEUED", "BLOCKED"})
+ExecutionPhase = Literal["PREPARING", "EXECUTING", "COMPOSITING", "PUBLISHING"]
+LeaseOwner = tuple[str, int]  # worker ID and attempt number
 
 
 class JobNotFoundError(LookupError):
@@ -81,6 +85,7 @@ class JobRecord:
     worker_id: str | None = None
     lease_expires_at: datetime | None = None
     error_code: str | None = None
+    payload: dict[str, Any] = field(default_factory=dict, repr=False)
 
     def __post_init__(self) -> None:
         if self.queue not in QUEUES:
@@ -231,7 +236,13 @@ class JobService:
         moment = now or _utcnow()
         scope = DedupScope(tenant_id, organization_id, project_id)
         key = DedupKey.of(scope, idempotency_key)
-        input_hash = compute_input_hash(payload)
+        if not isinstance(payload, dict):
+            raise ValueError("job payload must be an object")
+        try:
+            stored_payload = deepcopy(payload)
+            input_hash = compute_input_hash(stored_payload)
+        except (TypeError, ValueError, RecursionError):
+            raise ValueError("invalid job payload") from None
         fingerprint = compute_operation_fingerprint(job_type, input_hash)
         existing = self._repository.find_by_idempotency_key(tenant_id, key.idempotency_key)
         previous = None
@@ -269,6 +280,7 @@ class JobService:
             queue=queue,
             max_attempts=max_attempts,
             timeout_seconds=timeout_seconds,
+            payload=stored_payload,
         )
         self._repository.insert(record)
         queued = self._move(record, "QUEUED", moment, "persisted; handed to the queue")
@@ -419,11 +431,86 @@ class JobService:
     def cancel_requested(self, tenant_id: UUID, job_id: UUID) -> bool:
         return self._load(tenant_id, job_id).state == "CANCEL_REQUESTED"
 
+    @staticmethod
+    def _check_lease(record: JobRecord, worker_id: str, now: datetime, attempt: int | None) -> None:
+        if (
+            record.worker_id != worker_id
+            or (attempt is not None and record.attempts != attempt)
+            or record.lease_expires_at is None
+            or record.lease_expires_at <= now
+        ):
+            raise JobVersionConflictError("job lease lost")
+
+    def renew_lease(
+        self,
+        tenant_id: UUID,
+        job_id: UUID,
+        worker_id: str,
+        now: datetime,
+        *,
+        attempt: int | None = None,
+    ) -> Literal["RENEWED", "LOST"]:
+        """Refresh an active lease using the same version CAS as the timeout sweep."""
+        try:
+            record = self._load(tenant_id, job_id)
+            if record.state != "RUNNING":
+                return "LOST"
+            self._check_lease(record, worker_id, now, attempt)
+            # Bump the version so a sweep that read the previous deadline cannot win.
+            renewed = replace(
+                record,
+                job=replace(record.job, version=record.version + 1),
+                lease_expires_at=now + timedelta(seconds=record.timeout_seconds),
+            )
+            self._repository.save(renewed, record.version)
+        except (JobNotFoundError, JobVersionConflictError):
+            return "LOST"
+        return "RENEWED"
+
+    def set_phase(
+        self,
+        tenant_id: UUID,
+        job_id: UUID,
+        phase: ExecutionPhase,
+        now: datetime,
+        *,
+        lease_owner: LeaseOwner,
+    ) -> None:
+        if phase not in PROGRESS_PHASES - {"CANCELLING"}:
+            raise ValueError("invalid execution phase")
+        record = self._executor_record(tenant_id, job_id, now, lease_owner)
+        if record.state != "RUNNING":
+            raise InvalidTransitionError("execution phase requires a running job")
+        if record.progress_phase == phase:
+            return
+        updated = replace(
+            record,
+            job=replace(record.job, version=record.version + 1, updated_at=now),
+            progress_phase=phase,
+        )
+        self._repository.save_transition(
+            updated, record.version, record.state, "worker phase changed"
+        )
+
+    def _executor_record(
+        self, tenant_id: UUID, job_id: UUID, now: datetime, lease_owner: LeaseOwner | None
+    ) -> JobRecord:
+        record = self._load(tenant_id, job_id)
+        if lease_owner is not None:
+            worker_id, attempt = lease_owner
+            self._check_lease(record, worker_id, now, attempt)
+        return record
+
     def finish_success(
-        self, tenant_id: UUID, job_id: UUID, now: datetime | None = None
+        self,
+        tenant_id: UUID,
+        job_id: UUID,
+        now: datetime | None = None,
+        *,
+        lease_owner: LeaseOwner | None = None,
     ) -> JobRecord:
         moment = now or _utcnow()
-        record = self._load(tenant_id, job_id)
+        record = self._executor_record(tenant_id, job_id, moment, lease_owner)
         after_cancel = record.state == "CANCEL_REQUESTED"
         return self._move(
             record,
@@ -438,10 +525,16 @@ class JobService:
         )
 
     def finish_failure(
-        self, tenant_id: UUID, job_id: UUID, error_code: str, now: datetime | None = None
+        self,
+        tenant_id: UUID,
+        job_id: UUID,
+        error_code: str,
+        now: datetime | None = None,
+        *,
+        lease_owner: LeaseOwner | None = None,
     ) -> JobRecord:
         moment = now or _utcnow()
-        record = self._load(tenant_id, job_id)
+        record = self._executor_record(tenant_id, job_id, moment, lease_owner)
         return self._move(
             record,
             "FAILED",
@@ -453,10 +546,15 @@ class JobService:
         )
 
     def confirm_cancelled(
-        self, tenant_id: UUID, job_id: UUID, now: datetime | None = None
+        self,
+        tenant_id: UUID,
+        job_id: UUID,
+        now: datetime | None = None,
+        *,
+        lease_owner: LeaseOwner | None = None,
     ) -> JobRecord:
         moment = now or _utcnow()
-        record = self._load(tenant_id, job_id)
+        record = self._executor_record(tenant_id, job_id, moment, lease_owner)
         return self._move(
             record,
             "CANCELLED",

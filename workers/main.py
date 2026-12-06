@@ -1,4 +1,4 @@
-"""GEO-0901: Celery worker entrypoint and the minimal ``noop_check`` diagnostic task.
+"""GEO-0901: Celery worker entrypoint and Processing handlers.
 
 The worker leases a QUEUED job in PostgreSQL (RUNNING + lease), runs the task, observes the
 cooperative CancelToken between steps and writes SUCCEEDED/FAILED/CANCELLED back to PostgreSQL.
@@ -15,14 +15,17 @@ import os
 import socket
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from types import ModuleType
+from typing import Any
 from uuid import UUID
 
 from celery import Celery
 
 from contexts.processing.application.geo_0901_job_service import (
+    ExecutionPhase,
     JobNotFoundError,
     JobRecord,
     JobService,
@@ -64,11 +67,27 @@ LOST = "LOST"
 StepHook = Callable[[str], None]
 
 
-def _validate_noop(record: JobRecord) -> None:
-    if record.state != "RUNNING" or record.worker_id is None:
-        raise ValueError("job is not leased")
-    if record.job_type != NOOP_JOB_TYPE:
-        raise ValueError("unsupported job type")
+@dataclass(frozen=True)
+class JobContext:
+    tenant_id: UUID
+    job_id: UUID
+    payload: dict[str, Any] = field(repr=False)
+    worker_id: str
+    _set_phase: Callable[[ExecutionPhase], None] = field(repr=False)
+
+    def set_phase(self, phase: ExecutionPhase) -> None:
+        self._set_phase(phase)
+
+
+Handler = Callable[[JobContext, StepHook], None]
+
+
+def _noop_check(_ctx: JobContext, checkpoint: StepHook) -> None:
+    for name in NOOP_CHECKPOINTS:
+        checkpoint(name)
+
+
+HANDLERS: dict[str, Handler] = {NOOP_JOB_TYPE: _noop_check}
 
 
 def execute_job(
@@ -88,36 +107,56 @@ def execute_job(
         return SKIPPED
     if record is None:
         return SKIPPED
+    lease_owner = (worker_id, record.attempts)
     token = CancelToken()
-    try:
-        if record.job_type != NOOP_JOB_TYPE:
-            return service.finish_failure(tenant_id, job_id, "UNSUPPORTED_JOB_TYPE", clock()).state
-        for checkpoint in NOOP_CHECKPOINTS:
-            if step_hook is not None:
-                step_hook(checkpoint)
+
+    def checkpoint(name: str) -> None:
+        if step_hook is not None:
+            step_hook(name)
+        if service.cancel_requested(tenant_id, job_id):
+            token.request()
+        token.check(name)
+        if (
+            service.renew_lease(tenant_id, job_id, worker_id, clock(), attempt=record.attempts)
+            == LOST
+        ):
+            # Cancellation may have won the CAS after the checkpoint's first read.
             if service.cancel_requested(tenant_id, job_id):
                 token.request()
-            token.check(checkpoint)
-            if checkpoint == NOOP_CHECKPOINTS[0]:
-                _validate_noop(service.get_status(tenant_id, job_id))
-        return service.finish_success(tenant_id, job_id, clock()).state
+                token.check(name)
+            raise JobVersionConflictError("job lease lost")
+
+    def set_phase(phase: ExecutionPhase) -> None:
+        service.set_phase(tenant_id, job_id, phase, clock(), lease_owner=lease_owner)
+
+    def fail(error_code: str) -> str:
+        return _settle(
+            lambda: service.finish_failure(
+                tenant_id, job_id, error_code, clock(), lease_owner=lease_owner
+            )
+        )
+
+    try:
+        handler = HANDLERS.get(record.job_type)
+        if handler is None:
+            return fail("UNSUPPORTED_JOB_TYPE")
+        handler(JobContext(tenant_id, job_id, record.payload, worker_id, set_phase), checkpoint)
+        return service.finish_success(tenant_id, job_id, clock(), lease_owner=lease_owner).state
     except CancelRequested:
-        return _settle(lambda: service.confirm_cancelled(tenant_id, job_id, clock()).state)
-    except (JobVersionConflictError, InvalidTransitionError):
+        return _settle(
+            lambda: service.confirm_cancelled(tenant_id, job_id, clock(), lease_owner=lease_owner)
+        )
+    except (JobVersionConflictError, InvalidTransitionError, JobNotFoundError):
         return LOST
     except ValueError:
-        return _settle(
-            lambda: service.finish_failure(tenant_id, job_id, "INVALID_JOB", clock()).state
-        )
+        return fail("INVALID_JOB")
     except Exception:
-        return _settle(
-            lambda: service.finish_failure(tenant_id, job_id, "UNEXPECTED_ERROR", clock()).state
-        )
+        return fail("UNEXPECTED_ERROR")
 
 
-def _settle(action: Callable[[], str]) -> str:
+def _settle(action: Callable[[], JobRecord]) -> str:
     try:
-        return action()
+        return action().state
     except (JobVersionConflictError, InvalidTransitionError, JobNotFoundError):
         return LOST
 

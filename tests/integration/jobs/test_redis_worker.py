@@ -3,6 +3,7 @@
 Skipped explicitly without GEO_TEST_REDIS_URL / GEO0202_TEST_DATABASE=1.
 """
 
+import json
 import os
 import time
 from collections.abc import Iterator
@@ -28,7 +29,7 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     TransactionManager,
 )
 from infra.postgres.bootstrap import geo_0202_configurar_postgresql_postgis as setup
-from workers.main import execute_job, load_redis_adapter
+from workers.main import build_worker_app, execute_job, load_redis_adapter
 
 pytestmark = pytest.mark.integration_database
 
@@ -181,20 +182,48 @@ def test_tenant_isolation_and_idempotency(
     assert _create(service, other, idempotency_key="shared-key-1").job_id != record.job_id
 
 
-def test_celery_worker_consumes_message_from_redis(
+def test_payload_round_trip_and_idempotent_replay(
     transactions: TransactionManager, app: Celery, tenant: UUID
+) -> None:
+    service = _service(transactions, app)
+    options = {"organization_id": new_uuid7(), "idempotency_key": "payload-round-trip"}
+    original = {"nested": {"tags": ["café", None]}, "n": 1}
+    record = _create(service, tenant, payload=original, **options)
+    assert service.get_status(tenant, record.job_id).payload == original
+    replay = _create(service, tenant, payload={"n": 1, "nested": original["nested"]}, **options)
+    assert (replay.job_id, replay.version, replay.payload) == (
+        record.job_id,
+        record.version,
+        original,
+    )
+
+
+@pytest.mark.parametrize(
+    "payload", [{"note": "x" * 16_384}, ["not an object"]], ids=["oversized", "array"]
+)
+def test_postgres_rejects_invalid_job_payload(
+    transactions: TransactionManager, app: Celery, tenant: UUID, payload: object
+) -> None:
+    from psycopg.errors import CheckViolation
+
+    record = _create(_service(transactions, app), tenant)
+    with transactions.transaction("local") as connection:
+        with pytest.raises(CheckViolation) as rejected, connection.transaction():
+            connection.execute(
+                "UPDATE processing_job SET payload = %s::jsonb "
+                "WHERE tenant_id = %s AND job_id = %s",
+                (json.dumps(payload), tenant, record.job_id),
+            )
+        assert rejected.value.diag.constraint_name == "processing_job_payload_check"
+
+
+def test_celery_worker_consumes_message_from_redis(
+    transactions: TransactionManager, redis_url: str, tenant: UUID, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     from celery.contrib.testing.worker import start_worker
 
-    from workers.main import build_service
-
-    adapter = load_redis_adapter()
-    worker_app: Celery = adapter.build_celery_app(os.environ["GEO_TEST_REDIS_URL"])
-
-    @worker_app.task(name=adapter.RUN_JOB_TASK)
-    def run_job(tenant_id: str, job_id: str) -> str:
-        return execute_job(build_service(worker_app), UUID(tenant_id), UUID(job_id), "worker-it")
-
+    monkeypatch.setenv("GEO_REDIS_URL", redis_url)
+    worker_app = build_worker_app()
     service = _service(transactions, worker_app)
     with start_worker(
         worker_app, perform_ping_check=False, pool="solo", queues=["maintenance"], loglevel="INFO"

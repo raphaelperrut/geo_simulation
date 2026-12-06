@@ -12,6 +12,7 @@ from celery import Celery
 
 from contexts.processing.application.geo_0901_job_service import (
     QUEUES,
+    ExecutionPhase,
     IdempotencyConflictError,
     JobNotFoundError,
     JobRecord,
@@ -23,7 +24,15 @@ from contexts.processing.application.geo_0901_job_service import (
 )
 from contexts.processing.domain.job import JOB_STATES, PROGRESS_PHASES, JobState, lifecycle_label
 from contexts.processing.domain.job_state_machine import InvalidTransitionError
-from workers.main import SKIPPED, execute_job
+from workers.main import (
+    HANDLERS,
+    LOST,
+    NOOP_CHECKPOINTS,
+    SKIPPED,
+    JobContext,
+    StepHook,
+    execute_job,
+)
 
 pytestmark = pytest.mark.unit
 
@@ -170,7 +179,14 @@ def test_cancel_before_start_cancels_and_worker_skips() -> None:
 def test_worker_runs_noop_check_to_succeeded() -> None:
     service, repo, _ = make()
     record = create(service)
-    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "SUCCEEDED"
+    checkpoints: list[str] = []
+    assert (
+        execute_job(
+            service, TENANT, record.job_id, "w1", step_hook=checkpoints.append, now=lambda: T0
+        )
+        == "SUCCEEDED"
+    )
+    assert tuple(checkpoints) == NOOP_CHECKPOINTS
     done = repo.rows[record.job_id]
     assert (done.attempts, done.worker_id, done.completion_disposition) == (1, None, "NORMAL")
 
@@ -218,6 +234,98 @@ def test_expire_leases_times_out_running_jobs() -> None:
     retried = service.retry(TENANT, record.job_id, T0)
     assert retried.state == "QUEUED"
     assert repo.history[-1] == ("TIMED_OUT", "QUEUED", "retry", retried.version)
+
+
+@pytest.mark.parametrize(
+    ("worker", "elapsed", "terminal", "result"),
+    [
+        ("w1", 10, False, "RENEWED"),
+        ("other", 10, False, "LOST"),
+        ("w1", 60, False, "LOST"),
+        ("w1", 10, True, "LOST"),
+    ],
+)
+def test_renew_lease_requires_an_active_owner(
+    worker: str, elapsed: int, terminal: bool, result: str
+) -> None:
+    service, repo, _ = make()
+    record = create(service, timeout_seconds=60)
+    assert service.start(TENANT, record.job_id, "w1", T0)
+    if terminal:
+        service.finish_success(TENANT, record.job_id, T0)
+    before = repo.rows[record.job_id]
+    history = list(repo.history)
+    assert (
+        service.renew_lease(TENANT, record.job_id, worker, T0 + timedelta(seconds=elapsed))
+        == result
+    )
+    after = repo.rows[record.job_id]
+    if result == "RENEWED":
+        assert after.state == "RUNNING"
+        assert after.lease_expires_at == T0 + timedelta(seconds=elapsed + 60)
+        assert after.version == before.version + 1
+        with pytest.raises(JobVersionConflictError):
+            repo.save(before, before.version)
+    else:
+        assert after == before
+    assert repo.history == history
+
+
+def test_worker_stops_on_expired_lease() -> None:
+    service, repo, _ = make()
+    record = create(service, timeout_seconds=1)
+    times = iter((T0, T0 + timedelta(seconds=1)))
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: next(times)) == LOST
+    assert repo.rows[record.job_id].state == "RUNNING"
+    assert [target for _, target, _, _ in repo.history] == ["QUEUED", "RUNNING"]
+
+
+def test_handler_gets_payload_and_records_phases_without_leaking_it(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    service, repo, _ = make()
+    secret = "internal-job-note"
+    payload = {"nested": {"note": secret}}
+    record = service.create_job(
+        tenant_id=TENANT,
+        organization_id=ORG,
+        project_id=None,
+        job_type="test_handler",
+        queue="cpu",
+        payload=payload,
+        idempotency_key="key-00000001",
+        now=T0,
+    )
+    payload["nested"]["note"] = "changed after submission"
+    assert "payload=" not in repr(record) and secret not in repr(record)
+
+    phases: list[ExecutionPhase] = ["PREPARING", "EXECUTING", "COMPOSITING", "PUBLISHING"]
+    seen: list[str | None] = []
+
+    def handler(ctx: JobContext, checkpoint: StepHook) -> None:
+        assert (ctx.tenant_id, ctx.job_id, ctx.worker_id) == (TENANT, record.job_id, "w1")
+        assert ctx.payload == {"nested": {"note": secret}}
+        assert "payload=" not in repr(ctx) and secret not in repr(ctx)
+        checkpoint("BEFORE_DOWNLOAD")
+        for phase in phases:
+            ctx.set_phase(phase)
+            seen.append(repo.rows[ctx.job_id].progress_phase)
+        raise RuntimeError(secret)
+
+    monkeypatch.setitem(HANDLERS, "test_handler", handler)
+    assert execute_job(service, TENANT, record.job_id, "w1", now=lambda: T0) == "FAILED"
+    assert seen == phases
+    assert [entry[:2] for entry in repo.history] == [
+        ("PENDING", "QUEUED"),
+        ("QUEUED", "RUNNING"),
+        ("RUNNING", "RUNNING"),
+        ("RUNNING", "RUNNING"),
+        ("RUNNING", "RUNNING"),
+        ("RUNNING", "FAILED"),
+    ]
+    assert repo.rows[record.job_id].error_code == "UNEXPECTED_ERROR"
+    assert secret not in repr(repo.history)
+    assert secret not in caplog.text
 
 
 def test_late_worker_cannot_overwrite_timed_out_job() -> None:

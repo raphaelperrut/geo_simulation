@@ -5,6 +5,7 @@ stale writer gets JobVersionConflictError instead of overwriting. State changes 
 by the FOUND-0022 state machine in the application layer. No DDL and no DELETE.
 """
 
+import json
 from collections.abc import Iterator
 from contextlib import AbstractContextManager
 from datetime import datetime
@@ -28,7 +29,7 @@ _COLUMNS = (
     "job_id, operation_id, tenant_id, organization_id, project_id, job_type, queue, state, "
     "progress_phase, completion_disposition, idempotency_key, operation_fingerprint, input_hash, "
     "version, attempts, max_attempts, timeout_seconds, worker_id, lease_expires_at, error_code, "
-    "created_at, updated_at"
+    "created_at, updated_at, payload"
 )
 
 
@@ -64,6 +65,7 @@ def _from_row(row: Any) -> JobRecord:
         worker_id=row[17],
         lease_expires_at=row[18],
         error_code=row[19],
+        payload=row[22],
     )
 
 
@@ -82,11 +84,15 @@ class ProcessingJobRepository:
 
     def insert(self, record: JobRecord) -> None:
         job = record.job
+        try:
+            payload = json.dumps(record.payload, allow_nan=False)
+        except (TypeError, ValueError, RecursionError):
+            raise ValueError("invalid job payload") from None
         with self._transactions.transaction(TENANT) as connection:
             connection.execute(
                 f"INSERT INTO processing_job ({_COLUMNS}) VALUES "
                 "(%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, "
-                "%s, %s, %s)",
+                "%s, %s, %s, %s::jsonb)",
                 (
                     str(job.job_id),
                     str(job.operation_id),
@@ -110,6 +116,7 @@ class ProcessingJobRepository:
                     record.error_code,
                     job.created_at,
                     job.updated_at,
+                    payload,
                 ),
             )
 

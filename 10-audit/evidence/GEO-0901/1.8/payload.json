@@ -1,0 +1,244 @@
+{
+  "issue": "GEO-0901",
+  "sprint": "1.8",
+  "batch": "5a",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe c8ecddcf2710",
+  "writer": "Codex/vmpipe",
+  "baseline_sha": "b4a94c930bcc357036c0edf3bd1ed8ca7eec03b8",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe em Linux, Python 3.12.10, Node 24.18.0, pnpm 11.15.0, uv 0.11.29.",
+  "scope": "Payload JSONB autoritativo em PostgreSQL, handlers com contexto e checkpoint, renovação de lease por CAS e fases no histórico do GEO-0902. Redis transporta tenant_id e job_id.",
+  "requirements": [
+    "ADR-002",
+    "ADR-084",
+    "AC-GEO-0901-FR-01",
+    "AC-GEO-0901-GATE-02",
+    "AC-GEO-0901-GATE-03",
+    "AC-GEO-0901-GATE-04",
+    "AC-GEO-0901-GATE-05"
+  ],
+  "migration": {
+    "path": "migrations/bootstrap/0012_geo_0901_payload_do_job.sql",
+    "lineage": "GEO-0901@1.8",
+    "sha256": "9b22b557e914ba4b4df7b21e9a53a9edcb3299be8804331c53739ca99205943e"
+  },
+  "public_contracts": "Projeções existentes de JobStatus e SSE preservadas. Contrato novo N/A.",
+  "commands": [
+    {
+      "command": "env UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:47Z",
+      "exit_code": 0,
+      "summary": "ESLint e Ruff concluídos sem erros."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:45Z",
+      "exit_code": 0,
+      "summary": "TypeScript e mypy --strict sem erros; mypy verificou 292 arquivos de produto."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:43Z",
+      "exit_code": 0,
+      "summary": "35 passed."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/jobs/test_redis_worker.py",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:42Z",
+      "exit_code": 0,
+      "summary": "11 skipped; Redis e Postgres reais ficam para CI.",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-12-06T15:02:11Z",
+      "finished_at_utc": "2026-12-06T15:02:12Z",
+      "exit_code": 0,
+      "summary": "13 passed, 8 skipped; casos de PostGIS real ficam para CI.",
+      "status": "PARTIAL"
+    },
+    {
+      "command": "timeout 60s .venv/bin/python -m pytest -q tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+      "started_at_utc": "2026-12-06T15:02:11Z",
+      "finished_at_utc": "2026-12-06T15:03:11Z",
+      "exit_code": 124,
+      "summary": "Limite de 60 s atingido sem relatório pytest; a suíte HTTP fica para CI.",
+      "status": "TIMEOUT"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0901_configurar_redis_worker.py -k status_and_sse_omit_persisted_payload",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:43Z",
+      "exit_code": 0,
+      "summary": "1 passed, 29 deselected; as projeções de JobStatus e SSE omitem o payload."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make audit-sync",
+      "started_at_utc": "2026-12-06T15:03:41Z",
+      "finished_at_utc": "2026-12-06T15:03:42Z",
+      "exit_code": 0,
+      "summary": "Regenerou a matriz de file plan, contagens, attestation e brief."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-06T15:04:12Z",
+      "finished_at_utc": "2026-12-06T15:04:13Z",
+      "exit_code": 0,
+      "summary": "PASS, 162 projeções; diff do registro vazio."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T15:04:13Z",
+      "finished_at_utc": "2026-12-06T15:04:14Z",
+      "exit_code": 0,
+      "summary": "PASS, fases A a G; atualizou a attestation."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "started_at_utc": "2026-12-06T15:04:32Z",
+      "finished_at_utc": "2026-12-06T15:04:32Z",
+      "exit_code": 0,
+      "summary": "PASS, 162 projeções sincronizadas."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-06T15:04:32Z",
+      "finished_at_utc": "2026-12-06T15:04:32Z",
+      "exit_code": 0,
+      "summary": "PASS, fases A a G."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-06T15:04:32Z",
+      "finished_at_utc": "2026-12-06T15:04:33Z",
+      "exit_code": 0,
+      "summary": "0 violações."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-12-06T15:04:32Z",
+      "finished_at_utc": "2026-12-06T15:05:24Z",
+      "exit_code": 0,
+      "summary": "Seis suítes unittest (272 casos reportados no total); validate_architecture_docs.py --check PASS."
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI conforme F10l."
+    },
+    {
+      "command": "pytest completo / make test-pytest",
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservados ao CI conforme F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T15:02:11Z",
+      "finished_at_utc": "2026-12-06T15:02:12Z",
+      "exit_code": 2,
+      "summary": "Falhou no cache uv somente leitura; repetido com UV_NO_CACHE=1."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T15:02:11Z",
+      "finished_at_utc": "2026-12-06T15:02:12Z",
+      "exit_code": 2,
+      "summary": "Falhou no cache uv somente leitura; repetido com UV_NO_CACHE=1."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-12-06T15:02:21Z",
+      "finished_at_utc": "2026-12-06T15:02:27Z",
+      "exit_code": 2,
+      "summary": "Ruff sinalizou linha longa no teste de integração; corrigida."
+    },
+    {
+      "command": "env UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-12-06T15:02:21Z",
+      "finished_at_utc": "2026-12-06T15:02:32Z",
+      "exit_code": 2,
+      "summary": "Mypy sinalizou comparação redundante no guard de fase; corrigida."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3244,
+      "after": 3246,
+      "reason": "Duas linhas PHASE_F_ADMIN: migração 0012 e evidência payload.json."
+    },
+    "phase_f_admin_rows": {
+      "before": 1857,
+      "after": 1859,
+      "reason": "Duas linhas PHASE_F_ADMIN: migração 0012 e evidência payload.json."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "O lote acrescenta somente linhas PHASE_F_ADMIN."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar usa PHASE_F_ADMIN e preserva as dependências existentes."
+    },
+    "repository_files": {
+      "before": 2464,
+      "after": 2467,
+      "reason": "Duas adições no diff e um SBOM local ignorado pelo Git, observado pela varredura."
+    },
+    "json_files_checked": {
+      "before": 533,
+      "after": 535,
+      "reason": "payload.json no diff e o SBOM local ignorado pelo Git, observado pela varredura."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/payload.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/processing/adapters/persistence/geo_0901_processing_job_repository.py",
+    "contexts/processing/application/geo_0901_job_service.py",
+    "contexts/processing/tests/test_geo_0901_job_service.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0012_geo_0901_payload_do_job.sql",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "tests/integration/jobs/test_redis_worker.py",
+    "workers/main.py"
+  ],
+  "limitations": [
+    "Validação com Redis e Postgres reais, suíte HTTP completa, suíte pytest completa e doctor aguardam CI.",
+    "O snapshot seguinte incorporará payload.json. O audit-sync alterou apenas os números de file plan em occurrence_dependencies.py.",
+    "O lease incrementa a versão de concorrência usada pelo SSE e mantém estado, fase, updated_at e histórico. A projeção SSE continua sem payload."
+  ],
+  "rollback": "Antes da integração, descartar o diff isolado. Após integração, reverter o código em branch dedicada com review, preservando a coluna aditiva e o ledger quando houver dados. A migração contém rollback manual para scaffold local vazio.",
+  "next_owner": "vmpipe para publicação com Refs #172, seguido pelo CI e revisão técnica.",
+  "recorded_at_utc": "2026-12-06T15:06:16Z"
+}

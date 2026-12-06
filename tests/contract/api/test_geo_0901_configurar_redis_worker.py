@@ -14,6 +14,7 @@ from fastapi.testclient import TestClient
 from apps.api.dependencies import Principal, get_principal, get_tenant
 from apps.api.main import app
 from apps.api.routes import geo_0901_configurar_redis_worker as routes
+from apps.api.routes import geo_0904_progresso_em_tempo_real as progress_routes
 from contexts.processing.application.geo_0901_job_service import (
     JobRecord,
     JobService,
@@ -187,6 +188,21 @@ def test_tenant_comes_from_auth_and_never_from_the_body(env: Env, client: TestCl
     row = env.repo.rows[UUID(created.json()["job_id"])]
     assert row.tenant_id == routes._derive_uuid7("tenant", "tenant-a")
     assert row.queue == "maintenance"
+
+
+def test_status_and_sse_omit_persisted_payload(env: Env) -> None:
+    private_note = "internal-job-note"
+    record = env.service.create_job(
+        tenant_id=routes._derive_uuid7("tenant", env.tenant),
+        organization_id=routes._derive_uuid7("organization", "org"),
+        project_id=routes._derive_uuid7("project", str(PROJECT)),
+        job_type="noop_check",
+        queue="maintenance",
+        payload={"note": private_note},
+        idempotency_key=KEY,
+    )
+    for output in (routes._status(record).model_dump_json(), progress_routes._event(record, [])):
+        assert '"payload"' not in output and private_note not in output
 
 
 def test_get_shows_state_phase_and_lifecycle_separately(env: Env, client: TestClient) -> None:
