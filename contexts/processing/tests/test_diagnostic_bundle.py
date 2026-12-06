@@ -137,7 +137,7 @@ def test_secrets_never_leave(secret: str) -> None:
     j = job()
     message = (
         f"call failed Authorization: Bearer {secret}; Cookie: sid=abc token={secret} "
-        f"password=hunter2 at /srv/app/x.py C:\\Users\\bob\\k.pem ~/.ssh/id_rsa\n"
+        f"password=hunter2 at /srv/app/x.py C:\\Users\\zqxuser\\k.pem ~/.ssh/id_rsa\n"
         'Traceback (most recent call last):\n  File "/srv/app/x.py", line 3, in f\n'
     )
     bundle = build(
@@ -146,7 +146,7 @@ def test_secrets_never_leave(secret: str) -> None:
         environment={"python_version": f"3.12 token={secret}", "AWS_SECRET": secret, "HOME": "/r"},
     )
     out = json.dumps(bundle.to_dict())
-    for leak in (secret, "hunter2", "/srv", "Traceback", "sid=abc", "bob", "id_rsa", "\\u001b"):
+    for leak in (secret, "hunter2", "/srv", "Traceback", "sid=abc", "zqxuser", "id_rsa", "\\u001b"):
         assert leak not in out
     assert "[REDACTED]" in out
     assert set(bundle.environment) == {"python_version"}
