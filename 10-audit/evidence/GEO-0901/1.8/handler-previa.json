@@ -1,0 +1,265 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "5d",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe 8cfa7b9f052a",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "baseline_sha": "7f7da7f6371b6460183421c22e85c0b1f260e934",
+  "branch": "vmpipe/8cfa7b9f052a",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64, Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Comandos make com UV_OFFLINE=1 e cache uv em /tmp.",
+  "scope": "Handler interno prepare_preview com autorização fail-closed, publicação local e registro de patch, mask, output e overlay.",
+  "lineage": "GEO-0701 (cache AOI), GEO-0901 lotes 5b e 5c (mosaico, payload e prévia), GEO-0902 (lifecycle e checkpoints) e GEO-0903 (persistência de artefatos).",
+  "requirements": [
+    "ADR-019",
+    "ADR-020",
+    "ADR-041",
+    "ADR-051",
+    "ADR-083",
+    "ADR-084",
+    "ADR-085",
+    "Provider Policy Contract v1",
+    "Artifact Contract"
+  ],
+  "dependencies": {
+    "GEO-0201@1.2": "GitHub #128 closed/completed.",
+    "FOUND-0019@A0.2": "GitHub #87 closed/completed.",
+    "FOUND-0020@A0.2": "GitHub #88 closed/completed."
+  },
+  "public_contracts": "N/A. O fluxo interno reutiliza Provider Policy, Artifact e o lifecycle do worker.",
+  "migrations": "N/A. Reutiliza as tabelas do worker e do GEO-0903.",
+  "verification": {
+    "policy": "Testados ALLOW do catálogo, exceção explícita do dono, negação e falha na consulta antes de ler um tile.",
+    "artifacts": "Em testes locais, o object store real gravou os bytes sintéticos. Foram conferidos tenant, projeto, roles, tipos, media types, classificação, SHA-256 e tamanho.",
+    "lifecycle": "Testados fases em ordem, cancelamento antes e depois do mosaico e entre escritas, compensação da falha de registro, retry por role e parada por lease expirado.",
+    "redaction": "Foram verificadas as projeções de status, transições e argumentos da mensagem."
+  },
+  "commands": [
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-06T20:36:11Z",
+      "finished_at_utc": "2026-12-06T20:36:12Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 projeções sincronizadas. O diff de contratos está vazio."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T20:36:30Z",
+      "finished_at_utc": "2026-12-06T20:36:31Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Atualizou o inventário para 2.488 arquivos, 539 JSONs e 3.271 linhas de file plan."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Regenerou seis projeções do plano e da auditoria, incluindo o brief."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:59Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:36:01Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy strict passaram, incluindo 309 arquivos Python de produto e testes."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T20:36:44Z",
+      "finished_at_utc": "2026-12-06T20:37:37Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Suítes unittest do target concluídas e validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0901_handler_previa.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:57Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "37 passed in 3.80s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/jobs/test_prepare_preview_worker.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:56Z",
+      "exit_code": 0,
+      "status": "NOT_EXECUTED",
+      "summary": "4 skipped: a integração com Redis e Postgres fica para o CI."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:56Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "35 passed in 2.23s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/jobs/test_redis_worker.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:54Z",
+      "exit_code": 0,
+      "status": "NOT_EXECUTED",
+      "summary": "11 skipped: a integração do worker com Redis e Postgres fica para o CI."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:55Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "29 passed in 1.49s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:53Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "113 passed in 0.30s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0901_transformacao_mercator.py tests/geo/test_geo_0901_preparar_previa.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:55Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "36 passed in 1.20s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0901_configurar_redis_worker.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": null,
+      "exit_code": 130,
+      "status": "PENDING_CI_RUN",
+      "summary": "Seletor interrompido no sandbox após ficar sem progresso ou saída. O contrato HTTP fica para o CI.",
+      "finished_at_observed_utc": "2026-12-06T20:36:30Z"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-12-06T20:35:52Z",
+      "finished_at_utc": "2026-12-06T20:35:53Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "13 passed, 8 skipped: casos dependentes de PostGIS ficam para o CI."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l: execução no CI."
+    },
+    {
+      "command": "Suíte pytest completa",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l: execução no CI."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3266,
+      "after": 3271,
+      "reason": "Duas implementações, dois testes e uma evidência complementar acrescentam cinco linhas."
+    },
+    "phase_f_admin_rows": {
+      "before": 1879,
+      "after": 1884,
+      "reason": "As cinco novas linhas usam a categoria PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "As inclusões são administrativas."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "handler-previa.json é uma evidência complementar em PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os cinco paths novos são exclusivos desta ocorrência."
+    },
+    "repository_files": {
+      "before": 2483,
+      "after": 2488,
+      "reason": "Quatro arquivos Python e um arquivo JSON foram criados."
+    },
+    "json_files_checked": {
+      "before": 538,
+      "after": 539,
+      "reason": "handler-previa.json acrescenta um JSON ao snapshot seguinte."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/handler-previa.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "tests/geo/test_geo_0901_handler_previa.py",
+    "tests/integration/jobs/test_prepare_preview_worker.py",
+    "workers/main.py",
+    "workers/pipeline/geo_0901_config_previa.py",
+    "workers/pipeline/geo_0901_handler_previa.py"
+  ],
+  "source_sha256": {
+    "tests/geo/test_geo_0901_handler_previa.py": "dc5f1b95d689fd9210e3bee493db0f3183b51923d8f586fe15a671551929a399",
+    "tests/integration/jobs/test_prepare_preview_worker.py": "436eadd6f91963703fbe68be9327faaf4ab1555b347be353ef0bca669ac5b5ea",
+    "workers/main.py": "39dd7e182e5c9bdcf26aeba0750c443a01754d72aa62e1abe5f70423f9f43451",
+    "workers/pipeline/geo_0901_config_previa.py": "e357730e21b0e0a9f3136c1697f7f30d44ed1733cf64bb9b429ff16076285ae7",
+    "workers/pipeline/geo_0901_handler_previa.py": "253fa8a015144cb162c3ae117da4b3d5b7ac9d4b2d2451511433cc5d92a21b72"
+  },
+  "snapshot": "handler-previa.json acrescenta um JSON ao snapshot seguinte.",
+  "findings": [
+    "occurrence_dependencies.py muda apenas os totais do file plan e de PHASE_F_ADMIN.",
+    "O serviço GEO-0903 aceita COG como tipo de registro para overlay e image/png como media type. Os quatro roles usam RESTRICTED."
+  ],
+  "limitations": [
+    "A suíte completa, make doctor, a regressão HTTP e as integrações com Redis/Postgres ficam para o CI.",
+    "A expiração dos artefatos entra no lote 5f com o mesmo prazo de 15 dias do cache. O dono não distribuirá o sistema antes de trocar a fonte de imagem.",
+    "Revisão cruzada e aprovação do Owner pendentes na publicação."
+  ],
+  "next_owner": "vmpipe para publicação de um PR com rodapé Refs #172.",
+  "rollback": "Antes da integração, reverter apenas o diff isolado do lote. Depois da integração, usar revert revisado em branch dedicada e preservar dados e evidências.",
+  "recorded_at_utc": "2026-12-06T20:38:20.972052Z"
+}

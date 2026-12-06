@@ -82,12 +82,24 @@ class JobContext:
 Handler = Callable[[JobContext, StepHook], None]
 
 
+class JobFailure(Exception):
+    """A handler failure with a stable public error code."""
+
+    def __init__(self, error_code: str) -> None:
+        super().__init__(error_code)
+        self.error_code = error_code
+
+
 def _noop_check(_ctx: JobContext, checkpoint: StepHook) -> None:
     for name in NOOP_CHECKPOINTS:
         checkpoint(name)
 
 
 HANDLERS: dict[str, Handler] = {NOOP_JOB_TYPE: _noop_check}
+
+
+def register_handler(job_type: str, handler: Handler) -> None:
+    HANDLERS[job_type] = handler
 
 
 def execute_job(
@@ -148,6 +160,8 @@ def execute_job(
         )
     except (JobVersionConflictError, InvalidTransitionError, JobNotFoundError):
         return LOST
+    except JobFailure as error:
+        return fail(error.error_code)
     except ValueError:
         return fail("INVALID_JOB")
     except Exception:
@@ -172,9 +186,44 @@ def build_service(app: Celery) -> JobService:
 
 
 def build_worker_app() -> Celery:
+    from contexts.editing.domain.geo_0701_selecao_e_mascara import MAX_MASK_SIDE
+    from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
+    from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job import (
+        JobArtifactRepository,
+    )
+    from contexts.storage.adapters.s3_adapter import StorageLimits
+    from contexts.storage.application.geo_0903_persistir_artefatos_de_job import JobArtifactService
+    from workers.pipeline.geo_0901_config_previa import (
+        PreviewNotConfiguredError,
+        load_preview_config,
+    )
+    from workers.pipeline.geo_0901_handler_previa import (
+        PREPARE_PREVIEW_JOB_TYPE,
+        build_prepare_preview_handler,
+    )
+
     adapter = load_redis_adapter()
     app: Celery = adapter.build_celery_app()
     worker_id = f"{socket.gethostname()}:{os.getpid()}"
+
+    def preview_not_configured(_ctx: JobContext, _checkpoint: StepHook) -> None:
+        raise JobFailure("PREVIEW_NOT_CONFIGURED")
+
+    try:
+        config = load_preview_config(os.environ)
+        transactions = TransactionManager(ConnectionFactory(TenantResolver()))
+        # Budget for RGB pixels with headroom for PNG and GeoTIFF encoding overhead.
+        limits = StorageLimits(
+            default_max_bytes=4 * (MAX_MASK_SIDE + 1) ** 2,
+            allowed_media_types=frozenset({"image/png", "image/tiff"}),
+        )
+        artifacts = JobArtifactService(
+            LocalDiskObjectStore(config.artifact_root, limits), JobArtifactRepository(transactions)
+        )
+        preview_handler = build_prepare_preview_handler(config, artifacts)
+    except PreviewNotConfiguredError:
+        preview_handler = preview_not_configured
+    register_handler(PREPARE_PREVIEW_JOB_TYPE, preview_handler)
 
     @app.task(name=adapter.RUN_JOB_TASK, acks_late=True)
     def run_job(tenant_id: str, job_id: str) -> str:
@@ -211,4 +260,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
+    # The lazy handler import must share this entrypoint's registry and exception type.
+    sys.modules.setdefault("workers.main", sys.modules[__name__])
     sys.exit(main(sys.argv[1:]))
