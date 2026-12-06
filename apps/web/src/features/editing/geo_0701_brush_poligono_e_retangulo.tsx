@@ -171,6 +171,7 @@ interface Ctx {
   readonly scale: number;
   readonly onChange: ((selection: SelectionOutput) => void) | undefined;
   readonly surface: RefObject<HTMLDivElement | null>;
+  readonly capturedPointer: RefObject<number | null>;
   readonly dragging: RefObject<boolean>;
   readonly tool: SelectionTool | null;
   readonly setTool: (tool: SelectionTool | null) => void;
@@ -197,10 +198,11 @@ function useCtx(props: SelectionToolsProps): Ctx {
   const [notice, setNotice] = useState<Notice>({ kind: "info", text: "" });
   const [cursor, setCursor] = useState<Screen | null>(null);
   const surface = useRef<HTMLDivElement>(null);
+  const capturedPointer = useRef<number | null>(null);
   const dragging = useRef(false);
   return {
     map: props.map, blocked: props.enabled === false, patch: props.patch, scale: props.screenPxPerPatchPx ?? 1,
-    onChange: props.onSelectionChange, surface, dragging,
+    onChange: props.onSelectionChange, surface, capturedPointer, dragging,
     tool, setTool, radius, setRadius, draft, setDraft, hover, setHover, confirmed, setConfirmed,
     notice, setNotice, cursor, setCursor,
   };
@@ -222,6 +224,7 @@ function localVertex(ctx: Ctx, event: PointerEvent): Vertex {
 }
 
 function cancel(ctx: Ctx, text = "Seleção cancelada."): void {
+  releasePointer(ctx);
   ctx.dragging.current = false;
   ctx.setDraft([]);
   ctx.setHover(null);
@@ -238,6 +241,8 @@ function commit(ctx: Ctx, tool: SelectionTool, vertices: readonly Vertex[]): voi
     ctx.setNotice({ kind: "error", text: result.message });
     return;
   }
+  releasePointer(ctx);
+  ctx.setTool(null);
   ctx.setConfirmed({ tool, vertices, radius: ctx.radius });
   ctx.setNotice({ kind: "info", text: `Seleção confirmada. ${describe(tool, vertices.length, ctx.radius)}` });
   ctx.onChange?.(result.selection);
@@ -264,10 +269,11 @@ function closePolygon(ctx: Ctx): void {
 
 // ---------------------------------------------------------------- ponteiro
 
-function capture(event: PointerEvent<HTMLDivElement>, hold: boolean): void {
-  const target = event.currentTarget;
-  if (hold && typeof target.setPointerCapture === "function") target.setPointerCapture(event.pointerId);
-  if (!hold && typeof target.releasePointerCapture === "function") target.releasePointerCapture(event.pointerId);
+function releasePointer(ctx: Ctx): void {
+  const id = ctx.capturedPointer.current;
+  const surface = ctx.surface.current;
+  if (id !== null && surface?.hasPointerCapture(id)) surface.releasePointerCapture(id);
+  ctx.capturedPointer.current = null;
 }
 
 function pointerDown(ctx: Ctx, event: PointerEvent<HTMLDivElement>): void {
@@ -275,7 +281,10 @@ function pointerDown(ctx: Ctx, event: PointerEvent<HTMLDivElement>): void {
   if (ctx.blocked || tool === null || event.button > 0) return;
   const vertex = localVertex(ctx, event);
   ctx.setCursor(vertex.screen);
-  capture(event, true);
+  if (typeof event.currentTarget.setPointerCapture === "function") {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    ctx.capturedPointer.current = event.pointerId;
+  }
   ctx.setNotice({ kind: "info", text: "" });
   if (tool === "poligono") {
     append(ctx, tool, vertex);
@@ -298,7 +307,7 @@ function pointerMove(ctx: Ctx, event: PointerEvent<HTMLDivElement>): void {
 }
 
 function pointerUp(ctx: Ctx, event: PointerEvent<HTMLDivElement>): void {
-  capture(event, false);
+  releasePointer(ctx);
   const { tool, draft } = ctx;
   if (ctx.blocked || tool === null || tool === "poligono" || !ctx.dragging.current) return;
   const first = draft[0];
@@ -340,9 +349,10 @@ function arrowDelta(key: string, step: number): readonly [number, number] | unde
 }
 
 function escapeKey(ctx: Ctx, event: KeyboardEvent<HTMLDivElement>): void {
-  if (ctx.draft.length === 0 && ctx.notice.kind !== "error") return;
+  if (ctx.tool === null) return;
   event.preventDefault();
   cancel(ctx);
+  ctx.setTool(null);
 }
 
 function keyDown(ctx: Ctx, event: KeyboardEvent<HTMLDivElement>): void {
@@ -447,14 +457,19 @@ function Toolbar({ ctx }: { readonly ctx: Ctx }) {
   );
 }
 
+function selectionHelp(tool: SelectionTool | null, confirmed: Confirmed | null): string {
+  return TOOLS.find((t) => t.id === tool)?.help ?? (confirmed === null
+    ? "Escolha uma ferramenta para desenhar a seleção."
+    : "Seleção confirmada. Clique numa ferramenta para desenhar de novo.");
+}
+
 function Legend({ ctx, id }: { readonly ctx: Ctx; readonly id: string }) {
-  const { notice, blocked, tool, draft } = ctx;
+  const { notice, blocked, tool, draft, confirmed } = ctx;
   const info = notice.kind === "error" ? "" : notice.text || (blocked ? "Ferramentas de seleção desativadas." : "");
   const count = draft.length > 0 && tool !== null ? describe(tool, draft.length, ctx.radius) : "";
-  const help = TOOLS.find((t) => t.id === tool)?.help ?? "Escolha uma ferramenta para desenhar a seleção.";
   return (
     <div className="geo-selection__legend">
-      <p id={id}>{blocked ? "Ferramentas bloqueadas." : help}</p>
+      <p id={id}>{blocked ? "Ferramentas bloqueadas." : selectionHelp(tool, confirmed)}</p>
       <p aria-live="polite" data-testid="selection-legend">{[info, count].filter(Boolean).join(" ")}</p>
       {notice.kind === "error" && (
         <p role="alert" className="geo-selection__error" data-testid="selection-error">Erro: {notice.text}</p>
@@ -470,7 +485,8 @@ export function SelectionTools(props: SelectionToolsProps) {
   const active = tool !== null && !blocked;
   const state = blocked ? "blocked" : ctx.notice.kind === "error" ? "error" : "allowed";
   return (
-    <div className="geo-selection" data-state={state} data-testid="selection-tools">
+    <div className="geo-selection" data-state={state} data-testid="selection-tools"
+      onKeyDown={(event) => { keyDown(ctx, event); }}>
       <style>{CSS}</style>
       <Toolbar ctx={ctx} />
       <div ref={ctx.surface} className="geo-selection__surface" tabIndex={active ? 0 : -1}
@@ -478,8 +494,7 @@ export function SelectionTools(props: SelectionToolsProps) {
         data-active={active} data-testid="selection-surface"
         onPointerDown={(event) => { pointerDown(ctx, event); }} onPointerMove={(event) => { pointerMove(ctx, event); }}
         onPointerUp={(event) => { pointerUp(ctx, event); }} onPointerCancel={() => { cancel(ctx); }}
-        onDoubleClick={() => { if (tool === "poligono" && !blocked) closePolygon(ctx); }}
-        onKeyDown={(event) => { keyDown(ctx, event); }}>
+        onDoubleClick={() => { if (tool === "poligono" && !blocked) closePolygon(ctx); }}>
         <Preview ctx={ctx} clipId={`${uid}-clip`} />
       </div>
       <Legend ctx={ctx} id={`${uid}-help`} />

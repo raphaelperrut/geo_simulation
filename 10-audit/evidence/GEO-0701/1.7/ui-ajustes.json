@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0701",
+  "github_issue": 169,
+  "reference": "tarefa vmpipe eb3ee85355aa, Refs #169",
+  "occurrence": "GEO-0701@1.7",
+  "delivery_sprint": "1.8",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "batch": "Sprint 1.8 — Lote 6: ajustes de UI",
+  "task": "eb3ee85355aa",
+  "lineage": "vmpipe:eb3ee85355aa",
+  "writer": "Codex (GPT-6), usuário local codexrunner",
+  "owner": "Frontend",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "d9f3515eb3f5a000e629968ee53408ed75e96abe",
+  "base_branch": "main",
+  "branch": "vmpipe/eb3ee85355aa",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0701@1.7.md",
+    "08-delivery/file-plans/GEO-0701.md",
+    "08-delivery/issues/GEO-0701.md",
+    "08-delivery/test-plans/GEO-0701.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0701/1.7/ui-ajustes.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.test.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.tsx"
+  ],
+  "changed_file_sha256": {
+    "08-delivery/briefs/GEO-0701@1.7.md": "9363d715c9816bb28db770ab36d379caf45639a1719c55a4ea682ded546c281f",
+    "08-delivery/file-plans/GEO-0701.md": "659ef743f9e34b673c25129d4adc3be3261f2c21a7c21f5ebfb0588d2fdff6bc",
+    "08-delivery/issues/GEO-0701.md": "fd45cccfd84d5c3a9f4f5c47ff87b3d5f00b988b6bdbfd19d3ba9ed83e7916a6",
+    "08-delivery/test-plans/GEO-0701.md": "ce749c37ea8cb80b6ba9959b3f47e5fcbc8c3dc2de5d26575998ade51309d50e",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "5b87163e0167e7b8414b74b365825dbe2f313f95745ba05ef9a12c4653214cd5",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "9380a339bd9217fef1bcad046b71e5e7e01280f21f01ce9b5fefd41f3c499711",
+    "10-audit/architecture-doctor.json": "08ec0c697dca67c409bec46f0531b37df96f5e30b05209842cf3d5c717b52a1c",
+    "10-audit/final-readiness-validation.json": "9863868248046b46f0fe5b7b1c9803eda8cf94dd3235f296a3bf5b9c2681cf07",
+    "10-audit/occurrence_dependencies.py": "bd3cc84af43c7be4c7a00437ae719537e72039037ee9689065bc9d42b0311a1e",
+    "10-audit/phase-f-validation.json": "e8422dceb421eda89cb75c9985f4dab0744c0c87ff99a79558dd37d4e06b4474",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx": "115bf1f3888103364be41e6ad21ba482a082eb7b55560f631b414c27439ac68f",
+    "apps/web/src/features/editing/geo_0701_brush_poligono_e_retangulo.tsx": "9b1357479a481b9ef387ac537ad798bee46109d7fd77b7d0ec21733178208027",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.test.tsx": "fda29d8ca71b3884f5a980576f6910612dac8040790a3da6718d5aec227eda76",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.tsx": "076bdb091fda185313fb3a0c41d0e20058ad0056299e8dff15689ade682daac0"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T13:32:34.585519Z",
+      "finished_at_utc": "2026-12-06T13:32:35.188267Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Rodado após as correções do lint e a atualização de contagens do test plan. O gerador reportou changed: []."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T13:32:35.210282Z",
+      "finished_at_utc": "2026-12-06T13:32:35.844259Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "PASS nas fases A a G, 3244 linhas planejadas, 75 colisões e zero erros no snapshot."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T13:32:44.363989Z",
+      "finished_at_utc": "2026-12-06T13:32:53.784063Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff passaram sem erros."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx src/features/editing/geo_0701_cache_aoi_painel.test.tsx",
+      "started_at_utc": "2026-12-06T13:32:44.368691Z",
+      "finished_at_utc": "2026-12-06T13:32:47.156257Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "45 testes passaram em 2 arquivos: 16 de seleção e 29 do painel de cache."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-06T13:32:44.372703Z",
+      "finished_at_utc": "2026-12-06T13:32:54.080184Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Vitest completo de apps/web passou: 12 arquivos e 232 testes."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T13:32:44.381996Z",
+      "finished_at_utc": "2026-12-06T13:32:50.441800Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy strict passaram, incluindo 292 arquivos Python de produto."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T13:34:01.918326Z",
+      "finished_at_utc": "2026-12-06T13:34:54.034543Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest executados nos seis blocos, com 1 skip. Validador de arquitetura passou."
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "exit_code": null,
+      "summary": "Reservado ao CI pelo Owner."
+    },
+    {
+      "command": ".venv/bin/python -m pytest (suíte completa)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "exit_code": null,
+      "summary": "Reservada ao CI pelo Owner."
+    },
+    {
+      "command": "Seletores pytest históricos da GEO-0701",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "exit_code": null,
+      "summary": "Escopo deste lote limitado aos testes web. Seletores do backend permanecem no plano para o CI."
+    },
+    {
+      "command": "Playwright da GEO-0701",
+      "status": "NOT_EXECUTED",
+      "executed": false,
+      "exit_code": null,
+      "summary": "Fora dos comandos autorizados para o lote no sandbox."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run src/features/editing/geo_0701_brush_poligono_e_retangulo.test.tsx src/features/editing/geo_0701_cache_aoi_painel.test.tsx --no-color",
+      "started_at_utc": "2026-12-06T13:29:56.585962Z",
+      "finished_at_utc": "2026-12-06T13:29:57.962011Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "45 testes passaram em 2 arquivos antes dos ajustes de lint."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T13:30:47.471397Z",
+      "finished_at_utc": "2026-12-06T13:30:47.486075Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "UV não conseguiu criar arquivo temporário no cache somente leitura. Nenhum registro foi regenerado nessa tentativa."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T13:30:47.511363Z",
+      "finished_at_utc": "2026-12-06T13:30:47.528183Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "UV interrompeu a execução antes do validador pelo mesmo cache somente leitura."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T13:30:51.621793Z",
+      "finished_at_utc": "2026-12-06T13:30:52.261725Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Regenerou seis arquivos derivados a partir dos planos atualizados."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T13:30:52.283606Z",
+      "finished_at_utc": "2026-12-06T13:30:52.903192Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Atualizou o snapshot normativo para 3244 paths planejados, sem erros."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T13:30:59.797467Z",
+      "finished_at_utc": "2026-12-06T13:31:09.154464Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Ruff inicial passou. ESLint apontou 7 violações nos arquivos do lote, corrigidas na rodada seguinte."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web exec vitest run",
+      "started_at_utc": "2026-12-06T13:30:59.800092Z",
+      "finished_at_utc": "2026-12-06T13:31:10.160341Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "232 testes passaram em 12 arquivos antes dos ajustes de lint."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T13:30:59.806253Z",
+      "finished_at_utc": "2026-12-06T13:31:57.802720Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Quatro testes da Fase F falharam porque o JSON de evidência ainda não existia no snapshot dos testes. Os outros blocos concluídos passaram, com um skip."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T13:30:59.813711Z",
+      "finished_at_utc": "2026-12-06T13:31:14.325392Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy passaram."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T13:32:44.374747Z",
+      "finished_at_utc": "2026-12-06T13:33:40.990608Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "Quatro falhas da Fase F no snapshot sem a evidência complementar, ainda não materializada no início da rodada."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3243,
+      "after": 3244,
+      "reason": "Uma linha nova para ui-ajustes.json no file plan da GEO-0701."
+    },
+    "phase_f_admin_rows": {
+      "before": 1856,
+      "after": 1857,
+      "reason": "A linha da evidência complementar pertence a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "O lote usa os paths web já autorizados."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A nova evidência foi autorizada na categoria PHASE_F_ADMIN."
+    },
+    "collision_register_rows": {
+      "before": 75,
+      "after": 75,
+      "reason": "A ampliação é administrativa. O registro de colisões DELIVERY permanece idêntico."
+    },
+    "repository_files": {
+      "before": 2464,
+      "after": 2464,
+      "reason": "O snapshot registrou os arquivos antes da criação de ui-ajustes.json. O review.json do lote anterior já está no baseline. ui-ajustes.json entra no próximo snapshot."
+    },
+    "json_files_checked": {
+      "before": 533,
+      "after": 533,
+      "reason": "O snapshot foi gerado antes de ui-ajustes.json, conforme a ordem de entrega. O JSON entra no próximo snapshot."
+    }
+  },
+  "test_counts": {
+    "vitest_focused_files": 2,
+    "vitest_selection_cases": 16,
+    "vitest_panel_cases": 29,
+    "vitest_focused_tests": 45,
+    "vitest_full_files": 12,
+    "vitest_full_tests": 232,
+    "make_test_unittest_total": 272,
+    "make_test_unittest_skipped": 1
+  },
+  "criteria": {
+    "AC-GEO-0701-FR-01": {
+      "status": "PENDING_CI_RUN",
+      "local_result": "PASS",
+      "summary": "Vitest confirma conteúdo da seleção, teclado, desativação e o CSS que libera o ponteiro. O lote mantém o oráculo E2E da ocorrência para validação aplicável."
+    },
+    "AC-GEO-0701-GATE-01": {
+      "status": "PENDING_CI_RUN"
+    },
+    "AC-GEO-0701-GATE-02": {
+      "status": "PENDING_CI_RUN"
+    },
+    "AC-GEO-0701-GATE-03": {
+      "status": "PASS",
+      "summary": "Inspeção de diff. Contratos, schemas e migrações: N/A neste lote de UI."
+    },
+    "AC-GEO-0701-GATE-04": {
+      "status": "PENDING_CI_RUN"
+    },
+    "AC-GEO-0701-GATE-05": {
+      "status": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  },
+  "limitations": [
+    "Validação local com jsdom e fetch simulado. Interação do mapa em navegador real e backend reservados à validação aplicável em CI.",
+    "As coordenadas exatas da bbox do Owner não foram fornecidas. O teste de seis tiles no zoom 14 usa a bbox [0, 0, 0.06, 0.03] com XYZ.",
+    "O servidor mantém a decisão sobre a pré-carga, incluindo 422. A estimativa local não é exibida para bbox fora da extensão Web Mercator.",
+    "O cache UV da imagem é somente leitura. Comandos finais com UV_CACHE_DIR=/tmp/vmpipe-eb3ee85355aa/uv-cache usaram o ambiente já preparado, sem instalação de dependências.",
+    "O Vitest emitiu aviso do Vite sobre suporte futuro a ESM no carregador nativo. Todos os testes web concluíram com exit code 0."
+  ],
+  "handoff": {
+    "summary": "Confirmação e Esc liberam o mapa. O painel usa horário de Brasília, limpa o progresso após DELETE e valida o zoom com estimativa XYZ.",
+    "decisions": [
+      "ADR-001",
+      "ADR-041",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "dependencies": [
+      "GEO-0302@1.3 (integração do mapa já presente em main)",
+      "API de cache AOI já publicada no OpenAPI"
+    ],
+    "contracts": "N/A para alterações de contrato. O painel usa POST, GET e DELETE existentes.",
+    "migrations": "N/A",
+    "findings": [],
+    "next_owner": "Owner humano para aceite do lote, seguido do vmpipe para publicação e CI.",
+    "rollback": "Antes da publicação, descartar isoladamente o diff da tarefa vmpipe. Após integração, usar git revert revisado em branch dedicada e preservar a evidência."
+  },
+  "recorded_at_utc": "2026-12-06T13:35:04.393509Z"
+}
