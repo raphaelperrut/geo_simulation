@@ -1,0 +1,36 @@
+{
+  "issue": "GEO-0901",
+  "sprint": "1.8",
+  "batch": "1b-i",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe 09f16dfefc67",
+  "writer": "Claude/vmpipe",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "scope": "Varredura de manutenção: list_stalled no repositório, JobService.recover_stalled, tarefa geo.processing.maintenance_sweep, beat agendado (--with-beat) e config/worker.yaml.",
+  "commands": [
+    {"command": "make lint", "started_at_utc": "2026-12-06T01:15:01Z", "finished_at_utc": "2026-12-06T01:15:05Z", "exit_code": 0, "summary": "ruff: All checks passed"},
+    {"command": "make typecheck", "started_at_utc": "2026-12-06T01:15:05Z", "finished_at_utc": "2026-12-06T01:15:08Z", "exit_code": 0, "summary": "mypy --strict: no issues found in 278 source files"},
+    {"command": ".venv/bin/python -m pytest -q contexts/processing/tests/test_geo_0901_job_service.py", "started_at_utc": "2026-12-06T01:15:08Z", "finished_at_utc": "2026-12-06T01:15:09Z", "exit_code": 0, "summary": "20 passed"},
+    {"command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/jobs/test_redis_worker.py", "started_at_utc": "2026-12-06T01:15:09Z", "finished_at_utc": "2026-12-06T01:15:10Z", "exit_code": 0, "status": "NOT_EXECUTED", "summary": "8 skipped (skip explícito: sem Redis/Postgres no sandbox); o CI do PR é a evidência"},
+    {"command": "make test", "started_at_utc": "2026-12-06T01:14:06Z", "finished_at_utc": "2026-12-06T01:14:57Z", "exit_code": 0, "summary": "validate_architecture_docs.py --check PASS após make audit-sync e validate_final_readiness.py --update"},
+    {"command": "pytest completo / make test-pytest / make doctor", "status": "PENDING_CI_RUN", "summary": "Não executados no sandbox por decisão do dono (F10l)."}
+  ],
+  "previous_attempts": [
+    {"attempt": "make test após audit-sync com sweep.json como linha EVIDENCE", "started_at_utc": "2026-12-06T01:13:08Z", "finished_at_utc": "2026-12-06T01:13:56Z", "exit_code": 2, "summary": "4 erros 'missing/undeclared satisfaction_evidence' de dependências de outras issues; corrigido registrando sweep.json como PHASE_F_ADMIN e repetindo audit-sync e validate_final_readiness.py --update."}
+  ],
+  "audit_counts": {
+    "file_plan_rows": {"before": 3181, "after": 3182, "reason": "1 nova linha PHASE_F_ADMIN (sweep.json); nenhuma outra linha muda."},
+    "phase_f_admin_rows": {"before": 1794, "after": 1795, "reason": "A linha de sweep.json; occurrence_dependencies.py ajustado de 3181 para 3182 linhas e PHASE_F_ADMIN 1794 para 1795 (DELIVERY=1104 e EVIDENCE=283 inalterados)."},
+    "repository_files": {"before": 2440, "after": 2441, "reason": "1 arquivo novo: sweep.json."},
+    "json_files_checked": {"before": 528, "after": 529, "reason": "1 JSON novo: sweep.json."}
+  },
+  "limitations": [
+    "Teste de integração de varredura (PENDING parado recuperado e executado; lease vencido vira TIMED_OUT) não executado no sandbox: NOT_EXECUTED, depende de Redis/Postgres no CI.",
+    "Suíte pytest completa e make doctor em PENDING_CI_RUN.",
+    "Sem revisão humana independente: WAIVED_BY_OWNER_SOLO_DEV."
+  ],
+  "recorded_at_utc": "2026-12-06T01:15:21Z"
+}

@@ -13,6 +13,7 @@ from uuid import UUID
 
 import yaml  # type: ignore[import-untyped]
 from celery import Celery
+from celery.schedules import schedule
 from kombu import Queue
 from kombu.exceptions import KombuError
 from redis.exceptions import RedisError
@@ -24,6 +25,7 @@ from contexts.processing.application.geo_0901_job_service import (
 
 BROKER_URL_ENV = "GEO_REDIS_URL"
 RUN_JOB_TASK = "geo.processing.run_job"
+SWEEP_TASK = "geo.processing.maintenance_sweep"
 WORKER_CONFIG = Path(__file__).resolve().parents[2] / "config" / "worker.yaml"
 
 
@@ -58,6 +60,15 @@ def build_celery_app(url: str | None = None, *, config: dict[str, Any] | None = 
         task_serializer="json",
         accept_content=["json"],
     )
+    maintenance = settings.get("maintenance")
+    if maintenance is not None:
+        app.conf.beat_schedule = {
+            "geo-maintenance-sweep": {
+                "task": SWEEP_TASK,
+                "schedule": schedule(run_every=float(maintenance["sweep_interval_seconds"])),
+                "options": {"queue": "maintenance"},
+            }
+        }
     return app
 
 

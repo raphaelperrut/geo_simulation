@@ -1,12 +1,14 @@
 """GEO-0901: job service and noop_check worker over in-memory fakes (no Redis, no Postgres)."""
 
 import ast
-from dataclasses import dataclass, field
+from collections.abc import Callable
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID
 
 import pytest
+from celery import Celery
 
 from contexts.processing.application.geo_0901_job_service import (
     QUEUES,
@@ -60,6 +62,14 @@ class FakeRepository:
             and r.lease_expires_at is not None
             and r.lease_expires_at <= now
         ]
+
+    def list_stalled(
+        self, states: tuple[str, ...], older_than: datetime, limit: int
+    ) -> list[JobRecord]:
+        rows = [
+            r for r in self.rows.values() if r.state in states and r.job.updated_at <= older_than
+        ]
+        return sorted(rows, key=lambda r: r.job.updated_at)[:limit]
 
 
 @dataclass
@@ -241,3 +251,99 @@ def test_celery_app_declares_workload_queues_as_kombu_queues() -> None:
     assert all(isinstance(queue, Queue) for queue in declared)
     assert [queue.name for queue in declared] == list(QUEUES)
     assert set(app.amqp.queues) == set(QUEUES)  # Celery builds its queue map without a broker
+
+
+def _pending(repo: FakeRepository, service: JobService) -> JobRecord:
+    queued = create(service)
+    pending = replace(queued, job=replace(queued.job, state="PENDING", version=queued.version + 1))
+    repo.rows[queued.job_id] = pending
+    return pending
+
+
+def test_recover_stalled_moves_pending_to_queued_and_republishes() -> None:
+    service, repo, queue = make()
+    pending = _pending(repo, service)
+    queue.sent.clear()
+    summary = service.recover_stalled(T0 + timedelta(seconds=61))
+    assert (summary.recovered, summary.republished, summary.expired) == (1, 0, 0)
+    assert repo.rows[pending.job_id].state == "QUEUED"
+    assert repo.rows[pending.job_id].version == pending.version + 1
+    assert queue.sent == [(pending.job_id, "cpu")]
+
+
+def test_recover_stalled_republishes_stalled_queued() -> None:
+    service, repo, queue = make()
+    record = create(service)
+    queue.sent.clear()
+    summary = service.recover_stalled(T0 + timedelta(seconds=60))
+    assert (summary.recovered, summary.republished) == (0, 1)
+    assert repo.rows[record.job_id].version == record.version
+    assert queue.sent == [(record.job_id, "cpu")]
+
+
+def test_recover_stalled_ignores_recent_jobs() -> None:
+    service, repo, queue = make()
+    _pending(repo, service)
+    create(service, key="key-00000002")
+    queue.sent.clear()
+    summary = service.recover_stalled(T0 + timedelta(seconds=59))
+    assert (summary.recovered, summary.republished, summary.expired) == (0, 0, 0)
+    assert queue.sent == []
+
+
+def test_recover_stalled_skips_version_conflict() -> None:
+    service, repo, queue = make()
+    pending = _pending(repo, service)
+    queue.sent.clear()
+    original_save = repo.save
+
+    def racing_save(record: JobRecord, expected_version: int) -> None:
+        repo.rows[pending.job_id] = replace(
+            pending, job=replace(pending.job, version=pending.version + 5)
+        )
+        original_save(record, expected_version)
+
+    repo.save = racing_save  # type: ignore[method-assign]
+    summary = service.recover_stalled(T0 + timedelta(seconds=120))
+    assert summary.recovered == 0
+    assert queue.sent == []
+
+
+def test_recover_stalled_respects_limit_and_expires_leases() -> None:
+    service, repo, queue = make()
+    create(service, key="key-00000001")
+    create(service, key="key-00000002")
+    leased = create(service, key="key-00000003", timeout_seconds=1)
+    service.start(TENANT, leased.job_id, "w1", T0)
+    queue.sent.clear()
+    summary = service.recover_stalled(T0 + timedelta(seconds=120), limit=1)
+    assert (summary.republished, summary.expired) == (1, 1)
+    assert repo.rows[leased.job_id].state == "TIMED_OUT"
+
+
+def test_beat_schedule_uses_celery_objects_without_broker() -> None:
+    from celery.schedules import schedule
+
+    from workers.main import build_worker_app
+
+    app = build_worker_app_for_test(build_worker_app)
+    entry = app.conf.beat_schedule["geo-maintenance-sweep"]
+    assert entry["task"] == "geo.processing.maintenance_sweep"
+    assert isinstance(entry["schedule"], schedule)
+    assert entry["schedule"].run_every.total_seconds() == 60  # type: ignore[attr-defined]
+    assert entry["options"] == {"queue": "maintenance"}
+    assert "geo.processing.maintenance_sweep" in app.tasks
+
+
+def build_worker_app_for_test(factory: Callable[[], Celery]) -> Celery:
+    import os
+
+    previous = os.environ.get("GEO_REDIS_URL")
+    os.environ["GEO_REDIS_URL"] = "redis://127.0.0.1:6379/0"
+    try:
+        return factory()
+    finally:
+        if previous is None:
+            del os.environ["GEO_REDIS_URL"]
+        else:
+            os.environ["GEO_REDIS_URL"] = previous

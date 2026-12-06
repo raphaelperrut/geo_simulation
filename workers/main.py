@@ -3,6 +3,11 @@
 The worker leases a QUEUED job in PostgreSQL (RUNNING + lease), runs the task, observes the
 cooperative CancelToken between steps and writes SUCCEEDED/FAILED/CANCELLED back to PostgreSQL.
 Redis only delivers the message; a lost or duplicated message never changes the stored state.
+
+The ``geo.processing.maintenance_sweep`` task (queue ``maintenance``) recovers stalled
+PENDING/QUEUED jobs and expires leases; Celery beat schedules it every
+``maintenance.sweep_interval_seconds``. Beat is NOT started by default: pass ``--with-beat`` to
+embed it in this worker process (run exactly one beat per deployment).
 """
 
 import importlib.util
@@ -136,6 +141,19 @@ def build_worker_app() -> Celery:
     def run_job(tenant_id: str, job_id: str) -> str:
         return execute_job(build_service(app), UUID(tenant_id), UUID(job_id), worker_id)
 
+    @app.task(name=adapter.SWEEP_TASK, acks_late=True)
+    def maintenance_sweep() -> dict[str, int]:
+        settings = adapter.load_worker_config()["maintenance"]
+        summary = build_service(app).recover_stalled(
+            stalled_after_seconds=int(settings["stalled_after_seconds"]),
+            limit=int(settings["sweep_limit"]),
+        )
+        return {
+            "recovered": summary.recovered,
+            "republished": summary.republished,
+            "expired": summary.expired,
+        }
+
     return app
 
 
@@ -144,7 +162,12 @@ def main(argv: list[str] | None = None) -> int:
     config = adapter.load_worker_config()
     app = build_worker_app()
     queues = ",".join(config["queues"])
-    app.worker_main(["worker", "-Q", queues, "--loglevel=INFO", *(argv or [])])
+    args = list(argv or [])
+    with_beat = "--with-beat" in args
+    args = [arg for arg in args if arg != "--with-beat"]
+    if with_beat:
+        args.append("--beat")
+    app.worker_main(["worker", "-Q", queues, "--loglevel=INFO", *args])
     return 0
 
 
