@@ -3,8 +3,8 @@
   "sprint": "1.8",
   "refs": "Refs #175",
   "closes_issue": false,
-  "task": "tarefa vmpipe 80f07d39f5b7",
-  "writer": "Claude/vmpipe",
+  "task": "tarefa vmpipe 80f07d39f5b7 (Lote 4a, API) e tarefa vmpipe 2201f691e4c6 (Lote 4b, web)",
+  "writer": "Claude Sonnet 5.5/vmpipe",
   "status": "IMPLEMENTED_PENDING_CI",
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
@@ -12,7 +12,7 @@
     "GATE-04": "PASS",
     "GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
   },
-  "scope": "Escopo parcial, Lote 4a (API; web no Lote 4b): GET /projects/{project_id}/jobs/{job_id}/events (SSE, ADR-066) com id = version do job, evento progress, mensagens pt-BR definidas no servidor (lifecycle + error_code), artefatos existentes (papel e id) via list_job_artifacts, heartbeat de 15 s, fechamento no estado terminal ou em 10 min, Last-Event-ID, limite de 5 conexões por tenant (429), Cache-Control no-store e X-Accel-Buffering no. Mesma autenticação e posse da rota 0901 (404 fora do tenant/projeto, 503 sem configuração). Router com import estático nos 3 prefixos e openapi.json regenerado por app.openapi(). Os 3 itens DELIVERY de web seguem PLANNED_NOT_CREATED.",
+  "scope": "Lotes 4a (API) e 4b (web): GET /projects/{project_id}/jobs/{job_id}/events (SSE, ADR-066) com id = version do job, evento progress, mensagens pt-BR definidas no servidor (lifecycle + error_code), artefatos existentes (papel e id) via list_job_artifacts, heartbeat de 15 s, fechamento no estado terminal ou em 10 min, Last-Event-ID, limite de 5 conexões por tenant (429), Cache-Control no-store e X-Accel-Buffering no. Mesma autenticação e posse da rota 0901 (404 fora do tenant/projeto, 503 sem configuração). Router com import estático nos 3 prefixos e openapi.json regenerado por app.openapi(). Lote 4b (web, sem backend): JobProgressPanel({ projectId, jobId }) em apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx, com EventSource em caminho relativo (/api/v1/projects/{projectId}/jobs/{jobId}/events), evento progress, indicador de etapas acessível (aria-live, estados failed/cancelled sem depender de cor), fallback de polling de 2 s após 3 falhas seguidas, fechamento no terminal e ao desmontar, botões Cancelar e Tentar de novo e mensagens pt-BR por código (404/409/429/503/401); só a message do servidor e os papéis dos artefatos vão à tela (nunca artifact_id). Testes vitest com EventSource e fetch simulados e spec e2e NOT_EXECUTED. Os 3 itens DELIVERY de web passam a EXISTS.",
   "changed_files": [
     "08-delivery/briefs/GEO-0904@1.8.md",
     "08-delivery/file-plans/GEO-0904.md",
@@ -30,6 +30,9 @@
     "apps/api/main.py",
     "apps/api/routes/geo_0904_progresso_em_tempo_real.py",
     "apps/api/schemas/geo_0904_progresso_em_tempo_real.py",
+    "apps/web/e2e/geo_0904_progresso_em_tempo_real.spec.ts",
+    "apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.test.tsx",
+    "apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx",
     "openapi.json",
     "tests/contract/api/test_geo_0904_progresso_em_tempo_real.py"
   ],
@@ -78,6 +81,59 @@
       "command": "pytest completo / make test-pytest / make doctor",
       "status": "PENDING_CI_RUN",
       "summary": "Não executados no sandbox (F10l); o CI do PR é a evidência."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T12:23:58.253785Z",
+      "finished_at_utc": "2026-12-06T12:24:02.599820Z",
+      "exit_code": 0,
+      "summary": "eslint --max-warnings 0 e ruff: sem erros (após refatorar o componente para respeitar complexity e max-lines-per-function)",
+      "lote": "4b"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T12:24:02.601942Z",
+      "finished_at_utc": "2026-12-06T12:24:05.113777Z",
+      "exit_code": 0,
+      "summary": "tsc --noEmit e mypy --strict: sem problemas",
+      "lote": "4b"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 exec vitest run src/features/processing (em apps/web)",
+      "started_at_utc": "2026-12-06T12:24:05.115798Z",
+      "finished_at_utc": "2026-12-06T12:24:06.116257Z",
+      "exit_code": 0,
+      "summary": "1 arquivo, 19 testes passaram (EventSource e fetch simulados)",
+      "lote": "4b"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 exec vitest run (completo, em apps/web)",
+      "started_at_utc": "2026-12-06T12:24:06.118229Z",
+      "finished_at_utc": "2026-12-06T12:24:11.319796Z",
+      "exit_code": 0,
+      "summary": "vitest completo do apps/web: 221 testes passaram (execução anterior à última edição de registros; repetida após ela com o mesmo resultado)",
+      "lote": "4b"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T12:23:05.150612Z",
+      "finished_at_utc": "2026-12-06T12:23:54.795679Z",
+      "exit_code": 0,
+      "summary": "validate_architecture_docs.py --check PASS após make audit-sync e validate_final_readiness.py --update estabilizados (3 rodadas sem mudança)",
+      "lote": "4b"
+    },
+    {
+      "command": "make security-baseline",
+      "started_at_utc": "2026-12-06T12:24:11.321509Z",
+      "finished_at_utc": "2026-12-06T12:24:13.248264Z",
+      "exit_code": 0,
+      "summary": "check_secrets.py concluído sem violações",
+      "lote": "4b"
+    },
+    {
+      "command": "e2e Playwright apps/web/e2e/geo_0904_progresso_em_tempo_real.spec.ts",
+      "status": "NOT_EXECUTED",
+      "summary": "Navegador indisponível no sandbox e componente ainda não montado em página (Lote 5); o CI do PR é a evidência."
     }
   ],
   "previous_attempts": [
@@ -99,40 +155,50 @@
       "attempt": "revisão da tentativa anterior (deepseek)",
       "exit_code": null,
       "summary": "Reprovada por faltarem no file plan as 8 linhas PHASE_F_ADMIN dos arquivos do 10-audit alterados e por um dependency_overrides sem restauração no teste de falha de listagem; corrigidos (8 linhas adicionadas, monkeypatch.setitem), make audit-sync e validate_final_readiness.py --update reexecutados e as contagens recalculadas (3236/1849)."
+    },
+    {
+      "attempt": "make lint na primeira execução do Lote 4b",
+      "started_at_utc": "2026-12-06T12:21:17.529003Z",
+      "finished_at_utc": "2026-12-06T12:21:22.041856Z",
+      "exit_code": 1,
+      "summary": "8 erros de eslint (complexity, max-lines-per-function e dois no-unnecessary-*) no componente e no teste; corrigidos extraindo connect/Details/Actions, dividindo o parseJob e os describe do teste; lint repetido com exit 0."
     }
   ],
   "audit_counts": {
     "file_plan_rows": {
-      "before": 3225,
-      "after": 3236,
-      "reason": "11 novas linhas PHASE_F_ADMIN no file plan da GEO-0904: apps/api/main.py, openapi.json, o brief GEO-0904@1.8.md e 8 arquivos do 10-audit (3 matrizes/attestation PHASE_F, architecture-doctor.json, final-readiness-validation.json, occurrence_dependencies.py, phase-f-validation.json); as 3 DELIVERY de API e o review.json só mudaram de PLANNED_NOT_CREATED para EXISTS."
+      "before": 3236,
+      "after": 3243,
+      "reason": "Lote 4b: 7 novas linhas PHASE_F_ADMIN no file plan da GEO-0904 (brief GEO-0904@1.8.md e 6 arquivos do 10-audit: PHASE_F_FILE_PLAN_MATRIX.csv, PHASE_F_LEGACY_VALIDATION_ATTESTATION.json, architecture-doctor.json, final-readiness-validation.json, occurrence_dependencies.py, phase-f-validation.json); as 3 DELIVERY de web só mudaram de PLANNED_NOT_CREATED para EXISTS."
     },
     "phase_f_admin_rows": {
-      "before": 1838,
-      "after": 1849,
-      "reason": "As mesmas 11 linhas (1838+11); DELIVERY=1104 e EVIDENCE=283 inalterados; occurrence_dependencies.py ajustado de 3225/1838 para 3236/1849."
+      "before": 1849,
+      "after": 1856,
+      "reason": "As mesmas 7 linhas (1849+7); DELIVERY=1104 e EVIDENCE=283 inalterados; occurrence_dependencies.py ajustado de 3236/1849 para 3243/1856 por make audit-sync."
     },
     "repository_files": {
-      "before": 2457,
-      "after": 2461,
-      "reason": "4 arquivos novos: rota, schema, teste de contrato e review.json."
+      "before": 2461,
+      "after": 2464,
+      "reason": "3 arquivos novos: componente, teste vitest e spec e2e."
     },
     "json_files_checked": {
-      "before": 532,
+      "before": 533,
       "after": 533,
-      "reason": "1 JSON novo: review.json."
+      "reason": "Nenhum JSON novo (review.json já existia)."
     }
   },
   "test_counts": {
     "test_geo_0904_progresso_em_tempo_real": 15,
-    "reason": "15 funções de contrato, todas executáveis no sandbox com relógio e sleep injetáveis (nenhuma de integração com banco)."
+    "geo_0904_progresso_em_tempo_real.test.tsx": 19,
+    "reason": "15 funções de contrato da API (Lote 4a) e 19 casos vitest da web (4 SSE + 2 estados/acessibilidade + 3 ações + 5 códigos de erro + 2 fallback + 3 parada/erros do fallback); vitest completo do apps/web: 221."
   },
   "limitations": [
-    "Escopo parcial: só a API; a UI web (componente, teste e e2e) fica para o Lote 4b e a issue segue aberta (closes_issue false).",
+    "O JobProgressPanel não está montado em nenhuma página: a montagem com o botão \"Gerar prévia\" é do Lote 5; por isso a issue segue aberta (closes_issue false).",
+    "O e2e Playwright (geo_0904_progresso_em_tempo_real.spec.ts) está NOT_EXECUTED (navegador indisponível e componente sem montagem); o CI do PR é a evidência.",
+    "O fallback de polling não traz message nem artifacts (contrato do GET); o cliente não inventa frases e mostra só o rótulo da etapa.",
     "O limite de 5 conexões por tenant é por processo (contador em memória); com vários workers do uvicorn o limite efetivo é por worker.",
     "processing_job.project_id continua derivado por hash (UUIDv7); a listagem de artefatos usa o tenant derivado do job e o job_id opaco.",
     "Integração com Postgres/Redis real não executada no sandbox (NOT_EXECUTED); suíte pytest completa e make doctor em PENDING_CI_RUN.",
     "Sem revisão humana independente: WAIVED_BY_OWNER_SOLO_DEV."
   ],
-  "recorded_at_utc": "2026-12-06T05:47:59.976729Z"
+  "recorded_at_utc": "2026-12-06T12:24:31.382685Z"
 }
