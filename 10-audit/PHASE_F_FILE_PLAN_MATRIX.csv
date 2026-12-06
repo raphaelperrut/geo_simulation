@@ -3254,3 +3254,9 @@ GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/application/geo_0602_
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/raster/domain/geospatial_reference.py,Raster,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/raster/tests/geo/test_geo_0901_mosaico_do_cache.py,QA/Raster,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/mosaico.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/editing/application/geo_0901_plano_de_edicao_json.py,Editing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/workers/pipeline/__init__.py,Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/workers/pipeline/geo_0901_payload_da_previa.py,Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py,QA/Editing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/geo/test_geo_0901_payload_da_previa.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/parsers-previa.json,QA,EXISTS,PHASE_F_ADMIN,NO

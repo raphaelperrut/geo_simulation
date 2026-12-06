@@ -1,0 +1,189 @@
+{
+  "issue": "GEO-0901",
+  "sprint": "1.8",
+  "batch": "5c",
+  "refs": "Refs #172",
+  "closes_issue": false,
+  "task": "tarefa vmpipe bb162a6083fa",
+  "writer": "Codex/vmpipe",
+  "baseline_sha": "b582c4c15ba9e0a1633842954af8cae4b146eeb3",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64 com Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Comandos make com UV_OFFLINE=1 e UV_CACHE_DIR=.venv/uv-cache.",
+  "scope": "Parsers puros que convertem o dict JSON não confiável da prévia em EditPlan e PreviewRequest imutáveis. Sem rede, IA, I/O ou dependências novas. workers/ é a raiz de composição e pode importar contexts.",
+  "lineage": "Reutiliza os construtores de domínio do GEO-0701 e GEO-0703 para a validação geométrica. Regra de identificadores igual à do cache AOI do GEO-0701.",
+  "requirements": [
+    "ADR-022",
+    "ADR-041",
+    "ADR-051",
+    "ADR-084",
+    "Provider Policy Contract v1"
+  ],
+  "public_contracts": "N/A: aplicação e adapters internos.",
+  "migrations": "N/A: reaproveitamento do cache existente e do mesmo formato em disco.",
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T17:15:08.973895Z",
+      "finished_at_utc": "2026-12-06T17:15:09.538779Z",
+      "exit_code": 0,
+      "summary": "Regenerou matriz do file plan, brief, occurrence_dependencies.py (contagens do file plan), phase-f-validation, attestation e architecture-doctor."
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T17:15:09.538836Z",
+      "finished_at_utc": "2026-12-06T17:15:13.887623Z",
+      "exit_code": 0,
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T17:15:13.887676Z",
+      "finished_at_utc": "2026-12-06T17:15:16.443794Z",
+      "exit_code": 0,
+      "summary": "TypeScript e mypy passaram. Mypy checou 301 arquivos."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T17:15:16.443835Z",
+      "finished_at_utc": "2026-12-06T17:16:06.064838Z",
+      "exit_code": 2,
+      "summary": "Primeira execução falhou (exit 2) porque final-readiness-validation.json estava desatualizado; corrigido via validate_final_readiness.py --update."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-06T17:16:06.064894Z",
+      "finished_at_utc": "2026-12-06T17:16:06.620343Z",
+      "exit_code": 0,
+      "summary": "Recalculou os derivados sem novas mudanças."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-06T17:16:06.620386Z",
+      "finished_at_utc": "2026-12-06T17:16:07.166650Z",
+      "exit_code": 0,
+      "summary": "Regenerou final-readiness-validation.json (2478 arquivos, 537 JSON, 3261 linhas)."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-06T17:16:07.166695Z",
+      "finished_at_utc": "2026-12-06T17:16:07.705858Z",
+      "exit_code": 0,
+      "summary": "Prontidão documental PASS, sem divergências."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T17:16:10.749350Z",
+      "finished_at_utc": "2026-12-06T17:17:00.965840Z",
+      "exit_code": 0,
+      "summary": "Testes unittest de arquitetura, roadmap e governança passaram, com 1 skip previsto. validate_architecture_docs.py --check passou."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+      "started_at_utc": "2026-12-06T17:16:07.705920Z",
+      "finished_at_utc": "2026-12-06T17:16:08.213422Z",
+      "exit_code": 0,
+      "summary": "113 testes passaram (53 do plano de edição e 60 do payload da prévia)."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI pela regra F10l."
+    },
+    {
+      "command": "suíte pytest completa",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI pela regra F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3255,
+      "after": 3261,
+      "reason": "6 arquivos novos geram 6 linhas PHASE_F_ADMIN."
+    },
+    "phase_f_admin_rows": {
+      "before": 1868,
+      "after": 1874,
+      "reason": "As 6 inclusões no file plan são da categoria PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "Sem mudança em DELIVERY."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar é registrada como PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "O lote acrescenta somente paths PHASE_F_ADMIN."
+    },
+    "repository_files": {
+      "before": 2472,
+      "after": 2478,
+      "reason": "Adição de 2 módulos, pacote workers/pipeline (__init__), 2 testes e evidência."
+    },
+    "json_files_checked": {
+      "before": 536,
+      "after": 537,
+      "reason": "Adição de parsers-previa.json."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/parsers-previa.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/application/geo_0901_plano_de_edicao_json.py",
+    "contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py",
+    "tests/geo/test_geo_0901_payload_da_previa.py",
+    "workers/pipeline/__init__.py",
+    "workers/pipeline/geo_0901_payload_da_previa.py"
+  ],
+  "source_sha256": {
+    "contexts/editing/application/geo_0901_plano_de_edicao_json.py": "f327e17f82fa04e0ed0ffacb702d1747b3680af865e7b2e997122c4422ed6064",
+    "contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py": "bdb4da42d2f47a7c54cc21c4874d1822c2389925a1c190d231345673ad9989cc",
+    "tests/geo/test_geo_0901_payload_da_previa.py": "25b1527d36e156a3bdff18387a99c142c6c8c744d061564749fdcc5367007343",
+    "workers/pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workers/pipeline/geo_0901_payload_da_previa.py": "784bc2eac9b8109023ff03a72578eace10f10206acd00b26bb5aeb09e48f91bc"
+  },
+  "limitations": [
+    "O snapshot de evidências seguinte incorporará parsers-previa.json (+1). occurrence_dependencies.py mudou somente as contagens do file plan, via make audit-sync.",
+    "Fora do lote: build_mosaic, PatchGrid, apply_plan e saídas em bytes (lotes seguintes).",
+    "Limite de identificador: 1..128 caracteres, igual ao cache AOI do GEO-0701, mais estrito que o teto de 255 do pedido, para que todo request parseado seja aceito pelo cache.",
+    "A suíte completa e o doctor aguardam CI."
+  ],
+  "next_owner": "vmpipe para publicação e coleta do CI. Rodapé do PR com Refs #172.",
+  "rollback": "Antes da integração, reverter somente o diff isolado do lote. Nenhuma migração ou mudança de formato.",
+  "validation_retry": {
+    "command": "make test",
+    "started_at_utc": "2026-12-06T17:15:16.443835Z",
+    "finished_at_utc": "2026-12-06T17:16:06.064838Z",
+    "exit_code": 2,
+    "summary": "Primeira execução encontrou final-readiness-validation.json desatualizado; validate_final_readiness.py --update o regenerou antes da nova execução."
+  },
+  "original_issue_status": "DONE",
+  "status_basis": "F10l rege o lote 5c-1 e seus registros derivados. A issue #172 está fechada."
+}
