@@ -1,0 +1,158 @@
+{
+  "issue": "GEO-0903",
+  "sprint": "1.8",
+  "refs": "Refs #174",
+  "closes_issue": false,
+  "task": "tarefa vmpipe 4769c93a49ed",
+  "writer": "Claude/vmpipe",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "gates": {
+    "GATE-04": "PASS",
+    "GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "scope": "Lote 3b: migração 0011 (tenant_local.job_artifact, append-only), persistência, serviço persist_job_artifact/list_job_artifacts com compensação (delete do objeto promovido se a linha falhar), testes e registro da migração nos inventários. Complementa o Lote 3a (LocalDiskObjectStore), cuja evidência está em 10-audit/evidence/GEO-0903/1.8/local-store.json. Decisão do dono (06/12, Opção 3): API e domain não foram alterados.",
+  "role_to_artifact_type": {
+    "patch": "GEOTIFF",
+    "mask": "MASK",
+    "scribble": "MASK",
+    "prompt": "PROMPT_BUNDLE",
+    "output": "GEOTIFF",
+    "overlay": "COG",
+    "log": "LOG"
+  },
+  "related_evidence": [
+    "10-audit/evidence/GEO-0903/1.8/local-store.json"
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-0903@1.8.md",
+    "08-delivery/file-plans/GEO-0903.md",
+    "08-delivery/issues/GEO-0903.md",
+    "08-delivery/test-plans/GEO-0903.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0903/1.8/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/application/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py",
+    "contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0011_geo_0903_persistir_artefatos_de_job.sql",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-06T04:58:44.609379Z",
+      "finished_at_utc": "2026-12-06T04:58:48.788763Z",
+      "exit_code": 0,
+      "summary": "ruff: All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-06T04:58:48.789402Z",
+      "finished_at_utc": "2026-12-06T04:58:51.243558Z",
+      "exit_code": 0,
+      "summary": "mypy --strict: no issues found in 289 source files"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py contexts/storage/tests/test_local_disk_object_store.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+      "started_at_utc": "2026-12-06T04:58:51.244251Z",
+      "finished_at_utc": "2026-12-06T04:58:52.346528Z",
+      "exit_code": 0,
+      "summary": "33 passed, 6 skipped (integração Postgres da GEO-0903 e do bootstrap: NOT_EXECUTED no sandbox, rodam só no CI com GEO0202_TEST_DATABASE=1)"
+    },
+    {
+      "command": "make security-baseline",
+      "started_at_utc": "2026-12-06T04:58:52.347835Z",
+      "finished_at_utc": "2026-12-06T04:58:54.262856Z",
+      "exit_code": 0,
+      "summary": "Scanned 2450 tracked files. Violating lines: 0."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-06T04:59:49.987459Z",
+      "finished_at_utc": "2026-12-06T05:00:39.453983Z",
+      "exit_code": 0,
+      "summary": "validate_architecture_docs.py --check PASS após make audit-sync e validate_final_readiness.py --update (execução final, depois da última edição de registros)"
+    },
+    {
+      "command": "contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py (Postgres real)",
+      "status": "NOT_EXECUTED",
+      "summary": "Skip explícito no sandbox; roda só no CI com banco."
+    },
+    {
+      "command": "pytest completo / make test-pytest / make doctor",
+      "status": "PENDING_CI_RUN",
+      "summary": "Não executados no sandbox (F10l); o CI do PR é a evidência."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "attempt": "make test após audit-sync com review.json declarado EXISTS e ainda ausente",
+      "started_at_utc": "2026-12-06T04:53:48.282278Z",
+      "finished_at_utc": "2026-12-06T04:54:36.715205Z",
+      "exit_code": 2,
+      "summary": "falhas 'file marked EXISTS is absent: review.json'; corrigido criando o arquivo e repetindo audit-sync e validate_final_readiness.py --update."
+    },
+    {
+      "attempt": "make test com o caminho antigo migrations/storage/TBD_... ainda nas matrizes de dependência",
+      "started_at_utc": "2026-12-06T04:55:43.276859Z",
+      "finished_at_utc": "2026-12-06T04:57:40.820597Z",
+      "exit_code": 2,
+      "summary": "5 falhas 'missing/undeclared required_artifact' (GEO-1603, GEO-2304 x2, GEO-2407, GEO-2605 -> GEO-0903@1.8) e depois 'projection drift'; o caminho real da migração foi trocado nas 3 matrizes CSV que o citavam (dependência, revisão de issue e de ocorrência) e audit-sync/--update repetidos; make test passou (exit 0)."
+    },
+    {
+      "attempt": "make test após registrar a linha de PHASE_F_DEPENDENCY_MATRIX.csv no file plan",
+      "started_at_utc": "2026-12-06T04:59:49.987459Z",
+      "finished_at_utc": "2026-12-06T05:00:39.453983Z",
+      "exit_code": 0,
+      "summary": "repetição final depois de audit-sync e --update; lint, typecheck, pytest e security-baseline foram medidos antes dessa última edição de registros (nenhum código mudou depois)."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3219,
+      "after": 3225,
+      "reason": "6 novas linhas PHASE_F_ADMIN no file plan da GEO-0903: serviço, teste do serviço, bootstrap geo_0202, teste de integração do 0202, teste do test-harness e PHASE_F_DEPENDENCY_MATRIX.csv; os 3 DELIVERY e o review.json só mudaram de PLANNED_NOT_CREATED para EXISTS."
+    },
+    "phase_f_admin_rows": {
+      "before": 1832,
+      "after": 1838,
+      "reason": "As mesmas 6 linhas; DELIVERY=1104 e EVIDENCE=283 inalterados; occurrence_dependencies.py ajustado de 3219/1832 para 3225/1838."
+    },
+    "repository_files": {
+      "before": 2451,
+      "after": 2457,
+      "reason": "6 arquivos novos: migração 0011, persistência, serviço, teste do serviço, teste de integração e review.json."
+    },
+    "json_files_checked": {
+      "before": 531,
+      "after": 532,
+      "reason": "1 JSON novo: review.json."
+    }
+  },
+  "test_counts": {
+    "test_geo_0903_persistir_artefatos_de_job": 6,
+    "test_geo_0903_persistir_artefatos_de_job_persistence": 2,
+    "reason": "6 funções do serviço com fakes (passam) e 2 de integração (skip sem banco). Inventários do 0202: +1 migração (0011) e +1 tabela (tenant_local.job_artifact) nas listas."
+  },
+  "limitations": [
+    "processing_job.project_id continua derivado por hash do ID do projeto (decisão do dono, Opção 3): o domain exige UUIDv7 e os projetos são UUIDv4; a API e o domain não foram alterados. job_artifact.project_id guarda o ID REAL do projeto.",
+    "job_id é ID opaco, sem chave estrangeira para processing_job (Storage não importa Processing).",
+    "Integração com Postgres real não executada no sandbox (NOT_EXECUTED); suíte pytest completa e make doctor em PENDING_CI_RUN.",
+    "Tabela append-only: sem UPDATE/DELETE para runtime_role; a compensação só remove o objeto em disco, nunca a linha.",
+    "get_signed_url segue não suportado em disco local; MinIO/S3 fica para a GEO-1603.",
+    "Sem revisão humana independente: WAIVED_BY_OWNER_SOLO_DEV."
+  ],
+  "recorded_at_utc": "2026-12-06T05:00:58.370895Z"
+}

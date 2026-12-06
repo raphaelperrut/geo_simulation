@@ -20,7 +20,7 @@
       "result_sha256": "33cececf7d7930803349a9aaba253d143255facc508bf8725bdc5b314c8b0363",
       "verified_on": "2026-11-20",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "68445926662a1d2afbfcad72c04d81a129f1fb7a76ee3dd5ba3a2eb9591a73b8"
+        "10-audit/occurrence_dependencies.py": "8adba290136892f2b741cc3c0cb1e3738b8c6aba755814449fdf07b6950ba9bc"
       }
     },
     "validate_phase_c.py": {
