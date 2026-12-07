@@ -1,9 +1,9 @@
 # Architecture Decision Records — catálogo definitivo
 
 **Status:** APPROVED / REVALIDATED — Fase D concluída em 2026-07-15  
-**Série vigente:** ADR-001 a ADR-085
-**Registros:** 85; 84 Accepted; 1 Superseded (ADR-013 por ADR-041).
-**Nota:** ADR-077–080 foram adicionados pela Fase G; ADR-081 e ADR-082 são emendas controladas de 2026-09-02; ADR-083 registra a decisão do Owner de 2026-11-15; ADR-084 registra o waiver de revisão humana de 2026-11-16; ADR-085 unifica DataSource/ProviderPolicy no Catalog (2026-11-28).
+**Série vigente:** ADR-001 a ADR-086
+**Registros:** 86; 85 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Nota:** ADR-077–080 foram adicionados pela Fase G; ADR-081 e ADR-082 são emendas controladas de 2026-09-02; ADR-083 registra a decisão do Owner de 2026-11-15; ADR-084 registra o waiver de revisão humana de 2026-11-16; ADR-085 unifica DataSource/ProviderPolicy no Catalog (2026-11-28); ADR-086 emenda o ADR-021 com coleta física e limpeza manual de prévias (2026-12-07).
 
 ## Regras
 
@@ -31,3 +31,4 @@ O registro consolidado está em [`../DECISION_REGISTER.md`](../DECISION_REGISTER
 - [ADR-083 — Governança proporcional para automação](ADR-083-governanca-proporcional-para-automacao.md) — Accepted, 2026-11-15; exceção vmpipe e contagens derivadas.
 - [ADR-084 — Waiver formal de revisão humana independente](ADR-084-waiver-formal-de-revisao-humana-independente.md) — Accepted, 2026-11-16; `WAIVED_BY_OWNER_SOLO_DEV` com controles compensatórios.
 - [ADR-085 — Modelo único de DataSource e ProviderPolicy no Catalog](ADR-085-modelo-unico-de-datasource-e-providerpolicy-no-catalog.md) — Accepted, 2026-11-28; contrato GEO-0102 2.0.0.
+- [ADR-086 — Coleta física e limpeza manual de prévias](ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md) — Accepted, 2026-12-07; emenda ao ADR-021.

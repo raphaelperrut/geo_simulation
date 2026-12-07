@@ -1,0 +1,189 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "7a",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe b0fc34a24d35",
+  "writer": "Claude/vmpipe",
+  "owner": "Storage",
+  "baseline_sha": "d665b3dc94824e4ceed6a5a7bd8e01e26b112b6a",
+  "branch": "vmpipe/b0fc34a24d35",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64 com Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29.",
+  "lineage": "GEO-0901 lote 5f-2 (expiração lógica, artefatos-expiracao.json) e ADR-021. Lote 7a é só documental.",
+  "requirements": [
+    "ADR-021",
+    "ADR-084",
+    "Decisão do Owner sobre coleta física e limpeza manual de prévias (9 itens)"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2"
+  ],
+  "scope": {
+    "A": "ADR-086 (Accepted) emenda o ADR-021 sem editá-lo: escopo só prévias, prova de ausência de referência, expiração 15 dias + 24 h pelo sweep, limpeza manual sem janela, legal hold, tombstone somente-inserção antes de apagar bytes, 404 uniforme.",
+    "B": "DECISION_REGISTER, adrs/README, PHASE_D_ADR_MATRIX, PHASE_C_ADR_CONTEXT_MATRIX e ADR_CONTRACT_SPRINT_ISSUE_MATRIX com ADR-086 (série ADR-001 a ADR-086; 86 registros, 85 Accepted, 1 Superseded).",
+    "C": "Issue, file plan e test plan do GEO-0901 descrevem o Lote 7 em 4 passos: 7a ADR; 7b backend; 7c API (DELETE /api/v1/projects/{project_id}/previews/artifacts); 7d tela (botão Limpar previas com confirmação).",
+    "D": "Sem código, migração, contrato nem OpenAPI. AR_MANDATORY_ADR_MAPPING.md e ADR-021 não foram tocados."
+  },
+  "public_contract": {
+    "path": "openapi.json",
+    "change": "Nenhuma. O DELETE entra no lote 7c."
+  },
+  "migrations": "N/A. A migração do tombstone é do lote 7b.",
+  "hashes_sha256": {
+    "03-architecture/adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md": "71fdb0be9007df1a8a6d553d1aba13b67a307c5f7d0e9bb6be5e013fa6943314",
+    "10-audit/PHASE_D_ADR_MATRIX.csv": "35a149010e8bf4cc6fd1a4af47d98b1f47b168cee053f6ba49d09a9ecdb8e9c0",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "47c1992984ad423207d22c369c33f310ca460a96388ffbb38c7168215dce18c5"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-07T22:12:07Z",
+      "finished_at_utc": "2026-12-07T22:12:12Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-07T22:12:12Z",
+      "finished_at_utc": "2026-12-07T22:12:22Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy passaram (322 arquivos)."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-07T22:14:00Z",
+      "finished_at_utc": "2026-12-07T22:14:50Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest, 1 skip; validate_architecture_docs --check passou."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-07T22:15:00Z",
+      "finished_at_utc": "2026-12-07T22:15:05Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Registros derivados regenerados; segunda execução sem divergência."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-07T22:15:05Z",
+      "finished_at_utc": "2026-12-07T22:15:10Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Inventário e prontidão regenerados, errors vazio."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-07T22:15:10Z",
+      "finished_at_utc": "2026-12-07T22:15:12Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "errors vazio."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa delegada ao CI por F10l. Lote sem testes pytest novos."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI por F10l."
+    }
+  ],
+  "tests": {
+    "pytest_new_cases": 0,
+    "note": "Lote documental: sem código nem teste novo."
+  },
+  "criteria": {
+    "AC-GEO-0901-FR-01": "IMPLEMENTED_PENDING_CI",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3304,
+      "after": 3309,
+      "reason": "Cinco linhas PHASE_F_ADMIN: ADR-086, DECISION_REGISTER, adrs/README, PHASE_D_ADR_MATRIX e este JSON."
+    },
+    "phase_f_admin_rows": {
+      "before": 1917,
+      "after": 1922,
+      "reason": "As cinco linhas novas são PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "Ampliação administrativa."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar pertence a PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Registro de colisões preservado."
+    },
+    "repository_files": {
+      "before": 2509,
+      "after": 2511,
+      "reason": "O arquivo do ADR-086 e este JSON."
+    },
+    "json_files_checked": {
+      "before": 543,
+      "after": 544,
+      "reason": "Este JSON entra no snapshot seguinte."
+    },
+    "markdown_links_checked": {
+      "before": 3429,
+      "after": 3436,
+      "reason": "Valor gerado por validate_final_readiness: links do ADR-086, do README, do registro e da evidência nos três documentos de entrega."
+    }
+  },
+  "changed_files": [
+    "03-architecture/DECISION_REGISTER.md",
+    "03-architecture/adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md",
+    "03-architecture/adrs/README.md",
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv",
+    "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_D_ADR_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/adr-086.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json"
+  ],
+  "findings": [
+    "O brief do GEO-0901@1.8 estava em 299 de 300 palavras. Os cinco paths novos reutilizam grupos (operação, owner) existentes, com owner QA, e o owner de um path pré-existente passou de QA/Data para QA/Storage para unir dois grupos. Nenhum validador foi alterado.",
+    "PHASE_C_ADR_CONTEXT_MATRIX.csv e ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv exigem a linha do ADR-086 (validate_phase_c e rastreabilidade); sem edição de validadores."
+  ],
+  "pending": [
+    "CI: suíte pytest completa e make doctor.",
+    "Lotes 7b (backend), 7c (API) e 7d (tela)."
+  ],
+  "next_owner": "vmpipe publica com Refs #172 e coleta o CI. Storage conduz os lotes 7b a 7d.",
+  "rollback": "Antes da integração, descarte o diff isolado do lote. Após integração, reverta o commit em branch dedicada; o lote não altera código, dados, lineage, auditoria nem tombstones."
+}
