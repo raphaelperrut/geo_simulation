@@ -3300,6 +3300,11 @@ GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/ui-pr
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/application/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py,QA/Data,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/application/geo_0901_expiracao_de_artefatos.py,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/artefatos-expiracao.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/03-architecture/adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/03-architecture/DECISION_REGISTER.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/03-architecture/adrs/README.md,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/10-audit/PHASE_D_ADR_MATRIX.csv,QA,EXISTS,PHASE_F_ADMIN,DOCUMENT_ONLY
+GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/adr-086.json,QA,EXISTS,PHASE_F_ADMIN,NO

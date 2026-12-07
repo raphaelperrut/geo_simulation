@@ -1,8 +1,8 @@
 # Registro definitivo de decisões arquiteturais
 
-**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pelas ADR-081–082 em 2026-09-02 ADR-083 em 2026-11-15, ADR-084 em 2026-11-16 e ADR-085 em 2026-11-28.
-**Série:** ADR-001 a ADR-085, sem lacunas.
-**Contagem:** 85 registros; 84 Accepted; 1 Superseded (ADR-013 por ADR-041).
+**Status:** Fase D revalidada em 2026-07-15, ampliada pela Fase G em 2026-07-16 e emendada pelas ADR-081–082 em 2026-09-02 ADR-083 em 2026-11-15, ADR-084 em 2026-11-16 ADR-085 em 2026-11-28 e ADR-086 em 2026-12-07.
+**Série:** ADR-001 a ADR-086, sem lacunas.
+**Contagem:** 86 registros; 85 Accepted; 1 Superseded (ADR-013 por ADR-041).
 
 IDs históricos foram preservados para não quebrar links, matrizes ou evidências. ADRs 042–072 explicitam decisões dispersas identificadas na primeira execução da Fase D; ADRs 073–076 fecham lacunas adicionais encontradas na revalidação. Todos os ADRs, inclusive 001–041, seguem o template definitivo. ADR-077–080 formalizam as correções do CTO Review.
 
@@ -109,6 +109,7 @@ A ocorrência [GEO-0003@0.3](../08-delivery/issues/GEO-0003.md) ratifica seis de
 | [ADR-083](adrs/ADR-083-governanca-proporcional-para-automacao.md) | Accepted | PLATFORM | Governança proporcional para automação | Exceção vmpipe, reconciliação documental e contagens derivadas; segurança e CI preservados. |
 | [ADR-084](adrs/ADR-084-waiver-formal-de-revisao-humana-independente.md) | Accepted | PLATFORM | Waiver formal de revisão humana independente | `WAIVED_BY_OWNER_SOLO_DEV` com controles compensatórios; nunca `PASS`; vigência até revogação do Owner ou segundo revisor humano. |
 | [ADR-085](adrs/ADR-085-modelo-unico-de-datasource-e-providerpolicy-no-catalog.md) | Accepted | Catalog | Modelo único de DataSource e ProviderPolicy no Catalog | ProviderPolicy da FOUND-0032 canônico; DataSource da GEO-0102 canônico; contrato GEO-0102 2.0.0; `PROVIDER_POLICY.md` inalterado. |
+| [ADR-086](adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md) | Accepted | Storage | Coleta física e limpeza manual de prévias | Emenda ao ADR-021: só prévias; prova de ausência de referência; expiração 15 dias + 24 h pelo sweep; limpeza manual do dono sem janela; legal hold prevalece; tombstone somente-inserção antes de apagar bytes; 404 uniforme. |
 
 ## Política de alteração
 

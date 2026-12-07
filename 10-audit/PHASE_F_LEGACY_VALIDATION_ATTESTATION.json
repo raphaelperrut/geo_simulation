@@ -9,7 +9,7 @@
       "script": "10-audit/validate_phase_a.py",
       "script_sha256": "d67778500a7c853fe7d95d9d1d9073d12a3efb98c5375c43dd053f0be317fbe9",
       "result": "10-audit/phase-a-validation.json",
-      "result_sha256": "31ffff2664a65a695b521e3b3b5869b835b43e443c72e099458af367923a7688",
+      "result_sha256": "8755d6948326ae775aecdc707d0091b4d50ea3a07c8f7ced109c33f1718d55fc",
       "verified_on": "2026-11-28"
     },
     "validate_phase_b.py": {
@@ -17,10 +17,10 @@
       "script": "10-audit/validate_phase_b.py",
       "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "33cececf7d7930803349a9aaba253d143255facc508bf8725bdc5b314c8b0363",
+      "result_sha256": "b6bfd697c41946c92b496743734114785d9eded637037e7e0d3d3ef37ce44737",
       "verified_on": "2026-11-20",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "7a4f14ebfca3998242b075de3da1a5febce5e207cde71891c03044b27680ad2a"
+        "10-audit/occurrence_dependencies.py": "eadf62e85c04e316b6b7d0cd27c0a6624bddee4f0993da7e4e1c87f90ed83bb4"
       }
     },
     "validate_phase_c.py": {
@@ -28,7 +28,7 @@
       "script": "10-audit/validate_phase_c.py",
       "script_sha256": "42e827a5b6ab602be4fbe0f4b0578ea69892a99832ad11ac966d98c2f735ced6",
       "result": "10-audit/phase-c-validation.json",
-      "result_sha256": "3f90fd3601d01eed39dc7ec8638277684d5bc2e9a4135410dd719d46a20fcf94",
+      "result_sha256": "fcaa32434e5d558e7ce56a8995c00d973175db217bdf3b4de25485107527a3b7",
       "verified_on": "2026-11-19"
     },
     "validate_phase_d.py": {
@@ -36,7 +36,7 @@
       "script": "10-audit/validate_phase_d.py",
       "script_sha256": "79787afbdcadd47e23669f85521c6d1968760fe61cacde27d581ecc8d396bee6",
       "result": "10-audit/phase-d-validation.json",
-      "result_sha256": "b53b374b6f1e4cc4ae80cb80d72db60ca6f126f2cb63b02625b2bb12c48c9431",
+      "result_sha256": "ceb48a49eaa47b853efcde6550483987480943e566db0ea020b17645dcbdff65",
       "verified_on": "2026-11-19"
     },
     "validate_phase_e.py": {

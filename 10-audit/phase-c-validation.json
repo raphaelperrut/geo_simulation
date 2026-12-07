@@ -4,7 +4,7 @@
   "status": "PASS",
   "issue_rows": 230,
   "sprint_rows": 35,
-  "adr_rows": 46,
+  "adr_rows": 47,
   "contract_rows": 31,
   "canonical_contexts": 10,
   "platform_is_bounded_context": false,
