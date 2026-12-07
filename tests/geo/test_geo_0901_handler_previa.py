@@ -16,6 +16,16 @@ from rasterio.io import MemoryFile  # type: ignore[import-untyped]
 from apps.api.routes.geo_0701_cache_aoi import _load_sources
 from apps.api.routes.geo_0901_configurar_redis_worker import _status
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
+from contexts.editing.domain.geo_0701_selecao_e_mascara import (
+    EmptySelectionError,
+    InvalidPatchGridError,
+    InvalidSelectionCoordinateError,
+    InvalidSelectionGeometryError,
+    MaskTooLargeError,
+    SelectionCrsTransformError,
+    SelectionError,
+    SelectionOutsidePatchError,
+)
 from contexts.editing.domain.geo_0704_export_errors import ExportWriteError
 from contexts.processing.application.geo_0901_job_service import JobRecord, JobService, new_uuid7
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
@@ -45,6 +55,7 @@ from workers.pipeline.geo_0901_handler_previa import (
     SystemClock,
     build_prepare_preview_handler,
 )
+from workers.pipeline.geo_0901_preparar_previa import EmptyPreviewMaskError
 
 pytestmark = [pytest.mark.unit, pytest.mark.geo]
 CACHE_TENANT = "tenant-a"
@@ -157,6 +168,11 @@ class FakeArtifactRepository:
             for record in self.rows
             if (record.tenant_id, record.project_id) == (tenant_id, project_id)
         ]
+
+    def list_created_before(
+        self, tenant_id: UUID, cutoff: datetime, limit: int
+    ) -> list[JobArtifactRecord]:
+        raise AssertionError("the preview handler does not list artifacts by age")
 
 
 class PreviewJobRepository(FakeRepository):
@@ -392,6 +408,15 @@ def test_cache_errors(harness: Harness, error: Exception | None, code: str) -> N
     ("error", "code"),
     [
         (MosaicTooLargeError(PRIVATE), "AOI_TOO_LARGE"),
+        (MaskTooLargeError(PRIVATE), "AOI_TOO_LARGE"),
+        (SelectionError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (EmptySelectionError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (SelectionOutsidePatchError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (InvalidSelectionCoordinateError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (InvalidSelectionGeometryError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (InvalidPatchGridError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (SelectionCrsTransformError(PRIVATE), "EMPTY_SELECTION_MASK"),
+        (EmptyPreviewMaskError(PRIVATE), "EMPTY_SELECTION_MASK"),
         (MosaicWriteError(PRIVATE), "UNEXPECTED_ERROR"),
         (ExportWriteError(PRIVATE), "UNEXPECTED_ERROR"),
     ],

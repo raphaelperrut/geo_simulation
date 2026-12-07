@@ -3,11 +3,12 @@
 import logging
 import os
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 
 from apps.api.routes.geo_0901_configurar_redis_worker import (
     Gate,
@@ -31,6 +32,10 @@ from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job i
     JobArtifactRepository,
 )
 from contexts.storage.adapters.s3_adapter import StorageLimits, sha256_hex
+from contexts.storage.application.geo_0901_expiracao_de_artefatos import (
+    DEFAULT_RETENTION_DAYS,
+    is_expired,
+)
 from contexts.storage.application.geo_0901_leitura_de_objeto import ObjectReadPort
 from contexts.storage.application.geo_0903_persistir_artefatos_de_job import (
     ROLE_ARTIFACT_TYPES,
@@ -53,6 +58,7 @@ _SERVED_EXTENSIONS = {"image/png": "png", "image/tiff": "tif"}
 class ArtifactAccess:
     repository: JobArtifactRepositoryPort
     reader: ObjectReadPort
+    retention_days: int = DEFAULT_RETENTION_DAYS
 
 
 def _artifact_root(value: str) -> Path:
@@ -63,7 +69,7 @@ def _artifact_root(value: str) -> Path:
     return path
 
 
-def get_artifact_access() -> ArtifactAccess:
+def get_artifact_access(request: Request) -> ArtifactAccess:
     """Binding point: 503 (no echo) when GEO_JOB_ARTIFACT_ROOT is absent or invalid."""
     try:
         root = _artifact_root(os.environ["GEO_JOB_ARTIFACT_ROOT"])
@@ -74,7 +80,10 @@ def get_artifact_access() -> ArtifactAccess:
         allowed_media_types=frozenset(_SERVED_EXTENSIONS),
     )
     transactions = TransactionManager(ConnectionFactory(TenantResolver()))
-    return ArtifactAccess(JobArtifactRepository(transactions), LocalDiskObjectStore(root, limits))
+    retention_days = getattr(request.state, "job_artifact_retention_days", DEFAULT_RETENTION_DAYS)
+    return ArtifactAccess(
+        JobArtifactRepository(transactions), LocalDiskObjectStore(root, limits), retention_days
+    )
 
 
 Access = Annotated[ArtifactAccess, Depends(get_artifact_access)]
@@ -137,13 +146,17 @@ def download_artifact(
 ) -> Response:
     with _guarded():
         _check_project(gate, tenant, principal.organization_id, project_id)
-        _owned(service, tenant, project_id, job_id)
+        job = _owned(service, tenant, project_id, job_id)
         if role not in ROLE_ARTIFACT_TYPES:
             raise HTTPException(status_code=404)
         matches = [r for r in _job_artifacts(access, tenant, project_id, job_id) if r.role == role]
         if not matches or matches[-1].media_type not in _SERVED_EXTENSIONS:
             raise HTTPException(status_code=404)
         record = matches[-1]
+        if job.job_type == "prepare_preview" and is_expired(
+            record.created_at, datetime.now(UTC), access.retention_days
+        ):
+            raise HTTPException(status_code=404)
         try:
             data = access.reader.read_object(
                 derive_uuid7("tenant", tenant), record.storage_uri, record.size_bytes

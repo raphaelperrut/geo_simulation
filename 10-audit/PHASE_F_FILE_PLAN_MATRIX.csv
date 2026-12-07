@@ -3297,3 +3297,9 @@ GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/projects/geo_0
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_gerar_previa.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/ui-previa.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/application/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py,QA/Data,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/application/geo_0901_expiracao_de_artefatos.py,Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/artefatos-expiracao.json,QA,EXISTS,PHASE_F_ADMIN,NO

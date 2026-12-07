@@ -1,7 +1,8 @@
 """GEO-0901 (lote 5e-2) HTTP contract: list and download the artifacts of a job."""
 
 import json
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -9,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from apps.api.main import app
+from apps.api.routes import geo_0901_artefatos
 from apps.api.routes.geo_0901_artefatos import ArtifactAccess, get_artifact_access
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
@@ -45,6 +47,11 @@ class Repo:
 
     def list_by_project(self, tenant_id: UUID, project_id: UUID) -> list[JobArtifactRecord]:
         return [r for r in self.rows if r.tenant_id == tenant_id and r.project_id == project_id]
+
+    def list_created_before(
+        self, tenant_id: UUID, cutoff: datetime, limit: int
+    ) -> list[JobArtifactRecord]:
+        raise AssertionError("downloads look up artifacts by job")
 
 
 class Setup:
@@ -173,6 +180,54 @@ def test_tampered_file_is_a_generic_500_without_content(setup: Setup) -> None:
     response = setup.client.get(setup.url("overlay"))
     assert response.status_code == 500
     assert b"overlay-byte" not in response.content and str(setup.root) not in response.text
+
+
+@pytest.mark.parametrize("is_preview", [True, False])
+def test_default_retention_applies_only_to_preview_downloads(
+    setup: Setup, env: Env, is_preview: bool
+) -> None:
+    job_id = UUID(setup.job)
+    if is_preview:
+        env.repo.rows[job_id] = replace(env.repo.rows[job_id], job_type="prepare_preview")
+    setup.repo.rows[0] = replace(
+        setup.repo.rows[0], created_at=datetime.now(UTC) - timedelta(days=16)
+    )
+    response = setup.client.get(setup.url("overlay"))
+    if is_preview:
+        assert _problem(response) == _problem(setup.client.get(setup.url("mask")))
+    else:
+        assert response.status_code == 200 and response.content == PNG
+    assert setup.paths["overlay"].read_bytes() == PNG
+    assert {row["role"] for row in setup.client.get(setup.url()).json()} == {"overlay", "output"}
+
+
+def test_configured_expiration_matches_missing_file(
+    setup: Setup, env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    job_id = UUID(setup.job)
+    env.repo.rows[job_id] = replace(env.repo.rows[job_id], job_type="prepare_preview")
+    setup.repo.rows[0] = replace(
+        setup.repo.rows[0], created_at=datetime.now(UTC) - timedelta(days=2)
+    )
+    monkeypatch.setenv("GEO_JOB_ARTIFACT_RETENTION_DAYS", "1")
+    monkeypatch.setenv("GEO_JOB_ARTIFACT_ROOT", str(setup.root))
+    monkeypatch.delitem(app.dependency_overrides, get_artifact_access)
+    monkeypatch.setattr(geo_0901_artefatos, "JobArtifactRepository", lambda _: setup.repo)
+    setup.paths["output"].unlink()
+    with setup.client:
+        expired = setup.client.get(setup.url("overlay"))
+        missing = setup.client.get(setup.url("output"))
+        assert expired.status_code == 404
+        assert _problem(expired) == _problem(missing)
+    assert setup.paths["overlay"].read_bytes() == PNG
+
+
+def test_invalid_retention_fails_api_startup(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("GEO_JOB_ARTIFACT_RETENTION_DAYS", "")
+    with pytest.raises(RuntimeError, match="GEO_JOB_ARTIFACT_RETENTION_DAYS.*1 a 365"), client:
+        pytest.fail("invalid artifact retention reached API startup")
 
 
 def test_registry_digest_mismatch_is_a_generic_500(setup: Setup) -> None:

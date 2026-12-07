@@ -1,6 +1,8 @@
 """GEO-0903 job artifacts: real PostgreSQL (runtime role) + LocalDiskObjectStore (CI only)."""
 
 import os
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from uuid import UUID
 
@@ -36,9 +38,13 @@ LIMITS = StorageLimits({"image/png": 1024}, 512, frozenset({"image/png"}))
 
 
 @pytest.fixture
-def service(tmp_path: Path) -> JobArtifactService:
+def repository() -> JobArtifactRepository:
     bootstrap()
-    repository = JobArtifactRepository(TransactionManager(ConnectionFactory(TenantResolver())))
+    return JobArtifactRepository(TransactionManager(ConnectionFactory(TenantResolver())))
+
+
+@pytest.fixture
+def service(tmp_path: Path, repository: JobArtifactRepository) -> JobArtifactService:
     return JobArtifactService(LocalDiskObjectStore(tmp_path, LIMITS), repository)
 
 
@@ -58,3 +64,26 @@ def test_tenants_do_not_see_each_other(service: JobArtifactService) -> None:
     assert service.list_job_artifacts(second, job) == []
     assert len(service.list_job_artifacts(first, job)) == 1
     assert isinstance(first, UUID)
+
+
+def test_list_created_before_filters_orders_and_limits(
+    service: JobArtifactService, repository: JobArtifactRepository
+) -> None:
+    tenant, foreign, project, job = _new_id(), _new_id(), _new_id(), _new_id()
+    cutoff = datetime.now(UTC) - timedelta(days=15)
+    original = service.persist_job_artifact(
+        tenant, project, job, "mask", PNG, "image/png", "INTERNAL"
+    )
+    tied = sorted((_new_id(), _new_id()))
+    oldest = replace(original, artifact_id=_new_id(), created_at=cutoff - timedelta(days=2))
+    older, later = (
+        replace(original, artifact_id=artifact_id, created_at=cutoff - timedelta(days=1))
+        for artifact_id in tied
+    )
+    boundary = replace(original, artifact_id=_new_id(), created_at=cutoff)
+    other = replace(oldest, artifact_id=_new_id(), tenant_id=foreign)
+    for row in (later, boundary, other, older, oldest):
+        repository.insert(row)
+    assert repository.list_created_before(tenant, cutoff, 2) == [oldest, older]
+    assert repository.list_created_before(tenant, cutoff, 5) == [oldest, older, later]
+    assert repository.list_created_before(foreign, cutoff, 5) == [other]

@@ -129,6 +129,7 @@ min-height:var(--geo-touch,2.75rem);max-width:100%;box-sizing:border-box;padding
 .geo-preview__controls button{color:inherit;background:inherit;border:2px solid var(--geo-muted,#566372);border-radius:var(--geo-radius,0.5rem);cursor:pointer}
 .geo-preview__controls button[aria-disabled=true]{color:var(--geo-muted,#566372);border-style:dashed;cursor:not-allowed}
 .geo-preview__downloads a{color:var(--geo-accent-text,#2358BD)}
+.geo-preview__retention{color:var(--geo-muted,#566372)}
 .geo-preview :is(button,a):focus-visible{outline:3px solid var(--geo-focus,#4C8DFF);outline-offset:2px}
 .geo-preview img{display:block;max-width:100%;height:auto}
 .geo-preview__error{color:var(--geo-error,#A11D1D)}
@@ -144,6 +145,7 @@ function PreviewArtifacts({ base }: { readonly base: string }) {
       <div className="geo-preview__downloads">
         <a href={`${base}/mask`} download aria-label="Baixar máscara PNG">Máscara PNG</a>
         <a href={`${base}/output`} download aria-label="Baixar GeoTIFF da máscara">GeoTIFF</a>
+        <p className="geo-preview__retention">Prévias expiram em 15 dias.</p>
       </div>
     </>
   );

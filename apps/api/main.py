@@ -32,6 +32,7 @@ from apps.api.routes.geo_0901_configurar_redis_worker import router as jobs_rout
 from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
+from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
 
 PROBLEM_MEDIA_TYPE = "application/problem+json"
 _LOGGER = logging.getLogger("uvicorn.error")
@@ -103,7 +104,8 @@ async def handle_internal_error(_request: Request, _exc: Exception) -> Response:
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, bool]]:
+async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, bool | int]]:
+    retention_days = parse_retention_days(os.environ.get("GEO_JOB_ARTIFACT_RETENTION_DAYS"))
     dev_local_auth = getattr(app.state, "dev_local_auth", None)
     if dev_local_auth is None:
         if os.environ.get("GEO_DEV_LOCAL_AUTH") == "1":
@@ -112,7 +114,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, bool]]:
     if dev_local_auth:
         _LOGGER.warning("modo de desenvolvimento local ATIVO; não usar em servidor")
     expire_on_startup()  # GEO-0701: expire idle AOI cache entries when the API starts
-    yield {"dev_local_auth": dev_local_auth}
+    yield {"dev_local_auth": dev_local_auth, "job_artifact_retention_days": retention_days}
 
 
 app = FastAPI(
