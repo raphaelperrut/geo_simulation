@@ -490,3 +490,133 @@ def test_lifecycle_label_table(state: JobState) -> None:
     assert set(_LABEL_CASES) == JOB_STATES
     assert set(_LABEL_PHASES) == {None, *PROGRESS_PHASES}
     assert tuple(lifecycle_label(state, phase) for phase in _LABEL_PHASES) == _LABEL_CASES[state]
+
+
+@pytest.mark.parametrize("mode", ["no-root", "collect", "fail"])
+def test_maintenance_collection_preserves_job_recovery(
+    mode: str, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    from unittest.mock import ANY, MagicMock
+
+    from contexts.processing.application.geo_0901_job_service import SweepSummary
+    from workers import main as worker
+
+    service = MagicMock()
+    service.recover_stalled.return_value = SweepSummary(recovered=1, republished=2, expired=3)
+    collector = MagicMock()
+    collector.collect_expired.return_value = {
+        "examined": 10,
+        "deleted": 3,
+        "already_missing": 1,
+        "held": 2,
+        "skipped_unproven": 3,
+        "failed": 1,
+    }
+    factory = MagicMock(return_value=collector)
+    monkeypatch.setattr(worker, "build_service", lambda app: service)
+    monkeypatch.setattr(worker, "build_preview_collector", factory)
+    monkeypatch.delenv("GEO_MOSAIC_ROOT", raising=False)
+    monkeypatch.setenv("GEO_JOB_ARTIFACT_RETENTION_DAYS", "17")
+    if mode == "no-root":
+        monkeypatch.delenv("GEO_JOB_ARTIFACT_ROOT", raising=False)
+    else:
+        monkeypatch.setenv("GEO_JOB_ARTIFACT_ROOT", "/opaque-artifact-root")
+    if mode == "fail":
+        collector.collect_expired.side_effect = RuntimeError("/opaque-artifact-root/private")
+
+    app = build_worker_app_for_test(worker.build_worker_app)
+    sweep = app.tasks["geo.processing.maintenance_sweep"]
+    result = sweep.run()
+    settings = worker.load_redis_adapter().load_worker_config()["maintenance"]
+    limit = int(settings["sweep_limit"])
+    service.recover_stalled.assert_called_once_with(
+        stalled_after_seconds=int(settings["stalled_after_seconds"]), limit=limit
+    )
+    assert {key: result[key] for key in ("recovered", "republished", "expired")} == {
+        "recovered": 1,
+        "republished": 2,
+        "expired": 3,
+    }
+    if mode == "no-root":
+        factory.assert_not_called()
+        assert result["artifacts_skipped"] == 1 and result["artifacts_failed"] == 0
+    else:
+        factory.assert_called_once_with("/opaque-artifact-root")
+        collector.collect_expired.assert_called_once_with(ANY, 17, limit=limit)
+    if mode == "collect":
+        assert {key: result[key] for key in result if key.startswith("artifacts_")} == {
+            "artifacts_deleted": 3,
+            "artifacts_held": 2,
+            "artifacts_failed": 1,
+            "artifacts_skipped": 4,
+        }
+    if mode == "fail":
+        assert result["artifacts_failed"] == 1 and result["artifacts_deleted"] == 0
+        assert "RuntimeError" in caplog.text and "/opaque-artifact-root" not in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("job_type", "same_project", "refs", "unreferenced"),
+    [
+        ("noop_check", True, (False, False), None),
+        ("prepare_preview", False, (False, False), None),
+        ("prepare_preview", True, (False, False), True),
+        ("prepare_preview", True, (True, False), False),
+        ("prepare_preview", True, (False, True), False),
+        ("prepare_preview", True, None, None),
+    ],
+)
+def test_preview_reference_verifier(
+    job_type: str,
+    same_project: bool,
+    refs: tuple[bool, bool] | None,
+    unreferenced: bool | None,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from unittest.mock import MagicMock
+
+    from contexts.storage.application.geo_0903_persistir_artefatos_de_job import JobArtifactRecord
+    from workers import main as worker
+
+    project, job_id = new_uuid7(), new_uuid7()
+    artifact = JobArtifactRecord(
+        new_uuid7(),
+        TENANT,
+        project,
+        job_id,
+        "mask",
+        "MASK",
+        "artifact://opaque/object",
+        "a" * 64,
+        5,
+        "image/png",
+        "RESTRICTED",
+        T0,
+    )
+    job = MagicMock(job_type=job_type)
+    job.job.project_id = project if same_project else new_uuid7()
+    jobs = MagicMock()
+    jobs.get.return_value = job
+    monkeypatch.setattr(worker, "ProcessingJobRepository", lambda transactions: jobs)
+    transactions = MagicMock()
+    connection = transactions.transaction.return_value.__enter__.return_value
+    connection.execute.return_value.fetchone.return_value = refs
+
+    proof = worker.PreviewReferenceVerifier(transactions).verify(artifact)
+    jobs.get.assert_called_once_with(TENANT, job_id)
+    assert (None if proof is None else proof.unreferenced) is unreferenced
+    if job_type == "prepare_preview" and same_project:
+        transactions.transaction.assert_called_once_with("local")
+        query, params = connection.execute.call_args.args
+        assert all(
+            name in query
+            for name in ("job_artifact", "processing_job", "run_artifact", "run_registry")
+        )
+        assert params == {
+            "tenant": TENANT,
+            "job_id": job_id,
+            "artifact_id": artifact.artifact_id,
+            "uri": artifact.storage_uri,
+        }
+    else:
+        transactions.transaction.assert_not_called()

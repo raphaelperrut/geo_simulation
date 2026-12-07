@@ -1,0 +1,335 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "7b",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe 737cd1554f22",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "branch": "vmpipe/737cd1554f22",
+  "baseline_sha": "3366ceae758b488d8631823b723033006460b952",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Linux x86_64, Python 3.12.10, Node 24.18.0, pnpm 11.15.0, uv 0.11.29. UV_NO_CACHE=1 nos checks com uv após a falha do cache somente leitura.",
+  "requirements": [
+    "ADR-021",
+    "ADR-041",
+    "ADR-084",
+    "ADR-086"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2",
+    "GEO-0903@1.8"
+  ],
+  "lineage": "Lote 7b segue ADR-086 (lote 7a), o registro de artefatos da migração 0011 e a expiração lógica do lote 5f-2.",
+  "scope": {
+    "A": "Migração 0013 append-only para PENDING e DELETED, com owner, grants e ledger. A classe ephemeral é a classe existente do domínio aplicável a prévias descartáveis.",
+    "B": "Porta, adapter e coletor Storage. A ordem PENDING → ObjectStore.delete → DELETED é repetível. A ausência inicial dispensa tombstone. A retomada preserva os hashes e a proveniência do PENDING.",
+    "C": "Coleta no maintenance_sweep para o tenant local, com 24 h adicionais e erro isolado da recuperação de jobs. A raiz de composição comprova job, projeto e referências registradas por Processing antes de autorizar Storage.",
+    "D": "Integração PostGIS cobre estados, unicidade, permissões, restrições e consultas por tenant.",
+    "E": "Issue, planos, brief e dados derivados reconciliados. Esta evidência complementa os lotes anteriores."
+  },
+  "public_contract": "N/A. A decisão 9 do ADR-086 define o lote 7b como backend. A API, o OpenAPI e o GET com tombstone pertencem ao lote 7c.",
+  "migrations": {
+    "bootstrap_version": "0013",
+    "lineage": "GEO-0901@1.8",
+    "path": "migrations/bootstrap/0013_geo_0901_tombstone_de_artefatos.sql"
+  },
+  "hashes_sha256": {
+    "migrations/bootstrap/0013_geo_0901_tombstone_de_artefatos.sql": "c6d85ffcc4b1c018debd5cbc054637f7d8e34306e501807c754830631ab908b8",
+    "03-architecture/adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md": "71fdb0be9007df1a8a6d553d1aba13b67a307c5f7d0e9bb6be5e013fa6943314",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "a44030061760e49ccb88943da7c48e80d7022818c5eaca44354647c64f659e39",
+    "workers/main.py": "f2cf08d59e3d87ade946d1b42bcf0f54f11ea202317fa5cda49b00f2cb076cb7"
+  },
+  "commands": [
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-07T23:36:07Z",
+      "finished_at_utc": "2026-12-07T23:36:07Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "O cache uv montado como somente leitura recusou o lock."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make typecheck",
+      "started_at_utc": "2026-12-07T23:37:50Z",
+      "finished_at_utc": "2026-12-07T23:37:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy strict passaram, incluindo 325 arquivos Python de produto e testes."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-12-07T23:37:50Z",
+      "finished_at_utc": "2026-12-07T23:37:56Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "Ruff encontrou SIM117 no teste de integração. O bloco foi corrigido."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make lint",
+      "started_at_utc": "2026-12-07T23:38:52Z",
+      "finished_at_utc": "2026-12-07T23:38:57Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/storage/tests/test_geo_0901_coleta_de_previas.py contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py contexts/processing/tests/test_geo_0901_job_service.py tests/contract/api/test_geo_0901_artefatos.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py",
+      "started_at_utc": "2026-12-07T23:37:50Z",
+      "finished_at_utc": null,
+      "exit_code": 130,
+      "status": "INTERRUPTED",
+      "summary": "A tentativa com o cliente HTTP do contrato ficou sem progresso e foi interrompida. O CI fica responsável por esse seletor."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/storage/tests/test_geo_0901_coleta_de_previas.py contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py contexts/processing/tests/test_geo_0901_job_service.py tests/geo/test_geo_0901_handler_previa.py tests/contract/api/test_geo_0901_artefatos.py::test_openapi_documents_the_artifact_routes tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py",
+      "started_at_utc": "2026-12-07T23:38:52Z",
+      "finished_at_utc": "2026-12-07T23:38:55Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "140 passaram e 21 foram pulados porque requerem PostGIS real. Houve um aviso de depreciação do TestClient e seis avisos Celery de registro duplicado nos testes de múltiplas instâncias."
+    },
+    {
+      "command": ".venv/bin/python -m pytest --collect-only -q contexts/storage/tests/test_geo_0901_coleta_de_previas.py contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py contexts/processing/tests/test_geo_0901_job_service.py",
+      "started_at_utc": "2026-12-07T23:38:52Z",
+      "finished_at_utc": "2026-12-07T23:38:53Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "70 casos coletados nos três arquivos, incluindo os 35 casos novos do lote."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make audit-sync",
+      "started_at_utc": "2026-12-07T23:39:36Z",
+      "finished_at_utc": "2026-12-07T23:39:36Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "O brief projetado excedeu 300 palavras."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make audit-sync",
+      "started_at_utc": "2026-12-07T23:40:06Z",
+      "finished_at_utc": "2026-12-07T23:40:07Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Brief e registros de auditoria atualizados. O plano lista os comandos complementares na seção do lote."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-07T23:40:13Z",
+      "finished_at_utc": "2026-12-07T23:40:13Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Atestação atualizada com 3.314 linhas no file plan, 75 colisões e 545 JSONs no snapshot."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'",
+      "started_at_utc": "2026-12-07T23:40:44Z",
+      "finished_at_utc": "2026-12-07T23:40:48Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "93 testes passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-07T23:40:48Z",
+      "finished_at_utc": "2026-12-07T23:40:49Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "239 fontes rastreadas, import-linter executado para 10 pacotes e zero violações. A enumeração de fontes rastreadas segue o índice pré-publicação."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-12-07T23:40:49Z",
+      "finished_at_utc": "2026-12-07T23:40:49Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff passou."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-12-07T23:40:49Z",
+      "finished_at_utc": "2026-12-07T23:40:50Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Três arquivos estavam formatados."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at_utc": "2026-12-07T23:40:50Z",
+      "finished_at_utc": "2026-12-07T23:40:50Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Mypy passou nos três arquivos."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "started_at_utc": "2026-12-07T23:40:50Z",
+      "finished_at_utc": "2026-12-07T23:40:52Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e verificações Python do toolchain passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py --check && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_a.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_b.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_c.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_d.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_e.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_f.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_g.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-07T23:40:52Z",
+      "finished_at_utc": "2026-12-07T23:41:00Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Registro de contratos, fases A–G e atestação final passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'",
+      "started_at_utc": "2026-12-07T23:41:00Z",
+      "finished_at_utc": "2026-12-07T23:41:00Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "11 casos executados, com um skip."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make test",
+      "started_at_utc": "2026-12-07T23:41:00Z",
+      "finished_at_utc": "2026-12-07T23:41:52Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest, com um skip. validate_architecture_docs.py --check passou."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make security-baseline",
+      "started_at_utc": "2026-12-07T23:41:52Z",
+      "finished_at_utc": "2026-12-07T23:41:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "2.510 arquivos rastreados verificados, sem violações."
+    },
+    {
+      "command": "UV_NO_CACHE=1 make supply-chain",
+      "started_at_utc": "2026-12-07T23:41:54Z",
+      "finished_at_utc": "2026-12-07T23:41:55Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "SBOM com 323 componentes, SHA-256 476fdfc921bf0a33cdee18ea9054f978ab363a75bfcfaf845535bb783b8cc959."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução no CI conforme F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI conforme F10l."
+    },
+    {
+      "command": "GEO0202_TEST_DATABASE=1 .venv/bin/python -m pytest -q -m integration_database contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PostgreSQL real com scaffold PostGIS dedicado. Os 13 casos novos e as regressões de persistência aguardam o CI."
+    }
+  ],
+  "ci_checks": {
+    "passed": 11,
+    "pending": 1,
+    "total": 12
+  },
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3309,
+      "after": 3314,
+      "reason": "Cinco arquivos novos registrados no plano."
+    },
+    "phase_f_admin_rows": {
+      "before": 1922,
+      "after": 1927,
+      "reason": "As cinco inclusões são PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "As operações de entrega existentes foram preservadas."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar pertence a PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "As 75 colisões registradas foram preservadas."
+    },
+    "repository_files": {
+      "before": 2511,
+      "after": 2516,
+      "reason": "Três Python, um SQL e um JSON acrescentam cinco arquivos."
+    },
+    "json_files_checked": {
+      "before": 544,
+      "after": 545,
+      "reason": "Este JSON acrescenta um item ao snapshot."
+    },
+    "markdown_links_checked": {
+      "before": 3436,
+      "after": 3439,
+      "reason": "Issue, file plan e test plan ligam a evidência uma vez cada."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/tombstone-previas.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/processing/tests/test_geo_0901_job_service.py",
+    "contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/application/geo_0901_coleta_de_previas.py",
+    "contexts/storage/application/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py",
+    "contexts/storage/tests/test_geo_0901_coleta_de_previas.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0013_geo_0901_tombstone_de_artefatos.sql",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/contract/api/test_geo_0901_artefatos.py",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py",
+    "workers/main.py"
+  ],
+  "findings": [
+    "A matriz de contexto mantém Processing como owner primário. Os paths de Storage implementam a retenção e o registro que o ADR-086 atribui a Storage. O worker compõe os dois contextos.",
+    "O limite do brief foi respeitado mantendo make test como verificação projetada e os demais comandos no plano do lote. Nenhum validador foi relaxado.",
+    "occurrence_dependencies.py mudou somente as duas contagens de linhas. O registro de colisões foi preservado.",
+    "A prova consulta as referências persistidas do scaffold local. O scaffold atual não tem registro separado de referências de backup."
+  ],
+  "pending": [
+    "Suíte pytest completa, doctor, testes com cliente HTTP e integração PostGIS no CI.",
+    "Publicação pelo vmpipe. API do lote 7c e tela do lote 7d."
+  ],
+  "next_owner": "O vmpipe publica o PR com Refs #172 e coleta o CI. Processing coordena a entrega com Storage.",
+  "rollback": "Antes da integração, descarte o diff isolado. Após integrar, reverta o código em branch dedicada com review. Preserve o ledger, os tombstones e a lineage em bancos com dados. Bytes removidos só podem ser recuperados de uma cópia disponível. O SQL documenta a remoção manual da tabela e do ledger para scaffold local vazio."
+}
