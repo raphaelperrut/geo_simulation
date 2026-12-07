@@ -2,7 +2,10 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import type { LayerDescriptor } from "../projects/geo_0305_painel_de_camadas";
 import type { SelectionOutput } from "./geo_0701_brush_poligono_e_retangulo";
-import { CacheAoiPanel, clampZoom, PRELOAD_URL, selectionBbox } from "./geo_0701_cache_aoi_painel";
+import { CacheAoiPanel, clampZoom, selectionBbox, type CacheAoiPanelProps } from "./geo_0701_cache_aoi_painel";
+
+const projectId = "45f58fb1-d22e-41f4-a619-421763d56cf0";
+const preload = `/api/v1/projects/${projectId}/aoi-cache/preloads`;
 
 const base: LayerDescriptor = {
   id: "geo-google-satellite", nome: "Google Satellite", tipo: "base", visivel: true, opacidade: 1, ordem: 0, removivel: false,
@@ -24,8 +27,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const renderPanel = (selection: SelectionOutput | undefined = rect) =>
-  render(<CacheAoiPanel selection={selection} activeBase={base} zoom={12.4} />);
+const renderPanel = (selection: SelectionOutput | undefined = rect, onReady?: CacheAoiPanelProps["onReady"]) =>
+  render(<CacheAoiPanel projectId={projectId} onReady={onReady} selection={selection} activeBase={base} zoom={12.4} />);
 const status = () => (screen.getByRole("status").textContent);
 const zoomInput = () => screen.getByRole("spinbutton", { name: "Zoom da pré-carga" });
 const changeZoom = (value: string) => fireEvent.change(zoomInput(), { target: { value } });
@@ -50,10 +53,10 @@ describe("campo de zoom", () => {
     fetchMock.mockImplementation(() => json(400, {}));
     const { rerender } = renderPanel();
     expect(zoomInput()).toHaveValue(12);
-    rerender(<CacheAoiPanel selection={rect} activeBase={base} zoom={13.6} />);
+    rerender(<CacheAoiPanel projectId={projectId} selection={rect} activeBase={base} zoom={13.6} />);
     expect(zoomInput()).toHaveValue(14);
     changeZoom("11");
-    rerender(<CacheAoiPanel selection={rect} activeBase={base} zoom={9} />);
+    rerender(<CacheAoiPanel projectId={projectId} selection={rect} activeBase={base} zoom={9} />);
     expect(zoomInput()).toHaveValue(11);
     await start();
     expect(fetchMock.mock.calls[0]?.[1]?.body).toBe(JSON.stringify({
@@ -102,7 +105,7 @@ describe("estimativa XYZ", () => {
     renderPanel();
     await start();
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("/api/v1/projects/local/aoi-cache/preloads");
+    expect(url).toBe(preload);
     expect(init.method).toBe("POST");
     expect(JSON.parse(init.body as string)).toEqual({ source_id: base.id, bbox: [-46.5, -23.9, -46.1, -23.4], zoom: 12 });
   });
@@ -139,13 +142,14 @@ describe("polling: complete", () => {
   it("avança até complete com barra de progresso e sem URL", async () => {
     let n = 0;
     fetchMock.mockImplementation((input) => {
-      if (input === PRELOAD_URL) return json(202, { preload_id: "p1", status: "running" });
+      if (input === preload) return json(202, { preload_id: "p1", status: "running" });
       n += 1;
       return n === 1
         ? json(200, { preload_id: "p1", status: "running", expected: 10, obtained: 4, provenance: null })
         : json(200, { preload_id: "p1", status: "complete", expected: 10, obtained: 10, provenance: prov });
     });
-    renderPanel();
+    const onReady = vi.fn();
+    renderPanel(rect, onReady);
     await start();
     expect(status()).toBe("Pré-carga iniciada");
     expect(screen.getByRole("button", { name: "Pré-carregar área" })).toBeDisabled();
@@ -154,6 +158,8 @@ describe("polling: complete", () => {
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("4");
     await flush(1000);
     expect(status()).toBe("Área pronta (10 tiles)");
+    expect(onReady).toHaveBeenCalledExactlyOnceWith({ bbox: selectionBbox(rect), zoom: 12 });
+    expect(fetchMock).toHaveBeenNthCalledWith(3, `${preload}/p1`);
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("10");
     expect(screen.getByRole("button", { name: "Limpar cache" })).toBeEnabled();
     const text = document.body.textContent;
@@ -165,7 +171,7 @@ describe("polling: complete", () => {
   });
 
   it("omite a linha de proveniência se a data ISO for inválida", async () => {
-    fetchMock.mockImplementation((input) => input === PRELOAD_URL
+    fetchMock.mockImplementation((input) => input === preload
       ? json(202, { preload_id: "p1" })
       : json(200, { status: "complete", expected: 6, obtained: 6, provenance: { fetched_at_utc: "2026-02-30T22:21:38Z" } }));
     renderPanel();
@@ -178,7 +184,7 @@ describe("polling: complete", () => {
 
 describe("polling: incomplete, erro e desmontagem", () => {
   it("incomplete mostra faltantes e Tentar de novo repete o POST", async () => {
-    fetchMock.mockImplementation((input) => input === PRELOAD_URL
+    fetchMock.mockImplementation((input) => input === preload
       ? json(202, { preload_id: "p1", status: "running" })
       : json(200, { preload_id: "p1", status: "incomplete", expected: 10, obtained: 7, provenance: null }));
     renderPanel();
@@ -191,7 +197,7 @@ describe("polling: incomplete, erro e desmontagem", () => {
   });
 
   it("erro no status vira Cache indisponível", async () => {
-    fetchMock.mockImplementation((input) => input === PRELOAD_URL
+    fetchMock.mockImplementation((input) => input === preload
       ? json(202, { preload_id: "p1", status: "running" }) : json(404, { detail: "Pre-carga inexistente" }));
     renderPanel();
     await start();
@@ -200,7 +206,7 @@ describe("polling: incomplete, erro e desmontagem", () => {
   });
 
   it("para o polling ao desmontar", async () => {
-    fetchMock.mockImplementation((input) => input === PRELOAD_URL
+    fetchMock.mockImplementation((input) => input === preload
       ? json(202, { preload_id: "p1", status: "running" })
       : json(200, { preload_id: "p1", status: "running", expected: 10, obtained: 1, provenance: null }));
     const { unmount } = renderPanel();
@@ -213,19 +219,33 @@ describe("polling: incomplete, erro e desmontagem", () => {
   });
 });
 
-describe("estados e limpeza", () => {
+describe("ações indisponíveis", () => {
+  it.each([undefined, "local"])("bloqueia as ações sem projeto UUID (%s)", (invalidId) => {
+    render(<CacheAoiPanel projectId={invalidId} selection={rect} activeBase={base} zoom={12} />);
+    expect(screen.getByText("Cache indisponível sem projeto ativo.")).toBeVisible();
+    for (const name of ["Pré-carregar área", "Limpar cache"]) {
+      const button = screen.getByRole("button", { name });
+      expect(button).toBeDisabled();
+      fireEvent.click(button);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
   it("desabilita Pré-carregar sem seleção", () => {
-    render(<CacheAoiPanel selection={undefined} activeBase={base} zoom={12} />);
+    render(<CacheAoiPanel projectId={projectId} selection={undefined} activeBase={base} zoom={12} />);
     expect(screen.getByRole("button", { name: "Pré-carregar área" })).toBeDisabled();
     expect(fetchMock).not.toHaveBeenCalled();
   });
+});
+
+describe("limpeza", () => {
   it("limpa só após confirmação no painel", async () => {
     fetchMock.mockImplementation((input, init) => {
       if (init?.method === "DELETE") return json(200, { deleted: 12 });
-      return input === PRELOAD_URL ? json(202, { preload_id: "p1" })
+      return input === preload ? json(202, { preload_id: "p1" })
         : json(200, { status: "complete", expected: 6, obtained: 6, provenance: prov });
     });
-    renderPanel();
+    const onReady = vi.fn();
+    renderPanel(rect, onReady);
     await start();
     await flush(1000);
     expect(status()).toBe("Área pronta (6 tiles)");
@@ -240,6 +260,8 @@ describe("estados e limpeza", () => {
     await flush();
     expect(fetchMock).toHaveBeenCalledWith("/api/v1/aoi-cache", { method: "DELETE" });
     expect(document.body.textContent).toContain("12 tiles apagados");
+    expect(onReady).toHaveBeenCalledTimes(2);
+    expect(onReady).toHaveBeenLastCalledWith(undefined);
     expect(status()).toBe("");
     expect(screen.queryByRole("progressbar")).toBeNull();
     expect(screen.queryByText(/baixado em/)).toBeNull();

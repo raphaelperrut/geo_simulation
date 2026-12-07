@@ -1,11 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 
 // GEO-0904 (lote 4b, parte web): painel de progresso de um job. Recebe eventos SSE (evento "progress")
 // por caminho relativo (/api/v1/..., via rewrite do Next) e cai em polling de 2 s após 3 falhas seguidas.
-// Só a "message" do evento vai à tela como texto da API; nunca o artifact_id nem outros textos.
-// Limitação: o componente não está montado em nenhuma página (a montagem é do Lote 5).
+// A composição pode limitar a apresentação aos rótulos locais.
 
 export const POLL_INTERVAL_MS = 2000;
 export const MAX_CONSECUTIVE_ERRORS = 3;
@@ -52,11 +51,12 @@ export interface JobView {
   readonly message?: string | undefined;
   readonly attempts?: number | undefined;
   readonly roles?: readonly string[] | undefined;
+  readonly error_code?: string | undefined;
 }
 
 const asLifecycle = (value: unknown): Lifecycle | undefined => LIFECYCLES.find((item) => item === value);
 
-const phaseLabel = (value: unknown): string | undefined => (typeof value === "string" ? PHASE_LABEL[value] : undefined);
+const phaseLabel = (value: unknown): string | undefined => (typeof value === "string" && Object.hasOwn(PHASE_LABEL, value) ? PHASE_LABEL[value] : undefined);
 const intOrUndefined = (value: unknown): number | undefined => (typeof value === "number" && Number.isInteger(value) ? value : undefined);
 const roleOf = (item: unknown): unknown => (typeof item === "object" && item !== null ? (item as Record<string, unknown>)["role"] : undefined);
 
@@ -73,7 +73,11 @@ export function parseJob(raw: unknown, withMessage: boolean): JobView | undefine
   if (lifecycle === undefined) return undefined;
   const text = body["message"];
   const message = withMessage && typeof text === "string" && text !== "" ? text : undefined;
-  return { lifecycle, phase: phaseLabel(body["progress_phase"]), message, attempts: intOrUndefined(body["attempts"]), roles: rolesOf(body["artifacts"]) };
+  const code = body["error_code"];
+  return {
+    lifecycle, phase: phaseLabel(body["progress_phase"]), message, attempts: intOrUndefined(body["attempts"]),
+    roles: rolesOf(body["artifacts"]), error_code: typeof code === "string" ? code : undefined,
+  };
 }
 
 const CSS = `
@@ -153,6 +157,7 @@ function connect(base: string, sink: Sink): () => void {
   source = live;
   live.onopen = () => { failures = 0; };
   live.addEventListener("progress", (event) => {
+    if (stopped) return;
     failures = 0;
     const next = parseJob(parseJson(event.data), true);
     if (next !== undefined) apply(next);
@@ -168,19 +173,20 @@ function connect(base: string, sink: Sink): () => void {
   return stop;
 }
 
-function useJobProgress(projectId: string, jobId: string) {
+function useJobProgress(projectId: string, jobId: string, onLifecycleChange: JobProgressPanelProps["onLifecycleChange"]) {
   const [view, setView] = useState<JobView | undefined>(undefined);
   const [fallback, setFallback] = useState(false);
   const [error, setError] = useState("");
   const [generation, setGeneration] = useState(0);
   const [busy, setBusy] = useState(false);
   const alive = useRef(true);
+  const notify = useEffectEvent((next: JobView) => { onLifecycleChange?.(next); });
 
   useEffect(() => {
     alive.current = true;
     setFallback(false);
     const stop = connect(jobUrl(projectId, jobId), {
-      onView: (next) => { setView(next); setError(""); },
+      onView: (next) => { setView(next); setError(""); notify(next); },
       onError: setError,
       onFallback: () => { setFallback(true); },
     });
@@ -236,6 +242,8 @@ function Steps({ lifecycle }: { readonly lifecycle: Lifecycle }) {
 export interface JobProgressPanelProps {
   readonly projectId: string;
   readonly jobId: string;
+  readonly onLifecycleChange?: (view: JobView) => void;
+  readonly showServerDetails?: boolean;
 }
 
 type Act = (action: "cancel" | "retry") => Promise<void>;
@@ -243,11 +251,14 @@ type Act = (action: "cancel" | "retry") => Promise<void>;
 function Details({ view }: { readonly view: JobView }) {
   const { phase, attempts, roles } = view;
   return (
-    <dl className="geo-job__note">
-      {phase !== undefined && <dd data-testid="job-phase">Fase: {phase}</dd>}
-      {attempts !== undefined && <dd data-testid="job-attempts">Tentativas: {String(attempts)}</dd>}
-      {roles !== undefined && roles.length > 0 && <dd data-testid="job-roles">Resultados: {roles.join(", ")}</dd>}
-    </dl>
+    <>
+      {view.message !== undefined && <p className="geo-job__message" data-testid="job-message">{view.message}</p>}
+      <dl className="geo-job__note">
+        {phase !== undefined && <dd data-testid="job-phase">Fase: {phase}</dd>}
+        {attempts !== undefined && <dd data-testid="job-attempts">Tentativas: {String(attempts)}</dd>}
+        {roles !== undefined && roles.length > 0 && <dd data-testid="job-roles">Resultados: {roles.join(", ")}</dd>}
+      </dl>
+    </>
   );
 }
 
@@ -260,8 +271,8 @@ function Actions({ lifecycle, busy, act }: { readonly lifecycle: Lifecycle | und
   );
 }
 
-export function JobProgressPanel({ projectId, jobId }: JobProgressPanelProps) {
-  const { view, fallback, error, busy, act } = useJobProgress(projectId, jobId);
+export function JobProgressPanel({ projectId, jobId, onLifecycleChange, showServerDetails = true }: JobProgressPanelProps) {
+  const { view, fallback, error, busy, act } = useJobProgress(projectId, jobId, onLifecycleChange);
   const lifecycle = view?.lifecycle;
   return (
     <section className="geo-job" aria-labelledby="geo-job-title" data-testid="job-progress-panel">
@@ -271,8 +282,7 @@ export function JobProgressPanel({ projectId, jobId }: JobProgressPanelProps) {
       <p className="geo-job__note" role="status" aria-live="polite" data-testid="job-step-status">
         {lifecycle === undefined ? "" : `Etapa: ${LIFECYCLE_LABEL[lifecycle]}`}
       </p>
-      {view?.message !== undefined && <p className="geo-job__message" data-testid="job-message">{view.message}</p>}
-      {view !== undefined && <Details view={view} />}
+      {showServerDetails && view !== undefined && <Details view={view} />}
       {fallback && <p className="geo-job__note" data-testid="job-fallback">{FALLBACK_NOTICE}</p>}
       {error !== "" && <p className="geo-job__error" role="alert" data-testid="job-error">{error}</p>}
       <Actions lifecycle={lifecycle} busy={busy} act={act} />
