@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { isProjectId } from "../projects/geo_0901_projeto_ativo";
 import type { LayerDescriptor } from "../projects/geo_0305_painel_de_camadas";
 import type { SelectionOutput } from "./geo_0701_brush_poligono_e_retangulo";
 
 // GEO-0701 (lote 4e2, parte web): painel "Cache da área". Chama a API de cache da AOI por caminho
 // relativo (/api/v1/..., via rewrite do Next). Nunca exibe URL, caminho ou IP vindos da API.
-// Limitação: project_id fixo "local".
 
-export const CACHE_PROJECT_ID = "local";
-export const PRELOAD_URL = `/api/v1/projects/${CACHE_PROJECT_ID}/aoi-cache/preloads`;
+export const preloadUrl = (projectId: string): string => `/api/v1/projects/${encodeURIComponent(projectId)}/aoi-cache/preloads`;
 export const CLEAR_URL = "/api/v1/aoi-cache";
 export const POLL_INTERVAL_MS = 1000;
 export const MAX_ZOOM = 22;
@@ -17,6 +16,8 @@ export const UNAVAILABLE_TEXT = "Cache indisponível";
 export const TERMS_TEXT = "Uso sujeito aos termos da fonte";
 
 export type Bbox = readonly [west: number, south: number, east: number, north: number];
+
+export interface ReadyArea { readonly bbox: Bbox; readonly zoom: number }
 
 const MAX_TILES = 1024;
 const MAX_MERCATOR_LATITUDE = 85.0511287798066;
@@ -116,6 +117,8 @@ function statusState(body: Record<string, unknown>): State {
 }
 
 export interface CacheAoiPanelProps {
+  readonly projectId?: string | undefined;
+  readonly onReady?: ((area: ReadyArea | undefined) => void) | undefined;
   readonly selection: SelectionOutput | undefined;
   readonly activeBase: LayerDescriptor | undefined;
   readonly zoom: number | undefined;
@@ -141,7 +144,7 @@ display:flex;flex-direction:column;gap:var(--ck-gap);min-width:0;color:var(--ck-
 .geo-cache__status[data-kind="error"]{color:var(--ck-error);border-left:4px solid var(--ck-error);padding-left:calc(var(--ck-gap) / 2)}
 `;
 
-function usePreload(setState: (state: State) => void) {
+function usePreload(setState: (state: State) => void, onReady: CacheAoiPanelProps["onReady"]) {
   const alive = useRef(true);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const stop = () => {
@@ -155,20 +158,24 @@ function usePreload(setState: (state: State) => void) {
       stop();
     };
   }, []);
-  const tick = async (id: string) => {
-    const reply = await call(`${PRELOAD_URL}/${encodeURIComponent(id)}`);
-    if (!alive.current) return;
-    const next = isOk(reply) ? statusState(reply.body) : failure(errorText(reply.status));
-    setState(next);
-    if (next.phase === "running") poll(id);
-  };
-  const poll = (id: string) => {
-    timer.current = setTimeout(() => { void tick(id); }, POLL_INTERVAL_MS);
-  };
-  const start = async (bbox: Bbox, sourceId: string, zoom: number) => {
+  const start = async (projectId: string, area: ReadyArea, sourceId: string) => {
+    const url = preloadUrl(projectId);
+    const { bbox, zoom } = area;
+    const poll = (id: string) => {
+      timer.current = setTimeout(() => { void tick(id); }, POLL_INTERVAL_MS);
+    };
+    const tick = async (id: string) => {
+      const reply = await call(`${url}/${encodeURIComponent(id)}`);
+      if (!alive.current) return;
+      const next = isOk(reply) ? statusState(reply.body) : failure(errorText(reply.status));
+      setState(next);
+      if (next.phase === "complete") onReady?.(area);
+      if (next.phase === "running") poll(id);
+    };
+
     stop();
     setState({ phase: "running", obtained: 0, expected: 0, text: "Pré-carga iniciada" });
-    const reply = await call(PRELOAD_URL, {
+    const reply = await call(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ source_id: sourceId, bbox, zoom }),
@@ -191,50 +198,56 @@ function usePreloadZoom(bbox: Bbox | undefined, zoom: number | undefined) {
   return { zoomValue, setEditedZoom, numericZoom, validZoom, estimate, areaTooLarge };
 }
 
-function useCachePanel({ selection, activeBase, zoom }: CacheAoiPanelProps) {
+function useCachePanel({ projectId, onReady, selection, activeBase, zoom }: CacheAoiPanelProps) {
   const [state, setState] = useState<State>(IDLE);
   const [confirming, setConfirming] = useState(false);
   const [cleared, setCleared] = useState("");
   const [clearing, setClearing] = useState(false);
   const bbox = selection === undefined ? undefined : selectionBbox(selection);
   const preloadZoom = usePreloadZoom(bbox, zoom);
-  const canStart = bbox !== undefined && activeBase !== undefined && preloadZoom.validZoom && !preloadZoom.areaTooLarge && !clearing;
-  const { start, alive } = usePreload(setState);
+  const hasProject = isProjectId(projectId);
+  const canStart = hasProject && bbox !== undefined && activeBase !== undefined && preloadZoom.validZoom && !preloadZoom.areaTooLarge && !clearing;
+  const { start, alive } = usePreload(setState, onReady);
   const preload = async () => {
     if (!canStart || state.phase === "running") return;
     setCleared("");
     setConfirming(false);
-    await start(bbox, activeBase.id, preloadZoom.numericZoom);
+    await start(projectId, { bbox, zoom: preloadZoom.numericZoom }, activeBase.id);
   };
   const clear = async () => {
+    if (!hasProject || clearing || state.phase === "running") return;
     setConfirming(false);
     setClearing(true);
     const reply = await call(CLEAR_URL, { method: "DELETE" });
     if (!alive.current) return;
     setClearing(false);
-    if (isOk(reply)) setState(IDLE);
+    if (isOk(reply)) {
+      setState(IDLE);
+      onReady?.(undefined);
+    }
     setCleared(isOk(reply) ? `${String(count(reply.body["deleted"]))} tiles apagados` : errorText(reply.status));
   };
-  return { state, confirming, setConfirming, cleared, clearing, preload, clear, preloadZoom, canStart };
+  return { state, confirming, setConfirming, cleared, clearing, preload, clear, preloadZoom, canStart, hasProject };
 }
 
 interface ControlsProps {
   readonly state: State;
   readonly canStart: boolean;
+  readonly hasProject: boolean;
   readonly confirming: boolean;
   readonly clearing: boolean;
   readonly onPreload: () => void;
   readonly onAskClear: () => void;
 }
 
-function Controls({ state, canStart, confirming, clearing, onPreload, onAskClear }: ControlsProps) {
+function Controls({ state, canStart, hasProject, confirming, clearing, onPreload, onAskClear }: ControlsProps) {
   const running = state.phase === "running";
   return (
     <div className="geo-cache__row">
       <button type="button" disabled={!canStart || running} onClick={onPreload}>
         {state.phase === "incomplete" ? "Tentar de novo" : "Pré-carregar área"}
       </button>
-      {!confirming && <button type="button" disabled={running || clearing} onClick={onAskClear}>Limpar cache</button>}
+      {!confirming && <button type="button" disabled={!hasProject || running || clearing} onClick={onAskClear}>Limpar cache</button>}
     </div>
   );
 }
@@ -286,15 +299,20 @@ function PreloadZoom({ zoomValue, setEditedZoom, validZoom, estimate, areaTooLar
 }
 
 export function CacheAoiPanel(props: CacheAoiPanelProps) {
+  return <CacheAoiPanelContent key={props.projectId} {...props} />;
+}
+
+function CacheAoiPanelContent(props: CacheAoiPanelProps) {
   const { selection, activeBase } = props;
-  const { state, confirming, setConfirming, cleared, clearing, preload, clear, preloadZoom, canStart } = useCachePanel(props);
+  const { state, confirming, setConfirming, cleared, clearing, preload, clear, preloadZoom, canStart, hasProject } = useCachePanel(props);
   return (
     <section className="geo-cache" aria-labelledby="geo-cache-title" data-testid="cache-aoi-panel">
       <style>{CSS}</style>
       <h2 id="geo-cache-title">Cache da área</h2>
       <p className="geo-cache__note">{termsText(activeBase)}</p>
       <PreloadZoom {...preloadZoom} />
-      <Controls state={state} canStart={canStart} confirming={confirming} clearing={clearing}
+      {!hasProject && <p className="geo-cache__note">Cache indisponível sem projeto ativo.</p>}
+      <Controls state={state} canStart={canStart} hasProject={hasProject} confirming={confirming} clearing={clearing}
         onPreload={() => { void preload(); }} onAskClear={() => { setConfirming(true); }} />
       {selection === undefined && <p className="geo-cache__note">Desenhe uma área para pré-carregar.</p>}
       {confirming && <ConfirmClear busy={state.phase === "running"} onConfirm={() => { void clear(); }} onCancel={() => { setConfirming(false); }} />}

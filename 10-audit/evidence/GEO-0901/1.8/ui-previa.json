@@ -1,0 +1,243 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "5f-1",
+  "reference": "tarefa vmpipe 3030de9d979b",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "scope": "Consumo dos contratos HTTP existentes de projeto, cache, prévia, progresso e artefatos pela UI web.",
+  "lineage": "GEO-0204 (projeto), GEO-0701 (cache), GEO-0703 (plano), GEO-0901 (prévia e artefatos), GEO-0904 (progresso).",
+  "baseline_sha": "8bf20ff1ad0e286a106fa1b30cdb127ff57ea5f3",
+  "branch": "vmpipe/3030de9d979b",
+  "environment": "vmpipe Linux, sandbox workspace-write. Python 3.12.10, Node 24.18.0, pnpm 11.15.0, uv 0.11.29.",
+  "findings": [
+    "O rastreador offline sinalizou um caminho fictício em geo_0901_gerar_previa.test.tsx. O identificador do dado de teste passou a descrever o caminho interno. As asserções de redação foram preservadas e a nova varredura retornou zero violações."
+  ],
+  "owner": "Processing, com Frontend e QA na composição apps/web.",
+  "adrs": [
+    "ADR-041",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "contracts_and_migrations": "Consumo das rotas públicas existentes. Migração N/A para este lote de UI.",
+  "verified_behavior": [
+    "Reutiliza o primeiro projeto não arquivado ou cria Projeto local e valida o UUID retornado.",
+    "Usa o mesmo projeto e fonte no cache e na prévia, vincula a área pronta à seleção e invalida a área após limpar o cache.",
+    "Serializa os passos campo a campo, arredonda e valida raios, bloqueia duplo clique e pede uma nova chave a cada solicitação.",
+    "Testa o acompanhamento por SSE e polling, mensagens em português sem eco de dados brutos e os três artefatos após completed.",
+    "Preserva a limpeza do cache por confirmação e verifica que a consulta inicial de projetos não requisita tiles quando o fundo plano está ativo."
+  ],
+  "limitations": [
+    "Vitest usa respostas HTTP e eventos simulados. O E2E de cache usa interceptação de rede no navegador e fica para o CI.",
+    "Suite pytest completa e doctor reservados ao CI pela F10l. Os seletores Python locais exercitam apenas parsers puros.",
+    "O pnpm foi executado com a verificação prévia de dependências desabilitada e o uv usou cache temporário gravável. As dependências já estavam instaladas."
+  ],
+  "next_owner": "vmpipe para publicação e execução do CI.",
+  "rollback": "Antes da integração, descartar apenas o diff isolado da tarefa. Depois da integração, reverter o commit em branch dedicada com review e preservar a evidência, os projetos, os jobs e os artefatos.",
+  "commands": [
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make security-baseline",
+      "started_at_utc": "2026-12-07T03:46:47Z",
+      "finished_at_utc": "2026-12-07T03:46:49Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "Uma ocorrência em 2.506 arquivos rastreados, no caminho sintético usado pelo teste de prévia.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make security-baseline",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:33Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "2.506 arquivos rastreados verificados e zero ocorrências após o ajuste do dado de teste.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make lint PNPM='corepack pnpm@11.15.0 --config.verify-deps-before-run=false'",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:38Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff passaram.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make typecheck PNPM='corepack pnpm@11.15.0 --config.verify-deps-before-run=false'",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:35Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript sem erros e mypy sem erros em 2 arquivos de toolchain e 321 arquivos de produto.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:38Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "14 arquivos e 274 testes passaram no Vitest.",
+      "criterion_id": "AC-GEO-0901-FR-01"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_0901_plano_de_edicao_json.py tests/geo/test_geo_0901_payload_da_previa.py",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:30Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "113 testes dos parsers de plano e payload passaram.",
+      "criterion_id": "AC-GEO-0901-FR-01"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make test",
+      "started_at_utc": "2026-12-07T03:48:01Z",
+      "finished_at_utc": "2026-12-07T03:48:53Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest, com 1 skip no roadmap cutover. Validador dos documentos de arquitetura passou.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv make audit-sync",
+      "started_at_utc": "2026-12-07T03:47:50Z",
+      "finished_at_utc": "2026-12-07T03:47:51Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Projeções já sincronizadas. A reexecução não gerou diferenças.",
+      "criterion_id": "AC-GEO-0901-GATE-04"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-07T03:47:55Z",
+      "finished_at_utc": "2026-12-07T03:47:56Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Snapshot A–G revalidado, com 3.298 linhas de file plan, 75 colisões e 542 JSONs verificados.",
+      "criterion_id": "AC-GEO-0901-GATE-04"
+    },
+    {
+      "command": "UV_CACHE_DIR=/tmp/3030-uv uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py --check",
+      "started_at_utc": "2026-12-07T03:47:30Z",
+      "finished_at_utc": "2026-12-07T03:47:30Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 projeções de contrato sincronizadas, com zero escritas.",
+      "criterion_id": "AC-GEO-0901-GATE-03"
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web run e2e geo_0701_cache_aoi.spec.ts",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução em navegador reservada ao CI.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa reservada ao CI pela F10l.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Doctor reservado ao CI pela F10l.",
+      "criterion_id": "AC-GEO-0901-GATE-02"
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3287,
+      "after": 3298,
+      "reason": "Quatro arquivos TypeScript novos, seis ajustes TypeScript e esta evidência complementar acrescentam onze linhas."
+    },
+    "phase_f_admin_rows": {
+      "before": 1900,
+      "after": 1911,
+      "reason": "As onze linhas novas pertencem a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "A ampliação tem categoria PHASE_F_ADMIN."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar tem categoria PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "O registro de colisões conserva as mesmas linhas."
+    },
+    "repository_files": {
+      "before": 2502,
+      "after": 2507,
+      "reason": "Quatro arquivos TypeScript e um JSON entram no inventário."
+    },
+    "json_files_checked": {
+      "before": 541,
+      "after": 542,
+      "reason": "ui-previa.json acrescenta um JSON ao snapshot seguinte."
+    },
+    "markdown_links_checked": {
+      "before": 3423,
+      "after": 3426,
+      "reason": "Issue, file plan e test plan acrescentam um link cada para a evidência."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/ui-previa.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_0701_cache_aoi.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.test.tsx",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.tsx",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.tsx",
+    "apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx",
+    "apps/web/src/features/projects/geo_0901_projeto_ativo.test.tsx",
+    "apps/web/src/features/projects/geo_0901_projeto_ativo.tsx"
+  ],
+  "sha256": {
+    "apps/web/e2e/geo_0701_cache_aoi.spec.ts": "6fbd0981518fc5ab56bd835cbed254aafd25ea841f19ba40368f77f381687ad1",
+    "apps/web/src/app/page.tsx": "9fcf7cc802803479056715f0303be4ae87faa0259913f25c566d964cefe53514",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx": "cbc75bc868541ffef03feb6f5be6c1eecdb3af0a033b795c7dd4c5e803df18a6",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.test.tsx": "121d8d6560b96751a19c29777c2377eba099aab24c5fae735f048008d32f1d6c",
+    "apps/web/src/features/editing/geo_0701_cache_aoi_painel.tsx": "9085a5326f9cad8184a1588ddfeec18d9c2a976c116a9b07e6e7e012779c599c",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx": "a82b21a1f69852565390e9c5fe1b32b4c30c5b3bf0c200bcd8b4c4bf616ce594",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.tsx": "ded4594a56bcd49c12999755f4c70630cff6dd59c76e957e7a27ffb3954627d5",
+    "apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx": "c606bbf2a327687a11176cb704d3ec656e4e9c656e952a9451c4ed7e14a9bc70",
+    "apps/web/src/features/projects/geo_0901_projeto_ativo.test.tsx": "16bf4833f80f50e926085acb9a67f2333a491334b3b5ff75128217c212baee9f",
+    "apps/web/src/features/projects/geo_0901_projeto_ativo.tsx": "8aeef8d579b12b044a5d06eee660fea8525fa77762df0c3d258acc5b8e91d57b"
+  }
+}

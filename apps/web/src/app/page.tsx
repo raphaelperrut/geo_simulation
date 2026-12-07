@@ -5,11 +5,13 @@ import { parseSatelliteUrl } from "../features/catalog/geo_0303_adicionar_google
 import { ResponsibilityEditor } from "../features/catalog/geo_0401_modal_de_responsabilidade";
 import { CustomTileForm, type CustomTileSource } from "../features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
 import { AppShell } from "../features/platform/geo_0301_criar_app_web";
-import { MaskEditor } from "../features/editing/geo_0703_editor_de_mascara";
-import { CacheAoiPanel } from "../features/editing/geo_0701_cache_aoi_painel";
+import { MaskEditor, type EditPlan } from "../features/editing/geo_0703_editor_de_mascara";
+import { CacheAoiPanel, type ReadyArea } from "../features/editing/geo_0701_cache_aoi_painel";
 import { SelectionTools, type SelectionOutput } from "../features/editing/geo_0701_brush_poligono_e_retangulo";
+import { PreviewPanel } from "../features/processing/geo_0901_gerar_previa";
+import { useActiveProject } from "../features/projects/geo_0901_projeto_ativo";
 import { MapView, parseXyzUrl } from "../features/projects/geo_0302_integrar_mapa";
-import { LayerPanel, useLayerRegistry, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
+import { LayerPanel, useLayerRegistry, type LayerDescriptor, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
 
 export default function HomePage() {
   const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
@@ -42,12 +44,45 @@ export default function HomePage() {
           <p>Desenhar a área não habilita a edição.</p>
         </>
       )}
-      <MaskEditor selection={selection} />
-      <CacheAoiPanel selection={selection} activeBase={activeBase} zoom={zoom} />
+      <PreviewWorkflow selection={selection} activeBase={activeBase} zoom={zoom} />
       <CustomTileForm onAdd={addSource} />
     </>}>
       <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} onZoomChange={setZoom}
         selectionLayer={(map) => <SelectionTools map={map} onSelectionChange={setSelection} />} />
     </AppShell>
+  );
+}
+
+interface PreviewWorkflowProps {
+  readonly selection: SelectionOutput | undefined;
+  readonly activeBase: LayerDescriptor | undefined;
+  readonly zoom: number | undefined;
+}
+
+function PreviewWorkflow({ selection, activeBase, zoom }: PreviewWorkflowProps) {
+  const project = useActiveProject();
+  const [plan, setPlan] = useState<EditPlan>({ steps: [] });
+  const [prepared, setPrepared] = useState<{
+    readonly area: ReadyArea;
+    readonly selection: SelectionOutput | undefined;
+    readonly sourceId: string | undefined;
+    readonly projectId: string | undefined;
+  }>();
+  const { projectId } = project;
+  const sourceId = activeBase?.id;
+  const area = prepared && prepared.sourceId === sourceId && prepared.projectId === projectId &&
+    prepared.selection === selection ? prepared.area : undefined;
+  const onReady = (ready: ReadyArea | undefined) => {
+    setPrepared(ready === undefined ? undefined : { area: ready, selection, sourceId, projectId });
+  };
+
+  return (
+    <>
+      {project.status === "loading" && <p role="status" aria-busy="true">Carregando projeto…</p>}
+      {project.status === "error" && <p role="status">{project.message}</p>}
+      <MaskEditor selection={selection} onPlanChange={setPlan} />
+      <CacheAoiPanel projectId={projectId} selection={selection} activeBase={activeBase} zoom={zoom} onReady={onReady} />
+      <PreviewPanel key={projectId} projectId={projectId} sourceId={sourceId} area={area} plan={plan} />
+    </>
   );
 }
