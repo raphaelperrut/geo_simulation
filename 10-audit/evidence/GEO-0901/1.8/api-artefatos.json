@@ -1,0 +1,211 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "5e-2",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe 71e8a73eaa77",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "baseline_sha": "0cb4a9d8c544d1f52b6a758732d89a941254e49c",
+  "branch": "vmpipe/71e8a73eaa77",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64. Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Make usou cache uv gravável em /tmp, sem instalar dependências.",
+  "lineage": "GEO-0901 lote 5e-1 (rota de prévia), GEO-0903 (artefatos e adaptador de disco local) e GEO-0902 (status).",
+  "requirements": [
+    "ADR-002",
+    "ADR-041",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2"
+  ],
+  "public_contract": {
+    "path": "openapi.json",
+    "method": "GET /projects/{project_id}/jobs/{job_id}/artifacts; GET /projects/{project_id}/jobs/{job_id}/artifacts/{role}",
+    "prefixes": [
+      "",
+      "/api/v1",
+      "/v1"
+    ],
+    "sha256": "7eb13672ddf3a029827efe6fec41aa74df296381fc111b7b04c8e7751fbea63e"
+  },
+  "migrations": "N/A. Reutiliza a tabela job_artifact vigente.",
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-07T00:33:40Z",
+      "finished_at_utc": "2026-12-07T00:33:45Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff concluídos."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-07T00:33:45Z",
+      "finished_at_utc": "2026-12-07T00:33:51Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "tsc e mypy passaram. Mypy verificou 321 arquivos."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-07T00:33:51Z",
+      "finished_at_utc": "2026-12-07T00:34:40Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "93 testes unittest de arquitetura, 11 do roadmap e validação dos registros derivados com zero erros."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra contexts/storage/tests/test_geo_0901_leitura_de_objeto.py contexts/storage/tests/test_local_disk_object_store.py",
+      "started_at_utc": "2026-12-07T00:34:40Z",
+      "finished_at_utc": "2026-12-07T00:34:42Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "31 aprovados: 8 de read_object e 23 do adaptador."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra tests/contract/api/test_geo_0901_artefatos.py",
+      "started_at_utc": "2026-12-07T00:34:42Z",
+      "finished_at_utc": "2026-12-07T00:34:44Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "12 aprovados."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -ra tests/contract/api/test_geo_0901_previa.py tests/contract/api/test_geo_0901_configurar_redis_worker.py tests/contract/api/test_geo_0701_cache_aoi.py",
+      "started_at_utc": "2026-12-07T00:34:44Z",
+      "finished_at_utc": "2026-12-07T00:34:47Z",
+      "exit_code": 0,
+      "status": "PASS_WITH_JUSTIFIED_SKIP",
+      "summary": "82 aprovados e um pulado por exigir Redis/Postgres."
+    },
+    {
+      "command": "env -u GEO_TEST_REDIS_URL -u GEO0202_TEST_DATABASE .venv/bin/python -m pytest -q -ra -m integration_database tests/integration/jobs/test_artefatos_api.py",
+      "started_at_utc": "2026-12-07T00:34:47Z",
+      "finished_at_utc": "2026-12-07T00:34:48Z",
+      "exit_code": 0,
+      "status": "NOT_EXECUTED",
+      "summary": "Três casos coletados e pulados. Redis e Postgres reais ficam para o CI."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Regenerou brief, matriz de file plan, attestation, relatório da Fase F e relatório de arquitetura; a segunda execução não alterou nada. Horários não registrados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Projeções sincronizadas sem diff no manifesto. Prontidão documental com zero erros. Horários não registrados."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "234 fontes rastreadas, nenhuma violação. Índice Git temporário incluiu os arquivos novos sem modificar o índice real. Horários não registrados."
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservado ao CI pela regra F10l."
+    },
+    {
+      "command": "Suíte pytest completa",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Reservada ao CI pela regra F10l."
+    }
+  ],
+  "criteria": {
+    "AC-GEO-0901-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3279,
+      "after": 3287,
+      "reason": "Seis arquivos novos, um path existente de Storage e esta evidência acrescentam oito linhas."
+    },
+    "phase_f_admin_rows": {
+      "before": 1892,
+      "after": 1900,
+      "reason": "As oito linhas pertencem a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "As linhas acrescentadas são administrativas."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar consta em PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Sem mudança no registro de colisões."
+    },
+    "repository_files": {
+      "before": 2495,
+      "after": 2502,
+      "reason": "Seis arquivos Python e uma evidência JSON."
+    },
+    "json_files_checked": {
+      "before": 540,
+      "after": 541,
+      "reason": "api-artefatos.json acrescenta um JSON ao snapshot seguinte."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/api-artefatos.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0901_artefatos.py",
+    "apps/api/schemas/geo_0901_artefatos.py",
+    "contexts/storage/adapters/local_disk_object_store.py",
+    "contexts/storage/application/geo_0901_leitura_de_objeto.py",
+    "contexts/storage/tests/test_geo_0901_leitura_de_objeto.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_0901_artefatos.py",
+    "tests/integration/jobs/test_artefatos_api.py"
+  ],
+  "handoff": {
+    "findings": [],
+    "remaining": "Confirmar no CI o fluxo API, worker e download com Postgres e Redis reais. A mudança em contexts/storage (leitura de bytes) tem owner Processing na issue: se o conferidor acusar 'contextos alterados: storage x owner processing', a justificativa está na ampliação 5e-2 do file plan. Review cruzado permanece waivado pelo dono.",
+    "residual_risk": "Quando o mesmo role tem mais de um registro, a rota serve o mais recente. A leitura só existe no adaptador de disco local; o S3 fica fora do escopo.",
+    "next_owner": "vmpipe para preparação do PR com Refs #172 e execução de CI, seguido do Owner.",
+    "rollback": "Antes da integração, descartar somente o diff isolado. Após a integração, usar git revert do commit do lote em branch dedicada com review, preservar dados e evidências e reexecutar os seletores do plano."
+  }
+}
