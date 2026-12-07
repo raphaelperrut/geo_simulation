@@ -83,7 +83,7 @@ Access = Annotated[ArtifactAccess, Depends(get_artifact_access)]
 def _job_artifacts(
     access: ArtifactAccess, tenant: str, project_id: UUID, job_id: UUID
 ) -> list[JobArtifactRecord]:
-    project = derive_uuid7("project", str(project_id))
+    project = project_id  # job_artifact.project_id stores the real project id
     rows = access.repository.list_by_job(derive_uuid7("tenant", tenant), job_id)
     return sorted(
         (row for row in rows if row.project_id == project), key=lambda r: (r.created_at, r.role)
