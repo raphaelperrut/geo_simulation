@@ -66,7 +66,7 @@ class Setup:
         )
         uri = self.store.promote(staged, expected_sha256=staged.sha256)
         record = JobArtifactRecord(
-            uuid4(), TENANT, derive_uuid7("project", str(PROJECT)), UUID(self.job), role, kind,
+            uuid4(), TENANT, PROJECT, UUID(self.job), role, kind,
             uri, sha256_hex(data), len(data), media_type, "RESTRICTED", datetime.now(UTC),
         )  # fmt: skip
         self.repo.insert(record)
