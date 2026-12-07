@@ -27,6 +27,7 @@ from apps.api.routes.geo_0403_bloqueio_server_side import router as edit_router
 from apps.api.routes.geo_0604_cortar_overlay_em_tiles_xyz import router as overlay_tiles_router
 from apps.api.routes.geo_0701_cache_aoi import expire_on_startup
 from apps.api.routes.geo_0701_cache_aoi import router as aoi_cache_router
+from apps.api.routes.geo_0901_artefatos import router as artifacts_router
 from apps.api.routes.geo_0901_configurar_redis_worker import router as jobs_router
 from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
@@ -148,6 +149,7 @@ for prefix in ("", "/api/v1", "/v1"):
     app.include_router(job_events_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(previews_router, prefix=prefix)
+    app.include_router(artifacts_router, prefix=prefix)
 
 
 def main() -> None:

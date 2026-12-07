@@ -18,6 +18,7 @@ import contextlib
 import json
 import os
 import secrets
+import stat
 from collections.abc import Callable
 from pathlib import Path
 from uuid import UUID
@@ -31,6 +32,7 @@ from contexts.storage.adapters.s3_adapter import (
     sha256_hex,
     sniff_media_type,
 )
+from contexts.storage.application.geo_0901_leitura_de_objeto import ObjectTooLargeError
 from contexts.storage.application.ports import (
     IntegrityError,
     ObjectConflictError,
@@ -336,6 +338,60 @@ class LocalDiskObjectStore:
             metadata_hash=metadata_hash(dict(sidecar.get("metadata", {}))),
             encryption_profile=LOCAL_ENCRYPTION_PROFILE,
         )
+
+    def read_object(self, tenant_id: UUID, storage_uri: str, max_bytes: int) -> bytes:
+        """``ObjectReadPort``: bounded read inside the tenant directory, verified against sha256.
+
+        Every hop is ``O_NOFOLLOW``; the size is taken from the open descriptor and at most
+        ``max_bytes + 1`` bytes are read. Bytes are returned only after the hash matches.
+        """
+        if max_bytes < 0:
+            raise ObjectStoreError("invalid read limit")
+        zone, token = self._locate(tenant_id, storage_uri)
+        if zone != "objects":
+            raise ObjectNotFoundError("object not found")
+        try:
+            zone_fd = self._zone_fd(tenant_id, zone, create=False)
+        except FileNotFoundError as exc:
+            raise ObjectNotFoundError("object not found") from exc
+        except OSError as exc:
+            raise ObjectStoreError("object store failure") from exc
+        try:
+            try:
+                sidecar = json.loads(_read(zone_fd, token + _META_SUFFIX))
+                expected = str(sidecar.get("sha256", "")) if isinstance(sidecar, dict) else ""
+                fd = os.open(token, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=zone_fd)
+                try:
+                    status = os.fstat(fd)
+                    if not stat.S_ISREG(status.st_mode):
+                        raise ObjectStoreError("unsafe storage path refused")
+                    if status.st_size > max_bytes:
+                        raise ObjectTooLargeError("object exceeds the read limit")
+                    chunks: list[bytes] = []
+                    remaining = max_bytes + 1
+                    while remaining > 0 and (chunk := os.read(fd, min(1 << 20, remaining))):
+                        chunks.append(chunk)
+                        remaining -= len(chunk)
+                finally:
+                    os.close(fd)
+            except FileNotFoundError as exc:
+                raise ObjectNotFoundError("object not found") from exc
+            except ObjectStoreError:
+                raise
+            except ValueError as exc:
+                raise ObjectStoreError("corrupt object metadata") from exc
+            except OSError as exc:
+                raise ObjectStoreError("object store failure") from exc
+        finally:
+            os.close(zone_fd)
+        data = b"".join(chunks)
+        if len(data) > max_bytes:
+            raise ObjectTooLargeError("object exceeds the read limit")
+        if len(data) != status.st_size:
+            raise IntegrityError("stored size differs from the object")
+        if not expected or sha256_hex(data) != expected:
+            raise IntegrityError("stored hash differs from the sidecar")
+        return data
 
     def delete(self, tenant_id: UUID, storage_uri: str) -> None:
         """Like S3 delete: removes the addressed object (idempotent when already absent)."""
