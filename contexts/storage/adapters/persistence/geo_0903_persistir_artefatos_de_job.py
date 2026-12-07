@@ -6,6 +6,7 @@ only holds SELECT and INSERT on the table.
 
 from collections.abc import Iterator
 from contextlib import AbstractContextManager
+from datetime import datetime
 from typing import Any, Protocol
 from uuid import UUID
 
@@ -82,3 +83,14 @@ class JobArtifactRepository:
 
     def list_by_project(self, tenant_id: UUID, project_id: UUID) -> list[JobArtifactRecord]:
         return list(self._select("project_id = %s", (tenant_id, project_id)))
+
+    def list_created_before(
+        self, tenant_id: UUID, cutoff: datetime, limit: int
+    ) -> list[JobArtifactRecord]:
+        with self._transactions.transaction(TENANT) as connection:
+            rows = connection.execute(
+                f"SELECT {_COLUMNS} FROM job_artifact WHERE tenant_id = %s AND created_at < %s "
+                "ORDER BY created_at, artifact_id LIMIT %s",
+                (tenant_id, cutoff, limit),
+            ).fetchall()
+        return [_from_row(row) for row in rows]

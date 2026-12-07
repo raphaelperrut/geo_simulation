@@ -202,6 +202,7 @@ describe("progresso e artefatos", () => {
     expect(screen.getByTestId("job-step-status")).toHaveTextContent("Etapa: Executando");
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.queryAllByRole("link")).toEqual([]);
+    expect(screen.queryByText("Prévias expiram em 15 dias.")).toBeNull();
     emit("completed");
     expect(screen.getByRole("img", { name: "Prévia da máscara de edição sobre a imagem da área" }))
       .toHaveAttribute("src", `${progressUrl}/artifacts/overlay`);
@@ -212,6 +213,7 @@ describe("progresso e artefatos", () => {
     expect(output).toHaveAttribute("href", `${progressUrl}/artifacts/output`);
     expect(mask).toHaveAttribute("download");
     expect(output).toHaveAttribute("download");
+    expect(screen.getByText("Prévias expiram em 15 dias.")).toBeVisible();
     expect(document.body).not.toHaveTextContent(internalPath);
   });
 

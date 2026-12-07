@@ -6,7 +6,7 @@ from uuid import UUID
 
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
 from contexts.editing.application.geo_0901_plano_de_edicao_json import InvalidEditPlanPayloadError
-from contexts.editing.domain.geo_0701_selecao_e_mascara import MaskTooLargeError
+from contexts.editing.domain.geo_0701_selecao_e_mascara import MaskTooLargeError, SelectionError
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.raster.adapters.geo_0701_cache_aoi_store import DiskTileCacheStore
 from contexts.raster.adapters.geo_0901_decodificador_de_tiles import RasterioTileDecoder
@@ -30,7 +30,7 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import Datab
 from workers.main import Handler, JobContext, JobFailure, StepHook
 from workers.pipeline.geo_0901_config_previa import PreviewConfig, PreviewNotConfiguredError
 from workers.pipeline.geo_0901_payload_da_previa import parse_preview_payload
-from workers.pipeline.geo_0901_preparar_previa import EmptyPreviewMaskError, prepare_preview
+from workers.pipeline.geo_0901_preparar_previa import prepare_preview
 
 PREPARE_PREVIEW_JOB_TYPE = "prepare_preview"
 _PREVIEW_CHECKPOINTS = {
@@ -125,7 +125,7 @@ def build_prepare_preview_handler(
             raise JobFailure("AOI_CACHE_INCOMPLETE") from None
         except (MosaicTooLargeError, MaskTooLargeError):
             raise JobFailure("AOI_TOO_LARGE") from None
-        except EmptyPreviewMaskError:
+        except SelectionError:
             raise JobFailure("EMPTY_SELECTION_MASK") from None
         except (InvalidTileError, MosaicCacheReadError):
             raise JobFailure("CACHE_UNREADABLE") from None

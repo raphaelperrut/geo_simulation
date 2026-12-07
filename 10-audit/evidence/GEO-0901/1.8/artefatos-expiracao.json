@@ -1,0 +1,269 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "5f-2",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe 600c85b65e92",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "baseline_sha": "0b7990d496454bae2686826b51d3785b93cf3297",
+  "branch": "vmpipe/600c85b65e92",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox vmpipe Linux x86_64 com Python 3.12.10, Node 24.18.0, pnpm 11.15.0 e uv 0.11.29. Make usou UV_CACHE_DIR=/tmp/vmpipe-600c85b65e92-uv.",
+  "lineage": "GEO-0901 lotes 5e-2 (download) e 5f-1 (UI), com registro append-only do GEO-0903.",
+  "requirements": [
+    "ADR-020",
+    "ADR-021",
+    "ADR-041",
+    "ADR-083",
+    "ADR-084",
+    "Decisão do Owner de 2026-12-07 às 20:40"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2"
+  ],
+  "scope": {
+    "A": "Consulta SELECT por tenant e corte exclusivo, ordenada por created_at e artifact_id, com LIMIT.",
+    "B": "Coleta física por manutenção adiada para o Lote 7 com ADR sucessor.",
+    "C": "O download de prepare_preview retorna o mesmo 404 para idade acima da retenção ou bytes ausentes. A API valida GEO_JOB_ARTIFACT_RETENTION_DAYS na subida.",
+    "D": "SelectionError resulta em EMPTY_SELECTION_MASK. MaskTooLargeError tem precedência e resulta em AOI_TOO_LARGE. OverflowError de bbox resulta em 422 genérico.",
+    "E": "Aviso Prévias expiram em 15 dias ao lado dos downloads. Limpeza manual adiada para o Lote 7.",
+    "F": "Evidência complementar e registros de entrega auditados. A coleta física permanece no Lote 7, sujeita ao ADR sucessor."
+  },
+  "public_contract": {
+    "path": "openapi.json",
+    "sha256": "7eb13672ddf3a029827efe6fec41aa74df296381fc111b7b04c8e7751fbea63e",
+    "change": "Os downloads e a validação de prévia usam as respostas 404 e 422 já publicadas."
+  },
+  "migrations": "N/A. A consulta usa tenant_id e created_at da tabela job_artifact vigente.",
+  "hashes_sha256": {
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "13755d6ec93eae8372ce6a27b11cb96b584bc8dd3535bfe1cba9a4000e35f662",
+    "contexts/storage/application/geo_0901_expiracao_de_artefatos.py": "0feb8db848a944a7413c336e8fec36f08a06f460e9ea80deadec1d4937787ca0",
+    "apps/api/main.py": "408fc75064855167d67555372f3980a9699d3bf1845c3fa878a80cd91714b0a3"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-07T20:53:15Z",
+      "finished_at_utc": "2026-12-07T20:53:24Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-07T20:53:15Z",
+      "finished_at_utc": "2026-12-07T20:53:21Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript, incluindo apps/web, e mypy passaram."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-07T20:53:40Z",
+      "finished_at_utc": "2026-12-07T20:54:34Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos unittest, com 271 sucessos e 1 skip. O validador dos registros derivados passou."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py tests/geo/test_geo_0901_handler_previa.py tests/contract/api/test_geo_0901_artefatos.py::test_openapi_documents_the_artifact_routes tests/contract/api/test_geo_0901_previa.py::test_preview_openapi",
+      "started_at_utc": "2026-12-07T20:45:36Z",
+      "finished_at_utc": "2026-12-07T20:45:39Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "71 passaram, incluindo os dois casos de OpenAPI."
+    },
+    {
+      "command": "timeout --kill-after=5s 22s .venv/bin/python -m pytest -q -o faulthandler_timeout=10 tests/contract/api/test_geo_0901_artefatos.py tests/contract/api/test_geo_0901_previa.py -k 'not openapi'",
+      "started_at_utc": "2026-12-07T20:45:36Z",
+      "finished_at_utc": "2026-12-07T20:45:58Z",
+      "exit_code": 124,
+      "status": "TIMEOUT",
+      "summary": "O primeiro caso ficou aguardando o portal do TestClient no sandbox."
+    },
+    {
+      "command": "timeout --kill-after=5s 30s .venv/bin/python - <<'PY'\nimport asyncio\n\nimport pytest\n\n\nclass PollingEventLoopPolicy(asyncio.DefaultEventLoopPolicy):\n    def new_event_loop(self):\n        loop = super().new_event_loop()\n\n        def poll():\n            loop.call_later(0.01, poll)\n\n        loop.call_soon(poll)\n        return loop\n\n\nasyncio.set_event_loop_policy(PollingEventLoopPolicy())\nraise SystemExit(pytest.main([\n    \"-q\",\n    \"tests/contract/api/test_geo_0901_artefatos.py\",\n    \"tests/contract/api/test_geo_0901_previa.py\",\n]))\nPY",
+      "started_at_utc": "2026-12-07T20:48:30Z",
+      "finished_at_utc": "2026-12-07T20:48:41Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "36 passaram, incluindo os dois casos de OpenAPI. O polling de 10 ms rodou apenas no processo de teste local."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py",
+      "started_at_utc": "2026-12-07T20:53:15Z",
+      "finished_at_utc": "2026-12-07T20:53:16Z",
+      "exit_code": 0,
+      "status": "PENDING_CI_RUN",
+      "summary": "3 skips esperados. Postgres dedicado é exigido no CI."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test",
+      "started_at_utc": "2026-12-07T20:53:15Z",
+      "finished_at_utc": "2026-12-07T20:53:24Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "274 testes passaram em 14 arquivos."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-07T20:53:39Z",
+      "finished_at_utc": "2026-12-07T20:53:40Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Nenhuma divergência nos registros derivados."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-07T20:53:37Z",
+      "finished_at_utc": "2026-12-07T20:53:39Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 projeções sincronizadas. O diff de contratos ficou vazio."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-07T20:53:40Z",
+      "finished_at_utc": "2026-12-07T20:53:40Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Inventário e projeção de prontidão regenerados sem erros."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-07T20:47:14Z",
+      "finished_at_utc": "2026-12-07T20:47:16Z",
+      "exit_code": 1,
+      "status": "FAIL",
+      "summary": "A seleção via git ls-files omitiu o módulo novo ainda não rastreado pelo índice real."
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-07T20:47:34Z",
+      "finished_at_utc": "2026-12-07T20:47:35Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Verificação com GIT_INDEX_FILE temporário incluindo os dois arquivos novos. 239 fontes, zero violações."
+    },
+    {
+      "command": "timeout --kill-after=5s 50s .venv/bin/python - <<'PY'\nimport asyncio\n\nimport pytest\n\n\nclass PollingEventLoopPolicy(asyncio.DefaultEventLoopPolicy):\n    def new_event_loop(self):\n        loop = super().new_event_loop()\n\n        def poll():\n            loop.call_later(0.01, poll)\n\n        loop.call_soon(poll)\n        return loop\n\n\nasyncio.set_event_loop_policy(PollingEventLoopPolicy())\nraise SystemExit(pytest.main([\n    \"-q\",\n    \"contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py\",\n    \"tests/geo/test_geo_0901_handler_previa.py\",\n    \"tests/contract/api/test_geo_0901_artefatos.py\",\n    \"tests/contract/api/test_geo_0901_previa.py\",\n    \"tests/contract/api/test_geo_0701_cache_aoi.py\",\n]))\nPY",
+      "started_at_utc": "2026-12-07T20:53:15Z",
+      "finished_at_utc": "2026-12-07T20:53:38Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "140 testes passaram, incluindo 35 do contrato do cache de AOI. O polling de 10 ms rodou apenas no processo de teste local."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa delegada ao CI por F10l."
+    },
+    {
+      "command": "make doctor",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI por F10l."
+    }
+  ],
+  "tests": {
+    "pytest_locally_passed_distinct": 140,
+    "pytest_database_skipped": 3,
+    "vitest_passed": 274,
+    "note": "O seletor combinado cobre os 105 casos de Storage, worker e contratos da prévia, mais 35 casos do contrato do cache de AOI. Os 32 casos novos são detalhados no plano de testes."
+  },
+  "criteria": {
+    "AC-GEO-0901-FR-01": "IMPLEMENTED_PENDING_CI",
+    "AC-GEO-0901-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3298,
+      "after": 3304,
+      "reason": "Quatro paths existentes de Storage e dois arquivos novos."
+    },
+    "phase_f_admin_rows": {
+      "before": 1911,
+      "after": 1917,
+      "reason": "Os seis paths adicionais pertencem a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "Ampliação administrativa."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar pertence a PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Registro de colisões preservado."
+    },
+    "repository_files": {
+      "before": 2507,
+      "after": 2509,
+      "reason": "Novo módulo Python e este JSON."
+    },
+    "json_files_checked": {
+      "before": 542,
+      "after": 543,
+      "reason": "Este JSON entra no snapshot seguinte."
+    },
+    "markdown_links_checked": {
+      "before": 3426,
+      "after": 3429,
+      "reason": "Issue, file plan e test plan ganharam um link para esta evidência."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/artefatos-expiracao.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0901_artefatos.py",
+    "apps/api/routes/geo_0901_previa.py",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.tsx",
+    "contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/application/geo_0901_expiracao_de_artefatos.py",
+    "contexts/storage/application/geo_0903_persistir_artefatos_de_job.py",
+    "contexts/storage/tests/integration/test_geo_0903_persistir_artefatos_de_job_persistence.py",
+    "contexts/storage/tests/test_geo_0903_persistir_artefatos_de_job.py",
+    "tests/contract/api/test_geo_0901_artefatos.py",
+    "tests/contract/api/test_geo_0901_previa.py",
+    "tests/geo/test_geo_0901_handler_previa.py",
+    "workers/pipeline/geo_0901_handler_previa.py"
+  ],
+  "findings": [
+    "O retry dos testes HTTP com polling local completou os casos interrompidos pelo timeout inicial.",
+    "A leitura da retenção na subida usa os.environ.get, a mesma interface do launcher. Os testes existentes confirmam a autenticação local com o substituto de os que expõe environ."
+  ],
+  "pending": [
+    "CI do PostgreSQL real, suíte pytest completa e make doctor.",
+    "Coleta física e limpeza manual no Lote 7 com ADR sucessor."
+  ],
+  "next_owner": "vmpipe publica com Refs #172 e coleta o CI. Processing e Storage acompanham a integração.",
+  "rollback": "Antes da integração, descarte somente o diff isolado do lote. Após integração, reverta o commit em branch dedicada sob revisão e preserve evidências, objetos e linhas de job_artifact."
+}

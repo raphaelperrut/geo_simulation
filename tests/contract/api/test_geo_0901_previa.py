@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from apps.api.main import app
+from apps.api.routes import geo_0901_previa
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from tests.contract.api.test_geo_0901_configurar_redis_worker import (
     KEY,
@@ -69,6 +70,7 @@ def test_preview_openapi() -> None:
         {"bbox": [1, 2, 3]},
         {"bbox": [1, 2, "3", 4]},
         {"bbox": [3, 2, 1, 4]},
+        {"bbox": [1, 1, 10**400, 2]},
         {"source_id": "unknown-source"},
         {"zoom": 23},
         {"zoom": True},
@@ -83,6 +85,20 @@ def test_invalid_preview_is_rejected(client: TestClient, env: Env, changes: dict
     assert response.headers["content-type"] == "application/problem+json"
     assert "private-operation" not in response.text
     assert "unknown-source" not in response.text
+    assert env.repo.rows == {}
+
+
+def test_bbox_overflow_is_a_generic_422(
+    client: TestClient, env: Env, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def overflow(*args: object) -> None:
+        raise OverflowError("private bbox diagnostic")
+
+    monkeypatch.setattr(geo_0901_previa, "AoiRequest", overflow)
+    response = client.post(PATH, json=BODY)
+    assert response.status_code == 422
+    assert response.headers["content-type"] == "application/problem+json"
+    assert "private bbox diagnostic" not in response.text
     assert env.repo.rows == {}
 
 

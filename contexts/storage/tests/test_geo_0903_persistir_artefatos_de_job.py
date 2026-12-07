@@ -1,10 +1,19 @@
 """GEO-0903: job artifact service with fakes (no database, no disk)."""
 
-from dataclasses import replace
+from dataclasses import astuple, replace
+from datetime import UTC, datetime, timedelta
+from unittest.mock import MagicMock
 from uuid import UUID
 
 import pytest
 
+from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job import (
+    JobArtifactRepository,
+)
+from contexts.storage.application.geo_0901_expiracao_de_artefatos import (
+    is_expired,
+    parse_retention_days,
+)
 from contexts.storage.application.geo_0903_persistir_artefatos_de_job import (
     ROLE_ARTIFACT_TYPES,
     JobArtifactPersistenceError,
@@ -72,6 +81,50 @@ class FakeRepository:
 
     def list_by_project(self, tenant_id: UUID, project_id: UUID) -> list[JobArtifactRecord]:
         return [r for r in self.rows if (r.tenant_id, r.project_id) == (tenant_id, project_id)]
+
+    def list_created_before(
+        self, tenant_id: UUID, cutoff: datetime, limit: int
+    ) -> list[JobArtifactRecord]:
+        raise AssertionError("the persistence service does not list artifacts by age")
+
+
+def test_list_created_before_uses_a_tenant_scoped_bounded_select() -> None:
+    fake = FakeRepository()
+    persist(JobArtifactService(FakeStore(), fake))
+    row = fake.rows[0]
+    cutoff = row.created_at + timedelta(days=1)
+    transactions = MagicMock()
+    connection = transactions.transaction.return_value.__enter__.return_value
+    connection.execute.return_value.fetchall.return_value = [astuple(row)]
+
+    assert JobArtifactRepository(transactions).list_created_before(T1, cutoff, 2) == [row]
+    transactions.transaction.assert_called_once_with("local")
+    connection.execute.assert_called_once()
+    sql, parameters = connection.execute.call_args.args
+    assert sql.startswith("SELECT ")
+    assert sql.endswith(
+        "WHERE tenant_id = %s AND created_at < %s ORDER BY created_at, artifact_id LIMIT %s"
+    )
+    assert parameters == (T1, cutoff, 2)
+
+
+@pytest.mark.parametrize(("value", "days"), [(None, 15), ("1", 1), ("365", 365), ("015", 15)])
+def test_valid_retention_config(value: str | None, days: int) -> None:
+    assert parse_retention_days(value) == days
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "+1", "366", "1.5", "0xF", "", " ", " 15", "１５"])
+def test_invalid_retention_config(value: str) -> None:
+    with pytest.raises(RuntimeError, match="GEO_JOB_ARTIFACT_RETENTION_DAYS.*1 a 365"):
+        parse_retention_days(value)
+
+
+def test_retention_is_strict_at_the_cutoff() -> None:
+    now = datetime(2026, 12, 7, tzinfo=UTC)
+    cutoff = now - timedelta(days=15)
+    assert is_expired(cutoff - timedelta(microseconds=1), now, 15)
+    assert not is_expired(cutoff, now, 15)
+    assert not is_expired(cutoff + timedelta(microseconds=1), now, 15)
 
 
 def persist(service: JobArtifactService, tenant: UUID = T1, role: str = "output") -> object:

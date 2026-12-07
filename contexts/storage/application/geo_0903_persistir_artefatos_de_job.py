@@ -60,6 +60,10 @@ class JobArtifactRepositoryPort(Protocol):
 
     def list_by_project(self, tenant_id: UUID, project_id: UUID) -> list[JobArtifactRecord]: ...
 
+    def list_created_before(
+        self, tenant_id: UUID, cutoff: datetime, limit: int
+    ) -> list[JobArtifactRecord]: ...
+
 
 def _new_id() -> UUID:
     """Time-ordered UUIDv7 (RFC 9562); Storage keeps its own so it never imports Processing."""

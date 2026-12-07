@@ -58,7 +58,7 @@ def create_preview(
         try:
             AoiRequest(tenant, project, body.source_id, body.bbox, body.zoom)
             parse_edit_plan(edit_plan)
-        except (EditingError, InvalidAoiError):
+        except (EditingError, InvalidAoiError, OverflowError):
             raise HTTPException(status_code=422) from None
 
         payload = {
