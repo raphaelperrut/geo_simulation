@@ -37,6 +37,7 @@ from contexts.processing.application.geo_0901_job_service import (
     JobVersionConflictError,
 )
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
+from contexts.processing.domain.job import JOB_TERMINAL_STATES
 from contexts.processing.domain.job_state_machine import (
     CancelRequested,
     CancelToken,
@@ -206,7 +207,10 @@ class PreviewReferenceVerifier:
         if (
             job is None
             or job.job_type != PREPARE_PREVIEW_JOB_TYPE
-            or job.job.project_id != artifact.project_id
+            or job.state not in JOB_TERMINAL_STATES
+            # API jobs store the derived project identity. Direct jobs may store the raw UUID.
+            or job.job.project_id
+            not in (artifact.project_id, derive_uuid7("project", str(artifact.project_id)))
         ):
             return None
 

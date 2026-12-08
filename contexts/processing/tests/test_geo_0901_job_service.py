@@ -556,19 +556,21 @@ def test_maintenance_collection_preserves_job_recovery(
 
 
 @pytest.mark.parametrize(
-    ("job_type", "same_project", "refs", "unreferenced"),
+    ("job_type", "same_project", "state", "refs", "unreferenced"),
     [
-        ("noop_check", True, (False, False), None),
-        ("prepare_preview", False, (False, False), None),
-        ("prepare_preview", True, (False, False), True),
-        ("prepare_preview", True, (True, False), False),
-        ("prepare_preview", True, (False, True), False),
-        ("prepare_preview", True, None, None),
+        ("noop_check", True, "SUCCEEDED", (False, False), None),
+        ("prepare_preview", False, "SUCCEEDED", (False, False), None),
+        ("prepare_preview", True, "SUCCEEDED", (False, False), True),
+        ("prepare_preview", True, "FAILED", (True, False), False),
+        ("prepare_preview", True, "TIMED_OUT", (False, True), False),
+        ("prepare_preview", True, "CANCELLED", None, None),
+        ("prepare_preview", True, "RUNNING", (False, False), None),
     ],
 )
 def test_preview_reference_verifier(
     job_type: str,
     same_project: bool,
+    state: str,
     refs: tuple[bool, bool] | None,
     unreferenced: bool | None,
     monkeypatch: pytest.MonkeyPatch,
@@ -593,7 +595,7 @@ def test_preview_reference_verifier(
         "RESTRICTED",
         T0,
     )
-    job = MagicMock(job_type=job_type)
+    job = MagicMock(job_type=job_type, state=state)
     job.job.project_id = project if same_project else new_uuid7()
     jobs = MagicMock()
     jobs.get.return_value = job
@@ -605,7 +607,7 @@ def test_preview_reference_verifier(
     proof = worker.PreviewReferenceVerifier(transactions).verify(artifact)
     jobs.get.assert_called_once_with(TENANT, job_id)
     assert (None if proof is None else proof.unreferenced) is unreferenced
-    if job_type == "prepare_preview" and same_project:
+    if job_type == "prepare_preview" and same_project and state != "RUNNING":
         transactions.transaction.assert_called_once_with("local")
         query, params = connection.execute.call_args.args
         assert all(

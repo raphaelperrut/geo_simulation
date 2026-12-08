@@ -1,4 +1,4 @@
-"""Public contract for listing and downloading the artifacts of a job."""
+"""Public contract for job artifact reads and preview cleanup."""
 
 from datetime import datetime
 from typing import Any
@@ -19,6 +19,21 @@ class ArtifactItem(BaseModel):
     created_at: datetime
 
 
+class PreviewArtifactsCleared(BaseModel):
+    examined: int
+    deleted: int
+    already_missing: int
+    held: int
+    skipped_unproven: int
+    failed: int
+
+
+ARTIFACT_CLEAR_RESPONSES: dict[int | str, dict[str, Any]] = {
+    **JOB_STATUS_RESPONSES,
+    404: _problem("Projeto inexistente ou fora do tenant."),
+    500: _problem("Falha interna na limpeza de prévias."),
+    503: _problem("Raiz de artefatos ausente ou inválida."),
+}
 ARTIFACT_LIST_RESPONSES: dict[int | str, dict[str, Any]] = JOB_STATUS_RESPONSES
 _BINARY: dict[str, Any] = {"schema": {"type": "string", "format": "binary"}}
 ARTIFACT_DOWNLOAD_RESPONSES: dict[int | str, dict[str, Any]] = {

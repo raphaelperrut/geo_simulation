@@ -3282,7 +3282,7 @@ GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/api/routes/geo_0901_artefatos.p
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/api/schemas/geo_0901_artefatos.py,API,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/application/geo_0901_leitura_de_objeto.py,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/adapters/local_disk_object_store.py,Storage,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/tests/test_geo_0901_leitura_de_objeto.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/test_geo_0901_leitura_de_objeto.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/contract/api/test_geo_0901_artefatos.py,QA/API,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/tests/integration/jobs/test_artefatos_api.py,QA/Processing,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/api-artefatos.json,QA,EXISTS,PHASE_F_ADMIN,NO
@@ -3310,6 +3310,7 @@ GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/10-audit/PHASE_D_ADR_MATRIX.csv,QA,EX
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/adr-086.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/migrations/bootstrap/0013_geo_0901_tombstone_de_artefatos.sql,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/application/geo_0901_coleta_de_previas.py,Storage,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/tests/test_geo_0901_coleta_de_previas.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/test_geo_0901_coleta_de_previas.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/tombstone-previas.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/api-limpeza.json,QA,EXISTS,PHASE_F_ADMIN,NO
