@@ -1,4 +1,4 @@
-"""List and download the artifacts of a job under an authenticated project."""
+"""Read job artifacts and clear previews under an authenticated project."""
 
 import logging
 import os
@@ -21,9 +21,11 @@ from apps.api.routes.geo_0901_configurar_redis_worker import (
     _unavailable,
 )
 from apps.api.schemas.geo_0901_artefatos import (
+    ARTIFACT_CLEAR_RESPONSES,
     ARTIFACT_DOWNLOAD_RESPONSES,
     ARTIFACT_LIST_RESPONSES,
     ArtifactItem,
+    PreviewArtifactsCleared,
 )
 from contexts.editing.domain.geo_0701_selecao_e_mascara import MAX_MASK_SIDE
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
@@ -48,6 +50,7 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     TenantResolver,
     TransactionManager,
 )
+from workers.main import build_preview_collector
 
 router = APIRouter(tags=["jobs"])
 _LOGGER = logging.getLogger("uvicorn.error")
@@ -69,12 +72,16 @@ def _artifact_root(value: str) -> Path:
     return path
 
 
-def get_artifact_access(request: Request) -> ArtifactAccess:
-    """Binding point: 503 (no echo) when GEO_JOB_ARTIFACT_ROOT is absent or invalid."""
+def _configured_artifact_root() -> Path:
     try:
-        root = _artifact_root(os.environ["GEO_JOB_ARTIFACT_ROOT"])
+        return _artifact_root(os.environ["GEO_JOB_ARTIFACT_ROOT"])
     except (KeyError, ValueError):
         _unavailable()
+
+
+def get_artifact_access(request: Request) -> ArtifactAccess:
+    """Binding point: 503 (no echo) when GEO_JOB_ARTIFACT_ROOT is absent or invalid."""
+    root = _configured_artifact_root()
     limits = StorageLimits(
         default_max_bytes=4 * (MAX_MASK_SIDE + 1) ** 2,
         allowed_media_types=frozenset(_SERVED_EXTENSIONS),
@@ -87,15 +94,15 @@ def get_artifact_access(request: Request) -> ArtifactAccess:
 
 
 Access = Annotated[ArtifactAccess, Depends(get_artifact_access)]
+Root = Annotated[Path, Depends(_configured_artifact_root)]
 
 
 def _job_artifacts(
-    access: ArtifactAccess, tenant: str, project_id: UUID, job_id: UUID
+    access: ArtifactAccess, tenant_id: UUID, project_id: UUID, job_id: UUID
 ) -> list[JobArtifactRecord]:
-    project = project_id  # job_artifact.project_id stores the real project id
-    rows = access.repository.list_by_job(derive_uuid7("tenant", tenant), job_id)
+    rows = access.repository.list_by_job(tenant_id, job_id)
     return sorted(
-        (row for row in rows if row.project_id == project), key=lambda r: (r.created_at, r.role)
+        (row for row in rows if row.project_id == project_id), key=lambda r: (r.created_at, r.role)
     )
 
 
@@ -116,6 +123,11 @@ def list_artifacts(
     with _guarded():
         _check_project(gate, tenant, principal.organization_id, project_id)
         _owned(service, tenant, project_id, job_id)
+        tenant_id = derive_uuid7("tenant", tenant)
+        rows = _job_artifacts(access, tenant_id, project_id, job_id)
+        tombstoned = access.repository.list_ids_with_tombstone(
+            tenant_id, [row.artifact_id for row in rows]
+        )
         return [
             ArtifactItem(
                 role=row.role,
@@ -125,7 +137,8 @@ def list_artifacts(
                 sha256=row.sha256,
                 created_at=row.created_at,
             )
-            for row in _job_artifacts(access, tenant, project_id, job_id)
+            for row in rows
+            if row.artifact_id not in tombstoned
         ]
 
 
@@ -149,18 +162,21 @@ def download_artifact(
         job = _owned(service, tenant, project_id, job_id)
         if role not in ROLE_ARTIFACT_TYPES:
             raise HTTPException(status_code=404)
-        matches = [r for r in _job_artifacts(access, tenant, project_id, job_id) if r.role == role]
+        tenant_id = derive_uuid7("tenant", tenant)
+        matches = [
+            r for r in _job_artifacts(access, tenant_id, project_id, job_id) if r.role == role
+        ]
         if not matches or matches[-1].media_type not in _SERVED_EXTENSIONS:
             raise HTTPException(status_code=404)
         record = matches[-1]
+        if access.repository.list_ids_with_tombstone(tenant_id, [record.artifact_id]):
+            raise HTTPException(status_code=404)
         if job.job_type == "prepare_preview" and is_expired(
             record.created_at, datetime.now(UTC), access.retention_days
         ):
             raise HTTPException(status_code=404)
         try:
-            data = access.reader.read_object(
-                derive_uuid7("tenant", tenant), record.storage_uri, record.size_bytes
-            )
+            data = access.reader.read_object(tenant_id, record.storage_uri, record.size_bytes)
         except ObjectNotFoundError:
             raise HTTPException(status_code=404) from None
         except Exception as error:
@@ -181,3 +197,24 @@ def download_artifact(
                 "ETag": f'"{record.sha256}"',
             },
         )
+
+
+@router.delete(
+    "/projects/{project_id}/previews/artifacts",
+    response_model=PreviewArtifactsCleared,
+    responses=ARTIFACT_CLEAR_RESPONSES,
+)
+def clear_preview_artifacts(
+    project_id: UUID, tenant: Tenant, principal: Organization, gate: Gate, root: Root
+) -> PreviewArtifactsCleared:
+    try:
+        _check_project(gate, tenant, principal.organization_id, project_id)
+        summary = build_preview_collector(str(root)).clear_project(
+            derive_uuid7("tenant", tenant), project_id, limit=500
+        )
+        return PreviewArtifactsCleared(**summary)
+    except HTTPException:
+        raise
+    except Exception as error:
+        _LOGGER.warning("artifacts: preview cleanup failed (%s)", type(error).__name__)
+        raise HTTPException(status_code=500) from None

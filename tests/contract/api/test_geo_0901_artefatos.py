@@ -4,6 +4,7 @@ import json
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from unittest.mock import MagicMock
 from uuid import UUID, uuid4
 
 import pytest
@@ -15,18 +16,22 @@ from apps.api.routes.geo_0901_artefatos import ArtifactAccess, get_artifact_acce
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
 from contexts.storage.adapters.s3_adapter import StorageLimits, sha256_hex
+from contexts.storage.application.geo_0901_coleta_de_previas import PreviewCollector
 from contexts.storage.application.geo_0903_persistir_artefatos_de_job import (
     JobArtifactRecord,
+    JobArtifactService,
     JobArtifactTombstoneRecord,
 )
 from tests.contract.api.test_geo_0901_configurar_redis_worker import (
     OTHER_PROJECT,
     PROJECT,
     Env,
+    _force,
     _post,
 )
 from tests.contract.api.test_geo_0901_configurar_redis_worker import client as client
 from tests.contract.api.test_geo_0901_configurar_redis_worker import env as env
+from workers import main as worker
 
 pytestmark = pytest.mark.contract_api
 
@@ -36,11 +41,13 @@ LIMITS = StorageLimits(
     default_max_bytes=1024, allowed_media_types=frozenset({"image/png", "image/tiff"})
 )
 TENANT = derive_uuid7("tenant", "tenant-a")
+CLEAR_URL = f"/api/v1/projects/{PROJECT}/previews/artifacts"
 
 
 class Repo:
     def __init__(self) -> None:
         self.rows: list[JobArtifactRecord] = []
+        self.tombstones: dict[tuple[UUID, str], JobArtifactTombstoneRecord] = {}
 
     def insert(self, record: JobArtifactRecord) -> None:
         self.rows.append(record)
@@ -63,10 +70,23 @@ class Repo:
         raise AssertionError("downloads look up artifacts by job")
 
     def insert_tombstone(self, record: JobArtifactTombstoneRecord) -> JobArtifactTombstoneRecord:
-        raise AssertionError("downloads never write tombstones")
+        return self.tombstones.setdefault((record.artifact_id, record.state), record)
 
     def list_tombstoned_ids(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]:
-        raise AssertionError("the current downloads do not read tombstones")
+        return {
+            row.artifact_id
+            for row in self.tombstones.values()
+            if row.tenant_id == tenant_id
+            and row.artifact_id in artifact_ids
+            and row.state == "DELETED"
+        }
+
+    def list_ids_with_tombstone(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]:
+        return {
+            row.artifact_id
+            for row in self.tombstones.values()
+            if row.tenant_id == tenant_id and row.artifact_id in artifact_ids
+        }
 
     def list_pending_tombstones(
         self,
@@ -76,7 +96,15 @@ class Repo:
         project_id: UUID | None = None,
         created_before: datetime | None = None,
     ) -> list[JobArtifactTombstoneRecord]:
-        raise AssertionError("downloads do not list pending tombstones")
+        return [
+            row
+            for row in self.tombstones.values()
+            if row.tenant_id == tenant_id
+            and (project_id is None or row.project_id == project_id)
+            and (created_before is None or row.created_at < created_before)
+            and row.state == "PENDING"
+            and (row.artifact_id, "DELETED") not in self.tombstones
+        ][:limit]
 
 
 class Setup:
@@ -84,26 +112,14 @@ class Setup:
         self.client, self.root, self.repo = client, root, Repo()
         self.store = LocalDiskObjectStore(root, LIMITS)
         self.job = _post(client).json()["job_id"]
+        writer = JobArtifactService(self.store, self.repo)
         self.paths: dict[str, Path] = {}
-        self.add("overlay", "COG", "image/png", PNG)
-        self.add("output", "GEOTIFF", "image/tiff", TIFF)
-
-    def add(self, role: str, kind: str, media_type: str, data: bytes) -> JobArtifactRecord:
-        staged = self.store.put_staged(
-            TENANT,
-            data,
-            declared_media_type=media_type,
-            classification="RESTRICTED",
-            metadata={"producer": "geo"},
-        )
-        uri = self.store.promote(staged, expected_sha256=staged.sha256)
-        record = JobArtifactRecord(
-            uuid4(), TENANT, PROJECT, UUID(self.job), role, kind,
-            uri, sha256_hex(data), len(data), media_type, "RESTRICTED", datetime.now(UTC),
-        )  # fmt: skip
-        self.repo.insert(record)
-        self.paths[role] = self.root / uri.split("//", 1)[1].split("/", 1)[1]
-        return record
+        artifacts = (("overlay", "image/png", PNG), ("output", "image/tiff", TIFF))
+        for role, media_type, data in artifacts:
+            record = writer.persist_job_artifact(
+                TENANT, PROJECT, UUID(self.job), role, data, media_type, "RESTRICTED"
+            )
+            self.paths[role] = self.root / self.store.head(TENANT, record.storage_uri).key
 
     def url(self, role: str = "", job: str | None = None, project: UUID = PROJECT) -> str:
         base = f"/projects/{project}/jobs/{job or self.job}/artifacts"
@@ -116,6 +132,22 @@ def setup(env: Env, client: TestClient, tmp_path: Path, monkeypatch: pytest.Monk
     access = ArtifactAccess(current.repo, current.store)
     monkeypatch.setitem(app.dependency_overrides, get_artifact_access, lambda: access)
     return current
+
+
+@pytest.fixture
+def cleanup(setup: Setup, env: Env, monkeypatch: pytest.MonkeyPatch) -> MagicMock:
+    _force(env, setup.job, "SUCCEEDED", job_type="prepare_preview")
+    transactions = MagicMock()
+    connection = transactions.transaction.return_value.__enter__.return_value
+    connection.execute.return_value.fetchone.return_value = (False, False)
+    monkeypatch.setattr(worker, "ProcessingJobRepository", lambda _: env.repo)
+    collector = PreviewCollector(
+        setup.repo, setup.store, worker.PreviewReferenceVerifier(transactions), TENANT
+    )
+    build = MagicMock(return_value=collector)
+    monkeypatch.setattr(geo_0901_artefatos, "build_preview_collector", build)
+    monkeypatch.setenv("GEO_JOB_ARTIFACT_ROOT", str(setup.root))
+    return build
 
 
 def _problem(response: object) -> tuple[int, dict[str, str], dict[str, object]]:
@@ -138,6 +170,9 @@ def test_openapi_documents_the_artifact_routes() -> None:
         download = document["paths"][f"{base}/{{role}}"]["get"]["responses"]
         assert {"200", "401", "404", "500", "503"} <= set(download)
         assert set(download["200"]["content"]) == {"image/png", "image/tiff"}
+        cleanup = document["paths"][f"{prefix}/projects/{{project_id}}/previews/artifacts"]
+        assert set(cleanup) == {"delete"}
+        assert {"200", "401", "404", "500", "503"} <= set(cleanup["delete"]["responses"])
     item = document["components"]["schemas"]["ArtifactItem"]
     assert set(item["properties"]) == {
         "role", "artifact_type", "media_type", "size_bytes", "sha256", "created_at"
@@ -148,6 +183,104 @@ def test_requires_server_authentication(client: TestClient) -> None:
     job = uuid4()
     assert client.get(f"/projects/{PROJECT}/jobs/{job}/artifacts").status_code == 401
     assert client.get(f"/projects/{PROJECT}/jobs/{job}/artifacts/overlay").status_code == 401
+    assert client.delete(CLEAR_URL).status_code == 401
+
+
+def test_cleanup_scope_has_uniform_404(setup: Setup, env: Env, cleanup: MagicMock) -> None:
+    missing = setup.client.delete(f"/api/v1/projects/{uuid4()}/previews/artifacts")
+    env.projects.remove(("tenant-b", PROJECT))
+    env.tenant = "tenant-b"
+    foreign = setup.client.delete(CLEAR_URL)
+    env.tenant = "tenant-a"
+    assert _problem(missing) == _problem(foreign) == _problem(setup.client.get(setup.url("mask")))
+    assert missing.status_code == 404
+    cleanup.assert_not_called()
+
+
+def _cleanup_counts(
+    *, examined: int = 0, deleted: int = 0, skipped_unproven: int = 0, failed: int = 0
+) -> dict[str, int]:
+    return {
+        "examined": examined, "deleted": deleted, "already_missing": 0, "held": 0,
+        "skipped_unproven": skipped_unproven, "failed": failed,
+    }  # fmt: skip
+
+
+def test_cleanup_is_idempotent_and_hides_deleted_artifacts(
+    setup: Setup, cleanup: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rows = setup.repo.rows.copy()
+    missing = setup.client.get(setup.url("mask"))
+    clear_project = MagicMock(wraps=cleanup.return_value.clear_project)
+    monkeypatch.setattr(cleanup.return_value, "clear_project", clear_project)
+    response = setup.client.delete(CLEAR_URL)
+    assert response.status_code == 200
+    assert response.json() == _cleanup_counts(examined=2, deleted=2)
+    assert all(type(value) is int for value in response.json().values())
+    cleanup.assert_called_once_with(str(setup.root))
+    clear_project.assert_called_once_with(TENANT, PROJECT, limit=500)
+    assert setup.repo.rows == rows
+    assert not any(path.exists() for path in setup.paths.values())
+    assert _problem(setup.client.get(setup.url("overlay"))) == _problem(missing)
+    listing = setup.client.get(setup.url())
+    assert listing.status_code == 200 and listing.json() == []
+    repeat = setup.client.delete(CLEAR_URL)
+    assert repeat.status_code == 200 and repeat.json() == _cleanup_counts()
+
+
+def test_pending_tombstone_hides_existing_bytes_and_running_job_is_skipped(
+    setup: Setup, env: Env, cleanup: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    delete = MagicMock(side_effect=OSError("private path"))
+    monkeypatch.setattr(setup.store, "delete", delete)
+    initial = setup.client.delete(CLEAR_URL)
+    assert initial.status_code == 200 and initial.json() == _cleanup_counts(examined=2, failed=2)
+    assert {row.state for row in setup.repo.tombstones.values()} == {"PENDING"}
+    _force(env, setup.job, "RUNNING")
+    read = MagicMock(side_effect=AssertionError("tombstoned bytes must not be read"))
+    monkeypatch.setattr(setup.store, "read_object", read)
+    assert _problem(setup.client.get(setup.url("overlay"))) == _problem(
+        setup.client.get(setup.url("mask"))
+    )
+    listing = setup.client.get(setup.url())
+    assert listing.status_code == 200 and listing.json() == []
+    read.assert_not_called()
+    delete.reset_mock()
+    retry = setup.client.delete(CLEAR_URL)
+    assert retry.status_code == 200
+    assert retry.json() == _cleanup_counts(examined=2, skipped_unproven=2)
+    delete.assert_not_called()
+    assert setup.paths["overlay"].read_bytes() == PNG
+
+
+def test_cleanup_tombstone_race_is_a_counted_failure(
+    setup: Setup, cleanup: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("psycopg", exc_type=ImportError)
+    from psycopg.errors import UniqueViolation
+
+    original = setup.repo.insert_tombstone
+    race_detail = f"duplicate key for {setup.repo.rows[0].storage_uri} in {setup.root}"
+
+    def insert(record: JobArtifactTombstoneRecord) -> JobArtifactTombstoneRecord:
+        if record.role == "overlay":
+            raise UniqueViolation(race_detail)
+        return original(record)
+
+    monkeypatch.setattr(setup.repo, "insert_tombstone", insert)
+    response = setup.client.delete(CLEAR_URL)
+    assert response.status_code == 200
+    assert response.json() == _cleanup_counts(examined=2, deleted=1, failed=1)
+    assert setup.paths["overlay"].read_bytes() == PNG
+    assert not setup.paths["output"].exists()
+
+
+def test_unexpected_cleanup_failure_is_generic_500(setup: Setup, cleanup: MagicMock) -> None:
+    uri = setup.repo.rows[0].storage_uri
+    cleanup.side_effect = RuntimeError(f"{setup.root} {uri} private-key")
+    response = setup.client.delete(CLEAR_URL)
+    assert response.status_code == 500
+    assert all(secret not in response.text for secret in (str(setup.root), uri, "private-key"))
 
 
 def test_list_exposes_only_the_whitelist(setup: Setup) -> None:
@@ -282,6 +415,12 @@ def test_missing_or_invalid_root_is_503_without_echo(
     else:
         monkeypatch.setenv("GEO_JOB_ARTIFACT_ROOT", value)
     job = _post(client).json()["job_id"]
+    build = MagicMock()
+    monkeypatch.setattr(geo_0901_artefatos, "build_preview_collector", build)
+    clear = client.delete(CLEAR_URL)
+    assert clear.status_code == 503
+    assert "a/../b" not in clear.text
+    build.assert_not_called()
     for suffix in ("", "/overlay"):
         response = client.get(f"/projects/{PROJECT}/jobs/{job}/artifacts{suffix}")
         assert response.status_code == 503

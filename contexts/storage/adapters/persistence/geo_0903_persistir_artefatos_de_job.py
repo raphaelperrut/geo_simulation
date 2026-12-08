@@ -184,6 +184,17 @@ class JobArtifactRepository:
             ).fetchall()
         return {UUID(str(row[0])) for row in rows}
 
+    def list_ids_with_tombstone(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]:
+        if not artifact_ids:
+            return set()
+        with self._transactions.transaction(TENANT) as connection:
+            rows = connection.execute(
+                "SELECT artifact_id FROM job_artifact_tombstone "
+                "WHERE tenant_id = %s AND artifact_id = ANY(%s)",
+                (tenant_id, artifact_ids),
+            ).fetchall()
+        return {UUID(str(row[0])) for row in rows}
+
     def list_pending_tombstones(
         self,
         tenant_id: UUID,

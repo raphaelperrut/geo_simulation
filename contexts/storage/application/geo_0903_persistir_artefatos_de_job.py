@@ -115,6 +115,10 @@ class JobArtifactRepositoryPort(JobArtifactWriterPort, Protocol):
 
     def list_tombstoned_ids(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]: ...
 
+    def list_ids_with_tombstone(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]:
+        """Find artifacts hidden from reads by either PENDING or DELETED tombstones."""
+        ...
+
     def list_pending_tombstones(
         self,
         tenant_id: UUID,

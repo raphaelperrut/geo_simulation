@@ -85,6 +85,9 @@ def test_roundtrip_status_tenant_and_project(transactions: TransactionManager) -
         assert repo.insert_tombstone(row) == row
     ids = [pending.artifact_id, foreign.artifact_id, same_tenant_other_project.artifact_id]
     assert repo.list_tombstoned_ids(pending.tenant_id, ids) == set()
+    visible_tombstones = {pending.artifact_id, same_tenant_other_project.artifact_id}
+    assert repo.list_ids_with_tombstone(pending.tenant_id, ids) == visible_tombstones
+    assert repo.list_ids_with_tombstone(foreign.tenant_id, [pending.artifact_id]) == set()
     assert repo.list_pending_tombstones(pending.tenant_id, 1) == [pending]
     assert repo.list_pending_tombstones(pending.tenant_id, 10) == [
         pending,
@@ -100,6 +103,7 @@ def test_roundtrip_status_tenant_and_project(transactions: TransactionManager) -
     assert repo.insert_tombstone(done) == done
     assert repo.list_tombstoned_ids(pending.tenant_id, ids) == {pending.artifact_id}
     assert repo.list_tombstoned_ids(foreign.tenant_id, ids) == set()
+    assert repo.list_ids_with_tombstone(pending.tenant_id, ids) == visible_tombstones
     assert repo.list_pending_tombstones(pending.tenant_id, 10) == [same_tenant_other_project]
     with transactions.transaction("local") as connection:
         assert connection.execute(
