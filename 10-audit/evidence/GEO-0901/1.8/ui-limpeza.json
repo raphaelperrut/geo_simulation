@@ -1,0 +1,317 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "7d",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe ac3e050abdcb",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "surface": "Frontend",
+  "branch": "vmpipe/ac3e050abdcb",
+  "baseline_sha": "dd28af97781a694bbbc03caf0d2e0d6718c3648d",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": "Sandbox Linux x86_64. Python 3.12.10, Node 24.18.0, pnpm 11.15.0, uv 0.11.29 e Vitest 5.1.2. UV_CACHE_DIR=/tmp/ac3e050abdcb-uv nos checks que usam uv.",
+  "requirements": [
+    "GEO-0901, ampliação 7d",
+    "ADR-021",
+    "ADR-041",
+    "ADR-083",
+    "ADR-084",
+    "ADR-086, decisão 9"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2",
+    "Contrato HTTP do lote 7c"
+  ],
+  "lineage": "A interface consome a rota de limpeza do lote 7c e recompõe o painel de prévia do lote 5f-1 após resposta válida.",
+  "public_contract": "DELETE /api/v1/projects/{project_id}/previews/artifacts, sem corpo. HTTP 200 com examined, deleted, already_missing, held, skipped_unproven e failed. Novo contrato: N/A.",
+  "migrations": "N/A",
+  "criteria": {
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "commands": [
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0901_limpar_previas.test.tsx",
+      "started_at": "2026-12-08T03:03:31Z",
+      "ended_at": "2026-12-08T03:03:32Z",
+      "exit_code": 1,
+      "status": "FAIL",
+      "summary": "Antes da correção, 18 verificações de foco falharam e os outros 8 testes passaram."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-12-08T03:04:15Z",
+      "ended_at": "2026-12-08T03:04:15Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Os registros derivados já estavam sincronizados. Nenhum arquivo precisou ser regenerado."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:27Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Atestação da prontidão documental regenerada com status PASS."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_0901_limpar_previas.test.tsx",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:04:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "26 testes passaram, incluindo restauração do foco após cancelamento, sucesso, resposta inválida e erros HTTP ou de rede, além da integração com a página."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:05:03Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "300 testes passaram em 15 arquivos."
+    },
+    {
+      "command": "apps/web/node_modules/.bin/tsc --project apps/web/tsconfig.json --noEmit",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:04:56Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript de apps/web passou."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0901_artefatos.py::test_openapi_documents_the_artifact_routes tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact",
+      "started_at": "2026-12-08T03:04:15Z",
+      "ended_at": "2026-12-08T03:04:17Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "2 testes de contrato passaram, com 1 aviso de depreciação do TestClient."
+    },
+    {
+      "command": "make lint",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:34Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "ESLint apontou o limite de 49 linhas da função do componente. A lógica de estado foi extraída antes da reexecução."
+    },
+    {
+      "command": "make lint",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:05:03Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:04:58Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy passaram. O mypy do produto verificou 325 arquivos."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/architecture/tests -p 'test_*.py'",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:33Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "93 testes passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python tools/architecture/check_dependencies.py --root .",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:28Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "242 fontes do índice real verificadas, com zero violações."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:26Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff passou nos três arquivos selecionados."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff format --check tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:26Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Os três arquivos selecionados já estavam formatados."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/architecture/check_dependencies.py tools/architecture/tests/test_check_dependencies.py tools/toolchain/doctor.py",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:26Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Nenhum erro nos três arquivos selecionados."
+    },
+    {
+      "command": "corepack pnpm@11.15.0 run typecheck",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:31Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Precheck mypy e TypeScript raiz passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py --check && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_a.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_b.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_c.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_d.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_e.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_f.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_phase_g.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --check",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:05:04Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Registry de contratos, fases A a G e prontidão final passaram."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python -m unittest discover -s tools/roadmap_cutover -p 'test_*.py'",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:26Z",
+      "exit_code": 0,
+      "status": "PASS_WITH_SKIP",
+      "summary": "11 casos executados, com 1 skip."
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-12-08T03:04:50Z",
+      "ended_at": "2026-12-08T03:05:52Z",
+      "exit_code": 0,
+      "status": "PASS_WITH_SKIP",
+      "summary": "272 casos de unittest executados, com 1 skip, e verificação documental com status PASS."
+    },
+    {
+      "command": "make security-baseline",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:30Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "2.519 arquivos do índice real verificados, com zero violações."
+    },
+    {
+      "command": "make supply-chain",
+      "started_at": "2026-12-08T03:04:26Z",
+      "ended_at": "2026-12-08T03:04:26Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "SBOM gerada e validada com 323 componentes."
+    },
+    {
+      "command": "make doctor",
+      "started_at": null,
+      "ended_at": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l reserva o doctor para o CI."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "started_at": null,
+      "ended_at": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l reserva a suíte pytest completa para o CI. A execução local cobriu os dois seletores OpenAPI do lote."
+    }
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3315,
+      "after": 3318,
+      "reason": "Três novos paths no file plan."
+    },
+    "phase_f_admin_rows": {
+      "before": 1928,
+      "after": 1931,
+      "reason": "Os três novos paths pertencem a PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "A classificação dos novos paths não altera DELIVERY."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar integra PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "Os novos paths pertencem somente a esta ocorrência."
+    },
+    "repository_files": {
+      "before": 2517,
+      "after": 2520,
+      "reason": "Dois TSX e um JSON novos."
+    },
+    "json_files_checked": {
+      "before": 546,
+      "after": 547,
+      "reason": "Nova evidência complementar."
+    },
+    "csv_files_checked": {
+      "before": 44,
+      "after": 44,
+      "reason": "A auditoria regenerou o CSV existente em vez de acrescentar um CSV."
+    },
+    "markdown_links_checked": {
+      "before": 3442,
+      "after": 3445,
+      "reason": "Um link para a evidência em cada documento de issue, file plan e test plan."
+    }
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/ui-limpeza.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.tsx"
+  ],
+  "hashes_sha256": {
+    "08-delivery/briefs/GEO-0901@1.8.md": "41ec4a5971ff702188ad8b9f8701fc41969c255beb98da634dec7efad17f7380",
+    "08-delivery/file-plans/GEO-0901.md": "a211fce3acaa384e14dd955f994185631d505308da0482e1ad47dda25e6fa27a",
+    "08-delivery/issues/GEO-0901.md": "f923a29cff582d005da078c14473523ed9cf15e0645f4068d12278455d1c00fd",
+    "08-delivery/test-plans/GEO-0901.md": "c6514ac6905230a50840e7d8850266b01790e141443553dcc7c0d052609fba0f",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "317008dc6e2d8897afba276b9bd98f78d2d01136562e8c82c9e31e8ae43ea58a",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "08413fe20a2ce6fcacd60b418a6cca5e9447e275753964010438f1425f4707c1",
+    "10-audit/architecture-doctor.json": "7a9001a4e7ac104912449ad190e78fa707f8078c3e462e82fb6e7d1d675d069a",
+    "10-audit/final-readiness-validation.json": "e05352674849b395bd46510be687456a70733158a7f2f2e5b308dedfa68aa3e2",
+    "10-audit/occurrence_dependencies.py": "786f683c33833661f803e9060e14ae5dd9a012a9d2f2321e59b0356c99ec8aa8",
+    "10-audit/phase-f-validation.json": "6aa2102755c71e14f04c2aa71d925a74cd007566e5b1d9263ad690ba42f6e029",
+    "apps/web/src/app/page.tsx": "7d9d4298bba9fd19d556bc16e372b9a15afcfcac50331f8c7b1a9346f912f21f",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx": "5083adaa07410fc35b4f1f04abc200079bbaf5035bb91f859724d7d9c4618774",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.tsx": "59a042c66fa3de7d09cca9d27c139788da68ee983cba666f192a0c3a0e115b6a"
+  },
+  "limitations": [
+    "A integração da página executa em jsdom com HTTP e eventos de progresso simulados.",
+    "A suíte pytest completa e o doctor ficam pendentes no CI conforme F10l.",
+    "Os hashes cobrem os arquivos do diff antes da publicação, com exceção da própria evidência."
+  ],
+  "next_owner": "vmpipe para publicação e CI. Owner para revisar resultados e decidir a integração.",
+  "rollback": "Antes da integração, descarte o diff isolado do lote. Depois, reverta o código em branch dedicada com review e preserve evidências e tombstones. A reversão da interface não recupera bytes já apagados.",
+  "findings": [
+    {
+      "finding": "O foco caía no body ao remover os botões de confirmação.",
+      "resolution": "O foco volta ao botão Limpar prévias após fechar a confirmação e reabilitar o botão.",
+      "verification": "Vitest verifica document.activeElement após cancelamento, sucesso, resposta inválida, erros HTTP e falha de rede."
+    }
+  ]
+}
