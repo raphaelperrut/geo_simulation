@@ -11,12 +11,14 @@ embed it in this worker process (run exactly one beat per deployment).
 """
 
 import importlib.util
+import logging
 import os
 import socket
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -24,6 +26,9 @@ from uuid import UUID
 
 from celery import Celery
 
+from contexts.processing.adapters.persistence.geo_0901_processing_job_repository import (
+    ProcessingJobRepository,
+)
 from contexts.processing.application.geo_0901_job_service import (
     ExecutionPhase,
     JobNotFoundError,
@@ -31,11 +36,16 @@ from contexts.processing.application.geo_0901_job_service import (
     JobService,
     JobVersionConflictError,
 )
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.processing.domain.job_state_machine import (
     CancelRequested,
     CancelToken,
     InvalidTransitionError,
 )
+from contexts.storage.application.geo_0901_coleta_de_previas import PreviewCollector
+from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
+from contexts.storage.application.geo_0903_persistir_artefatos_de_job import JobArtifactRecord
+from contexts.storage.domain.retention import ReferenceProof
 from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     ConnectionFactory,
     TenantResolver,
@@ -43,6 +53,7 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
 )
 
 _REDIS_ADAPTER = Path(__file__).resolve().parents[1] / "platform" / "jobs" / "redis.py"
+_LOGGER = logging.getLogger(__name__)
 
 
 def load_redis_adapter() -> ModuleType:
@@ -176,13 +187,82 @@ def _settle(action: Callable[[], JobRecord]) -> str:
 
 
 def build_service(app: Celery) -> JobService:
-    from contexts.processing.adapters.persistence.geo_0901_processing_job_repository import (
-        ProcessingJobRepository,
-    )
-
     transactions = TransactionManager(ConnectionFactory(TenantResolver()))
     queue = load_redis_adapter().CeleryJobQueue(app)
     return JobService(ProcessingJobRepository(transactions), queue)
+
+
+class PreviewReferenceVerifier:
+    """Read the job, job dependencies and run lineage in the local PostgreSQL scaffold."""
+
+    def __init__(self, transactions: TransactionManager) -> None:
+        self._transactions = transactions
+        self._jobs = ProcessingJobRepository(transactions)
+
+    def verify(self, artifact: JobArtifactRecord) -> ReferenceProof | None:
+        from workers.pipeline.geo_0901_handler_previa import PREPARE_PREVIEW_JOB_TYPE
+
+        job = self._jobs.get(artifact.tenant_id, artifact.job_id)
+        if (
+            job is None
+            or job.job_type != PREPARE_PREVIEW_JOB_TYPE
+            or job.job.project_id != artifact.project_id
+        ):
+            return None
+
+        with self._transactions.transaction("local") as connection:
+            references = connection.execute(
+                """
+                SELECT EXISTS (
+                    SELECT 1 FROM job_artifact
+                    WHERE tenant_id = %(tenant)s AND artifact_id <> %(artifact_id)s
+                      AND storage_uri = %(uri)s
+                    UNION ALL
+                    SELECT 1 FROM processing_job
+                    WHERE tenant_id = %(tenant)s AND job_id <> %(job_id)s
+                      AND (strpos(lower(payload::text), %(artifact_id)s::uuid::text) > 0
+                           OR strpos(lower(payload::text), %(job_id)s::uuid::text) > 0
+                           OR strpos(payload::text, %(uri)s) > 0)
+                ), EXISTS (
+                    SELECT 1 FROM run_artifact
+                    WHERE artifact_id = %(artifact_id)s
+                       OR strpos(lower(content::text), %(artifact_id)s::uuid::text) > 0
+                       OR strpos(content::text, %(uri)s) > 0
+                    UNION ALL
+                    SELECT 1 FROM run_registry
+                    WHERE strpos(lower(lineage), %(artifact_id)s::uuid::text) > 0
+                       OR strpos(lineage, %(uri)s) > 0
+                )
+                """,
+                {
+                    "tenant": artifact.tenant_id,
+                    "job_id": artifact.job_id,
+                    "artifact_id": artifact.artifact_id,
+                    "uri": artifact.storage_uri,
+                },
+            ).fetchone()
+        if references is None:
+            return None
+        # This scaffold has no separate backup-reference registry.
+        return ReferenceProof(int(references[0]), int(references[1]), 0, datetime.now(UTC))
+
+
+@lru_cache(maxsize=1)
+def build_preview_collector(root: str) -> PreviewCollector:
+    from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
+    from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job import (
+        JobArtifactRepository,
+    )
+    from contexts.storage.adapters.s3_adapter import StorageLimits
+    from workers.pipeline.geo_0901_config_previa import _root
+
+    transactions = TransactionManager(ConnectionFactory(TenantResolver()))
+    return PreviewCollector(
+        JobArtifactRepository(transactions),
+        LocalDiskObjectStore(_root(root), StorageLimits()),
+        PreviewReferenceVerifier(transactions),
+        derive_uuid7("tenant", "local"),
+    )
 
 
 def build_worker_app() -> Celery:
@@ -232,15 +312,39 @@ def build_worker_app() -> Celery:
     @app.task(name=adapter.SWEEP_TASK, acks_late=True)
     def maintenance_sweep() -> dict[str, int]:
         settings = adapter.load_worker_config()["maintenance"]
+        limit = int(settings["sweep_limit"])
         summary = build_service(app).recover_stalled(
             stalled_after_seconds=int(settings["stalled_after_seconds"]),
-            limit=int(settings["sweep_limit"]),
+            limit=limit,
         )
-        return {
+        result = {
             "recovered": summary.recovered,
             "republished": summary.republished,
             "expired": summary.expired,
+            "artifacts_deleted": 0,
+            "artifacts_held": 0,
+            "artifacts_failed": 0,
+            "artifacts_skipped": 0,
         }
+        root = os.environ.get("GEO_JOB_ARTIFACT_ROOT")
+        if not root:
+            result["artifacts_skipped"] = 1
+            return result
+        try:
+            days = parse_retention_days(os.environ.get("GEO_JOB_ARTIFACT_RETENTION_DAYS"))
+            collection = build_preview_collector(root).collect_expired(
+                datetime.now(UTC), days, limit=limit
+            )
+            result.update(
+                artifacts_deleted=collection["deleted"],
+                artifacts_held=collection["held"],
+                artifacts_failed=collection["failed"],
+                artifacts_skipped=collection["already_missing"] + collection["skipped_unproven"],
+            )
+        except Exception as error:
+            _LOGGER.warning("Preview collection failed (%s)", type(error).__name__)
+            result["artifacts_failed"] = 1
+        return result
 
     return app
 

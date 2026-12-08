@@ -15,6 +15,7 @@ from uuid import UUID
 
 from contexts.storage.application.ports import ObjectStoreError, ObjectStorePort
 from contexts.storage.domain.artifact import ARTIFACT_TYPES, CLASSIFICATIONS
+from contexts.storage.domain.retention import Provenance, Tombstone
 
 # Issue role -> Artifact contract type.
 ROLE_ARTIFACT_TYPES: dict[str, str] = {
@@ -53,16 +54,75 @@ class JobArtifactRecord:
     created_at: datetime
 
 
-class JobArtifactRepositoryPort(Protocol):
+@dataclass(frozen=True)
+class JobArtifactTombstoneRecord:
+    artifact_id: UUID
+    tenant_id: UUID
+    project_id: UUID
+    job_id: UUID
+    role: str
+    sha256: str
+    metadata_hash: str
+    retention_class: str
+    reason: str
+    audit_reference: str
+    created_at: datetime
+    deleted_at: datetime | None
+    provenance: Provenance
+
+    def __post_init__(self) -> None:
+        # Validate the deletion data even while the deletion timestamp is still pending.
+        Tombstone(
+            self.artifact_id,
+            self.tenant_id,
+            self.sha256,
+            self.metadata_hash,
+            self.retention_class,
+            self.reason,
+            self.created_at,
+            self.deleted_at if self.deleted_at is not None else self.provenance.recorded_at,
+            self.audit_reference,
+            self.provenance,
+        )
+
+    @property
+    def state(self) -> str:
+        return "PENDING" if self.deleted_at is None else "DELETED"
+
+
+class JobArtifactWriterPort(Protocol):
     def insert(self, record: JobArtifactRecord) -> None: ...
 
     def list_by_job(self, tenant_id: UUID, job_id: UUID) -> list[JobArtifactRecord]: ...
 
+
+class JobArtifactRepositoryPort(JobArtifactWriterPort, Protocol):
     def list_by_project(self, tenant_id: UUID, project_id: UUID) -> list[JobArtifactRecord]: ...
 
     def list_created_before(
-        self, tenant_id: UUID, cutoff: datetime, limit: int
+        self,
+        tenant_id: UUID,
+        cutoff: datetime,
+        limit: int,
+        *,
+        exclude_tombstones: bool = False,
+        after: tuple[datetime, UUID] | None = None,
     ) -> list[JobArtifactRecord]: ...
+
+    def insert_tombstone(
+        self, record: JobArtifactTombstoneRecord
+    ) -> JobArtifactTombstoneRecord: ...
+
+    def list_tombstoned_ids(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]: ...
+
+    def list_pending_tombstones(
+        self,
+        tenant_id: UUID,
+        limit: int,
+        *,
+        project_id: UUID | None = None,
+        created_before: datetime | None = None,
+    ) -> list[JobArtifactTombstoneRecord]: ...
 
 
 def _new_id() -> UUID:
@@ -77,7 +137,7 @@ class JobArtifactService:
     def __init__(
         self,
         store: ObjectStorePort,
-        repository: JobArtifactRepositoryPort,
+        repository: JobArtifactWriterPort,
         *,
         new_id: Callable[[], UUID] = _new_id,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),

@@ -15,7 +15,10 @@ from apps.api.routes.geo_0901_artefatos import ArtifactAccess, get_artifact_acce
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
 from contexts.storage.adapters.s3_adapter import StorageLimits, sha256_hex
-from contexts.storage.application.geo_0903_persistir_artefatos_de_job import JobArtifactRecord
+from contexts.storage.application.geo_0903_persistir_artefatos_de_job import (
+    JobArtifactRecord,
+    JobArtifactTombstoneRecord,
+)
 from tests.contract.api.test_geo_0901_configurar_redis_worker import (
     OTHER_PROJECT,
     PROJECT,
@@ -49,9 +52,31 @@ class Repo:
         return [r for r in self.rows if r.tenant_id == tenant_id and r.project_id == project_id]
 
     def list_created_before(
-        self, tenant_id: UUID, cutoff: datetime, limit: int
+        self,
+        tenant_id: UUID,
+        cutoff: datetime,
+        limit: int,
+        *,
+        exclude_tombstones: bool = False,
+        after: tuple[datetime, UUID] | None = None,
     ) -> list[JobArtifactRecord]:
         raise AssertionError("downloads look up artifacts by job")
+
+    def insert_tombstone(self, record: JobArtifactTombstoneRecord) -> JobArtifactTombstoneRecord:
+        raise AssertionError("downloads never write tombstones")
+
+    def list_tombstoned_ids(self, tenant_id: UUID, artifact_ids: list[UUID]) -> set[UUID]:
+        raise AssertionError("the current downloads do not read tombstones")
+
+    def list_pending_tombstones(
+        self,
+        tenant_id: UUID,
+        limit: int,
+        *,
+        project_id: UUID | None = None,
+        created_before: datetime | None = None,
+    ) -> list[JobArtifactTombstoneRecord]:
+        raise AssertionError("downloads do not list pending tombstones")
 
 
 class Setup:
