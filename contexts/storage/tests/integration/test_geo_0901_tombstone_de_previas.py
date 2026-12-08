@@ -134,6 +134,7 @@ def test_runtime_cannot_mutate_rows(transactions: TransactionManager, operation:
         else "DELETE FROM job_artifact_tombstone WHERE artifact_id = %s"
     )
     with transactions.transaction("local") as connection:
+        connection.execute("SET LOCAL ROLE runtime_role")
         assert connection.execute("SELECT current_user").fetchone() == ("runtime_role",)
         connection.execute(_INSERT, _values(row))
         with pytest.raises(errors.InsufficientPrivilege), connection.transaction():
