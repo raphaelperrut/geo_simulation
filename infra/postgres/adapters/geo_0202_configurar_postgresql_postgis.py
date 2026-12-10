@@ -53,7 +53,7 @@ class TenantResolver:
     """Resolve an already authorized tenant key from server-side context."""
 
     def resolve(self, tenant: str) -> str:
-        if tenant != "local":
+        if tenant not in {"local", "dev-local"}:
             raise ValueError("Unknown PostgreSQL tenant.")
         return validate_schema_identifier("tenant_local")
 

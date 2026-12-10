@@ -34,6 +34,17 @@ def test_fixture_is_epsg_4326_lon_lat(point: dict[str, Any]) -> None:
     assert -180 <= lon <= 180 and -90 <= lat <= 90
 
 
+@pytest.mark.parametrize("tenant", ["local", "dev-local"])
+def test_tenant_resolver_accepts_exact_local_keys(tenant: str) -> None:
+    assert TenantResolver().resolve(tenant) == "tenant_local"
+
+
+@pytest.mark.parametrize("tenant", ["outro", "", "DEV-LOCAL", "local ", "dev-x"])
+def test_tenant_resolver_rejects_unknown_keys(tenant: str) -> None:
+    with pytest.raises(ValueError, match=r"^Unknown PostgreSQL tenant\.$"):
+        TenantResolver().resolve(tenant)
+
+
 @pytest.mark.skipif(
     os.getenv("GEO0202_TEST_DATABASE") != "1",
     reason="requires the dedicated local PostGIS stack (GEO0202_TEST_DATABASE=1, docker compose)",

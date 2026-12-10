@@ -3292,10 +3292,10 @@ GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/editing/geo_070
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/e2e/geo_0701_cache_aoi.spec.ts,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/projects/geo_0901_projeto_ativo.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/projects/geo_0901_projeto_ativo.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_gerar_previa.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/projects/geo_0901_projeto_ativo.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/projects/geo_0901_projeto_ativo.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/processing/geo_0901_gerar_previa.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/processing/geo_0901_gerar_previa.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/10-audit/evidence/GEO-0901/1.8/ui-previa.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/application/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py,Storage,EXISTS,PHASE_F_ADMIN,NO
@@ -3314,6 +3314,10 @@ GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/test_geo_0901_
 GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/contexts/storage/tests/integration/test_geo_0901_tombstone_de_previas.py,QA/Storage,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/tombstone-previas.json,QA,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/api-limpeza.json,QA,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_limpar_previas.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
-GEO-0901@1.8,GEO-0901,1.8,CREATE_OR_MODIFY,/apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/processing/geo_0901_limpar_previas.tsx,Frontend,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx,QA/Frontend,EXISTS,PHASE_F_ADMIN,NO
 GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/ui-limpeza.json,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py,PLATFORM,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/tests/geo/test_geo_0202_configurar_postgresql_postgis.py,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,MODIFY_EXISTING,/tests/contract/api/test_geo_0204_endpoints_de_projeto.py,QA,EXISTS,PHASE_F_ADMIN,NO
+GEO-0901@1.8,GEO-0901,1.8,GENERATE_EVIDENCE,/10-audit/evidence/GEO-0901/1.8/tenant-dev-local.json,QA,EXISTS,PHASE_F_ADMIN,NO
