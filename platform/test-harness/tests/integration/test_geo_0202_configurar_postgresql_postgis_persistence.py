@@ -107,6 +107,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("tenant_local.processing_job", "migration_role"),
             ("tenant_local.processing_job_transition", "migration_role"),
             ("tenant_local.project", "migration_role"),
+            ("tenant_local.router_audit", "migration_role"),
             ("tenant_local.run_artifact", "migration_role"),
             ("tenant_local.run_registry", "migration_role"),
             ("tenant_local.scene", "migration_role"),
@@ -131,6 +132,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("0011", hashlib.sha256(setup.MIGRATION_0011.read_bytes()).hexdigest(), "GEO-0903@1.8"),
             ("0012", hashlib.sha256(setup.MIGRATION_0012.read_bytes()).hexdigest(), "GEO-0901@1.8"),
             ("0013", hashlib.sha256(setup.MIGRATION_0013.read_bytes()).hexdigest(), "GEO-0901@1.8"),
+            ("0014", hashlib.sha256(setup.MIGRATION_0014.read_bytes()).hexdigest(), "GEO-1004@1.9"),
         ]
         assert admin.execute(
             "SELECT data_type, is_nullable, column_default FROM information_schema.columns "
