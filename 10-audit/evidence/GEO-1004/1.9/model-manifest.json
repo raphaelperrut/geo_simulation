@@ -1,0 +1,33 @@
+{
+  "issue": "GEO-1004",
+  "occurrence": "GEO-1004@1.9",
+  "lineage": "vmpipe:83a60519829e:GEO-1004@1.9",
+  "recorded_at_utc": "2026-12-11T00:00:00+00:00",
+  "reference": {
+    "adr": "ADR-087",
+    "registration_evidence": "10-audit/evidence/GEO-1201/1.9/model-manifest.json",
+    "model_manifest_evidence": "10-audit/evidence/GEO-1001/1.9/model-manifest.json",
+    "provider": "Qwen",
+    "model_id": "Qwen/Qwen-Image-Edit-2511",
+    "status": "PENDING_CHECKPOINT_PIN",
+    "revision": null,
+    "checkpoint_hash": null,
+    "execution_eligible": false,
+    "capability_maturity": "EXPERIMENTAL"
+  },
+  "audit_treatment": {
+    "operation": "image.edit.v1",
+    "schema_version": "1.0.0",
+    "table": "tenant_local.router_audit",
+    "migration": "migrations/bootstrap/0014_geo_1004_router_audit.sql",
+    "model_version_source": "ModelRegistration.revision (manifest v2) of effective_model_manifest_id; NULL when REFUSED",
+    "stores": "ids, revisions, hashes, reason codes and an allowlist of scalar parameters",
+    "never_stores": "prompt, pixels, manifests, checkpoints, credentials",
+    "tests_use": "fixtures em memória; nenhum checkpoint, GPU, runtime de modelo ou rede"
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "PENDING_CHECKPOINT_PIN",
+    "summary": "GEO-1202 fixa revisão e SHA-256 e mede o modelo real; a auditoria registra a revisão efetiva quando existir."
+  }
+}
