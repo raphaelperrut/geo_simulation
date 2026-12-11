@@ -33,8 +33,8 @@
     "source_projection_drift": 0
   },
   "test_plans": 230,
-  "file_plan_rows": 3368,
-  "delivery_items": 1105,
+  "file_plan_rows": 3372,
+  "delivery_items": 1103,
   "empty_delivery_occurrences": 0,
   "criteria_total": 1611,
   "issue_criteria": 1432,

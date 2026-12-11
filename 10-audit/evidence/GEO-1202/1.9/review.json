@@ -1,0 +1,239 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1202",
+  "github_issue": 182,
+  "occurrence": "GEO-1202@1.9",
+  "sprint": "1.9",
+  "task": "tarefa vmpipe f30a6cfa0040",
+  "writer": "Claude/vmpipe",
+  "owner": "AI",
+  "role": "IMPLEMENTATION_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #182",
+  "baseline_sha": "014286d90f5d35221826eaf066f51d8f6c2d40e8",
+  "branch": "vmpipe/f30a6cfa0040",
+  "lineage": "vmpipe:f30a6cfa0040:GEO-1202@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "dependencies": {
+    "explicit": [],
+    "derived": [
+      {
+        "occurrence": "GEO-1201@1.9"
+      },
+      {
+        "occurrence": "GEO-1001@1.9"
+      }
+    ],
+    "sprint_gate": "1.9<-1.5,1.7,1.8,A0.3",
+    "gate_scope": "Execução desta ocorrência autorizada pelo Owner. Promoção de sprint exige seus próprios gates."
+  },
+  "surface": {
+    "ai": "DIRECT",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "geo": "N/A"
+  },
+  "evidence_cutoff": "Diff local sobre baseline_sha, incluindo arquivos novos, após as validações e antes da publicação. review.json excluído de hashes.",
+  "recorded_at_utc": "2026-12-11T19:43:13.798421+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "uv": "uv 0.11.29",
+    "pnpm_pin": "11.15.0",
+    "checkpoint_and_gpu_probe": "NOT_EXECUTED"
+  },
+  "changed_files": [
+    ".gitignore",
+    "05-contracts/AI_BACKEND.md",
+    "08-delivery/briefs/GEO-1202@1.9.md",
+    "08-delivery/file-plans/GEO-1202.md",
+    "08-delivery/issues/GEO-1202.md",
+    "08-delivery/test-plans/GEO-1202.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1202/1.9/model-manifest.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/geo_1202_qwen_image_edit_backend.py",
+    "contexts/ai/contracts-public/AI_BACKEND.md",
+    "contexts/ai/tests/conformance/test_geo_1202_adapter_qwenimageeditbackend.py",
+    "scripts/smoke/geo_1202_qwen_smoke.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      ".gitignore": "7a2a0b5baaeab819499f78a90ecc56ab13631b368d929778931539129536bde2",
+      "05-contracts/AI_BACKEND.md": "8a7f89d20a8fb14eefdb9ff3215d3a93e507f6abf3ee173bb677de51e28fa3f7",
+      "08-delivery/briefs/GEO-1202@1.9.md": "81540d6c1323b14d7a6fa9a62010d66721241aefa141063ac7c9519d28dd5608",
+      "08-delivery/file-plans/GEO-1202.md": "43fdeb5cf8f506fc983c27850fee366381152667bbb2b113eb26a7e17e93383c",
+      "08-delivery/issues/GEO-1202.md": "ce95adf979b0fbb2f9812c45052cfcd5685f5442a0e9d99c321e1dd17e91eddb",
+      "08-delivery/test-plans/GEO-1202.md": "14e4d9c340562da69d62d8efabdcdb99ddbb29f93a1737027755d02b62793f17",
+      "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "9168856edc1ef946acd9cc73dacd61ab079058380ab9ec4e77a2fa6a764a8ef8",
+      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "0a184a8cb2d039df97863aa1e1274e116cd50d6d5e50989c0ee4b07662e673bf",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "d50b985e949e669cdc2ae5d5c2610e2e38d68d2e0c940fe9798d66bb9f59aa38",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "f55f73ab2913cc957092e9622ddca9d4f6f6e749a3e8ccca631b27007ea0d3ac",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "e978aae536a3801332f4155e39ba941eb6e7222337ac6c2fcd1a7d93d8c6e885",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "b2eba96c4a8a949140cd1d34fe4da2fabc927aba3a2ebd1ed439900db8724997",
+      "10-audit/architecture-doctor.json": "8134712722315179ff9a6f15754ebfd8027b9b607f5045f3eecd303102516159",
+      "10-audit/evidence/GEO-1202/1.9/model-manifest.json": "513bb2275bd8529473e771ee8fe23dbbd19a84b9529fe606955b4e8a8a554df7",
+      "10-audit/final-readiness-validation.json": "8ab2514dee33e4879b9ea22c1505dea728d180d82b5d0166e4e91e5804c0ee57",
+      "10-audit/occurrence_dependencies.py": "07ffeca7ce37afee68d16c8fddfd41aa2a56f154b599f832c96b3de94fa9ed3b",
+      "10-audit/phase-f-validation.json": "36ee15be0cc5f39b9cad91701f7948e39d7ebb9d70a7ef8ba6f7d82877c2f49f",
+      "contexts/ai/adapters/geo_1202_qwen_image_edit_backend.py": "bdbad2bb2125fe0a95b2c1bdee190a613e591578aa4173cba64fd10dba22c26d",
+      "contexts/ai/contracts-public/AI_BACKEND.md": "8a7f89d20a8fb14eefdb9ff3215d3a93e507f6abf3ee173bb677de51e28fa3f7",
+      "contexts/ai/tests/conformance/test_geo_1202_adapter_qwenimageeditbackend.py": "27e79baf4ef19819a48fed1d101459cc662f4d2d31b044e92585b45dc683246f",
+      "scripts/smoke/geo_1202_qwen_smoke.py": "ba069433c77d35dbf9acadc0582d24d051137f85b38337dd3da35d91b4174868"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:03:36Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:03:41Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "mypy --strict: Success: no issues found in 337 source files"
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:03:44Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "unittest de architecture, roadmap, security, contracts-kernel e validate_architecture_docs --check sem falhas"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:04:33Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "256 passed, 2681 deselected, 1 warning"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo --ignore=tests/geo/test_geo_2705_harness_de_captura_exportacao.py --ignore=platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:04:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "1191 passed, 1 skipped, 1734 deselected; ignores iguais ao make test-pytest (GDAL/PostGIS diferidos). Sem os ignores: 8 errors em test_geo_2705 (GDAL ausente no sandbox), preexistentes e alheios à issue."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/ai/tests/conformance/test_geo_1202_adapter_qwenimageeditbackend.py",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T20:04:49Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "17 passed"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa e make doctor não rodam no sandbox (EPERM em socketpair; cache pnpm somente leitura). O CI do PR é a evidência."
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Não executado no sandbox; evidência pelo CI do PR."
+    },
+    {
+      "command": "powershell: uv run python scripts/smoke/geo_1202_qwen_smoke.py --checkpoint <zip>",
+      "executed": false,
+      "status": "PENDING_EXTERNAL_EVIDENCE",
+      "summary": "Smoke real (latência, pico de VRAM, RAM, dimensões) a executar no PC alvo Windows, 8 GB VRAM."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1202-FR-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "17 casos de conformidade com fake de pipeline apenas dentro do teste; carga real sem dependências falha tipada. Smoke real no Windows pendente como evidência externa."
+    },
+    {
+      "criterion_id": "AC-GEO-1202-GATE-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Adapter, política e contrato entregues; pin e medição reais dependem do smoke externo."
+    },
+    {
+      "criterion_id": "AC-GEO-1202-GATE-02",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "make lint, make typecheck, make test e seletores pytest da issue com exit 0 registrados em commands (comando/horário/exit code/resumo); suíte completa e doctor PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-1202-GATE-03",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Contrato AI_BACKEND §17, projeção 05-contracts e roteiro do smoke atualizados."
+    },
+    {
+      "criterion_id": "AC-GEO-1202-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "IMPLEMENTED_PENDING_CI: hashes, lineage e comandos registrados; suíte completa e make doctor PENDING_CI_RUN (CI do PR é a evidência); checkpoint_hash permanece null (PENDING_CHECKPOINT_PIN)."
+    },
+    {
+      "criterion_id": "AC-GEO-1202-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV (ADR-084)."
+    }
+  ],
+  "functional_conformance": {
+    "criterion_id": "AC-GEO-1202-FR-01",
+    "type": "AI_CONFORMANCE_BENCHMARK",
+    "test_path": "contexts/ai/tests/conformance/test_geo_1202_adapter_qwenimageeditbackend.py",
+    "passed_ai_cases": 199,
+    "passed_issue_cases": 17,
+    "real_runtime": "NOT_EXECUTED",
+    "vram": "ESTIMATIVA",
+    "viability_status": "VIABILIDADE_A_PROVAR",
+    "checkpoint_pin_status": "PENDING_CHECKPOINT_PIN"
+  },
+  "handoff": {
+    "summary": "Adapter QwenImageEditBackend (diffusers real, sem mock), testes de conformidade, smoke Windows e contrato §17.",
+    "adrs": [
+      "ADR-087",
+      "ADR-081",
+      "ADR-084"
+    ],
+    "contracts": {
+      "applicable": "AI Backend Contract v2.1",
+      "changes": "Seção 17 documental (adapter, reason codes, memória, roteiro); sem mudança de schema."
+    },
+    "migrations": "N/A",
+    "evidence": [
+      "10-audit/evidence/GEO-1202/1.9/model-manifest.json",
+      "10-audit/evidence/GEO-1202/1.9/review.json"
+    ],
+    "open_findings": "Smoke real e pin do SHA-256 pendentes; revisão cruzada pendente no vmpipe.",
+    "risks": "Viabilidade em 8 GB depende do pico de VRAM/RAM medido; GGUF sem loader ligado.",
+    "next_owner": "AI / worker GPU (parte 5b) e vmpipe para publicação e CI.",
+    "pending": [
+      "CI do PR",
+      "Smoke real no Windows e pin de revisão/SHA-256"
+    ],
+    "rollback": "Pré-merge, descartar o diff isolado da GEO-1202. Pós-merge, git revert do commit; nenhuma migração associada."
+  }
+}

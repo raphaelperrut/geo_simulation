@@ -1,0 +1,96 @@
+{
+  "issue": "GEO-1202",
+  "occurrence": "GEO-1202@1.9",
+  "lineage": "vmpipe:f30a6cfa0040:GEO-1202@1.9",
+  "recorded_at_utc": "2026-12-11T19:43:13.796657+00:00",
+  "public_manifest": {
+    "status": "PENDING_CHECKPOINT_PIN",
+    "schema_path": "contexts/ai/contracts-public/schemas/model-manifest.schema.json",
+    "schema_sha256": "0d9f86c52ddf74592bd774bcfdcf78bd3b7a4a4b985b3e6d01aaf35a1093ddd2",
+    "schema_version": "2.0.0",
+    "provider": "Qwen",
+    "model_id": "Qwen/Qwen-Image-Edit-2511",
+    "upstream_repository": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+    "license": "Apache-2.0",
+    "license_source": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+    "weights_origin": "OFFICIAL_QWEN",
+    "revision": null,
+    "checkpoint_hash": null,
+    "checkpoint_hash_attestation": "UNVERIFIED",
+    "execution_eligible": false,
+    "capability_maturity": "EXPERIMENTAL",
+    "benchmark": {
+      "status": "NOT_EXECUTED",
+      "promotion_eligible": false
+    },
+    "runtime_engine": {
+      "name": "diffusers",
+      "pipeline": "QwenImageEditPlusPipeline",
+      "repository": "https://github.com/huggingface/diffusers",
+      "license": "Apache-2.0",
+      "license_source": "https://github.com/huggingface/diffusers/blob/main/LICENSE",
+      "revision": null
+    },
+    "limitations": "Projeção documental. Manifesto público mantém pin pendente até o smoke real da GEO-1202 no PC alvo."
+  },
+  "viability_status": "VIABILIDADE_A_PROVAR",
+  "owner_selection_date": "2026-12-10",
+  "storage_footprint_gb_reported": 57.7,
+  "vram_estimates": [
+    {
+      "layer": "BF16",
+      "vram_gb": "≥24",
+      "evidence": "ESTIMATIVA"
+    },
+    {
+      "layer": "FP8",
+      "vram_gb": "~16",
+      "evidence": "ESTIMATIVA"
+    },
+    {
+      "layer": "GGUF Q4",
+      "vram_gb": "~11–12",
+      "evidence": "ESTIMATIVA"
+    },
+    {
+      "layer": "GGUF Q2_K",
+      "vram_gb": "~8",
+      "evidence": "ESTIMATIVA"
+    }
+  ],
+  "derivatives": [],
+  "target_environment": {
+    "source": "OWNER_REPORTED",
+    "gpu": "NVIDIA RTX 4060 Laptop",
+    "vram_mib": 8188,
+    "driver": "572.83",
+    "cuda": "12.8",
+    "ram_budget_status": "PENDING_GEO-1202"
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "PENDING_CHECKPOINT_PIN",
+    "summary": "Pin de revisão e SHA-256 somente após o smoke real; nenhum hash foi inventado."
+  },
+  "adapter_runtime": {
+    "backend_id": "ImageEditBackend",
+    "capability": "image.edit.v1",
+    "modality": "RASTER",
+    "adapter_path": "contexts/ai/adapters/geo_1202_qwen_image_edit_backend.py",
+    "adapter_version": "0.1.0",
+    "pipeline": "diffusers.QwenImageEditPlusPipeline",
+    "default_variant": "fp8",
+    "default_encoder_offload": "cpu",
+    "default_vae_offload": "cpu",
+    "variants": {
+      "bf16": "LOADABLE",
+      "fp8": "LOADABLE",
+      "gguf_q4": "ESTIMATED_LOADER_NOT_WIRED",
+      "gguf_q2k": "ESTIMATED_LOADER_NOT_WIRED"
+    },
+    "variant_note": "GGUF (llama.cpp) não é nativo do diffusers; falha com DEPENDENCY_UNAVAILABLE até haver evidência de smoke.",
+    "checkpoint_premise": "arquivo único (zip/tar) do diretório diffusers; carga delegada ao ModelManager GEO-1007",
+    "smoke_script": "scripts/smoke/geo_1202_qwen_smoke.py",
+    "smoke_status": "NOT_EXECUTED (evidência externa pendente no Windows)"
+  }
+}
