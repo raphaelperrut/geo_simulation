@@ -866,10 +866,13 @@ def sync(root: Path) -> list[str]:
     attestation = json.loads(read_text(attestation_path))
     for item in attestation["validators"].values():
         script = root / item["script"]
-        if sha256_text(script) == item["script_sha256"]:
+        result = root / item["result"]
+        if (
+            sha256_text(script) == item["script_sha256"]
+            and sha256_text(result) == item["result_sha256"]
+        ):
             continue
         subprocess.run([sys.executable, str(script.resolve())], cwd=root, check=True)
-        result = root / item["result"]
         payload = json.loads(read_text(result))
         if payload.get("status") != "PASS" or payload.get("errors"):
             raise ValueError(f"{item['script']} did not produce a passing validation")

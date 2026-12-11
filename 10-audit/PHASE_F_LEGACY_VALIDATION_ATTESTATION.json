@@ -9,18 +9,18 @@
       "script": "10-audit/validate_phase_a.py",
       "script_sha256": "d67778500a7c853fe7d95d9d1d9073d12a3efb98c5375c43dd053f0be317fbe9",
       "result": "10-audit/phase-a-validation.json",
-      "result_sha256": "8755d6948326ae775aecdc707d0091b4d50ea3a07c8f7ced109c33f1718d55fc",
-      "verified_on": "2026-11-28"
+      "result_sha256": "581b6112edf49301f6fddb8d1298f75ed3bb79ffe7e8821e7383a7b974c1910b",
+      "verified_on": "2026-12-11"
     },
     "validate_phase_b.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_b.py",
       "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "b6bfd697c41946c92b496743734114785d9eded637037e7e0d3d3ef37ce44737",
-      "verified_on": "2026-11-20",
+      "result_sha256": "2e779b0768fa562ed673f7999a1832585cc6ddb190de0ac28683a7dc82fe0e8d",
+      "verified_on": "2026-12-11",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "ba31a16f75807d030f6b41d6fad727ca4215ced5b5f4d8a4a2370872947fbd47"
+        "10-audit/occurrence_dependencies.py": "ca00a076dae9b95cbd28aba11ad65907a354dfdcb97200a1300dba4f59e96da9"
       }
     },
     "validate_phase_c.py": {
@@ -28,16 +28,16 @@
       "script": "10-audit/validate_phase_c.py",
       "script_sha256": "42e827a5b6ab602be4fbe0f4b0578ea69892a99832ad11ac966d98c2f735ced6",
       "result": "10-audit/phase-c-validation.json",
-      "result_sha256": "fcaa32434e5d558e7ce56a8995c00d973175db217bdf3b4de25485107527a3b7",
-      "verified_on": "2026-11-19"
+      "result_sha256": "92f886bf7f0798cf496d437f46649d9765d11a54bc3bd611204b71d96aca7416",
+      "verified_on": "2026-12-11"
     },
     "validate_phase_d.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_d.py",
       "script_sha256": "79787afbdcadd47e23669f85521c6d1968760fe61cacde27d581ecc8d396bee6",
       "result": "10-audit/phase-d-validation.json",
-      "result_sha256": "ceb48a49eaa47b853efcde6550483987480943e566db0ea020b17645dcbdff65",
-      "verified_on": "2026-11-19"
+      "result_sha256": "0f29555e45535726b699484cbc389a77110c63359bd168abbb5f9d0a5a99fc23",
+      "verified_on": "2026-12-11"
     },
     "validate_phase_e.py": {
       "status": "PASS",
