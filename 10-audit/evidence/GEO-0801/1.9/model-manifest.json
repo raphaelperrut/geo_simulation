@@ -1,0 +1,27 @@
+{
+  "issue": "GEO-0801",
+  "occurrence": "GEO-0801@1.9",
+  "lineage": "vmpipe:387555aa0720:GEO-0801@1.9",
+  "recorded_at_utc": "2026-12-11T00:00:00+00:00",
+  "reference": {
+    "adr": "ADR-081",
+    "normative_exception": "Sprint 1.9 admits only UserMaskBackend: passthrough/normalization of the mask approved in GEO-0703, not segmentation. SAM/SAMGeo stays authoritative in GEO-0801@2.3.",
+    "capability": "mask.segment.v1",
+    "backend_id": "SegmentationBackend",
+    "capability_manifest_id": "segmentation-user-mask-v1",
+    "model_manifest_id": "no-model-user-mask",
+    "model_manifest_id_meaning": "reserved sentinel 'no model'; no checkpoint, no model manifest document exists for it",
+    "model_version": "0",
+    "production_status": "EXPERIMENTAL",
+    "tenant_allowlist_published": ["dev-local"],
+    "tenant_allowlist_service": ["local", "dev-local"],
+    "tenant_allowlist_note": "capability-registry schema requires tenant_allowlist items with minLength 8, so 'local' is admitted by the service but not publishable"
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "NOT_APPLICABLE_NO_MODEL",
+    "checkpoint_hash": null,
+    "network": false,
+    "summary": "UserMaskBackend is deterministic, needs no model and no network. SAM/SAMGeo is neither implemented nor registered."
+  }
+}

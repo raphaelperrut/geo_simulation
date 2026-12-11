@@ -306,7 +306,7 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
         q = relation["requirements"][0]
         self.assertEqual(q["satisfaction_evidence"], [
             "/10-audit/evidence/GEO-0801/1.9/review.json",
-            "/10-audit/evidence/GEO-0801/1.9/mask-plan-conformance.json",
+            "/10-audit/evidence/GEO-0801/1.9/model-manifest.json",
         ])
         evidence = {path: "GEO-0801@1.9" for path in q["satisfaction_evidence"]}
         self.assertTrue(dependency_satisfied(q, evidence, set(), {"GEO-0801": "GEO-0801@2.3"}))
