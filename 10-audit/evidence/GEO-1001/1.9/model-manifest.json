@@ -1,0 +1,37 @@
+{
+  "issue": "GEO-1001",
+  "occurrence": "GEO-1001@1.9",
+  "lineage": "vmpipe:953fe02521c8:GEO-1001@1.9",
+  "recorded_at_utc": "2026-12-11T02:50:00+00:00",
+  "reference": {
+    "adr": "ADR-087",
+    "registration_evidence": "10-audit/evidence/GEO-1201/1.9/model-manifest.json",
+    "provider": "Qwen",
+    "model_id": "Qwen/Qwen-Image-Edit-2511",
+    "upstream_repository": "https://huggingface.co/Qwen/Qwen-Image-Edit-2511",
+    "license": "Apache-2.0",
+    "weights_origin": "OFFICIAL_QWEN",
+    "status": "PENDING_CHECKPOINT_PIN",
+    "revision": null,
+    "checkpoint_hash": null,
+    "checkpoint_hash_attestation": "UNVERIFIED",
+    "execution_eligible": false,
+    "capability_maturity": "EXPERIMENTAL"
+  },
+  "router_treatment": {
+    "operation": "image.edit.v1",
+    "real_execution_candidate": false,
+    "reason_codes": [
+      "CAPABILITY_PRODUCTION_STATUS",
+      "MANIFEST_EXECUTION_INELIGIBLE",
+      "PENDING_CHECKPOINT_PIN"
+    ],
+    "outcome": "RoutingRefusal(NO_ELIGIBLE_CANDIDATE) when Qwen is the only candidate",
+    "tests_use": "fixtures em memória elegíveis; nenhum checkpoint, GPU ou rede"
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "PENDING_CHECKPOINT_PIN",
+    "summary": "GEO-1202 fixa revisão e SHA-256 e mede o modelo real."
+  }
+}

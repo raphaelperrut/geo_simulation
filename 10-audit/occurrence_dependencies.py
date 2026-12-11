@@ -557,8 +557,8 @@ def validate_current_projections(root, read_rows, occurrences, metrics):
                 if BETA_ACCEPTANCE[issue] not in rationale or rationale not in spec:
                     errors.append("beta technical surface drift: " + issue + "/" + field)
     file_rows = read_rows("PHASE_F_FILE_PLAN_MATRIX.csv")
-    if len(file_rows) != 3343 or Counter(r["plan_category"] for r in file_rows) != Counter(
-        PHASE_F_ADMIN=1955, DELIVERY=1105, EVIDENCE=283
+    if len(file_rows) != 3349 or Counter(r["plan_category"] for r in file_rows) != Counter(
+        PHASE_F_ADMIN=1961, DELIVERY=1105, EVIDENCE=283
     ):
         errors.append("beta administrative file-plan count drift")
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))

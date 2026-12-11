@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1001",
+  "github_issue": 177,
+  "occurrence": "GEO-1001@1.9",
+  "sprint": "1.9",
+  "task": "tarefa vmpipe 953fe02521c8",
+  "writer": "Claude/vmpipe",
+  "owner": "AI",
+  "role": "IMPLEMENTATION_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #177",
+  "baseline_sha": "ffef33ce43fc464dbc0da47501e638c626d518f6",
+  "branch": "vmpipe/953fe02521c8",
+  "lineage": "vmpipe:953fe02521c8:GEO-1001@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "surface": {
+    "ai": "DIRECT",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "geo": "N/A"
+  },
+  "evidence_cutoff": "Diff local sobre baseline_sha após as validações; review.json excluído de hashes.",
+  "recorded_at_utc": "2026-12-11T02:48:41.279800+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "pnpm_pin": "11.15.0",
+    "checkpoint_and_gpu_probe": "NOT_EXECUTED"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-1001@1.9.md",
+    "08-delivery/file-plans/GEO-1001.md",
+    "08-delivery/issues/GEO-1001.md",
+    "08-delivery/test-plans/GEO-1001.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1001/1.9/model-manifest.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/application/geo_1001_implementar_editrouter.py",
+    "contexts/ai/tests/conformance/test_geo_1001_implementar_editrouter.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "08-delivery/briefs/GEO-1001@1.9.md": "a8e7c320210eade125a65cc354d62e14b9b228f3af84564dad782d1a13f4ac0d",
+      "08-delivery/file-plans/GEO-1001.md": "6332e0fc12563948b35e2189911a320591fa27cf5d0b1701cd7663581b4e5a22",
+      "08-delivery/issues/GEO-1001.md": "02176b4ddee80fdf24b637333a2c5f33d522a9075ac140ff33e6a9f1870cd374",
+      "08-delivery/test-plans/GEO-1001.md": "618e98c0f31183e1401477a47bfa03d2a8c3716b575bfe557cf444713a488a71",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "6593af168020b4270f4f12f89126bec54229f5c30642a0da5be1d2ed5d25374b",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "5716c813ba40f226ceb1251f5d2cef651dba15d693d191d7a9a8e78c720988ae",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "c12300d1c06789730e8dadd82f771354f9b409befa5aa8913d3e1f3f90afb018",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "e12f62a86bb6310aad023d7edc8d10517efc306dd0356249f6868fd88ed4e0d1",
+      "10-audit/architecture-doctor.json": "567241f3d521cc36f39493637519fbc838bb87e72bbce55089a1fde7866b6e96",
+      "10-audit/evidence/GEO-1001/1.9/model-manifest.json": "e696504faec803d9a7a66334f7b60416dca698a8cb3eb9ee68df72039c90af70",
+      "10-audit/final-readiness-validation.json": "b1b288994795c799f26fac6790ef26f5280bb54a4ca97bcc40d448addb285e74",
+      "10-audit/occurrence_dependencies.py": "8cbc9010adcb05d174f4da8b685907d26a3bcee1a2b63797eca7571302c6d02f",
+      "10-audit/phase-f-validation.json": "4a6728033c32de7bee05d7146b23a88ca397262f26f5ead82e058a3d854105af",
+      "contexts/ai/application/geo_1001_implementar_editrouter.py": "9d5edba1db67715112371f983ffa0247960defb20a072ad957fb78eae0fe3e07",
+      "contexts/ai/tests/conformance/test_geo_1001_implementar_editrouter.py": "9d1f80eb5ab51c804b45f1e551d709c72fd03b3b205bb717deaba340bd8aa336"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:47:39.636565+00:00",
+      "finished_at_utc": "2026-12-11T02:47:44.566021+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "l checks passed!\nAll checks passed!\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check contexts apps infra platform tests workers\nAll checks passed!\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py\n$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:47:44.566038+00:00",
+      "finished_at_utc": "2026-12-11T02:47:47.343938+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "pyproject.toml: note: unused section(s): module = ['contexts.identity.tests.test_authorization', 'contexts.identity.tests.test_tenancy', 'contexts.processing.tests.test_job_state_machine', 'jsonschema', 'test_boundaries']\nSuccess: no issues found in 2 source files\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict contexts apps infra platform tests workers\nSuccess: no issues found in 329 source files\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\n$ tsc --project tsconfig.base.json --noEmit",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:47:47.343956+00:00",
+      "finished_at_utc": "2026-12-11T02:48:38.828746+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "OK\n.....\n----------------------------------------------------------------------\nRan 5 tests in 0.000s\n\nOK",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai/tests/conformance",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:48:38.828776+00:00",
+      "finished_at_utc": "2026-12-11T02:48:39.496810+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "..................................................                       [100%]\n50 passed in 0.22s",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/ai/tests/conformance/test_geo_1001_implementar_editrouter.py",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:48:39.496824+00:00",
+      "finished_at_utc": "2026-12-11T02:48:39.999163+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "............................                                             [100%]\n28 passed in 0.06s",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make audit-sync",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:48:39.999180+00:00",
+      "finished_at_utc": "2026-12-11T02:48:40.597784+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_architecture_docs.py --sync\n{\n  \"mode\": \"sync\",\n  \"changed\": []\n}",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:48:40.597802+00:00",
+      "finished_at_utc": "2026-12-11T02:48:41.136195+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "  \"foundation_implementation\": \"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\n  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"errors\": []\n}",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "executed": true,
+      "started_at_utc": "2026-12-11T02:48:41.136218+00:00",
+      "finished_at_utc": "2026-12-11T02:48:41.270990+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "    \"synchronized\": 162,\n    \"updated\": 0\n  },\n  \"errors\": [],\n  \"status\": \"PASS\"\n}",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "attempt": "Execução única da parte 1 (Claude)",
+      "status": "COMPLETED_PENDING_CI",
+      "summary": "Nenhuma tentativa anterior registrada no checkout limpo. Primeiro pytest da suíte da issue: 1 falha (fallback_not_allowed exige maximum_fallbacks=0 pelo check_stage); corrigido forçando limite efetivo 0. Primeiro make typecheck: 1 erro (Mapping vs dict em decision_from_record); corrigido.",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1001-FR-01",
+      "status": "PASS",
+      "note": "Conformidade AI aprovada: ordem de eliminação, determinismo/hash, invariantes, recusa explícita, fallback limitado 0..3, EXPERIMENTAL não substitui produção, Qwen inelegível, editor_eligible por flag."
+    },
+    {
+      "criterion_id": "AC-GEO-1001-GATE-01",
+      "status": "PASS",
+      "note": "Requisito funcional atendido; persistência de auditoria (GEO-1004), matriz operação x backend (GEO-1002) e adapter Qwen (GEO-1202) fora do escopo."
+    },
+    {
+      "criterion_id": "AC-GEO-1001-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Lint, typecheck, make test e testes da issue com exit 0. Doctor e suíte completa aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-1001-GATE-03",
+      "status": "PASS",
+      "note": "Contrato ROUTING e routing.schema.json inalterados; docs da issue, file plan e test plan atualizados."
+    },
+    {
+      "criterion_id": "AC-GEO-1001-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Diff, SHA-256 e comandos registrados. Aguarda doctor e suíte completa com exit 0."
+    },
+    {
+      "criterion_id": "AC-GEO-1001-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Waiver ADR-084. Commit isolado e publicação ficam com o vmpipe."
+    }
+  ],
+  "functional_conformance": {
+    "criterion_id": "AC-GEO-1001-FR-01",
+    "type": "AI_CONFORMANCE_BENCHMARK",
+    "test_path": "contexts/ai/tests/conformance/test_geo_1001_implementar_editrouter.py",
+    "passed_ai_cases": 50,
+    "passed_issue_cases": 28,
+    "real_runtime": "NOT_EXECUTED",
+    "qwen_execution_eligible": false,
+    "checkpoint_pin_status": "PENDING_CHECKPOINT_PIN"
+  },
+  "handoff": {
+    "summary": "EditRouter determinístico de image.edit.v1 com recusa explícita e fallback limitado.",
+    "adrs": [
+      "ADR-029",
+      "ADR-030",
+      "ADR-081",
+      "ADR-087",
+      "ADR-084"
+    ],
+    "contracts": {
+      "applicable": "Routing Contract v1",
+      "changes": "N/A — contrato e schema inalterados."
+    },
+    "migrations": "N/A",
+    "evidence": [
+      "10-audit/evidence/GEO-1001/1.9/model-manifest.json",
+      "10-audit/evidence/GEO-1001/1.9/review.json"
+    ],
+    "open_findings": "Revisão cruzada e CI pendentes no vmpipe.",
+    "risks": "Qwen permanece inelegível até GEO-1202 fixar o checkpoint.",
+    "next_owner": "AI / GEO-1004 (auditoria), GEO-1002 (matriz), GEO-1202 (adapter) e vmpipe para CI.",
+    "pending": [
+      "Revisão cruzada e CI"
+    ],
+    "rollback": "Pré-merge, descartar o diff isolado. Pós-merge, git revert do commit da GEO-1001. Sem migração."
+  }
+}
