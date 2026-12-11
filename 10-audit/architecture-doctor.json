@@ -39,9 +39,9 @@
   },
   "result": {
     "counts": {
-      "file_plan_rows": 3368,
-      "phase_f_admin_rows": 1980,
-      "delivery_items": 1105,
+      "file_plan_rows": 3372,
+      "phase_f_admin_rows": 1986,
+      "delivery_items": 1103,
       "evidence_rows": 283,
       "file_collision_paths": 75,
       "resolved_file_collisions": 75,
@@ -52,13 +52,13 @@
     },
     "checksums": {
       "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "f091ed56efb73a5386b54117642b3a91cd07ba254403e121a1b27e4e9f6296ba",
-      "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "69fe29a21721f01a637bf251065d9b510ecbe75d5b752fa8f802c02a031b6cf4",
-      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "90609aa7c1dc74721ff4639ea6f6a51a6f24571ca1b8a12a5cff1d83bcb297c5",
+      "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "9168856edc1ef946acd9cc73dacd61ab079058380ab9ec4e77a2fa6a764a8ef8",
+      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "0a184a8cb2d039df97863aa1e1274e116cd50d6d5e50989c0ee4b07662e673bf",
       "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv": "fe588bf0ae53d0aea045617e8765823bbaa5e0aa3c2d3c81a399ed8e0726f6d5",
-      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "53dd3efdadc9cf7d602d3354c30dce7dfe9c770c59013e5fa18fdbda4855aa69",
-      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "16775367ff2d7e970d026e102344af067bb49be3531488dfa4eefee4641fa1b6",
-      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "794439a847407ed2a347871ebb55c9db78b681f511a0749a37cb558b2e981905",
-      "10-audit/occurrence_dependencies.py": "edb6ca6e1e49550805141e6a576e9edb982540f6be91c32df3d132456820b2f0",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "d50b985e949e669cdc2ae5d5c2610e2e38d68d2e0c940fe9798d66bb9f59aa38",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "f55f73ab2913cc957092e9622ddca9d4f6f6e749a3e8ccca631b27007ea0d3ac",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "b2eba96c4a8a949140cd1d34fe4da2fabc927aba3a2ebd1ed439900db8724997",
+      "10-audit/occurrence_dependencies.py": "07ffeca7ce37afee68d16c8fddfd41aa2a56f154b599f832c96b3de94fa9ed3b",
       "10-audit/validate_traceability.py": "6ef06cddad5631c1fdf4a44b1b5613606fc1f06e7075380f845c555fe3e8f9ed"
     }
   }

@@ -83,3 +83,6 @@ yarn-error.log*
 *.gpkg-shm
 
 # Generated files in normative directories stay visible and reviewable.
+
+# GEO-1202 real-hardware smoke output (local, never versioned)
+.smoke-output/

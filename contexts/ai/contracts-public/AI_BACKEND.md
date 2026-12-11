@@ -378,3 +378,35 @@ O backend só pode ser `PRODUCTION` após benchmark, license, model manifest, ca
 ## 16. Observabilidade e accounting
 
 Cada método produz métricas com baixa cardinalidade e traces correlacionados por request, operation e attempt. `execute()` registra tempo de carregamento, preprocessing, inferência, postprocessing e staging; `validate()` registra duração por check; `publish()` registra latência de commit e conflitos compare-and-set. Uso real de CPU, GPU, VRAM, RAM, bytes e cost units é comparado à estimativa sem expor conteúdo sensível. Métricas não podem usar tenant, prompt, arquivo ou artifact ID como label não controlada. Diagnósticos detalhados são artifacts protegidos e sujeitos a retenção. Desvios recorrentes de estimate, falhas de modelo, OOM, timeout, cancelamento e output inválido alimentam readiness e podem bloquear automaticamente o descriptor, mas a decisão de roteamento continua pertencendo ao Router.
+
+## 17. Adapter `QwenImageEditBackend` (GEO-1202@1.9, `EXPERIMENTAL`)
+
+Implementação em `contexts/ai/adapters/geo_1202_qwen_image_edit_backend.py` do port `AIBackend`: `backend_id=ImageEditBackend`, capability `image.edit.v1`, modalidade `RASTER`. Inferência real via `diffusers.QwenImageEditPlusPipeline` (`Qwen/Qwen-Image-Edit-2511`), carregada pelo `ModelManager` (GEO-1007); o adapter não baixa, não faz cache nem verifica hash. Não existe backend mock: o fake de pipeline existe só dentro dos testes.
+
+**Entrada de `execute()`** (`idempotency_key` obrigatória): `patch` (HxWx3 `uint8`), `mask` (HxW, mesmas dimensões do patch) e `prompt_bundle.prompts.{internal_prompt,negative_prompt}` do PromptBundle verificado.
+
+**Saída `OK`:** `image` (dimensões do patch), `mask`, `overlay{mode=REVERSIBLE_OVERLAY, base_sha256}`, `dimensions`, `backend_id`, `model_version`, `variant`, `device`, `latency_ms`. A composição é `where(mask, editado, base)`: pixels fora da máscara são idênticos à base, a base nunca é alterada, e o editado é reamostrado (vizinho mais próximo) para o patch; dimensões patch × máscara divergentes são rejeitadas, nunca reamostradas.
+
+| `reason_code` | Causa |
+|---|---|
+| `INVALID_REQUEST` | `idempotency_key` ausente, patch/máscara/prompt malformados ou dimensões divergentes |
+| `VISUAL_CONTEXT_REQUIRED` | payload sem patch ou sem máscara |
+| `DEPENDENCY_UNAVAILABLE` | torch, diffusers, CUDA, checkpoint ou variante sem loader ausentes |
+| `POLICY_DENIED` | `execution_eligible=false`, device `None`, hash não verificado/divergente |
+| `RESOURCE_EXHAUSTED` | OOM na carga ou na inferência |
+| `MODEL_LOAD_FAILED` / `INFERENCE_FAILED` | falha de carga / exceção em `__call__` (sem prompt nem stack na resposta) |
+| `OUTPUT_INVALID` | saída malformada ou pixels fora da máscara alterados |
+
+`publish()` só responde `OK` com imagem válida e `model_version` e `backend_id` não vazios (lineage para o RouterAudit, GEO-1004).
+
+**Memória (8 GB VRAM, RTX 4060 Laptop).** `QwenMemoryConfig` (construtor ou `GEO_QWEN_VARIANT`, `GEO_QWEN_ENCODER_OFFLOAD`, `GEO_QWEN_VAE_OFFLOAD`, `GEO_QWEN_STEPS`, `GEO_QWEN_CFG`, `GEO_QWEN_SEED`); padrão `fp8` + offload de CPU. Variantes carregáveis: `bf16` e `fp8` (casting em camadas do transformer). `gguf_q4` e `gguf_q2k` são só estimadas: GGUF (formato llama.cpp) não é nativo do diffusers e o loader não está ligado, então falham com `DEPENDENCY_UNAVAILABLE` até haver evidência de smoke. `estimate()` devolve VRAM (ESTIMATIVA do GEO-1201) e latência (placeholder conservador, não medido) por variante sem carregar o modelo. Nada é fixado para 24 GB.
+
+**Checkpoint.** Premissa: o checkpoint é um único arquivo (zip/tar) do diretório diffusers. O manifest permanece `checkpoint_hash=null`, `checkpoint_hash_attestation=UNVERIFIED`, `execution_eligible=false`, `EXPERIMENTAL` (`PENDING_CHECKPOINT_PIN`); o pin do SHA-256 só ocorre após o smoke real.
+
+**Roteiro do smoke (Windows/PowerShell, fora de CI e do sandbox).**
+
+1. Instalar no ambiente alvo `torch` (CUDA 12.8), `diffusers`, `transformers`, `accelerate`, `safetensors` e `pillow` (opcional: `psutil`).
+2. Empacotar o diretório diffusers de `Qwen/Qwen-Image-Edit-2511` em um `.zip`.
+3. `$env:PYTHONPATH = "."` e `uv run python scripts/smoke/geo_1202_qwen_smoke.py --checkpoint D:\models\qwen-edit.zip` (variante via `$env:GEO_QWEN_VARIANT`).
+4. O script gera um manifest LOCAL com `execution_eligible=true` e o SHA-256 do arquivo (caminho real do ModelManager), imprime latência, pico de VRAM (`torch.cuda.max_memory_allocated`), pico de RAM e dimensões, e grava `report.json` em `.smoke-output/geo-1202/` (git-ignored).
+5. Anexar o relatório como evidência externa; só então fixar revisão e SHA-256 no manifest público.
