@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1002",
+  "github_issue": 178,
+  "occurrence": "GEO-1002@1.9",
+  "sprint": "1.9",
+  "task": "tarefa vmpipe 20cf5f92b8d7",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "role": "IMPLEMENTATION_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #178",
+  "baseline_sha": "4ab90dc064e6897a0b4917d113159f878600abd1",
+  "branch": "vmpipe/20cf5f92b8d7",
+  "lineage": "vmpipe:20cf5f92b8d7:GEO-1002@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "surface": {
+    "ai": "DIRECT",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "geo": "N/A"
+  },
+  "recorded_at_utc": "2026-12-11T16:02:31.207551+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "pnpm_pin": "11.15.0",
+    "uv": "uv 0.11.29 (x86_64-unknown-linux-gnu)",
+    "checkpoint_and_gpu_probe": "NOT_EXECUTED"
+  },
+  "evidence_cutoff": "Diff local sobre a baseline, incluindo arquivos novos. O review.json está no diff e é excluído da lista de hashes para evitar autorreferência.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-1002@1.9.md",
+    "08-delivery/file-plans/GEO-1002.md",
+    "08-delivery/issues/GEO-1002.md",
+    "08-delivery/test-plans/GEO-1002.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1002/1.9/model-manifest.json",
+    "10-audit/evidence/GEO-1002/1.9/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/application/geo_1002_matriz_operacao_backend.py",
+    "contexts/ai/tests/conformance/test_geo_1002_matriz_operacao_backend.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "08-delivery/briefs/GEO-1002@1.9.md": "dc65f3a0dada97a2167898c7f742016b34bb0a20f6e14f1b4b897360603a8b8d",
+      "08-delivery/file-plans/GEO-1002.md": "03b6cad75dfb7843c0cc2adbae59b0d4c8b4a7feb3e7eed1bfe86ccbd2769dca",
+      "08-delivery/issues/GEO-1002.md": "77836a39800287a001ffd34e7f6d04785c617b5fd9fa617f52fdb5eb4371375b",
+      "08-delivery/test-plans/GEO-1002.md": "44d538965ff5f5c01de1e524f0444bcf36eef58d3b0dcbeb4a5b9c05196cd905",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "09498d7eeaf0901ddbbd51460e503fb011c792abc9dfc0080d4827a2ce1c0c4f",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "f60b076d687141dad50b8639d21ea3713999459ea7b18f380a88fe7b8a2db27d",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "9c601513292ba1a88603b0f43069299644bfdf0b02fc1346caeb1ec85e09f1ca",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "e59c45ae77113f9cff95feb6ed266e817f141cebc3d8eec4cff4c24ae427f71b",
+      "10-audit/architecture-doctor.json": "ba0b4ccc24803b6ef087ba13fefcfaceae7741b8384dff86ebe2538467452e1d",
+      "10-audit/evidence/GEO-1002/1.9/model-manifest.json": "5e5a99895ac42eb422aa30fd067963a55169464fabc01580fdd7816cebbf154d",
+      "10-audit/final-readiness-validation.json": "7a030b45ddd6c53f87523ce19217eb3a1117ba9f1e15748aa959bc3035db0d8d",
+      "10-audit/occurrence_dependencies.py": "f53c7f22931fb565cbcc129afefd62996f871fea5ce02c8307d96283bf871410",
+      "10-audit/phase-f-validation.json": "8488e1f9cce6da6deb03b42bf3d9b1c0696b1d29af345599ed3c6848265403c4",
+      "contexts/ai/application/geo_1002_matriz_operacao_backend.py": "e51b2b0d340d74cb081430af84a331057544d2d6673b264507bdcff026110fd8",
+      "contexts/ai/tests/conformance/test_geo_1002_matriz_operacao_backend.py": "b81e8b1ec9d921f08d4423c33bdb65cf115eb71a6fd0d8399b39dbb4bacfd184"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:45.099281146Z",
+      "finished_at_utc": "2026-12-11T16:00:50.321020391Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ESLint e Ruff aprovados nos alvos do Makefile.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:45.112497082Z",
+      "finished_at_utc": "2026-12-11T16:00:48.432327726Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript noEmit e mypy strict aprovados. Success: no issues found in 331 source files",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:01:04.816972246Z",
+      "finished_at_utc": "2026-12-11T16:01:56.035190643Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos em 6 suítes unittest, com 1 skip. validate_architecture_docs.py --check: PASS.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai/tests/conformance/test_geo_1002_matriz_operacao_backend.py",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:45.100561666Z",
+      "finished_at_utc": "2026-12-11T16:00:45.735823423Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "...............                                                          [100%]\n15 passed in 0.05s",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make audit-sync",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:45.104681610Z",
+      "finished_at_utc": "2026-12-11T16:00:45.816392117Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Oito artefatos derivados reconciliados.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/sync_contract_registry.py",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:45.114213013Z",
+      "finished_at_utc": "2026-12-11T16:00:46.670934230Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 projeções sincronizadas e 0 erros. A regeneração produziu o mesmo conteúdo versionado.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "executed": true,
+      "started_at_utc": "2026-12-11T16:00:55.109655625Z",
+      "finished_at_utc": "2026-12-11T16:00:55.754012421Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Validação PASS, 3358 linhas no plano, 75 colisões registradas e 0 erros.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai/tests/conformance/test_geo_1002_matriz_operacao_backend.py",
+      "executed": true,
+      "started_at_utc": "2026-12-11T15:58:55.948119007Z",
+      "finished_at_utc": "2026-12-11T15:58:56.451569210Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "...............                                                          [100%]\n15 passed in 0.04s",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make lint",
+      "executed": true,
+      "started_at_utc": "2026-12-11T15:58:55.950275032Z",
+      "finished_at_utc": "2026-12-11T15:59:01.510824939Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "Ruff B010 no teste de imutabilidade. Corrigido com atribuição direta no teste.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "started_at_utc": "2026-12-11T15:58:55.952591912Z",
+      "finished_at_utc": "2026-12-11T15:59:06.292893755Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Success: no issues found in 331 source files",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1002-FR-01",
+      "status": "PASS",
+      "note": "15 casos. Ordem, estados, ausência de candidatos executáveis, recusa, imutabilidade e determinismo."
+    },
+    {
+      "criterion_id": "AC-GEO-1002-GATE-01",
+      "status": "PASS",
+      "note": "As seis linhas implementam o objetivo literal da ocorrência."
+    },
+    {
+      "criterion_id": "AC-GEO-1002-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Validações locais com exit 0. Doctor e suíte pytest completa aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-1002-GATE-03",
+      "status": "PASS",
+      "note": "Issue, file plan e test plan reconciliados. A matriz é interna ao contexto AI e usa o vocabulário próprio da GEO-1002."
+    },
+    {
+      "criterion_id": "AC-GEO-1002-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Diff, SHA-256 e comandos registrados. Gate aguarda doctor e suíte completa."
+    },
+    {
+      "criterion_id": "AC-GEO-1002-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Waiver ADR-084. Publicação do commit isolado e do PR a cargo do vmpipe."
+    }
+  ],
+  "functional_conformance": {
+    "criterion_id": "AC-GEO-1002-FR-01",
+    "type": "AI_CONFORMANCE_BENCHMARK",
+    "test_path": "contexts/ai/tests/conformance/test_geo_1002_matriz_operacao_backend.py",
+    "passed_issue_cases": 15,
+    "real_runtime": "NOT_EXECUTED",
+    "executable_candidates": 0,
+    "qwen_execution_eligible": false,
+    "checkpoint_pin_status": "PENDING_CHECKPOINT_PIN"
+  },
+  "audit_counts": {
+    "phase_f": {
+      "file_plan_rows": {
+        "before": 3349,
+        "after": 3358
+      },
+      "phase_f_admin_rows": {
+        "before": 1961,
+        "after": 1970
+      }
+    },
+    "final_readiness": {
+      "repository_files": {
+        "before": 2530,
+        "after": 2534
+      },
+      "json_files_checked": {
+        "before": 552,
+        "after": 554
+      },
+      "markdown_links_checked": {
+        "before": 3459,
+        "after": 3461
+      },
+      "planned_file_rows": {
+        "before": 3349,
+        "after": 3358
+      }
+    },
+    "explanations": [
+      "As 9 ampliações PHASE_F_ADMIN acrescentam 9 linhas ao plano de arquivos. As 4 linhas de entrega e evidência já previstas passam a EXISTS.",
+      "A matriz, o teste e os 2 JSONs de evidência acrescentam 4 arquivos ao repositório e 2 arquivos à contagem de JSON.",
+      "A issue e o plano de testes acrescentam um link cada para review.json, totalizando 2 links Markdown adicionais."
+    ]
+  },
+  "handoff": {
+    "summary": "Matriz imutável de elegibilidade com seis tipos de edição, ordem de preferência e recusa explícita.",
+    "dependencies": {
+      "GEO-1001@1.9": "Issue #177 encerrada no GitHub. EditRouter integrado pela PR #470 na baseline.",
+      "GEO-1201@1.9": "Seleção oficial do Qwen e estado de pin registrados na evidência da GEO-1201."
+    },
+    "adrs": [
+      "ADR-028",
+      "ADR-029",
+      "ADR-030",
+      "ADR-031",
+      "ADR-032",
+      "ADR-033",
+      "ADR-041",
+      "ADR-084",
+      "ADR-087"
+    ],
+    "contracts": {
+      "applicable": [
+        "AI Backend v2.1",
+        "Routing v1",
+        "Capability Registry",
+        "Model Manifest v2"
+      ],
+      "changes": "N/A. Matriz interna de elegibilidade da camada de aplicação AI."
+    },
+    "migrations": "N/A",
+    "evidence": [
+      "10-audit/evidence/GEO-1002/1.9/model-manifest.json",
+      "10-audit/evidence/GEO-1002/1.9/review.json"
+    ],
+    "open_findings": [
+      "Doctor, suíte pytest completa e revisão cruzada pendentes no vmpipe."
+    ],
+    "risks": "Qwen requer pin do checkpoint e verificação da viabilidade na GEO-1202.",
+    "next_owner": "vmpipe para publicação e CI",
+    "rollback": "Antes da integração, descartar o diff isolado da GEO-1002. Após integração, reverter o commit em PR revisado e preservar a evidência histórica. Sem migração."
+  }
+}

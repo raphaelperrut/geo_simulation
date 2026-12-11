@@ -1,0 +1,40 @@
+{
+  "issue": "GEO-1002",
+  "occurrence": "GEO-1002@1.9",
+  "lineage": "vmpipe:20cf5f92b8d7:GEO-1002@1.9",
+  "recorded_at_utc": "2026-12-11T16:00:36.528298+00:00",
+  "reference": {
+    "adr": "ADR-087",
+    "registration_evidence": "10-audit/evidence/GEO-1201/1.9/model-manifest.json",
+    "family": "Qwen",
+    "model_id": "Qwen/Qwen-Image-Edit-2511",
+    "availability": "DISPONIVEL",
+    "status": "PENDING_CHECKPOINT_PIN",
+    "revision": null,
+    "checkpoint_hash": null,
+    "checkpoint_hash_attestation": "UNVERIFIED",
+    "execution_eligible": false,
+    "capability_maturity": "EXPERIMENTAL"
+  },
+  "unavailable_families": [
+    "LaMa",
+    "PowerPaint",
+    "SDXL+ControlNet",
+    "Text2Earth"
+  ],
+  "unavailable_family_state": {
+    "availability": "NAO_DISPONIVEL",
+    "manifest_registered": false,
+    "capability_registered": false,
+    "execution_eligible": false
+  },
+  "matrix_treatment": {
+    "operation": "image.edit.v1",
+    "executable_candidates": [],
+    "scope": "Elegibilidade declarativa por tipo de edição"
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "PENDING_CHECKPOINT_PIN"
+  }
+}
