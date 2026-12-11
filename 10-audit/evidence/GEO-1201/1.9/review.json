@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1201",
+  "github_issue": 181,
+  "occurrence": "GEO-1201@1.9",
+  "sprint": "1.9",
+  "task": "tarefa vmpipe 3250f1012583",
+  "writer": "Codex/vmpipe",
+  "owner": "AI",
+  "role": "POLICY_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #181",
+  "baseline_sha": "cbd4018717bcbe1841ef112e35c6d4a8d487a07f",
+  "branch": "vmpipe/3250f1012583",
+  "lineage": "vmpipe:3250f1012583:GEO-1201@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "dependencies": {
+    "explicit": [],
+    "derived": [
+      {
+        "occurrence": "GEO-0105@1.1",
+        "github_issue": 138,
+        "github_state": "closed"
+      },
+      {
+        "occurrence": "GEO-1007@0.2",
+        "github_issue": 130,
+        "github_state": "closed"
+      }
+    ],
+    "sprint_gate": "1.9<-1.5,1.7,1.8,A0.3",
+    "gate_scope": "Execução desta ocorrência de governança autorizada pelo Owner. Promoção de sprint exige seus próprios gates."
+  },
+  "surface": {
+    "ai": "DIRECT",
+    "api": "N/A",
+    "database": "N/A",
+    "frontend": "N/A",
+    "geo": "N/A"
+  },
+  "evidence_cutoff": "Diff local sobre baseline_sha, incluindo os cinco arquivos novos, após as validações e antes da publicação. review.json excluído de hashes.",
+  "recorded_at_utc": "2026-12-11T01:51:49.161456+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "uv": "uv 0.11.29 (x86_64-unknown-linux-gnu)",
+    "pnpm_pin": "11.15.0",
+    "checkpoint_and_gpu_probe": "NOT_EXECUTED"
+  },
+  "changed_files": [
+    "03-architecture/DECISION_REGISTER.md",
+    "03-architecture/adrs/ADR-087-backend-qwen-image-edit.md",
+    "03-architecture/adrs/README.md",
+    "06-quality/RELEASE_GATES.md",
+    "08-delivery/briefs/GEO-1201@1.9.md",
+    "08-delivery/file-plans/GEO-1201.md",
+    "08-delivery/issues/GEO-1201.md",
+    "08-delivery/test-plans/GEO-1201.md",
+    "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv",
+    "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv",
+    "10-audit/PHASE_D_ADR_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1201/1.9/model-manifest.json",
+    "10-audit/evidence/GEO-1201/1.9/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-a-validation.json",
+    "10-audit/phase-b-validation.json",
+    "10-audit/phase-c-validation.json",
+    "10-audit/phase-d-validation.json",
+    "10-audit/phase-f-validation.json",
+    "10-audit/validate_architecture_docs.py",
+    "contexts/ai/application/geo_1201_selecionar_versao_e_licenca.py",
+    "contexts/ai/tests/conformance/test_geo_1201_selecionar_versao_e_licenca.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "03-architecture/DECISION_REGISTER.md": "2923e42b0fcd3ee919cea02afd13d72fe33e0968cdb1908e069b6389e9861533",
+      "03-architecture/adrs/ADR-087-backend-qwen-image-edit.md": "b12077130f8680d468a47f802f4eb04638935b6dcd2e99785abb9fb161e8f3fb",
+      "03-architecture/adrs/README.md": "4ceffcc91673f50f348545cf1eaf752cd96e8274049f51525272880d8bf2bb19",
+      "06-quality/RELEASE_GATES.md": "2615f5cc5f0f441447aa84c3329a662cef19491bb7ecfd2f1f876a3cbaf0317d",
+      "08-delivery/briefs/GEO-1201@1.9.md": "7befd75274c0e8e9ad9d812f086b4b2a322d2050993f5be0e06701939e9d2e57",
+      "08-delivery/file-plans/GEO-1201.md": "78aa4783ac9387900ab79483158ddd851dfdbbcf9a44df0d9ce18ceb927d165f",
+      "08-delivery/issues/GEO-1201.md": "67ae715a1d6c2eb096485ccacba42229c1f25c15dce1e6f23de0b802bdfbf96e",
+      "08-delivery/test-plans/GEO-1201.md": "79704084860e1b81cf1ff66c6f92755108dc65c57f7296f511e00c1f23c5e617",
+      "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "f091ed56efb73a5386b54117642b3a91cd07ba254403e121a1b27e4e9f6296ba",
+      "10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv": "55f1c1a441f1a041ff513959f17a6ec943ecfab4c23e2e9ffe3ef415c615c0e9",
+      "10-audit/PHASE_D_ADR_MATRIX.csv": "936ec1288a5d325ad39f72d18b302301f0a16e761d41c1fe7db7584903ed1a91",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "521be8654f748c669f5639f4a0ceb58642eb91c1d188659ab970a9692576e3c9",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "6414e8004a30fb0ea6a513c00f80b6b1531c8a6bfaa11061a4542ad93914b00e",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "146ad00b3106534e7ea800931d4da5aa0db5ada1779a3b7be79746737608d4e6",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "c669d083a67d13f4744b5a4b7088a1b79cb6fc4c53a466c048e830625b3e8833",
+      "10-audit/architecture-doctor.json": "78d221a2f96e2b7b6544db845249058759ac410cf2284cc1e41de82b960fb6e5",
+      "10-audit/evidence/GEO-1201/1.9/model-manifest.json": "b0b64ccce58764648e77d49fe004939140798fdf078cafe138b5f558a49b6dbc",
+      "10-audit/final-readiness-validation.json": "0b9b83bec1aa531a5d2cd75b975f9768b09f81ed300b7fc15feae43a80d20ec6",
+      "10-audit/occurrence_dependencies.py": "ca00a076dae9b95cbd28aba11ad65907a354dfdcb97200a1300dba4f59e96da9",
+      "10-audit/phase-a-validation.json": "581b6112edf49301f6fddb8d1298f75ed3bb79ffe7e8821e7383a7b974c1910b",
+      "10-audit/phase-b-validation.json": "2e779b0768fa562ed673f7999a1832585cc6ddb190de0ac28683a7dc82fe0e8d",
+      "10-audit/phase-c-validation.json": "92f886bf7f0798cf496d437f46649d9765d11a54bc3bd611204b71d96aca7416",
+      "10-audit/phase-d-validation.json": "0f29555e45535726b699484cbc389a77110c63359bd168abbb5f9d0a5a99fc23",
+      "10-audit/phase-f-validation.json": "abf64606edf743cbfd948acce36025d6531b1197f02bb6b492d47d33d6d681dc",
+      "10-audit/validate_architecture_docs.py": "ca8b62ab34e70c8bf19dace4e2131be3f2c7783def3c6818e73dd6cdf3d75bd3",
+      "contexts/ai/application/geo_1201_selecionar_versao_e_licenca.py": "145f26c7ec1cc9ab97b1dd4ac6bae710ff15c96bad6725adcc70830e4edf3c32",
+      "contexts/ai/tests/conformance/test_geo_1201_selecionar_versao_e_licenca.py": "235306595636ce2bba4c6731535232d75fdbb6289f3d79e6682b9a28fa9cf6fa"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:50:00.704360+00:00",
+      "finished_at_utc": "2026-12-11T01:50:07.063208+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "corepack pnpm@11.15.0 run lint\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check --ignore E501 tools/architecture/check_modularity.py tools/architecture/tests/test_check_modularity.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!\n$ eslint --max-warnings 0 --no-error-on-unmatched-pattern tools/toolchain/fixtures/valid.ts \"{apps,contexts,platform,infra,migrations,tools}/**/*.{js,jsx,ts,tsx,mjs,cjs}\"\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python ruff check contexts apps infra platform tests workers\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nAll checks passed!",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:50:00.703658+00:00",
+      "finished_at_utc": "2026-12-11T01:50:04.790336+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "corepack pnpm@11.15.0 run typecheck\n$ node -e \"const fs=require('node:fs');if(!fs.existsSync('.venv/pyvenv.cfg')){console.error('Missing .venv; run corepack pnpm@11.15.0 --config.verify-deps-before-run=false run setup');process.exit(1)}\" && uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict tools/toolchain/doctor.py tools/toolchain/fixtures/valid.py\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\npyproject.toml: note: unused section(s): module = ['contexts.identity.tests.test_authorization', 'contexts.identity.tests.test_tenancy', 'contexts.processing.tests.test_job_state_machine', 'jsonschema', 'test_boundaries']\nSuccess: no issues found in 2 source files\n$ tsc --project tsconfig.base.json --noEmit\nuv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python mypy --strict contexts apps infra platform tests workers\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\nSuccess: no issues found in 327 source files",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:50:00.718456+00:00",
+      "finished_at_utc": "2026-12-11T01:50:57.906203+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos em seis suítes unittest, com 1 skip previsto. validate_architecture_docs.py --check PASS.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      },
+      "skip": "O simulador de roadmap requer snapshot local de projeto (GEO_PROJECT_INVENTORY e GEO_SEMANTIC_MAPPING)."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai/tests/conformance",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:50:00.718590+00:00",
+      "finished_at_utc": "2026-12-11T01:50:01.428431+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "......................                                                   [100%]\n22 passed in 0.19s",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": "make audit-sync",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:11.860001+00:00",
+      "finished_at_utc": "2026-12-11T01:49:12.562612+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_architecture_docs.py --sync\nwarning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead\n{\n  \"mode\": \"sync\",\n  \"changed\": [\n    \"10-audit/PHASE_F_FILE_PLAN_MATRIX.csv\",\n    \"10-audit/occurrence_dependencies.py\",\n    \"10-audit/phase-f-validation.json\",\n    \"10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json\",\n    \"10-audit/architecture-doctor.json\",\n    \"08-delivery/briefs/GEO-1201@1.9.md\"\n  ]\n}",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:12.562848+00:00",
+      "finished_at_utc": "2026-12-11T01:49:13.184192+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "  \"status\": \"PASS\",\n  \"phase_status\": {\n    \"A\": \"PASS\",\n    \"B\": \"PASS\",\n    \"C\": \"PASS\",\n    \"D\": \"PASS\",\n    \"E\": \"PASS\",\n    \"F\": \"PASS\",\n    \"G\": \"PASS\"\n  },\n  \"repository_files\": 2526,\n  \"json_files_checked\": 550,\n  \"csv_files_checked\": 44,\n  \"markdown_links_checked\": 3457,\n  \"planned_file_rows\": 3343,\n  \"duplicate_delivery_paths\": 75,\n  \"collision_register_rows\": 75,\n  \"pseudo_context_paths\": 0,\n  \"final_findings\": 16,\n  \"foundation_implementation\": \"READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION\",\n  \"product_implementation\": \"BLOCKED_UNTIL_A0_EXIT_PASS\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"errors\": []\n}",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:25.182932+00:00",
+      "finished_at_utc": "2026-12-11T01:49:25.331300+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "{\n  \"counts\": {\n    \"entries\": 162,\n    \"projections\": 162,\n    \"sources\": 162,\n    \"synchronized\": 162,\n    \"updated\": 0\n  },\n  \"errors\": [],\n  \"status\": \"PASS\"\n}"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_traceability.py --check",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:25.331446+00:00",
+      "finished_at_utc": "2026-12-11T01:49:25.367276+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "{\n  \"adr_contract_rows\": 77,\n  \"adr_issue_rows\": 1478,\n  \"errors\": [],\n  \"matrix_rows\": 1555,\n  \"status\": \"PASS\"\n}"
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_phase_g.py",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:25.367408+00:00",
+      "finished_at_utc": "2026-12-11T01:49:25.590557+00:00",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "  \"decision\": \"GO_WITH_CONDITIONS\",\n  \"a0_start\": \"GO_WITH_OWNER_AUTHORIZATION\",\n  \"a0_exit\": \"NOT_EXECUTED\",\n  \"pilot_launch\": \"NO_GO_CURRENTLY\",\n  \"production_readiness\": \"NO_GO_CURRENTLY\",\n  \"legacy_validators\": {\n    \"validate_phase_a.py\": \"PASS\",\n    \"validate_phase_b.py\": \"PASS\",\n    \"validate_phase_c.py\": \"PASS\",\n    \"validate_phase_d.py\": \"PASS\",\n    \"validate_phase_e.py\": \"PASS\",\n    \"validate_phase_f.py\": \"PASS\"\n  },\n  \"errors\": []\n}"
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI do PR conforme F10l."
+    }
+  ],
+  "previous_attempts": [
+    {
+      "attempt": "Claude — primeira tentativa da parte 1",
+      "status": "INCOMPLETE",
+      "source": "Handoff da tarefa vmpipe 3250f1012583",
+      "summary": "Limite de turnos atingido. O checkout inicial desta execução estava limpo e os entregáveis novos não estavam presentes.",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null
+    },
+    {
+      "attempt": "Claude — segunda tentativa, revisão DeepSeek",
+      "status": "CHANGES_REQUESTED",
+      "source": "Handoff da tarefa vmpipe 3250f1012583",
+      "findings": [
+        "Contagem de ADRs divergente no índice. Série e contagem agora registram 87 ADRs, 86 Accepted e 1 Superseded.",
+        "GATE-04 declarado PASS com doctor e suíte completa pendentes. GATE-04 agora está PENDING_CI_RUN.",
+        "previous_attempts ausente. O histórico disponível foi registrado com timestamps desconhecidos preservados como null.",
+        "Estados do test plan divergentes da evidência. Os seis estados são iguais neste bundle e no test plan."
+      ],
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null
+    },
+    {
+      "attempt": "Primeiro make audit-sync desta execução",
+      "status": "FAIL",
+      "exit_code": 2,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "summary": "A matriz derivada de rastreabilidade tinha 1 linha ausente. Regenerada pelo validate_traceability.py --update."
+    },
+    {
+      "attempt": "Primeira validação da Fase D desta execução",
+      "status": "FAIL",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "O relatório mostrou que faltava o mapeamento na matriz canônica de contexto da Fase C. ADR-087 foi registrado em AI e os validadores foram reexecutados."
+    },
+    {
+      "attempt": "Primeiro make test desta execução",
+      "command": "make test",
+      "executed": true,
+      "started_at_utc": "2026-12-11T01:49:13.184380+00:00",
+      "finished_at_utc": "2026-12-11T01:49:17.986572+00:00",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "O guard de tipos reprovou o nome ModelRegistration duplicado no contexto AI. A seleção agora tem a classe QwenModelRegistration, exportada como ModelRegistration neste módulo. O tipo do Model Manager permanece separado.",
+      "environment_overrides": {
+        "UV_NO_CACHE": "1"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1201-FR-01",
+      "status": "PASS",
+      "note": "Conformidade AI aprovada. O caso permitido e as negativas exercitam os limites das duas licenças, proveniência de derivados e bloqueio do checkpoint. ADR-087 registra a seleção e quatro estimativas de VRAM."
+    },
+    {
+      "criterion_id": "AC-GEO-1201-GATE-01",
+      "status": "PASS",
+      "note": "Requisito funcional da ocorrência atendido. Pin e medição no PC pertencem à GEO-1202."
+    },
+    {
+      "criterion_id": "AC-GEO-1201-GATE-02",
+      "status": "PENDING_CI_RUN",
+      "note": "Lint, typecheck, make test e conformidade AI com exit 0. Doctor e suíte pytest completa aguardam CI."
+    },
+    {
+      "criterion_id": "AC-GEO-1201-GATE-03",
+      "status": "PASS",
+      "note": "ADR, índices e projeções auditados. Model Manifest v2 continua aplicável. A seleção documental aguarda revisão imutável para materializar o manifesto público."
+    },
+    {
+      "criterion_id": "AC-GEO-1201-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Diff, SHA-256 e resultados locais registrados. O gate aguarda doctor e suíte pytest completa com exit 0."
+    },
+    {
+      "criterion_id": "AC-GEO-1201-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "Waiver ADR-084. Commit isolado e publicação ficam com o vmpipe. Rollback documentado e ainda não exercitado."
+    }
+  ],
+  "functional_conformance": {
+    "criterion_id": "AC-GEO-1201-FR-01",
+    "type": "AI_CONFORMANCE_BENCHMARK",
+    "test_path": "contexts/ai/tests/conformance/test_geo_1201_selecionar_versao_e_licenca.py",
+    "passed_ai_cases": 22,
+    "passed_issue_cases": 11,
+    "real_runtime": "NOT_EXECUTED",
+    "vram": "ESTIMATIVA",
+    "viability_status": "VIABILIDADE_A_PROVAR",
+    "checkpoint_pin_status": "PENDING_CHECKPOINT_PIN"
+  },
+  "handoff": {
+    "summary": "ADR-087, política de seleção e evidência documental de Qwen-Image-Edit-2511.",
+    "adrs": [
+      "ADR-087",
+      "ADR-033",
+      "ADR-081",
+      "ADR-062",
+      "ADR-070",
+      "ADR-084"
+    ],
+    "contracts": {
+      "applicable": "Model Manifest v2",
+      "changes": "N/A — projeção documental com pin pendente."
+    },
+    "migrations": "N/A — mudança de governança e política autocontida.",
+    "evidence": [
+      "10-audit/evidence/GEO-1201/1.9/model-manifest.json",
+      "10-audit/evidence/GEO-1201/1.9/review.json"
+    ],
+    "open_findings": "Revisão cruzada do diff atual pendente no vmpipe.",
+    "risks": "Viabilidade com 8188 MiB depende do pico de VRAM/RAM e da qualidade. API externa requer decisão de governança de dados.",
+    "next_owner": "AI / GEO-1202 e vmpipe para publicação e CI.",
+    "pending": [
+      "Revisão cruzada e CI",
+      "Pin do checkpoint e teste no PC pela GEO-1202"
+    ],
+    "rollback": "Pré-merge, descartar somente o diff isolado da GEO-1201. Pós-merge, PR de git revert do commit da GEO-1201, mantendo evidência histórica. Nenhuma migração associada."
+  }
+}

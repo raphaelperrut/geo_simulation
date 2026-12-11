@@ -46,3 +46,4 @@ ADR-083,Governança proporcional para automação,PLATFORM,NO,Accepted,03-archit
 ADR-084,Waiver formal de revisão humana independente (Owner desenvolvedor único),PLATFORM,NO,Accepted,03-architecture/adrs/ADR-084-waiver-formal-de-revisao-humana-independente.md
 ADR-085,Modelo único de DataSource e ProviderPolicy no Catalog,Catalog,NO,Accepted,03-architecture/adrs/ADR-085-modelo-unico-de-datasource-e-providerpolicy-no-catalog.md
 ADR-086,Coleta física e limpeza manual de prévias,Storage,YES,Accepted,03-architecture/adrs/ADR-086-coleta-fisica-e-limpeza-manual-de-previas.md
+ADR-087,Backend Qwen Image Edit,AI,YES,Accepted,03-architecture/adrs/ADR-087-backend-qwen-image-edit.md

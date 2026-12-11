@@ -39,9 +39,9 @@
   },
   "result": {
     "counts": {
-      "file_plan_rows": 3322,
-      "phase_f_admin_rows": 1935,
-      "delivery_items": 1104,
+      "file_plan_rows": 3343,
+      "phase_f_admin_rows": 1955,
+      "delivery_items": 1105,
       "evidence_rows": 283,
       "file_collision_paths": 75,
       "resolved_file_collisions": 75,
@@ -51,14 +51,14 @@
       "normative_relations": 81
     },
     "checksums": {
-      "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "00329b055c7ddc9b94d7b45f1454e735e748e21a90fa01de6a033871d529be4a",
+      "10-audit/ADR_CONTRACT_SPRINT_ISSUE_MATRIX.csv": "f091ed56efb73a5386b54117642b3a91cd07ba254403e121a1b27e4e9f6296ba",
       "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "69fe29a21721f01a637bf251065d9b510ecbe75d5b752fa8f802c02a031b6cf4",
       "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "91216d0e10b2bfa35dfd3cb06b2c5d1a07fc515495caa3d48fe30499689713a2",
       "10-audit/PHASE_F_FILE_COLLISION_REGISTER.csv": "fe588bf0ae53d0aea045617e8765823bbaa5e0aa3c2d3c81a399ed8e0726f6d5",
-      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "f3445054cbba061337d62b9db9080e5fc4094a4d2c9a88b88ffadb894176c4a6",
-      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "17f03c34df21c53e0a06ccb68d3275178ad2680e1afdcb01308ceb1e7fad75cc",
-      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "2f2f3091cc120cd2af842244cd2a71da29d08032feca31550a7bfde05ee6f749",
-      "10-audit/occurrence_dependencies.py": "ba31a16f75807d030f6b41d6fad727ca4215ced5b5f4d8a4a2370872947fbd47",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "521be8654f748c669f5639f4a0ceb58642eb91c1d188659ab970a9692576e3c9",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "6414e8004a30fb0ea6a513c00f80b6b1531c8a6bfaa11061a4542ad93914b00e",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "c669d083a67d13f4744b5a4b7088a1b79cb6fc4c53a466c048e830625b3e8833",
+      "10-audit/occurrence_dependencies.py": "ca00a076dae9b95cbd28aba11ad65907a354dfdcb97200a1300dba4f59e96da9",
       "10-audit/validate_traceability.py": "6ef06cddad5631c1fdf4a44b1b5613606fc1f06e7075380f845c555fe3e8f9ed"
     }
   }
