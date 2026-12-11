@@ -1,0 +1,220 @@
+{
+  "issue": "GEO-0901",
+  "occurrence": "GEO-0901@1.8",
+  "sprint": "1.8",
+  "batch": "7e",
+  "refs": "Refs #172",
+  "task": "tarefa vmpipe 288d7ef4e587",
+  "writer": "Codex/vmpipe",
+  "owner": "Processing",
+  "surface": "PLATFORM e Projects",
+  "status": "IMPLEMENTED_PENDING_CI",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "evidence_cutoff": "2026-12-10T23:37:20Z",
+  "environment": "Sandbox vmpipe, Python 3.12.10 e pnpm 11.15.0 do projeto, com UV_CACHE_DIR em .venv/uv-cache. PostGIS dedicado pendente no CI.",
+  "requirements": [
+    "GEO-0901, ampliação 7e",
+    "ADR-014",
+    "ADR-041",
+    "ADR-043",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "dependencies": [
+    "GEO-0201@1.2",
+    "FOUND-0019@A0.2",
+    "FOUND-0020@A0.2"
+  ],
+  "lineage": "get_tenant retorna a organização do principal autenticado. TenantResolver valida tenant_local para as chaves exatas local e dev-local. O repositório de Projects continua filtrando pelo tenant e pela organização do principal.",
+  "public_contract": "GET e POST /projects com respostas HTTP 200 e 201. Contrato novo N/A porque a alteração é no resolver interno.",
+  "migrations": "N/A",
+  "criteria": {
+    "AC-GEO-0901-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-0901-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-12-10T23:34:21Z",
+      "ended_at": "2026-12-10T23:34:21Z",
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "A ficha do GEO-0901 excedeu o limite de 300 palavras."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/geo/test_geo_0202_configurar_postgresql_postgis.py -k tenant_resolver",
+      "started_at": "2026-12-10T23:34:21Z",
+      "ended_at": "2026-12-10T23:34:21Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Sete casos passaram e dois casos fora do seletor foram desmarcados."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-12-10T23:34:59Z",
+      "ended_at": "2026-12-10T23:34:59Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Regenerou seis projeções após agrupar as operações dos paths web existentes."
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-12-10T23:35:29Z",
+      "ended_at": "2026-12-10T23:36:23Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos nas seis suítes unittest, com um skip. A checagem das projeções documentais passou."
+    },
+    {
+      "command": "GEO0202_TEST_DATABASE=0 .venv/bin/python -m pytest -q -m integration_database tests/contract/api/test_geo_0204_endpoints_de_projeto.py::test_projects_accept_dev_local_tenant",
+      "started_at": "2026-12-10T23:36:41Z",
+      "ended_at": "2026-12-10T23:36:43Z",
+      "exit_code": 0,
+      "status": "NOT_EXECUTED",
+      "summary": "O seletor coletou um caso e o pulou sem o opt-in do PostGIS. Houve um aviso de depreciação do TestClient."
+    },
+    {
+      "command": "make lint",
+      "started_at": "2026-12-10T23:36:41Z",
+      "ended_at": "2026-12-10T23:36:47Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram."
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-12-10T23:36:41Z",
+      "ended_at": "2026-12-10T23:36:45Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "mypy e TypeScript passaram."
+    },
+    {
+      "command": ".venv/bin/ruff format --check infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py tests/geo/test_geo_0202_configurar_postgresql_postgis.py tests/contract/api/test_geo_0204_endpoints_de_projeto.py",
+      "started_at": "2026-12-10T23:36:41Z",
+      "ended_at": "2026-12-10T23:36:41Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Os três arquivos Python já estavam formatados."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-12-10T23:36:41Z",
+      "ended_at": "2026-12-10T23:36:42Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "A sincronização final não precisou alterar projeções."
+    },
+    {
+      "command": "uv run --no-sync --python 3.12.10 --no-python-downloads --no-managed-python python 10-audit/validate_final_readiness.py --update",
+      "started_at": "2026-12-10T23:36:42Z",
+      "ended_at": "2026-12-10T23:36:43Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "A projeção de prontidão documental foi atualizada e a validação retornou PASS."
+    },
+    {
+      "command": "GEO0202_TEST_DATABASE=1 .venv/bin/python -m pytest -q -m integration_database tests/contract/api/test_geo_0204_endpoints_de_projeto.py::test_projects_accept_dev_local_tenant",
+      "started_at": null,
+      "ended_at": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Requer o PostGIS dedicado do CI."
+    },
+    {
+      "command": ".venv/bin/python -m pytest",
+      "started_at": null,
+      "ended_at": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte pytest completa delegada ao CI conforme F10l."
+    },
+    {
+      "command": "make doctor",
+      "started_at": null,
+      "ended_at": null,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Execução delegada ao CI conforme F10l."
+    }
+  ],
+  "findings": [],
+  "pending": [
+    "Contrato com PostGIS, suíte pytest completa e make doctor no CI do PR."
+  ],
+  "next_owner": "vmpipe para publicação com Refs #172 e execução do CI.",
+  "rollback": "Reverter o diff isolado antes de integrar. Após a integração, reverter o código em branch dedicada com review e preservar esta evidência.",
+  "branch": "vmpipe/288d7ef4e587",
+  "baseline_sha": "61ec530aed833cbc996920e1407437253fab78bf",
+  "changed_files": [
+    "08-delivery/briefs/GEO-0901@1.8.md",
+    "08-delivery/file-plans/GEO-0901.md",
+    "08-delivery/issues/GEO-0901.md",
+    "08-delivery/test-plans/GEO-0901.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0901/1.8/tenant-dev-local.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py",
+    "tests/contract/api/test_geo_0204_endpoints_de_projeto.py",
+    "tests/geo/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "sha256": {
+    "infra/postgres/adapters/geo_0202_configurar_postgresql_postgis.py": "c68196ffe89ebacdcf4b9908b5ad0669c4cf0178ede1190e519d5179b9aec334",
+    "tests/contract/api/test_geo_0204_endpoints_de_projeto.py": "922984bdb0b00c2ae9c275af28c43338a7e39bce8b36175beeba2dbd07dff314",
+    "tests/geo/test_geo_0202_configurar_postgresql_postgis.py": "92e06db6fa48bba60ba5f29e0ed6dcba7cdd358f82dda32ef1428d26ce59e7a5"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3318,
+      "after": 3322,
+      "reason": "Quatro novos paths no plano."
+    },
+    "phase_f_admin_rows": {
+      "before": 1931,
+      "after": 1935,
+      "reason": "Os quatro novos paths são classificados como PHASE_F_ADMIN."
+    },
+    "delivery_items": {
+      "before": 1104,
+      "after": 1104,
+      "reason": "Os novos paths pertencem à categoria administrativa."
+    },
+    "evidence_rows": {
+      "before": 283,
+      "after": 283,
+      "reason": "A evidência complementar integra PHASE_F_ADMIN."
+    },
+    "file_collision_paths": {
+      "before": 75,
+      "after": 75,
+      "reason": "O registro de colisões considera os paths DELIVERY."
+    },
+    "repository_files": {
+      "before": 2520,
+      "after": 2521,
+      "reason": "A evidência é o único arquivo novo."
+    },
+    "json_files_checked": {
+      "before": 547,
+      "after": 548,
+      "reason": "A nova evidência usa JSON."
+    },
+    "csv_files_checked": {
+      "before": 44,
+      "after": 44,
+      "reason": "O CSV do file plan foi regenerado no caminho existente."
+    },
+    "markdown_links_checked": {
+      "before": 3445,
+      "after": 3448,
+      "reason": "Issue, file plan e test plan acrescentam um link cada para a evidência."
+    }
+  }
+}

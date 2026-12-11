@@ -105,6 +105,24 @@ def test_rejects_out_of_bounds_pagination(authenticated_client: TestClient, quer
 @pytest.mark.skipif(
     os.getenv("GEO0202_TEST_DATABASE") != "1", reason="requires the dedicated CI PostGIS database"
 )
+def test_projects_accept_dev_local_tenant(monkeypatch: pytest.MonkeyPatch) -> None:
+    setup.bootstrap()
+    monkeypatch.setitem(
+        app.dependency_overrides, get_principal, lambda: Principal("dev-local", "dev-local")
+    )
+    monkeypatch.setitem(app.dependency_overrides, get_tenant, lambda: "dev-local")
+    client = TestClient(app, headers={"X-Tenant-ID": "outro"})
+    params = {"tenant_id": "outro"}
+
+    assert client.get("/projects", params=params).status_code == 200
+    created = client.post("/projects", params=params, json={"name": "Projeto local"})
+    assert created.status_code == 201
+
+
+@pytest.mark.integration_database
+@pytest.mark.skipif(
+    os.getenv("GEO0202_TEST_DATABASE") != "1", reason="requires the dedicated CI PostGIS database"
+)
 def test_project_lifecycle_and_scope(
     authenticated_client: TestClient, principal: Principal
 ) -> None:
