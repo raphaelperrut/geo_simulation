@@ -195,3 +195,32 @@ class SegmentationService:
                 return artifact
             evaluated.append((backend.capability_manifest_id, reason))
         raise NoAdmittedBackendError(evaluated)
+
+
+def user_mask_capability_manifest() -> dict[str, object]:
+    """Published capability record (capability-registry schema) for UserMaskBackend.
+
+    Plain data: the AI context consumes it through the published contract, never by import.
+    """
+    return {
+        "schema_version": "1.1.0",
+        "capability_manifest_id": USER_MASK_CAPABILITY_MANIFEST_ID,
+        "backend_id": BACKEND_ID,
+        "model_manifest_id": USER_MASK_MODEL_MANIFEST_ID,
+        "supported_operations": [CAPABILITY],
+        "supported_modalities": ["RASTER", "MASK"],
+        "supports_mask": True,
+        "supports_scribble": False,
+        "supports_reference_images": False,
+        "maximum_pixels": MAX_MASK_SIDE * MAX_MASK_SIDE,
+        "required_vram_mb": 0,
+        "supported_dtypes": ["runtime-defined"],
+        "license_status": "APPROVED",
+        "production_status": "EXPERIMENTAL",
+        "quality_profile": "user-mask-passthrough-v1",
+        "timeout_profile": "local-deterministic",
+        # Registry schema needs tenant ids of >= 8 chars, so "local" is not publishable;
+        # the service itself still admits both ALLOWED_TENANTS.
+        "tenant_allowlist": [t for t in ALLOWED_TENANTS if len(t) >= 8],
+        "published_at": "2026-12-11T00:00:00Z",
+    }

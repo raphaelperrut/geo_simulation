@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-0801",
+  "github_issue": 176,
+  "occurrence": "GEO-0801@1.9",
+  "sprint": "1.9",
+  "task": "tarefa vmpipe 387555aa0720",
+  "writer": "Claude/vmpipe",
+  "owner": "Segmentation",
+  "role": "ENABLING_SLICE",
+  "closure_authority": false,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #176",
+  "baseline_sha": "79d51c7a7b50c420554413808f0fae08c0f6d348",
+  "branch": "vmpipe/387555aa0720",
+  "lineage": "vmpipe:387555aa0720:GEO-0801@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "normative_exception": "ADR-081: na 1.9 o backend é passthrough/normalização da máscara aprovada no GEO-0703 (UserMaskBackend), não segmentação. SAM/SAMGeo não implementado nem registrado; segue em GEO-0801@2.3.",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "uv": "uv 0.11.29",
+    "pnpm_pin": "11.15.0"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-0801@1.9.md",
+    "08-delivery/briefs/GEO-0801@2.3.md",
+    "08-delivery/file-plans/GEO-0801.md",
+    "08-delivery/issues/GEO-0801.md",
+    "08-delivery/issues/GEO-1003.md",
+    "08-delivery/test-plans/GEO-0801.md",
+    "08-delivery/test-plans/GEO-1003.md",
+    "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-0801/1.9/model-manifest.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "10-audit/tests/test_occurrence_dependencies.py",
+    "contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py",
+    "contexts/segmentation/application/geo_0801_segmentation_service.py",
+    "contexts/segmentation/tests/conformance/test_geo_0801_segmentation_service.py"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "08-delivery/briefs/GEO-0801@1.9.md": "17c1c3b819a4ef891c6a1002478be4cbc72ab245e6f39bee96ba6ffac23588c7",
+      "08-delivery/briefs/GEO-0801@2.3.md": "e6b59d7c62f9376e17203165fa15e7be217ad95a93b11e140ac01f2a04de2eb2",
+      "08-delivery/file-plans/GEO-0801.md": "50fc81d2d690b11424ec8ef4d6f03e5d2703c630db0c9132714cf7f08503f136",
+      "08-delivery/issues/GEO-0801.md": "1050a93fcf1f3d40f0f1071e4da4ff0ab79baf19e9a30d8ae0682587894977c4",
+      "08-delivery/issues/GEO-1003.md": "955919494a3944e8780800b76ecc0d2e39071d67091a7ee76c756252a05bd9c7",
+      "08-delivery/test-plans/GEO-0801.md": "e66885f38c2f28aa30b3d3640429f980fcf2029729945a8b81527f58671b361c",
+      "08-delivery/test-plans/GEO-1003.md": "bc378ba2a326f5fabd865f3ccfba4d1855917f79ddce268d811e3da9519e30fc",
+      "10-audit/PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv": "b15ed9fa6d464b6b2cf03f159c95752c887a5fca2c76e627abba856a6c8042aa",
+      "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv": "c7face991cfb4e5522a511a4117ed4de1fb22d9dea7c0f7631d17d97a4ad1044",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "c1df19d4b2c039c01801bb1bc56d0285c7bd7eeda8b8eb575d7b2622d6e5ef82",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "90c9f6a2484b9b4daced41429e99a9191ceab4d5888a4031b102f9a5a7e580c4",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "20b30f1d5b362319ae593418290d30769bbb92bc3b45808d1c047a910016d9ca",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "7ea9579cf01fbcbf1108de422529ca47da94b4896e30bc14d5e34a92c572c1ef",
+      "10-audit/architecture-doctor.json": "27c0abe75315519b35d3d6a34e73ffaef5abe12fe45f2e90d19a74b0f54458ae",
+      "10-audit/evidence/GEO-0801/1.9/model-manifest.json": "d3c89977e26d3ca32402a8a096f616e78a08c6ebefb0f897c9cf1145e0821532",
+      "10-audit/final-readiness-validation.json": "f79bb84a77180ae4c7314e75201e4227a4c173f9414bee7e6d4c17c80f9cee71",
+      "10-audit/occurrence_dependencies.py": "2939368fdce4db6f3486db1cc9b57850257590b84b0025504d76f7dc063a3638",
+      "10-audit/phase-f-validation.json": "5646cc0a5d99e252af40459049ad26b2e2aaf77282224212b8e0b5ac4b491d80",
+      "10-audit/tests/test_occurrence_dependencies.py": "9a205cbb45fcabf89c03f47d76be69e5cd958eea9f40f6c3746db070f0be51ec",
+      "contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py": "7bba96660f372ea23c9ca904eb6d4754cc21b1a4b848c666f866f8afb66226d8",
+      "contexts/segmentation/application/geo_0801_segmentation_service.py": "fd53ff79ee89d2a8d00d17539fe60bc9f410b82e62791b9af0e9ef6246e986f8",
+      "contexts/segmentation/tests/conformance/test_geo_0801_segmentation_service.py": "7504d8831cfd2a2fc9114923cb33c0a14a02ca28c8f85bb92cadd41243af520a"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:43:19Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:43:24Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Success: no issues found in 340 source files"
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:43:27Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "}"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/segmentation/tests contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:44:19Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "16 passed in 0.11s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance contexts/ai",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:44:20Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "202 passed, 16 deselected in 1.06s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/ai contexts/segmentation",
+      "executed": true,
+      "executed_at_utc": "2026-12-11T22:44:21Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "2 passed, 229 deselected in 0.51s"
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Não executado no sandbox (F10l); o CI do PR é a evidência."
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "Não executado no sandbox (F10l); o CI do PR é a evidência."
+    }
+  ],
+  "gates": {
+    "GATE-04": "PASS",
+    "GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-0801-FR-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "SegmentationService com port local SegmentationBackend, UserMaskBackend (dimensões vs patch, binária, não vazia), lineage com hash real/backend_id/model_version; 13 testes em contexts/segmentation/tests."
+    },
+    {
+      "criterion_id": "AC-GEO-0801-GATE-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Escopo da 1.9 coberto; SAM fora de escopo."
+    },
+    {
+      "criterion_id": "AC-GEO-0801-GATE-02",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "make lint/typecheck/test e seletores da issue exit 0; suíte completa e doctor PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-0801-GATE-03",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Issue, file plan, test plan, brief e dependências de GEO-1003 atualizados."
+    },
+    {
+      "criterion_id": "AC-GEO-0801-GATE-04",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Hashes reais e comandos registrados."
+    },
+    {
+      "criterion_id": "AC-GEO-0801-GATE-05",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "WAIVED_BY_OWNER_SOLO_DEV (ADR-084)."
+    }
+  ],
+  "verdicts": [
+    {
+      "criterion": "MaskPlan nunca é Mask Artifact",
+      "verdict": "PASS",
+      "expected": "MaskPlanIsNotMaskArtifactError / NoAdmittedBackendError",
+      "observed": "test_mask_plan_is_never_a_mask_artifact passou"
+    },
+    {
+      "criterion": "Máscara vazia = erro de domínio",
+      "verdict": "PASS",
+      "expected": "EmptyMaskError",
+      "observed": "test_empty_mask_is_explicit_domain_error passou"
+    },
+    {
+      "criterion": "Dimensões ≠ patch (1px e >4096), não binária, tenant fora, sem backend",
+      "verdict": "PASS",
+      "expected": "MaskDimensionMismatchError/NonBinaryMaskError/TenantNotAllowedError/NoAdmittedBackendError",
+      "observed": "testes de borda passaram"
+    },
+    {
+      "criterion": "Capability válida no schema do registry (no-model-user-mask, EXPERIMENTAL, SegmentationBackend)",
+      "verdict": "PASS",
+      "expected": "schema válido",
+      "observed": "test_manifest_validates_against_registry_schema passou; tenant_allowlist publicado só com dev-local (schema exige minLength 8)"
+    },
+    {
+      "criterion": "ExecutionPlan planner→mask.segment.v1→prompt→image.edit.v1 aceito sem exceção ADR-031",
+      "verdict": "PASS",
+      "expected": "validate_execution_plan_record sem erro",
+      "observed": "teste de integração passou"
+    }
+  ],
+  "handoff": {
+    "summary": "SegmentationService + port local + UserMaskBackend + capability mask.segment.v1 (no-model-user-mask).",
+    "migrations": "N/A",
+    "open_findings": "tenant 'local' não publicável no registry (schema minLength 8); suíte completa e doctor no CI.",
+    "next_owner": "vmpipe para publicação e CI; GEO-0801@2.3 para SAM/SAMGeo.",
+    "rollback": "Pré-merge, descartar o diff; pós-merge, git revert do commit; sem migração."
+  }
+}
