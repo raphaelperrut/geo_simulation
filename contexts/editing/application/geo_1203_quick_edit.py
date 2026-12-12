@@ -601,6 +601,23 @@ class QuickEditService:
         self._replace(session, updated)
         return updated
 
+    def variation_image(
+        self, session_id: str, tenant_id: str, principal_id: str, index: int
+    ) -> tuple[bytes, int, int]:
+        """Return ``(rgb, width, height)`` of a pending variation; ownership (404) comes first."""
+        session = self._owned(session_id, tenant_id, principal_id)
+        if session.state != SESSION_AWAITING_CHOICE:
+            raise InvalidSessionStateError("session already decided")
+        if type(index) is not int or not 0 <= index < len(session.variations):
+            raise VariationIndexOutOfRangeError(f"index must be 0..{len(session.variations) - 1}")
+        image = session.variations[index].image
+        if image is None:
+            raise InvalidSessionStateError("variation has no image")
+        width, height = session.base.width, session.base.height
+        if width <= 0 or height <= 0 or len(image) != 3 * width * height:
+            raise BaseIntegrityError("variation image does not match the base geometry")
+        return image, width, height
+
     def rollback(self, session_id: str, tenant_id: str, principal_id: str) -> QuickEditSession:
         session = self._owned(session_id, tenant_id, principal_id)
         if session.state != SESSION_APPLIED or session.overlay is None:

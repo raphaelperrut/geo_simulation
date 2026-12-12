@@ -3366,7 +3366,7 @@
         },
         "responses": {
           "501": {
-            "description": "Edição ainda não disponível.",
+            "description": "Edi\u00e7\u00e3o ainda n\u00e3o dispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3484,7 +3484,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3602,7 +3602,7 @@
             }
           },
           "404": {
-            "description": "Fonte não encontrada.",
+            "description": "Fonte n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3661,7 +3661,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3821,7 +3821,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3880,7 +3880,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3939,7 +3939,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3998,7 +3998,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4057,7 +4057,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4116,7 +4116,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4175,7 +4175,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4345,7 +4345,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4404,7 +4404,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4463,7 +4463,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4522,7 +4522,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4581,7 +4581,7 @@
             }
           },
           "409": {
-            "description": "Texto de licença divergente.",
+            "description": "Texto de licen\u00e7a divergente.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4741,7 +4741,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4800,7 +4800,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4859,7 +4859,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4918,7 +4918,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -4977,7 +4977,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5036,7 +5036,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5095,7 +5095,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5245,7 +5245,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5304,7 +5304,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5363,7 +5363,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5422,7 +5422,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5481,7 +5481,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5540,7 +5540,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -5599,7 +5599,518 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quick-edits/{session_id}/variations/{index}/image": {
+      "get": {
+        "tags": [
+          "quick-edit"
+        ],
+        "summary": "Variation Image",
+        "operationId": "variation_image_quick_edits__session_id__variations__index__image_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imagem PNG da varia\u00e7\u00e3o.",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6141,7 +6652,7 @@
         },
         "responses": {
           "501": {
-            "description": "Edição ainda não disponível.",
+            "description": "Edi\u00e7\u00e3o ainda n\u00e3o dispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6259,7 +6770,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6377,7 +6888,7 @@
             }
           },
           "404": {
-            "description": "Fonte não encontrada.",
+            "description": "Fonte n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6436,7 +6947,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6596,7 +7107,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6655,7 +7166,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6714,7 +7225,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6773,7 +7284,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6832,7 +7343,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6891,7 +7402,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -6950,7 +7461,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7120,7 +7631,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7179,7 +7690,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7238,7 +7749,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7297,7 +7808,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7356,7 +7867,7 @@
             }
           },
           "409": {
-            "description": "Texto de licença divergente.",
+            "description": "Texto de licen\u00e7a divergente.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7516,7 +8027,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7575,7 +8086,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7634,7 +8145,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7693,7 +8204,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7752,7 +8263,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7811,7 +8322,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -7870,7 +8381,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8020,7 +8531,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8079,7 +8590,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8138,7 +8649,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8197,7 +8708,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8256,7 +8767,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8315,7 +8826,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8374,7 +8885,518 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quick-edits/{session_id}/variations/{index}/image": {
+      "get": {
+        "tags": [
+          "quick-edit"
+        ],
+        "summary": "Variation Image",
+        "operationId": "variation_image_api_v1_quick_edits__session_id__variations__index__image_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imagem PNG da varia\u00e7\u00e3o.",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -8916,7 +9938,7 @@
         },
         "responses": {
           "501": {
-            "description": "Edição ainda não disponível.",
+            "description": "Edi\u00e7\u00e3o ainda n\u00e3o dispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9034,7 +10056,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9152,7 +10174,7 @@
             }
           },
           "404": {
-            "description": "Fonte não encontrada.",
+            "description": "Fonte n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9211,7 +10233,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9371,7 +10393,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9430,7 +10452,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9489,7 +10511,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9548,7 +10570,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9607,7 +10629,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9666,7 +10688,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9725,7 +10747,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9895,7 +10917,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -9954,7 +10976,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10013,7 +11035,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10072,7 +11094,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10131,7 +11153,7 @@
             }
           },
           "409": {
-            "description": "Texto de licença divergente.",
+            "description": "Texto de licen\u00e7a divergente.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10291,7 +11313,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10350,7 +11372,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10409,7 +11431,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10468,7 +11490,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10527,7 +11549,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10586,7 +11608,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10645,7 +11667,7 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10795,7 +11817,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10854,7 +11876,7 @@
             }
           },
           "403": {
-            "description": "Acesso negado ou licença não atestada.",
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10913,7 +11935,7 @@
             }
           },
           "404": {
-            "description": "Entrada ou sessão não encontrada.",
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -10972,7 +11994,7 @@
             }
           },
           "409": {
-            "description": "Estado de sessão inválido.",
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11031,7 +12053,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou recusa tipada do roteador.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11090,7 +12112,7 @@
             }
           },
           "501": {
-            "description": "Quick Edit não configurado neste worker.",
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11149,7 +12171,518 @@
             }
           },
           "502": {
-            "description": "Falha do backend de edição.",
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/quick-edits/{session_id}/variations/{index}/image": {
+      "get": {
+        "tags": [
+          "quick-edit"
+        ],
+        "summary": "Variation Image",
+        "operationId": "variation_image_v1_quick_edits__session_id__variations__index__image_get",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2,
+              "minimum": 0,
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imagem PNG da varia\u00e7\u00e3o.",
+            "content": {
+              "image/png": {}
+            }
+          },
+          "default": {
+            "description": "Erro HTTP conforme RFC 9457",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Acesso negado ou licen\u00e7a n\u00e3o atestada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Entrada ou sess\u00e3o n\u00e3o encontrada.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Estado de sess\u00e3o inv\u00e1lido.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou recusa tipada do roteador.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "Quick Edit n\u00e3o configurado neste worker.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "additionalProperties": false,
+                  "description": "Resposta HTTP de erro conforme FOUND-0051 (RFC 9457).",
+                  "properties": {
+                    "type": {
+                      "pattern": "^urn:geosim:problem:v[0-9]+:[a-z][a-z0-9_.-]*$",
+                      "title": "Type",
+                      "type": "string"
+                    },
+                    "title": {
+                      "maxLength": 200,
+                      "title": "Title",
+                      "type": "string"
+                    },
+                    "status": {
+                      "maximum": 599,
+                      "minimum": 400,
+                      "title": "Status",
+                      "type": "integer"
+                    },
+                    "code": {
+                      "pattern": "^[A-Z][A-Z0-9_]*$",
+                      "title": "Code",
+                      "type": "string"
+                    },
+                    "correlation_id": {
+                      "pattern": "^[a-z]{2,6}_[0-9A-Za-z]{8,64}$",
+                      "title": "Correlation Id",
+                      "type": "string"
+                    },
+                    "detail": {
+                      "maxLength": 500,
+                      "title": "Detail",
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "default": false,
+                      "title": "Retryable",
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "correlation_id",
+                    "detail"
+                  ],
+                  "title": "ProblemDetails",
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Falha do backend de edi\u00e7\u00e3o.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11409,7 +12942,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11527,7 +13060,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11746,7 +13279,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11805,7 +13338,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou AOI acima de 1024 tiles.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou AOI acima de 1024 tiles.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11864,7 +13397,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11923,7 +13456,7 @@
             }
           },
           "400": {
-            "description": "AOI inválida.",
+            "description": "AOI inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -11982,7 +13515,7 @@
             }
           },
           "403": {
-            "description": "Cache não permitido para a fonte.",
+            "description": "Cache n\u00e3o permitido para a fonte.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12041,7 +13574,7 @@
             }
           },
           "429": {
-            "description": "Já existe pré-carga ativa para o tenant.",
+            "description": "J\u00e1 existe pr\u00e9-carga ativa para o tenant.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12200,7 +13733,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12259,7 +13792,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12318,7 +13851,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12377,7 +13910,7 @@
             }
           },
           "404": {
-            "description": "Pré-carga inexistente ou fora do tenant/projeto.",
+            "description": "Pr\u00e9-carga inexistente ou fora do tenant/projeto.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12516,7 +14049,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12575,7 +14108,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12634,7 +14167,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -12894,7 +14427,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13012,7 +14545,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13231,7 +14764,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13290,7 +14823,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou AOI acima de 1024 tiles.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou AOI acima de 1024 tiles.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13349,7 +14882,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13408,7 +14941,7 @@
             }
           },
           "400": {
-            "description": "AOI inválida.",
+            "description": "AOI inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13467,7 +15000,7 @@
             }
           },
           "403": {
-            "description": "Cache não permitido para a fonte.",
+            "description": "Cache n\u00e3o permitido para a fonte.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13526,7 +15059,7 @@
             }
           },
           "429": {
-            "description": "Já existe pré-carga ativa para o tenant.",
+            "description": "J\u00e1 existe pr\u00e9-carga ativa para o tenant.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13685,7 +15218,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13744,7 +15277,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13803,7 +15336,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -13862,7 +15395,7 @@
             }
           },
           "404": {
-            "description": "Pré-carga inexistente ou fora do tenant/projeto.",
+            "description": "Pr\u00e9-carga inexistente ou fora do tenant/projeto.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14001,7 +15534,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14060,7 +15593,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14119,7 +15652,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14379,7 +15912,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14497,7 +16030,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14716,7 +16249,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14775,7 +16308,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida ou AOI acima de 1024 tiles.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida ou AOI acima de 1024 tiles.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14834,7 +16367,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14893,7 +16426,7 @@
             }
           },
           "400": {
-            "description": "AOI inválida.",
+            "description": "AOI inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -14952,7 +16485,7 @@
             }
           },
           "403": {
-            "description": "Cache não permitido para a fonte.",
+            "description": "Cache n\u00e3o permitido para a fonte.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15011,7 +16544,7 @@
             }
           },
           "429": {
-            "description": "Já existe pré-carga ativa para o tenant.",
+            "description": "J\u00e1 existe pr\u00e9-carga ativa para o tenant.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15170,7 +16703,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15229,7 +16762,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15288,7 +16821,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15347,7 +16880,7 @@
             }
           },
           "404": {
-            "description": "Pré-carga inexistente ou fora do tenant/projeto.",
+            "description": "Pr\u00e9-carga inexistente ou fora do tenant/projeto.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15486,7 +17019,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15545,7 +17078,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15604,7 +17137,7 @@
             }
           },
           "503": {
-            "description": "Cache da AOI não configurado ou indisponível.",
+            "description": "Cache da AOI n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15765,7 +17298,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15824,7 +17357,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -15883,7 +17416,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16309,7 +17842,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16368,7 +17901,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16427,7 +17960,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16647,7 +18180,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16706,7 +18239,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16765,7 +18298,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -16883,7 +18416,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17044,7 +18577,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17103,7 +18636,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17162,7 +18695,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17280,7 +18813,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17388,7 +18921,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Fluxo SSE: evento `progress` com `id` igual à versão do job, comentário de heartbeat a cada 15 s; fecha no estado terminal ou na duração máxima.",
+            "description": "Fluxo SSE: evento `progress` com `id` igual \u00e0 vers\u00e3o do job, coment\u00e1rio de heartbeat a cada 15 s; fecha no estado terminal ou na dura\u00e7\u00e3o m\u00e1xima.",
             "content": {
               "text/event-stream": {
                 "schema": {
@@ -17458,7 +18991,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17576,7 +19109,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17635,7 +19168,7 @@
             }
           },
           "429": {
-            "description": "Limite de conexões SSE simultâneas do tenant excedido.",
+            "description": "Limite de conex\u00f5es SSE simult\u00e2neas do tenant excedido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17694,7 +19227,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17855,7 +19388,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17914,7 +19447,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -17973,7 +19506,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18399,7 +19932,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18458,7 +19991,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18517,7 +20050,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18737,7 +20270,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18796,7 +20329,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18855,7 +20388,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -18973,7 +20506,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19134,7 +20667,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19193,7 +20726,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19252,7 +20785,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19370,7 +20903,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19478,7 +21011,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Fluxo SSE: evento `progress` com `id` igual à versão do job, comentário de heartbeat a cada 15 s; fecha no estado terminal ou na duração máxima.",
+            "description": "Fluxo SSE: evento `progress` com `id` igual \u00e0 vers\u00e3o do job, coment\u00e1rio de heartbeat a cada 15 s; fecha no estado terminal ou na dura\u00e7\u00e3o m\u00e1xima.",
             "content": {
               "text/event-stream": {
                 "schema": {
@@ -19548,7 +21081,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19666,7 +21199,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19725,7 +21258,7 @@
             }
           },
           "429": {
-            "description": "Limite de conexões SSE simultâneas do tenant excedido.",
+            "description": "Limite de conex\u00f5es SSE simult\u00e2neas do tenant excedido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19784,7 +21317,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -19945,7 +21478,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20004,7 +21537,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20063,7 +21596,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20489,7 +22022,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20548,7 +22081,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20607,7 +22140,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20827,7 +22360,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20886,7 +22419,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -20945,7 +22478,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21063,7 +22596,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21224,7 +22757,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21283,7 +22816,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21342,7 +22875,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21460,7 +22993,7 @@
             }
           },
           "409": {
-            "description": "Ação não permitida no estado atual do job.",
+            "description": "A\u00e7\u00e3o n\u00e3o permitida no estado atual do job.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21568,7 +23101,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Fluxo SSE: evento `progress` com `id` igual à versão do job, comentário de heartbeat a cada 15 s; fecha no estado terminal ou na duração máxima.",
+            "description": "Fluxo SSE: evento `progress` com `id` igual \u00e0 vers\u00e3o do job, coment\u00e1rio de heartbeat a cada 15 s; fecha no estado terminal ou na dura\u00e7\u00e3o m\u00e1xima.",
             "content": {
               "text/event-stream": {
                 "schema": {
@@ -21638,7 +23171,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21756,7 +23289,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21815,7 +23348,7 @@
             }
           },
           "429": {
-            "description": "Limite de conexões SSE simultâneas do tenant excedido.",
+            "description": "Limite de conex\u00f5es SSE simult\u00e2neas do tenant excedido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -21874,7 +23407,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22052,7 +23585,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22111,7 +23644,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22170,7 +23703,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22512,7 +24045,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22571,7 +24104,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22630,7 +24163,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22866,7 +24399,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22925,7 +24458,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -22984,7 +24517,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23102,7 +24635,7 @@
             }
           },
           "500": {
-            "description": "Artefato divergente do registro; nenhum conteúdo é servido.",
+            "description": "Artefato divergente do registro; nenhum conte\u00fado \u00e9 servido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23253,7 +24786,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23312,7 +24845,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23371,7 +24904,7 @@
             }
           },
           "503": {
-            "description": "Raiz de artefatos ausente ou inválida.",
+            "description": "Raiz de artefatos ausente ou inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23489,7 +25022,7 @@
             }
           },
           "500": {
-            "description": "Falha interna na limpeza de prévias.",
+            "description": "Falha interna na limpeza de pr\u00e9vias.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23667,7 +25200,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23726,7 +25259,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -23785,7 +25318,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24127,7 +25660,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24186,7 +25719,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24245,7 +25778,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24481,7 +26014,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24540,7 +26073,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24599,7 +26132,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24717,7 +26250,7 @@
             }
           },
           "500": {
-            "description": "Artefato divergente do registro; nenhum conteúdo é servido.",
+            "description": "Artefato divergente do registro; nenhum conte\u00fado \u00e9 servido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24868,7 +26401,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24927,7 +26460,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -24986,7 +26519,7 @@
             }
           },
           "503": {
-            "description": "Raiz de artefatos ausente ou inválida.",
+            "description": "Raiz de artefatos ausente ou inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25104,7 +26637,7 @@
             }
           },
           "500": {
-            "description": "Falha interna na limpeza de prévias.",
+            "description": "Falha interna na limpeza de pr\u00e9vias.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25282,7 +26815,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25341,7 +26874,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25400,7 +26933,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25742,7 +27275,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25801,7 +27334,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -25860,7 +27393,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26096,7 +27629,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26155,7 +27688,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26214,7 +27747,7 @@
             }
           },
           "503": {
-            "description": "Fila de jobs ou banco não configurado ou indisponível.",
+            "description": "Fila de jobs ou banco n\u00e3o configurado ou indispon\u00edvel.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26332,7 +27865,7 @@
             }
           },
           "500": {
-            "description": "Artefato divergente do registro; nenhum conteúdo é servido.",
+            "description": "Artefato divergente do registro; nenhum conte\u00fado \u00e9 servido.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26483,7 +28016,7 @@
             }
           },
           "401": {
-            "description": "Autenticação necessária.",
+            "description": "Autentica\u00e7\u00e3o necess\u00e1ria.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26542,7 +28075,7 @@
             }
           },
           "422": {
-            "description": "Requisição inválida.",
+            "description": "Requisi\u00e7\u00e3o inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26601,7 +28134,7 @@
             }
           },
           "503": {
-            "description": "Raiz de artefatos ausente ou inválida.",
+            "description": "Raiz de artefatos ausente ou inv\u00e1lida.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -26719,7 +28252,7 @@
             }
           },
           "500": {
-            "description": "Falha interna na limpeza de prévias.",
+            "description": "Falha interna na limpeza de pr\u00e9vias.",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -27019,7 +28552,7 @@
           "timestamp"
         ],
         "title": "HealthResponse",
-        "description": "Resposta do healthcheck: estado, versão da API e timestamp UTC (RFC 3339)."
+        "description": "Resposta do healthcheck: estado, vers\u00e3o da API e timestamp UTC (RFC 3339)."
       },
       "JobAccepted": {
         "properties": {
@@ -27617,7 +29150,7 @@
           },
           "base_id": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{8,64}$",
+            "pattern": "^(?:geo-xyz|[A-Za-z0-9_-]{8,64})$",
             "title": "Base Id"
           },
           "mask_id": {
@@ -27773,7 +29306,7 @@
           "url"
         ],
         "title": "RemoteSourceCreate",
-        "description": "Cadastro remoto com validação sintática. O gateway verifica a rede."
+        "description": "Cadastro remoto com valida\u00e7\u00e3o sint\u00e1tica. O gateway verifica a rede."
       },
       "RunCreate": {
         "properties": {
