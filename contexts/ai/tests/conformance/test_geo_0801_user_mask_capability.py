@@ -34,7 +34,7 @@ MANIFEST: dict[str, Any] = {
     "production_status": "EXPERIMENTAL",
     "quality_profile": "user-mask-passthrough-v1",
     "timeout_profile": "local-deterministic",
-    "tenant_allowlist": ["dev-local"],
+    "tenant_allowlist": [],  # empty on purpose (owner decision); schema intact
     "published_at": "2026-12-11T00:00:00Z",
 }
 
@@ -48,20 +48,22 @@ def test_manifest_validates_against_registry_schema() -> None:
     assert capability.model_manifest_id == "no-model-user-mask"
 
 
-def test_experimental_and_tenant_scoped() -> None:
+def test_experimental_and_open_allowlist_is_intentional() -> None:
     capability = capability_from_record(MANIFEST)
+    assert capability.tenant_allowlist == ()  # no model, no network; isolation is elsewhere
 
     def query(tenant: str, status: tuple[str, ...]) -> CapabilityQuery:
         return CapabilityQuery(
             "mask.segment.v1", tenant, ("APPROVED",), status, 0, 1, ("RASTER", "MASK")
         )
 
-    allowed = filter_capabilities([capability], query("dev-local", ("EXPERIMENTAL",)))
-    assert "TENANT_ALLOWLIST" not in str(allowed.excluded)
+    # Tenant isolation does NOT come from the registry: the SegmentationService
+    # ALLOWED_TENANTS (local, dev-local) and guard_edit/attestation enforce it server-side.
+    for tenant in ("local", "dev-local", "other"):
+        result = filter_capabilities([capability], query(tenant, ("EXPERIMENTAL",)))
+        assert "TENANT_ALLOWLIST" not in str(result.excluded)
     # EXPERIMENTAL never enters productive routing, whatever the tenant.
     assert not filter_capabilities([capability], query("dev-local", ("PRODUCTION",))).selected
-    result = filter_capabilities([capability], query("other", ("CANARY",)))
-    assert "TENANT_ALLOWLIST" in result.excluded[0][1]
 
 
 def test_valid_plan_with_mask_segment_is_accepted_without_adr_031_exception() -> None:

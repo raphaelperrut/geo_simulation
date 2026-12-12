@@ -1,0 +1,36 @@
+{
+  "issue": "GEO-1203",
+  "occurrence": "GEO-1203@1.9",
+  "lineage": "vmpipe:41de4941e031:GEO-1203@1.9",
+  "recorded_at_utc": "2026-12-12T01:55:00.899472+00:00",
+  "public_manifest": {
+    "status": "NO_NEW_MODEL",
+    "note": "Nenhum modelo novo; Kimi e SAM fora do fluxo."
+  },
+  "reserved_no_model_ids": {
+    "planner_backend_id": "direct-request-planner-v1",
+    "planner_model_manifest_id": "no-model-direct-request",
+    "mask_model_manifest_id": "no-model-user-mask",
+    "assigned_by": "server",
+    "outside_registry_router": true
+  },
+  "registry": {
+    "mask_segment_v1": {
+      "backend_id": "SegmentationBackend",
+      "model_manifest_id": "no-model-user-mask",
+      "maturity": "EXPERIMENTAL",
+      "tenant_allowlist": [],
+      "note": "Lista vazia intencional (decisão do Owner); isolamento por ALLOWED_TENANTS (local, dev-local) e guard_edit/atestado server-side."
+    },
+    "image_edit_v1": {
+      "backend": "QwenImageEditBackend",
+      "execution_eligible": false,
+      "allowlist": "inalterada"
+    }
+  },
+  "real_checkpoint": {
+    "probed": false,
+    "status": "NOT_APPLICABLE"
+  },
+  "execution_result_expected": "RECUSA_TIPADA (MANIFEST_EXECUTION_INELIGIBLE); caminho positivo só em teste com fake de pipeline e manifest elegível local"
+}

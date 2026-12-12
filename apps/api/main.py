@@ -31,6 +31,7 @@ from apps.api.routes.geo_0901_artefatos import router as artifacts_router
 from apps.api.routes.geo_0901_configurar_redis_worker import router as jobs_router
 from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
+from apps.api.routes.geo_1203_quick_edit import router as quick_edit_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
 
@@ -143,6 +144,7 @@ for prefix in ("", "/api/v1", "/v1"):
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(runs_router, prefix=prefix)
     app.include_router(edit_router, prefix=prefix)
+    app.include_router(quick_edit_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(overlay_tiles_router, prefix=prefix)
     app.include_router(aoi_cache_router, prefix=prefix)

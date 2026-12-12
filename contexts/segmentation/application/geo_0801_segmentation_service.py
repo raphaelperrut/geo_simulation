@@ -219,8 +219,11 @@ def user_mask_capability_manifest() -> dict[str, object]:
         "production_status": "EXPERIMENTAL",
         "quality_profile": "user-mask-passthrough-v1",
         "timeout_profile": "local-deterministic",
-        # Registry schema needs tenant ids of >= 8 chars, so "local" is not publishable;
-        # the service itself still admits both ALLOWED_TENANTS.
-        "tenant_allowlist": [t for t in ALLOWED_TENANTS if len(t) >= 8],
+        # EMPTY ON PURPOSE (owner decision, GEO-1203@1.9): the registry schema needs tenant ids
+        # of >= 8 chars, so "local" is not publishable and the schema is not relaxed. This record
+        # has no model and no network; tenant isolation comes from ALLOWED_TENANTS (local,
+        # dev-local) enforced by SegmentationService and from the server-side authorization
+        # (guard_edit + license attestation), never from the registry alone.
+        "tenant_allowlist": [],
         "published_at": "2026-12-11T00:00:00Z",
     }
