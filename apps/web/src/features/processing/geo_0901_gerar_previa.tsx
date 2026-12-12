@@ -12,6 +12,13 @@ interface PreviewPanelProps {
   readonly sourceId?: string | undefined;
   readonly area?: ReadyArea | undefined;
   readonly plan: EditPlan;
+  /** GEO-1203: ids opacos do prepare_preview concluído (patch -> base, mask -> máscara); undefined ao reiniciar. */
+  readonly onInputsReady?: ((inputs: QuickEditInputIds | undefined) => void) | undefined;
+}
+
+export interface QuickEditInputIds {
+  readonly baseId: string;
+  readonly maskId: string;
 }
 
 const INVALID_PREVIEW = "Confira a seleção, a área e os passos do plano.";
@@ -180,7 +187,7 @@ interface PreviewRun {
   readonly result: Submission;
 }
 
-function usePreviewSubmission(request: ReturnType<typeof previewRequest>) {
+function usePreviewSubmission(request: ReturnType<typeof previewRequest>, onReset?: () => void) {
   const creating = useRef(false);
   const [busy, setBusy] = useState(false);
   const [run, setRun] = useState<PreviewRun>();
@@ -190,6 +197,7 @@ function usePreviewSubmission(request: ReturnType<typeof previewRequest>) {
     creating.current = true;
     setBusy(true);
     setRun(undefined);
+    onReset?.();
     try {
       const result = await createPreview(request);
       setRun({ projectId: request.projectId, result });
@@ -202,11 +210,25 @@ function usePreviewSubmission(request: ReturnType<typeof previewRequest>) {
   return { busy, run, generate };
 }
 
-function PreviewJob({ projectId, jobId }: { readonly projectId: string; readonly jobId: string }) {
+function quickEditInputs(view: JobView): QuickEditInputIds | undefined {
+  const idOf = (role: string) => view.artifacts?.find((item) => item.role === role)?.artifact_id;
+  const baseId = idOf("patch");
+  const maskId = idOf("mask");
+  return baseId === undefined || maskId === undefined ? undefined : { baseId, maskId };
+}
+
+interface PreviewJobProps {
+  readonly projectId: string;
+  readonly jobId: string;
+  readonly onInputsReady?: PreviewPanelProps["onInputsReady"];
+}
+
+function PreviewJob({ projectId, jobId, onInputsReady }: PreviewJobProps) {
   const [view, setView] = useState<JobView>();
 
   function updateView(next: JobView) {
     if (next.lifecycle === "failed") console.warn("O processamento da prévia falhou.");
+    if (next.lifecycle === "completed") onInputsReady?.(quickEditInputs(next));
     setView(next);
   }
 
@@ -222,15 +244,15 @@ function PreviewJob({ projectId, jobId }: { readonly projectId: string; readonly
   );
 }
 
-function PreviewResult({ projectId, result }: PreviewRun) {
+function PreviewResult({ projectId, result, onInputsReady }: PreviewRun & Pick<PreviewJobProps, "onInputsReady">) {
   if ("error" in result) return <p className="geo-preview__error" role="alert">{result.error}</p>;
-  return <PreviewJob key={result.jobId} projectId={projectId} jobId={result.jobId} />;
+  return <PreviewJob key={result.jobId} projectId={projectId} jobId={result.jobId} onInputsReady={onInputsReady} />;
 }
 
 export function PreviewPanel(props: PreviewPanelProps) {
   const id = useId();
   const request = previewRequest(props);
-  const { busy, run, generate } = usePreviewSubmission(request);
+  const { busy, run, generate } = usePreviewSubmission(request, () => { props.onInputsReady?.(undefined); });
   const reason = "reason" in request ? request.reason : undefined;
   const unavailable = busy || reason !== undefined;
   const current = run?.projectId === props.projectId ? run : undefined;
@@ -249,7 +271,7 @@ export function PreviewPanel(props: PreviewPanelProps) {
           {busy ? "Enviando o plano de edição." : reason}
         </p>
       </div>
-      {current && <PreviewResult projectId={current.projectId} result={current.result} />}
+      {current && <PreviewResult projectId={current.projectId} result={current.result} onInputsReady={props.onInputsReady} />}
     </section>
   );
 }

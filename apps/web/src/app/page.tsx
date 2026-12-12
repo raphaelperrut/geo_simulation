@@ -8,11 +8,12 @@ import { AppShell } from "../features/platform/geo_0301_criar_app_web";
 import { MaskEditor, type EditPlan } from "../features/editing/geo_0703_editor_de_mascara";
 import { CacheAoiPanel, type ReadyArea } from "../features/editing/geo_0701_cache_aoi_painel";
 import { SelectionTools, type SelectionOutput } from "../features/editing/geo_0701_brush_poligono_e_retangulo";
-import { PreviewPanel } from "../features/processing/geo_0901_gerar_previa";
+import { QuickEditPanel } from "../features/editing/geo_1203_quick_edit";
+import { PreviewPanel, type QuickEditInputIds } from "../features/processing/geo_0901_gerar_previa";
 import { ClearPreviewsPanel } from "../features/processing/geo_0901_limpar_previas";
 import { useActiveProject } from "../features/projects/geo_0901_projeto_ativo";
 import { MapView, parseXyzUrl } from "../features/projects/geo_0302_integrar_mapa";
-import { LayerPanel, useLayerRegistry, type LayerDescriptor, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
+import { LayerPanel, SATELLITE_LAYER_ID, useLayerRegistry, type LayerDescriptor, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
 
 export default function HomePage() {
   const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
@@ -64,6 +65,7 @@ function PreviewWorkflow({ selection, activeBase, zoom }: PreviewWorkflowProps) 
   const project = useActiveProject();
   const [plan, setPlan] = useState<EditPlan>({ steps: [] });
   const [previewVersion, setPreviewVersion] = useState(0);
+  const [quickInputs, setQuickInputs] = useState<QuickEditInputIds>();
   const [prepared, setPrepared] = useState<{
     readonly area: ReadyArea;
     readonly selection: SelectionOutput | undefined;
@@ -84,8 +86,26 @@ function PreviewWorkflow({ selection, activeBase, zoom }: PreviewWorkflowProps) 
       {project.status === "error" && <p role="status">{project.message}</p>}
       <MaskEditor selection={selection} onPlanChange={setPlan} />
       <CacheAoiPanel projectId={projectId} selection={selection} activeBase={activeBase} zoom={zoom} onReady={onReady} />
-      <PreviewPanel key={`${projectId ?? ""}:${String(previewVersion)}`} projectId={projectId} sourceId={sourceId} area={area} plan={plan} />
-      <ClearPreviewsPanel projectId={projectId} onCleared={() => { setPreviewVersion((version) => version + 1); }} />
+      <PreviewPanel key={`${projectId ?? ""}:${String(previewVersion)}`} projectId={projectId} sourceId={sourceId} area={area} plan={plan} onInputsReady={setQuickInputs} />
+      <QuickEditSlot projectId={projectId} sourceId={sourceId} ready={area !== undefined} inputs={quickInputs} />
+      <ClearPreviewsPanel projectId={projectId} onCleared={() => { setPreviewVersion((version) => version + 1); setQuickInputs(undefined); }} />
     </>
+  );
+}
+
+interface QuickEditSlotProps {
+  readonly projectId: string | undefined;
+  readonly sourceId: string | undefined;
+  readonly ready: boolean;
+  readonly inputs: QuickEditInputIds | undefined;
+}
+
+/** base_id/mask_id vêm só do prepare_preview concluído (patch/mask); a licença do dono vale para a fonte Google. */
+function QuickEditSlot({ projectId, sourceId, ready, inputs }: QuickEditSlotProps) {
+  const current = ready ? inputs : undefined;
+  return (
+    <QuickEditPanel key={`${projectId ?? ""}:${sourceId ?? ""}:${current?.baseId ?? ""}:${current?.maskId ?? ""}`}
+      projectId={projectId} sourceId={sourceId} baseId={current?.baseId} maskId={current?.maskId}
+      requiresLicense={sourceId === SATELLITE_LAYER_ID} />
   );
 }
