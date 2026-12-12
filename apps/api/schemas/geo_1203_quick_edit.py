@@ -5,6 +5,7 @@ from typing import Annotated
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 OpaqueId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{8,64}$")]
+LayerBaseId = Annotated[str, StringConstraints(pattern=r"^(?:geo-xyz|[A-Za-z0-9_-]{8,64})$")]
 
 
 class QuickEditRequestV1(BaseModel):
@@ -12,7 +13,7 @@ class QuickEditRequestV1(BaseModel):
 
     instruction: Annotated[str, StringConstraints(min_length=1, max_length=1000)]
     source_id: OpaqueId
-    base_id: OpaqueId
+    base_id: LayerBaseId
     mask_id: OpaqueId
     variations: int = Field(default=1, ge=1, le=3)
 

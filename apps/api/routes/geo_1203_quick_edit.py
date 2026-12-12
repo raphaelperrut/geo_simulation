@@ -6,11 +6,13 @@ The service and the inputs loader are injected on ``app.state`` by the compositi
 (``apps.api.geo_1203_quick_edit_wiring``); without them the endpoints fail closed (501).
 """
 
+import struct
+import zlib
 from typing import Annotated, Any
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi import APIRouter, Depends, Path, Request
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from apps.api.dependencies import Principal, get_principal, get_tenant
@@ -305,3 +307,50 @@ def rollback_quick_edit(
         return _view(service.rollback(session_id, tenant, principal.principal_id))
     except QuickEditError as exc:
         return _error(exc)
+
+
+_PNG_HEADERS = {"Cache-Control": "private, no-store", "Pragma": "no-cache", "Expires": "0"}
+
+
+def _png_chunk(kind: bytes, data: bytes) -> bytes:
+    body = kind + data
+    return struct.pack(">I", len(data)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+
+def _rgb_to_png(rgb: bytes, width: int, height: int) -> bytes:
+    """RGB 8-bit, non-interlaced PNG with no metadata chunks."""
+    stride = 3 * width
+    raw = b"".join(b"\x00" + rgb[y * stride : (y + 1) * stride] for y in range(height))
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + _png_chunk(b"IDAT", zlib.compress(raw))
+        + _png_chunk(b"IEND", b"")
+    )
+
+
+@router.get(
+    "/quick-edits/{session_id}/variations/{index}/image",
+    response_class=Response,
+    responses={
+        **_RESPONSES,
+        200: {"description": "Imagem PNG da variação.", "content": {"image/png": {}}},
+    },
+)
+def variation_image(
+    request: Request,
+    session_id: str,
+    index: Annotated[int, Path(ge=0, le=2)],
+    tenant: Annotated[str, Depends(get_tenant)],
+    principal: Annotated[Principal, Depends(get_principal)],
+) -> Any:
+    service = _service(request)
+    if service is None:
+        return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
+    try:
+        rgb, width, height = service.variation_image(
+            session_id, tenant, principal.principal_id, index
+        )
+    except QuickEditError as exc:
+        return _error(exc)
+    return Response(_rgb_to_png(rgb, width, height), media_type="image/png", headers=_PNG_HEADERS)

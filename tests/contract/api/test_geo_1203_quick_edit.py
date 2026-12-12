@@ -25,10 +25,13 @@ from contexts.editing.adapters.persistence.geo_1203_quick_edit_sessions import (
 )
 from contexts.editing.application.geo_1203_quick_edit import (
     BaseImage,
+    InvalidSessionStateError,
     LicenseDecision,
     LicenseDeniedError,
     PendingQuickEdit,
+    SessionNotFoundError,
     UserMaskInput,
+    VariationIndexOutOfRangeError,
 )
 from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 from workers.main import JobContext, JobFailure, build_quick_edit_handler
@@ -275,10 +278,72 @@ def test_acceptance_rejects_invalid_hash_and_maps_conflict(client: TestClient) -
     )
 
 
+IMAGE_PATH = "/v1/quick-edits/session-0001/variations/0/image"
+
+
+def test_variation_image_unconfigured_is_fail_closed(client: TestClient) -> None:
+    response = client.get(IMAGE_PATH)
+    assert response.status_code == 501 and response.json()["code"] == "QUICK_EDIT_NOT_CONFIGURED"
+
+
+def test_variation_image_returns_metadata_free_png_with_no_store(client: TestClient) -> None:
+    service = Mock()
+    service.variation_image.return_value = (b"\xff\0\0\0\xff\0", 2, 1)
+    app.state.quick_edit_service = service
+    response = client.get(IMAGE_PATH)
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert response.headers["cache-control"] == "private, no-store"
+    assert response.headers["pragma"] == "no-cache" and response.headers["expires"] == "0"
+    assert "etag" not in response.headers and "last-modified" not in response.headers
+    assert response.content.startswith(b"\x89PNG\r\n\x1a\n")
+    assert b"tEXt" not in response.content and b"eXIf" not in response.content
+    service.variation_image.assert_called_once_with("session-0001", "dev-local", "dev-local", 0)
+
+
+@pytest.mark.parametrize(
+    ("error", "status"),
+    [
+        (SessionNotFoundError("x"), 404),
+        (InvalidSessionStateError("x"), 409),
+        (VariationIndexOutOfRangeError("x"), 422),
+    ],
+)
+def test_variation_image_maps_errors(client: TestClient, error: Exception, status: int) -> None:
+    service = Mock()
+    service.variation_image.side_effect = error
+    app.state.quick_edit_service = service
+    assert client.get(IMAGE_PATH).status_code == status
+
+
+@pytest.mark.parametrize("index", ["-1", "abc", "1.5"])
+def test_variation_image_rejects_invalid_index(client: TestClient, index: str) -> None:
+    service = Mock()
+    app.state.quick_edit_service = service
+    response = client.get(f"/v1/quick-edits/session-0001/variations/{index}/image")
+    assert response.status_code == 422
+    service.variation_image.assert_not_called()
+
+
+def test_base_id_accepts_xyz_layer_but_loader_decides(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(routes, "get_job_service", Mock())
+    app.state.quick_edit_inputs, app.state.quick_edit_service = Inputs(found=False), Mock()
+    assert client.post(PATH, json=BODY | {"base_id": "geo-xyz"}).status_code == 404
+
+
+@pytest.mark.parametrize("bad", ["foo/bar", "http://x", "foo*bar", "geo-xy"])
+def test_base_id_rejects_invalid_ids(client: TestClient, bad: str) -> None:
+    app.state.quick_edit_inputs, app.state.quick_edit_service = Inputs(), Mock()
+    assert client.post(PATH, json=BODY | {"base_id": bad}).status_code == 422
+
+
 def test_openapi_publishes_the_quick_edit_routes() -> None:
     document = app.openapi()
     assert document == json.loads(Path("openapi.json").read_text(encoding="utf-8"))
     assert "202" in document["paths"]["/v1/projects/{project_id}/quick-edits"]["post"]["responses"]
     assert "/v1/quick-edits/{session_id}/choice" in document["paths"]
     assert "/v1/quick-edits/{session_id}/rollback" in document["paths"]
+    assert "get" in document["paths"]["/v1/quick-edits/{session_id}/variations/{index}/image"]
     assert "/v1/projects/{project_id}/sources/{source_id}/license-acceptance" in document["paths"]

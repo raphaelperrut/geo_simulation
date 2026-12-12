@@ -225,6 +225,28 @@ def test_choice_index_out_of_range_is_typed(index: Any) -> None:
         svc.choose(session.session_id, "local", "p-1", index)
 
 
+@pytest.mark.parametrize("tenant", FIXTURE["tenants"])
+def test_variation_image_is_owner_scoped_and_ordered(tenant: str) -> None:
+    svc = service()
+    session = svc.submit(request(tenant_id=tenant))
+    sid = session.session_id
+    rgb, width, height = svc.variation_image(sid, tenant, "p-1", 0)
+    assert (width, height) == (W, H) and len(rgb) == 3 * W * H
+    assert rgb == session.variations[0].image
+    with pytest.raises(SessionNotFoundError):
+        svc.variation_image(sid, tenant, "p-2", 0)
+    other = "dev-local" if tenant == "local" else "local"
+    with pytest.raises(SessionNotFoundError):
+        svc.variation_image(sid, other, "p-1", 0)
+    bad_indexes: tuple[Any, ...] = (-1, 1, 99, True, "0", 0.0)
+    for bad in bad_indexes:
+        with pytest.raises(VariationIndexOutOfRangeError):
+            svc.variation_image(sid, tenant, "p-1", bad)
+    svc.choose(sid, tenant, "p-1", 0)
+    with pytest.raises(InvalidSessionStateError):
+        svc.variation_image(sid, tenant, "p-1", 0)
+
+
 def test_overlay_never_touches_base_and_rollback_restores() -> None:
     svc = service()
     session = svc.submit(request())
