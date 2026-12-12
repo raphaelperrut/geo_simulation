@@ -18,6 +18,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
+from apps.api.geo_1203_quick_edit_wiring import configure_quick_edit
 from apps.api.routes.geo_0201_configurar_fastapi import API_VERSION, router
 from apps.api.routes.geo_0204_endpoints_de_projeto import router as projects_router
 from apps.api.routes.geo_0205_endpoints_de_fonte_de_dados import router as data_sources_router
@@ -114,6 +115,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[dict[str, bool | int]]:
         dev_local_auth = False
     if dev_local_auth:
         _LOGGER.warning("modo de desenvolvimento local ATIVO; não usar em servidor")
+    configure_quick_edit(app.state, os.environ)
     expire_on_startup()  # GEO-0701: expire idle AOI cache entries when the API starts
     yield {"dev_local_auth": dev_local_auth, "job_artifact_retention_days": retention_days}
 

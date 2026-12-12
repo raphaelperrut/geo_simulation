@@ -35,6 +35,8 @@ LIFECYCLE_MESSAGES: dict[LifecycleLabel, str] = {
 ERROR_MESSAGES: dict[str, str] = {
     "LEASE_EXPIRED": "O processamento demorou mais que o esperado e foi interrompido.",
     "UNSUPPORTED_JOB_TYPE": "Este tipo de processamento não é suportado.",
+    "EDIT_REFUSED": "O roteador recusou esta edição.",
+    "LICENSE_DENIED": "A licença da fonte não permite esta edição.",
     "INVALID_JOB": "Os dados enviados para o processamento são inválidos.",
     "UNEXPECTED_ERROR": "Ocorreu um erro inesperado durante o processamento. Tente novamente.",
 }

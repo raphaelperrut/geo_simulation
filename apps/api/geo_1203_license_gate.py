@@ -8,6 +8,8 @@ the attestation validation and by the lineage; the PromptBundle snapshot form is
 by the AI context only.
 """
 
+import hmac
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -34,6 +36,13 @@ ATTESTATION_TTL = timedelta(days=30)
 
 class LicenseAcceptanceError(ValueError):
     """The acceptance cannot become an attestation (not the owner, unknown source/policy)."""
+
+
+LICENSE_TEXT_HASH_PATTERN = r"^[0-9a-f]{64}$"
+
+
+class LicenseHashMismatchError(LicenseAcceptanceError):
+    """Terms changed after the client read them."""
 
 
 @dataclass
@@ -99,16 +108,21 @@ def record_owner_license_acceptance(
     principal_id: str,
     project_id: str,
     source_id: str,
+    accepted_text_hash: str,
     at: datetime,
     new_id: Callable[[], UUID] = new_uuid7,
 ) -> LicenseAttestation:
     """Persist the owner's acceptance as a LicenseAttestation bound to the source terms."""
+    if not re.fullmatch(LICENSE_TEXT_HASH_PATTERN, accepted_text_hash):
+        raise ValueError("invalid license text hash")
     source = sources.open_by_source_id(scope, source_id)
     if source is None or source.scope != scope or source.owner_principal_id != principal_id:
         raise LicenseAcceptanceError("only the source owner can accept its license")
     policy = catalog.resolve(source.provider_policy_id)
     if policy is None or source.license_text_hash is None:
         raise LicenseAcceptanceError("source has no resolvable policy or license text")
+    if not hmac.compare_digest(accepted_text_hash.encode(), source.license_text_hash.encode()):
+        raise LicenseHashMismatchError("license text changed")
     attestation = LicenseAttestation(
         attestation_id=new_id(),
         provider_policy_id=policy.provider_policy_id,
@@ -119,7 +133,7 @@ def record_owner_license_acceptance(
         tenant_id=scope.tenant_id,
         project_id=project_id,
         source_id=source.source_id,
-        text_hash=source.license_text_hash,
+        text_hash=accepted_text_hash,
         valid_until=at + ATTESTATION_TTL,
         terms_id=f"{policy.provider_policy_id}.terms",
         terms_version=1,

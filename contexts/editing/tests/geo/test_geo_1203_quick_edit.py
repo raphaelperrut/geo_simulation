@@ -32,12 +32,15 @@ from contexts.editing.application.geo_1203_quick_edit import (
     OverlayViolationError,
     QuickEditRequest,
     QuickEditService,
+    QuickEditSession,
     ReservedIdRejectedError,
+    SessionEntry,
     SessionNotFoundError,
     TenantNotAllowedError,
     UserMaskInput,
     VariationIndexOutOfRangeError,
     parse_quick_edit_payload,
+    session_key,
 )
 
 FIXTURE = json.loads(
@@ -131,11 +134,28 @@ def request(**over: Any) -> QuickEditRequest:
     return QuickEditRequest(**values)
 
 
+class InMemorySessionStore:
+    def __init__(self) -> None:
+        self.entries: dict[tuple[str, str, str], SessionEntry] = {}
+
+    def get(self, tenant_id: str, principal_id: str, session_id: str) -> SessionEntry | None:
+        return self.entries.get((tenant_id, principal_id, session_id))
+
+    def create(self, entry: SessionEntry) -> None:
+        self.entries[session_key(entry)] = entry
+
+    def replace(self, previous: SessionEntry, updated: SessionEntry) -> bool:
+        if self.entries.get(session_key(previous)) != previous:
+            return False
+        self.entries[session_key(updated)] = updated
+        return True
+
+
 def service(editor: Editor | None = None, gate: Gate | None = None, **kw: Any) -> QuickEditService:
     ids = iter(f"id-{i}" for i in range(1000))
     return QuickEditService(
         planner=Planner(), license_gate=gate or Gate(), masks=Masks(), prompts=Prompts(),
-        editor=editor or Editor(), new_id=lambda: next(ids), **kw,
+        editor=editor or Editor(), store=InMemorySessionStore(), new_id=lambda: next(ids), **kw,
     )  # fmt: skip
 
 
@@ -144,7 +164,7 @@ def test_default_one_variation_nothing_applied_until_choice() -> None:
     session = svc.submit(request())
     assert len(session.variations) == 1 and session.state == SESSION_AWAITING_CHOICE
     assert session.overlay is None
-    assert svc.effective_image(session.session_id, "local") == BASE_DATA
+    assert svc.effective_image(session.session_id, "local", "p-1") == BASE_DATA
 
 
 @pytest.mark.parametrize("tenant", FIXTURE["tenants"])
@@ -175,13 +195,13 @@ def test_variations_distinct_seed_own_lineage_and_discard() -> None:
     assert len({v.lineage.lineage_id for v in session.variations}) == 3
     assert all(v.lineage.prompt_bundle_hash == f"hash-{v.lineage.seed}" for v in session.variations)
     assert all(v.lineage.backend_id and v.lineage.model_version for v in session.variations)
-    chosen = svc.choose(session.session_id, "local", 1)
+    chosen = svc.choose(session.session_id, "local", "p-1", 1)
     assert chosen.state == SESSION_APPLIED and chosen.overlay is not None
     assert chosen.overlay.lineage.seed == seeds[1]
     assert [v.lineage.state for v in chosen.variations] == [DISCARDED, "CHOSEN", DISCARDED]
     assert chosen.variations[0].image is None and chosen.variations[2].image is None
     with pytest.raises(InvalidSessionStateError):
-        svc.choose(session.session_id, "local", 0)
+        svc.choose(session.session_id, "local", "p-1", 0)
 
 
 @pytest.mark.parametrize("n", [0, 4, True, "1"])
@@ -202,29 +222,29 @@ def test_choice_index_out_of_range_is_typed(index: Any) -> None:
     svc = service()
     session = svc.submit(request())
     with pytest.raises(VariationIndexOutOfRangeError):
-        svc.choose(session.session_id, "local", index)
+        svc.choose(session.session_id, "local", "p-1", index)
 
 
 def test_overlay_never_touches_base_and_rollback_restores() -> None:
     svc = service()
     session = svc.submit(request())
-    applied = svc.choose(session.session_id, "local", 0)
-    edited = svc.effective_image("id-0", "local")
+    applied = svc.choose(session.session_id, "local", "p-1", 0)
+    edited = svc.effective_image("id-0", "local", "p-1")
     assert edited != BASE_DATA and applied.base.data == BASE_DATA
     assert applied.overlay is not None and applied.overlay.base_sha256 == applied.base.sha256
-    rolled = svc.rollback(session.session_id, "local")
+    rolled = svc.rollback(session.session_id, "local", "p-1")
     assert rolled.state == SESSION_ROLLED_BACK
-    assert svc.effective_image(session.session_id, "local") == BASE_DATA
+    assert svc.effective_image(session.session_id, "local", "p-1") == BASE_DATA
     with pytest.raises(InvalidSessionStateError):
-        svc.rollback(session.session_id, "local")
+        svc.rollback(session.session_id, "local", "p-1")
 
 
 def test_session_of_another_tenant_is_not_found() -> None:
     svc = service()
     session = svc.submit(request())
-    for call in (lambda: svc.choose(session.session_id, "dev-local", 0),
-                 lambda: svc.rollback(session.session_id, "dev-local"),
-                 lambda: svc.effective_image(session.session_id, "dev-local")):  # fmt: skip
+    for call in (lambda: svc.choose(session.session_id, "dev-local", "p-1", 0),
+                 lambda: svc.rollback(session.session_id, "dev-local", "p-1"),
+                 lambda: svc.effective_image(session.session_id, "dev-local", "p-1")):  # fmt: skip
         with pytest.raises(SessionNotFoundError):
             call()
 
@@ -232,14 +252,16 @@ def test_session_of_another_tenant_is_not_found() -> None:
 def test_base_integrity_is_checked() -> None:
     svc = service()
     session = svc.submit(request())
-    svc.choose(session.session_id, "local", 0)
-    stored = svc._store.get(session.session_id)  # noqa: SLF001
-    assert stored is not None
+    svc.choose(session.session_id, "local", "p-1", 0)
+    stored = svc._store.get("local", "p-1", session.session_id)  # noqa: SLF001
+    assert isinstance(stored, QuickEditSession)
     from dataclasses import replace
 
-    svc._store.save(replace(stored, base=replace(stored.base, data=b"\x00" * len(BASE_DATA))))  # noqa: SLF001
+    svc._store.replace(
+        stored, replace(stored, base=replace(stored.base, data=b"\x00" * len(BASE_DATA)))
+    )  # noqa: SLF001
     with pytest.raises(BaseIntegrityError):
-        svc.effective_image(session.session_id, "local")
+        svc.effective_image(session.session_id, "local", "p-1")
 
 
 def test_license_denied_stops_before_any_stage() -> None:

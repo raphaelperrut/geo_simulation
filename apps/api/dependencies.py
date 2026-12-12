@@ -7,9 +7,10 @@ local da API pode habilitar uma identidade de teste restrita a loopback.
 from dataclasses import dataclass
 from secrets import randbits
 from time import time_ns
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import HTTPException, Request
+from fastapi import Depends, HTTPException, Request
 
 
 def new_uuid7() -> UUID:
@@ -40,5 +41,5 @@ async def get_principal(request: Request) -> Principal:
     raise HTTPException(status_code=401, headers={"WWW-Authenticate": "Bearer"})
 
 
-async def get_tenant(request: Request) -> str:
-    return (await get_principal(request)).organization_id
+async def get_tenant(principal: Annotated[Principal, Depends(get_principal)]) -> str:
+    return principal.organization_id

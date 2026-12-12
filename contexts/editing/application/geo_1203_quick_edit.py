@@ -220,6 +220,14 @@ class EditFailure:
     kind: str = "FAILED"
 
 
+class QuickEditInputs(Protocol):
+    """Resolve immutable artifacts using the authorized tenant, project and source."""
+
+    def load(
+        self, tenant_id: str, project_id: str, source_id: str, base_id: str, mask_id: str
+    ) -> tuple[BaseImage, UserMaskInput] | None: ...
+
+
 class PlannerStage(Protocol):
     """Deterministic "direct plan": PlannerResult.v1 valid against its schema, no model."""
 
@@ -310,6 +318,8 @@ class Overlay:
 class QuickEditSession:
     session_id: str
     tenant_id: str
+    owner_principal_id: str
+    organization_id: str
     project_id: str
     base: BaseImage  # immutable snapshot owned by the session
     mask: bytes
@@ -319,21 +329,28 @@ class QuickEditSession:
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
+@dataclass(frozen=True, slots=True)
+class PendingQuickEdit:
+    session_id: str
+    request: QuickEditRequest
+    refusal: EditRefusal | None = None
+
+
+SessionEntry = PendingQuickEdit | QuickEditSession
+
+
+def session_key(entry: SessionEntry) -> tuple[str, str, str]:
+    if isinstance(entry, PendingQuickEdit):
+        return entry.request.tenant_id, entry.request.principal_id, entry.session_id
+    return entry.tenant_id, entry.owner_principal_id, entry.session_id
+
+
 class SessionStore(Protocol):
-    def save(self, session: QuickEditSession) -> None: ...
+    def get(self, tenant_id: str, principal_id: str, session_id: str) -> SessionEntry | None: ...
 
-    def get(self, session_id: str) -> QuickEditSession | None: ...
+    def create(self, entry: SessionEntry) -> None: ...
 
-
-class InMemorySessionStore:
-    def __init__(self) -> None:
-        self._items: dict[str, QuickEditSession] = {}
-
-    def save(self, session: QuickEditSession) -> None:
-        self._items[session.session_id] = session
-
-    def get(self, session_id: str) -> QuickEditSession | None:
-        return self._items.get(session_id)
+    def replace(self, previous: SessionEntry, updated: SessionEntry) -> bool: ...
 
 
 def parse_quick_edit_payload(payload: object) -> dict[str, Any]:
@@ -379,16 +396,16 @@ class QuickEditService:
         masks: MaskStage,
         prompts: PromptStage,
         editor: EditStage,
-        store: SessionStore | None = None,
+        store: SessionStore,
         max_variations: int = MAX_VARIATIONS_LIMIT,
         allowed_tenants: Sequence[str] = ALLOWED_TENANTS,
-        new_id: Callable[[], str] = lambda: uuid4().hex,
+        new_id: Callable[[], str] = lambda: str(uuid4()),
     ) -> None:
         if not 1 <= max_variations <= MAX_VARIATIONS_LIMIT:
             raise ValueError(f"max_variations must be 1..{MAX_VARIATIONS_LIMIT}")
         self._planner, self._license, self._masks = planner, license_gate, masks
         self._prompts, self._editor = prompts, editor
-        self._store = store or InMemorySessionStore()
+        self._store = store
         self._max, self._tenants, self._new_id = max_variations, tuple(allowed_tenants), new_id
 
     # -- validation -----------------------------------------------------------------------
@@ -411,15 +428,74 @@ class QuickEditService:
         if len(base.data) != 3 * base.width * base.height:
             raise InvalidQuickEditRequestError("base data does not match its dimensions")
 
-    # -- submit ---------------------------------------------------------------------------
-    def submit(self, request: QuickEditRequest) -> QuickEditSession:
+    def _authorize(self, request: QuickEditRequest) -> LicenseDecision:
         self._validate(request)
-        license_decision = self._license.authorize(request)
-        if not license_decision.allowed:
+        decision = self._license.authorize(request)
+        if not decision.allowed:
             raise LicenseDeniedError("edit denied by the license gate")
+        return decision
+
+    def prepare(self, request: QuickEditRequest) -> str:
+        """Validate and persist immutable inputs before publishing a job."""
+        self._authorize(request)
+        session_id = self._new_id()
+        self._store.create(PendingQuickEdit(session_id, request))
+        return session_id
+
+    def run_prepared(
+        self,
+        session_id: str,
+        tenant_id: str,
+        principal_id: str,
+        scope_matches: Callable[[str, str], bool],
+        before_edit: Callable[[], None],
+        before_publish: Callable[[], None],
+    ) -> None:
+        entry = self._entry(session_id, tenant_id, principal_id)
+        organization = (
+            entry.request.organization_id
+            if isinstance(entry, PendingQuickEdit)
+            # Completed sessions keep their original organization for safe retries.
+            else (entry.organization_id)
+        )
+        project = (
+            entry.request.project_id if isinstance(entry, PendingQuickEdit) else entry.project_id
+        )
+        if not scope_matches(organization, project):
+            raise SessionNotFoundError("session not found")
+        if isinstance(entry, QuickEditSession):
+            return  # The worker may have committed the session before losing its job lease.
+        if entry.refusal is not None:
+            raise EditRefusedError(
+                entry.refusal.reason_codes, entry.refusal.refusal_hash, entry.refusal.audit_id
+            )
+        decision = self._authorize(entry.request)
+        try:
+            result = self._execute(entry.session_id, entry.request, decision, before_edit)
+        except EditRefusedError as error:
+            before_publish()
+            refusal = EditRefusal(error.reason_codes, error.refusal_hash, error.audit_id)
+            self._replace(entry, replace(entry, refusal=refusal))
+            raise
+        before_publish()
+        self._replace(entry, result)
+
+    def submit(self, request: QuickEditRequest) -> QuickEditSession:
+        """Synchronous application entry point for the existing EditJob service."""
+        decision = self._authorize(request)
+        session = self._execute(self._new_id(), request, decision, lambda: None)
+        self._store.create(session)
+        return session
+
+    def _execute(
+        self,
+        session_id: str,
+        request: QuickEditRequest,
+        license_decision: LicenseDecision,
+        before_edit: Callable[[], None],
+    ) -> QuickEditSession:
         planner_result = self._planner.plan(request.request_id, request.instruction)
         mask = self._masks.materialize(request)
-        session_id = self._new_id()
         base_sha = request.base.sha256
         seeds: list[int] = []
         variations: list[Variation] = []
@@ -433,6 +509,7 @@ class QuickEditService:
             compiled = self._prompts.compile(
                 request, planner_result, mask, license_decision, seed, index
             )
+            before_edit()
             outcome = self._editor.edit(
                 request, mask, compiled, license_decision, seed, planner_result
             )
@@ -463,29 +540,43 @@ class QuickEditService:
                 attestation_id=license_decision.attestation_id,
             )
             variations.append(Variation(lineage, bytes(outcome.image)))
-        session = QuickEditSession(
+        return QuickEditSession(
             session_id=session_id,
             tenant_id=request.tenant_id,
+            owner_principal_id=request.principal_id,
+            organization_id=request.organization_id,
             project_id=request.project_id,
             base=replace(request.base, data=bytes(request.base.data)),
             mask=bytes(mask.data),
             variations=tuple(variations),
         )
-        self._store.save(session)  # nothing is applied: state AWAITING_CHOICE, no overlay
-        return session
 
-    # -- choose / rollback ----------------------------------------------------------------
-    def _owned(self, session_id: str, tenant_id: str) -> QuickEditSession:
-        session = self._store.get(session_id)
-        if session is None or session.tenant_id != tenant_id:  # same answer: no tenant oracle
+    def _replace(self, previous: SessionEntry, updated: SessionEntry) -> None:
+        if not self._store.replace(previous, updated):
+            raise InvalidSessionStateError("session changed concurrently")
+
+    def _entry(self, session_id: str, tenant_id: str, principal_id: str) -> SessionEntry:
+        entry = self._store.get(tenant_id, principal_id, session_id)
+        if entry is None or session_key(entry) != (tenant_id, principal_id, session_id):
             raise SessionNotFoundError("session not found")
+        return entry
+
+    def _owned(self, session_id: str, tenant_id: str, principal_id: str) -> QuickEditSession:
+        session = self._entry(session_id, tenant_id, principal_id)
+        if isinstance(session, PendingQuickEdit):
+            if session.refusal is not None:
+                refusal = session.refusal
+                raise EditRefusedError(refusal.reason_codes, refusal.refusal_hash, refusal.audit_id)
+            raise InvalidSessionStateError("session is awaiting job execution")
         if session.overlay is not None and session.overlay.base_sha256 != session.base.sha256:
             raise BaseIntegrityError("overlay does not match the base")
         return session
 
-    def choose(self, session_id: str, tenant_id: str, index: int) -> QuickEditSession:
+    def choose(
+        self, session_id: str, tenant_id: str, principal_id: str, index: int
+    ) -> QuickEditSession:
         """Explicit choice: the chosen variation becomes the overlay; the others are discarded."""
-        session = self._owned(session_id, tenant_id)
+        session = self._owned(session_id, tenant_id, principal_id)
         if session.state != SESSION_AWAITING_CHOICE:
             raise InvalidSessionStateError("session already decided")
         if type(index) is not int or not 0 <= index < len(session.variations):
@@ -507,22 +598,22 @@ class QuickEditService:
             lineage=done[index].lineage,
         )
         updated = replace(session, variations=done, state=SESSION_APPLIED, overlay=overlay)
-        self._store.save(updated)
+        self._replace(session, updated)
         return updated
 
-    def rollback(self, session_id: str, tenant_id: str) -> QuickEditSession:
-        session = self._owned(session_id, tenant_id)
+    def rollback(self, session_id: str, tenant_id: str, principal_id: str) -> QuickEditSession:
+        session = self._owned(session_id, tenant_id, principal_id)
         if session.state != SESSION_APPLIED or session.overlay is None:
             raise InvalidSessionStateError("nothing to roll back")
         updated = replace(
             session, state=SESSION_ROLLED_BACK, overlay=replace(session.overlay, active=False)
         )
-        self._store.save(updated)
+        self._replace(session, updated)
         return updated
 
-    def effective_image(self, session_id: str, tenant_id: str) -> bytes:
+    def effective_image(self, session_id: str, tenant_id: str, principal_id: str) -> bytes:
         """Base unless an active overlay exists; the base is never modified."""
-        session = self._owned(session_id, tenant_id)
+        session = self._owned(session_id, tenant_id, principal_id)
         if session.overlay is not None and session.overlay.active:
             return session.overlay.image
         return session.base.data

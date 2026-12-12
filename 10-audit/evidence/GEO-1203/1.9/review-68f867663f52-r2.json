@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1203",
+  "github_issue": 183,
+  "occurrence": "GEO-1203@1.9",
+  "sprint": "1.9",
+  "part": "6a-2",
+  "task": "tarefa vmpipe 68f867663f52",
+  "owner": "Editing",
+  "role": "IMPLEMENTATION_OWNER",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "baseline_sha": "e345c3ae42fd8ffa9f045d09a340599732035ba0",
+  "branch": "vmpipe/68f867663f52",
+  "lineage": "vmpipe:68f867663f52:GEO-1203@1.9",
+  "recorded_at_utc": "2026-12-12T16:13:00Z",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-1203@1.9.md",
+    "08-delivery/file-plans/GEO-1203.md",
+    "08-delivery/issues/GEO-1203.md",
+    "08-delivery/test-plans/GEO-1203.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1203/1.9/review-68f867663f52.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/dependencies.py",
+    "apps/api/geo_1203_license_gate.py",
+    "apps/api/geo_1203_quick_edit_wiring.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_0901_configurar_redis_worker.py",
+    "apps/api/routes/geo_1203_quick_edit.py",
+    "apps/api/schemas/geo_0901_configurar_redis_worker.py",
+    "apps/api/schemas/geo_0904_progresso_em_tempo_real.py",
+    "contexts/ai/tests/conformance/test_geo_1203_quick_edit.py",
+    "contexts/editing/adapters/persistence/geo_1203_quick_edit_sessions.py",
+    "contexts/editing/application/geo_1203_quick_edit.py",
+    "contexts/editing/tests/geo/test_geo_1203_quick_edit.py",
+    "contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1203_quick_edit.py",
+    "tests/integration/database/test_geo_1203_quick_edit_worker.py",
+    "workers/main.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-1203@1.9.md": "0fd63abfc86293523cfb2d67ec3cba26ff833664d564ad995d30df0a4509b406",
+    "08-delivery/file-plans/GEO-1203.md": "5626c5bfd572acb3f4eaad72a43892624b520abb8827de91031ebc52f9e28a7f",
+    "08-delivery/issues/GEO-1203.md": "93a412ca437bf99f6e678709ff4e47fefc67313db6296a37144f91cbe83eaa2e",
+    "08-delivery/test-plans/GEO-1203.md": "04a1f96a9d8ac688edaf9430831041da0914e8a096d22c3e5bc4460b647efca7",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "71a8d1840931de5c5ffc2d72f1dbddde0afd84911857788244071af7dcd080b1",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "a652a5a65422d8b34ae66993674a328a97a5f581a1b7dedffccc7cdae1ca6924",
+    "10-audit/architecture-doctor.json": "a63242b8f0ec5f0ceb7a6577943196fbd7803155791b64bdf9e54cf2ee9e1313",
+    "10-audit/final-readiness-validation.json": "e2124129736ca9a2009c593540704a036241a9a640653107515513f4ee44f803",
+    "10-audit/occurrence_dependencies.py": "2280210f8977889b61e5da949231314139f436746098db9ac2db1004fb5acc43",
+    "10-audit/phase-f-validation.json": "aa3a39c5b83d5f3dd18e927791cd42725f2d8122167a47d0771fdbefb01618b3",
+    "apps/api/dependencies.py": "b0125b214bcf4fdf17305ddfa1bd31b253cb902c3044e476e03ac32f6e960c72",
+    "apps/api/geo_1203_license_gate.py": "0f8cbc5b55b462a96f21b73e01494581a040a7050a895da02ba0db7e3d2fdb46",
+    "apps/api/geo_1203_quick_edit_wiring.py": "7d122f47cb27d05bfc6d213a74182bdcdb6f14227e0ae4112677a06ffb24b208",
+    "apps/api/main.py": "11757a28a3c590f0659e720b1fe6ff83dbf97bc96cd0758fa1fada5775d7fb56",
+    "apps/api/routes/geo_0901_configurar_redis_worker.py": "c12ee0ca1c6ea37136955acd8aa59c78040f8d0ca0279974c04ecc8307082d3b",
+    "apps/api/routes/geo_1203_quick_edit.py": "31c4fe75934967499644006e09cf976215a5e6f0453819ba41956a18551aba9f",
+    "apps/api/schemas/geo_0901_configurar_redis_worker.py": "c99077e173a3264a682a3802416afbba89c342d66e3f77c502cd9e56cd6b5202",
+    "apps/api/schemas/geo_0904_progresso_em_tempo_real.py": "8a62a18a3cc9eae9987c7eac9624d317ee8b730c1441317f3f1bcd58f57ff691",
+    "contexts/ai/tests/conformance/test_geo_1203_quick_edit.py": "39e73ba51f8cf4a5c05a81e56689bd12688f6867122752206f63331ed9728708",
+    "contexts/editing/adapters/persistence/geo_1203_quick_edit_sessions.py": "a472a9df1c79422241bfc8ea6a3641ef323ffcc02e9c9a853c6ee755f0b2abf2",
+    "contexts/editing/application/geo_1203_quick_edit.py": "d3ba1498c5f92c30c4b6c2fe5bb93657f2ac90828ea5cc8ad25c53341f1d200a",
+    "contexts/editing/tests/geo/test_geo_1203_quick_edit.py": "6c3f4f92e830df868b6d0b56cb9bba21b305dfaaa8ed0c6ad8d69b95c996c272",
+    "contexts/storage/adapters/persistence/geo_0903_persistir_artefatos_de_job.py": "79779e88750ff4ea6583d38f292b0f26ddea45b25af4ee4c6ae1caef52f9bad5",
+    "openapi.json": "56a9b6e369960bfa9a0e2ef87cc3448acda971e37817906b609dd75b00c4f2bc",
+    "tests/contract/api/test_geo_1203_quick_edit.py": "3d9aeb2b175c3d62d99eda05576b99e7a3b7a0e5dc948985d5e4c5098416b8da",
+    "tests/integration/database/test_geo_1203_quick_edit_worker.py": "ca88a6244917c0ad2f072a9d9f90d9a8071e1bfcba25b9ccb55729847f498c7e",
+    "workers/main.py": "91b562f0abd1a533a83b053bf1e83e346177cc44893c90552fdc506b18c68c3b"
+  },
+  "evidence_cutoff": "Working tree sobre baseline_sha, incluindo arquivos novos; este registro fica fora de seu próprio mapa SHA-256.",
+  "commands": [
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-12T16:10:53Z",
+      "ended_at_utc": "2026-12-12T16:10:53Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "validate_architecture_docs.py --sync; changed=[] (registros derivados ja coerentes; nada editado a mao)"
+    },
+    {
+      "command": "validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-12T16:10:56Z",
+      "ended_at_utc": "2026-12-12T16:10:56Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "errors=[]; sem diff adicional nos derivados"
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-12T16:10:59Z",
+      "ended_at_utc": "2026-12-12T16:11:04Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ruff All checks passed"
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-12T16:11:04Z",
+      "ended_at_utc": "2026-12-12T16:11:07Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "mypy strict: 352 arquivos sem erros"
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-12T16:11:07Z",
+      "ended_at_utc": "2026-12-12T16:11:10Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "unittest + validate_architecture_docs --check PASS"
+    },
+    {
+      "command": "pytest -q tests/contract/api/test_geo_1203_quick_edit.py tests/integration/database/test_geo_1203_quick_edit_worker.py contexts/editing/tests/geo/test_geo_1203_quick_edit.py contexts/ai/tests/conformance/test_geo_1203_quick_edit.py contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py",
+      "started_at_utc": "2026-12-12T16:12:03Z",
+      "ended_at_utc": "2026-12-12T16:12:08Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "58 passed, 2 skipped (casos PostGIS do worker: sem scaffold no sandbox; PENDING_CI_RUN). Inclui test_unconfigured_is_fail_closed e test_submit_never_runs_inference_inline. Rodada oficial, sem harness customizado."
+    },
+    {
+      "command": "sync_contract_registry.py --check + validate_phase_a..g + validate_final_readiness.py --check (ci::governance)",
+      "started_at_utc": "2026-12-12T16:12:08Z",
+      "ended_at_utc": "2026-12-12T16:12:15Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "todos exit 0"
+    },
+    {
+      "command": "make doctor / suite pytest completa",
+      "started_at_utc": "",
+      "ended_at_utc": "",
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "nao executado no sandbox (F10l)"
+    }
+  ],
+  "openapi": {
+    "baseline_operations": 93,
+    "current_operations": 96,
+    "removed": [],
+    "added": [
+      "accept_quick_edit_license_api_v1_projects__project_id__sources__source_id__license_acceptance_post",
+      "accept_quick_edit_license_projects__project_id__sources__source_id__license_acceptance_post",
+      "accept_quick_edit_license_v1_projects__project_id__sources__source_id__license_acceptance_post"
+    ],
+    "existing_non_quick_edit_operations_identical": true
+  },
+  "worker_refusals": {
+    "local": {
+      "pid": 15,
+      "phases": [
+        "EXECUTING",
+        "PUBLISHING"
+      ],
+      "outcome": "REFUSED",
+      "audit_id": "01a26ae5-dac1-766d-bd25-89d1da4ba73d",
+      "candidate_codes": [
+        "CAPABILITY_PRODUCTION_STATUS",
+        "MANIFEST_EXECUTION_INELIGIBLE",
+        "PENDING_CHECKPOINT_PIN"
+      ],
+      "pid_distinct_from_api": true
+    },
+    "dev-local": {
+      "pid": 21,
+      "phases": [
+        "EXECUTING",
+        "PUBLISHING"
+      ],
+      "outcome": "REFUSED",
+      "audit_id": "01a26ae5-e14b-72af-9dc3-de01ea8f0a4f",
+      "candidate_codes": [
+        "CAPABILITY_PRODUCTION_STATUS",
+        "MANIFEST_EXECUTION_INELIGIBLE",
+        "PENDING_CHECKPOINT_PIN"
+      ],
+      "pid_distinct_from_api": true
+    }
+  },
+  "audit_counts": {
+    "issue_tests_collected_by_file": {
+      "tests/contract/api/test_geo_1203_quick_edit.py": 9,
+      "tests/integration/database/test_geo_1203_quick_edit_worker.py": 3,
+      "contexts/editing/tests/geo/test_geo_1203_quick_edit.py": 24,
+      "contexts/ai/tests/conformance/test_geo_1203_quick_edit.py": 20,
+      "contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py": 3
+    },
+    "phase_f_file_plan_rows": 3415,
+    "phase_f_categories": {
+      "PHASE_F_ADMIN": 2029,
+      "EVIDENCE": 283,
+      "DELIVERY": 1103
+    },
+    "reason": "21 linhas administrativas da 6a foram recuperadas ao unir a tabela e 13 linhas administrativas foram adicionadas na 6a-2. Os três novos arquivos incluem um JSON de evidência. 75 colisões de entrega preservadas."
+  },
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1203-FR-01",
+      "status": "PENDING_CI_RUN",
+      "note": "Integração local do submit, worker isolado, recusa tipada e loader demonstrada. PostGIS e smoke Qwen real pendentes."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-01",
+      "status": "PENDING_CI_RUN"
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-02",
+      "status": "PENDING_CI_RUN"
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-03",
+      "status": "PASS",
+      "note": "OpenAPI e contratos verificados; operação de aceite adicionada nos três prefixos."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Integrity tags, PIDs e resultados locais nesta rodada; validação completa e doctor pendentes."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "ADR-084; revisão vmpipe e publicação pendentes."
+    }
+  ],
+  "handoff": {
+    "summary": "POST persiste a sessão antes de criar o job na fila gpu. O worker roda pela lease existente e mantém o motivo de recusa no RouterAudit e na sessão. Choice e rollback verificam tenant e proprietário. O aceite confere o hash do texto e grava o atestado via Catalog.",
+    "dependencies": [
+      "GEO-1202@1.9",
+      "GEO-0703@1.7",
+      "GEO-0902@1.8",
+      "GEO-0903@1.8",
+      "GEO-0904@1.8"
+    ],
+    "adrs": [
+      "ADR-062",
+      "ADR-081",
+      "ADR-083",
+      "ADR-084"
+    ],
+    "configuration": "API e worker precisam apontar para o mesmo GEO_JOB_ARTIFACT_ROOT e usar o PostgreSQL do scaffold; o submit usa GEO_REDIS_URL.",
+    "migrations": "N/A; reutiliza os registros existentes. As sessões residem no diretório privado quick-edit-sessions do volume de artefatos.",
+    "limitations": [
+      "O manifesto Qwen continua inelegível até smoke/pin no PC do Owner.",
+      "PostGIS isolado não habilitado neste sandbox.",
+      "Uma falha entre a persistência da sessão e a gravação do job pode deixar um snapshot privado sem job. Um job já persistido continua recuperável pelo sweep existente."
+    ],
+    "rollback": "Drenar jobs quick_edit antes de reverter as alterações isoladas desta rodada. Depois de integrada, usar git revert revisado. Preservar evidências, snapshots e registros de jobs/artefatos/atestados; nenhuma migration para desfazer.",
+    "next_owner": "vmpipe para CI e revisão; Owner para smoke no PC."
+  },
+  "round": "r2 (continuacao 12/12 16:10; review-68f867663f52.json preservado)",
+  "notes": [
+    "occurrence_dependencies.py: 3381->3415 (total de linhas da matriz de file plan) e 1995->2029 (categoria PHASE_F_ADMIN) sao a mesma variacao de +34: linhas novas na matriz geradas pelas ampliacoes PHASE_F_ADMIN registradas no file plan de GEO-1203 (arquivos do diff fora do plano original, incluindo matrizes/registros do 10-audit). DELIVERY=1103 e EVIDENCE=283 inalterados. Mudanca so de dado esperado, sem alterar logica (F10g/e).",
+    "Limitacao registrada: snapshots de sessao em GEO_JOB_ARTIFACT_ROOT/quick-edit-sessions nao passam pelo sweep de retencao; falha entre persistir a sessao e criar o job pode deixar snapshot orfao.",
+    "GATE-05 = WAIVED_BY_OWNER_SOLO_DEV; criterios dependentes de PostGIS/CI permanecem PENDING_CI_RUN."
+  ]
+}

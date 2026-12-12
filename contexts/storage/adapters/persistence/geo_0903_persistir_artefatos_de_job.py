@@ -104,6 +104,19 @@ class JobArtifactRepository:
             ).fetchall()
         return iter([_from_row(row) for row in rows])
 
+    def find_project_artifacts(
+        self, tenant_id: UUID, project_id: UUID, artifact_ids: tuple[UUID, UUID]
+    ) -> list[JobArtifactRecord]:
+        return list(
+            self._select(
+                "project_id = %s AND artifact_id = ANY(%s)"
+                " AND NOT EXISTS (SELECT 1 FROM job_artifact_tombstone AS tombstone"
+                " WHERE tombstone.tenant_id = job_artifact.tenant_id"
+                " AND tombstone.artifact_id = job_artifact.artifact_id)",
+                (tenant_id, project_id, list(artifact_ids)),
+            )
+        )
+
     def list_by_job(self, tenant_id: UUID, job_id: UUID) -> list[JobArtifactRecord]:
         return list(self._select("job_id = %s", (tenant_id, job_id)))
 
