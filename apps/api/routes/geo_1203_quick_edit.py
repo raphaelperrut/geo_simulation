@@ -1,19 +1,37 @@
 """GEO-1203 Quick Edit HTTP adapter (API only).
 
-The use case runs in the existing job worker flow through ``EditJobService.quick_edit``; this
-adapter only validates, authorizes the tenant and maps typed errors to problem responses.
+Submission validates the scope, persists a session and enqueues a Processing job.
+This adapter maps typed errors to problem responses.
 The service and the inputs loader are injected on ``app.state`` by the composition root
 (``apps.api.geo_1203_quick_edit_wiring``); without them the endpoints fail closed (501).
 """
 
 from typing import Annotated, Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
 
 from apps.api.dependencies import Principal, get_principal, get_tenant
+from apps.api.geo_1203_license_gate import (
+    LICENSE_TEXT_HASH_PATTERN,
+    LicenseAcceptanceError,
+    LicenseHashMismatchError,
+)
+from apps.api.routes.geo_0901_configurar_redis_worker import (
+    Gate,
+    _check_project,
+    _guarded,
+    get_job_service,
+    job_broker_configured,
+)
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
+from apps.api.schemas.geo_0901_configurar_redis_worker import (
+    JOB_QUEUES,
+    QUICK_EDIT_JOB_TYPE,
+    QuickEditJobPayload,
+)
 from apps.api.schemas.geo_1203_quick_edit import (
     QuickEditChoiceV1,
     QuickEditRequestV1,
@@ -29,6 +47,7 @@ from contexts.editing.application.geo_1203_quick_edit import (
     LicenseDeniedError,
     OverlayViolationError,
     QuickEditError,
+    QuickEditInputs,
     QuickEditRequest,
     QuickEditService,
     QuickEditSession,
@@ -37,6 +56,7 @@ from contexts.editing.application.geo_1203_quick_edit import (
     VariationIndexOutOfRangeError,
     parse_quick_edit_payload,
 )
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
 
 router = APIRouter(tags=["quick-edit"])
 _STATUS: dict[type[QuickEditError], int] = {
@@ -123,10 +143,25 @@ def _service(request: Request) -> QuickEditService | None:
     return service
 
 
+class QuickEditAccepted(BaseModel):
+    session_id: UUID
+    job_id: UUID
+
+
+class OwnerLicenseAcceptance(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    license_text_hash: str = Field(pattern=LICENSE_TEXT_HASH_PATTERN, min_length=64, max_length=64)
+
+
+class OwnerLicenseAccepted(BaseModel):
+    attestation_id: UUID
+
+
 @router.post(
     "/projects/{project_id}/quick-edits",
-    status_code=201,
-    response_model=QuickEditSessionV1,
+    status_code=202,
+    response_model=QuickEditAccepted,
     responses=_RESPONSES,
 )
 def submit_quick_edit(
@@ -135,19 +170,31 @@ def submit_quick_edit(
     payload: QuickEditRequestV1,
     tenant: Annotated[str, Depends(get_tenant)],
     principal: Annotated[Principal, Depends(get_principal)],
+    gate: Gate,
 ) -> Any:
-    service, inputs = _service(request), getattr(request.app.state, "quick_edit_inputs", None)
-    if service is None or inputs is None:
+    service = _service(request)
+    inputs: QuickEditInputs | None = getattr(request.app.state, "quick_edit_inputs", None)
+    if service is None or inputs is None or not job_broker_configured():
         return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
     try:
-        parse_quick_edit_payload(payload.model_dump())  # reserved / server ids are rejected
-        loaded = inputs.load(tenant, project_id, payload.base_id, payload.mask_id)
+        project_uuid = UUID(project_id)
+    except ValueError:
+        return _problem(404, "PROJECT_NOT_FOUND", "Projeto não encontrado.")
+    project_id = str(project_uuid)
+    try:
+        parse_quick_edit_payload(payload.model_dump())
+        with _guarded():
+            _check_project(gate, tenant, principal.organization_id, project_uuid)
+        loaded = inputs.load(
+            tenant, project_id, payload.source_id, payload.base_id, payload.mask_id
+        )
         if loaded is None:
             raise CrossTenantInputError("base or mask not found for this tenant/project")
         base, mask = loaded
+        jobs = get_job_service()
         request_id = f"req-{uuid4().hex}"
-        return _view(
-            service.submit(
+        session_id = UUID(
+            service.prepare(
                 QuickEditRequest(
                     request_id=request_id,
                     tenant_id=tenant,
@@ -163,8 +210,60 @@ def submit_quick_edit(
                 )
             )
         )
+        with _guarded():
+            record = jobs.create_job(
+                tenant_id=derive_uuid7("tenant", tenant),
+                organization_id=derive_uuid7("organization", principal.organization_id),
+                project_id=derive_uuid7("project", project_id),
+                job_type=QUICK_EDIT_JOB_TYPE,
+                queue=JOB_QUEUES[QUICK_EDIT_JOB_TYPE],
+                payload=QuickEditJobPayload(
+                    session_id=session_id, owner_principal_id=principal.principal_id
+                ).model_dump(mode="json"),
+                idempotency_key=f"quick-edit:{session_id}",
+            )
+        return QuickEditAccepted(session_id=session_id, job_id=record.job_id)
     except QuickEditError as exc:
         return _error(exc)
+
+
+@router.post(
+    "/projects/{project_id}/sources/{source_id}/license-acceptance",
+    status_code=201,
+    response_model=OwnerLicenseAccepted,
+    responses={
+        **{status: _RESPONSES[status] for status in (401, 404, 422, 501)},
+        409: {**_RESPONSES[409], "description": "Texto de licença divergente."},
+    },
+)
+def accept_quick_edit_license(
+    request: Request,
+    project_id: UUID,
+    source_id: str,
+    payload: OwnerLicenseAcceptance,
+    tenant: Annotated[str, Depends(get_tenant)],
+    principal: Annotated[Principal, Depends(get_principal)],
+    gate: Gate,
+) -> Any:
+    license_service = getattr(request.app.state, "quick_edit_license", None)
+    if license_service is None:
+        return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
+    with _guarded():
+        _check_project(gate, tenant, principal.organization_id, project_id)
+    try:
+        attestation_id = license_service.accept(
+            tenant,
+            principal.organization_id,
+            principal.principal_id,
+            str(project_id),
+            source_id,
+            payload.license_text_hash,
+        )
+    except LicenseHashMismatchError:
+        return _problem(409, "LICENSE_HASH_MISMATCH", "O texto da licença mudou.")
+    except LicenseAcceptanceError:
+        return _problem(404, "SOURCE_NOT_FOUND", "Fonte não encontrada.")
+    return OwnerLicenseAccepted(attestation_id=attestation_id)
 
 
 @router.post(
@@ -177,12 +276,13 @@ def choose_variation(
     session_id: str,
     payload: QuickEditChoiceV1,
     tenant: Annotated[str, Depends(get_tenant)],
+    principal: Annotated[Principal, Depends(get_principal)],
 ) -> Any:
     service = _service(request)
     if service is None:
         return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
     try:
-        return _view(service.choose(session_id, tenant, payload.index))
+        return _view(service.choose(session_id, tenant, principal.principal_id, payload.index))
     except QuickEditError as exc:
         return _error(exc)
 
@@ -196,11 +296,12 @@ def rollback_quick_edit(
     request: Request,
     session_id: str,
     tenant: Annotated[str, Depends(get_tenant)],
+    principal: Annotated[Principal, Depends(get_principal)],
 ) -> Any:
     service = _service(request)
     if service is None:
         return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
     try:
-        return _view(service.rollback(session_id, tenant))
+        return _view(service.rollback(session_id, tenant, principal.principal_id))
     except QuickEditError as exc:
         return _error(exc)

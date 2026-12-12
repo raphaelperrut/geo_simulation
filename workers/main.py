@@ -21,7 +21,7 @@ from datetime import UTC, datetime
 from functools import lru_cache
 from pathlib import Path
 from types import ModuleType
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from uuid import UUID
 
 from celery import Celery
@@ -52,6 +52,9 @@ from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
     TenantResolver,
     TransactionManager,
 )
+
+if TYPE_CHECKING:
+    from contexts.editing.application.geo_1203_quick_edit import QuickEditService
 
 _REDIS_ADAPTER = Path(__file__).resolve().parents[1] / "platform" / "jobs" / "redis.py"
 _LOGGER = logging.getLogger(__name__)
@@ -85,6 +88,8 @@ class JobContext:
     job_id: UUID
     payload: dict[str, Any] = field(repr=False)
     worker_id: str
+    organization_id: UUID
+    project_id: UUID | None
     _set_phase: Callable[[ExecutionPhase], None] = field(repr=False)
 
     def set_phase(self, phase: ExecutionPhase) -> None:
@@ -164,7 +169,18 @@ def execute_job(
         handler = HANDLERS.get(record.job_type)
         if handler is None:
             return fail("UNSUPPORTED_JOB_TYPE")
-        handler(JobContext(tenant_id, job_id, record.payload, worker_id, set_phase), checkpoint)
+        handler(
+            JobContext(
+                tenant_id,
+                job_id,
+                record.payload,
+                worker_id,
+                record.job.organization_id,
+                record.job.project_id,
+                set_phase,
+            ),
+            checkpoint,
+        )
         return service.finish_success(tenant_id, job_id, clock(), lease_owner=lease_owner).state
     except CancelRequested:
         return _settle(
@@ -269,7 +285,53 @@ def build_preview_collector(root: str) -> PreviewCollector:
     )
 
 
+def build_quick_edit_handler(service: "QuickEditService | None") -> Handler:
+    from apps.api.schemas.geo_0901_configurar_redis_worker import QuickEditJobPayload
+    from contexts.editing.application.geo_1203_quick_edit import ALLOWED_TENANTS, QuickEditError
+
+    tenants = {derive_uuid7("tenant", tenant): tenant for tenant in ALLOWED_TENANTS}
+
+    def handle(ctx: JobContext, checkpoint: StepHook) -> None:
+        if service is None:
+            raise JobFailure("QUICK_EDIT_NOT_CONFIGURED")
+        payload = QuickEditJobPayload.model_validate(ctx.payload)
+        tenant = tenants.get(ctx.tenant_id)
+        if tenant is None:
+            raise JobFailure("INVALID_JOB")
+
+        def scope_matches(organization: str, project: str) -> bool:
+            return (
+                derive_uuid7("organization", organization) == ctx.organization_id
+                and derive_uuid7("project", project) == ctx.project_id
+            )
+
+        def before_edit() -> None:
+            checkpoint("BEFORE_INFERENCE")
+            ctx.set_phase("EXECUTING")
+
+        def before_publish() -> None:
+            checkpoint("BEFORE_PUBLICATION")
+            ctx.set_phase("PUBLISHING")
+
+        checkpoint("BEFORE_MODEL_LOAD")
+        try:
+            service.run_prepared(
+                str(payload.session_id),
+                tenant,
+                payload.owner_principal_id,
+                scope_matches,
+                before_edit,
+                before_publish,
+            )
+        except QuickEditError as error:
+            raise JobFailure(error.code) from error
+
+    return handle
+
+
 def build_worker_app() -> Celery:
+    from apps.api.geo_1203_quick_edit_wiring import QuickEditState, configure_quick_edit
+    from apps.api.schemas.geo_0901_configurar_redis_worker import QUICK_EDIT_JOB_TYPE
     from contexts.editing.domain.geo_0701_selecao_e_mascara import MAX_MASK_SIDE
     from contexts.storage.adapters.local_disk_object_store import LocalDiskObjectStore
     from contexts.storage.adapters.persistence.geo_0903_persistir_artefatos_de_job import (
@@ -289,6 +351,10 @@ def build_worker_app() -> Celery:
     adapter = load_redis_adapter()
     app: Celery = adapter.build_celery_app()
     worker_id = f"{socket.gethostname()}:{os.getpid()}"
+    state = QuickEditState()
+    configure_quick_edit(state, os.environ)
+    app.state = state  # type: ignore[attr-defined]  # Celery permits application-local state.
+    register_handler(QUICK_EDIT_JOB_TYPE, build_quick_edit_handler(state.quick_edit_service))
 
     def preview_not_configured(_ctx: JobContext, _checkpoint: StepHook) -> None:
         raise JobFailure("PREVIEW_NOT_CONFIGURED")

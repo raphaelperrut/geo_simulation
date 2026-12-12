@@ -18,9 +18,9 @@
       "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
       "result": "10-audit/phase-b-validation.json",
       "result_sha256": "2e779b0768fa562ed673f7999a1832585cc6ddb190de0ac28683a7dc82fe0e8d",
-      "verified_on": "2026-12-11",
+      "verified_on": "2026-12-12",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "2939368fdce4db6f3486db1cc9b57850257590b84b0025504d76f7dc063a3638"
+        "10-audit/occurrence_dependencies.py": "2280210f8977889b61e5da949231314139f436746098db9ac2db1004fb5acc43"
       }
     },
     "validate_phase_c.py": {

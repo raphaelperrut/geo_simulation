@@ -20,6 +20,7 @@ from jsonschema import Draft202012Validator
 from apps.api.geo_1203_license_gate import (
     GuardEditLicenseGate,
     LicenseAcceptanceError,
+    LicenseHashMismatchError,
     record_owner_license_acceptance,
 )
 from apps.api.geo_1203_quick_edit_wiring import (
@@ -64,6 +65,9 @@ from contexts.catalog.domain.data_source import (
 )
 from contexts.catalog.domain.provider_policy import LicenseAttestation
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
+from contexts.editing.adapters.persistence.geo_1203_quick_edit_sessions import (
+    LocalQuickEditSessionStore,
+)
 from contexts.editing.application.geo_1203_quick_edit import (
     SESSION_APPLIED,
     BaseImage,
@@ -155,7 +159,8 @@ class Store:
 def accept(store: Store, **over: Any) -> LicenseAttestation:
     values: dict[str, Any] = dict(
         scope=SCOPE, principal_id="principal-1", project_id="proj-000001",
-        source_id=SOURCE.source_id, at=NOW - timedelta(minutes=1),
+        source_id=SOURCE.source_id, accepted_text_hash=SOURCE.license_text_hash,
+        at=NOW - timedelta(minutes=1),
     )  # fmt: skip
     values.update(over)
     return record_owner_license_acceptance(store, store, SourcePolicyCatalog.default(), **values)
@@ -228,6 +233,7 @@ def build(
     )
     kwargs: dict[str, Any] = {} if tenants is None else {"allowed_tenants": tenants}
     service = QuickEditService(
+        store=LocalQuickEditSessionStore(tmp_path),
         planner=DirectRequestPlanner(validators.planner_result, now=lambda: NOW),
         license_gate=gate(store),
         masks=SegmentationMaskStage(),
@@ -303,7 +309,7 @@ def test_real_manifest_is_ineligible_so_result_is_a_typed_refusal(tmp_path: Path
     assert not hasattr(raised.value, "plan")  # refusal: no ExecutionPlan is emitted
 
 
-def test_production_composition_refuses_with_the_real_registry() -> None:
+def test_production_composition_refuses_with_the_real_registry(tmp_path: Path) -> None:
     store = Store()
     accept(store)
     sink = Sink()
@@ -316,6 +322,7 @@ def test_production_composition_refuses_with_the_real_registry() -> None:
         audit_sink=sink,
         registration_for=lambda _model: registration(False),
         backend_factory=no_backend,
+        store=LocalQuickEditSessionStore(tmp_path),
     )
     with pytest.raises(EditRefusedError):
         service.submit(request())
@@ -355,7 +362,8 @@ def test_full_chain_with_provenance_and_audit(tmp_path: Path, tenant: str) -> No
     store = Store(replace(SOURCE, scope=Scope(tenant, "org-000001")))
     accept(store, scope=Scope(tenant, "org-000001"))
     service, sink, pipeline = build(tmp_path, store, positive=True)
-    session = service.submit(request(tenant, source_id=SOURCE.source_id, variations=2))
+    req = request(tenant, source_id=SOURCE.source_id, variations=2)
+    session = service.submit(req)
     assert len(pipeline.calls) == 2 and [r.outcome for r in sink.records] == ["ROUTED"] * 2
     first, second = (v.lineage for v in session.variations)
     assert first.seed != second.seed and first.lineage_id != second.lineage_id
@@ -367,14 +375,16 @@ def test_full_chain_with_provenance_and_audit(tmp_path: Path, tenant: str) -> No
     assert first.plan_hash and first.plan_hash != second.plan_hash
     # Kimi / SAM absent, mask from the UserMaskBackend.
     assert first.mask_input_hash and "sam" not in str(first).lower()
-    applied = service.choose(session.session_id, tenant, 0)
+    applied = service.choose(session.session_id, tenant, req.principal_id, 0)
     assert applied.state == SESSION_APPLIED and applied.base.data == BASE
-    out = np.frombuffer(service.effective_image(session.session_id, tenant), dtype=np.uint8)
+    out = np.frombuffer(
+        service.effective_image(session.session_id, tenant, req.principal_id), dtype=np.uint8
+    )
     base = np.frombuffer(BASE, dtype=np.uint8)
     keep = np.repeat(np.frombuffer(MASK, dtype=np.uint8) == 0, 3)
     assert np.array_equal(out[keep], base[keep]) and (out[~keep] == 200).all()
-    service.rollback(session.session_id, tenant)
-    assert service.effective_image(session.session_id, tenant) == BASE
+    service.rollback(session.session_id, tenant, req.principal_id)
+    assert service.effective_image(session.session_id, tenant, req.principal_id) == BASE
 
 
 def test_plan_and_bundle_follow_adr_031_and_snapshot_version(tmp_path: Path) -> None:
@@ -441,3 +451,14 @@ def test_only_the_owner_can_accept_the_license() -> None:
         accept(Store(), principal_id="intruder")
     with pytest.raises(LicenseAcceptanceError):
         accept(Store(None))
+
+
+def test_acceptance_binds_the_hash_the_owner_saw() -> None:
+    store = Store()
+    with pytest.raises(ValueError, match="invalid license text hash"):
+        accept(store, accepted_text_hash="A" * 64)
+    with pytest.raises(LicenseHashMismatchError):
+        accept(store, accepted_text_hash="b" * 64)
+    assert store.attestations == []
+    accepted = accept(store, accepted_text_hash="a" * 64)
+    assert accepted.text_hash == "a" * 64

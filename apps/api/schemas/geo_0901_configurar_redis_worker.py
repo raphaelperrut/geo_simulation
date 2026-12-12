@@ -17,7 +17,8 @@ JOB_TYPE_MAX_LENGTH = 64
 IDEMPOTENCY_KEY_PATTERN = r"^[A-Za-z0-9._~:-]{8,128}$"
 
 NOOP_JOB_TYPE = "noop_check"
-JOB_QUEUES: dict[str, str] = {NOOP_JOB_TYPE: "maintenance"}
+QUICK_EDIT_JOB_TYPE = "quick_edit"
+JOB_QUEUES: dict[str, str] = {NOOP_JOB_TYPE: "maintenance", QUICK_EDIT_JOB_TYPE: "gpu"}
 
 
 class CreateJobRequest(BaseModel):
@@ -36,7 +37,19 @@ class NoopPayload(BaseModel):
     note: str | None = Field(default=None, max_length=256)
 
 
-PAYLOAD_MODELS: dict[str, type[BaseModel]] = {NOOP_JOB_TYPE: NoopPayload}
+class QuickEditJobPayload(BaseModel):
+    """Server-only reference to an already persisted session."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    session_id: UUID
+    owner_principal_id: str = Field(min_length=1)
+
+
+PAYLOAD_MODELS: dict[str, type[BaseModel]] = {
+    NOOP_JOB_TYPE: NoopPayload,
+    QUICK_EDIT_JOB_TYPE: QuickEditJobPayload,
+}
 
 
 class JobAccepted(BaseModel):

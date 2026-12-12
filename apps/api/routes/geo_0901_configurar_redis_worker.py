@@ -28,6 +28,7 @@ from apps.api.schemas.geo_0901_configurar_redis_worker import (
     MAX_BODY_BYTES,
     MAX_PAYLOAD_BYTES,
     PAYLOAD_MODELS,
+    QUICK_EDIT_JOB_TYPE,
     CreateJobRequest,
     JobAccepted,
     JobStatus,
@@ -82,6 +83,10 @@ def get_project_gate() -> ProjectGate:
 _service: JobService | None = None
 _service_url = ""
 _service_lock = threading.Lock()
+
+
+def job_broker_configured() -> bool:
+    return bool(os.environ.get("GEO_REDIS_URL", "").strip())
 
 
 def get_job_service() -> JobService:
@@ -159,7 +164,7 @@ async def _read_body(request: Request, _tenant_id: Tenant) -> CreateJobRequest:
         body = CreateJobRequest.model_validate(json.loads(b"".join(chunks)))
     except (ValueError, ValidationError, RecursionError):
         raise HTTPException(status_code=422) from None
-    if body.job_type == "prepare_preview":
+    if body.job_type in {"prepare_preview", QUICK_EDIT_JOB_TYPE}:
         raise HTTPException(status_code=422)
     if len(json.dumps(body.payload, separators=(",", ":")).encode()) > MAX_PAYLOAD_BYTES:
         raise HTTPException(status_code=413)
