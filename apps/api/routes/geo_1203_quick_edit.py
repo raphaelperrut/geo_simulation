@@ -229,6 +229,36 @@ def submit_quick_edit(
         return _error(exc)
 
 
+class OwnerLicenseTerms(BaseModel):
+    license_text: str
+    license_text_hash: str = Field(pattern=LICENSE_TEXT_HASH_PATTERN, min_length=64, max_length=64)
+
+
+@router.get(
+    "/projects/{project_id}/sources/{source_id}/license-terms",
+    response_model=OwnerLicenseTerms,
+    responses={status: _RESPONSES[status] for status in (401, 404, 501)},
+)
+def read_quick_edit_license_terms(
+    request: Request,
+    project_id: UUID,
+    source_id: str,
+    tenant: Annotated[str, Depends(get_tenant)],
+    principal: Annotated[Principal, Depends(get_principal)],
+    gate: Gate,
+) -> Any:
+    """Read-only, authenticated, tenant-scoped text and hash of the source license terms."""
+    license_service = getattr(request.app.state, "quick_edit_license", None)
+    if license_service is None:
+        return _problem(501, "QUICK_EDIT_NOT_CONFIGURED", "Quick Edit não configurado.")
+    with _guarded():
+        _check_project(gate, tenant, principal.organization_id, project_id)
+    found = license_service.terms(tenant, principal.organization_id, source_id)
+    if found is None:
+        return _problem(404, "LICENSE_TERMS_NOT_FOUND", "Termos da licença não cadastrados.")
+    return OwnerLicenseTerms(license_text=found[0], license_text_hash=found[1])
+
+
 @router.post(
     "/projects/{project_id}/sources/{source_id}/license-acceptance",
     status_code=201,

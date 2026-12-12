@@ -54,6 +54,7 @@ from contexts.catalog.adapters.persistence.geo_0404_audit_log_de_fonte_externa i
 from contexts.catalog.adapters.persistence.license_attestation_repository import (
     LicenseAttestationRepository,
 )
+from contexts.catalog.adapters.persistence.source_terms_repository import SourceTermsRepository
 from contexts.catalog.domain.data_source import Scope
 from contexts.catalog.domain.source_policy_catalog import SourcePolicyCatalog
 from contexts.editing.adapters.persistence.geo_1203_quick_edit_sessions import (
@@ -297,6 +298,22 @@ class CatalogQuickEditLicense:
                 self._catalog,
             )
             return gate.authorize(request)
+
+    def terms(self, tenant: str, organization: str, source_id: str) -> tuple[str, str] | None:
+        """Read-only: (text, hash) of the source terms, scoped by tenant; None if unavailable."""
+        with self._uow.begin(tenant) as connection:
+            source = DataSourceRepository(connection).open_by_source_id(
+                Scope(tenant, organization), source_id
+            )
+            policy = None if source is None else self._catalog.resolve(source.provider_policy_id)
+            if source is None or policy is None or source.license_text_hash is None:
+                return None
+            found = SourceTermsRepository(connection, tenant_id=tenant).get(
+                f"{policy.provider_policy_id}.terms", 1
+            )
+            if found is None or found.license_text_hash != source.license_text_hash:
+                return None
+            return found.text, found.license_text_hash
 
     def accept(
         self,

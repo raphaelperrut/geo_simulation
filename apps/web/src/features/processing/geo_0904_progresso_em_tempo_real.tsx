@@ -52,6 +52,13 @@ export interface JobView {
   readonly attempts?: number | undefined;
   readonly roles?: readonly string[] | undefined;
   readonly error_code?: string | undefined;
+  /** Pares role/artifact_id válidos, só para composições que encadeiam jobs (ex.: Quick Edit); nunca exibidos. */
+  readonly artifacts?: readonly JobArtifact[] | undefined;
+}
+
+export interface JobArtifact {
+  readonly role: string;
+  readonly artifact_id: string;
 }
 
 const asLifecycle = (value: unknown): Lifecycle | undefined => LIFECYCLES.find((item) => item === value);
@@ -65,7 +72,18 @@ function rolesOf(artifacts: unknown): readonly string[] | undefined {
   return (artifacts as unknown[]).map(roleOf).filter((role): role is string => typeof role === "string");
 }
 
-/** Lê só campos conhecidos e validados; artifact_id é descartado. */
+function artifactsOf(artifacts: unknown): readonly JobArtifact[] | undefined {
+  if (!Array.isArray(artifacts)) return undefined;
+  const pairs: JobArtifact[] = [];
+  for (const item of artifacts as unknown[]) {
+    const record = typeof item === "object" && item !== null ? (item as Record<string, unknown>) : {};
+    const { role, artifact_id: id } = record;
+    if (typeof role === "string" && typeof id === "string" && id !== "") pairs.push({ role, artifact_id: id });
+  }
+  return pairs;
+}
+
+/** Lê só campos conhecidos e validados; artifact_id fica em `artifacts` e não é renderizado pelo painel. */
 export function parseJob(raw: unknown, withMessage: boolean): JobView | undefined {
   if (typeof raw !== "object" || raw === null) return undefined;
   const body = raw as Record<string, unknown>;
@@ -76,7 +94,7 @@ export function parseJob(raw: unknown, withMessage: boolean): JobView | undefine
   const code = body["error_code"];
   return {
     lifecycle, phase: phaseLabel(body["progress_phase"]), message, attempts: intOrUndefined(body["attempts"]),
-    roles: rolesOf(body["artifacts"]), error_code: typeof code === "string" ? code : undefined,
+    roles: rolesOf(body["artifacts"]), artifacts: artifactsOf(body["artifacts"]), error_code: typeof code === "string" ? code : undefined,
   };
 }
 

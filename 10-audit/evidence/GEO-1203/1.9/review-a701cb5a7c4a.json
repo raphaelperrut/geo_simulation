@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1203",
+  "github_issue": 183,
+  "occurrence": "GEO-1203@1.9",
+  "sprint": "1.9",
+  "owner": "Editing",
+  "role": "IMPLEMENTATION_OWNER",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "baseline_sha": "6897f69",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "node": "v24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29"
+  },
+  "part": "6b",
+  "task": "tarefa vmpipe a701cb5a7c4a",
+  "branch": "vmpipe/a701cb5a7c4a",
+  "lineage": "vmpipe:a701cb5a7c4a:GEO-1203@1.9",
+  "recorded_at_utc": "2026-12-12T19:12:00Z",
+  "changed_files": [
+    "08-delivery/file-plans/GEO-1203.md",
+    "08-delivery/issues/GEO-1203.md",
+    "08-delivery/test-plans/GEO-1203.md",
+    "10-audit/evidence/GEO-1203/1.9/review-a701cb5a7c4a.json",
+    "apps/api/geo_1203_quick_edit_wiring.py",
+    "apps/api/routes/geo_1203_quick_edit.py",
+    "apps/web/e2e/geo_1203_quick_edit.spec.ts",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/editing/geo_1203_quick_edit.test.tsx",
+    "apps/web/src/features/editing/geo_1203_quick_edit.tsx",
+    "apps/web/src/features/processing/geo_0901_gerar_previa.tsx",
+    "apps/web/src/features/processing/geo_0904_progresso_em_tempo_real.tsx",
+    "openapi.json",
+    "tests/contract/api/test_geo_1203_quick_edit.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "ruff e eslint: All checks passed",
+      "started_at_utc": "2026-12-12T19:10:05Z",
+      "ended_at_utc": "2026-12-12T19:10:10Z"
+    },
+    {
+      "command": "make typecheck",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "tsc e mypy strict: 352 arquivos sem erros",
+      "started_at_utc": "2026-12-12T19:10:10Z",
+      "ended_at_utc": "2026-12-12T19:10:20Z"
+    },
+    {
+      "command": "pnpm exec vitest run src/features/editing/geo_1203_quick_edit.test.tsx (apps/web)",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "23 passed",
+      "started_at_utc": "2026-12-12T19:09:59Z",
+      "ended_at_utc": "2026-12-12T19:10:00Z"
+    },
+    {
+      "command": "pytest -q tests/contract/api/test_geo_1203_quick_edit.py",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "24 passed",
+      "started_at_utc": "2026-12-12T19:10:28Z",
+      "ended_at_utc": "2026-12-12T19:10:33Z"
+    },
+    {
+      "command": "make test",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "unittest + validate_architecture_docs --check PASS",
+      "started_at_utc": "2026-12-12T19:13:00Z",
+      "ended_at_utc": "2026-12-12T19:14:00Z"
+    },
+    {
+      "command": "make audit-sync && python 10-audit/validate_final_readiness.py --update",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "registros regenerados; errors=[]"
+    },
+    {
+      "command": "playwright test apps/web/e2e/geo_1203_quick_edit.spec.ts",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "sem navegador no sandbox; 8 testes ativos (sem fixme/skip); evidência vem do CI do PR"
+    },
+    {
+      "command": "pytest suite completa / make doctor",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "não executados no sandbox (F10l)"
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1203-GATE-04",
+      "status": "PENDING_CI_RUN"
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  ],
+  "openapi": {
+    "removed": [],
+    "added": [
+      "GET /projects/{project_id}/sources/{source_id}/license-terms (3 prefixos)"
+    ],
+    "operation_ids": 102
+  },
+  "handoff": {
+    "summary": "variation_image devolve (rgb,w,h) com 404 de posse antes de 409/422; a rota converte RGB->PNG (zlib+struct, sem metadados) com headers anti-cache. Sem migração: Variation.image já é RGB raw (base64 no snapshot JSON). LayerBaseId só em base_id."
+  }
+}

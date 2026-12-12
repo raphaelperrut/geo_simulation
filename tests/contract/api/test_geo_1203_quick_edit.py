@@ -278,6 +278,25 @@ def test_acceptance_rejects_invalid_hash_and_maps_conflict(client: TestClient) -
     )
 
 
+TERMS_PATH = f"/v1/projects/{PROJECT}/sources/source-0001/license-terms"
+
+
+def test_license_terms_read_is_authenticated_scoped_and_read_only(client: TestClient) -> None:
+    app.state.quick_edit_license = None
+    assert client.get(TERMS_PATH).status_code == 501
+    license_service = Mock()
+    app.state.quick_edit_license = license_service
+    license_service.terms.return_value = None
+    assert client.get(TERMS_PATH).status_code == 404
+    license_service.terms.return_value = ("texto", "c" * 64)
+    ok = client.get(TERMS_PATH)
+    assert ok.status_code == 200
+    assert ok.json() == {"license_text": "texto", "license_text_hash": "c" * 64}
+    license_service.terms.assert_called_with("dev-local", "dev-local", "source-0001")
+    with TestClient(app, client=("198.51.100.1", 50000)) as anonymous:
+        assert anonymous.get(TERMS_PATH).status_code == 401
+
+
 IMAGE_PATH = "/v1/quick-edits/session-0001/variations/0/image"
 
 
