@@ -110,6 +110,6 @@ def test_manifest_is_sentinel_experimental_and_no_sam() -> None:
     assert manifest["model_manifest_id"] == "no-model-user-mask"
     assert manifest["backend_id"] == "SegmentationBackend"
     assert manifest["production_status"] == "EXPERIMENTAL"
-    assert manifest["tenant_allowlist"] == ["dev-local"]
+    assert manifest["tenant_allowlist"] == []  # intentional: see the service comment
     assert manifest["supported_operations"] == ["mask.segment.v1"]
     assert "sam" not in str(manifest).lower()

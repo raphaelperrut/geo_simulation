@@ -1,0 +1,229 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1203",
+  "github_issue": 183,
+  "occurrence": "GEO-1203@1.9",
+  "sprint": "1.9",
+  "part": "6a-api-backend",
+  "task": "tarefa vmpipe 41de4941e031",
+  "writer": "Claude/vmpipe",
+  "owner": "Editing",
+  "role": "IMPLEMENTATION_OWNER",
+  "closure_authority": true,
+  "closes_issue": false,
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #183, Epic #63",
+  "baseline_sha": "c7ac8e6ea5e62d09c03997efeeff0040ff89f708",
+  "branch": "vmpipe/41de4941e031",
+  "lineage": "vmpipe:41de4941e031:GEO-1203@1.9",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "surface": {
+    "ai": "DIRECT",
+    "api": "DIRECT",
+    "database": "N/A",
+    "frontend": "PENDING_PART_6B",
+    "geo": "N/A"
+  },
+  "evidence_cutoff": "Diff staged sobre baseline_sha, incluindo arquivos novos, após as validações. review.json excluído de hashes.",
+  "recorded_at_utc": "2026-12-12T01:55:00.899472+00:00",
+  "environment": {
+    "os": "Linux-6.8.0-155-generic-x86_64-with-glibc2.39",
+    "python": "3.12.10",
+    "pnpm_pin": "11.15.0",
+    "real_runtime": "NOT_EXECUTED"
+  },
+  "changed_files": [
+    "05-contracts/EXECUTION_PLAN.md",
+    "05-contracts/PLANNER_RESULT.md",
+    "08-delivery/briefs/GEO-1203@1.9.md",
+    "08-delivery/file-plans/GEO-1203.md",
+    "08-delivery/issues/GEO-1203.md",
+    "08-delivery/test-plans/GEO-1203.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1203/1.9/model-manifest.json",
+    "10-audit/evidence/GEO-1203/1.9/review.json",
+    "10-audit/final-readiness-validation.json",
+    "apps/api/geo_1203_license_gate.py",
+    "apps/api/geo_1203_quick_edit_wiring.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1203_quick_edit.py",
+    "apps/api/schemas/geo_1203_quick_edit.py",
+    "contexts/ai/application/geo_1203_quick_edit.py",
+    "contexts/ai/contracts-public/PLANNER_RESULT.md",
+    "contexts/ai/tests/conformance/__init__.py",
+    "contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py",
+    "contexts/ai/tests/conformance/test_geo_1203_quick_edit.py",
+    "contexts/editing/application/edit_job_service.py",
+    "contexts/editing/application/geo_1203_quick_edit.py",
+    "contexts/editing/tests/geo/test_geo_1203_quick_edit.py",
+    "contexts/processing/contracts-public/EXECUTION_PLAN.md",
+    "contexts/segmentation/application/geo_0801_segmentation_service.py",
+    "contexts/segmentation/tests/conformance/test_geo_0801_segmentation_service.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1203_quick_edit.py",
+    "tests/fixtures/geo/geo-1203/manifest.json"
+  ],
+  "hashes": {
+    "algorithm": "SHA-256",
+    "files": {
+      "05-contracts/EXECUTION_PLAN.md": "9fb4824e69976c2c7235f1b0a91ebd0c4c340473164f27d6be08a55890e20ff7",
+      "05-contracts/PLANNER_RESULT.md": "fa8ae010c8910d9de71a7cb92287961e559fcc19323c800b8763158fba1c2028",
+      "08-delivery/briefs/GEO-1203@1.9.md": "e2bf6d1d2bb36be93802970757db7640ee723dde480e8b34808fab62b42df233",
+      "08-delivery/file-plans/GEO-1203.md": "32ff2b66ab73c65e4a888c14d33785ae54502eb727f469c22e74fdc0a93aa172",
+      "08-delivery/issues/GEO-1203.md": "40ee289cd6ac14b0698606e7033c0df36c3ec8c99f612111f6218045d5a93d65",
+      "08-delivery/test-plans/GEO-1203.md": "a7cf4aa0f663d2c73e37396f959488d1b6a120c309a5e063b9cd5eaddf01d8a8",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "ae9ac4c3215d52c6696f35ffa886975560c90ab07b1e09a766b75d3ed53e1b6e",
+      "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "b927ee18bc55af108429078d0280373962727fd0b66e4d1be9cc222561aa2b2e",
+      "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "c26a2d0e32e4727a7c574640a1edb96d330dee0d4e6791eee11e6b7145c855a0",
+      "10-audit/architecture-doctor.json": "7fa05db2c164b232135dd53e746480f8f7218b28831cb0b6795b3957ae398093",
+      "10-audit/evidence/GEO-1203/1.9/model-manifest.json": "812aabb2a4e08afd5b760f2587433b1dbdda0882868f295ec076e282b1665487",
+      "10-audit/final-readiness-validation.json": "acd3a0202f43e1f9d5f1f6017d452b7cdd5972f8bb191217974dbc6deb789e18",
+      "apps/api/geo_1203_license_gate.py": "66cb41d9be8ae1536761d43a95ca2c884d818e716ead714bbf2729f1b23cd321",
+      "apps/api/geo_1203_quick_edit_wiring.py": "e3c812438cef3284ba283150a3a2acb48c828ef37a182f3277be7144ed9bc5ed",
+      "apps/api/main.py": "0a163b2afd7f693dbf00e55d0027077aa126b497403264b5deabae89b3137608",
+      "apps/api/routes/geo_1203_quick_edit.py": "db14e3dac3fabf648f3ecc2b5c9c73bc89f75513e1b75e1761eaba019acfd23f",
+      "apps/api/schemas/geo_1203_quick_edit.py": "27239be9478783fa365c7b32f0f120aa6016748eee13f9cf1d29571bec62e501",
+      "contexts/ai/application/geo_1203_quick_edit.py": "f042f6d5e4bce2d8ec23b6c953a2c50d6739f0e3240615dd1c217d21111715b1",
+      "contexts/ai/contracts-public/PLANNER_RESULT.md": "fa8ae010c8910d9de71a7cb92287961e559fcc19323c800b8763158fba1c2028",
+      "contexts/ai/tests/conformance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "contexts/ai/tests/conformance/test_geo_0801_user_mask_capability.py": "1d29e2354c6fc982d7f09b8b1a7e218aa52f4971edff505dd66563eaef503bb0",
+      "contexts/ai/tests/conformance/test_geo_1203_quick_edit.py": "59e0f15a79d59b203b739ff0958e0f6a88dc5b4cbb64a217c4f6829e1a92e03f",
+      "contexts/editing/application/edit_job_service.py": "db2fbe1c39b350839ceea121e4ad4728cb881734c4a4d850093991c59fdf6447",
+      "contexts/editing/application/geo_1203_quick_edit.py": "64b3bd3228502fe08687883553dd67dbad5107dbafec39d99fb18b6d7c06717c",
+      "contexts/editing/tests/geo/test_geo_1203_quick_edit.py": "1997c9b4c47a4cb0d3b5002367823e482da17ae71f82da9fe3b4b7cbc9a37e33",
+      "contexts/processing/contracts-public/EXECUTION_PLAN.md": "9fb4824e69976c2c7235f1b0a91ebd0c4c340473164f27d6be08a55890e20ff7",
+      "contexts/segmentation/application/geo_0801_segmentation_service.py": "798fb00d020de1a5b58d8e2966c5acffdaeed71aba46932eccc7e5439610caf3",
+      "contexts/segmentation/tests/conformance/test_geo_0801_segmentation_service.py": "a788370d1154d4d53af52befc271b692d1a1f540f497c3ea15a175bf11725c73",
+      "openapi.json": "7a4e8c7179a1cd07d0dbd9474bcf597df18716fcdf87a4463bc292f7224ce009",
+      "tests/contract/api/test_geo_1203_quick_edit.py": "d6c7316dc6b4c16faa318ffca00b10b4c259692d79a3a9c08d81be61adc9d992",
+      "tests/fixtures/geo/geo-1203/manifest.json": "32aedb4e0d6a741577fb7e54dfd8afa0968fc231c7b45ba05180fd64b55cc17c"
+    }
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:53:46Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "All checks passed!"
+    },
+    {
+      "command": "make typecheck",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:53:51Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "mypy --strict: Success: no issues found in 347 source files"
+    },
+    {
+      "command": "make test",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:53:54Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "unittest de architecture, roadmap, security, contracts-kernel e validate_architecture_docs --check sem falhas"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_1203_quick_edit.py contexts/ai/tests/conformance/test_geo_1203_quick_edit.py",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:54:43Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "40 passed in 0.76s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m ai_conformance",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:54:44Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "276 passed, 2717 deselected, 1 warning in 4.55s"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo --ignore=tests/geo/test_geo_2705_harness_de_captura_exportacao.py --ignore=platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py",
+      "executed": true,
+      "executed_at_utc": "2026-12-12T01:54:50Z",
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "1191 passed, 1 skipped, 1790 deselected, 5 warnings in 10.11s; ignores iguais ao make test-pytest (GDAL/PostGIS diferidos)"
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Suíte completa não roda no sandbox (EPERM em socketpair). O CI do PR é a evidência."
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "summary": "Não executado no sandbox; evidência pelo CI do PR."
+    }
+  ],
+  "criteria": [
+    {
+      "criterion_id": "AC-GEO-1203-FR-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Fluxo plano direto -> ExecutionPlan -> mask.segment.v1 -> PromptBundle -> EditRouter -> image.edit.v1 -> RouterAudit provado com fake de pipeline apenas em teste; recusa real MANIFEST_EXECUTION_INELIGIBLE tipada; 40 testes da issue."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-01",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Registro real de mask.segment.v1 (allowlist vazia intencional) e image.edit.v1 Qwen inalterado."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-02",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "make lint, make typecheck, make test e seletores da issue registrados em commands."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-03",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "note": "Nota aditiva em PLANNER_RESULT.md; contratos publicados e schemas inalterados."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-04",
+      "status": "PENDING_CI_RUN",
+      "note": "Comandos executados com exit 0; suíte completa e make doctor PENDING_CI_RUN."
+    },
+    {
+      "criterion_id": "AC-GEO-1203-GATE-05",
+      "status": "WAIVED_BY_OWNER_SOLO_DEV",
+      "note": "HUMAN_INDEPENDENT_REVIEW=WAIVED_BY_OWNER_SOLO_DEV (ADR-084)."
+    }
+  ],
+  "handoff": {
+    "summary": "Quick Edit API/backend (parte 6a): PlannerStage direto, caso de uso no EditJobService, registro mask.segment.v1, gate de licença v2->2.0.0 no snapshot, recusas tipadas.",
+    "adrs": [
+      "ADR-081",
+      "ADR-031",
+      "ADR-062",
+      "ADR-087",
+      "ADR-084"
+    ],
+    "contracts": {
+      "applicable": "PlannerResult.v1",
+      "changes": "Nota aditiva (IDs reservados sem modelo); sem mudança de versão/schema."
+    },
+    "migrations": "N/A",
+    "evidence": [
+      "10-audit/evidence/GEO-1203/1.9/model-manifest.json",
+      "10-audit/evidence/GEO-1203/1.9/review.json"
+    ],
+    "open_findings": "Qwen segue execution_eligible=false: resultado real é recusa tipada.",
+    "pending": [
+      "CI do PR",
+      "Parte 6b (web/UI)"
+    ],
+    "rollback": "Pré-merge, descartar o diff da GEO-1203 6a. Pós-merge, git revert; sem migração."
+  }
+}

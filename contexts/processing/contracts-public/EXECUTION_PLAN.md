@@ -12,3 +12,13 @@ interpretar/planejar → materializar máscara por `mask.segment.v1` → compila
 PromptPlan em PromptBundle → admitir e executar `image.edit.v1`. MaskPlan não
 satisfaz input que exige Mask Artifact. O plano referencia capabilities, não
 Kimi diretamente; `VISUAL_CONTEXT_REQUIRED` interrompe sua construção.
+
+## Nota aditiva — ordem de materialização no Quick Edit (GEO-1203@1.9)
+
+Sem mudança de versão normativa. Máscara (`UserMaskBackend`), compilação do `PromptBundle` e
+roteamento (`EditRouter`) são preparação do job. O `ExecutionPlan` imutável
+(`mask.segment.v1` → compilação do PromptBundle → `image.edit.v1`) é materializado somente
+após a admissão do roteador e antes da edição de pixels, referenciando a decisão de
+roteamento real (`routing_decision_id`) e os snapshots de política reais do PromptBundle.
+Se o roteador recusar (ex.: `MANIFEST_EXECUTION_INELIGIBLE`), nenhum plano é emitido e a API
+devolve a recusa tipada.

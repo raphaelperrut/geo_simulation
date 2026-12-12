@@ -1,0 +1,19 @@
+{
+  "issue": "GEO-1203",
+  "occurrence": "GEO-1203@1.9",
+  "part": "6a-api-backend",
+  "width": 4,
+  "height": 3,
+  "crs": "EPSG:31983",
+  "transform": [1.0, 0.0, 330000.0, 0.0, -1.0, 7390000.0],
+  "mask_selected_pixels": [[1, 1], [2, 1]],
+  "instruction": "pavimentar o quintal com concreto",
+  "tenants": ["local", "dev-local"],
+  "reserved_no_model_ids": [
+    "direct-request-planner-v1",
+    "no-model-direct-request",
+    "no-model-user-mask"
+  ],
+  "policy_version_original": "v2",
+  "policy_version_snapshot": "2.0.0"
+}

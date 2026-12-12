@@ -47,3 +47,18 @@ Capabilities estáveis, independentes de modelo:
 - `prompt.plan.generate.v1`;
 - `mask.segment.v1`;
 - `image.edit.v1`.
+
+## Nota aditiva — plano direto sem modelo (GEO-1203@1.9)
+
+Sem mudança de versão do contrato. A etapa determinística "plano direto" do Quick Edit
+produz um `PlannerResult.v1` válido contra o schema com IDs reservados "sem modelo",
+atribuídos sempre pelo servidor e nunca aceitos do cliente:
+
+- `provenance.planner_backend_id = "direct-request-planner-v1"`;
+- `provenance.model_manifest_id = "no-model-direct-request"`;
+- `provenance.fallback_used = false`.
+
+Esses IDs ficam fora do Capability Registry e fora do AI Router; não dispensam
+`guard_edit`/atestado de licença nem a verificação de capability de `mask.segment.v1`
+e `image.edit.v1`. O ID `no-model-user-mask` (UserMaskBackend) é o análogo para
+`mask.segment.v1`.
