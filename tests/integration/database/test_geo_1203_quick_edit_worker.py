@@ -3,6 +3,7 @@
 import json
 import multiprocessing
 import os
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from unittest.mock import Mock
@@ -23,6 +24,7 @@ from contexts.ai.adapters.geo_1202_qwen_image_edit_backend import QwenImageEditB
 from contexts.ai.adapters.persistence.geo_1004_router_audit import RouterAuditRepository
 from contexts.ai.application.geo_1203_quick_edit import schema_tenant_id
 from contexts.catalog.adapters.persistence.data_source_repository import DataSourceRepository
+from contexts.catalog.adapters.persistence.source_terms_repository import SourceTermsRepository
 from contexts.catalog.domain.data_source import (
     Affine,
     Bounds,
@@ -33,6 +35,7 @@ from contexts.catalog.domain.data_source import (
     Scope,
     SourceKind,
 )
+from contexts.catalog.domain.source_terms import SourceTerms
 from contexts.processing.adapters.persistence.geo_0901_processing_job_repository import (
     ProcessingJobRepository,
 )
@@ -161,8 +164,13 @@ def test_job_uses_postgres_and_shared_session_across_processes(
     source_id = f"src_{uuid4().hex}"
     project_id = str(uuid4())
     other_project_id = str(uuid4())
-    license_hash = "a" * 64
+    # The acceptance attestation FK-references source_terms(tenant, "<policy>.terms", 1, hash).
+    terms = SourceTerms.create(
+        "provider-policy.google-satellite.terms", 1, "licence text", datetime.now(UTC)
+    )
+    license_hash = str(terms.license_text_hash)
     with transactions.transaction(tenant) as connection:
+        SourceTermsRepository(connection, tenant_id=tenant).save(terms)
         projects = ProjectRepository(connection)
         for identifier in (project_id, other_project_id):
             projects.create(ProjectScope(tenant, owner.organization_id, identifier), "Test")
