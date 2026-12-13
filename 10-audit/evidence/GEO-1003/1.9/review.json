@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "raphaelperrut/geo_simulation",
+  "issue": "GEO-1003",
+  "github_issue": 179,
+  "occurrence": "GEO-1003@1.9",
+  "sprint": "1.9",
+  "scope": "8a",
+  "task": "tarefa vmpipe 1b786794f567",
+  "owner": "AI",
+  "writer": "Codex/vmpipe",
+  "pr": "PENDING_VMPIPE_PUBLICATION",
+  "pr_reference": "Refs #179",
+  "closes_issue": false,
+  "branch": "vmpipe/1b786794f567",
+  "base_branch": "main",
+  "baseline_sha": "bb6861a341e8a25d5794773a205a7f6a8a1121a7",
+  "origin_main_at_checkout": "bb6861a341e8a25d5794773a205a7f6a8a1121a7",
+  "lineage": "vmpipe:1b786794f567:GEO-1003@1.9:8a",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "gate": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "cross_vendor_review": "PENDING_VMPIPE_REVIEW",
+  "environment": {
+    "os": "Linux 6.8.0-155-generic x86_64",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "uv": "0.11.29",
+    "pnpm": "11.15.0",
+    "uv_cache": "Cache gravável em /tmp nas execuções finais de make."
+  },
+  "changed_files": [
+    "05-contracts/AI_BACKEND.md",
+    "08-delivery/briefs/GEO-1003@1.9.md",
+    "08-delivery/file-plans/GEO-1003.md",
+    "08-delivery/issues/GEO-1003.md",
+    "08-delivery/test-plans/GEO-1003.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1003/1.9/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/ai/adapters/kimi_k3_in_c.py",
+    "contexts/ai/contracts-public/AI_BACKEND.md",
+    "contexts/ai/domain/planner_result.py",
+    "contexts/ai/tests/conformance/test_planner_result.py"
+  ],
+  "hashes_sha256": {
+    "contexts/ai/adapters/kimi_k3_in_c.py": "e495658987f0c950c77e3c072b5c3a6e49dee72e093c6d2f7712353076d321da",
+    "contexts/ai/contracts-public/AI_BACKEND.md": "86660ee33709b55fbedb7da5ff3bad50f67bb3b9313ce3eea073810543e32f8c",
+    "contexts/ai/contracts-public/schemas/planner-result.schema.json": "7c10225c13c5a74d1fb189e3258d36640a5490a3f98de2f211d981806ec6fc1f",
+    "contexts/ai/domain/planner_result.py": "6b8c4ccdf1bbc66c1557fa9150ef38a3256abf5adca45e5c9e3786cc59927425",
+    "contexts/ai/tests/conformance/test_planner_result.py": "e80f4c4518c4691af343a2d81bc68e8d2aec8a83d37276838b54328f5cc332ef"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at": "2026-12-13T02:19:45Z",
+      "finished_at": "2026-12-13T02:19:45Z",
+      "executed": true,
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "O cache UV padrão do sandbox está em um filesystem somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-12-13T02:19:45Z",
+      "finished_at": "2026-12-13T02:19:45Z",
+      "executed": true,
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "O cache UV padrão do sandbox está em um filesystem somente leitura."
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-12-13T02:19:56Z",
+      "finished_at": "2026-12-13T02:19:59Z",
+      "executed": true,
+      "exit_code": 2,
+      "status": "FAIL",
+      "summary": "Com cache UV gravável, o mypy detectou uma variável reutilizada com tipo incompatível no adapter. Corrigida antes da validação final."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at": "2026-12-13T02:19:45Z",
+      "finished_at": "2026-12-13T02:19:46Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "162 fontes e 162 projeções sincronizadas. O diff de projeções contém somente AI_BACKEND.md."
+    },
+    {
+      "command": "make audit-sync",
+      "started_at": "2026-12-13T02:19:56Z",
+      "finished_at": "2026-12-13T02:19:57Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Oito artefatos regenerados a partir da baseline e dos planos vigentes. A matriz tem 3432 linhas, 2046 administrativas e 75 colisões registradas."
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at": "2026-12-13T02:20:04Z",
+      "finished_at": "2026-12-13T02:20:05Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "PASS documental para A–G, 3432 linhas planejadas, 75 colisões, nenhum erro."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/ai/tests/conformance/test_planner_result.py",
+      "started_at": "2026-12-13T02:20:22Z",
+      "finished_at": "2026-12-13T02:20:23Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "25 passed in 1.24s KIMI-FR-01/02, campos de provenance de KIMI-FR-06, validação de fallback de KIMI-FR-07 e descriptor de KIMI-NFR-01."
+    },
+    {
+      "command": "make lint",
+      "started_at": "2026-12-13T02:20:22Z",
+      "finished_at": "2026-12-13T02:20:28Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "Ruff e ESLint passaram com cache UV gravável e configuração padrão do pnpm."
+    },
+    {
+      "command": "make typecheck",
+      "started_at": "2026-12-13T02:20:22Z",
+      "finished_at": "2026-12-13T02:20:25Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "TypeScript e mypy strict passaram. O mypy de produto verificou 355 arquivos."
+    },
+    {
+      "command": "make test",
+      "started_at": "2026-12-13T02:20:04Z",
+      "finished_at": "2026-12-13T02:20:56Z",
+      "executed": true,
+      "exit_code": 0,
+      "status": "PASS",
+      "summary": "272 casos nos seis seletores unittest, com 1 skip. validate_architecture_docs.py --check retornou PASS."
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l reserva esta execução ao CI do PR."
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "F10l reserva a suíte completa ao CI do PR."
+    },
+    {
+      "command": "Smoke e benchmark do runtime Kimi local",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "Sandbox sem binário e checkpoint. A parte 8a usa execução offline com fixtures e fake local; o adapter permanece EXPERIMENTAL."
+    }
+  ],
+  "gates": {
+    "GATE-04": "PENDING_CI_RUN",
+    "GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "dependencies": {
+    "GEO-0801@1.9": "Slice na baseline em c7ac8e6 (#474), com review.json e model-manifest.json versionados.",
+    "GEO-1001@1.9": "Implementação do EditRouter na baseline em 4ab90dc (#470).",
+    "GEO-1202@1.9": "Adapter Qwen na baseline em 79d51c7 (#473)."
+  },
+  "handoff": {
+    "requirements": "ADR-081, contrato AIBackend §18 e PlannerResult.v1. O adapter implementa os cinco métodos do port e entrega PlannerResult validado.",
+    "audit": "12 paths PHASE_F_ADMIN adicionados ao plano. Duas entregas e uma evidência planejada materializadas. Total 3432 linhas, 2046 administrativas, sem alteração nas 75 colisões. Final readiness observa quatro novos arquivos (três Python e este JSON) e dois links (schema na fonte e na projeção do contrato).",
+    "finding": "O exemplo do Capability Registry usa backend_kimi_k3_c onde o catálogo reserva AnalysisBackend para o descriptor. TODO no adapter registra a reconciliação para a integração.",
+    "pending": "Conectar planejamento e fallback explícito na parte 8b. Smoke no binário real, benchmark, suíte completa e doctor permanecem pendentes. Migrations: N/A, a parte 8a não altera persistência.",
+    "next_owner": "vmpipe para commit e publicação com Refs #179, AI para integração 8b.",
+    "rollback": "Antes da integração, reverter apenas o diff da parte 8a. Depois da integração, usar git revert em branch dedicada e revisar as projeções de auditoria."
+  }
+}

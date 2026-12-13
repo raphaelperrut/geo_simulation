@@ -410,3 +410,57 @@ Implementação em `contexts/ai/adapters/geo_1202_qwen_image_edit_backend.py` do
 3. `$env:PYTHONPATH = "."` e `uv run python scripts/smoke/geo_1202_qwen_smoke.py --checkpoint D:\models\qwen-edit.zip` (variante via `$env:GEO_QWEN_VARIANT`).
 4. O script gera um manifest LOCAL com `execution_eligible=true` e o SHA-256 do arquivo (caminho real do ModelManager), imprime latência, pico de VRAM (`torch.cuda.max_memory_allocated`), pico de RAM e dimensões, e grava `report.json` em `.smoke-output/geo-1202/` (git-ignored).
 5. Anexar o relatório como evidência externa; só então fixar revisão e SHA-256 no manifest público.
+
+## 18. Adapter `KimiK3InCBackend` (GEO-1003@1.9, parte 8a, `EXPERIMENTAL`)
+
+Implementação em `contexts/ai/adapters/kimi_k3_in_c.py` do port `AIBackend`.
+O papel de catálogo é `backend_id=AnalysisBackend` e o manifest de capability
+é `cap_kimi_k3_planner_v1`. As operações são `edit.intent.interpret.v1`,
+`edit.plan.generate.v1`, `mask.plan.generate.v1` e `prompt.plan.generate.v1`,
+com modalidades `TEXT` e `STRUCTURED_CONTEXT`.
+
+**Entrada de `execute()`** (`idempotency_key` obrigatória). O payload contém
+`operation`, `request` (pedido textual), `structured_context` (metadados
+visuais autorizados) e `selection` (objeto opcional para seleção/AOI). A chamada
+aceita dados JSON de texto e contexto, com o prompt serializado limitado a
+32 KiB. A seleção pode incluir referências e descrições textuais.
+
+**Saída `OK`.** O payload contém `planner_result`, uma instância imutável
+validada pelo [schema PlannerResult.v1](schemas/planner-result.schema.json).
+`to_record()` produz o objeto JSON correspondente. A provenance identifica
+`backend_kimi_k3_c`, `model_kimi_k3_c_117e9d29` e o `request_id` da invocação.
+`READY` exige alvos. `VISUAL_CONTEXT_REQUIRED` e `REJECTED` admitem
+`intent.targets=[]`. Um resultado válido com status `VISUAL_CONTEXT_REQUIRED`
+carrega também esse `reason_code`. O caminho direto é responsabilidade da
+integração da parte 8b. Um resultado que declara `fallback_used=true` precisa
+de `fallback_reason` não vazio e pelo menos um warning.
+
+| `reason_code` | Causa |
+|---|---|
+| `UNSUPPORTED` | Operação fora das capabilities do planner |
+| `INVALID_REQUEST` | Envelope local ou pedido inválido, campos desconhecidos ou dados fora do formato JSON |
+| `VISUAL_CONTEXT_REQUIRED` | Contexto estruturado ausente ou referência visual não resolvida |
+| `DEPENDENCY_UNAVAILABLE` | Binário, diretórios locais ou acesso de execução indisponíveis |
+| `INFERENCE_FAILED` | Processo terminou com erro ou houve falha de E/S local |
+| `RESOURCE_EXHAUSTED` | Prompt ou volume de diagnósticos excede o limite |
+| `TIMED_OUT` | Deadline atingido, com encerramento do grupo e descarte de arquivos temporários |
+| `OUTPUT_INVALID` | Saída ausente, excedente, incompleta, fora do schema ou com provenance divergente |
+
+`supports()` verifica operação e modalidades. `estimate()` informa o limite de
+tempo configurado. `validate()` confere o schema e a provenance.
+`publish()` entrega o resultado validado em memória para o chamador.
+
+**Roteiro de smoke (Linux, fora de CI e do sandbox).**
+
+1. Em ambiente controlado, provisionar o binário local da revisão indicada no
+   ADR-081, o checkpoint verificado, tokenizer e trunk empacotado. Manter o
+   manifest público `EXPERIMENTAL` e inelegível para execução no produto.
+2. Instanciar `LocalKimiRuntime` com os paths absolutos do binário, modelo e
+   trunk. Passá-lo ao `KimiK3InCBackend` com o timeout do ensaio.
+3. Executar com um pedido sintético, seleção e contexto estruturado. O runtime
+   usa `--prompt-file` temporário privado e extrai `generated_text` do relatório
+   `--out`. Registrar status, versão, provenance, latência e consumo de
+   recursos. Repetir com contexto ausente e deadline curto para verificar a
+   taxonomia e o cleanup.
+4. Anexar os resultados reais ao evidence bundle para revisão. A promoção
+   depende de pin do checkpoint e benchmark nas seis dimensões de KIMI-NFR-01.
