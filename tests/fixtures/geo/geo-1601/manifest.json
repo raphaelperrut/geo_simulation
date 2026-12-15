@@ -1,0 +1,18 @@
+{
+  "issue": "GEO-1601",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "synthetic": true,
+  "grid": {
+    "crs": "EPSG:31983",
+    "transform": [2, 0, 380000, 0, -3, 7400000],
+    "width": 7,
+    "height": 7
+  },
+  "metadata": {"AREA_OR_POINT": "Area", "SOURCE": "synthetic"},
+  "original_value": 10,
+  "ai_value": 200,
+  "mask_rows": ["0000000", "0111110", "0111110", "0111110", "0111110", "0111110", "0000000"],
+  "feather_radius_px": 2,
+  "expected_feather_row3": [10, 73, 137, 200, 137, 73, 10],
+  "alpha_ai_value": 128
+}

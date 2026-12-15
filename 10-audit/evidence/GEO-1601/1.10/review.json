@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1601",
+  "github_issue": 184,
+  "reference": "tarefa vmpipe dcd65e2f923b, Refs #184",
+  "occurrence": "GEO-1601@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "dcd65e2f923b",
+  "lineage": "vmpipe:dcd65e2f923b",
+  "writer": "Claude (Sonnet 5.5)",
+  "owner": "Editing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "BACKEND_EDITING",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "3db0f5420c015ab874051798187fdc5597585eb9",
+  "branch": "vmpipe/dcd65e2f923b",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0 (toolchain fixado)",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29 (toolchain fixado)"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-15T02:36:00Z",
+      "finished_at_utc": "2026-12-15T02:36:10Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint concluídos com exit 0."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-15T02:36:10Z",
+      "finished_at_utc": "2026-12-15T02:36:30Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc noEmit e mypy strict sem erros em 357 arquivos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_1601_maskcompositor.py",
+      "started_at_utc": "2026-12-15T02:38:00Z",
+      "finished_at_utc": "2026-12-15T02:38:01Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "6 passed."
+    },
+    {
+      "command": "make audit-sync && validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-15T02:36:30Z",
+      "finished_at_utc": "2026-12-15T02:36:44Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief e registros derivados regenerados; prontidão PASS, zero erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-15T02:36:45Z",
+      "finished_at_utc": "2026-12-15T02:37:37Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest OK; validate_architecture_docs.py --check PASS."
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    }
+  ],
+  "test_counts": {
+    "pytest_geo_issue": 6,
+    "pytest_geo_issue_passed": 6,
+    "full_pytest_and_doctor": "PENDING_CI_RUN"
+  },
+  "criteria": {
+    "AC-GEO-1601-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1601-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1601-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1601-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-1601-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-1601-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "changed_files": [
+    "08-delivery/briefs/GEO-1601@1.10.md",
+    "08-delivery/file-plans/GEO-1601.md",
+    "08-delivery/issues/GEO-1601.md",
+    "08-delivery/test-plans/GEO-1601.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1601/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/application/geo_1601_maskcompositor.py",
+    "contexts/editing/tests/geo/test_geo_1601_maskcompositor.py",
+    "tests/fixtures/geo/geo-1601/manifest.json"
+  ],
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3432,
+      "after": 3441,
+      "reason": "9 novas linhas PHASE_F_ADMIN: brief, 3 matrizes, architecture-doctor, final-readiness, occurrence_dependencies, phase-f-validation e attestation."
+    },
+    "phase_f_admin_rows": {
+      "before": 2046,
+      "after": 2055,
+      "reason": "As mesmas 9 linhas; DELIVERY (1103) e EVIDENCE (283) inalterados."
+    }
+  },
+  "fixtures": {
+    "manifest": "tests/fixtures/geo/geo-1601/manifest.json",
+    "fixture_type": "GEO_NUMERIC_FIXTURE",
+    "synthetic": true,
+    "sha256": "20f4a2611ddc5df861e54e78e2ccf5336c4419fe8c70738a3a3f16f52b5a5236"
+  },
+  "rollback": "Antes da integração, descartar o diff isolado da tarefa. Após integração, reverter o commit em branch dedicada. Migrações e dados persistidos são N/A.",
+  "next_owner": "Owner humano para revisão do diff e autorização de publicação.",
+  "recorded_at_utc": "2026-12-15T02:38:30Z"
+}
