@@ -40,7 +40,7 @@ O milestone legado identifica a unidade original. No Project v2, `Closure Sprint
 | 2.6 | Sprint 25 | SPRINT-007 | PowerPaint para inserção/substituição mascarada e benchmark | GEO-1401, GEO-1402, GEO-1403 | [sprints/sprint-2-6-powerpaint-para-insercao-substituicao-mascarada-e-benchmark.md](sprints/sprint-2-6-powerpaint-para-insercao-substituicao-mascarada-e-benchmark.md) |
 | 2.7 | Sprint 26 | SPRINT-008 | Segmentação semântica, raster classificado e vetorização | GEO-1801, GEO-1802, GEO-1803, GEO-1901, GEO-1902, GEO-1903, GEO-1904 | [sprints/sprint-2-7-segmentacao-semantica-raster-classificado-e-vetorizacao.md](sprints/sprint-2-7-segmentacao-semantica-raster-classificado-e-vetorizacao.md) |
 | 2.8 | Sprint 27 | SPRINT-009 | Comparação, relatórios e exportação avançada | GEO-2202, GEO-2203, GEO-2303, GEO-2304, GEO-2305, GEO-1606 | [sprints/sprint-2-8-comparacao-relatorios-e-exportacao-avancada.md](sprints/sprint-2-8-comparacao-relatorios-e-exportacao-avancada.md) |
-| 2.9 | Sprint 28 | SPRINT-009 | UX SaaS completa, multi-tenant e quotas | GEO-2401, GEO-2404, GEO-2406, GEO-2407, GEO-2408, GEO-2502, GEO-2503 | [sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md](sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md) |
+| 2.9 | Sprint 28 | SPRINT-009 | UX SaaS completa, multi-tenant e quotas | GEO-2404, GEO-2407 | [sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md](sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md) |
 | 2.10 | Sprint 29 | SPRINT-010 | Observabilidade, diagnóstico, harness e governança operacional | GEO-2602, GEO-2603, GEO-2604, GEO-2704, GEO-2706, GEO-2802, GEO-3105 | [sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md](sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md) |
 | 2.11 | Sprint 30 | SPRINT-010 | Performance operacional, registros avançados e Release Candidate | GEO-2902, GEO-2903, GEO-2905, GEO-2906, GEO-2907, GEO-3201, GEO-3202, GEO-3203, GEO-3204, GEO-3206 | [sprints/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md](sprints/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md) |
 | 3.1 | Sprint 31 | SPRINT-011 | Text2Earth-inpainting experimental | GEO-1501, GEO-1502, GEO-1503 | [sprints/sprint-3-1-text2earth-inpainting-experimental.md](sprints/sprint-3-1-text2earth-inpainting-experimental.md) |
@@ -51,13 +51,13 @@ O milestone legado identifica a unidade original. No Project v2, `Closure Sprint
 
 ## Reestruturação de backlog — 14/12/2026
 
-Em 14/12/2026 o backlog foi reestruturado no GitHub. Foram criados três milestones novos, e o campo `Delivery Sprint` do Project v2 ganhou três valores novos: `SPRINT-17B`, `SPRINT-18B` e `BACKLOG-FUTURO`.
+Em 14/12/2026 o backlog foi reestruturado no GitHub. Foram criados três milestones novos, e o campo `Delivery Sprint` do Project v2 ganhou apenas um valor novo: `BACKLOG-FUTURO`. Os itens 17B e 18B permanecem em `SPRINT-006` (Closure 1.10 e 1.11, respectivamente).
 
 | Milestone | Título | Delivery Sprint (Project v2) | Composição |
 |---|---|---|---|
-| 36 | Backlog futuro | BACKLOG-FUTURO | 41 issues: Sprints 26, 29 (exceto #266), 32, 33, 34 e 35; parciais de Sprint 28 (#254, #260, #261, #262) e Sprint 30 (#278); e epics #73, #76, #82, #307, #309, #310, #311 |
-| 37 | Sprint 17B - Casos de uso e roteamento de ferramentas | SPRINT-17B | Epic #480 + filhas #481–#488 |
-| 38 | Sprint 18B - Integracao com o sistema de planejamento e encapsulamento | SPRINT-18B | Epic #492 + filhas #493–#497 |
+| 36 | Backlog futuro | BACKLOG-FUTURO | 41 issues: Sprints 26, 29 (exceto #266), 33, 34 e 35; parciais de Sprint 28 (#254, #260, #261, #262), Sprint 30 (#278) e Sprint 32 (#280, #285–#288); e epics #73, #76, #82, #307, #309, #310, #311 |
+| 37 | Sprint 17B - Casos de uso e roteamento de ferramentas | SPRINT-006 | Epic #480 + filhas #481–#488 |
+| 38 | Sprint 18B - Integracao com o sistema de planejamento e encapsulamento | SPRINT-006 | Epic #492 + filhas #493–#497 |
 
 Movimentações de issues (milestone novo):
 
@@ -65,8 +65,6 @@ Movimentações de issues (milestone novo):
 - #256 (`GEO-2403`) → Sprint 21 (2.2).
 - #266 (`GEO-2605`) → Sprint 19 (1.12).
 - #305 → Sprint 22 (2.3); #306 → Sprint 23 (2.4); #308 → Sprint 31 (3.1).
-
-Do epic #480, as issues #489 e #490 permanecem no Sprint 17 (1.10) e a #491 no Sprint 20 (2.1).
 
 ## Revisão executável — Fase F
 

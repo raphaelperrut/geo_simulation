@@ -260,9 +260,9 @@ Issues criadas no GitHub na reestruturação de 14/12/2026. Não possuem código
 | #486 | Lote 6 - Energia e telhados (casos 15-17): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
 | #487 | Molde de preset e parametros congelados por caso | 37 — Sprint 17B | #480 |
 | #488 | Tabela final de roteamento e biblioteca de presets | 37 — Sprint 17B | #480 |
-| #489 | Projetos: criar, salvar e carregar cenario (edicoes em camadas) | 17 — Sprint 17 | #480 |
-| #490 | Ambiente local: rodar o sistema inteiro no PC do dono (WSL2/Docker) | 17 — Sprint 17 | #480 |
-| #491 | Fluxo congelado: mapa, desenho, preset ou texto, Play, Aprovar/Reprovar + teste do colega | 20 — Sprint 20 | #480 |
+| #489 | Projetos: criar, salvar e carregar cenario (edicoes em camadas) | 17 — Sprint 17 | #64 |
+| #490 | Ambiente local: rodar o sistema inteiro no PC do dono (WSL2/Docker) | 17 — Sprint 17 | #66 |
+| #491 | Fluxo congelado: mapa, desenho, preset ou texto, Play, Aprovar/Reprovar + teste do colega | 20 — Sprint 20 | #67 |
 | #492 | [EPIC] Integracao com o sistema de planejamento e encapsulamento | 38 — Sprint 18B | — (epic raiz) |
 | #493 | Contrato de entrega: GeoTIFF georreferenciado + PNG + JSON de linhagem | 38 — Sprint 18B | #492 |
 | #494 | API versionada sem tela: projeto, desenho, preset ou texto, Aprovar/Reprovar, exportar | 38 — Sprint 18B | #492 |
