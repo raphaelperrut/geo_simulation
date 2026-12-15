@@ -10,6 +10,7 @@ As 230 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CON
 - Issues GEO canônicas atuais: **174** (`GEO-*`), incluindo `GEO-1003` do rebaseline atual
 - Fase B aprovada; implementação de produto permanece bloqueada até Gate A0 PASS.
 - **Visão por contexto:** [`contexts/`](contexts/).
+- Issues da reestruturação de 14/12/2026: **18** (`#480`–`#497`, sem código `GEO-*`/`FOUND-*`; ver seção "Issues de reestruturação").
 
 | Issue | Título canônico | Sprints | Truncamento associado | Arquivo |
 |---|---|---|---|---|
@@ -243,3 +244,28 @@ As 230 issues possuem enquadramento DDD na matriz `../10-audit/PHASE_C_ISSUE_CON
 | GEO-3303 | Monitoramento produção | 3.5 | Não | [issues/GEO-3303.md](issues/GEO-3303.md) |
 | GEO-3304 | Plano de suporte | 3.5 | Não | [issues/GEO-3304.md](issues/GEO-3304.md) |
 | GEO-3305 | Cliente GIS opcional como consumidor da API | 3.5 | Não | [issues/GEO-3305.md](issues/GEO-3305.md) |
+
+## Issues de reestruturação (14/12/2026)
+
+Issues criadas no GitHub na reestruturação de 14/12/2026. Não possuem código `GEO-*`/`FOUND-*`; o identificador é o número da issue no GitHub. Não possuem arquivo em `issues/`.
+
+| Issue | Título | Milestone | Epic pai |
+|---|---|---|---|
+| #480 | [EPIC] Biblioteca de casos de uso e roteamento de ferramentas | 37 — Sprint 17B | — (epic raiz) |
+| #481 | Lote 1 - Remover (casos 1-5): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #482 | Lote 2 - Trocar terreno (casos 6-10): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #483 | Lote 3 - Tatico e emergencia (casos 19, 32, 33): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #484 | Lote 4 - Ambiente e dano (casos 20-23, 27, 30, 31): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #485 | Lote 5 - Obras civis (casos 11-14, 18): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #486 | Lote 6 - Energia e telhados (casos 15-17): testar ferramentas e decidir roteamento | 37 — Sprint 17B | #480 |
+| #487 | Molde de preset e parametros congelados por caso | 37 — Sprint 17B | #480 |
+| #488 | Tabela final de roteamento e biblioteca de presets | 37 — Sprint 17B | #480 |
+| #489 | Projetos: criar, salvar e carregar cenario (edicoes em camadas) | 17 — Sprint 17 | #64 |
+| #490 | Ambiente local: rodar o sistema inteiro no PC do dono (WSL2/Docker) | 17 — Sprint 17 | #66 |
+| #491 | Fluxo congelado: mapa, desenho, preset ou texto, Play, Aprovar/Reprovar + teste do colega | 20 — Sprint 20 | #67 |
+| #492 | [EPIC] Integracao com o sistema de planejamento e encapsulamento | 38 — Sprint 18B | — (epic raiz) |
+| #493 | Contrato de entrega: GeoTIFF georreferenciado + PNG + JSON de linhagem | 38 — Sprint 18B | #492 |
+| #494 | API versionada sem tela: projeto, desenho, preset ou texto, Aprovar/Reprovar, exportar | 38 — Sprint 18B | #492 |
+| #495 | Login delegado ao sistema maior (sem autenticacao propria) | 38 — Sprint 18B | #492 |
+| #496 | Painel opcional e empacotamento em conteiner | 38 — Sprint 18B | #492 |
+| #497 | Teste de contrato com sistema maior simulado | 38 — Sprint 18B | #492 |
