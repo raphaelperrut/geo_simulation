@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.geosaas.local/v1/tile-set-published.schema.json",
+  "title": "TileSetPublished v1",
+  "description": "Payload v1.0.0 of the Processing integration event. The asset is the immutable overlay COG and the tileset is derived cache.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tileset_id", "asset_id", "project_id", "run_id", "version", "max_zoom"],
+  "properties": {
+    "tileset_id": {"type": "string", "format": "uuid"},
+    "asset_id": {"type": "string", "format": "uuid"},
+    "project_id": {"type": "string", "format": "uuid"},
+    "run_id": {"type": "string", "format": "uuid"},
+    "version": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "max_zoom": {"type": "integer", "minimum": 0, "maximum": 24}
+  }
+}

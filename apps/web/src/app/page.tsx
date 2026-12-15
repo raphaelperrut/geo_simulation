@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import { parseSatelliteUrl } from "../features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao";
 import { ResponsibilityEditor } from "../features/catalog/geo_0401_modal_de_responsabilidade";
 import { CustomTileForm, type CustomTileSource } from "../features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
@@ -15,10 +15,21 @@ import { useActiveProject } from "../features/projects/geo_0901_projeto_ativo";
 import { MapView, parseXyzUrl } from "../features/projects/geo_0302_integrar_mapa";
 import { LayerPanel, SATELLITE_LAYER_ID, useLayerRegistry, type LayerDescriptor, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
 
+import { overlayLayer, publishOverlayTiles, type OverlayTileSource } from "../features/raster/geo_0605_renderizar_overlay_no_mapa";
+
 export default function HomePage() {
   const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const satelliteUrl = parseSatelliteUrl(process.env.NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL);
   const registry = useLayerRegistry(xyzUrl !== undefined, [], satelliteUrl !== undefined);
+  const project = useActiveProject();
+  const [overlaySources, setOverlaySources] = useState<ReadonlyMap<string, OverlayTileSource>>(() => new Map());
+  const onPublished = (source: OverlayTileSource) => {
+    if (overlaySources.get(source.id)?.version === source.version) return;
+    setOverlaySources((current) => new Map(current).set(source.id, source));
+    if (!registry.layers.some((layer) => layer.id === source.id)) {
+      registry.add(overlayLayer(source, 0));
+    }
+  };
   const nextSourceId = useRef(0);
   const [customSources, setCustomSources] = useState<ReadonlyMap<string, CustomTileSource>>(() => new Map());
   const addSource = (nome: string, tipo: LayerKind, source: CustomTileSource) => {
@@ -46,23 +57,24 @@ export default function HomePage() {
           <p>Desenhar a área não habilita a edição.</p>
         </>
       )}
-      <PreviewWorkflow selection={selection} activeBase={activeBase} zoom={zoom} />
+      <PreviewWorkflow project={project} selection={selection} activeBase={activeBase} zoom={zoom} />
+      {project.projectId !== undefined && <OverlayPublisher projectId={project.projectId} onPublished={onPublished} />}
       <CustomTileForm onAdd={addSource} />
     </>}>
-      <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} onZoomChange={setZoom}
+      <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} overlaySources={overlaySources} onZoomChange={setZoom}
         selectionLayer={(map) => <SelectionTools map={map} onSelectionChange={setSelection} />} />
     </AppShell>
   );
 }
 
 interface PreviewWorkflowProps {
+  readonly project: ReturnType<typeof useActiveProject>;
   readonly selection: SelectionOutput | undefined;
   readonly activeBase: LayerDescriptor | undefined;
   readonly zoom: number | undefined;
 }
 
-function PreviewWorkflow({ selection, activeBase, zoom }: PreviewWorkflowProps) {
-  const project = useActiveProject();
+function PreviewWorkflow({ project, selection, activeBase, zoom }: PreviewWorkflowProps) {
   const [plan, setPlan] = useState<EditPlan>({ steps: [] });
   const [previewVersion, setPreviewVersion] = useState(0);
   const [quickInputs, setQuickInputs] = useState<QuickEditInputIds>();
@@ -107,5 +119,58 @@ function QuickEditSlot({ projectId, sourceId, ready, inputs }: QuickEditSlotProp
     <QuickEditPanel key={`${projectId ?? ""}:${sourceId ?? ""}:${current?.baseId ?? ""}:${current?.maskId ?? ""}`}
       projectId={projectId} sourceId={sourceId} baseId={current?.baseId} maskId={current?.maskId}
       requiresLicense={sourceId === SATELLITE_LAYER_ID} />
+  );
+}
+
+const PUBLISHER_STYLES = `
+.geo-overlay-publisher, .geo-overlay-publisher label {
+  display: grid;
+  min-width: 0;
+  gap: calc(var(--geo-gap) / 2);
+}
+.geo-overlay-publisher :is(input, button) {
+  min-width: 0;
+  min-height: var(--geo-touch);
+  padding-inline: calc(var(--geo-gap) / 2);
+  font: inherit;
+  color: var(--geo-fg);
+  background: var(--geo-surface);
+  border: 1px solid var(--geo-muted);
+  border-radius: var(--geo-radius);
+  overflow-wrap: anywhere;
+}
+.geo-overlay-publisher p { margin: 0; overflow-wrap: anywhere; }
+`;
+
+function OverlayPublisher({ projectId, onPublished }: {
+  readonly projectId: string;
+  readonly onPublished: (source: OverlayTileSource) => void;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+
+  async function submit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const input = new FormData(event.currentTarget).get("overlay");
+    if (typeof input !== "string" || busy) return;
+    setBusy(true);
+    setMessage("");
+    try {
+      onPublished(await publishOverlayTiles(projectId, input));
+      setMessage("Overlay publicado.");
+    } catch {
+      setMessage("Não foi possível publicar o overlay. Confira o ID e tente novamente.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="geo-overlay-publisher" onSubmit={(event) => { void submit(event); }}>
+      <label>ID do overlay <input name="overlay" required maxLength={36} disabled={busy} /></label>
+      <button type="submit" disabled={busy}>{busy ? "Publicando…" : "Publicar overlay"}</button>
+      <p role="status">{message}</p>
+      <style>{PUBLISHER_STYLES}</style>
+    </form>
   );
 }

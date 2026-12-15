@@ -1,0 +1,19 @@
+{
+  "issue": "GEO-1603",
+  "crs": "EPSG:3857",
+  "width": 2,
+  "height": 2,
+  "transform": [10018754.171394622, 0, -20037508.342789244, 0, -10018754.171394622, 20037508.342789244],
+  "bounds": [-20037508.342789244, 0, 0, 20037508.342789244],
+  "nodata": null,
+  "absolute_tolerance_m": 0.000001,
+  "tile": [0, 0, 0],
+  "tile_size": 256,
+  "visible_rgba": [17, 34, 51, 255],
+  "nodata_rgba": [0, 0, 0, 0],
+  "samples": {
+    "inside_yx": [8, 8],
+    "alpha_nodata_yx": [80, 80],
+    "outside_yx": [128, 128]
+  }
+}

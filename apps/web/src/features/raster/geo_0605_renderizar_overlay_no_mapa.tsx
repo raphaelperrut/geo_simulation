@@ -18,6 +18,8 @@ export interface OverlayTileSource {
   readonly id: string;
   readonly nome: string;
   readonly template: string;
+  readonly version?: string;
+  readonly maxZoom?: number;
   /** Supplied by the app's API client when authentication is available. */
   readonly authorization?: (() => string | undefined) | undefined;
   readonly fetchTile?: typeof fetch | undefined;
@@ -39,10 +41,10 @@ export function overlayLayer(source: OverlayTileSource, ordem: number): LayerDes
   return { id: source.id, nome: source.nome, tipo: "overlay", visivel: true, opacidade: 1, ordem };
 }
 
-export function registerRasterTileLayer(map: MapLibreMap, layer: LayerDescriptor, template: string): void {
+export function registerRasterTileLayer(map: MapLibreMap, layer: LayerDescriptor, template: string, maxZoom?: number): void {
   const { id, visivel, opacidade } = layer;
   // GEO-0601: XYZ, 256 px, Web Mercator. addLayer appends above the base.
-  map.addSource(id, { type: "raster", tiles: [template], tileSize: 256 });
+  map.addSource(id, { type: "raster", tiles: [template], tileSize: 256, ...(maxZoom === undefined ? {} : { maxzoom: maxZoom }) });
   map.addLayer({
     id, type: "raster", source: id,
     layout: { visibility: visivel ? "visible" : "none" },
@@ -50,9 +52,33 @@ export function registerRasterTileLayer(map: MapLibreMap, layer: LayerDescriptor
   });
 }
 
+function sameTiles(a: OverlayTileSource | undefined, b: OverlayTileSource | undefined): boolean {
+  return a?.template === b?.template && a?.version === b?.version && a?.maxZoom === b?.maxZoom;
+}
+
+function versionQuery(version: string | undefined): string {
+  return version === undefined ? "" : `?version=${version}`;
+}
+
+function replaceTiles(
+  map: MapLibreMap, layer: LayerDescriptor, source: OverlayTileSource,
+  previous: OverlayTileSource | undefined, protocol: string,
+): void {
+  const tileUrl = `${protocol}://${layer.id}/{z}/{x}/{y}${versionQuery(source.version)}`;
+  if (previous !== undefined && previous.maxZoom === source.maxZoom) {
+    map.getSource<RasterTileSource>(layer.id)?.setTiles([tileUrl]);
+    return;
+  }
+  if (previous !== undefined) {
+    map.removeLayer(layer.id);
+    map.removeSource(layer.id);
+  }
+  registerRasterTileLayer(map, { ...layer, opacidade: clampOverlayOpacity(layer.opacidade) }, tileUrl, source.maxZoom);
+}
+
 function syncOverlaySources(
   map: MapLibreMap,
-  registered: Map<string, string>,
+  registered: Map<string, OverlayTileSource>,
   sources: ReadonlyMap<string, OverlayTileSource> | undefined,
   layers: readonly LayerDescriptor[],
   protocol: string,
@@ -68,25 +94,22 @@ function syncOverlaySources(
     const source = sources?.get(layer.id);
     if (source === undefined) continue;
     const previous = registered.get(layer.id);
-    if (previous === source.template) continue;
-    const tileUrl = `${protocol}://${layer.id}/{z}/{x}/{y}`;
-    if (previous === undefined) {
-      registerRasterTileLayer(map, { ...layer, opacidade: clampOverlayOpacity(layer.opacidade) }, tileUrl);
-    } else {
-      map.getSource<RasterTileSource>(layer.id)?.setTiles([tileUrl]);
-    }
-    registered.set(layer.id, source.template);
+    if (sameTiles(previous, source)) continue;
+    replaceTiles(map, layer, source, previous, protocol);
+    registered.set(layer.id, source);
   }
 }
 
-function overlayTileRequest(url: string, protocol: string): { id: string; coordinates: string } {
+function overlayTileRequest(url: string, protocol: string): { id: string; coordinates: string; version: string | undefined } {
   const prefix = `${protocol}://`;
-  const [id = "", ...xyz] = url.slice(prefix.length).split("/");
+  const [path = "", query] = url.slice(prefix.length).split("?");
+  const [id = "", ...xyz] = path.split("/");
   const coordinates = xyz.join("/");
   if (!url.startsWith(prefix) || !canonicalId.test(id) || !/^\d+\/\d+\/\d+$/.test(coordinates)) {
     throw new Error(OVERLAY_ERROR_TEXT);
   }
-  return { id, coordinates };
+  const version = /^version=([a-f0-9]{64})$/.exec(query ?? "")?.[1];
+  return { id, coordinates, version };
 }
 
 async function fetchOverlayTile(
@@ -96,7 +119,7 @@ async function fetchOverlayTile(
   signal: AbortSignal,
 ): Promise<ArrayBuffer | undefined> {
   if (source.id !== id || apiTemplate.exec(source.template)?.[1] !== id) throw new Error();
-  const tileUrl = source.template.replace("{z}/{x}/{y}", coordinates);
+  const tileUrl = source.template.replace("{z}/{x}/{y}", coordinates) + versionQuery(source.version);
   const authorization = source.authorization?.();
   const response = await (source.fetchTile ?? fetch)(tileUrl, {
     // Fetch strips Authorization when following a cross-origin redirect.
@@ -118,13 +141,14 @@ function overlayProtocolLoader(
   report: (id: string, failed: boolean) => void,
 ): AddProtocolAction {
   return async ({ url }, { signal }) => {
-    const { id, coordinates } = overlayTileRequest(url, protocol);
+    const { id, coordinates, version } = overlayTileRequest(url, protocol);
     const source = getSource(id);
-    const cancelled = () => signal.aborted || getSource(id)?.template !== source?.template;
-    if (source === undefined) throw new DOMException("Requisição cancelada.", "AbortError");
+    const cancelled = () => signal.aborted || !sameTiles(getSource(id), source);
+    if (source === undefined || version !== source.version) throw new DOMException("Requisição cancelada.", "AbortError");
     try {
       const data = await fetchOverlayTile(source, id, coordinates, signal);
-      if (data !== undefined && !cancelled()) report(id, false);
+      if (cancelled()) throw new DOMException("Requisição cancelada.", "AbortError");
+      if (data !== undefined) report(id, false);
       // MapLibre renders an empty raster response as transparent.
       return { data: data ?? new ArrayBuffer(0) };
     } catch {
@@ -135,20 +159,27 @@ function overlayProtocolLoader(
   };
 }
 
+function retainTileFailures(
+  failures: ReadonlyMap<string, string>,
+  previous: ReadonlyMap<string, OverlayTileSource> | undefined,
+  current: ReadonlyMap<string, OverlayTileSource> | undefined,
+): ReadonlyMap<string, string> {
+  const matching = [...failures].filter(([id]) => sameTiles(current?.get(id), previous?.get(id)));
+  return matching.length === failures.size ? failures : new Map(matching);
+}
+
 export function useOverlayTiles(overlaySources: ReadonlyMap<string, OverlayTileSource> | undefined) {
   const protocol = `geo-overlay-${useId().replace(/[^a-z\d]/gi, "")}`.toLowerCase();
   const sources = useRef(overlaySources);
   const [failures, setFailures] = useState<ReadonlyMap<string, string>>(() => new Map());
   useEffect(() => {
+    const previousSources = sources.current;
     sources.current = overlaySources;
-    setFailures((previous) => {
-      const current = [...previous].filter(([id, template]) => overlaySources?.get(id)?.template === template);
-      return current.length === previous.size ? previous : new Map(current);
-    });
+    setFailures((previous) => retainTileFailures(previous, previousSources, overlaySources));
   }, [overlaySources]);
 
   const connect = useCallback((maplibre: typeof import("maplibre-gl"), map: MapLibreMap) => {
-    const registered = new Map<string, string>();
+    const registered = new Map<string, OverlayTileSource>();
     let hasProtocol = false;
     const report = (id: string, failed: boolean) => {
       setFailures((previous) => {
@@ -183,4 +214,33 @@ export function useOverlayTiles(overlaySources: ReadonlyMap<string, OverlayTileS
     };
   }, [protocol]);
   return { connect, failures };
+}
+
+function validVersion(version: unknown): version is string {
+  return typeof version === "string" && /^[a-f0-9]{64}$/.test(version);
+}
+
+function validMaxZoom(zoom: unknown): zoom is number {
+  return typeof zoom === "number" && Number.isInteger(zoom) && zoom >= 0 && zoom <= 24;
+}
+
+/** Consume only the display fields of the committed TileSetPublished payload. */
+export async function publishOverlayTiles(projectId: string, assetId: string): Promise<OverlayTileSource> {
+  const id = assetId.trim().toLowerCase();
+  const template = overlayTileTemplate(projectId, id, "/api/v1");
+  const response = await fetch(`/api/v1/overlays/${id}/publish`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ project_id: projectId }),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error(OVERLAY_ERROR_TEXT);
+  const body: unknown = await response.json();
+  if (typeof body !== "object" || body === null) throw new Error(OVERLAY_ERROR_TEXT);
+  const result = body as Record<string, unknown>;
+  if (
+    result.asset_id !== id || result.project_id !== projectId || result.url !== template ||
+    !validVersion(result.version) || !validMaxZoom(result.max_zoom)
+  ) throw new Error(OVERLAY_ERROR_TEXT);
+  return { id, nome: "Overlay publicado", template, version: result.version, maxZoom: result.max_zoom };
 }

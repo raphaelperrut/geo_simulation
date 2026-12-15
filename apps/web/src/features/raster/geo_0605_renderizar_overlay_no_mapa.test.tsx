@@ -55,6 +55,11 @@ class FakeMap {
     if (property === "raster-opacity") this.opacity.set(id, value);
   }
 
+  readonly setTiles = vi.fn();
+  getSource(id: string) {
+    return this.sources.has(id) ? { setTiles: this.setTiles } : undefined;
+  }
+
   remove() { this.emit("remove"); }
 }
 
@@ -213,4 +218,40 @@ it("torna 404 transparente, agrega 503 e limpa o aviso após recuperar o tile", 
 
   await act(async () => { await loader({ url }, controller); });
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
+it("GEO-1603 recarrega o mapa após publicar e mantém a fonte quando a versão repete", async () => {
+  state.map = undefined;
+  const first = "1".repeat(64);
+  const next = "2".repeat(64);
+  const template = overlayTileTemplate(vectors.project_id, id, "/api/v1");
+  const publish = (version: string) => new Response(JSON.stringify({
+    asset_id: id, project_id: vectors.project_id, url: template, version, max_zoom: 7,
+  }));
+  const http = vi.fn<typeof fetch>()
+    .mockResolvedValueOnce(publish(first))
+    .mockResolvedValueOnce(publish(next))
+    .mockResolvedValueOnce(publish(next));
+  vi.stubGlobal("fetch", http);
+  try {
+    const { publishOverlayTiles } = await import("./geo_0605_renderizar_overlay_no_mapa");
+    const source = await publishOverlayTiles(vectors.project_id, id);
+    const layers = [overlayLayer(source, 0)];
+    const view = render(<MapView layers={layers} overlaySources={new Map([[id, source]])} />);
+    const map = await loadedMap();
+    expect(map.sources.get(id)?.tiles?.[0]).toContain(`?version=${first}`);
+    const updated = await publishOverlayTiles(vectors.project_id, id);
+    view.rerender(<MapView layers={layers} overlaySources={new Map([[id, updated]])} />);
+    const setTiles = map.setTiles;
+    expect(setTiles).toHaveBeenCalledTimes(1);
+    expect(setTiles).toHaveBeenCalledWith([expect.stringContaining(`?version=${next}`)]);
+    const repeated = await publishOverlayTiles(vectors.project_id, id);
+    view.rerender(<MapView layers={layers} overlaySources={new Map([[id, repeated]])} />);
+    expect(setTiles).toHaveBeenCalledTimes(1);
+    expect(http).toHaveBeenCalledWith(`/api/v1/overlays/${id}/publish`, expect.objectContaining({
+      method: "POST", body: JSON.stringify({ project_id: vectors.project_id }),
+    }));
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

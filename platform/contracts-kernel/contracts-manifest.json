@@ -1532,6 +1532,21 @@
       "integrity": "SHA256_BYTE_EQUAL"
     },
     {
+      "id": "processing-examples-invalid-tile-set-published-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/invalid/tile-set-published.json",
+      "projection": "05-contracts/examples/invalid/tile-set-published.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
       "id": "processing-examples-invalid-workflow-execution-json",
       "category": "example",
       "owner": "Processing",
@@ -1567,6 +1582,21 @@
       "owner": "Processing",
       "source": "contexts/processing/contracts-public/examples/valid/quality-gate.json",
       "projection": "05-contracts/examples/valid/quality-gate.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-examples-valid-tile-set-published-json",
+      "category": "example",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/examples/valid/tile-set-published.json",
+      "projection": "05-contracts/examples/valid/tile-set-published.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",
@@ -1807,6 +1837,21 @@
       "owner": "Processing",
       "source": "contexts/processing/contracts-public/schemas/quality-gate.schema.json",
       "projection": "05-contracts/schemas/quality-gate.schema.json",
+      "version": "1.0.0",
+      "format": "json",
+      "status": "APPROVED",
+      "consumers": [
+        "PUBLIC_CONTRACT_CONSUMERS"
+      ],
+      "artifact_mode": "MANUAL_SOURCE_DERIVED_PROJECTION",
+      "integrity": "SHA256_BYTE_EQUAL"
+    },
+    {
+      "id": "processing-schemas-tile-set-published-schema-json",
+      "category": "schema",
+      "owner": "Processing",
+      "source": "contexts/processing/contracts-public/schemas/tile-set-published.schema.json",
+      "projection": "05-contracts/schemas/tile-set-published.schema.json",
       "version": "1.0.0",
       "format": "json",
       "status": "APPROVED",

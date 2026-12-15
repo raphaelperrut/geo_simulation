@@ -1,4 +1,4 @@
-"""One-shot local database bootstrap for the ordered migrations through GEO-1701@1.10 (0015)."""
+"""One-shot local database bootstrap for the ordered migrations through GEO-1603@1.10 (0016)."""
 
 import hashlib
 import sys
@@ -27,6 +27,7 @@ MIGRATION_0012 = MIGRATIONS_DIR / "0012_geo_0901_payload_do_job.sql"
 MIGRATION_0013 = MIGRATIONS_DIR / "0013_geo_0901_tombstone_de_artefatos.sql"
 MIGRATION_0014 = MIGRATIONS_DIR / "0014_geo_1004_router_audit.sql"
 MIGRATION_0015 = MIGRATIONS_DIR / "0015_geo_1701_pilha_de_historico.sql"
+MIGRATION_0016 = MIGRATIONS_DIR / "0016_geo_1603_publicar_overlay_tiles.sql"
 VERSION = "0001"
 LINEAGE = "GEO-0202@0.1"
 LOCK_ID = 202_001
@@ -50,6 +51,7 @@ def _current_migrations() -> tuple[tuple[str, Path, str], ...]:
         ("0013", MIGRATION_0013, "GEO-0901@1.8"),
         ("0014", MIGRATION_0014, "GEO-1004@1.9"),
         ("0015", MIGRATION_0015, "GEO-1701@1.10"),
+        ("0016", MIGRATION_0016, "GEO-1603@1.10"),
     )
 
 

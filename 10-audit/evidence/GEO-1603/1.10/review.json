@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1603",
+  "github_issue": 185,
+  "reference": "tarefa vmpipe d1871288ae71, Refs #185",
+  "occurrence": "GEO-1603@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "lineage": "vmpipe:d1871288ae71",
+  "owner": "Processing",
+  "writer": "Codex",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "c41e905685b10fbb9b3869a93d030625a3281aaa",
+  "branch": "vmpipe/d1871288ae71",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "execution_note": "Comandos make executados com UV_CACHE_DIR em /tmp porque o cache padrão era somente leitura. Os testes que exigem PostGIS dedicado ficaram pendentes neste ambiente."
+  },
+  "dependencies": [
+    "GEO-0604@1.6",
+    "GEO-0903@1.8"
+  ],
+  "adrs": [
+    "ADR-020",
+    "ADR-034",
+    "ADR-036",
+    "ADR-037",
+    "ADR-038",
+    "ADR-041",
+    "ADR-052",
+    "ADR-055",
+    "ADR-056",
+    "ADR-057",
+    "ADR-058",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "changed_files": [
+    "05-contracts/examples/invalid/tile-set-published.json",
+    "05-contracts/examples/valid/tile-set-published.json",
+    "05-contracts/schemas/tile-set-published.schema.json",
+    "08-delivery/briefs/GEO-1603@1.10.md",
+    "08-delivery/file-plans/GEO-1603.md",
+    "08-delivery/issues/GEO-1603.md",
+    "08-delivery/test-plans/GEO-1603.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1603/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-a-validation.json",
+    "10-audit/phase-e-validation.json",
+    "10-audit/phase-f-validation.json",
+    "apps/api/geo_1603_publication_wiring.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1603_publicar_overlay_tiles.py",
+    "apps/api/schemas/geo_1603_publicar_overlay_tiles.py",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/raster/geo_0605_renderizar_overlay_no_mapa.test.tsx",
+    "apps/web/src/features/raster/geo_0605_renderizar_overlay_no_mapa.tsx",
+    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
+    "contexts/processing/application/geo_1603_publicar_overlay_tiles.py",
+    "contexts/processing/contracts-public/examples/invalid/tile-set-published.json",
+    "contexts/processing/contracts-public/examples/valid/tile-set-published.json",
+    "contexts/processing/contracts-public/schemas/tile-set-published.schema.json",
+    "contexts/processing/tests/geo/test_geo_1603_publicar_overlay_tiles.py",
+    "contexts/raster/adapters/geo_1603_publicar_overlay_tiles.py",
+    "contexts/storage/adapters/local_disk_object_store.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "manifest.json",
+    "migrations/bootstrap/0016_geo_1603_publicar_overlay_tiles.sql",
+    "openapi.json",
+    "platform/contracts-kernel/contracts-manifest.json",
+    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+    "tests/contract/api/test_geo_1603_publicar_overlay_tiles.py",
+    "tests/fixtures/geo/geo-1603/manifest.json",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-15T20:59:41Z",
+      "finished_at_utc": "2026-12-15T20:59:46Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint aprovados.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-15T20:59:19Z",
+      "finished_at_utc": "2026-12-15T20:59:24Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "TypeScript e mypy aprovados.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-15T20:59:41Z",
+      "finished_at_utc": "2026-12-15T21:00:34Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest identificados, 271 aprovados e um skip. Doctor documental PASS.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02",
+        "AC-GEO-1603-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m contract_api tests/contract/api/test_geo_1603_publicar_overlay_tiles.py",
+      "started_at_utc": "2026-12-15T20:59:19Z",
+      "finished_at_utc": "2026-12-15T20:59:22Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "2 aprovados. Schema e assinatura válida, expirada, adulterada e de outro tenant verificados. Um skip por PostGIS desabilitado.",
+      "criteria": [
+        "AC-GEO-1603-FR-01",
+        "AC-GEO-1603-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/processing/tests/geo/test_geo_1603_publicar_overlay_tiles.py",
+      "started_at_utc": "2026-12-15T20:56:11Z",
+      "finished_at_utc": "2026-12-15T20:56:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "7 aprovados. CRS, transform, bounds, limite de dimensão, nodata via alpha e pixels do PNG verificados.",
+      "criteria": [
+        "AC-GEO-1603-FR-01"
+      ]
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test src/features/raster/geo_0605_renderizar_overlay_no_mapa.test.tsx",
+      "started_at_utc": "2026-12-15T20:57:12Z",
+      "finished_at_utc": "2026-12-15T20:57:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "4 aprovados. A versão nova recarrega o overlay e a repetida preserva a camada.",
+      "criteria": [
+        "AC-GEO-1603-FR-01"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
+      "started_at_utc": "2026-12-15T20:59:19Z",
+      "finished_at_utc": "2026-12-15T20:59:20Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 aprovados e 8 skips por ausência de PostGIS dedicado.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02",
+        "AC-GEO-1603-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_0201_configurar_fastapi.py::test_openapi_matches_versioned_artifact tests/contract/api/test_geo_0701_cache_aoi.py::test_openapi_documents_the_cache_routes tests/contract/api/test_geo_0901_artefatos.py::test_openapi_documents_the_artifact_routes tests/contract/api/test_geo_0901_configurar_redis_worker.py::test_openapi_documents_the_job_routes tests/contract/api/test_geo_0901_previa.py::test_preview_openapi",
+      "started_at_utc": "2026-12-15T20:56:11Z",
+      "finished_at_utc": "2026-12-15T20:56:16Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "5 regressões de OpenAPI aprovadas. As definições anteriores de paths e schemas também foram comparadas diretamente.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02",
+        "AC-GEO-1603-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/storage/tests/test_local_disk_object_store.py",
+      "started_at_utc": "2026-12-15T20:57:12Z",
+      "finished_at_utc": "2026-12-15T20:57:13Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "23 testes de regressão de disco local aprovados.",
+      "criteria": [
+        "AC-GEO-1603-FR-01"
+      ]
+    },
+    {
+      "command": ".venv/bin/python tools/architecture/check_dependencies.py --root .",
+      "started_at_utc": "2026-12-15T20:56:11Z",
+      "finished_at_utc": "2026-12-15T20:56:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "269 arquivos de produto avaliados, zero violações.",
+      "criteria": [
+        "AC-GEO-1603-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-15T21:00:26Z",
+      "finished_at_utc": "2026-12-15T21:00:27Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Prontidão documental A–G aprovada. 3.486 paths planejados e 75 colisões registradas.",
+      "criteria": [
+        "AC-GEO-1603-GATE-03",
+        "AC-GEO-1603-GATE-04"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py --check && .venv/bin/python 10-audit/validate_phase_a.py && .venv/bin/python 10-audit/validate_phase_b.py && .venv/bin/python 10-audit/validate_phase_c.py && .venv/bin/python 10-audit/validate_phase_d.py && .venv/bin/python 10-audit/validate_phase_e.py && .venv/bin/python 10-audit/validate_phase_f.py && .venv/bin/python 10-audit/validate_phase_g.py && .venv/bin/python 10-audit/validate_final_readiness.py --check",
+      "started_at_utc": "2026-12-15T20:56:23Z",
+      "finished_at_utc": "2026-12-15T20:56:31Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Registro de contratos com 165 entradas sincronizadas, fases A–G e prontidão aprovados.",
+      "criteria": [
+        "AC-GEO-1603-GATE-03",
+        "AC-GEO-1603-GATE-04"
+      ]
+    },
+    {
+      "command": "make security-baseline",
+      "started_at_utc": "2026-12-15T20:59:19Z",
+      "finished_at_utc": "2026-12-15T20:59:22Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Scanner offline avaliou 2.597 arquivos rastreados, zero violações.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02"
+      ]
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-15T21:00:21Z",
+      "finished_at_utc": "2026-12-15T21:00:22Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "A sincronização final confirmou os registros e o brief sem diferenças.",
+      "criteria": [
+        "AC-GEO-1603-GATE-03",
+        "AC-GEO-1603-GATE-04"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR por decisão do Owner.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02",
+        "AC-GEO-1603-GATE-04"
+      ]
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR por decisão do Owner.",
+      "criteria": [
+        "AC-GEO-1603-GATE-02",
+        "AC-GEO-1603-GATE-04"
+      ]
+    },
+    {
+      "command": "Fluxo HTTP com PostGIS dedicado (GEO0202_TEST_DATABASE=1)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "O CI deve demonstrar publicação, retry sem duplicação, compensação, escopo, outbox único e leitura real via 307.",
+      "criteria": [
+        "AC-GEO-1603-FR-01",
+        "AC-GEO-1603-GATE-01",
+        "AC-GEO-1603-GATE-04"
+      ]
+    }
+  ],
+  "criteria": {
+    "AC-GEO-1603-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1603-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1603-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1603-GATE-03": "PASS",
+    "AC-GEO-1603-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-1603-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "artifacts": {
+    "contract": {
+      "path": "05-contracts/schemas/tile-set-published.schema.json",
+      "version": "1.0.0",
+      "sha256": "ed5f98afca368ebdcf496bbdec9361d4ce25061df46f4709f89b5f81ff9c5094"
+    },
+    "migration": {
+      "path": "migrations/bootstrap/0016_geo_1603_publicar_overlay_tiles.sql",
+      "version": "0016",
+      "sha256": "f773fcc6cf416062e61c161ee84c2d015f2afe24d92a6e105374acbffc33ed0f"
+    },
+    "fixture": {
+      "path": "tests/fixtures/geo/geo-1603/manifest.json",
+      "sha256": "a0f1acdf7db5894218d3e8d64cf09cd74bdd1f3ce32c4e2a97e83dbcb494433b",
+      "synthetic_cog_sha256": "d1b9ea8b3efc76a7e67dbeb54d7668d41e5b005dad1fc4492a80e52bfa5ff705",
+      "xyz": [
+        0,
+        0,
+        0
+      ],
+      "png_sha256": "fc65a995a45914f8ccbed482a8922a2ace4f2ae77fd019f479e46a084e2c4ad8"
+    },
+    "openapi": {
+      "path": "openapi.json",
+      "sha256": "249d4c8565d9ed7a39c7ed8742614bd8786b53fc5cd0b233c1e218653bdfe7b9"
+    }
+  },
+  "handoff": {
+    "summary": "Processing publica o cache XYZ de um COG imutável. PostgreSQL confirma tileset, run e outbox no mesmo commit. A GEO-0604 resolve tiles publicados e devolve 307 para leitura assinada. O frontend consome a versão confirmada.",
+    "migrations": [
+      "0016 cria overlay_publication e overlay_publication_outbox, com versão de estado e app_role por meio de runtime_role."
+    ],
+    "review": "WAIVED_BY_OWNER_SOLO_DEV",
+    "findings": [
+      "As verificações de OpenAPI, governança e segurança que falhavam na tentativa anterior passaram.",
+      "O teste HTTP de publicação e leitura pela URL assinada com índice persistente, a suíte pytest completa e o doctor aguardam CI."
+    ],
+    "counts": "Migração 0016: ledger 15→16, tabelas tenant_local 21→23. Registry 162→165 entradas, um schema e dois exemplos, com fontes e projeções. Fases A e E: 24→25 schemas, 24→25 exemplos válidos e 24→25 inválidos. Matriz total 3454→3486 e PHASE_F_ADMIN 2068→2100 por 32 caminhos. Prontidão: arquivos 2585→2602, JSONs 571→579 e links 3466→3468. Os 75 registros de colisão permanecem.",
+    "rollback": "Antes da integração, descarte somente as mudanças isoladas da tarefa. Depois, use git revert do commit do vmpipe em branch dedicada e reinicie API e web. Preserve ledger, dados, lineage e outbox em bancos com dados. A recuperação do cache pendente foi implementada e aguarda validação do fluxo PostGIS no CI.",
+    "next_owner": "vmpipe / CI do PR, seguido do Owner conforme ADR-084."
+  }
+}
