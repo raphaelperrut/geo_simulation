@@ -1,0 +1,23 @@
+{
+  "issue": "GEO-1604",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "synthetic": true,
+  "artifact_ids": {
+    "base": "geo-1604-base-artifact",
+    "overlay": "geo-1604-overlay-artifact",
+    "mask": "geo-1604-mask-artifact",
+    "upstream_overlay_issue": "GEO-1603",
+    "compositor_issue": "GEO-1601"
+  },
+  "grid": {
+    "crs": "EPSG:31983",
+    "transform": [2, 0, 380000, 0, -3, 7400000],
+    "width": 4,
+    "height": 4
+  },
+  "base_value": 10,
+  "overlay_value": 200,
+  "mask_rows": ["0000", "0110", "0110", "0000"],
+  "feather_radius_px": 0,
+  "slider": {"initial": 50, "min": 0, "max": 100, "step": 5}
+}

@@ -1,0 +1,202 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1604",
+  "github_issue": 186,
+  "reference": "tarefa vmpipe 54e0993f9530, Refs #186",
+  "occurrence": "GEO-1604@1.10",
+  "occurrence_role": "VALIDATION_OWNER",
+  "lineage": "vmpipe:54e0993f9530",
+  "owner": "Editing",
+  "writer": "Claude",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "ca57dfa0be386107dab062fd1635863f41f31be6",
+  "branch": "vmpipe/54e0993f9530",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "environment": {
+    "platform": "Linux x86_64, sandbox vmpipe",
+    "python": "3.12.10",
+    "node": "24.18.0",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29",
+    "execution_note": "Comandos make executados com UV_CACHE_DIR em /tmp porque o cache padrão era somente leitura."
+  },
+  "dependencies": [
+    {
+      "issue": "GEO-1601",
+      "status": "CLOSED",
+      "use": "MaskCompositor reutilizado em gerar variação"
+    },
+    {
+      "issue": "GEO-1603",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "use": "overlay publicado é o 'depois'; isolado por stub nos testes"
+    }
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-1604@1.10.md",
+    "08-delivery/file-plans/GEO-1604.md",
+    "08-delivery/issues/GEO-1604.md",
+    "08-delivery/test-plans/GEO-1604.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1604/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/e2e/geo_1604_preview_antes_de_aceitar.spec.ts",
+    "apps/web/src/features/editing/geo_1604_preview_antes_de_aceitar.test.tsx",
+    "apps/web/src/features/editing/geo_1604_preview_antes_de_aceitar.tsx",
+    "contexts/editing/application/geo_1604_preview_antes_de_aceitar.py",
+    "contexts/editing/tests/geo/test_geo_1604_preview_antes_de_aceitar.py",
+    "tests/fixtures/geo/geo-1604/manifest.json"
+  ],
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-15T22:18:25Z",
+      "finished_at_utc": "2026-12-15T22:18:30Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint aprovados.",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-15T22:18:30Z",
+      "finished_at_utc": "2026-12-15T22:18:39Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc e mypy --strict aprovados (369 arquivos Python).",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-15T22:18:57Z",
+      "finished_at_utc": "2026-12-15T22:18:58Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Matrizes de Fase F regeneradas; validate_final_readiness.py --update executado em seguida.",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-15T22:18:57Z",
+      "finished_at_utc": "2026-12-15T22:19:47Z",
+      "exit_code": 0,
+      "executed": [
+        "AC-GEO-1604-GATE-02",
+        "AC-GEO-1604-GATE-03"
+      ],
+      "summary": "unittest de arquitetura, roadmap, segurança, contratos, 10-audit e bootstrap; validate_architecture_docs.py --check PASS.",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/geo/test_geo_1604_preview_antes_de_aceitar.py",
+      "started_at_utc": "2026-12-15T22:17:00Z",
+      "finished_at_utc": "2026-12-15T22:17:01Z",
+      "exit_code": 0,
+      "executed": [
+        "AC-GEO-1604-FR-01"
+      ],
+      "summary": "8 passed.",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --config.verify-deps-before-run=false --filter @geo-simulation/web test src/features/editing/geo_1604_preview_antes_de_aceitar.test.tsx",
+      "started_at_utc": "2026-12-15T22:18:10Z",
+      "finished_at_utc": "2026-12-15T22:18:12Z",
+      "exit_code": 0,
+      "executed": [
+        "AC-GEO-1604-FR-01"
+      ],
+      "summary": "10 passed.",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm e2e (apps/web/e2e/geo_1604_preview_antes_de_aceitar.spec.ts)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN: navegador indisponível no sandbox; spec ativo, sem skip.",
+      "criteria": [
+        "AC-GEO-1604-FR-01"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN por decisão do Owner (F10l).",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest (suíte completa)",
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN por decisão do Owner (F10l).",
+      "criteria": [
+        "AC-GEO-1604-GATE-02"
+      ]
+    }
+  ],
+  "criteria": {
+    "AC-GEO-1604-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1604-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1604-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1604-GATE-03": "PASS",
+    "AC-GEO-1604-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-1604-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "artifacts": {
+    "fixture": {
+      "path": "tests/fixtures/geo/geo-1604/manifest.json",
+      "sha256": "81c697685bacc09cb79d4e755b8e4d395d09bae1b7a61849dedaf31020767132",
+      "artifact_ids": {
+        "base": "geo-1604-base-artifact",
+        "overlay": "geo-1604-overlay-artifact",
+        "mask": "geo-1604-mask-artifact",
+        "upstream_overlay_issue": "GEO-1603",
+        "compositor_issue": "GEO-1601"
+      }
+    }
+  },
+  "handoff": {
+    "summary": "Editing decide uma única geração (aceitar, descartar, gerar variação) por máquina de estados atômica, idempotente e versionada, com evento versionado no outbox na mesma transação. Variação reutiliza o MaskCompositor sem mutar a original; descartar remove o overlay publicado sem deleção física. Componente web com slider somente visual, estados e acessibilidade.",
+    "review": "WAIVED_BY_OWNER_SOLO_DEV",
+    "findings": [
+      "GATE-04 permanece PENDING_CI_RUN: suíte completa, doctor e E2E de navegador não rodaram no sandbox.",
+      "Adapter PostgreSQL da unidade de trabalho e rota HTTP de decisão não estão no plano de arquivos; o componente recebe a decisão por injeção e os testes usam unidade de trabalho em memória."
+    ],
+    "counts": "Sem migração: ledger e tabelas tenant_local inalterados. Matriz de arquivos 3.486→3.495 (9 caminhos administrativos), categoria administrativa 2.100→2.109. Prontidão: arquivos 2.602→2.609 (7 materializados: 5 de código, fixture e evidência), JSONs 579→581 (fixture e evidência), links 3.468→3.470 (evidência na issue e no plano de testes).",
+    "rollback": "Reverta o commit isolado do vmpipe. Não há migração, contrato nem dado a desfazer.",
+    "next_owner": "vmpipe / CI do PR, seguido do Owner conforme ADR-084."
+  }
+}
