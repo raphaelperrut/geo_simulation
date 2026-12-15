@@ -19,6 +19,7 @@ from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException
 
 from apps.api.geo_1203_quick_edit_wiring import configure_quick_edit
+from apps.api.geo_1603_publication_wiring import configure_overlay_publication
 from apps.api.routes.geo_0201_configurar_fastapi import API_VERSION, router
 from apps.api.routes.geo_0204_endpoints_de_projeto import router as projects_router
 from apps.api.routes.geo_0205_endpoints_de_fonte_de_dados import router as data_sources_router
@@ -33,6 +34,7 @@ from apps.api.routes.geo_0901_configurar_redis_worker import router as jobs_rout
 from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
 from apps.api.routes.geo_1203_quick_edit import router as quick_edit_router
+from apps.api.routes.geo_1603_publicar_overlay_tiles import router as publish_overlay_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
 
@@ -136,6 +138,7 @@ app = FastAPI(
         },
     },
 )
+configure_overlay_publication(app)
 app.include_router(router)
 app.include_router(router, prefix="/api/v1")
 app.include_router(router, prefix="/v1")
@@ -149,6 +152,7 @@ for prefix in ("", "/api/v1", "/v1"):
     app.include_router(quick_edit_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(overlay_tiles_router, prefix=prefix)
+    app.include_router(publish_overlay_router, prefix=prefix)
     app.include_router(aoi_cache_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(jobs_router, prefix=prefix)

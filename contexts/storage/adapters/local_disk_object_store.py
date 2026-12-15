@@ -3,7 +3,7 @@
 Observable behaviour mirrors ``S3ObjectStore`` (limits, magic-byte sniffing, quarantine,
 server-side sha256, idempotency, compare-and-set promotion, never overwrite). Differences:
 
-* ``get_signed_url`` is not supported on local storage and raises ``ObjectStoreError``.
+* Signed reads are available only with an explicitly configured runtime key.
 * ``encryption_profile`` is ``"none-local-disk"``: confidentiality relies on 0700/0600 modes.
 * The storage URI uses the ``artifact://`` scheme (accepted by ``Artifact.storage_uri``).
 
@@ -15,12 +15,15 @@ root is refused and no key can escape the tenant directory. Writes go to a tempo
 """
 
 import contextlib
+import hmac
 import json
 import os
-import secrets
+import re
 import stat
 from collections.abc import Callable
 from pathlib import Path
+from time import time
+from urllib.parse import urlencode
 from uuid import UUID
 
 from contexts.storage.adapters.s3_adapter import (
@@ -81,7 +84,7 @@ def _open_dir(parent_fd: int, name: str, *, create: bool) -> int:
 
 def _write_new(dir_fd: int, name: str, payload: bytes) -> None:
     """Write temp + fsync + link; never overwrites ``name``; temp removed even on error."""
-    tmp = f".tmp-{secrets.token_hex(8)}"
+    tmp = f".tmp-{name}"
     fd = os.open(
         tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, _FILE_MODE, dir_fd=dir_fd
     )
@@ -129,11 +132,15 @@ class LocalDiskObjectStore:
         *,
         bucket: str = "local-artifacts",
         malware_scanner: Callable[[bytes], bool] | None = None,
+        signing_key: bytes | None = None,
+        reserve: Callable[[str], None] | None = None,
     ) -> None:
         self._root = Path(root)
         self._limits = limits
         self._bucket = bucket
         self._scanner = malware_scanner
+        self._signing_key = signing_key
+        self._reserve = reserve
         self._idempotent: dict[tuple[UUID, str], StagedObject] = {}
         # Fail fast on an invalid bucket label (same rule the URIs are built with).
         build_uri(LOCAL_SCHEME, bucket, f"00000000-0000-7000-8000-000000000000/objects/{'0' * 32}")
@@ -200,6 +207,8 @@ class LocalDiskObjectStore:
         self._classify(classification)
         clean = sanitize_metadata(metadata, METADATA_KEYS)
         key = new_object_key(tenant_id, "staging")
+        if self._reserve is not None:
+            self._reserve(build_uri(LOCAL_SCHEME, self._bucket, key))
         token = key.rsplit("/", 1)[1]
         sidecar = json.dumps(
             {
@@ -244,6 +253,9 @@ class LocalDiskObjectStore:
         if staged.sha256 != expected_sha256:
             raise IntegrityError("expected hash differs from staged hash")
         final = promoted_key(staged.key, staged.tenant_id)
+        uri = build_uri(LOCAL_SCHEME, self._bucket, final)
+        if self._reserve is not None:
+            self._reserve(uri)
         src_name = staged.key.rsplit("/", 1)[1]
         dst_token = final.rsplit("/", 1)[1]
         try:
@@ -288,7 +300,7 @@ class LocalDiskObjectStore:
             os.close(src_fd)
             if dst_fd >= 0:
                 os.close(dst_fd)
-        return build_uri(LOCAL_SCHEME, self._bucket, final)
+        return uri
 
     def _locate(self, tenant_id: UUID, storage_uri: str) -> tuple[str, str]:
         """Return (zone, token); no observable difference between missing and foreign."""
@@ -302,7 +314,32 @@ class LocalDiskObjectStore:
         return zone, token
 
     def get_signed_url(self, tenant_id: UUID, storage_uri: str, ttl_seconds: int) -> str:
-        raise ObjectStoreError("signed URLs are not supported on local disk storage")
+        zone, object_id = self._locate(tenant_id, storage_uri)
+        if zone != "objects" or ttl_seconds <= 0:
+            raise ObjectNotFoundError("object not found")
+        expires = int(time()) + ttl_seconds
+        signature = self._sign(tenant_id, storage_uri, expires)
+        signed_value = f"{object_id}.{expires}.{signature}"
+        query = urlencode({"token": signed_value})
+        return f"/api/v1/overlay-tile-content?{query}"
+
+    def _sign(self, tenant_id: UUID, storage_uri: str, expires: int) -> str:
+        if not self._signing_key:
+            raise ObjectStoreError("signed URLs are not supported without a runtime key")
+        message = f"tile-v1\n{tenant_id}\n{storage_uri}\n{expires}".encode()
+        return hmac.digest(self._signing_key, message, "sha256").hex()
+
+    def resolve_signed_uri(self, tenant_id: UUID, token: str) -> str:
+        match = re.fullmatch(r"([0-9a-f]{32})\.([1-9][0-9]{0,11})\.([0-9a-f]{64})", token)
+        if match is None or not self._signing_key:
+            raise ObjectNotFoundError("object not found")
+        object_id, expiry, signature = match.groups()
+        expires = int(expiry)
+        uri = build_uri(LOCAL_SCHEME, self._bucket, f"{tenant_id}/objects/{object_id}")
+        expected = self._sign(tenant_id, uri, expires)
+        if not hmac.compare_digest(expected, signature) or expires <= time():
+            raise ObjectNotFoundError("object not found")
+        return uri
 
     def head(self, tenant_id: UUID, storage_uri: str) -> StoredObjectInfo:
         zone, token = self._locate(tenant_id, storage_uri)
@@ -403,8 +440,9 @@ class LocalDiskObjectStore:
         except OSError as exc:
             raise ObjectStoreError("object store failure") from exc
         try:
-            _unlink(zone_fd, token)
-            _unlink(zone_fd, token + _META_SUFFIX)
+            for name in (token, token + _META_SUFFIX):
+                _unlink(zone_fd, name)
+                _unlink(zone_fd, f".tmp-{name}")
         except OSError as exc:
             raise ObjectStoreError("object store failure") from exc
         finally:
