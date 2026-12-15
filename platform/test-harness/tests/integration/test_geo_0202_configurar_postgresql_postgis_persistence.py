@@ -99,6 +99,8 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("tenant_local.audit_record", "migration_role"),
             ("tenant_local.data_source", "migration_role"),
             ("tenant_local.edit_job", "migration_role"),
+            ("tenant_local.edit_revision", "migration_role"),
+            ("tenant_local.edit_session", "migration_role"),
             ("tenant_local.editing_outbox", "migration_role"),
             ("tenant_local.job_artifact", "migration_role"),
             ("tenant_local.job_artifact_tombstone", "migration_role"),

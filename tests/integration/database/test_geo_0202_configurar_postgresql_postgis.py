@@ -153,6 +153,8 @@ def test_only_initial_business_tables_exist_after_1_2(driver: ModuleType) -> Non
         "tenant_local.audit_record",
         "tenant_local.data_source",
         "tenant_local.edit_job",
+        "tenant_local.edit_revision",
+        "tenant_local.edit_session",
         "tenant_local.editing_outbox",
         "tenant_local.job_artifact",
         "tenant_local.job_artifact_tombstone",
