@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1701",
+  "github_issue": 188,
+  "reference": "tarefa vmpipe 70b47c3e90c9, Refs #188",
+  "occurrence": "GEO-1701@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "70b47c3e90c9",
+  "lineage": "vmpipe:70b47c3e90c9",
+  "writer": "Claude (Sonnet 5.5)",
+  "owner": "Editing",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "BACKEND_EDITING_PERSISTENCE",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "fe8d80dd4186429c433117dc9fccb2500116449b",
+  "branch": "vmpipe/70b47c3e90c9",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": {
+    "platform": "Linux x86_64 (sandbox vmpipe)",
+    "python": "3.12.10",
+    "node": "24.18.0 (toolchain fixado)",
+    "pnpm": "11.15.0",
+    "uv": "0.11.29 (toolchain fixado)"
+  },
+  "commands": [
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-15T15:18:07Z",
+      "finished_at_utc": "2026-12-15T15:18:12Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ruff e ESLint concluídos com exit 0."
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-15T15:18:12Z",
+      "finished_at_utc": "2026-12-15T15:18:15Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "tsc noEmit e mypy strict sem erros em 359 arquivos."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m integration_database contexts/editing/tests/integration",
+      "started_at_utc": "2026-12-15T15:18:15Z",
+      "finished_at_utc": "2026-12-15T15:18:15Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 collected, 13 skipped (NOT_EXECUTED: sem PostGIS local, GEO0202_TEST_DATABASE != 1); exit 0 não é evidência de execução — execução real pendente no CI do PR."
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -m geo contexts/editing/tests/integration",
+      "started_at_utc": "2026-12-15T15:18:15Z",
+      "finished_at_utc": "2026-12-15T15:18:16Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "13 collected, 13 skipped (NOT_EXECUTED: sem PostGIS local); execução real pendente no CI do PR."
+    },
+    {
+      "command": "make audit-sync && validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-15T15:19:43Z",
+      "finished_at_utc": "2026-12-15T15:19:43Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Brief e registros derivados regenerados (inclui substituição do caminho TBD da migração em PHASE_F_DEPENDENCY_MATRIX.csv); prontidão sem erros."
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-15T15:19:43Z",
+      "finished_at_utc": "2026-12-15T15:20:34Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "unittest (arquitetura, roadmap, security, contracts-kernel, 10-audit, bootstrap) e validate_architecture_docs.py --check; rc=0."
+    },
+    {
+      "command": "make doctor",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    },
+    {
+      "command": "make test-pytest (suíte completa)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    },
+    {
+      "command": "pytest -m integration_database (execução real contra PostGIS)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    },
+    {
+      "command": "pytest -m geo (execução real contra PostGIS)",
+      "status": "PENDING_CI_RUN",
+      "executed": false,
+      "started_at_utc": null,
+      "finished_at_utc": null,
+      "exit_code": null,
+      "summary": "Execução reservada ao CI do PR (limitação do sandbox, decisão do Owner)."
+    }
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-1701@1.10.md",
+    "08-delivery/file-plans/GEO-1701.md",
+    "08-delivery/issues/GEO-1701.md",
+    "08-delivery/test-plans/GEO-1701.md",
+    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1701/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/adapters/persistence/geo_1701_pilha_de_historico.py",
+    "contexts/editing/tests/integration/test_geo_1701_pilha_de_historico_persistence.py",
+    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
+    "migrations/bootstrap/0015_geo_1701_pilha_de_historico.sql",
+    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+  ],
+  "test_counts": {
+    "pytest_issue_collected": 13,
+    "pytest_issue_functions": 9,
+    "pytest_issue_executed_in_sandbox": 0,
+    "pytest_issue_skipped_no_database": 13,
+    "full_pytest_and_doctor": "PENDING_CI_RUN",
+    "note": "13 = 8 funções simples + 1 parametrizada em 5 casos."
+  },
+  "criteria": {
+    "AC-GEO-1701-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1701-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1701-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1701-GATE-03": "PENDING_CI_RUN",
+    "AC-GEO-1701-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-1701-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "audit_counts": {
+    "file_plan_rows": {
+      "before": 3441,
+      "after": 3453,
+      "reason": "12 novas linhas PHASE_F_ADMIN: brief, runner de bootstrap, teste de migrações, 6 registros/matrizes do 10-audit (file plan, dependências, revisão de issue/ocorrência, architecture-doctor, final-readiness), occurrence_dependencies, phase-f-validation e attestation."
+    },
+    "phase_f_admin_rows": {
+      "before": 2055,
+      "after": 2067,
+      "reason": "As mesmas 12 linhas; DELIVERY (1103) e EVIDENCE (283) inalterados. Único teste do 10-audit com contagem alterada: occurrence_dependencies.py (3441→3453; 2055→2067)."
+    }
+  },
+  "migration": {
+    "path": "migrations/bootstrap/0015_geo_1701_pilha_de_historico.sql",
+    "ledger_version": "0015",
+    "lineage": "GEO-1701@1.10",
+    "tables": [
+      "tenant_local.edit_session",
+      "tenant_local.edit_revision"
+    ],
+    "runtime_grants": "SELECT, INSERT; UPDATE(version, active_revision_id, updated_at) em edit_session; UPDATE(active) em edit_revision; sem DELETE/DDL",
+    "note": "Não há RLS nativo nas migrações 0001–0014; isolamento por tenant_id NOT NULL, chaves compostas (tenant_id, ...) e consultas com escopo de tenant no adaptador."
+  },
+  "rollback": "Antes da integração, descartar o diff isolado da tarefa. Após integração, reverter o commit em branch dedicada. Migração 0015: rollback manual documentado no cabeçalho do SQL, somente em scaffold local vazio.",
+  "next_owner": "Owner humano para revisão do diff e autorização de publicação; CI do PR executa PostGIS, suíte completa e doctor.",
+  "recorded_at_utc": "2026-12-15T15:20:34Z"
+}
