@@ -31,23 +31,42 @@ O milestone legado identifica a unidade original. No Project v2, `Closure Sprint
 | 1.9 | Sprint 16 | SPRINT-005 | Kimi Planner, máscara e Qwen Image Edit via AI Router | GEO-0801, GEO-1001, GEO-1002, GEO-1003, GEO-1004, GEO-1201, GEO-1202, GEO-1203 | [sprints/sprint-1-9-qwen-image-edit-e-ai-router-mvp.md](sprints/sprint-1-9-qwen-image-edit-e-ai-router-mvp.md) |
 | 1.10 | Sprint 17 | SPRINT-006 | Composição, publicação, preview, histórico e undo/redo | GEO-1601, GEO-1603, GEO-1604, GEO-1605, GEO-1701, GEO-1702, GEO-1703, GEO-1704, GEO-2201 | [sprints/sprint-1-10-composicao-publicacao-preview-historico-e-undo-redo.md](sprints/sprint-1-10-composicao-publicacao-preview-historico-e-undo-redo.md) |
 | 1.11 | Sprint 18 | SPRINT-006 | Exportação básica, observabilidade e harness mínimo | GEO-2301, GEO-2302, GEO-2304, GEO-2601, GEO-2606, GEO-2701, GEO-2702, GEO-2703, GEO-2705 | [sprints/sprint-1-11-exportacao-basica-observabilidade-e-harness-minimo.md](sprints/sprint-1-11-exportacao-basica-observabilidade-e-harness-minimo.md) |
-| 1.12 | Sprint 19 | SPRINT-006 | Beta MVP, correção de blockers e remoção de mocks | GEO-3001, GEO-3002, GEO-3003, GEO-3004, GEO-3101, GEO-3102, GEO-3103, GEO-3104 | [sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md](sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md) |
-| 2.1 | Sprint 20 | SPRINT-007 | Canvas avançado, guidance split e referências visuais | GEO-0306, GEO-0606, GEO-0702, GEO-0705, GEO-0706, GEO-0707, GEO-0708 | [sprints/sprint-2-1-canvas-avancado-guidance-split-e-referencias-visuais.md](sprints/sprint-2-1-canvas-avancado-guidance-split-e-referencias-visuais.md) |
-| 2.2 | Sprint 21 | SPRINT-007 | Edit Case Registry e Template Compiler | GEO-0106, GEO-0107, GEO-0208, GEO-0209, GEO-1005, GEO-1006, GEO-1607, GEO-2406, GEO-2409, GEO-2410, GEO-2707, GEO-2805 | [sprints/sprint-2-2-edit-case-registry-e-template-compiler.md](sprints/sprint-2-2-edit-case-registry-e-template-compiler.md) |
+| 1.12 | Sprint 19 | SPRINT-006 | Beta MVP, correção de blockers e remoção de mocks | GEO-3001, GEO-3002, GEO-3003, GEO-3004, GEO-3101, GEO-3102, GEO-3103, GEO-3104, GEO-2605 | [sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md](sprints/sprint-1-12-beta-mvp-correcao-de-blockers-e-remocao-de-mocks.md) |
+| 2.1 | Sprint 20 | SPRINT-007 | Canvas avançado, guidance split e referências visuais | GEO-0306, GEO-0606, GEO-0702, GEO-0705, GEO-0706, GEO-0707, GEO-0708, GEO-2402, GEO-2405 | [sprints/sprint-2-1-canvas-avancado-guidance-split-e-referencias-visuais.md](sprints/sprint-2-1-canvas-avancado-guidance-split-e-referencias-visuais.md) |
+| 2.2 | Sprint 21 | SPRINT-007 | Edit Case Registry e Template Compiler | GEO-0106, GEO-0107, GEO-0208, GEO-0209, GEO-1005, GEO-1006, GEO-1607, GEO-2406, GEO-2409, GEO-2410, GEO-2707, GEO-2805, GEO-2403 | [sprints/sprint-2-2-edit-case-registry-e-template-compiler.md](sprints/sprint-2-2-edit-case-registry-e-template-compiler.md) |
 | 2.3 | Sprint 22 | SPRINT-007 | SAM 3 e SAMGeo para seleção inteligente | GEO-0801, GEO-0802, GEO-0803, GEO-0804, GEO-0805 | [sprints/sprint-2-3-sam-3-e-samgeo-para-selecao-inteligente.md](sprints/sprint-2-3-sam-3-e-samgeo-para-selecao-inteligente.md) |
 | 2.4 | Sprint 23 | SPRINT-007 | LaMa/IOPaint para remoção e cleanup | GEO-1101, GEO-1102, GEO-1103 | [sprints/sprint-2-4-lama-iopaint-para-remocao-e-cleanup.md](sprints/sprint-2-4-lama-iopaint-para-remocao-e-cleanup.md) |
 | 2.5 | Sprint 24 | SPRINT-007 | SDXL + ControlNet para edição guiada por geometria | GEO-1301, GEO-1302, GEO-1303, GEO-1304 | [sprints/sprint-2-5-sdxl-controlnet-para-edicao-guiada-por-geometria.md](sprints/sprint-2-5-sdxl-controlnet-para-edicao-guiada-por-geometria.md) |
 | 2.6 | Sprint 25 | SPRINT-007 | PowerPaint para inserção/substituição mascarada e benchmark | GEO-1401, GEO-1402, GEO-1403 | [sprints/sprint-2-6-powerpaint-para-insercao-substituicao-mascarada-e-benchmark.md](sprints/sprint-2-6-powerpaint-para-insercao-substituicao-mascarada-e-benchmark.md) |
 | 2.7 | Sprint 26 | SPRINT-008 | Segmentação semântica, raster classificado e vetorização | GEO-1801, GEO-1802, GEO-1803, GEO-1901, GEO-1902, GEO-1903, GEO-1904 | [sprints/sprint-2-7-segmentacao-semantica-raster-classificado-e-vetorizacao.md](sprints/sprint-2-7-segmentacao-semantica-raster-classificado-e-vetorizacao.md) |
 | 2.8 | Sprint 27 | SPRINT-009 | Comparação, relatórios e exportação avançada | GEO-2202, GEO-2203, GEO-2303, GEO-2304, GEO-2305, GEO-1606 | [sprints/sprint-2-8-comparacao-relatorios-e-exportacao-avancada.md](sprints/sprint-2-8-comparacao-relatorios-e-exportacao-avancada.md) |
-| 2.9 | Sprint 28 | SPRINT-009 | UX SaaS completa, multi-tenant e quotas | GEO-2401, GEO-2402, GEO-2403, GEO-2404, GEO-2405, GEO-2406, GEO-2407, GEO-2408, GEO-2502, GEO-2503 | [sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md](sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md) |
-| 2.10 | Sprint 29 | SPRINT-010 | Observabilidade, diagnóstico, harness e governança operacional | GEO-2602, GEO-2603, GEO-2604, GEO-2605, GEO-2704, GEO-2706, GEO-2802, GEO-3105 | [sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md](sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md) |
+| 2.9 | Sprint 28 | SPRINT-009 | UX SaaS completa, multi-tenant e quotas | GEO-2401, GEO-2404, GEO-2406, GEO-2407, GEO-2408, GEO-2502, GEO-2503 | [sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md](sprints/sprint-2-9-ux-saas-completa-multi-tenant-e-quotas.md) |
+| 2.10 | Sprint 29 | SPRINT-010 | Observabilidade, diagnóstico, harness e governança operacional | GEO-2602, GEO-2603, GEO-2604, GEO-2704, GEO-2706, GEO-2802, GEO-3105 | [sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md](sprints/sprint-2-10-observabilidade-diagnostico-harness-e-governanca-operacional.md) |
 | 2.11 | Sprint 30 | SPRINT-010 | Performance operacional, registros avançados e Release Candidate | GEO-2902, GEO-2903, GEO-2905, GEO-2906, GEO-2907, GEO-3201, GEO-3202, GEO-3203, GEO-3204, GEO-3206 | [sprints/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md](sprints/sprint-2-11-performance-operacional-registros-avancados-e-release-candidate.md) |
 | 3.1 | Sprint 31 | SPRINT-011 | Text2Earth-inpainting experimental | GEO-1501, GEO-1502, GEO-1503 | [sprints/sprint-3-1-text2earth-inpainting-experimental.md](sprints/sprint-3-1-text2earth-inpainting-experimental.md) |
 | 3.2 | Sprint 32 | SPRINT-011 | Índices espectrais e estatísticas zonais | GEO-2001, GEO-2002, GEO-2003, GEO-2004, GEO-3205 | [sprints/sprint-3-2-indices-espectrais-e-estatisticas-zonais.md](sprints/sprint-3-2-indices-espectrais-e-estatisticas-zonais.md) |
 | 3.3 | Sprint 33 | SPRINT-011 | Motor geoespacial analítico e relatórios | GEO-2101, GEO-2102, GEO-2103 | [sprints/sprint-3-3-motor-geoespacial-analitico-e-relatorios.md](sprints/sprint-3-3-motor-geoespacial-analitico-e-relatorios.md) |
 | 3.4 | Sprint 34 | SPRINT-012 | Escala, tiling avançado, overlap e mosaicagem | GEO-2901, GEO-2902, GEO-2903, GEO-2904, GEO-2905, GEO-2906, GEO-2907 | [sprints/sprint-3-4-escala-tiling-avancado-overlap-e-mosaicagem.md](sprints/sprint-3-4-escala-tiling-avancado-overlap-e-mosaicagem.md) |
 | 3.5 | Sprint 35 | SPRINT-012 | Produção, disaster recovery, suporte e cliente GIS opcional | GEO-3301, GEO-3302, GEO-3303, GEO-3304, GEO-3305 | [sprints/sprint-3-5-producao-disaster-recovery-suporte-e-cliente-gis-opcional.md](sprints/sprint-3-5-producao-disaster-recovery-suporte-e-cliente-gis-opcional.md) |
+
+## Reestruturação de backlog — 14/12/2026
+
+Em 14/12/2026 o backlog foi reestruturado no GitHub. Foram criados três milestones novos, e o campo `Delivery Sprint` do Project v2 ganhou três valores novos: `SPRINT-17B`, `SPRINT-18B` e `BACKLOG-FUTURO`.
+
+| Milestone | Título | Delivery Sprint (Project v2) | Composição |
+|---|---|---|---|
+| 36 | Backlog futuro | BACKLOG-FUTURO | 41 issues: Sprints 26, 29 (exceto #266), 32, 33, 34 e 35; parciais de Sprint 28 (#254, #260, #261, #262) e Sprint 30 (#278); e epics #73, #76, #82, #307, #309, #310, #311 |
+| 37 | Sprint 17B - Casos de uso e roteamento de ferramentas | SPRINT-17B | Epic #480 + filhas #481–#488 |
+| 38 | Sprint 18B - Integracao com o sistema de planejamento e encapsulamento | SPRINT-18B | Epic #492 + filhas #493–#497 |
+
+Movimentações de issues (milestone novo):
+
+- #255 (`GEO-2402`) e #258 (`GEO-2405`) → Sprint 20 (2.1).
+- #256 (`GEO-2403`) → Sprint 21 (2.2).
+- #266 (`GEO-2605`) → Sprint 19 (1.12).
+- #305 → Sprint 22 (2.3); #306 → Sprint 23 (2.4); #308 → Sprint 31 (3.1).
+
+Do epic #480, as issues #489 e #490 permanecem no Sprint 17 (1.10) e a #491 no Sprint 20 (2.1).
 
 ## Revisão executável — Fase F
 
