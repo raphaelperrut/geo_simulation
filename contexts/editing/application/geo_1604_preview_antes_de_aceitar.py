@@ -150,10 +150,10 @@ class PreviewDecisionService:
         self._new_id = new_id
 
     def accept(self, revision_id: UUID, command_id: UUID, expected_version: int) -> DecisionResult:
-        return self._decide(DecisionAction.ACCEPT, revision_id, command_id, expected_version)
+        return self.decide(DecisionAction.ACCEPT, revision_id, command_id, expected_version)
 
     def discard(self, revision_id: UUID, command_id: UUID, expected_version: int) -> DecisionResult:
-        return self._decide(DecisionAction.DISCARD, revision_id, command_id, expected_version)
+        return self.decide(DecisionAction.DISCARD, revision_id, command_id, expected_version)
 
     def generate_variation(
         self,
@@ -167,7 +167,7 @@ class PreviewDecisionService:
     ) -> DecisionResult:
         # Pure composition first: a composition error leaves no state behind.
         composed = compose(original, ai_output, mask, feather_radius_px)
-        return self._decide(
+        return self.decide(
             DecisionAction.GENERATE_VARIATION,
             revision_id,
             command_id,
@@ -175,7 +175,7 @@ class PreviewDecisionService:
             raster_hash(composed),
         )
 
-    def _decide(
+    def decide(
         self,
         action: DecisionAction,
         revision_id: UUID,
@@ -183,6 +183,7 @@ class PreviewDecisionService:
         expected_version: int,
         variation_hash: str | None = None,
     ) -> DecisionResult:
+        """A history-only redo retains the existing storage content reference."""
         with self._uow.begin() as tx:
             previous = tx.recorded(command_id)
             if previous is not None:
@@ -197,13 +198,13 @@ class PreviewDecisionService:
             updated = replace(current, status=_TARGET[action], version=current.version + 1)
             created: EditRevision | None = None
             payload = [("revision_id", str(revision_id)), ("version", str(updated.version))]
-            if action is DecisionAction.GENERATE_VARIATION and variation_hash is not None:
+            if action is DecisionAction.GENERATE_VARIATION:
                 created = EditRevision(
                     self._new_id(),
                     current.session_id,
                     RevisionStatus.DRAFT,
                     1,
-                    variation_hash,
+                    variation_hash or current.content_hash,
                     parent_revision_id=current.revision_id,
                     overlay_id=None,
                 )

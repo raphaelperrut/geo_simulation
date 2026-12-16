@@ -288,3 +288,35 @@ class PublicationSession:
             if updated.rowcount != 1:
                 raise PublicationUnavailableError()
             self._run_status(request, "FAILED")
+
+
+class PostgresOverlayRollback:
+    """Withdraw an asset on the caller's transaction, retaining the cache journal."""
+
+    def __init__(self, db: "Connection[Any]", scope: PublicationScope) -> None:
+        self.db = db
+        self.scope = scope
+
+    def unpublish(self, overlay_id: str) -> None:
+        scope = self.scope
+        row = self.db.execute(
+            "SELECT tileset_id, state FROM overlay_publication WHERE tenant_id=%s "
+            "AND organization_id=%s AND project_id=%s AND actor_id=%s AND asset_id=%s "
+            "AND tileset_key=%s AND state <> 'FAILED' FOR UPDATE",
+            (
+                scope.tenant_id,
+                scope.organization_id,
+                scope.project_id,
+                scope.actor_id,
+                UUID(overlay_id),
+                TILESET_KEY,
+            ),
+        ).fetchone()
+        if not row or row[1] not in ("PUBLISHED", "WITHDRAWN"):
+            raise PublicationUnavailableError()
+        if row[1] == "PUBLISHED":
+            self.db.execute(
+                "UPDATE overlay_publication SET state='WITHDRAWN' WHERE tileset_id=%s "
+                "AND tenant_id=%s AND actor_id=%s AND state='PUBLISHED'",
+                (row[0], scope.tenant_id, scope.actor_id),
+            )

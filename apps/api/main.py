@@ -35,6 +35,7 @@ from apps.api.routes.geo_0901_previa import router as previews_router
 from apps.api.routes.geo_0904_progresso_em_tempo_real import router as job_events_router
 from apps.api.routes.geo_1203_quick_edit import router as quick_edit_router
 from apps.api.routes.geo_1603_publicar_overlay_tiles import router as publish_overlay_router
+from apps.api.routes.geo_1702_undo import router as edit_history_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
 
@@ -140,6 +141,7 @@ app = FastAPI(
 )
 configure_overlay_publication(app)
 app.include_router(router)
+app.include_router(edit_history_router, prefix="/api/v1")
 app.include_router(router, prefix="/api/v1")
 app.include_router(router, prefix="/v1")
 for prefix in ("", "/api/v1", "/v1"):

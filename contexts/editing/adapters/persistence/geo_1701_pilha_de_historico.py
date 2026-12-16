@@ -186,8 +186,9 @@ class EditHistoryRepository:
         before_ref: str,
         after_ref: str,
         mask_ref: str | None,
+        revision_id: UUID | None = None,
     ) -> UUID:
-        revision_id = uuid4()
+        revision_id = revision_id or uuid4()
         connection.execute(
             "INSERT INTO edit_revision (revision_id, tenant_id, session_id, parent_revision_id, "
             "layer_order, active, model_id, params, before_ref, after_ref, mask_ref) "
@@ -258,6 +259,15 @@ class EditHistoryRepository:
             raise RevisionNotFoundError(f"edit revision {revision_id} not found")
         return row  # type: ignore[no-any-return]
 
+    def advance_version(self, session_id: UUID, expected_version: int) -> None:
+        """Commit a decision that leaves the active stack unchanged."""
+        with self._transactions.transaction(self._connection_tenant) as connection:
+            self._bump(connection, session_id, _expected(expected_version))
+
+    def get_revision(self, session_id: UUID, revision_id: UUID) -> EditRevision:
+        with self._transactions.transaction(self._connection_tenant) as connection:
+            return _revision(self._fetch(connection, session_id, revision_id))
+
     def set_active(
         self, session_id: UUID, revision_id: UUID, *, active: bool, expected_version: int
     ) -> EditSession:
@@ -297,6 +307,7 @@ class EditHistoryRepository:
         before_ref: str,
         after_ref: str,
         mask_ref: str | None = None,
+        new_revision_id: UUID | None = None,
     ) -> EditRevision:
         """Redo a single edit: new revision (parent = redone one, same layer), old deactivated.
 
@@ -316,6 +327,7 @@ class EditHistoryRepository:
                 connection,
                 session_id,
                 parent=revision_id,
+                revision_id=new_revision_id,
                 layer_order=redone.layer_order,
                 model_id=model_id,
                 params_json=params_json,
