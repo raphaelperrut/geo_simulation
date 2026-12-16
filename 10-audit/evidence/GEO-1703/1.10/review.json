@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1703",
+  "github_issue": 190,
+  "reference": "tarefa vmpipe 6d6990a8d000, Refs #190",
+  "occurrence": "GEO-1703@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "6d6990a8d000",
+  "lineage": "vmpipe:6d6990a8d000",
+  "owner": "Editing",
+  "writer": "Claude",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "Parte A (backend). POST /api/v1/edit-sessions/{id}/redo reativa a revisão desfeita mais recente e republica o overlay WITHDRAWN na mesma linha, sem nova revisão, job ou IA. Parte B (web) em tarefa separada.",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "91ab4a4af7d91ef41fc9b704f8b0ae271bf3738f",
+  "branch": "vmpipe/6d6990a8d000",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": "Sandbox vmpipe, Python 3.12.10, sem PostGIS, UV_CACHE_DIR=$PWD/.venv/uv-cache para make.",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_1703_redo.py tests/contract/api/test_geo_1702_undo.py contexts/editing/tests/integration/test_geo_1703_redo_persistence.py contexts/editing/tests/integration/test_geo_1702_undo_persistence.py",
+      "started_at_utc": "2026-12-16T10:36:06Z",
+      "finished_at_utc": "2026-12-16T10:36:08Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "7 passed, 10 skipped in 1.45s. Testes de banco ignorados no sandbox sem PostGIS; contrato offline passou.",
+      "criteria": [
+        "AC-GEO-1703-FR-01"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-16T10:36:08Z",
+      "finished_at_utc": "2026-12-16T10:36:13Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "All checks passed!",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-16T10:36:13Z",
+      "finished_at_utc": "2026-12-16T10:36:16Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Success: no issues found in 377 source files",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-16T10:36:38Z",
+      "finished_at_utc": "2026-12-16T10:37:30Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ran 93 tests in 4.170s Ran 11 tests in 0.003s Ran 14 tests in 0.826s Ran 17 tests in 0.004s Ran 132 tests in 45.270s Ran 5 tests in 0.000s ",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -m integration_database",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -m geo",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm test",
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "exit_code": null,
+      "summary": "Parte B (web)",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm e2e",
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "exit_code": null,
+      "summary": "Parte B (web)",
+      "criteria": [
+        "AC-GEO-1703-GATE-02"
+      ]
+    }
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-1703@1.10.md",
+    "08-delivery/file-plans/GEO-1703.md",
+    "08-delivery/issues/GEO-1703.md",
+    "08-delivery/test-plans/GEO-1703.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1703/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1703_redo.py",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py",
+    "contexts/editing/tests/integration/test_geo_1703_redo_persistence.py",
+    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1703_redo.py"
+  ],
+  "artifacts": [
+    "08-delivery/briefs/GEO-1703@1.10.md",
+    "08-delivery/file-plans/GEO-1703.md",
+    "08-delivery/issues/GEO-1703.md",
+    "08-delivery/test-plans/GEO-1703.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1703/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1703_redo.py",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py",
+    "contexts/editing/tests/integration/test_geo_1703_redo_persistence.py",
+    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1703_redo.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-1703@1.10.md": "4a79b2e0af634e109655a746f4a707fdd153bb906ddf62c7ef7550058831ab48",
+    "08-delivery/file-plans/GEO-1703.md": "d3da0c8e8c8404b493a2c82d758420852f1bf68bec03c8d4fddfe7268f009489",
+    "08-delivery/issues/GEO-1703.md": "751891daf0f7e7247550b773349e16c52979dbfa5bc78545c92c534e0b14174e",
+    "08-delivery/test-plans/GEO-1703.md": "936d0229b81b5b152c78af6899be8fbd4eea2e96241ce7d290b4e880f6a873ea",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "5d3b6bfde402f85d706f8938140752d83545ab1fcb281f6a6ccbb2ec888b4745",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "e35cc95d32f0b5561957507edff820acc30dd4c049315af6d3f3fb421df7c224",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "b74c308046f02248f2bf6cd430798c8da86700ba05ae5e19f73b9ecd14930697",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "ab19c81f68616ac7047181fe1edf76eb5b9f8a9edf285c385be3992f1e7f331a",
+    "10-audit/architecture-doctor.json": "f7f0b9c65f7564c4a8a90a9b2c770be1845d3d6957b6cfe55e1cb4cf84e9dcff",
+    "10-audit/final-readiness-validation.json": "c29aa97a8e8a592a426c3fa57887e302d9c8129eb5a0790db416c64c2a0b8cd3",
+    "10-audit/occurrence_dependencies.py": "1e841d18ff9770331d6f1d3e981227c99d7cbfa6b0fed1d2a03b7459f22aa017",
+    "10-audit/phase-f-validation.json": "63039d48846a9257fc291bacb2e62bba8693e53bab781c62f915b89cdd48af6d",
+    "apps/api/main.py": "9a4d00b4cf42c707e436683dd53b369cb9a094fb44149aeb95f2e6d1ae4dcd80",
+    "apps/api/routes/geo_1703_redo.py": "3c1c46704e04c6ed34af80c94ee4c051f362f6fe0087862e9c7d98c8b150b097",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py": "3ca48470d4a54a0ebee290dad1079d37831e76f2616a9df60a4f3987eccdc7bd",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py": "294150d56cde81085abf9cc292e5e64112ad7d2cc1dbbb27a86cae2ea6725020",
+    "contexts/editing/tests/integration/test_geo_1703_redo_persistence.py": "8efa70587fce45c84d36fa7fe081b7788b3d768fd69997be07708e296a30ac7d",
+    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py": "769a119f9e20b2099be29dc241d8887e8821b2ebb6d099d9caa38e069a4ce5ec",
+    "openapi.json": "33fc60a2f82e2db62a4c159916b36b1503b99b5df1d21694a3fddfaac7042691",
+    "tests/contract/api/test_geo_1703_redo.py": "ef9deabe0c72c53ab2c434374b08eda4e3825cd264c086ae50ff7d3a3248bab2"
+  },
+  "criteria": {
+    "AC-GEO-1703-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1703-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1703-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1703-GATE-03": "PASS",
+    "AC-GEO-1703-GATE-04": "PASS",
+    "AC-GEO-1703-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "test_counts": {
+    "integration_database_functions": 5,
+    "offline_contract_functions": 2
+  },
+  "migration": "Nenhuma migration: os grants da 0015 cobrem edit_session e edit_revision.active, e overlay_publication.state já é atualizada pelo runtime na 0017.",
+  "limitations": [
+    "Os testes de integração com PostGIS não rodaram no sandbox (skip por ausência da extensão); o CI com GEO0202_TEST_DATABASE=1 é a evidência.",
+    "Suíte completa e doctor PENDING_CI_RUN."
+  ],
+  "rollback": "git revert do commit da parte A. Nenhuma migration a desfazer; eventos EditRevisionRedone já gravados permanecem no outbox.",
+  "next_owner": "vmpipe e CI do PR",
+  "recorded_at_utc": "2026-12-16T10:37:36Z"
+}

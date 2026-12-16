@@ -305,7 +305,7 @@ class DecisionTransaction:
     def recorded(self, command_id: UUID) -> tuple[UUID, DecisionAction, UUID | None] | None:
         if not self.receipt(command_id):
             return None
-        if self.result["action"] == "undo":
+        if self.result["action"] in ("undo", "redo"):
             raise CommandReusedError()
         child = self.result["created_revision_id"]
         return (
@@ -340,7 +340,7 @@ class DecisionTransaction:
             if session.active_revision_id
             else None,
         )
-        if action != "undo":
+        if action not in ("undo", "redo"):
             result.update(
                 status=self.status.value,
                 created_revision_id=str(created) if created else None,

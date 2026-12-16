@@ -320,3 +320,29 @@ class PostgresOverlayRollback:
                 "AND tenant_id=%s AND actor_id=%s AND state='PUBLISHED'",
                 (row[0], scope.tenant_id, scope.actor_id),
             )
+
+    def republish(self, overlay_id: str) -> None:
+        """Explicit WITHDRAWN -> PUBLISHED on the same row, reusing the retained manifest."""
+        scope = self.scope
+        row = self.db.execute(
+            "SELECT tileset_id, state FROM overlay_publication WHERE tenant_id=%s "
+            "AND organization_id=%s AND project_id=%s AND actor_id=%s AND asset_id=%s "
+            "AND tileset_key=%s AND state <> 'FAILED' FOR UPDATE",
+            (
+                scope.tenant_id,
+                scope.organization_id,
+                scope.project_id,
+                scope.actor_id,
+                UUID(overlay_id),
+                TILESET_KEY,
+            ),
+        ).fetchone()
+        if not row:
+            raise LookupError("publication not found")
+        if row[1] != "WITHDRAWN":
+            raise PublicationUnavailableError()
+        self.db.execute(
+            "UPDATE overlay_publication SET state='PUBLISHED' WHERE tileset_id=%s "
+            "AND tenant_id=%s AND actor_id=%s AND state='WITHDRAWN'",
+            (row[0], scope.tenant_id, scope.actor_id),
+        )
