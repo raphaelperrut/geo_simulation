@@ -1,0 +1,129 @@
+"""Authenticated editing commands for the layered history."""
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from typing import Annotated, Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import BaseModel, ConfigDict, Field
+
+from apps.api.dependencies import Principal, get_principal, get_tenant
+from apps.api.routes.geo_1603_publicar_overlay_tiles import local_tenant_id
+from contexts.editing.adapters.persistence.edit_operation_repository import OutboxIntegrityError
+from contexts.editing.adapters.persistence.geo_1701_pilha_de_historico import (
+    HistoryError,
+    SessionNotFoundError,
+)
+from contexts.editing.adapters.persistence.geo_1702_undo import EditCommands, Result
+from contexts.editing.application.geo_1604_preview_antes_de_aceitar import (
+    DecisionAction,
+    RevisionDecisionError,
+    RevisionNotFoundError,
+    RevisionStatus,
+)
+from contexts.processing.adapters.persistence.geo_1603_publicar_overlay_tiles import (
+    PostgresOverlayRollback,
+)
+from contexts.processing.application.geo_1603_publicar_overlay_tiles import (
+    PublicationScope,
+    PublicationUnavailableError,
+)
+from contexts.processing.domain.geo_0901_identidade_derivada import derive_uuid7
+from infra.postgres.adapters.geo_0202_configurar_postgresql_postgis import (
+    ConnectionFactory,
+    DatabaseError,
+    TenantResolver,
+    TransactionManager,
+)
+
+router = APIRouter(tags=["edit-history"])
+
+
+class Command(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    command_id: UUID
+    expected_version: Annotated[int, Field(strict=True, gt=0)]
+
+
+class Decision(Command):
+    action: DecisionAction
+
+
+class HistoryResponse(BaseModel):
+    session_id: UUID
+    revision_id: UUID | None
+    active_revision_id: UUID | None
+    version: int
+
+
+class UndoResponse(HistoryResponse):
+    action: Literal["undo"]
+
+
+class DecisionResponse(HistoryResponse):
+    action: DecisionAction
+    revision_id: UUID
+    status: RevisionStatus
+    created_revision_id: UUID | None
+    parent_revision_id: UUID | None
+    overlay_id: UUID | None
+    content_hash: str
+    variation_count: int
+
+
+def get_commands(
+    request: Request,
+    tenant: Annotated[str, Depends(get_tenant)],
+    actor: Annotated[Principal, Depends(get_principal)],
+) -> EditCommands:
+    if request.query_params or any(
+        key.replace("_", "-") in {"tenant", "tenant-id", "x-tenant", "x-tenant-id"}
+        for key in request.headers
+    ):
+        raise HTTPException(422)
+    if getattr(request.state, "dev_local_auth", False):
+        tenant_id = local_tenant_id(tenant)
+        organization_id = derive_uuid7("organization", actor.organization_id)
+    else:
+        try:
+            tenant_id = UUID(tenant)
+            organization_id = UUID(actor.organization_id)
+        except ValueError:
+            raise HTTPException(403) from None
+    return EditCommands(
+        TransactionManager(ConnectionFactory(TenantResolver())),
+        tenant_id,
+        organization_id,
+        actor.principal_id,
+        lambda db, project: PostgresOverlayRollback(
+            db, PublicationScope(tenant_id, actor.organization_id, project, actor.principal_id)
+        ),
+    )
+
+
+@contextmanager
+def _errors() -> Iterator[None]:
+    try:
+        yield
+    except (RevisionNotFoundError, SessionNotFoundError) as exc:
+        raise HTTPException(404) from exc
+    except (RevisionDecisionError, HistoryError, PublicationUnavailableError) as exc:
+        raise HTTPException(409) from exc
+    except (DatabaseError, OutboxIntegrityError) as exc:
+        raise HTTPException(503) from exc
+
+
+Commands = Annotated[EditCommands, Depends(get_commands)]
+
+
+@router.post("/edit-revisions/{id}/decisions", response_model=DecisionResponse)
+def decide(id: UUID, body: Decision, commands: Commands) -> Result:
+    with _errors():
+        return commands.decide(id, body.action, body.command_id, body.expected_version)
+
+
+@router.post("/edit-sessions/{id}/undo", response_model=UndoResponse)
+def undo(id: UUID, body: Command, commands: Commands) -> Result:
+    with _errors():
+        return commands.undo(id, body.command_id, body.expected_version)

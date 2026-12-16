@@ -147,6 +147,11 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
                 hashlib.sha256(setup.MIGRATION_0016.read_bytes()).hexdigest(),
                 "GEO-1603@1.10",
             ),
+            (
+                "0017",
+                hashlib.sha256(setup.MIGRATION_0017.read_bytes()).hexdigest(),
+                "GEO-1702@1.10",
+            ),
         ]
         assert admin.execute(
             "SELECT data_type, is_nullable, column_default FROM information_schema.columns "
