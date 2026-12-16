@@ -172,12 +172,7 @@ function statusText(error: string, loading: boolean, message: string, layer?: La
   return message || (layer ? "" : "Nenhuma camada ativa para revisar.");
 }
 
-export function UndoPanel(props: Props) {
-  const history = useSession(props);
-  const { session, loading, error, refresh } = history;
-  const { busy, message, retryUndo, decide, undo } = useActions(history);
-  const layer = active(session);
-  const locked = loading || busy !== null;
+function useFocusRestore(locked: boolean) {
   const status = useRef<HTMLParagraphElement>(null);
   const focus = useRef<HTMLElement | null>(null);
   useEffect(() => {
@@ -188,6 +183,41 @@ export function UndoPanel(props: Props) {
       else status.current?.focus();
     }
   }, [locked]);
+  return { status, focus };
+}
+
+interface ActionsProps {
+  layer: Layer;
+  session: Session;
+  locked: boolean;
+  busy: Action | null;
+  retryUndo: boolean;
+  decide: Decide;
+  undo: () => void;
+}
+
+function LayerActions({ layer, session, locked, busy, retryUndo, decide, undo }: ActionsProps) {
+  return (
+    <fieldset disabled={locked} key={layer.revision_id}>
+      {!layer.accepted && <PreviewBeforeAccept revisionId={layer.revision_id} version={session.version}
+        beforeUrl={layer.before_ref} afterUrl={layer.after_ref} decide={decide} />}
+      {layer.overlay_id !== null && <div className="geo-history-undo">
+        <button type="button" aria-busy={busy === "undo"} onClick={undo}>
+          {busy === "undo" && <span className="geo-history-spin" aria-hidden="true" />}Desfazer
+        </button>
+        {retryUndo && <button type="button" onClick={undo}>Tentar novamente</button>}
+      </div>}
+    </fieldset>
+  );
+}
+
+export function UndoPanel(props: Props) {
+  const history = useSession(props);
+  const { session, loading, error, refresh } = history;
+  const { busy, message, retryUndo, decide, undo } = useActions(history);
+  const layer = active(session);
+  const locked = loading || busy !== null;
+  const { status, focus } = useFocusRestore(locked);
   return (
     <section aria-label="Histórico de edição" className="geo-history" aria-busy={locked}
       onClickCapture={(event) => { if (event.target instanceof HTMLElement) focus.current = event.target.closest("button"); }}>
@@ -196,16 +226,8 @@ export function UndoPanel(props: Props) {
         {statusText(error, loading && !busy, message, layer)}
       </p>
       {error && <button type="button" onClick={() => { void refresh(); }}>Tentar novamente</button>}
-      {layer && session && <fieldset disabled={locked} key={layer.revision_id}>
-        {!layer.accepted && <PreviewBeforeAccept revisionId={layer.revision_id} version={session.version}
-          beforeUrl={layer.before_ref} afterUrl={layer.after_ref} decide={decide} />}
-        {layer.overlay_id !== null && <div className="geo-history-undo">
-          <button type="button" aria-busy={busy === "undo"} onClick={undo}>
-            {busy === "undo" && <span className="geo-history-spin" aria-hidden="true" />}Desfazer
-          </button>
-          {retryUndo && <button type="button" onClick={undo}>Tentar novamente</button>}
-        </div>}
-      </fieldset>}
+      {layer && session && <LayerActions layer={layer} session={session} locked={locked} busy={busy}
+        retryUndo={retryUndo} decide={decide} undo={undo} />}
     </section>
   );
 }
