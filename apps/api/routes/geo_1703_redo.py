@@ -5,7 +5,13 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends
 
-from apps.api.routes.geo_1702_undo import Command, HistoryResponse, _errors, get_commands
+from apps.api.routes.geo_1702_undo import (
+    Command,
+    HistoryResponse,
+    _errors,
+    get_commands,
+    redo_view,
+)
 from contexts.editing.adapters.persistence.geo_1702_undo import EditCommands, Result
 from contexts.editing.adapters.persistence.geo_1703_redo import RedoCommands
 
@@ -17,13 +23,7 @@ class RedoResponse(HistoryResponse):
 
 
 def get_redo_commands(commands: Annotated[EditCommands, Depends(get_commands)]) -> RedoCommands:
-    return RedoCommands(
-        commands.transactions,
-        commands.tenant_id,
-        commands.organization_id,
-        commands.actor_id,
-        commands.rollback,
-    )
+    return redo_view(commands)
 
 
 @router.post("/edit-sessions/{id}/redo", response_model=RedoResponse)

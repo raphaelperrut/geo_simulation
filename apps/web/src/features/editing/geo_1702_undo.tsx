@@ -2,10 +2,12 @@
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { publishOverlayTiles, type OverlayTileSource } from "../raster/geo_0605_renderizar_overlay_no_mapa";
+import { REDO_MSG, RedoControl, useRedoCommandId } from "./geo_1703_redo";
 import { MSG, PreviewBeforeAccept, type DecisionAction, type Decide } from "./geo_1604_preview_antes_de_aceitar";
 
 interface Layer {
   revision_id: string;
+  layer_order?: number;
   active: boolean;
   accepted: boolean;
   overlay_id: string | null;
@@ -17,14 +19,16 @@ interface Session {
   version: number;
   active_revision_id: string | null;
   layers: readonly Layer[];
+  redo_available: boolean;
 }
 interface Props {
   projectId: string;
   onOverlay: (source: OverlayTileSource | null) => void;
 }
-type Action = DecisionAction | "undo";
-type Receipt = Pick<Session, "version" | "active_revision_id" | "session_id"> & { status?: string; variation_count?: number };
+type Action = DecisionAction | "undo" | "redo";
+type Receipt = Pick<Session, "version" | "active_revision_id" | "session_id"> & { status?: string; variation_count?: number; revision_id?: string | null };
 const success = { accept: MSG.accepted, discard: MSG.discarded, generate_variation: MSG.variation, undo: "Última camada desfeita" };
+const CONFLICT = "A edição mudou. Confira a camada atual antes de continuar.";
 
 class HttpFailure extends Error {
   constructor(readonly status: number) { super(); }
@@ -44,7 +48,7 @@ async function load(projectId: string, signal: AbortSignal): Promise<Session> {
     session = await request<Session | null>(path, { signal });
   }
   if (!session || !Number.isSafeInteger(session.version) || session.version < 1) throw new Error();
-  return session;
+  return { ...session, redo_available: session.redo_available };
 }
 
 function active(session: Session | undefined) {
@@ -52,11 +56,12 @@ function active(session: Session | undefined) {
 }
 
 function submit(session: Session, action: Action, commandId: string) {
-  const path = action === "undo" ? `edit-sessions/${encodeURIComponent(session.session_id)}/undo`
+  const path = action === "undo" || action === "redo"
+    ? `edit-sessions/${encodeURIComponent(session.session_id)}/${action}`
     : `edit-revisions/${encodeURIComponent(String(session.active_revision_id))}/decisions`;
   return request<Receipt>(path, {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ command_id: commandId, expected_version: session.version, ...(action === "undo" ? {} : { action }) }),
+    body: JSON.stringify({ command_id: commandId, expected_version: session.version, ...(action === "undo" || action === "redo" ? {} : { action }) }),
   });
 }
 
@@ -118,12 +123,25 @@ function useSession({ projectId, onOverlay }: Props) {
   return { session, loading, error, refresh };
 }
 
+function doneMessage(action: Action, session: Session, receipt: Receipt) {
+  if (action !== "redo") return success[action];
+  if (!receipt.revision_id) return REDO_MSG.nothing;
+  return REDO_MSG.done(session.layers.find((l) => l.revision_id === receipt.revision_id)?.layer_order);
+}
+
+async function recover(reason: unknown, action: Action, refresh: () => Promise<void>) {
+  if (!(reason instanceof HttpFailure && reason.status === 409)) return failure(reason);
+  await refresh();
+  return action === "redo" ? REDO_MSG.conflict : CONFLICT;
+}
+
 function useActions({ session, refresh }: ReturnType<typeof useSession>) {
   const [busy, setBusy] = useState<Action | null>(null);
   const [message, setMessage] = useState("");
   const [retryTarget, setRetryTarget] = useState<string | null>(null);
   const undoId = useRef<{ target: string; id: string } | null>(null);
   const pending = useRef(false);
+  const redoId = useRedoCommandId();
 
   async function run(action: Action, id: string) {
     if (!session || pending.current) throw new Error();
@@ -134,16 +152,12 @@ function useActions({ session, refresh }: ReturnType<typeof useSession>) {
     try {
       const receipt = await submit(session, action, id);
       undoId.current = null;
+      if (action === "redo") redoId.clear();
       await refresh(receipt);
-      setMessage(success[action]);
+      setMessage(doneMessage(action, session, receipt));
       return receipt;
     } catch (reason) {
-      if (reason instanceof HttpFailure && reason.status === 409) {
-        await refresh();
-        setMessage("A edição mudou. Confira a camada atual antes de continuar.");
-      } else {
-        setMessage(failure(reason));
-      }
+      setMessage(await recover(reason, action, refresh));
       if (action === "undo") setRetryTarget(session.active_revision_id);
       throw reason;
     } finally {
@@ -162,8 +176,11 @@ function useActions({ session, refresh }: ReturnType<typeof useSession>) {
     if (undoId.current?.target !== target) undoId.current = { target, id: crypto.randomUUID() };
     void run("undo", undoId.current.id).catch(() => undefined);
   }
+  function redo() {
+    if (session) void run("redo", redoId.next(session)).catch(() => undefined);
+  }
   const retryUndo = retryTarget !== null && retryTarget === session?.active_revision_id;
-  return { busy, message, retryUndo, decide, undo };
+  return { busy, message, retryUndo, decide, undo, redo };
 }
 
 function statusText(error: string, loading: boolean, message: string, layer?: Layer) {
@@ -211,10 +228,19 @@ function LayerActions({ layer, session, locked, busy, retryUndo, decide, undo }:
   );
 }
 
+interface RedoSlotProps { session: Session; layer: Layer | undefined; locked: boolean; busy: boolean; redo: () => void }
+
+function RedoSlot({ session, layer, locked, busy, redo }: RedoSlotProps) {
+  if (!session.redo_available && !layer?.overlay_id) return null;
+  return <fieldset disabled={locked}>
+    <RedoControl available={session.redo_available} locked={locked} busy={busy} redo={redo} />
+  </fieldset>;
+}
+
 export function UndoPanel(props: Props) {
   const history = useSession(props);
   const { session, loading, error, refresh } = history;
-  const { busy, message, retryUndo, decide, undo } = useActions(history);
+  const { busy, message, retryUndo, decide, undo, redo } = useActions(history);
   const layer = active(session);
   const locked = loading || busy !== null;
   const { status, focus } = useFocusRestore(locked);
@@ -228,6 +254,7 @@ export function UndoPanel(props: Props) {
       {error && <button type="button" onClick={() => { void refresh(); }}>Tentar novamente</button>}
       {layer && session && <LayerActions layer={layer} session={session} locked={locked} busy={busy}
         retryUndo={retryUndo} decide={decide} undo={undo} />}
+      {session && <RedoSlot session={session} layer={layer} locked={locked} busy={busy === "redo"} redo={redo} />}
     </section>
   );
 }
@@ -235,7 +262,9 @@ export function UndoPanel(props: Props) {
 const STYLE = `
 .geo-history,.geo-history fieldset{min-width:0;margin:0;border:0;padding:0;overflow-wrap:anywhere}
 .geo-history-undo{border-top:1px solid var(--geo-border);margin-top:var(--geo-gap);padding-block:var(--geo-gap)}
-.geo-history>button,.geo-history-undo button{min-height:var(--geo-touch);max-width:100%;font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);padding:0 var(--geo-gap);cursor:pointer}
+.geo-history-redo{padding-block:var(--geo-gap)}
+.geo-history-hint{margin-left:var(--geo-gap);color:var(--geo-fg)}
+.geo-history>button,.geo-history-undo button,.geo-history-redo button{min-height:var(--geo-touch);max-width:100%;font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);padding:0 var(--geo-gap);cursor:pointer}
 .geo-history button:disabled{cursor:wait;opacity:.65}
 .geo-history :focus-visible{outline:3px solid var(--geo-focus);outline-offset:2px}
 .geo-history-spin{display:inline-block;width:1em;height:1em;margin-right:calc(var(--geo-gap)/2);border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:geo-history-spin .8s linear infinite}

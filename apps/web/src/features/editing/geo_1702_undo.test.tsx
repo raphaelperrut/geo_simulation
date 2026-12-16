@@ -31,13 +31,13 @@ afterEach(() => {
   api.mockReset();
 });
 
-it("mantém a prévia, bloqueia os quatro botões e repete a mesma decisão após 503", async () => {
+it("mantém a prévia, bloqueia os cinco botões e repete a mesma decisão após 503", async () => {
   const pending = Promise.withResolvers<Response>();
   api.mockResolvedValueOnce(Response.json(draft)).mockReturnValueOnce(pending.promise)
     .mockResolvedValueOnce(Response.json({ ...empty, status: "discarded" })).mockResolvedValueOnce(Response.json(empty));
   const { container } = mount();
   fireEvent.click(await screen.findByText("Descartar"));
-  expect(screen.getAllByRole("button")).toHaveLength(4);
+  expect(screen.getAllByRole("button")).toHaveLength(5);
   for (const node of screen.getAllByRole("button")) expect(node).toBeDisabled();
   expect(screen.getByRole("slider")).toBeInTheDocument();
   expect(container.querySelectorAll("button[aria-busy=true]")).toHaveLength(1);

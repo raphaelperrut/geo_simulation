@@ -31741,6 +31741,10 @@
             },
             "type": "array",
             "title": "Layers"
+          },
+          "redo_available": {
+            "type": "boolean",
+            "title": "Redo Available"
           }
         },
         "additionalProperties": false,
@@ -31749,7 +31753,8 @@
           "session_id",
           "version",
           "active_revision_id",
-          "layers"
+          "layers",
+          "redo_available"
         ],
         "title": "SessionResponse"
       },

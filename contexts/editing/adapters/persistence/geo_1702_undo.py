@@ -46,7 +46,12 @@ class EditCommands:
             yield DecisionTransaction(db, self)
 
     def project_session(
-        self, project_id: UUID, local_scope: str, *, create: bool = False
+        self,
+        project_id: UUID,
+        local_scope: str,
+        *,
+        create: bool = False,
+        enrich: Callable[["DecisionTransaction", Result], None] | None = None,
     ) -> Result | None:
         """Prefer the project's latest job history. An empty session has no edit_job yet."""
         with self.begin() as tx:
@@ -67,7 +72,7 @@ class EditCommands:
                 (tx.tenant, self.tenant_id, self.organization_id, project_id),
             ).fetchone()
             if row:
-                return tx.snapshot(row[0])
+                return self._enriched(tx, row[0], enrich)
             # Stable per project so concurrent first loads cannot create duplicate histories.
             empty_id = uuid5(self.tenant_id, f"edit-session:{self.organization_id}:{project_id}")
             if create:
@@ -77,11 +82,22 @@ class EditCommands:
                     (empty_id, tx.tenant),
                 )
             try:
-                return tx.snapshot(empty_id)
+                return self._enriched(tx, empty_id, enrich)
             except history.SessionNotFoundError:
                 if create:
                     raise
                 return None
+
+    @staticmethod
+    def _enriched(
+        tx: "DecisionTransaction",
+        session_id: UUID,
+        enrich: Callable[["DecisionTransaction", Result], None] | None,
+    ) -> Result:
+        snapshot = tx.snapshot(session_id)
+        if enrich:
+            enrich(tx, snapshot)
+        return snapshot
 
     def decide(
         self, revision_id: UUID, action: DecisionAction, command_id: UUID, expected_version: int
