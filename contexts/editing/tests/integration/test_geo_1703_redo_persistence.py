@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 
-from contexts.editing.adapters.persistence.geo_1703_redo import RedoCommands
+from contexts.editing.adapters.persistence.geo_1703_redo import RedoCommands, redo_target
 from contexts.editing.application.geo_1604_preview_antes_de_aceitar import (
     CommandReusedError,
     DecisionAction,
@@ -73,6 +73,27 @@ def json_type(event: tuple[object, str, str]) -> str:
     import json
 
     return str(json.loads(event[1])["event_type"])
+
+
+@postgis
+def test_redo_available_follows_undo_redo_and_empty_redo_keeps_active() -> None:
+    stack = _stack()
+    stack.append(1)
+    top = stack.append(2)
+    assert isinstance(stack.commands, RedoCommands)
+
+    def available() -> object:
+        with stack.commands.begin() as tx:
+            return redo_target(tx, stack.session) is not None
+
+    assert available() is False
+    empty = _redo(stack, uuid4(), 3)
+    assert empty["revision_id"] is None and empty["version"] == 3
+    assert empty["active_revision_id"] == str(top)
+    stack.commands.undo(stack.session, uuid4(), 3)
+    assert available() is True
+    _redo(stack, uuid4(), 4)
+    assert available() is False
 
 
 @postgis

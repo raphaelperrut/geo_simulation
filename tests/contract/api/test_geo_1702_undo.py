@@ -44,6 +44,7 @@ def test_snapshot_contract_and_read_only() -> None:
             for order, rid in enumerate((first, top), 1)
         ],
         [(str(top),)],
+        [],
     ]
     snapshot = SessionResponse.model_validate(read_session(project, commands, "local"))
     assert snapshot.version == 7 and snapshot.active_revision_id == top

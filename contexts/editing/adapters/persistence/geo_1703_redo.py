@@ -52,14 +52,24 @@ def redo_target(tx: DecisionTransaction, session_id: UUID) -> UUID | None:
     return UUID(stack[-1]) if stack else None
 
 
+def _mark_redo(tx: DecisionTransaction, snapshot: Result) -> None:
+    snapshot["redo_available"] = redo_target(tx, UUID(str(snapshot["session_id"]))) is not None
+
+
 class RedoCommands(EditCommands):
+    def session_with_redo(
+        self, project_id: UUID, local_scope: str, *, create: bool = False
+    ) -> Result | None:
+        """Session snapshot whose redo_available comes from the same redo_target as the POST."""
+        return self.project_session(project_id, local_scope, create=create, enrich=_mark_redo)
+
     def redo(self, session_id: UUID, command_id: UUID, expected_version: int) -> Result:
         with self.begin() as tx:
             if tx.receipt(command_id):
                 if tx.result["action"] != "redo" or tx.result["session_id"] != str(session_id):
                     raise CommandReusedError()
                 return tx.result
-            version, _ = tx.lock(session_id)
+            version, active_revision_id = tx.lock(session_id)
             if version != expected_version:
                 raise RevisionVersionConflictError()
             target = redo_target(tx, session_id)
@@ -69,7 +79,7 @@ class RedoCommands(EditCommands):
                     "version": version,
                     "action": "redo",
                     "revision_id": None,
-                    "active_revision_id": None,
+                    "active_revision_id": str(active_revision_id) if active_revision_id else None,
                 }
             tx.load(session_id, target)
             tx.history.set_active(session_id, target, active=True, expected_version=version)

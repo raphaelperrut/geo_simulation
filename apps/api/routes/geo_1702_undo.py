@@ -20,6 +20,7 @@ from contexts.editing.adapters.persistence.geo_1702_undo import (
     ProjectAccessDenied,
     Result,
 )
+from contexts.editing.adapters.persistence.geo_1703_redo import RedoCommands
 from contexts.editing.application.geo_1604_preview_antes_de_aceitar import (
     DecisionAction,
     RevisionDecisionError,
@@ -160,6 +161,17 @@ class SessionResponse(BaseModel):
     version: Annotated[int, Field(strict=True, gt=0)]
     active_revision_id: UUID | None
     layers: list[SessionLayer]
+    redo_available: bool
+
+
+def redo_view(commands: EditCommands) -> RedoCommands:
+    return RedoCommands(
+        commands.transactions,
+        commands.tenant_id,
+        commands.organization_id,
+        commands.actor_id,
+        commands.rollback,
+    )
 
 
 def local_scope(request: Request, tenant: Annotated[str, Depends(get_tenant)]) -> str:
@@ -175,10 +187,10 @@ SESSION_PATH = "/projects/{project_id}/edit-session"
 @router.get(SESSION_PATH, response_model=SessionResponse | None)
 def read_session(project_id: UUID, commands: Commands, scope: LocalScope) -> Result | None:
     with _errors():
-        return commands.project_session(project_id, scope)
+        return redo_view(commands).session_with_redo(project_id, scope)
 
 
 @router.post(SESSION_PATH, response_model=SessionResponse)
 def create_session(project_id: UUID, commands: Commands, scope: LocalScope) -> Result | None:
     with _errors():
-        return commands.project_session(project_id, scope, create=True)
+        return redo_view(commands).session_with_redo(project_id, scope, create=True)
