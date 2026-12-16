@@ -2,144 +2,142 @@
   "schema_version": "1.0.0",
   "issue": "GEO-1702",
   "github_issue": 189,
-  "reference": "tarefa vmpipe 31c7ca6b270a, Refs #189",
+  "reference": "tarefa vmpipe e9a5af25313d, Refs #189",
   "occurrence": "GEO-1702@1.10",
   "occurrence_role": "IMPLEMENTATION_OWNER",
-  "task": "31c7ca6b270a",
-  "lineage": "vmpipe:31c7ca6b270a",
+  "task": "e9a5af25313d",
+  "lineage": "vmpipe:e9a5af25313d",
   "owner": "Editing",
   "writer": "Codex",
   "implementation_status": "IMPLEMENTED_PENDING_CI",
   "ci_status": "PENDING_CI_RUN",
-  "scope": "Parte A, Python e SQL. Interface e E2E na parte B.",
+  "scope": "Parte B. Preview da #186 e Desfazer na página, sincronização com o mapa, leitura e criação de sessão local. Parte A integrada na PR #503.",
   "closure_authority": "YES",
   "closes_issue": false,
-  "baseline_sha": "9fca07cd90854d546094fa69a9645102d0b31b2c",
-  "branch": "vmpipe/31c7ca6b270a",
+  "baseline_sha": "ef9f6213ef3ce4f26fe9b22ddcb4c2501a25c560",
+  "branch": "vmpipe/e9a5af25313d",
   "commit": null,
   "pr": null,
   "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
   "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
   "independent_review_pass": false,
-  "environment": "Sandbox vmpipe, Python 3.12.10, UV_CACHE_DIR=$PWD/.venv/uv-cache, PostGIS indisponível",
+  "environment": "Sandbox vmpipe, Python 3.12.10, pnpm 11.15.0, jsdom, UV_CACHE_DIR=$PWD/.venv/uv-cache para make.",
   "commands": [
     {
-      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
-      "started_at_utc": "2026-12-16T02:59:06Z",
-      "finished_at_utc": "2026-12-16T02:59:07Z",
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_1702_undo.py",
+      "started_at_utc": "2026-12-16T03:47:33Z",
+      "finished_at_utc": "2026-12-16T03:47:35Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "165 fontes e projeções sincronizadas.",
+      "summary": "4 testes offline passaram. OpenAPI, leitura e criação, escopo local, comandos e grants.",
       "criteria": [
-        "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "command": "make audit-sync",
-      "started_at_utc": "2026-12-16T02:59:07Z",
-      "finished_at_utc": "2026-12-16T02:59:08Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "Seis registros derivados atualizados, incluindo ficha e matriz de arquivos.",
-      "criteria": [
-        "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
-      "started_at_utc": "2026-12-16T02:59:08Z",
-      "finished_at_utc": "2026-12-16T02:59:09Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "3514 linhas de plano e 75 colisões, sem erros.",
-      "criteria": [
-        "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "command": ".venv/bin/python -m pytest -q -rs -m integration_database contexts/editing/tests/integration/test_geo_1702_undo_persistence.py tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py::test_migrations_are_ordered_and_registered",
-      "started_at_utc": "2026-12-16T02:59:15Z",
-      "finished_at_utc": "2026-12-16T02:59:16Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "2 passaram, 5 pendentes por indisponibilidade de PostGIS.",
-      "criteria": [
-        "AC-GEO-1702-GATE-02",
         "AC-GEO-1702-FR-01"
       ]
     },
     {
-      "command": ".venv/bin/python -m pytest -q -rs -m geo contexts/editing/tests/integration/test_geo_1702_undo_persistence.py contexts/editing/tests/geo/test_geo_1604_preview_antes_de_aceitar.py",
-      "started_at_utc": "2026-12-16T02:59:16Z",
-      "finished_at_utc": "2026-12-16T02:59:17Z",
-      "exit_code": 0,
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_1702_undo geo_0901_limpar_previas geo_0303_adicionar_google_satellite",
+      "started_at_utc": "2026-12-16T03:48:35Z",
+      "finished_at_utc": "2026-12-16T03:48:38Z",
+      "exit_code": 1,
       "executed": true,
-      "summary": "9 passaram, os mesmos 5 casos PostGIS pendentes.",
+      "summary": "56 passaram e 3 regressões de HomePage falharam por faltar o GET nos mocks. Corrigidas nas duas suítes.",
       "criteria": [
-        "AC-GEO-1702-GATE-02",
         "AC-GEO-1702-FR-01"
       ]
     },
     {
       "command": "make lint",
-      "started_at_utc": "2026-12-16T02:59:17Z",
-      "finished_at_utc": "2026-12-16T02:59:23Z",
+      "started_at_utc": "2026-12-16T03:48:40Z",
+      "finished_at_utc": "2026-12-16T03:48:47Z",
+      "exit_code": 2,
+      "executed": true,
+      "summary": "ESLint apontou 8 erros de complexidade e tipos, corrigidos na parte B.",
+      "criteria": [
+        "AC-GEO-1702-GATE-02"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py",
+      "started_at_utc": "2026-12-16T03:51:10Z",
+      "finished_at_utc": "2026-12-16T03:51:11Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "ESLint e Ruff passaram.",
+      "summary": "165 fontes e projeções sincronizadas.",
+      "criteria": [
+        "AC-GEO-1702-GATE-03"
+      ]
+    },
+    {
+      "command": "make audit-sync",
+      "started_at_utc": "2026-12-16T03:51:11Z",
+      "finished_at_utc": "2026-12-16T03:51:12Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Ficha, matriz de arquivos, contagens e attestation regeneradas.",
+      "criteria": [
+        "AC-GEO-1702-GATE-03"
+      ]
+    },
+    {
+      "command": ".venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-16T03:51:12Z",
+      "finished_at_utc": "2026-12-16T03:51:14Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "Fases A a G sem erros documentais. 2617 arquivos e 3518 linhas de plano.",
+      "criteria": [
+        "AC-GEO-1702-GATE-03"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-16T03:51:30Z",
+      "finished_at_utc": "2026-12-16T03:52:26Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "272 testes unittest, 1 skip em roadmap_cutover, sem falhas. validate_architecture_docs.py --check passou.",
+      "criteria": [
+        "AC-GEO-1702-GATE-02"
+      ]
+    },
+    {
+      "command": "corepack pnpm@11.15.0 --filter @geo-simulation/web test geo_1702_undo geo_0901_limpar_previas geo_0303_adicionar_google_satellite",
+      "started_at_utc": "2026-12-16T03:52:43Z",
+      "finished_at_utc": "2026-12-16T03:52:45Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "60 passaram, incluindo 8 casos da parte B e 52 regressões da página. Testes com fetch simulado.",
+      "criteria": [
+        "AC-GEO-1702-FR-01"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-16T03:52:44Z",
+      "finished_at_utc": "2026-12-16T03:52:50Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "ESLint e Ruff sem erros.",
       "criteria": [
         "AC-GEO-1702-GATE-02"
       ]
     },
     {
       "command": "make typecheck",
-      "started_at_utc": "2026-12-16T02:59:23Z",
-      "finished_at_utc": "2026-12-16T02:59:27Z",
+      "started_at_utc": "2026-12-16T03:52:44Z",
+      "finished_at_utc": "2026-12-16T03:52:48Z",
       "exit_code": 0,
       "executed": true,
-      "summary": "TypeScript e mypy estrito passaram (372 arquivos Python de produto).",
+      "summary": "TypeScript e mypy estrito sem erros em 373 arquivos Python de produto.",
       "criteria": [
         "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "command": "make test",
-      "started_at_utc": "2026-12-16T02:59:09Z",
-      "finished_at_utc": "2026-12-16T03:00:08Z",
-      "exit_code": 0,
-      "executed": true,
-      "summary": "272 testes unittest, um skip em roadmap, zero falhas. Validação documental PASS.",
-      "criteria": [
-        "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "exit_code": 0,
-      "started_at_utc": "2026-12-16T02:59:09Z",
-      "finished_at_utc": "2026-12-16T02:59:12Z",
-      "command": "make security-baseline",
-      "executed": true,
-      "summary": "2613 arquivos examinados, zero violações após correção da leitura da configuração do probe.",
-      "criteria": [
-        "AC-GEO-1702-GATE-02"
-      ]
-    },
-    {
-      "exit_code": 0,
-      "started_at_utc": "2026-12-16T02:59:12Z",
-      "finished_at_utc": "2026-12-16T02:59:15Z",
-      "command": ".venv/bin/python -m pytest -q tests/contract/api -k \"openapi_matches_versioned_artifact or openapi_documents_the_cache_routes or openapi_documents_the_artifact_routes or openapi_documents_the_job_routes or test_preview_openapi or openapi_documents_the_events_route or openapi_publishes_the_quick_edit_routes\"",
-      "executed": true,
-      "summary": "Sete testes de contrato OpenAPI passaram, 348 não selecionados. Um aviso de depreciação do Starlette TestClient.",
-      "criteria": [
-        "AC-GEO-1702-GATE-03"
       ]
     },
     {
       "command": "make doctor",
       "executed": false,
-      "exit_code": null,
       "status": "PENDING_CI_RUN",
+      "exit_code": null,
       "summary": "PENDING_CI_RUN",
       "criteria": [
         "AC-GEO-1702-GATE-02"
@@ -148,9 +146,39 @@
     {
       "command": ".venv/bin/python -m pytest -q",
       "executed": false,
-      "exit_code": null,
       "status": "PENDING_CI_RUN",
+      "exit_code": null,
       "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1702-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -m integration_database",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1702-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -m geo",
+      "executed": false,
+      "status": "PENDING_CI_RUN",
+      "exit_code": null,
+      "summary": "PENDING_CI_RUN",
+      "criteria": [
+        "AC-GEO-1702-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm e2e",
+      "executed": false,
+      "status": "NOT_EXECUTED",
+      "exit_code": null,
+      "summary": "Opcional fora do CI.",
       "criteria": [
         "AC-GEO-1702-GATE-02"
       ]
@@ -161,56 +189,64 @@
     "08-delivery/file-plans/GEO-1702.md",
     "08-delivery/issues/GEO-1702.md",
     "08-delivery/test-plans/GEO-1702.md",
-    "10-audit/PHASE_F_DEPENDENCY_MATRIX.csv",
     "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
-    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
     "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
-    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
     "10-audit/architecture-doctor.json",
     "10-audit/evidence/GEO-1702/1.10/review.json",
     "10-audit/final-readiness-validation.json",
     "10-audit/occurrence_dependencies.py",
     "10-audit/phase-f-validation.json",
-    "apps/api/main.py",
     "apps/api/routes/geo_1702_undo.py",
-    "contexts/editing/adapters/persistence/geo_1701_pilha_de_historico.py",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx",
+    "apps/web/src/features/editing/geo_1702_undo.test.tsx",
+    "apps/web/src/features/editing/geo_1702_undo.tsx",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx",
     "contexts/editing/adapters/persistence/geo_1702_undo.py",
-    "contexts/editing/application/geo_1604_preview_antes_de_aceitar.py",
-    "contexts/editing/tests/integration/test_geo_1702_undo_persistence.py",
-    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
-    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
-    "migrations/bootstrap/0017_geo_1702_undo.sql",
     "openapi.json",
-    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
-    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+    "tests/contract/api/test_geo_1702_undo.py"
   ],
   "artifacts": [
-    "apps/api/main.py",
+    "08-delivery/briefs/GEO-1702@1.10.md",
+    "08-delivery/file-plans/GEO-1702.md",
+    "08-delivery/issues/GEO-1702.md",
+    "08-delivery/test-plans/GEO-1702.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/architecture-doctor.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
     "apps/api/routes/geo_1702_undo.py",
-    "contexts/editing/adapters/persistence/geo_1701_pilha_de_historico.py",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx",
+    "apps/web/src/features/editing/geo_1702_undo.test.tsx",
+    "apps/web/src/features/editing/geo_1702_undo.tsx",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx",
     "contexts/editing/adapters/persistence/geo_1702_undo.py",
-    "contexts/editing/application/geo_1604_preview_antes_de_aceitar.py",
-    "contexts/editing/tests/integration/test_geo_1702_undo_persistence.py",
-    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
-    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py",
-    "migrations/bootstrap/0017_geo_1702_undo.sql",
     "openapi.json",
-    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py",
-    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py"
+    "tests/contract/api/test_geo_1702_undo.py"
   ],
   "sha256": {
-    "apps/api/main.py": "75abfd225f6c1cc8d53df3a3e2e42d8b7d4d3587e134c305a92b0e592f52bd8b",
-    "apps/api/routes/geo_1702_undo.py": "f2471386a9b75a30826cc058473fd37f0d44f28415ddc0aae4ab48764105c0ac",
-    "contexts/editing/adapters/persistence/geo_1701_pilha_de_historico.py": "4fcd2906621ff43e54a073f7c01e165e2ae52f41497cca4ad1eaa0d813b18c92",
-    "contexts/editing/adapters/persistence/geo_1702_undo.py": "a0fbdc042ad597c9f3dc57a37a0094f16f6fbc537f547607324c2e246bc35305",
-    "contexts/editing/application/geo_1604_preview_antes_de_aceitar.py": "67bbd3b6834d2586256354dab7936d16c9f033d9e40d834e567fb1045651a4ea",
-    "contexts/editing/tests/integration/test_geo_1702_undo_persistence.py": "8318d08118360992192eeea3bee60b0e91b2be3b6256f282544275d4fdcea98c",
-    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py": "2b61086b8c296c3195ddc37407f70df11e2f4a6b89fa057112b9cbd8f1a06d1e",
-    "infra/postgres/bootstrap/geo_0202_configurar_postgresql_postgis.py": "dd23a435b8f467e36d82e636e0fa6ccd54ed4951596d303dddc366aa2b72bf8d",
-    "migrations/bootstrap/0017_geo_1702_undo.sql": "56cfc20da3d635f16fb3075738058fe2e15c2d9f1c748598c94b23f24db4a097",
-    "openapi.json": "6c2bdf204ae0b3aa33056a2e32acc14573da5f57b435341a0693607d7bc1b0f0",
-    "platform/test-harness/tests/integration/test_geo_0202_configurar_postgresql_postgis_persistence.py": "12fd115b6a2571ee6e26c51e324256cf5fd2292d81422e8f476fb25a46590fee",
-    "tests/integration/database/test_geo_0202_configurar_postgresql_postgis.py": "6028bb372018aa8d60955117c5c1d7f7e61f9e6e087c9376713066a603898178"
+    "08-delivery/briefs/GEO-1702@1.10.md": "e9cb51ed46055e2ab34f271f4813021accf6c82ae5fe8ed732b5287817434794",
+    "08-delivery/file-plans/GEO-1702.md": "f50e7748eba549b71388d7977479589c2319b1f5fe2cd2c74965b6bac8b48fb0",
+    "08-delivery/issues/GEO-1702.md": "e20cc7a851e8b89f3f5e5f60f09475fe0138fc74075164d1db073992358738c4",
+    "08-delivery/test-plans/GEO-1702.md": "50dc71f308208a63d5a659166f3b1c9dd3eaae57034885b087ee966cc18f3a7e",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "7c631202a6c14c40af678790e49dc0bc8d3bf1c04273a34743dc9303dfc12722",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "73da0a270cdb3515b90256c45ddd81bb099f1a6f5ecf2978cd7622fdace66993",
+    "10-audit/architecture-doctor.json": "e9ff889f7c80937ae3b89298a186a6ffcbbf64a1f95cee666200363bc1aa1029",
+    "10-audit/final-readiness-validation.json": "e3d4bc7f3acd8d2a77069269548b6a29a8c54de1e00c41af452cb270313bf0c5",
+    "10-audit/occurrence_dependencies.py": "3c4789b64b25ce8cdf122408a58fdca53b13aa1690c47b5bfd7b9e4d312e1813",
+    "10-audit/phase-f-validation.json": "15a066a6a3ba7c0b42c23c02daf2f34a2ecb1a17b67ad6c2764fc21f6425d4bf",
+    "apps/api/routes/geo_1702_undo.py": "6225735a92abbe66f8caef460d01c8c2b593623c868e879f843ef2ba2fe539fb",
+    "apps/web/src/app/page.tsx": "f45aab26b50fcd69b01643e633ee19e123f59167e3350f37d6909b2eae792ab0",
+    "apps/web/src/features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao.test.tsx": "f11c6b82ebda98de8b743bf05a5acabbdb98195c6498a9d4a0b03b769a5cfedd",
+    "apps/web/src/features/editing/geo_1702_undo.test.tsx": "36a95e0f76cb64b7321909ccc9ffb83255d34d738bff2a55aaeb6e67560b6608",
+    "apps/web/src/features/editing/geo_1702_undo.tsx": "724ed16eb45699cedab71d17192dfaab547011809e8c6110266aec25b25b9a74",
+    "apps/web/src/features/processing/geo_0901_limpar_previas.test.tsx": "db1aadc60732b895caab8754f646cda76185016fd3bff836d5b156ff87c67ad1",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py": "88aaa3e9312934d0429e4c6dbc67477607b7800acbd15a0cb5c7536019fc3625",
+    "openapi.json": "feb974adff270dabd62033caffa2ce8b8ca4b289f85da88887984d0fccb92eda",
+    "tests/contract/api/test_geo_1702_undo.py": "c08d5ddf9265654882e6e71b13799495a4dcb7a6d6dc9974911bfafa258848bb"
   },
   "criteria": {
     "AC-GEO-1702-FR-01": "PENDING_CI_RUN",
@@ -221,22 +257,25 @@
     "AC-GEO-1702-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
   },
   "test_counts": {
-    "issue": 6,
-    "offline": 1,
-    "postgis_pending": 5
+    "component_cases": 8,
+    "page_regressions": 52,
+    "offline_contract": 4
   },
   "audit_counts": {
-    "file_plan_rows": 3514,
-    "phase_f_admin": 2128,
-    "added_admin": 19,
-    "collisions_removed": 0
+    "file_plan_rows": 3518,
+    "phase_f_admin": 2132,
+    "added_admin": 4,
+    "occurrence_rows": 33,
+    "collisions_removed": 0,
+    "repository_files": 2617
   },
-  "migration": "0017 valida os dois CHECKs de 0016. Nenhuma tabela ou grant novo. WITHDRAWN preserva a chave única e pode impedir republicação.",
+  "migration": "Nenhuma migration ou mudança de grants na parte B.",
   "limitations": [
-    "PostGIS e HTTP ponta a ponta pendentes no CI. O teste offline exercita modelos e dependência de autenticação.",
-    "O outbox exige edit_job associado à sessão. A publicação usa params.overlay_id ou after_ref UUID. Variação reaproveita referências sem reexecutar IA."
+    "PostGIS, HTTP real, imagens e tiles no navegador não foram exercitados. O preview usa before_ref e after_ref e depende de referências carregáveis pelo navegador.",
+    "A sessão inicial não cria job ou revisão. A leitura privilegia a sessão de edição mais recentemente atualizada com job no projeto.",
+    "O gerador conserva api_mode=N/A nas linhas preexistentes da matriz de review. A issue marca API DIRECT e o OpenAPI contém o contrato."
   ],
-  "rollback": "Reverter a parte A por git revert revisado após integração. Preservar histórico, outbox e ledger. Manter os CHECKs ampliados enquanto houver WITHDRAWN.",
-  "next_owner": "CI do PR, depois responsável pela parte B",
-  "recorded_at_utc": "2026-12-16T03:00:29Z"
+  "rollback": "Antes de integrar, retirar apenas o diff da parte B. Após integração, git revert revisado da parte B em branch dedicada. Manter dados, outbox, evidências e rotas da parte A.",
+  "next_owner": "vmpipe e CI do PR",
+  "recorded_at_utc": "2026-12-16T03:53:23Z"
 }

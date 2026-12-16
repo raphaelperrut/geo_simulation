@@ -15,7 +15,11 @@ from contexts.editing.adapters.persistence.geo_1701_pilha_de_historico import (
     HistoryError,
     SessionNotFoundError,
 )
-from contexts.editing.adapters.persistence.geo_1702_undo import EditCommands, Result
+from contexts.editing.adapters.persistence.geo_1702_undo import (
+    EditCommands,
+    ProjectAccessDenied,
+    Result,
+)
 from contexts.editing.application.geo_1604_preview_antes_de_aceitar import (
     DecisionAction,
     RevisionDecisionError,
@@ -78,7 +82,15 @@ def get_commands(
     actor: Annotated[Principal, Depends(get_principal)],
 ) -> EditCommands:
     if request.query_params or any(
-        key.replace("_", "-") in {"tenant", "tenant-id", "x-tenant", "x-tenant-id"}
+        key.replace("_", "-")
+        in {
+            "tenant",
+            "tenant-id",
+            "x-tenant",
+            "x-tenant-id",
+            "organization-id",
+            "x-organization-id",
+        }
         for key in request.headers
     ):
         raise HTTPException(422)
@@ -106,6 +118,8 @@ def get_commands(
 def _errors() -> Iterator[None]:
     try:
         yield
+    except ProjectAccessDenied as exc:
+        raise HTTPException(403) from exc
     except (RevisionNotFoundError, SessionNotFoundError) as exc:
         raise HTTPException(404) from exc
     except (RevisionDecisionError, HistoryError, PublicationUnavailableError) as exc:
@@ -127,3 +141,44 @@ def decide(id: UUID, body: Decision, commands: Commands) -> Result:
 def undo(id: UUID, body: Command, commands: Commands) -> Result:
     with _errors():
         return commands.undo(id, body.command_id, body.expected_version)
+
+
+class SessionLayer(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    revision_id: UUID
+    layer_order: int
+    active: bool
+    accepted: bool
+    overlay_id: UUID | None
+    before_ref: str
+    after_ref: str
+
+
+class SessionResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    session_id: UUID
+    version: Annotated[int, Field(strict=True, gt=0)]
+    active_revision_id: UUID | None
+    layers: list[SessionLayer]
+
+
+def local_scope(request: Request, tenant: Annotated[str, Depends(get_tenant)]) -> str:
+    if not getattr(request.state, "dev_local_auth", False):
+        raise HTTPException(403)
+    return tenant
+
+
+LocalScope = Annotated[str, Depends(local_scope)]
+SESSION_PATH = "/projects/{project_id}/edit-session"
+
+
+@router.get(SESSION_PATH, response_model=SessionResponse | None)
+def read_session(project_id: UUID, commands: Commands, scope: LocalScope) -> Result | None:
+    with _errors():
+        return commands.project_session(project_id, scope)
+
+
+@router.post(SESSION_PATH, response_model=SessionResponse)
+def create_session(project_id: UUID, commands: Commands, scope: LocalScope) -> Result | None:
+    with _errors():
+        return commands.project_session(project_id, scope, create=True)

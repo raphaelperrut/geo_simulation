@@ -28,6 +28,10 @@ type Result = dict[str, Any]
 type Withdrawal = Callable[[Any, UUID], OverlayRollback]
 
 
+class ProjectAccessDenied(Exception):
+    """The authenticated scope does not own this project."""
+
+
 @dataclass(frozen=True)
 class EditCommands:
     transactions: history.Transactions
@@ -40,6 +44,44 @@ class EditCommands:
     def begin(self) -> Iterator["DecisionTransaction"]:
         with self.transactions.transaction("local") as db:
             yield DecisionTransaction(db, self)
+
+    def project_session(
+        self, project_id: UUID, local_scope: str, *, create: bool = False
+    ) -> Result | None:
+        """Prefer the project's latest job history. An empty session has no edit_job yet."""
+        with self.begin() as tx:
+            if not create:
+                tx.db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            project = tx.db.execute(
+                "SELECT 1 FROM project WHERE project_id=%s AND tenant_id=%s "
+                "AND organization_id=%s AND archived_at IS NULL",
+                (project_id, local_scope, local_scope),
+            ).fetchone()
+            if not project:
+                raise ProjectAccessDenied()
+            row = tx.db.execute(
+                "SELECT s.session_id FROM edit_session s JOIN edit_job j "
+                "ON j.edit_session_id=s.session_id::text WHERE s.tenant_id=%s "
+                "AND j.tenant_id=%s AND j.organization_id=%s AND j.project_id=%s "
+                "ORDER BY s.updated_at DESC, s.session_id LIMIT 1",
+                (tx.tenant, self.tenant_id, self.organization_id, project_id),
+            ).fetchone()
+            if row:
+                return tx.snapshot(row[0])
+            # Stable per project so concurrent first loads cannot create duplicate histories.
+            empty_id = uuid5(self.tenant_id, f"edit-session:{self.organization_id}:{project_id}")
+            if create:
+                tx.db.execute(
+                    "INSERT INTO edit_session(session_id,tenant_id) VALUES (%s,%s) "
+                    "ON CONFLICT DO NOTHING",
+                    (empty_id, tx.tenant),
+                )
+            try:
+                return tx.snapshot(empty_id)
+            except history.SessionNotFoundError:
+                if create:
+                    raise
+                return None
 
     def decide(
         self, revision_id: UUID, action: DecisionAction, command_id: UUID, expected_version: int
@@ -91,6 +133,35 @@ class DecisionTransaction:
     def begin(self) -> nullcontext["DecisionTransaction"]:
         return nullcontext(self)
 
+    def snapshot(self, session_id: UUID) -> Result:
+        session = self.history.get_session(session_id)
+        layers = self.history.list_ordered(session_id)
+        accepted = self.db.execute(
+            "SELECT o.payload::jsonb->>'revision_id' FROM editing_outbox o "
+            "JOIN edit_job j USING (edit_job_id) WHERE j.tenant_id=%s "
+            "AND j.organization_id=%s AND j.edit_session_id=%s "
+            "AND o.event_type='EditRevisionAccepted'",
+            (self.commands.tenant_id, self.commands.organization_id, str(session_id)),
+        ).fetchall()
+        accepted_ids = {row[0] for row in accepted}
+        return {
+            "session_id": session.session_id,
+            "version": session.version,
+            "active_revision_id": session.active_revision_id,
+            "layers": [
+                {
+                    "revision_id": r.revision_id,
+                    "layer_order": r.layer_order,
+                    "active": r.active,
+                    "accepted": str(r.revision_id) in accepted_ids,
+                    "before_ref": r.before_ref,
+                    "after_ref": r.after_ref,
+                    "overlay_id": self.overlay_reference(r),
+                }
+                for r in layers
+            ],
+        }
+
     def lock(self, session_id: UUID) -> tuple[int, UUID | None]:
         row = self.db.execute(
             "SELECT version, active_revision_id FROM edit_session "
@@ -112,15 +183,17 @@ class DecisionTransaction:
 
     def load(self, session_id: UUID, revision_id: UUID) -> None:
         self.revision = self.history.get_revision(session_id, revision_id)
-        raw = self.revision.params.get("overlay_id")
+        self.overlay_id = self.overlay_reference(self.revision)
+
+    @staticmethod
+    def overlay_reference(revision: history.EditRevision) -> str | None:
+        raw = revision.params.get("overlay_id")
         try:
-            self.overlay_id: str | None = str(
-                UUID(str(raw if raw is not None else self.revision.after_ref))
-            )
+            return str(UUID(str(raw if raw is not None else revision.after_ref)))
         except ValueError as exc:
             if raw is not None:
                 raise history.InvalidTransitionError("Invalid overlay reference") from exc
-            self.overlay_id = None  # A storage URI alone does not identify a publication.
+            return None  # A storage URI alone does not identify a publication.
 
     def locate(self, revision_id: UUID) -> None:
         row = self.db.execute(

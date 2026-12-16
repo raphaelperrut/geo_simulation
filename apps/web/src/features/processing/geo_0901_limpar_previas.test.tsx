@@ -189,6 +189,7 @@ describe("Limpeza na página", () => {
     }
     vi.stubGlobal("EventSource", PreviewEvents);
     fetchMock.mockResolvedValueOnce(json([{ project_id: projectId, archived_at: null }]))
+      .mockResolvedValueOnce(json({ session_id: crypto.randomUUID(), version: 1, active_revision_id: null, layers: [] }))
       .mockResolvedValueOnce(json({ job_id: jobId }, 202))
       .mockResolvedValueOnce(json({ ...empty, examined: 3, deleted: 3 }));
     render(<HomePage />);

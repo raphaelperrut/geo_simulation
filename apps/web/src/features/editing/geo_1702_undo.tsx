@@ -1,0 +1,221 @@
+"use client";
+
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { publishOverlayTiles, type OverlayTileSource } from "../raster/geo_0605_renderizar_overlay_no_mapa";
+import { MSG, PreviewBeforeAccept, type DecisionAction, type Decide } from "./geo_1604_preview_antes_de_aceitar";
+
+interface Layer {
+  revision_id: string;
+  active: boolean;
+  accepted: boolean;
+  overlay_id: string | null;
+  before_ref: string;
+  after_ref: string;
+}
+interface Session {
+  session_id: string;
+  version: number;
+  active_revision_id: string | null;
+  layers: readonly Layer[];
+}
+interface Props {
+  projectId: string;
+  onOverlay: (source: OverlayTileSource | null) => void;
+}
+type Action = DecisionAction | "undo";
+type Receipt = Pick<Session, "version" | "active_revision_id" | "session_id"> & { status?: string; variation_count?: number };
+const success = { accept: MSG.accepted, discard: MSG.discarded, generate_variation: MSG.variation, undo: "Última camada desfeita" };
+
+class HttpFailure extends Error {
+  constructor(readonly status: number) { super(); }
+}
+
+async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const response = await fetch(`/api/v1/${path}`, { cache: "no-store", ...options });
+  if (!response.ok) throw new HttpFailure(response.status);
+  return await response.json() as T;
+}
+
+async function load(projectId: string, signal: AbortSignal): Promise<Session> {
+  const path = `projects/${encodeURIComponent(projectId)}/edit-session`;
+  let session = await request<Session | null>(path, { signal });
+  if (session === null) {
+    await request(path, { method: "POST", signal });
+    session = await request<Session | null>(path, { signal });
+  }
+  if (!session || !Number.isSafeInteger(session.version) || session.version < 1) throw new Error();
+  return session;
+}
+
+function active(session: Session | undefined) {
+  return session?.layers.find((layer) => layer.active && layer.revision_id === session.active_revision_id);
+}
+
+function submit(session: Session, action: Action, commandId: string) {
+  const path = action === "undo" ? `edit-sessions/${encodeURIComponent(session.session_id)}/undo`
+    : `edit-revisions/${encodeURIComponent(String(session.active_revision_id))}/decisions`;
+  return request<Receipt>(path, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ command_id: commandId, expected_version: session.version, ...(action === "undo" ? {} : { action }) }),
+  });
+}
+
+function failure(error: unknown) {
+  if (error instanceof HttpFailure) {
+    if (error.status === 403 || error.status === 404) return "Não foi possível acessar a sessão.";
+    if (error.status === 503) return "Serviço indisponível no momento.";
+  }
+  return "Não foi possível atualizar a edição.";
+}
+
+function validateSnapshot(next: Session, receipt?: Receipt) {
+  if (!receipt) return;
+  if (receipt.session_id !== next.session_id || next.version < receipt.version ||
+      (next.version === receipt.version && receipt.active_revision_id !== next.active_revision_id)) throw new Error();
+}
+
+function useSession({ projectId, onOverlay }: Props) {
+  const [session, setSession] = useState<Session>();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [source, setSource] = useState<OverlayTileSource | null>(null);
+  const notify = useEffectEvent(onOverlay);
+  useEffect(() => { notify(source); }, [source]);
+  const controller = useRef<AbortController | null>(null);
+
+  async function refresh(receipt?: Receipt) {
+    controller.current?.abort();
+    controller.current = new AbortController();
+    const { signal } = controller.current;
+    setError("");
+    setLoading(true);
+    try {
+      const next = await load(projectId, signal);
+      if (signal.aborted) return;
+      validateSnapshot(next, receipt);
+      const layer = active(next);
+      setSession(next);
+      setSource(null);
+      if (layer?.accepted && layer.overlay_id) {
+        const published = await publishOverlayTiles(projectId, layer.overlay_id);
+        signal.throwIfAborted();
+        setSource(published);
+      }
+    } catch (reason) {
+      if (!signal.aborted) {
+        setSession(undefined);
+        setSource(null);
+        setError(failure(reason));
+      }
+    } finally {
+      if (!signal.aborted) setLoading(false);
+    }
+  }
+  useEffect(() => {
+    void refresh();
+    return () => { controller.current?.abort(); };
+  }, [projectId]);
+  return { session, loading, error, refresh };
+}
+
+function useActions({ session, refresh }: ReturnType<typeof useSession>) {
+  const [busy, setBusy] = useState<Action | null>(null);
+  const [message, setMessage] = useState("");
+  const [retryTarget, setRetryTarget] = useState<string | null>(null);
+  const undoId = useRef<{ target: string; id: string } | null>(null);
+  const pending = useRef(false);
+
+  async function run(action: Action, id: string) {
+    if (!session || pending.current) throw new Error();
+    pending.current = true;
+    setBusy(action);
+    setRetryTarget(null);
+    setMessage("");
+    try {
+      const receipt = await submit(session, action, id);
+      undoId.current = null;
+      await refresh(receipt);
+      setMessage(success[action]);
+      return receipt;
+    } catch (reason) {
+      if (reason instanceof HttpFailure && reason.status === 409) {
+        await refresh();
+        setMessage("A edição mudou. Confira a camada atual antes de continuar.");
+      } else {
+        setMessage(failure(reason));
+      }
+      if (action === "undo") setRetryTarget(session.active_revision_id);
+      throw reason;
+    } finally {
+      pending.current = false;
+      setBusy(null);
+    }
+  }
+
+  const decide: Decide = async (action, { commandId }) => {
+    const result = await run(action, commandId);
+    return { status: result.status ?? "", version: result.version, variationCount: result.variation_count ?? 0 };
+  };
+  function undo() {
+    const target = session?.active_revision_id;
+    if (!target) return;
+    if (undoId.current?.target !== target) undoId.current = { target, id: crypto.randomUUID() };
+    void run("undo", undoId.current.id).catch(() => undefined);
+  }
+  const retryUndo = retryTarget !== null && retryTarget === session?.active_revision_id;
+  return { busy, message, retryUndo, decide, undo };
+}
+
+function statusText(error: string, loading: boolean, message: string, layer?: Layer) {
+  if (error) return error;
+  if (loading) return "Carregando edição…";
+  return message || (layer ? "" : "Nenhuma camada ativa para revisar.");
+}
+
+export function UndoPanel(props: Props) {
+  const history = useSession(props);
+  const { session, loading, error, refresh } = history;
+  const { busy, message, retryUndo, decide, undo } = useActions(history);
+  const layer = active(session);
+  const locked = loading || busy !== null;
+  const status = useRef<HTMLParagraphElement>(null);
+  const focus = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (!locked && focus.current) {
+      const target = focus.current;
+      focus.current = null;
+      if (target.isConnected && !target.matches(":disabled")) target.focus();
+      else status.current?.focus();
+    }
+  }, [locked]);
+  return (
+    <section aria-label="Histórico de edição" className="geo-history" aria-busy={locked}
+      onClickCapture={(event) => { if (event.target instanceof HTMLElement) focus.current = event.target.closest("button"); }}>
+      <style>{STYLE}</style>
+      <p role={error ? "alert" : "status"} aria-live={error ? undefined : "polite"} ref={status} tabIndex={-1}>
+        {statusText(error, loading && !busy, message, layer)}
+      </p>
+      {error && <button type="button" onClick={() => { void refresh(); }}>Tentar novamente</button>}
+      {layer && session && <fieldset disabled={locked} key={layer.revision_id}>
+        {!layer.accepted && <PreviewBeforeAccept revisionId={layer.revision_id} version={session.version}
+          beforeUrl={layer.before_ref} afterUrl={layer.after_ref} decide={decide} />}
+        {layer.overlay_id !== null && <div className="geo-history-undo">
+          <button type="button" aria-busy={busy === "undo"} onClick={undo}>
+            {busy === "undo" && <span className="geo-history-spin" aria-hidden="true" />}Desfazer
+          </button>
+          {retryUndo && <button type="button" onClick={undo}>Tentar novamente</button>}
+        </div>}
+      </fieldset>}
+    </section>
+  );
+}
+
+const STYLE = `
+.geo-history,.geo-history fieldset{min-width:0;margin:0;border:0;padding:0;overflow-wrap:anywhere}
+.geo-history-undo{border-top:1px solid var(--geo-border);margin-top:var(--geo-gap);padding-block:var(--geo-gap)}
+.geo-history>button,.geo-history-undo button{min-height:var(--geo-touch);max-width:100%;font:inherit;color:var(--geo-fg);background:var(--geo-surface);border:1px solid var(--geo-muted);border-radius:var(--geo-radius);padding:0 var(--geo-gap);cursor:pointer}
+.geo-history button:disabled{cursor:wait;opacity:.65}
+.geo-history :focus-visible{outline:3px solid var(--geo-focus);outline-offset:2px}
+.geo-history-spin{display:inline-block;width:1em;height:1em;margin-right:calc(var(--geo-gap)/2);border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:geo-history-spin .8s linear infinite}
+@keyframes geo-history-spin{to{transform:rotate(360deg)}}
+`;

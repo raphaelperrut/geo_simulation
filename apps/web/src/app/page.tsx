@@ -8,6 +8,7 @@ import { AppShell } from "../features/platform/geo_0301_criar_app_web";
 import { MaskEditor, type EditPlan } from "../features/editing/geo_0703_editor_de_mascara";
 import { CacheAoiPanel, type ReadyArea } from "../features/editing/geo_0701_cache_aoi_painel";
 import { SelectionTools, type SelectionOutput } from "../features/editing/geo_0701_brush_poligono_e_retangulo";
+import { UndoPanel } from "../features/editing/geo_1702_undo";
 import { QuickEditPanel } from "../features/editing/geo_1203_quick_edit";
 import { PreviewPanel, type QuickEditInputIds } from "../features/processing/geo_0901_gerar_previa";
 import { ClearPreviewsPanel } from "../features/processing/geo_0901_limpar_previas";
@@ -17,19 +18,42 @@ import { LayerPanel, SATELLITE_LAYER_ID, useLayerRegistry, type LayerDescriptor,
 
 import { overlayLayer, publishOverlayTiles, type OverlayTileSource } from "../features/raster/geo_0605_renderizar_overlay_no_mapa";
 
+function useOverlays(registry: ReturnType<typeof useLayerRegistry>) {
+  const historyId = useRef<string | null>(null);
+  const [overlaySources, setOverlaySources] = useState<ReadonlyMap<string, OverlayTileSource>>(() => new Map());
+  const onPublished = (source: OverlayTileSource) => {
+    const registered = registry.layers.some((layer) => layer.id === source.id);
+    if (registered && overlaySources.get(source.id)?.version === source.version) return;
+    setOverlaySources((current) => new Map(current).set(source.id, source));
+    if (!registered) {
+      registry.add({ ...overlayLayer(source, 0), removivel: true });
+    }
+  };
+  const removeOverlay = (id: string) => {
+    if (id === historyId.current) historyId.current = null;
+    setOverlaySources((current) => {
+      if (!current.has(id)) return current;
+      const remaining = new Map(current);
+      remaining.delete(id);
+      return remaining;
+    });
+    registry.remove(id);
+  };
+  const onOverlay = (source: OverlayTileSource | null) => {
+    const previous = historyId.current;
+    if (previous !== null && previous !== source?.id) removeOverlay(previous);
+    historyId.current = source?.id ?? null;
+    if (source) onPublished(source);
+  };
+  return { overlaySources, onPublished, onOverlay, removeOverlay };
+}
+
 export default function HomePage() {
   const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const satelliteUrl = parseSatelliteUrl(process.env.NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL);
   const registry = useLayerRegistry(xyzUrl !== undefined, [], satelliteUrl !== undefined);
   const project = useActiveProject();
-  const [overlaySources, setOverlaySources] = useState<ReadonlyMap<string, OverlayTileSource>>(() => new Map());
-  const onPublished = (source: OverlayTileSource) => {
-    if (overlaySources.get(source.id)?.version === source.version) return;
-    setOverlaySources((current) => new Map(current).set(source.id, source));
-    if (!registry.layers.some((layer) => layer.id === source.id)) {
-      registry.add(overlayLayer(source, 0));
-    }
-  };
+  const { overlaySources, onPublished, onOverlay, removeOverlay } = useOverlays(registry);
   const nextSourceId = useRef(0);
   const [customSources, setCustomSources] = useState<ReadonlyMap<string, CustomTileSource>>(() => new Map());
   const addSource = (nome: string, tipo: LayerKind, source: CustomTileSource) => {
@@ -43,7 +67,7 @@ export default function HomePage() {
       remaining.delete(id);
       return remaining;
     });
-    registry.remove(id);
+    removeOverlay(id);
   };
   const [selection, setSelection] = useState<SelectionOutput | undefined>(undefined);
   const [zoom, setZoom] = useState<number | undefined>(undefined);
@@ -58,6 +82,7 @@ export default function HomePage() {
         </>
       )}
       <PreviewWorkflow project={project} selection={selection} activeBase={activeBase} zoom={zoom} />
+      {project.projectId !== undefined && <UndoPanel key={project.projectId} projectId={project.projectId} onOverlay={onOverlay} />}
       {project.projectId !== undefined && <OverlayPublisher projectId={project.projectId} onPublished={onPublished} />}
       <CustomTileForm onAdd={addSource} />
     </>}>
