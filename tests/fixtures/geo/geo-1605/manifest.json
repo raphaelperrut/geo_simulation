@@ -1,0 +1,104 @@
+{
+  "issue": "GEO-1605",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "synthetic": true,
+  "grid": {
+    "width": 8,
+    "height": 6,
+    "bands": 3,
+    "crs": "EPSG:31983"
+  },
+  "seed": 1605,
+  "cases": [
+    {
+      "name": "valid.png",
+      "sha256": "bee727c7c0d79806f39ceadfa4aa1e13982938d807dc4a95bf8e2452618d59b4",
+      "caso": "PNG valido",
+      "resultado_esperado": "OK",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "valid.tif",
+      "sha256": "09a8f4d423f8fe45baab055db62e30ae3066bfbde31ee534ce57e85dc9a3b961",
+      "caso": "GeoTIFF valido",
+      "resultado_esperado": "OK",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "truncated.png",
+      "sha256": "9ed5cc291363077fdc0f7d4fb8508c588979ced9d955cbe8109e3f5e1584bc88",
+      "caso": "PNG truncado",
+      "resultado_esperado": "OUTPUT_CORRUPT",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "random.bin",
+      "sha256": "6d4ad031ce723fdb8a1d88e74a5fd2b1a484ce9ff91f2754dbf5dc3294483e46",
+      "caso": "bytes aleatorios",
+      "resultado_esperado": "OUTPUT_NOT_IMAGE",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "error.html",
+      "sha256": "9bc267c13394a4b6c4a129e236e345280a35fba3a5f2edc19da66c44777cf3b4",
+      "caso": "pagina HTML de erro",
+      "resultado_esperado": "OUTPUT_NOT_IMAGE",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "error.json",
+      "sha256": "5f1ca6a0b096be46e5b11fdf31e7dd5a624e808c0a820d3904ef8b87b01e66ef",
+      "caso": "JSON de erro",
+      "resultado_esperado": "OUTPUT_NOT_IMAGE",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "caso": "vazio",
+      "resultado_esperado": "OUTPUT_EMPTY",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "wrong.png",
+      "sha256": "b7b51efd6d60ebf853d4a6f2d8dff3cc20ba044a3cabdaa05111a649d41ddbbf",
+      "caso": "dimensao errada",
+      "resultado_esperado": "OUTPUT_DIMENSION_MISMATCH",
+      "tipo": "encoded",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    },
+    {
+      "name": "short.rgb",
+      "sha256": "e1796a03c9ed287ef757eee771d116e4dfd8c416f6b5a9e592c1f0e81c0deaa1",
+      "caso": "raster cru com tamanho errado",
+      "resultado_esperado": "OUTPUT_DIMENSION_MISMATCH",
+      "tipo": "raw",
+      "largura": 8,
+      "altura": 6,
+      "bandas": 3
+    }
+  ]
+}

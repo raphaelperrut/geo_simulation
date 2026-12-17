@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1605",
+  "github_issue": 187,
+  "reference": "tarefa vmpipe f6f14bbb0983, Refs #187",
+  "occurrence": "GEO-1605@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "f6f14bbb0983",
+  "lineage": "vmpipe:f6f14bbb0983",
+  "owner": "Editing",
+  "writer": "Claude",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "Validador puro de imagem de saida (OUTPUT_EMPTY, OUTPUT_NOT_IMAGE, OUTPUT_CORRUPT, OUTPUT_DIMENSION_MISMATCH) ligado em _execute do Quick Edit antes de outside_mask_unchanged; decodificacao rasterio MemoryFile no adapter geo_1605_raster_decoder (DEP003 proibe rasterio na application); fixtures sinteticas com manifest e testes.",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "c2cc959c513d73d3475f2d213acf413ad9148803",
+  "branch": "vmpipe/f6f14bbb0983",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": "Sandbox vmpipe, Python 3.12.10.",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q contexts/editing/tests/geo/test_geo_1605_output_image_validator.py contexts/editing/tests/geo/test_geo_1203_quick_edit.py tests/architecture",
+      "started_at_utc": "2026-12-17T15:53:07Z",
+      "finished_at_utc": "2026-12-17T15:53:10Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (66 passed, 4 warnings in 2.52s)",
+      "criteria": [
+        "AC-GEO-1605-FR-01"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-17T15:53:10Z",
+      "finished_at_utc": "2026-12-17T15:53:15Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--a)",
+      "criteria": [
+        "AC-GEO-1605-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-17T15:53:15Z",
+      "finished_at_utc": "2026-12-17T15:53:18Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--a)",
+      "criteria": [
+        "AC-GEO-1605-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-17T15:53:18Z",
+      "finished_at_utc": "2026-12-17T15:54:09Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (warning: `VIRTUAL_ENV=/srv/vmpipe/projects/raphaelperrut__geo_simulation/venv` does not match the project environment path `.venv` and will be ignored; use `--a)",
+      "criteria": [
+        "AC-GEO-1605-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest completo / make test-pytest / make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox, F10l)",
+      "criteria": [
+        "AC-GEO-1605-GATE-02"
+      ]
+    }
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-1605@1.10.md",
+    "08-delivery/file-plans/GEO-1605.md",
+    "08-delivery/issues/GEO-1605.md",
+    "08-delivery/test-plans/GEO-1605.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1605/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/adapters/geo_1605_raster_decoder.py",
+    "contexts/editing/application/geo_1203_quick_edit.py",
+    "contexts/editing/application/geo_1605_output_image_validator.py",
+    "contexts/editing/tests/geo/test_geo_1605_output_image_validator.py",
+    "tests/fixtures/geo/geo-1605/empty.bin",
+    "tests/fixtures/geo/geo-1605/error.html",
+    "tests/fixtures/geo/geo-1605/error.json",
+    "tests/fixtures/geo/geo-1605/manifest.json",
+    "tests/fixtures/geo/geo-1605/random.bin",
+    "tests/fixtures/geo/geo-1605/short.rgb",
+    "tests/fixtures/geo/geo-1605/truncated.png",
+    "tests/fixtures/geo/geo-1605/valid.png",
+    "tests/fixtures/geo/geo-1605/valid.tif",
+    "tests/fixtures/geo/geo-1605/wrong.png"
+  ],
+  "artifacts": [
+    "08-delivery/briefs/GEO-1605@1.10.md",
+    "08-delivery/file-plans/GEO-1605.md",
+    "08-delivery/issues/GEO-1605.md",
+    "08-delivery/test-plans/GEO-1605.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-1605/1.10/review.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "contexts/editing/adapters/geo_1605_raster_decoder.py",
+    "contexts/editing/application/geo_1203_quick_edit.py",
+    "contexts/editing/application/geo_1605_output_image_validator.py",
+    "contexts/editing/tests/geo/test_geo_1605_output_image_validator.py",
+    "tests/fixtures/geo/geo-1605/empty.bin",
+    "tests/fixtures/geo/geo-1605/error.html",
+    "tests/fixtures/geo/geo-1605/error.json",
+    "tests/fixtures/geo/geo-1605/manifest.json",
+    "tests/fixtures/geo/geo-1605/random.bin",
+    "tests/fixtures/geo/geo-1605/short.rgb",
+    "tests/fixtures/geo/geo-1605/truncated.png",
+    "tests/fixtures/geo/geo-1605/valid.png",
+    "tests/fixtures/geo/geo-1605/valid.tif",
+    "tests/fixtures/geo/geo-1605/wrong.png"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-1605@1.10.md": "3558b02f88fecfe6f92467b68ec6ca6d908c04a1312cb98024072e841461e71b",
+    "08-delivery/file-plans/GEO-1605.md": "7bbff447917d8845d391fbcf0ce6cf082bc91f1706edfe4df1271d01877f272d",
+    "08-delivery/issues/GEO-1605.md": "ec9df6028795bf14d1da691e07c54c6cc39d461b81b655cc4ad67d55d62360cb",
+    "08-delivery/test-plans/GEO-1605.md": "f26771f1f7872f5740fdf447c75f23ab2cb851c27f9e9c05bf53ad1824d75865",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "af892296424b904234d4ac0189dcf6672c294078d691f93404742e4fe9ba6c27",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "2c4230a7b6fe370068cd216379da0578be3ac12642dcb141117f5c80fcc902fb",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "cd26a0bb210f48cb7b967f08f3eaa75ae58347c72d03d7fc690a21e92e39082e",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "5f5f3b3133d0dbe490f87bc0b8b8922fd87da50616d11acacf74bde5020b7e41",
+    "10-audit/architecture-doctor.json": "9893395f2e08104199fe62f6e8cda9f038d805a694c20f25b217756db07c370f",
+    "10-audit/final-readiness-validation.json": "8b7ce016e522e20c4d79fde4bd97e99d5e8f6a5089b694c556fbbe7411de4d91",
+    "10-audit/occurrence_dependencies.py": "9201d44ed03cb18c828d56d1371bcd9b868400ac3efa2c292cd25d398adfc84e",
+    "10-audit/phase-f-validation.json": "87032855b434043659452a733701698edbb0d3b430cb1512089e165c3d46c08b",
+    "contexts/editing/adapters/geo_1605_raster_decoder.py": "c11434e19de17771a8605cc72d7da62c42aba3a9c96dcf174d75b6698b72690e",
+    "contexts/editing/application/geo_1203_quick_edit.py": "592b0f1c550f9488388fe54574da6cb6093aad5bb74cc52af07f9d9fbb395897",
+    "contexts/editing/application/geo_1605_output_image_validator.py": "0efd9ea44ff167cd03e192f3a45238d58b19ae1a680241c3325ca50a576dc04e",
+    "contexts/editing/tests/geo/test_geo_1605_output_image_validator.py": "e4163c2728baa02f1c9e0d3a06fdb248490b287e0f595be9f3f47dc8a124952d",
+    "tests/fixtures/geo/geo-1605/error.html": "9bc267c13394a4b6c4a129e236e345280a35fba3a5f2edc19da66c44777cf3b4",
+    "tests/fixtures/geo/geo-1605/error.json": "5f1ca6a0b096be46e5b11fdf31e7dd5a624e808c0a820d3904ef8b87b01e66ef",
+    "tests/fixtures/geo/geo-1605/manifest.json": "7c02d1161f4649cc0e0fb9163b9a4e63e33a5a59bae2bfb86aa99484b98dcc65"
+  },
+  "fixture_sha256": "ver tests/fixtures/geo/geo-1605/manifest.json",
+  "criteria": {
+    "AC-GEO-1605-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1605-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1605-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1605-GATE-03": "PASS",
+    "AC-GEO-1605-GATE-04": "PASS",
+    "AC-GEO-1605-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "test_counts": {
+    "geo_1605_test_cases": 24,
+    "geo_1605_test_functions": 13,
+    "manifest_cases": 9,
+    "geo_1203_existing_tests_rerun": 26
+  },
+  "migration": "Nenhuma migration.",
+  "limitations": [
+    "Suite completa, make test-pytest e doctor PENDING_CI_RUN (F10l).",
+    "Texto de erro e checagem universal (decisao do Owner): raster cru cujo primeiro byte util seja '<', '{' ou '[' e recusado; mitigado pelo limite de 8 bytes iniciais."
+  ],
+  "rollback": "git revert do commit. Sem migration nem dados persistidos; a recusa deixa de existir e outside_mask_unchanged volta a ser a primeira checagem.",
+  "next_owner": "vmpipe e CI do PR",
+  "recorded_at_utc": "2026-12-17T15:54:09Z"
+}
