@@ -483,6 +483,8 @@ def sync_status(repo: Repo, rows: dict[str, Rows]) -> None:
             occurrences = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])["occurrences"]
             for occurrence in occurrences:
                 occurrence_row = occurrence_rows[occurrence["occurrence_id"]]
+                if len(occurrences) == 1 and occurrence["closure"] in {"YES", "NO"}:
+                    occurrence_row["closure_authority"] = occurrence["closure"]
                 occurrence_row["implementation_status"] = (
                     status if len(occurrences) == 1 and status else occurrence["status"]
                 )

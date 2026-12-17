@@ -226,10 +226,10 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
     def test_counts_and_temporal_graphs(self):
         result = repository_model(ROOT)
         self.assertEqual(result["errors"], [])
-        expected = dict(normative_relations=81, issue_closure_relations=80,
-                        occurrence_evidence_relations=1, native_projectable_normative=80,
-                        derived_relations=304, total_pairs=385, total_bindings=409,
-                        issue_closure_bindings=385, occurrence_evidence_bindings=6,
+        expected = dict(normative_relations=86, issue_closure_relations=85,
+                        occurrence_evidence_relations=1, native_projectable_normative=85,
+                        derived_relations=304, total_pairs=390, total_bindings=414,
+                        issue_closure_bindings=390, occurrence_evidence_bindings=6,
                         contract_gate_no_full_closure_bindings=6,
                         contract_and_evidence_gate_bindings=2,
                         contract_and_integration_gate_bindings=10)
@@ -372,7 +372,7 @@ class ApprovedRepositoryBindingsTests(unittest.TestCase):
         plans = {p.name: p.read_text(encoding="utf-8")
                  for p in (ROOT / "08-delivery/file-plans").glob("*.md")}
         result = plan_identity(plans, {r["issue_id"] for r in self.occurrences})
-        self.assertEqual(result, dict(physical_file_plans=231, canonical_file_plans=230,
+        self.assertEqual(result, dict(physical_file_plans=232, canonical_file_plans=231,
                                     supplemental_plans=1, errors=[]))
 
 

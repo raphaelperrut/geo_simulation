@@ -95,7 +95,11 @@ def get_commands(
         for key in request.headers
     ):
         raise HTTPException(422)
-    if getattr(request.state, "dev_local_auth", False):
+    return edit_commands(tenant, actor, local=getattr(request.state, "dev_local_auth", False))
+
+
+def edit_commands(tenant: str, actor: Principal, *, local: bool) -> EditCommands:
+    if local:
         tenant_id = local_tenant_id(tenant)
         organization_id = derive_uuid7("organization", actor.organization_id)
     else:

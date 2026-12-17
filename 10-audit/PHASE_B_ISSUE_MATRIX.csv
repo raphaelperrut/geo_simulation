@@ -229,3 +229,4 @@ GEO-3302,Backup e disaster recovery,3.5,MUST-PROD,APPROVED_WITH_AMENDMENT,NONE,N
 GEO-3303,Monitoramento produção,3.5,MUST-PROD,APPROVED,NONE,NONE,NONE,NO,NO,ADR-003;ADR-008;ADR-021;ADR-034;ADR-035;ADR-036;ADR-037;ADR-039;ADR-040,"alertas, dashboards, filas, GPUs, erro 5xx e storage.",
 GEO-3304,Plano de suporte,3.5,MUST-PROD,APPROVED,NONE,NONE,NONE,NO,NO,ADR-003;ADR-008;ADR-021;ADR-034;ADR-035;ADR-036;ADR-037;ADR-039;ADR-040,"logs acessíveis, job replay, pacote de suporte e guia de incidentes.",
 GEO-3305,Cliente GIS opcional como consumidor da API,3.5,MUST-PROD,APPROVED,NONE,NONE,NONE,NO,NO,ADR-003;ADR-008;ADR-021;ADR-034;ADR-035;ADR-036;ADR-037;ADR-039;ADR-040,"cliente envia asset/ROI para API, acompanha job e carrega GeoTIFF/GPKG resultante, sem carregar PyTorch/modelos localmente.",
+GEO-0489,"Projetos: criar, salvar e carregar cenário",1.10,MUST-MVP,APPROVED,NONE,NONE,NONE,NO,NO,ADR-020,Salvar e carregar versões do cenário por projeto.,

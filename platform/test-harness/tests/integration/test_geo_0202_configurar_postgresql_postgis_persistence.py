@@ -114,6 +114,7 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
             ("tenant_local.router_audit", "migration_role"),
             ("tenant_local.run_artifact", "migration_role"),
             ("tenant_local.run_registry", "migration_role"),
+            ("tenant_local.scenario_snapshot", "migration_role"),
             ("tenant_local.scene", "migration_role"),
             ("tenant_local.simulation_metadata", "migration_role"),
             ("tenant_local.source_terms", "migration_role"),
@@ -151,6 +152,11 @@ def test_bootstrap_records_business_schema(driver: ModuleType) -> None:
                 "0017",
                 hashlib.sha256(setup.MIGRATION_0017.read_bytes()).hexdigest(),
                 "GEO-1702@1.10",
+            ),
+            (
+                "0018",
+                hashlib.sha256(setup.MIGRATION_0018.read_bytes()).hexdigest(),
+                "GEO-0489@1.10",
             ),
         ]
         assert admin.execute(

@@ -18,7 +18,7 @@ ADR-016,Unit of Work e Transactional Outbox,Accepted,COMPATIBLE,17,NONE,03-archi
 ADR-017,Modelo de execução WorkflowRun–Operation–Job–TaskAttempt,Accepted,COMPATIBLE,22,NONE,03-architecture/adrs/ADR-017-modelo-de-execucao-workflowrun-operation-job-taskattempt.md
 ADR-018,"Idempotência, deduplicação e replay seguro",Accepted,COMPATIBLE,21,NONE,03-architecture/adrs/ADR-018-idempotencia-deduplicacao-e-replay-seguro.md
 ADR-019,Máquina de estados e cancelamento cooperativo de jobs,Accepted,COMPATIBLE_WITH_AMENDMENT,13,RESOLVED,03-architecture/adrs/ADR-019-maquina-de-estados-e-cancelamento-cooperativo-de-jobs.md
-ADR-020,"Artifact Contract, imutabilidade e lineage",Accepted,COMPATIBLE,89,NONE,03-architecture/adrs/ADR-020-artifact-contract-imutabilidade-e-lineage.md
+ADR-020,"Artifact Contract, imutabilidade e lineage",Accepted,COMPATIBLE,90,NONE,03-architecture/adrs/ADR-020-artifact-contract-imutabilidade-e-lineage.md
 ADR-021,"Retenção, expiração e coleta de artefatos",Accepted,COMPATIBLE,25,NONE,03-architecture/adrs/ADR-021-retencao-expiracao-e-coleta-de-artefatos.md
 ADR-022,COG como formato raster canônico de publicação,Accepted,COMPATIBLE,39,NONE,03-architecture/adrs/ADR-022-cog-como-formato-raster-canonico-de-publicacao.md
 ADR-023,Contrato de referência geoespacial e semântica de grade,Accepted,COMPATIBLE,69,NONE,03-architecture/adrs/ADR-023-contrato-de-referencia-geoespacial-e-semantica-de-grade.md

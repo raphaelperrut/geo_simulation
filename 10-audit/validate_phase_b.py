@@ -73,8 +73,8 @@ sprint_files = sorted((ROOT / "08-delivery/sprints").glob("*.md"))
 adr_files_all = sorted((ROOT / "03-architecture/adrs").glob("ADR-[0-9][0-9][0-9]-*.md"))
 adr_files = [p for p in adr_files_all if int(re.search(r"ADR-(\d{3})", p.name).group(1)) <= 40]
 
-if len(issue_files) != 230:
-    errors.append(f"issue file count {len(issue_files)} != 230")
+if len(issue_files) != 231:
+    errors.append(f"issue file count {len(issue_files)} != 231")
 if len(sprint_files) != 35:
     errors.append(f"sprint file count {len(sprint_files)} != 35")
 if len(adr_files) != 40:
@@ -110,11 +110,11 @@ _, criterion_matrix = read_csv("PHASE_B_ACCEPTANCE_CRITERIA_MATRIX.csv")
 _, dependency_matrix = read_csv("PHASE_B_ISSUE_DEPENDENCY_MATRIX.csv")
 
 for name, rows, expected in [
-    ("issue", issue_matrix, 230),
+    ("issue", issue_matrix, 231),
     ("sprint", sprint_matrix, 35),
     ("ADR", adr_matrix, 40),
-    ("criterion", criterion_matrix, 1611),
-    ("issue dependency", dependency_matrix, 230),
+    ("criterion", criterion_matrix, 1615),
+    ("issue dependency", dependency_matrix, 231),
 ]:
     if len(rows) != expected:
         errors.append(f"{name} matrix rows {len(rows)} != {expected}")
@@ -243,15 +243,15 @@ for path in issue_files:
 sprint_gate_count = 0
 for path in sprint_files:
     sprint_gate_count += len(checklist(section(path.read_text(encoding="utf-8"), "Critérios de aceite do sprint")))
-if (functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count) != (222, 4, 1206, 179):
-    errors.append(f"source criterion counts {(functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count)} != (222,4,1206,179)")
+if (functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count) != (224, 4, 1208, 179):
+    errors.append(f"source criterion counts {(functional_count, nonfunctional_count, issue_gate_count, sprint_gate_count)} != (224,4,1208,179)")
 
 # Criterion matrix integrity
 criterion_ids = [row.get("criterion_id", "") for row in criterion_matrix]
 if len(criterion_ids) != len(set(criterion_ids)):
     errors.append("duplicate criterion IDs")
 kind_counts = Counter(row.get("kind") for row in criterion_matrix)
-if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 222, "NON_FUNCTIONAL_REQUIREMENT": 4, "ISSUE_GATE": 1206, "SPRINT_GATE": 179}):
+if kind_counts != Counter({"FUNCTIONAL_REQUIREMENT": 224, "NON_FUNCTIONAL_REQUIREMENT": 4, "ISSUE_GATE": 1208, "SPRINT_GATE": 179}):
     errors.append(f"criterion kind counts invalid {dict(kind_counts)}")
 for row in criterion_matrix:
     cid = row.get("criterion_id", "")
@@ -281,8 +281,8 @@ for path in issue_files:
 issue_cycles = detect_cycles(issue_graph, "issue")
 for cycle in issue_cycles:
     errors.append("issue cycle " + " -> ".join(cycle))
-if sum(len(v) for v in issue_graph.values()) != 81:
-    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 81")
+if sum(len(v) for v in issue_graph.values()) != 86:
+    errors.append(f"explicit issue dependency edge count {sum(len(v) for v in issue_graph.values())} != 86")
 
 dep_by_id = {row.get("issue_id", ""): row for row in dependency_matrix}
 if set(dep_by_id) != set(issue_graph):
@@ -334,7 +334,7 @@ for stale in [
 required_current = [
     "**REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`",
     "19/19 RESOLVED_DOCUMENTALLY",
-    "Acceptance rows reviewed:** `1611`",
+    "Acceptance rows reviewed:** `1615`",
 ]
 status_text = (ROOT / "09-status/PROJECT_STATUS.md").read_text(encoding="utf-8")
 for term in required_current:
