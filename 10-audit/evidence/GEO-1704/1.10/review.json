@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-1704",
+  "github_issue": 191,
+  "reference": "tarefa vmpipe 35aaf1100dcb, Refs #191",
+  "occurrence": "GEO-1704@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "task": "35aaf1100dcb",
+  "lineage": "vmpipe:35aaf1100dcb",
+  "owner": "Editing",
+  "writer": "Claude",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "scope": "Parte A (backend). POST /api/v1/edit-revisions/{id}/remove: revisão active=false sem DELETE, overlay WITHDRAWN pelo unpublish do undo, ponteiro volta à camada ativa anterior, evento EditRevisionRemoved no outbox na mesma transação (limpa a pilha de redo). Snapshot da sessão com model_id, created_at e removed por camada. Ocultar é só visual (sem backend). Parte B (web) em tarefa separada.",
+  "closure_authority": "YES",
+  "closes_issue": false,
+  "baseline_sha": "a191f6bde86f745fec4fbddfc3f019e25635504a",
+  "branch": "vmpipe/35aaf1100dcb",
+  "commit": null,
+  "pr": null,
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "independent_review_pass": false,
+  "environment": "Sandbox vmpipe, Python 3.12.10, sem PostGIS.",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/contract/api/test_geo_1704_historico_visual.py tests/contract/api/test_geo_1702_undo.py tests/contract/api/test_geo_1703_redo.py contexts/editing/tests/integration/test_geo_1704_historico_visual_persistence.py contexts/editing/tests/integration/test_geo_1703_redo_persistence.py contexts/editing/tests/integration/test_geo_1702_undo_persistence.py",
+      "started_at_utc": "2026-12-17T03:50:34Z",
+      "finished_at_utc": "2026-12-17T03:50:36Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "10 passed, 17 skipped in 1.50s",
+      "criteria": [
+        "AC-GEO-1704-FR-01"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-17T03:50:36Z",
+      "finished_at_utc": "2026-12-17T03:50:42Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (All checks passed!)",
+      "criteria": [
+        "AC-GEO-1704-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-17T03:50:42Z",
+      "finished_at_utc": "2026-12-17T03:50:45Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (Success: no issues found in 381 source files)",
+      "criteria": [
+        "AC-GEO-1704-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-17T03:50:59Z",
+      "finished_at_utc": "2026-12-17T03:51:51Z",
+      "exit_code": 0,
+      "executed": true,
+      "summary": "exit 0 (validadores de arquitetura PASS, errors [])",
+      "criteria": [
+        "AC-GEO-1704-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest completo / make test-pytest / make doctor",
+      "exit_code": null,
+      "executed": false,
+      "summary": "PENDING_CI_RUN (proibido no sandbox, F10l)",
+      "criteria": [
+        "AC-GEO-1704-GATE-02"
+      ]
+    }
+  ],
+  "changed_files": [
+    "08-delivery/briefs/GEO-1704@1.10.md",
+    "08-delivery/file-plans/GEO-1704.md",
+    "08-delivery/issues/GEO-1704.md",
+    "08-delivery/test-plans/GEO-1704.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1702_undo.py",
+    "apps/api/routes/geo_1704_historico_visual.py",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py",
+    "contexts/editing/adapters/persistence/geo_1704_historico_visual.py",
+    "contexts/editing/tests/integration/test_geo_1704_historico_visual_persistence.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1702_undo.py",
+    "tests/contract/api/test_geo_1703_redo.py",
+    "tests/contract/api/test_geo_1704_historico_visual.py"
+  ],
+  "artifacts": [
+    "08-delivery/briefs/GEO-1704@1.10.md",
+    "08-delivery/file-plans/GEO-1704.md",
+    "08-delivery/issues/GEO-1704.md",
+    "08-delivery/test-plans/GEO-1704.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/main.py",
+    "apps/api/routes/geo_1702_undo.py",
+    "apps/api/routes/geo_1704_historico_visual.py",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py",
+    "contexts/editing/adapters/persistence/geo_1704_historico_visual.py",
+    "contexts/editing/tests/integration/test_geo_1704_historico_visual_persistence.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_1702_undo.py",
+    "tests/contract/api/test_geo_1703_redo.py",
+    "tests/contract/api/test_geo_1704_historico_visual.py"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-1704@1.10.md": "1f43515dcc4eaabbfa09e6579c6b10f996b6d203187a4b35d70f2e232df01d34",
+    "08-delivery/file-plans/GEO-1704.md": "8f785afedda8149df934d61471f6b2da6b6d8ca293e624ce7f9f341772bc720a",
+    "08-delivery/issues/GEO-1704.md": "e16452bca4da1977ef8a24553b61293684029d91f91cf69188c969fc3922f1ff",
+    "08-delivery/test-plans/GEO-1704.md": "9ce2b7546068d1bc4bb1c3b49362be1b490d3cc45d083074d0a470be5ab5fc39",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "2a91e000b1503c7842fe08a0af5557bc4b4ba5fef8c6c5d4a81f4e6b61a8e684",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "a641bcc422754cd865572c8cba6174ad31ff1b1d9b708e3d646cb97e2db19abc",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "12db2d1c934fd762f1e10f563eda26cf11312a35046ddc94f3ba586248bee0f6",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "ddf677e2a03da6435d3835afbd5c32c9bcef4aafc657ab89f8dc667716d6dbee",
+    "10-audit/architecture-doctor.json": "147259123546122cd531a491aac4e3ce103b6be4d488efc56483d79105d74ca5",
+    "10-audit/final-readiness-validation.json": "b8b74d60fd084b62a90f3cbf5aa3189f7580a17e48887021df26b135d04976a8",
+    "10-audit/occurrence_dependencies.py": "f05f6bd1925a47119d9f95185fafbae50805ffe8422e396b01bc66d95cefa937",
+    "10-audit/phase-f-validation.json": "4a8f2926e58c61c0e23d795db04aa062a8a9f4dee9c5e51da550552be0f3bcfc",
+    "apps/api/main.py": "2fe471ecfa8563f07424b8900195312a06242dd309899e8ca29074cff9e00082",
+    "apps/api/routes/geo_1702_undo.py": "4db41d4ab13d4b3f9beb01f7445cbd90ab62b2a59545f1311fb43bf56aed3e6b",
+    "apps/api/routes/geo_1704_historico_visual.py": "d7de4aebb3d241dc7446809affc2df6f7b36ab4b177e87f79b17ff736cf5f08d",
+    "contexts/editing/adapters/persistence/geo_1702_undo.py": "0548ba2be04d6b807bd7f972f7c5d489e466017ebbdc8fef39547d58206f70b5",
+    "contexts/editing/adapters/persistence/geo_1703_redo.py": "b9b2a186a58dac353f9e3d5531fe7d7a464c1b17537f9caf40bd3c893402869e",
+    "contexts/editing/adapters/persistence/geo_1704_historico_visual.py": "f5fee7327c947390da47ea56b65d434a7490129c43eb676a5d9ca03035c2f539",
+    "contexts/editing/tests/integration/test_geo_1704_historico_visual_persistence.py": "0afaab0e8f5aa9e2ceaed7c2bc8948669abc55a76428d49046a634bfc08e0c21",
+    "openapi.json": "123e335420f91c38e906f9251bc0a05e5c687c309b09164d4f83d7a6a6fbf797",
+    "tests/contract/api/test_geo_1702_undo.py": "2aa2dd15cb117d7c2fd53829cc7d84fe1ef5da6884b4795273c4e183b5b888e8",
+    "tests/contract/api/test_geo_1703_redo.py": "f537b3d22ac7d3507c1804f9dedf6d7a8ed1f38f9cb6e669a778ade36de9b383",
+    "tests/contract/api/test_geo_1704_historico_visual.py": "993ad3d019c65ad917e3b2ee1a937f6a0d51e86d0357a55217ce51d65db623a8"
+  },
+  "criteria": {
+    "AC-GEO-1704-FR-01": "PENDING_CI_RUN",
+    "AC-GEO-1704-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-1704-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-1704-GATE-03": "PASS",
+    "AC-GEO-1704-GATE-04": "PASS",
+    "AC-GEO-1704-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "test_counts": {
+    "integration_database_functions": 6,
+    "offline_contract_functions": 2
+  },
+  "migration": "Nenhuma migration: model_id e created_at já existem em edit_revision; removed deriva de editing_outbox.event_type (text sem CHECK); active=false e WITHDRAWN já existem.",
+  "limitations": [
+    "Os testes de integração com PostGIS não rodaram no sandbox (skip); o CI é a evidência.",
+    "Suíte completa e doctor PENDING_CI_RUN."
+  ],
+  "rollback": "git revert do commit. Sem migration; eventos EditRevisionRemoved já gravados ficam no outbox (apenas leitura) e deixam de afetar o snapshot ao reverter.",
+  "next_owner": "vmpipe e CI do PR",
+  "recorded_at_utc": "2026-12-17T03:51:51Z"
+}

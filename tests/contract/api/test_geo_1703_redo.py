@@ -2,6 +2,7 @@
 
 import json
 import json as _json
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import MagicMock
 from uuid import uuid4
@@ -54,11 +55,24 @@ def _snapshot(events: list[tuple[str, str]]) -> SessionResponse:
     tenant = str(commands.tenant_id)
     db.execute.return_value.fetchone.side_effect = [(1,), (session,), (session, tenant, 7, top)]
     layers: list[tuple[object, ...]] = [
-        (rid, tenant, session, None, order, True, "model", {}, "base", str(uuid4()), None, None)
+        (
+            rid,
+            tenant,
+            session,
+            None,
+            order,
+            True,
+            "model",
+            {},
+            "base",
+            str(uuid4()),
+            None,
+            datetime.now(UTC),
+        )
         for order, rid in enumerate((first, top), 1)
     ]
     redo_rows = [(kind, _json.dumps({"revision_id": str(top)})) for kind, _ in events]
-    db.execute.return_value.fetchall.side_effect = [layers, [], redo_rows]
+    db.execute.return_value.fetchall.side_effect = [layers, [], [], redo_rows]
     return SessionResponse.model_validate(read_session(project, commands, "local"))
 
 
