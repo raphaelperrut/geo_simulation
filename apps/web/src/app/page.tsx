@@ -8,6 +8,7 @@ import { AppShell } from "../features/platform/geo_0301_criar_app_web";
 import { MaskEditor, type EditPlan } from "../features/editing/geo_0703_editor_de_mascara";
 import { CacheAoiPanel, type ReadyArea } from "../features/editing/geo_0701_cache_aoi_painel";
 import { SelectionTools, type SelectionOutput } from "../features/editing/geo_0701_brush_poligono_e_retangulo";
+import { useComparison } from "../features/editing/geo_2201_slider_antes_depois";
 import { UndoPanel } from "../features/editing/geo_1702_undo";
 import { QuickEditPanel } from "../features/editing/geo_1203_quick_edit";
 import { PreviewPanel, type QuickEditInputIds } from "../features/processing/geo_0901_gerar_previa";
@@ -19,7 +20,7 @@ import { LayerPanel, SATELLITE_LAYER_ID, useLayerRegistry, type LayerDescriptor,
 import { overlayLayer, publishOverlayTiles, type OverlayTileSource } from "../features/raster/geo_0605_renderizar_overlay_no_mapa";
 
 function useOverlays(registry: ReturnType<typeof useLayerRegistry>) {
-  const historyId = useRef<string | null>(null);
+  const [historyId, setHistoryId] = useState<string | null>(null);
   const [overlaySources, setOverlaySources] = useState<ReadonlyMap<string, OverlayTileSource>>(() => new Map());
   const onPublished = (source: OverlayTileSource) => {
     const registered = registry.layers.some((layer) => layer.id === source.id);
@@ -30,7 +31,7 @@ function useOverlays(registry: ReturnType<typeof useLayerRegistry>) {
     }
   };
   const removeOverlay = (id: string) => {
-    if (id === historyId.current) historyId.current = null;
+    if (id === historyId) setHistoryId(null);
     setOverlaySources((current) => {
       if (!current.has(id)) return current;
       const remaining = new Map(current);
@@ -40,12 +41,12 @@ function useOverlays(registry: ReturnType<typeof useLayerRegistry>) {
     registry.remove(id);
   };
   const onOverlay = (source: OverlayTileSource | null) => {
-    const previous = historyId.current;
+    const previous = historyId;
     if (previous !== null && previous !== source?.id) removeOverlay(previous);
-    historyId.current = source?.id ?? null;
+    setHistoryId(source?.id ?? null);
     if (source) onPublished(source);
   };
-  return { overlaySources, onPublished, onOverlay, removeOverlay };
+  return { historyId, overlaySources, onPublished, onOverlay, removeOverlay };
 }
 
 export default function HomePage() {
@@ -53,7 +54,8 @@ export default function HomePage() {
   const satelliteUrl = parseSatelliteUrl(process.env.NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL);
   const registry = useLayerRegistry(xyzUrl !== undefined, [], satelliteUrl !== undefined);
   const project = useActiveProject();
-  const { overlaySources, onPublished, onOverlay, removeOverlay } = useOverlays(registry);
+  const { historyId, overlaySources, onPublished, onOverlay, removeOverlay } = useOverlays(registry);
+  const comparison = useComparison(registry, project.projectId === undefined ? null : historyId);
   const nextSourceId = useRef(0);
   const [customSources, setCustomSources] = useState<ReadonlyMap<string, CustomTileSource>>(() => new Map());
   const addSource = (nome: string, tipo: LayerKind, source: CustomTileSource) => {
@@ -83,10 +85,11 @@ export default function HomePage() {
       )}
       <PreviewWorkflow project={project} selection={selection} activeBase={activeBase} zoom={zoom} />
       {project.projectId !== undefined && <UndoPanel key={project.projectId} projectId={project.projectId} onOverlay={onOverlay} />}
+      {project.projectId !== undefined && comparison.controls}
       {project.projectId !== undefined && <OverlayPublisher projectId={project.projectId} onPublished={onPublished} />}
       <CustomTileForm onAdd={addSource} />
     </>}>
-      <MapView xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} overlaySources={overlaySources} onZoomChange={setZoom}
+      <MapView comparisonLayer={comparison.render} xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} overlaySources={overlaySources} onZoomChange={setZoom}
         selectionLayer={(map) => <SelectionTools map={map} onSelectionChange={setSelection} />} />
     </AppShell>
   );
