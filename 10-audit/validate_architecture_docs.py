@@ -480,7 +480,13 @@ def sync_status(repo: Repo, rows: dict[str, Rows]) -> None:
         text = repo.issues.get(issue_id)
         status = issue_status(text) if text else None
         if text:
-            occurrences = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])["occurrences"]
+            info = parse_issue(issue_id, text, repo.plans[issue_id], repo.tests[issue_id])
+            occurrences = info["occurrences"]
+            # A web slice may be delivered after the API in the same occurrence.
+            if len(occurrences) == 1 and "Frontend" in info["surfaces"]:
+                frontend = info["surfaces"]["Frontend"][0]
+                row["frontend_mode"] = frontend
+                occurrence_rows[occurrences[0]["occurrence_id"]]["frontend_mode"] = frontend
             for occurrence in occurrences:
                 occurrence_row = occurrence_rows[occurrence["occurrence_id"]]
                 if len(occurrences) == 1 and occurrence["closure"] in {"YES", "NO"}:

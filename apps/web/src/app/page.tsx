@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type SubmitEvent } from "react";
+import { useEffect, useRef, useState, type SubmitEvent } from "react";
 import { parseSatelliteUrl } from "../features/catalog/geo_0303_adicionar_google_satellite_como_camada_padrao";
 import { ResponsibilityEditor } from "../features/catalog/geo_0401_modal_de_responsabilidade";
 import { CustomTileForm, type CustomTileSource } from "../features/catalog/geo_0304_adicionar_wms_wmts_xyz_customizado";
@@ -13,8 +13,8 @@ import { UndoPanel } from "../features/editing/geo_1702_undo";
 import { QuickEditPanel } from "../features/editing/geo_1203_quick_edit";
 import { PreviewPanel, type QuickEditInputIds } from "../features/processing/geo_0901_gerar_previa";
 import { ClearPreviewsPanel } from "../features/processing/geo_0901_limpar_previas";
-import { useActiveProject } from "../features/projects/geo_0901_projeto_ativo";
-import { MapView, parseXyzUrl } from "../features/projects/geo_0302_integrar_mapa";
+import { ScenarioPanel, useScenarios } from "../features/projects/geo_0489_cenarios";
+import { MapView, parseXyzUrl, type MapCamera } from "../features/projects/geo_0302_integrar_mapa";
 import { LayerPanel, SATELLITE_LAYER_ID, useLayerRegistry, type LayerDescriptor, type LayerKind } from "../features/projects/geo_0305_painel_de_camadas";
 
 import { overlayLayer, publishOverlayTiles, type OverlayTileSource } from "../features/raster/geo_0605_renderizar_overlay_no_mapa";
@@ -49,13 +49,7 @@ function useOverlays(registry: ReturnType<typeof useLayerRegistry>) {
   return { historyId, overlaySources, onPublished, onOverlay, removeOverlay };
 }
 
-export default function HomePage() {
-  const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
-  const satelliteUrl = parseSatelliteUrl(process.env.NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL);
-  const registry = useLayerRegistry(xyzUrl !== undefined, [], satelliteUrl !== undefined);
-  const project = useActiveProject();
-  const { historyId, overlaySources, onPublished, onOverlay, removeOverlay } = useOverlays(registry);
-  const comparison = useComparison(registry, project.projectId === undefined ? null : historyId);
+function useCustomSources(registry: ReturnType<typeof useLayerRegistry>, removeOverlay: (id: string) => void) {
   const nextSourceId = useRef(0);
   const [customSources, setCustomSources] = useState<ReadonlyMap<string, CustomTileSource>>(() => new Map());
   const addSource = (nome: string, tipo: LayerKind, source: CustomTileSource) => {
@@ -71,11 +65,52 @@ export default function HomePage() {
     });
     removeOverlay(id);
   };
-  const [selection, setSelection] = useState<SelectionOutput | undefined>(undefined);
-  const [zoom, setZoom] = useState<number | undefined>(undefined);
+  return { customSources, addSource, removeSource };
+}
+
+function useArea(sourceId: string | undefined) {
+  const [selection, setSelection] = useState<SelectionOutput>();
+  const [prepared, setPrepared] = useState<{
+    area: ReadyArea; selection: SelectionOutput | undefined; sourceId: string | undefined;
+  }>();
+  const area = prepared && prepared.selection === selection && prepared.sourceId === sourceId ? prepared.area : undefined;
+  const onReady = (ready: ReadyArea | undefined) => {
+    setPrepared(ready && { area: ready, selection, sourceId });
+  };
+  return { area, selection, setSelection, onReady };
+}
+
+export default function HomePage() {
+  const library = useScenarios();
+  return <Workspace key={library.opened?.snapshot ? `photo-${String(library.generation)}` : library.generation} library={library} />;
+}
+
+function unavailableLayers({ opened }: ReturnType<typeof useScenarios>) {
+  return new Set(opened?.snapshot?.layers.filter((item) => !item.available).map((item) => item.revision_id));
+}
+
+function Workspace({ library }: { library: ReturnType<typeof useScenarios> }) {
+  const { opened } = library;
+  const projectId = opened?.id;
+  const snapshot = opened?.snapshot;
+  const unavailable = unavailableLayers(library);
+  const [view, setView] = useState<MapCamera>();
+  const [zoom, setZoom] = useState<number>();
+  const xyzUrl = parseXyzUrl(process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
+  const satelliteUrl = parseSatelliteUrl(process.env.NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL);
+  const registry = useLayerRegistry(xyzUrl !== undefined, [], satelliteUrl !== undefined);
+  useEffect(() => {
+    if (snapshot) registry.selectBase(snapshot.base_ref.base_layer);
+  }, [snapshot]);
+  const { historyId, overlaySources, onPublished, onOverlay, removeOverlay } = useOverlays(registry);
+  const comparison = useComparison(registry, historyId);
+  const { customSources, addSource, removeSource } = useCustomSources(registry, removeOverlay);
   const activeBase = registry.layers.find((layer) => layer.tipo === "base" && layer.visivel);
+  const sourceId = activeBase?.id;
+  const { area, selection, setSelection, onReady } = useArea(sourceId);
   return (
     <AppShell panel={<>
+      <ScenarioPanel library={library} area={area} base={sourceId} view={view} />
       <LayerPanel registry={registry} onRemove={removeSource} />
       {activeBase !== undefined && (
         <>
@@ -83,47 +118,33 @@ export default function HomePage() {
           <p>Desenhar a área não habilita a edição.</p>
         </>
       )}
-      <PreviewWorkflow project={project} selection={selection} activeBase={activeBase} zoom={zoom} />
-      {project.projectId !== undefined && <UndoPanel key={project.projectId} projectId={project.projectId} onOverlay={onOverlay} />}
-      {project.projectId !== undefined && comparison.controls}
-      {project.projectId !== undefined && <OverlayPublisher projectId={project.projectId} onPublished={onPublished} />}
+      <PreviewWorkflow projectId={projectId} area={area} onReady={onReady} selection={selection} activeBase={activeBase} zoom={zoom} />
+      {projectId !== undefined && <UndoPanel key={projectId} projectId={projectId} onOverlay={onOverlay} unavailable={unavailable} />}
+      {projectId !== undefined && <>{comparison.controls}<OverlayPublisher projectId={projectId} onPublished={onPublished} /></>}
       <CustomTileForm onAdd={addSource} />
     </>}>
-      <MapView comparisonLayer={comparison.render} xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} overlaySources={overlaySources} onZoomChange={setZoom}
+      <MapView initialView={snapshot?.view} onViewChange={setView} comparisonLayer={comparison.render} xyzUrl={xyzUrl} satelliteUrl={satelliteUrl} layers={registry.layers} customSources={customSources} overlaySources={overlaySources} onZoomChange={setZoom}
         selectionLayer={(map) => <SelectionTools map={map} onSelectionChange={setSelection} />} />
     </AppShell>
   );
 }
 
 interface PreviewWorkflowProps {
-  readonly project: ReturnType<typeof useActiveProject>;
+  readonly projectId: string | undefined;
+  readonly area: ReadyArea | undefined;
+  readonly onReady: (ready: ReadyArea | undefined) => void;
   readonly selection: SelectionOutput | undefined;
   readonly activeBase: LayerDescriptor | undefined;
   readonly zoom: number | undefined;
 }
 
-function PreviewWorkflow({ project, selection, activeBase, zoom }: PreviewWorkflowProps) {
+function PreviewWorkflow({ projectId, area, onReady, selection, activeBase, zoom }: PreviewWorkflowProps) {
   const [plan, setPlan] = useState<EditPlan>({ steps: [] });
   const [previewVersion, setPreviewVersion] = useState(0);
   const [quickInputs, setQuickInputs] = useState<QuickEditInputIds>();
-  const [prepared, setPrepared] = useState<{
-    readonly area: ReadyArea;
-    readonly selection: SelectionOutput | undefined;
-    readonly sourceId: string | undefined;
-    readonly projectId: string | undefined;
-  }>();
-  const { projectId } = project;
   const sourceId = activeBase?.id;
-  const area = prepared && prepared.sourceId === sourceId && prepared.projectId === projectId &&
-    prepared.selection === selection ? prepared.area : undefined;
-  const onReady = (ready: ReadyArea | undefined) => {
-    setPrepared(ready === undefined ? undefined : { area: ready, selection, sourceId, projectId });
-  };
-
   return (
     <>
-      {project.status === "loading" && <p role="status" aria-busy="true">Carregando projeto…</p>}
-      {project.status === "error" && <p role="status">{project.message}</p>}
       <MaskEditor selection={selection} onPlanChange={setPlan} />
       <CacheAoiPanel projectId={projectId} selection={selection} activeBase={activeBase} zoom={zoom} onReady={onReady} />
       <PreviewPanel key={`${projectId ?? ""}:${String(previewVersion)}`} projectId={projectId} sourceId={sourceId} area={area} plan={plan} onInputsReady={setQuickInputs} />

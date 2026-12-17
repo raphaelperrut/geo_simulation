@@ -145,7 +145,7 @@
   "phase_f_nonfunctional_requirements": 4,
   "phase_f_issue_gates": 1208,
   "phase_f_derived_dependency_edges": 304,
-  "phase_f_file_plan_rows": 3646,
+  "phase_f_file_plan_rows": 3661,
   "phase_f_delivery_items": 1107,
   "phase_f_empty_delivery_occurrences": 0,
   "phase_f_legacy_validation_attestation": "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",

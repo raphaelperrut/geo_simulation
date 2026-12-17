@@ -158,7 +158,7 @@ describe("polling: complete", () => {
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("4");
     await flush(1000);
     expect(status()).toBe("Área pronta (10 tiles)");
-    expect(onReady).toHaveBeenCalledExactlyOnceWith({ bbox: selectionBbox(rect), zoom: 12 });
+    expect(onReady).toHaveBeenCalledExactlyOnceWith({ preload_id: "p1", bbox: selectionBbox(rect), zoom: 12 });
     expect(fetchMock).toHaveBeenNthCalledWith(3, `${preload}/p1`);
     expect(screen.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("10");
     expect(screen.getByRole("button", { name: "Limpar cache" })).toBeEnabled();

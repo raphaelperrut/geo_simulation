@@ -128,7 +128,7 @@ it("409 no remover relê a sessão, avisa e não repete o comando", async () => 
     .mockResolvedValueOnce(new Response(null, { status: 409 }))
     .mockResolvedValueOnce(Response.json({ ...session, version: 11 })).mockResolvedValueOnce(published(l3.overlay_id));
   mount();
-  await screen.findByRole("list", { name: "Edições" });
+  await waitFor(() => { expect(buttons("Remover")[2]).toBeEnabled(); });
   fireEvent.click(buttons("Remover")[2] as HTMLElement);
   fireEvent.click(button("Confirmar remoção"));
   await screen.findByText(/A edição mudou/);
@@ -140,7 +140,7 @@ it("503 seguido de nova tentativa reutiliza o mesmo command_id", async () => {
   api.mockResolvedValueOnce(Response.json(session)).mockResolvedValueOnce(published(l3.overlay_id))
     .mockResolvedValueOnce(new Response(null, { status: 503 })).mockResolvedValueOnce(new Response(null, { status: 503 }));
   mount();
-  await screen.findByRole("list", { name: "Edições" });
+  await waitFor(() => { expect(buttons("Remover")[2]).toBeEnabled(); });
   fireEvent.click(buttons("Remover")[2] as HTMLElement);
   fireEvent.click(button("Confirmar remoção"));
   await screen.findByText(/Serviço indisponível/);
@@ -156,7 +156,8 @@ it("na página, remover a ativa troca o overlay do mapa e o registro sem releitu
   const b = { ...mk(1, true) };
   const before = { ...session, version: 3, active_revision_id: b.revision_id, layers: [a, b] };
   const after = { ...session, version: 4, active_revision_id: a.revision_id, layers: [a, { ...b, active: false, removed: true }] };
-  api.mockResolvedValueOnce(Response.json([{ project_id: projectId, archived_at: null }]))
+  api.mockResolvedValueOnce(Response.json([{ project_id: projectId, name: "Teste", archived_at: null }]))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
     .mockResolvedValueOnce(Response.json(before)).mockResolvedValueOnce(published(b.overlay_id))
     .mockResolvedValueOnce(Response.json({ session_id: sessionId, version: 4, active_revision_id: a.revision_id }))
     .mockResolvedValueOnce(Response.json(after)).mockResolvedValueOnce(published(a.overlay_id));
@@ -169,5 +170,5 @@ it("na página, remover a ativa troca o overlay do mapa e o registro sem releitu
   await waitFor(() => { expect(map).toHaveTextContent(a.overlay_id); });
   expect(map).not.toHaveTextContent(b.overlay_id);
   expect(await screen.findByText(/Removida/)).toBeInTheDocument();
-  expect(api).toHaveBeenCalledTimes(6);
+  expect(api).toHaveBeenCalledTimes(7);
 });

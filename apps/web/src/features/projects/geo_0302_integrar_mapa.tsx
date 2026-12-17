@@ -162,7 +162,31 @@ export interface LoadedMap {
   MapClass: typeof import("maplibre-gl").Map;
 }
 
+export interface MapCamera {
+  center: [number, number];
+  zoom: number;
+  rotation: number;
+}
+
+function useCamera(loaded: LoadedMap | null, initial: MapCamera | undefined, report: MapViewProps["onViewChange"]) {
+  useEffect(() => {
+    if (!loaded) return;
+    const { map } = loaded;
+    if (initial) map.jumpTo({ center: initial.center, zoom: initial.zoom, bearing: initial.rotation });
+    if (!report) return;
+    const sync = () => {
+      const { lng, lat } = map.getCenter();
+      report({ center: [wrapLongitude(lng), lat], zoom: map.getZoom(), rotation: map.getBearing() });
+    };
+    sync();
+    map.on("move", sync);
+    return () => { map.off("move", sync); };
+  }, [loaded, initial, report]);
+}
+
 export interface MapViewProps {
+  readonly initialView?: MapCamera | undefined;
+  readonly onViewChange?: (view: MapCamera) => void;
   readonly comparisonLayer?: (loaded: LoadedMap) => ReactNode;
   /** Optional https XYZ template; defaults to NEXT_PUBLIC_GEO_BASE_XYZ_URL (build-time, public). */
   readonly xyzUrl?: string | undefined;
@@ -391,6 +415,7 @@ function createMap(
     style: buildStyle(xyz, satellite, layers),
     center: INITIAL_CENTER,
     zoom: INITIAL_ZOOM,
+    maxZoom: 30,
     attributionControl: false,
     ...(satellite === undefined ? {} : { maxTileCacheSize: 0 }),
   });
@@ -726,7 +751,7 @@ function activeSatelliteLayer(satellite: string | undefined, current: readonly L
     : current.find((layer) => layer.id === SATELLITE_LAYER_ID && layer.visivel);
 }
 
-export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources, comparisonLayer, selectionLayer, onZoomChange }: MapViewProps) {
+export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySources, comparisonLayer, selectionLayer, onZoomChange, initialView, onViewChange }: MapViewProps) {
   const xyz = parseXyzUrl(xyzUrl ?? process.env.NEXT_PUBLIC_GEO_BASE_XYZ_URL);
   const template = parseSatelliteUrl(satelliteUrl);
   const satellite = template === undefined ? undefined : satelliteTileTemplate(template);
@@ -736,6 +761,7 @@ export function MapView({ xyzUrl, satelliteUrl, layers, customSources, overlaySo
   const { loaded, containerRef, mapRef, state, retryTiles, customFeedback, retryCustom, overlayFailures } = useMapLibre(
     xyz, satellite, current, customSources, overlaySources,
   );
+  useCamera(loaded, initialView, onViewChange);
   const overlayFailed = current.some(({ id, visivel }) => {
     const template = overlaySources?.get(id)?.template;
     return visivel && template !== undefined && overlayFailures.get(id) === template;

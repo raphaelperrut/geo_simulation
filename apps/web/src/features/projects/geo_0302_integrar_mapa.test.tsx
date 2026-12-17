@@ -10,6 +10,7 @@ type Handler = (event: MapEvent) => void;
 type MapOptions = { style: { layers: { id: string; paint?: object }[] } };
 
 const state = vi.hoisted(() => ({
+  jump: vi.fn(),
   instances: [] as unknown[],
   fail: false,
   options: [] as MapOptions[],
@@ -37,12 +38,13 @@ vi.mock("maplibre-gl", () => {
       this.layerIds = options.style.layers.map((layer) => layer.id);
       state.instances.push(this);
     }
-    on(name: string, handler: Handler) {
-      this.handlers.set(name, [...(this.handlers.get(name) ?? []), handler]);
-    }
+    on(name: string, handler: Handler) { this.handlers.set(name, [...(this.handlers.get(name) ?? []), handler]); }
     emit(name: string, event: MapEvent = { lngLat: { lng: 0, lat: 0 } }) {
       for (const handler of this.handlers.get(name) ?? []) handler(event);
     }
+    off(name: string, handler: Handler) { this.handlers.set(name, this.handlers.get(name)?.filter((h) => h !== handler) ?? []); }
+    getBearing() { return 35; }
+    jumpTo(options: { zoom: number }) { state.jump(options); this.zoom = options.zoom; }
     getZoom() { return this.zoom; }
     getCenter() { return { lng: -50, lat: -15 }; }
     zoomIn() { this.zoom += 1; this.emit("move"); this.emit("zoomend"); }
@@ -386,4 +388,15 @@ describe("Regressões do worker e do banner do mapa", () => {
     act(() => { rerender(<MapView xyzUrl={xyzUrl} layers={withFlatBase} />); });
     await waitFor(() => { expect(screen.queryByRole("alert")).toBeNull(); });
   });
+});
+
+it("restaura a câmera e expõe centro, zoom e rotação reais", async () => {
+  const report = vi.fn();
+  render(<MapView initialView={{ center: [-50,-15], zoom: 8.5, rotation: 35 }} onViewChange={report} />);
+  await waitFor(() => { expect(state.instances.length).toBeGreaterThan(0); });
+  act(() => { lastMap().emit("load"); });
+  expect(state.jump).toHaveBeenCalledWith({ center: [-50,-15], zoom: 8.5, bearing: 35 });
+  expect(report).toHaveBeenCalledWith({ center: [-50,-15], zoom: 8.5, rotation: 35 });
+  await userEvent.click(screen.getByRole("button", { name: "Aproximar" }));
+  expect(report).toHaveBeenLastCalledWith({ center: [-50,-15], zoom: 9.5, rotation: 35 });
 });

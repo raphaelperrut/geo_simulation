@@ -26,6 +26,7 @@ interface Session {
   redo_available: boolean;
 }
 interface Props {
+  unavailable?: ReadonlySet<string> | undefined;
   projectId: string;
   onOverlay: (source: OverlayTileSource | null) => void;
 }
@@ -88,7 +89,7 @@ function validateSnapshot(next: Session, receipt?: Receipt) {
       (next.version === receipt.version && receipt.active_revision_id !== next.active_revision_id)) throw new Error();
 }
 
-function useSession({ projectId, onOverlay }: Props) {
+function useSession({ projectId, onOverlay, unavailable }: Props) {
   const [session, setSession] = useState<Session>();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -97,6 +98,7 @@ function useSession({ projectId, onOverlay }: Props) {
   useEffect(() => { notify(source); }, [source]);
   const controller = useRef<AbortController | null>(null);
 
+  const missing = (item: Layer) => unavailable?.has(item.revision_id) === true;
   async function refresh(receipt?: Receipt) {
     controller.current?.abort();
     controller.current = new AbortController();
@@ -108,9 +110,11 @@ function useSession({ projectId, onOverlay }: Props) {
       if (signal.aborted) return;
       validateSnapshot(next, receipt);
       const layer = active(next);
-      setSession(next);
+      setSession({ ...next, layers: next.layers.map((item) => ({
+        ...item, unavailable: missing(item),
+      })) });
       setSource(null);
-      if (layer?.accepted && layer.overlay_id) {
+      if (layer?.accepted && layer.overlay_id && !missing(layer)) {
         const published = await publishOverlayTiles(projectId, layer.overlay_id);
         signal.throwIfAborted();
         setSource(published);

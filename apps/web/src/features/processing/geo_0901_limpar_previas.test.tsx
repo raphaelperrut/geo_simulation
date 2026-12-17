@@ -188,7 +188,8 @@ describe("Limpeza na página", () => {
       close() { /* O teste controla a entrega dos eventos. */ }
     }
     vi.stubGlobal("EventSource", PreviewEvents);
-    fetchMock.mockResolvedValueOnce(json([{ project_id: projectId, archived_at: null }]))
+    fetchMock.mockResolvedValueOnce(json([{ project_id: projectId, name: "Teste", archived_at: null }]))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
       .mockResolvedValueOnce(json({ session_id: crypto.randomUUID(), version: 1, active_revision_id: null, layers: [] }))
       .mockResolvedValueOnce(json({ job_id: jobId }, 202))
       .mockResolvedValueOnce(json({ ...empty, examined: 3, deleted: 3 }));
