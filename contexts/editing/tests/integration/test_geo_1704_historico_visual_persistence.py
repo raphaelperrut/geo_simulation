@@ -80,13 +80,12 @@ def test_remove_middle_layer_keeps_order_of_the_others() -> None:
     first = stack.append(1)
     middle = stack.append(2)
     top = stack.append(3)
+    before = [(layer["revision_id"], layer["layer_order"]) for layer in _layers(stack)]
+    assert [revision for revision, _ in before] == [first, middle, top]
     _remove(stack, middle, uuid4(), 4)
     layers = _layers(stack)
-    assert [(layer["revision_id"], layer["layer_order"]) for layer in layers] == [
-        (first, 1),
-        (middle, 2),
-        (top, 3),
-    ]
+    assert [(layer["revision_id"], layer["layer_order"]) for layer in layers] == before
+    assert [layer["removed"] for layer in layers] == [False, True, False]
     assert [layer["active"] for layer in layers] == [True, False, True]
     assert stack.history.get_session(stack.session).active_revision_id == top
     assert _states(stack) == ["PUBLISHED", "PUBLISHED", "WITHDRAWN"]
