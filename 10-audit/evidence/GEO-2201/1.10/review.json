@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-2201",
+  "github_issue": 192,
+  "reference": "tarefa vmpipe 65f5d86f0469, Refs #192",
+  "occurrence": "GEO-2201@1.10",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "owner": "Editing",
+  "writer": "Codex",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "lineage": "vmpipe:65f5d86f0469",
+  "baseline": "5dd45289be36d092495023f66afa48c0bf020c87",
+  "commands": [
+    {
+      "command": ".venv/bin/python 10-audit/sync_contract_registry.py && make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-17T21:18:12Z",
+      "finished_at_utc": "2026-12-17T21:18:15Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "Fases A–G PASS, zero erros, 3595 linhas e 75 colisões. 17 linhas administrativas adicionais, 2 TSX e 7 JSON novos.",
+      "criteria": [
+        "AC-GEO-2201-GATE-03"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-17T21:18:37Z",
+      "finished_at_utc": "2026-12-17T21:18:46Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "ESLint e Ruff passaram.",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-17T21:18:38Z",
+      "finished_at_utc": "2026-12-17T21:18:44Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "TypeScript e mypy passaram. 384 arquivos Python de produto.",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "cd apps/web && corepack pnpm@11.15.0 test geo_2201 geo_0302 geo_0303 geo_0305 geo_0605 geo_1704 geo_1702 geo_0901_limpar_previas",
+      "started_at_utc": "2026-12-17T21:18:38Z",
+      "finished_at_utc": "2026-12-17T21:18:43Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "115 testes passaram em 8 arquivos. Sete casos de GEO-2201.",
+      "criteria": [
+        "AC-GEO-2201-FR-01"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-17T21:18:15Z",
+      "finished_at_utc": "2026-12-17T21:19:12Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "Suítes unittest e validate_architecture_docs.py --check aprovados, errors [].",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -m geo",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "N/A por decisão do Owner",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm e2e",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "N/A por decisão do Owner",
+      "criteria": [
+        "AC-GEO-2201-GATE-02"
+      ]
+    }
+  ],
+  "criteria": {
+    "AC-GEO-2201-FR-01": "PASS",
+    "AC-GEO-2201-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-2201-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-2201-GATE-03": "PASS",
+    "AC-GEO-2201-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-2201-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "task": "65f5d86f0469",
+  "sprint": "1.10",
+  "scope": "Comparação local da edição publicada ativa junto ao histórico. Refs #192, Epic #64.",
+  "dependencies": [
+    "GEO-1604@1.10"
+  ],
+  "adrs": [
+    "ADR-001",
+    "ADR-083",
+    "ADR-084"
+  ],
+  "contracts": "N/A. Sem mudanças de API, tiles, versão ou migration.",
+  "environment": "Sandbox vmpipe Linux, Node 24.18.0, corepack pnpm@11.15.0, Python 3.12.10, UV_CACHE_DIR=$PWD/.venv/uv-cache. Vitest 5.1.2 e jsdom.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-2201@1.10.md",
+    "08-delivery/file-plans/GEO-2201.md",
+    "08-delivery/issues/GEO-2201.md",
+    "08-delivery/test-plans/GEO-2201.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-2201/1.10/review.json",
+    "10-audit/evidence/GEO-2201/criteria/AC-GEO-2201-FR-01.json",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-01.json",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-02.json",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-03.json",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-04.json",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-05.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/web/src/app/page.tsx",
+    "apps/web/src/features/editing/geo_2201_slider_antes_depois.test.tsx",
+    "apps/web/src/features/editing/geo_2201_slider_antes_depois.tsx",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx"
+  ],
+  "sha256": {
+    "08-delivery/briefs/GEO-2201@1.10.md": "b313811b36a6ac47252c9ae2adfe2865a68d2a49d1c28e36e27d5532df96a549",
+    "08-delivery/file-plans/GEO-2201.md": "1a811310087b4152082db1c2c2d71dd269e5dc18aaf0ef9aac289b14652e4a6f",
+    "08-delivery/issues/GEO-2201.md": "a2fd0613837959b9ac568d478e51e5746d97a9849fcab5197625d987d495e564",
+    "08-delivery/test-plans/GEO-2201.md": "58eec3fdf69e349ba69047b5ff4a07096c7cc3519015e21a985ddf5cf67c04e5",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv": "f85b8dc569b345886de0163101840d8a871ad1db2368d995d3eca37a7a40a490",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv": "a462503f475ac3b521ec2e4f8ece199a7051c26056509841a2b7cfa96db626df",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json": "ce3dea6aa9308918abd006d4076d1dfa656b9bbad2ec52a4c2595ecfe9060d5d",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv": "e69747f52282ba17be7404cf5d1b848eaa1d27721a9024abe19cd4a4675430de",
+    "10-audit/architecture-doctor.json": "e639dee3eb028ea9b92d70207c3844af31e711b4f17e146de1666a9eaa2c7e97",
+    "10-audit/evidence/GEO-2201/criteria/AC-GEO-2201-FR-01.json": "42a16c57e6276879ca3634065a947dbc116b6ef51853e9a042e5cdd02e413020",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-01.json": "9a6f98448f9051f24e12959bd31c7de51127512b335948b007901361aa78fa26",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-02.json": "697940b59c55332aa645ea7fd6710dbd70eac52bbd7248fc6f40d515166911b6",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-03.json": "985b40e30f73b2980f5c57fe4e4b0d9b8fa4f798203cbb1c528ea52e6a669dbb",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-04.json": "0d65fd65dbd0d309d628db78f384f2105fe0bfdacb14a6f7538716c477198cea",
+    "10-audit/evidence/GEO-2201/gates/AC-GEO-2201-GATE-05.json": "4a80c3fbb4974b2511f3578815b1bec1599f42b76aa193d3e0f4b9e7cc087989",
+    "10-audit/final-readiness-validation.json": "59e49b1740ee75856a0270a92bc4be3e7cf3ea4288be7261b002ced52bb714af",
+    "10-audit/occurrence_dependencies.py": "207c27579bbe13926ab6e4add41d21d8a9d98e7e1b6f0e75e0c7cf9affa13964",
+    "10-audit/phase-f-validation.json": "5cc5c1930125032eb969a89e5354f6d2964ced5915340166dbfd213df3b70970",
+    "apps/web/src/app/page.tsx": "663f713c48e582ad4788a566e945be2842374362e7fb008f8a0054e39b95df5b",
+    "apps/web/src/features/editing/geo_2201_slider_antes_depois.test.tsx": "d4f3fb57888b1592ba11b0f35ed84dde597fb96e2bce6370ce4eebca6eb20da7",
+    "apps/web/src/features/editing/geo_2201_slider_antes_depois.tsx": "aae3e6fba4168bbca0fb35a95721b3a61c43246c7ecaec39fc9fb17173719df1",
+    "apps/web/src/features/projects/geo_0302_integrar_mapa.tsx": "858ec88e3f350c242697ade331a15765f3d3f36f5fab8533c443c96c075b3ee8"
+  },
+  "cutoff_utc": "2026-12-17T21:19:43.673401+00:00",
+  "rollback": "Antes de integrar, desfazer apenas o diff isolado desta tarefa. Após integração, git revert revisado em branch dedicada, preservando evidências. Sem dados a migrar.",
+  "handoff": "vmpipe publica o commit e PR. CI executa doctor e pytest completo. Conferir fluidez e alinhamento em WebGL real, inclusive em 360px e alta densidade.",
+  "limitations": [
+    "Sem rede ou WebGL real nos testes novos. Alinhamento subpixel e fluidez física não aferidos.",
+    "A matriz de superfícies histórica conserva Geo DIRECT. Pelo escopo do Owner, Geo no servidor, fixture e pytest Geo são N/A.",
+    "E2E opcional não executado. Sem commit ou push local."
+  ],
+  "findings": [
+    "Primeiro make typecheck às 21:14:14 UTC saiu 2 por cache uv somente leitura. Reexecução com cache local passou.",
+    "make lint saiu 2 às 21:15:24 e 21:18:19 UTC por limites de complexidade e linhas. Funções extraídas e validação final aprovada."
+  ]
+}

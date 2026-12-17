@@ -1,0 +1,7 @@
+{
+  "criterion_id": "AC-GEO-2201-GATE-03",
+  "occurrence": "GEO-2201@1.10",
+  "status": "PASS",
+  "evidence": "../1.10/review.json",
+  "summary": "Spec e planos reconciliados. Sem mudança de contrato."
+}

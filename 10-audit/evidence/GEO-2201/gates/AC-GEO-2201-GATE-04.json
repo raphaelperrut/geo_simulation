@@ -1,0 +1,7 @@
+{
+  "criterion_id": "AC-GEO-2201-GATE-04",
+  "occurrence": "GEO-2201@1.10",
+  "status": "PENDING_CI_RUN",
+  "evidence": "../1.10/review.json",
+  "summary": "Evidências locais registradas. Falta CI."
+}
