@@ -160,6 +160,14 @@ class DecisionTransaction:
             (self.commands.tenant_id, self.commands.organization_id, str(session_id)),
         ).fetchall()
         accepted_ids = {row[0] for row in accepted}
+        removed = self.db.execute(
+            "SELECT o.payload::jsonb->>'revision_id' FROM editing_outbox o "
+            "JOIN edit_job j USING (edit_job_id) WHERE j.tenant_id=%s "
+            "AND j.organization_id=%s AND j.edit_session_id=%s "
+            "AND o.event_type='EditRevisionRemoved'",
+            (self.commands.tenant_id, self.commands.organization_id, str(session_id)),
+        ).fetchall()
+        removed_ids = {row[0] for row in removed}
         return {
             "session_id": session.session_id,
             "version": session.version,
@@ -168,6 +176,9 @@ class DecisionTransaction:
                 {
                     "revision_id": r.revision_id,
                     "layer_order": r.layer_order,
+                    "model_id": r.model_id,
+                    "created_at": r.created_at,
+                    "removed": str(r.revision_id) in removed_ids,
                     "active": r.active,
                     "accepted": str(r.revision_id) in accepted_ids,
                     "before_ref": r.before_ref,
@@ -321,7 +332,7 @@ class DecisionTransaction:
     def recorded(self, command_id: UUID) -> tuple[UUID, DecisionAction, UUID | None] | None:
         if not self.receipt(command_id):
             return None
-        if self.result["action"] in ("undo", "redo"):
+        if self.result["action"] in ("undo", "redo", "remove"):
             raise CommandReusedError()
         child = self.result["created_revision_id"]
         return (
@@ -356,7 +367,7 @@ class DecisionTransaction:
             if session.active_revision_id
             else None,
         )
-        if action not in ("undo", "redo"):
+        if action not in ("undo", "redo", "remove"):
             result.update(
                 status=self.status.value,
                 created_revision_id=str(created) if created else None,

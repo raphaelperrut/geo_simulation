@@ -29,6 +29,7 @@ COMMAND_EVENTS = (
     "EditRevisionAccepted",
     "EditRevisionDiscarded",
     "EditRevisionVariationGenerated",
+    "EditRevisionRemoved",
 )
 
 

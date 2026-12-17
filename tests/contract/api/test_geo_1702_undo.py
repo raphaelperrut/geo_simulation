@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import MagicMock
 from uuid import uuid4
@@ -37,18 +38,23 @@ def test_snapshot_contract_and_read_only() -> None:
     commands = EditCommands(transactions, uuid4(), uuid4(), "local", MagicMock())
     project, session, first, top, overlay = (uuid4() for _ in range(5))
     tenant = str(commands.tenant_id)
+    now = datetime(2026, 1, 2, 3, 4, 5, tzinfo=UTC)
     db.execute.return_value.fetchone.side_effect = [(1,), (session,), (session, tenant, 7, top)]
     db.execute.return_value.fetchall.side_effect = [
         [
-            (rid, tenant, session, None, order, True, "model", {}, "base", str(overlay), None, None)
+            (rid, tenant, session, None, order, True, "model", {}, "base", str(overlay), None, now)
             for order, rid in enumerate((first, top), 1)
         ],
         [(str(top),)],
+        [(str(first),)],
         [],
     ]
     snapshot = SessionResponse.model_validate(read_session(project, commands, "local"))
     assert snapshot.version == 7 and snapshot.active_revision_id == top
     assert [layer.revision_id for layer in snapshot.layers] == [first, top]
+    assert [layer.removed for layer in snapshot.layers] == [True, False]
+    assert snapshot.layers[0].model_id == "model" and snapshot.layers[0].created_at == now
+    assert '"created_at":"2026-01-02T03:04:05Z"' in snapshot.model_dump_json()
     assert snapshot.layers[1].accepted and snapshot.layers[1].overlay_id == overlay
     assert "tenant_id" not in snapshot.model_dump_json()
     queries = [call.args[0] for call in db.execute.call_args_list]

@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from apps.api.dependencies import Principal, get_principal, get_tenant
 from apps.api.routes.geo_1603_publicar_overlay_tiles import local_tenant_id
@@ -148,8 +148,11 @@ class SessionLayer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     revision_id: UUID
     layer_order: int
+    model_id: str
+    created_at: AwareDatetime
     active: bool
     accepted: bool
+    removed: bool
     overlay_id: UUID | None
     before_ref: str
     after_ref: str
