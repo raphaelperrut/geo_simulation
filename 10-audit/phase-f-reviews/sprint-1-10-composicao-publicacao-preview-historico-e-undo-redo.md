@@ -4,7 +4,7 @@
 - **Status Fase F revalidada:** `PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`
 - **Implementação:** `NOT_STARTED_OR_PER_OCCURRENCE`
 - **Predecessores:** `1.6;1.9`
-- **Ocorrências de issue:** `9`; issues únicas: `9`
+- **Ocorrências de issue:** `10`; issues únicas: `10`
 
 ## Gate de entrada
 
@@ -19,16 +19,17 @@
 
 | Superfície | DIRECT | CONTRACT | TEST_ONLY | CONSUMER | N/A |
 |---|---:|---:|---:|---:|---:|
-| API | 1 | 0 | 0 | 0 | 8 |
-| Banco | 4 | 0 | 0 | 0 | 5 |
-| Frontend | 5 | 0 | 0 | 1 | 3 |
-| Geo | 5 | 0 | 0 | 4 | 0 |
-| IA | 0 | 0 | 0 | 0 | 9 |
+| API | 2 | 0 | 0 | 0 | 8 |
+| Banco | 5 | 0 | 0 | 0 | 5 |
+| Frontend | 5 | 0 | 0 | 1 | 4 |
+| Geo | 5 | 0 | 0 | 5 | 0 |
+| IA | 0 | 0 | 0 | 0 | 10 |
 
 ## Issues revisadas por ocorrência
 
 | Ocorrência | Issue | Papel | Dependências B/F | Arquivos | Testes | Encerramento | Review |
 |---|---|---|---|---|---|---:|---|
+| `GEO-0489@1.10` | [GEO-0489](../../08-delivery/issues/GEO-0489.md) — Cenário | `IMPLEMENTATION_OWNER` | GEO-0204;GEO-0701;GEO-0901;GEO-1603;GEO-1702 | [plano](../../08-delivery/file-plans/GEO-0489.md) | [plano](../../08-delivery/test-plans/GEO-0489.md) | YES | `IMPLEMENTED_PENDING_CI` |
 | `GEO-1601@1.10` | [GEO-1601](../../08-delivery/issues/GEO-1601.md) — MaskCompositor | `IMPLEMENTATION_OWNER` | GEO-0505;GEO-0703 | [plano](../../08-delivery/file-plans/GEO-1601.md) | [plano](../../08-delivery/test-plans/GEO-1601.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
 | `GEO-1603@1.10` | [GEO-1603](../../08-delivery/issues/GEO-1603.md) — Publicar overlay tiles | `IMPLEMENTATION_OWNER` | GEO-0604;GEO-0903 | [plano](../../08-delivery/file-plans/GEO-1603.md) | [plano](../../08-delivery/test-plans/GEO-1603.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |
 | `GEO-1604@1.10` | [GEO-1604](../../08-delivery/issues/GEO-1604.md) — Preview antes de aceitar | `VALIDATION_OWNER` | GEO-1601;GEO-1603 | [plano](../../08-delivery/file-plans/GEO-1604.md) | [plano](../../08-delivery/test-plans/GEO-1604.md) | YES | `PASS_DOCUMENTAL_REVALIDATED` |

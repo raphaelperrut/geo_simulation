@@ -204,8 +204,12 @@ class ProjectRepository:
             for project_id, name in rows
         ]
 
-    def open(self, scope: Scope) -> Project | None:
-        return self._scoped_project(scope, "SELECT name, archived_at FROM project WHERE ")
+    def open(self, scope: Scope, *, for_update: bool = False) -> Project | None:
+        return self._scoped_project(
+            scope,
+            "SELECT name, archived_at FROM project WHERE ",
+            suffix=" FOR UPDATE" if for_update else "",
+        )
 
     def _open_archived(self, scope: Scope) -> Project | None:
         return self._scoped_project(

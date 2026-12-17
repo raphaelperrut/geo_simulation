@@ -4,8 +4,8 @@
 
 ## Implementação registrada nas specs
 
-- **Issues com status `DONE`:** 68/230.
-- **Ocorrências com status `DONE`:** 73/245.
+- **Issues com status `DONE`:** 68/231.
+- **Ocorrências com status `DONE`:** 73/246.
 - Issues excepcionais sem sprint ficam fora destas contagens.
 - Uma issue com entregas parciais pode ter ocorrências com status diferentes.
   A autoridade de encerramento consta na matriz de ocorrências.
@@ -30,7 +30,7 @@
 | 1.7 | 0/3 | — |
 | 1.8 | 0/4 | — |
 | 1.9 | 0/8 | — |
-| 1.10 | 0/9 | — |
+| 1.10 | 0/10 | — |
 | 1.11 | 0/9 | — |
 | 1.12 | 0/8 | — |
 | 2.1 | 0/7 | — |
@@ -56,7 +56,7 @@ Os rótulos abaixo registram o estado na conclusão da revisão A–G, antes da 
 
 - **REQUIREMENTS_REVIEW:** `COMPLETE / REVALIDATED / APPROVED`
 - **Requirement findings:** `19/19 RESOLVED_DOCUMENTALLY`
-- **Acceptance rows reviewed:** `1611`
+- **Acceptance rows reviewed:** `1615`
 - **SPECIFICATIONS:** `COMPLETE / REVALIDATED / APPROVED`
 - **FOUNDATION_IMPLEMENTATION:** `READY_TO_START_A0.1_WITH_OWNER_AUTHORIZATION`
 - **PRODUCT_IMPLEMENTATION:** `BLOCKED_UNTIL_A0_EXIT_PASS`

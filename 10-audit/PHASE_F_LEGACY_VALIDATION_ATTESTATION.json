@@ -15,21 +15,21 @@
     "validate_phase_b.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_b.py",
-      "script_sha256": "c694121571873af540a98d5ec7278d79ed1bb3f752a5c663b0ff55f7a8587488",
+      "script_sha256": "9b3a5ad2c31f1d70335cec457b1bf52f153b0d8d1cb2ea9cb315537fa1829604",
       "result": "10-audit/phase-b-validation.json",
-      "result_sha256": "2e779b0768fa562ed673f7999a1832585cc6ddb190de0ac28683a7dc82fe0e8d",
-      "verified_on": "2026-12-12",
+      "result_sha256": "83cf8f06455fdb3ecc4b68dab1077a47a8898b84381d0721c63ca39b10b7c8f1",
+      "verified_on": "2026-12-17",
       "dependency_scripts": {
-        "10-audit/occurrence_dependencies.py": "207c27579bbe13926ab6e4add41d21d8a9d98e7e1b6f0e75e0c7cf9affa13964"
+        "10-audit/occurrence_dependencies.py": "3c32d7e4b452cc77e65e6b1fe669557e3ce3098cc770e9a91093b6fd07d81aec"
       }
     },
     "validate_phase_c.py": {
       "status": "PASS",
       "script": "10-audit/validate_phase_c.py",
-      "script_sha256": "42e827a5b6ab602be4fbe0f4b0578ea69892a99832ad11ac966d98c2f735ced6",
+      "script_sha256": "3750b93d82ec26b4de404f13946259247c2d089f63c874ce077ee027caabe0ed",
       "result": "10-audit/phase-c-validation.json",
-      "result_sha256": "92f886bf7f0798cf496d437f46649d9765d11a54bc3bd611204b71d96aca7416",
-      "verified_on": "2026-12-11"
+      "result_sha256": "8dd6d9ca048f90e7f41f14c3149a415f72c0cc1841d1a3c964a73e553b2b8049",
+      "verified_on": "2026-12-17"
     },
     "validate_phase_d.py": {
       "status": "PASS",

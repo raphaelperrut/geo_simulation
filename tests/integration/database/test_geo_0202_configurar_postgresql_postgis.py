@@ -45,6 +45,7 @@ def test_migrations_are_ordered_and_registered() -> None:
         "0015_geo_1701_pilha_de_historico.sql",
         "0016_geo_1603_publicar_overlay_tiles.sql",
         "0017_geo_1702_undo.sql",
+        "0018_geo_0489_cenario.sql",
     ]
     assert all(re.fullmatch(r"\d{4}_[a-z0-9_]+\.sql", name) for name in files)
     assert MIGRATIONS / files[0] == setup.MIGRATION
@@ -64,6 +65,7 @@ def test_migrations_are_ordered_and_registered() -> None:
     assert MIGRATIONS / files[14] == setup.MIGRATION_0015
     assert MIGRATIONS / files[15] == setup.MIGRATION_0016
     assert MIGRATIONS / files[16] == setup.MIGRATION_0017
+    assert MIGRATIONS / files[17] == setup.MIGRATION_0018
 
 
 def test_migration_declares_postgis_without_business_schema() -> None:
@@ -124,6 +126,7 @@ def test_bootstrap_is_idempotent_and_ledger_matches_migration(driver: ModuleType
         ("0015", hashlib.sha256(setup.MIGRATION_0015.read_bytes()).hexdigest(), "GEO-1701@1.10"),
         ("0016", hashlib.sha256(setup.MIGRATION_0016.read_bytes()).hexdigest(), "GEO-1603@1.10"),
         ("0017", hashlib.sha256(setup.MIGRATION_0017.read_bytes()).hexdigest(), "GEO-1702@1.10"),
+        ("0018", hashlib.sha256(setup.MIGRATION_0018.read_bytes()).hexdigest(), "GEO-0489@1.10"),
     ]
 
 
@@ -174,6 +177,7 @@ def test_only_initial_business_tables_exist_after_1_2(driver: ModuleType) -> Non
         "tenant_local.router_audit",
         "tenant_local.run_artifact",
         "tenant_local.run_registry",
+        "tenant_local.scenario_snapshot",
         "tenant_local.scene",
         "tenant_local.simulation_metadata",
         "tenant_local.source_terms",

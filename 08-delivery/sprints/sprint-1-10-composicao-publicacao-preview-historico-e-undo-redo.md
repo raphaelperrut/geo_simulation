@@ -8,7 +8,7 @@
 - **Status da fonte:** Não feito
 - **Fonte primária:** roadmap v1.7
 - **Trecho truncado na própria fonte:** NÃO
-- **Issues relacionadas:** GEO-1601, GEO-1603, GEO-1604, GEO-1605, GEO-1701, GEO-1702, GEO-1703, GEO-1704, GEO-2201
+- **Issues relacionadas:** GEO-0489, GEO-1601, GEO-1603, GEO-1604, GEO-1605, GEO-1701, GEO-1702, GEO-1703, GEO-1704, GEO-2201
 - **Autoridade tecnológica:** `03-architecture/baseline/TECHNOLOGY_BASELINE.md` e ADRs aceitos prevalecem sobre alternativas históricas listadas no roadmap.
 
 ## Resultado do sprint
@@ -41,6 +41,7 @@ Implementar MaskCompositor, publicação de overlay, preview antes de aceitar, v
 
 | Issue | Cobertura | Título | Detalhamento literal do roadmap |
 |---|---|---|---|
+| [GEO-0489](../issues/GEO-0489.md) | BACKEND | Cenário | Salvar e carregar referências das camadas aceitas. |
 | [GEO-1601](../issues/GEO-1601.md) | INTEGRAL | MaskCompositor | compõe output com original, respeita alpha, feather e preserva fora da máscara. |
 | [GEO-1603](../issues/GEO-1603.md) | INTEGRAL | Publicar overlay tiles | tiles criados, storage, tileset registrado e UI recarrega. |
 | [GEO-1604](../issues/GEO-1604.md) | INTEGRAL | Preview antes de aceitar | antes/depois, slider, aceitar, descartar e gerar variação. |
@@ -58,14 +59,15 @@ Implementar MaskCompositor, publicação de overlay, preview antes de aceitar, v
 ## Enquadramento DDD — Fase C revalidada
 
 - **Contexto dominante de entrega:** `Editing`
-- **Bounded Contexts envolvidos:** `Editing`, `Processing`
+- **Bounded Contexts envolvidos:** `Editing`, `Processing`, `Projects`
 - **Escopo:** `DOMAIN`
-- **Issues cross-context:** GEO-1601;GEO-1603;GEO-1604;GEO-1605;GEO-1701;GEO-1702;GEO-1703;GEO-1704;GEO-2201
+- **Issues cross-context:** GEO-0489;GEO-1601;GEO-1603;GEO-1604;GEO-1605;GEO-1701;GEO-1702;GEO-1703;GEO-1704;GEO-2201
 
 | Partição | Issues |
 |---|---:|
 | Editing | 8 |
 | Processing | 1 |
+| Projects | 1 |
 
 A organização temporal do sprint não autoriza aggregate compartilhado. Cada issue é implementada no módulo do owner indicado em sua ficha; apps/workers apenas compõem use cases e adapters.
 
@@ -206,7 +208,7 @@ Antes de abrir tarefas de implementação:
 ## Revisão Sprint por Sprint — Fase F revalidada
 
 - **Dossiê completo:** [`10-audit/phase-f-reviews/sprint-1-10-composicao-publicacao-preview-historico-e-undo-redo.md`](../../10-audit/phase-f-reviews/sprint-1-10-composicao-publicacao-preview-historico-e-undo-redo.md)
-- **Ocorrências revisadas:** `9`.
+- **Ocorrências revisadas:** `10`.
 - **Critérios canônicos do sprint:** `5`.
 - **Status documental:** `PASS_DOCUMENTAL_REVALIDATED_WITH_AMENDMENTS`.
 - **Implementação:** não inferida; prevalece o status de cada ocorrência.

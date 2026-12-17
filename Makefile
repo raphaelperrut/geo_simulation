@@ -55,7 +55,9 @@ test-pytest:
 	$(UV_RUN) python -m pytest -m "unit or contract_api or integration_database or ai_conformance or geo" --ignore=tests/geo/test_geo_2705_harness_de_captura_exportacao.py --ignore=platform/test-harness/tests/geo/test_geo_0202_configurar_postgresql_postgis.py $(PYTEST_ARGS)
 
 audit-sync:
+	$(UV_RUN) python 10-audit/validate_traceability.py --update
 	$(UV_RUN) python 10-audit/validate_architecture_docs.py --sync
+	$(UV_RUN) python 10-audit/validate_phase_f.py
 
 security-baseline:
 	$(UV_RUN) --offline python platform/security/check_secrets.py

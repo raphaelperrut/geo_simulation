@@ -51,6 +51,7 @@ class EditCommands:
         local_scope: str,
         *,
         create: bool = False,
+        organization_id: str | None = None,
         enrich: Callable[["DecisionTransaction", Result], None] | None = None,
     ) -> Result | None:
         """Prefer the project's latest job history. An empty session has no edit_job yet."""
@@ -60,7 +61,11 @@ class EditCommands:
             project = tx.db.execute(
                 "SELECT 1 FROM project WHERE project_id=%s AND tenant_id=%s "
                 "AND organization_id=%s AND archived_at IS NULL",
-                (project_id, local_scope, local_scope),
+                (
+                    project_id,
+                    local_scope,
+                    organization_id if organization_id is not None else local_scope,
+                ),
             ).fetchone()
             if not project:
                 raise ProjectAccessDenied()
@@ -188,6 +193,28 @@ class DecisionTransaction:
                 for r in layers
             ],
         }
+
+    def accepted_layers(self, snapshot: Result) -> Iterator[Result]:
+        """Resolve parent chains in the same repeatable read as the decisions."""
+        revisions = {r.revision_id: r for r in self.history.list_ordered(snapshot["session_id"])}
+        for item in snapshot["layers"]:
+            if not item["active"] or not item["accepted"] or item["removed"]:
+                continue
+            revision = revisions[item["revision_id"]]
+            parent = revision.parent_revision_id
+            lineage: list[UUID] = []
+            while parent is not None:
+                if len(lineage) >= len(revisions):
+                    raise history.InvalidTransitionError("Cyclic revision history")
+                lineage.append(parent)
+                parent = revisions[parent].parent_revision_id
+            yield dict(
+                item,
+                params=revision.params,
+                mask_ref=revision.mask_ref,
+                parent_revision_id=revision.parent_revision_id,
+                lineage=lineage[::-1],
+            )
 
     def lock(self, session_id: UUID) -> tuple[int, UUID | None]:
         row = self.db.execute(

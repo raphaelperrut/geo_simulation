@@ -10,8 +10,8 @@ def rows(path):
  with (ROOT/path).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 issues=rows('10-audit/PHASE_C_ISSUE_CONTEXT_MATRIX.csv'); sprints=rows('10-audit/PHASE_C_SPRINT_CONTEXT_MATRIX.csv'); adrs=rows('10-audit/PHASE_C_ADR_CONTEXT_MATRIX.csv'); contracts=rows('10-audit/PHASE_C_CONTRACT_CONTEXT_MATRIX.csv')
 file_plan_rows=rows('10-audit/PHASE_F_FILE_PLAN_MATRIX.csv') if (ROOT/'10-audit/PHASE_F_FILE_PLAN_MATRIX.csv').exists() else []
-if len(issues)!=230:errors.append(f'issue rows={len(issues)}')
-if len({r['issue'] for r in issues})!=230:errors.append('duplicate issue mapping')
+if len(issues)!=231:errors.append(f'issue rows={len(issues)}')
+if len({r['issue'] for r in issues})!=231:errors.append('duplicate issue mapping')
 if len(sprints)!=35:errors.append(f'sprint rows={len(sprints)}')
 current_adrs={r['adr_id']:r for r in rows('10-audit/PHASE_D_ADR_MATRIX.csv')}
 # Phase C contains its original baseline plus subsequent controlled amendments.

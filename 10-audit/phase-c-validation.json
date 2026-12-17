@@ -2,7 +2,7 @@
   "phase": "C",
   "review": "REVALIDATION_V2",
   "status": "PASS",
-  "issue_rows": 230,
+  "issue_rows": 231,
   "sprint_rows": 35,
   "adr_rows": 48,
   "contract_rows": 31,
