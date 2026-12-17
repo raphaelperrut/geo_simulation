@@ -180,6 +180,21 @@ def test_single_value_images_are_not_refused() -> None:
     assert validate_output_image(b"\xff" * (W * H * B), W, H, B, encoded=False) == OUTPUT_OK
 
 
+@pytest.mark.parametrize("first", [b"<", b"{", b"["])
+def test_raw_raster_of_exact_size_with_text_like_first_byte_is_ok(first: bytes) -> None:
+    data = first + b"\x01" * (W * H * B - 1)
+    assert validate_output_image(data, W, H, B, encoded=False) == OUTPUT_OK
+
+
+def test_raw_raster_of_exact_size_all_spaces_value_is_ok() -> None:
+    assert validate_output_image(b"\x20" * (W * H * B), W, H, B, encoded=False) == OUTPUT_OK
+
+
+def test_raw_html_with_unexpected_size_is_not_image() -> None:
+    html = b"<html><body>error</body></html>"
+    assert validate_output_image(html, W, H, B, encoded=False) == OUTPUT_NOT_IMAGE
+
+
 def test_whitespace_only_is_empty_and_bom_text_is_not_image() -> None:
     assert validate_output_image(b" \n\t ", W, H, B, encoded=False) == OUTPUT_EMPTY
     assert (

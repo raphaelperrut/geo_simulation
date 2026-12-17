@@ -7,11 +7,16 @@ injected as ``decoder``. The result is a stable code (``OK`` or a refusal code);
 content is never echoed, only its size and SHA-256 are exposed (``describe_output``).
 
 Check order (literal, stable for logs and audit):
+Raw raster (encoded=False); pixel bytes are arbitrary, so the exact size wins:
+1. empty                               -> OUTPUT_EMPTY
+2. size == w*h*bands                   -> OK (first byte '<'/'{'/'[' or value 32 is a pixel)
+3. otherwise: whitespace only          -> OUTPUT_EMPTY, text/HTML/JSON -> OUTPUT_NOT_IMAGE,
+   else                                -> OUTPUT_DIMENSION_MISMATCH
+Encoded (encoded=True):
 1. empty or whitespace only            -> OUTPUT_EMPTY
-2. text/error body (universal)         -> OUTPUT_NOT_IMAGE
-3. encoded (PNG/JPEG/TIFF signature)   -> OUTPUT_CORRUPT / OUTPUT_DIMENSION_MISMATCH,
+2. text/error body                     -> OUTPUT_NOT_IMAGE
+3. PNG/JPEG/TIFF signature             -> OUTPUT_CORRUPT / OUTPUT_DIMENSION_MISMATCH,
    unknown signature                   -> OUTPUT_NOT_IMAGE
-4. raw raster: size != w*h*bands       -> OUTPUT_DIMENSION_MISMATCH
 A single-value (all black/white) image is legitimate and is NOT refused.
 """
 
@@ -106,12 +111,16 @@ def validate_output_image(
     if expected > MAX_PIXEL_SAMPLES:
         raise ValueError("expected dimensions exceed the supported maximum")
     view = memoryview(data)
-    if len(view) == 0 or bytes(view[:4096]).isspace() and bytes(view).isspace():
+    if len(view) == 0:
+        return OUTPUT_EMPTY
+    if not encoded and len(view) == expected:
+        return OUTPUT_OK
+    if bytes(view[:4096]).isspace() and bytes(view).isspace():
         return OUTPUT_EMPTY
     if _looks_like_text(view):
         return OUTPUT_NOT_IMAGE
     if not encoded:
-        return OUTPUT_OK if len(view) == expected else OUTPUT_DIMENSION_MISMATCH
+        return OUTPUT_DIMENSION_MISMATCH
     head = bytes(view[:8])
     if not (head.startswith(_PNG) or head.startswith(_JPEG) or head[:4] in _TIFF):
         return OUTPUT_NOT_IMAGE
