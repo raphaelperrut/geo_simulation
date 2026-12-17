@@ -11,7 +11,7 @@ vi.mock("../projects/geo_0302_integrar_mapa", () => ({
 
 const projectId = crypto.randomUUID();
 const sessionId = crypto.randomUUID();
-const layer = { revision_id: crypto.randomUUID(), active: true, accepted: false, overlay_id: crypto.randomUUID(),
+const layer = { revision_id: crypto.randomUUID(), layer_order: 0, model_id: "engine-a", created_at: "2026-03-04T15:30:00Z", removed: false, active: true, accepted: false, overlay_id: crypto.randomUUID(),
   before_ref: "/before.png", after_ref: "/after.png" };
 const draft = { session_id: sessionId, version: 7, active_revision_id: layer.revision_id, layers: [layer] };
 const empty = { ...draft, version: 12, active_revision_id: null, layers: [] };
@@ -31,13 +31,13 @@ afterEach(() => {
   api.mockReset();
 });
 
-it("mantém a prévia, bloqueia os cinco botões e repete a mesma decisão após 503", async () => {
+it("mantém a prévia, bloqueia os sete botões e repete a mesma decisão após 503", async () => {
   const pending = Promise.withResolvers<Response>();
   api.mockResolvedValueOnce(Response.json(draft)).mockReturnValueOnce(pending.promise)
     .mockResolvedValueOnce(Response.json({ ...empty, status: "discarded" })).mockResolvedValueOnce(Response.json(empty));
   const { container } = mount();
   fireEvent.click(await screen.findByText("Descartar"));
-  expect(screen.getAllByRole("button")).toHaveLength(5);
+  expect(screen.getAllByRole("button")).toHaveLength(7);
   for (const node of screen.getAllByRole("button")) expect(node).toBeDisabled();
   expect(screen.getByRole("slider")).toBeInTheDocument();
   expect(container.querySelectorAll("button[aria-busy=true]")).toHaveLength(1);

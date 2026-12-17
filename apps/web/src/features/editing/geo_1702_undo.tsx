@@ -3,11 +3,15 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { publishOverlayTiles, type OverlayTileSource } from "../raster/geo_0605_renderizar_overlay_no_mapa";
 import { REDO_MSG, RedoControl, useRedoCommandId } from "./geo_1703_redo";
+import { HISTORICO_STYLE, HistoricoVisual, REMOVE_DONE, removeBody, useRemoveCommandId } from "./geo_1704_historico_visual";
 import { MSG, PreviewBeforeAccept, type DecisionAction, type Decide } from "./geo_1604_preview_antes_de_aceitar";
 
 interface Layer {
   revision_id: string;
   layer_order?: number;
+  model_id: string;
+  created_at: string;
+  removed: boolean;
   active: boolean;
   accepted: boolean;
   overlay_id: string | null;
@@ -25,9 +29,9 @@ interface Props {
   projectId: string;
   onOverlay: (source: OverlayTileSource | null) => void;
 }
-type Action = DecisionAction | "undo" | "redo";
+type Action = DecisionAction | "undo" | "redo" | "remove";
 type Receipt = Pick<Session, "version" | "active_revision_id" | "session_id"> & { status?: string; variation_count?: number; revision_id?: string | null };
-const success = { accept: MSG.accepted, discard: MSG.discarded, generate_variation: MSG.variation, undo: "Última camada desfeita" };
+const success = { accept: MSG.accepted, discard: MSG.discarded, generate_variation: MSG.variation, undo: "Última camada desfeita", remove: REMOVE_DONE };
 const CONFLICT = "A edição mudou. Confira a camada atual antes de continuar.";
 
 class HttpFailure extends Error {
@@ -55,7 +59,12 @@ function active(session: Session | undefined) {
   return session?.layers.find((layer) => layer.active && layer.revision_id === session.active_revision_id);
 }
 
-function submit(session: Session, action: Action, commandId: string) {
+function submit(session: Session, action: Action, commandId: string, target?: string) {
+  if (action === "remove") {
+    return request<Receipt>(`edit-revisions/${encodeURIComponent(String(target))}/remove`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: removeBody(commandId, session.version),
+    });
+  }
   const path = action === "undo" || action === "redo"
     ? `edit-sessions/${encodeURIComponent(session.session_id)}/${action}`
     : `edit-revisions/${encodeURIComponent(String(session.active_revision_id))}/decisions`;
@@ -120,7 +129,7 @@ function useSession({ projectId, onOverlay }: Props) {
     void refresh();
     return () => { controller.current?.abort(); };
   }, [projectId]);
-  return { session, loading, error, refresh };
+  return { session, loading, error, refresh, source };
 }
 
 function doneMessage(action: Action, session: Session, receipt: Receipt) {
@@ -142,17 +151,16 @@ function useActions({ session, refresh }: ReturnType<typeof useSession>) {
   const undoId = useRef<{ target: string; id: string } | null>(null);
   const pending = useRef(false);
   const redoId = useRedoCommandId();
-
-  async function run(action: Action, id: string) {
+  const removeId = useRemoveCommandId();
+  async function run(action: Action, id: string, target?: string) {
     if (!session || pending.current) throw new Error();
     pending.current = true;
     setBusy(action);
     setRetryTarget(null);
     setMessage("");
     try {
-      const receipt = await submit(session, action, id);
-      undoId.current = null;
-      if (action === "redo") redoId.clear();
+      const receipt = await submit(session, action, id, target);
+      undoId.current = null; redoId.clear(); removeId.clear();
       await refresh(receipt);
       setMessage(doneMessage(action, session, receipt));
       return receipt;
@@ -167,8 +175,8 @@ function useActions({ session, refresh }: ReturnType<typeof useSession>) {
   }
 
   const decide: Decide = async (action, { commandId }) => {
-    const result = await run(action, commandId);
-    return { status: result.status ?? "", version: result.version, variationCount: result.variation_count ?? 0 };
+    const { status = "", version, variation_count: variationCount = 0 } = await run(action, commandId);
+    return { status, version, variationCount };
   };
   function undo() {
     const target = session?.active_revision_id;
@@ -179,8 +187,11 @@ function useActions({ session, refresh }: ReturnType<typeof useSession>) {
   function redo() {
     if (session) void run("redo", redoId.next(session)).catch(() => undefined);
   }
+  function remove(revisionId: string) {
+    if (session) void run("remove", removeId.next(session, revisionId), revisionId).catch(() => undefined);
+  }
   const retryUndo = retryTarget !== null && retryTarget === session?.active_revision_id;
-  return { busy, message, retryUndo, decide, undo, redo };
+  return { busy, message, retryUndo, decide, undo, redo, remove };
 }
 
 function statusText(error: string, loading: boolean, message: string, layer?: Layer) {
@@ -237,10 +248,29 @@ function RedoSlot({ session, layer, locked, busy, redo }: RedoSlotProps) {
   </fieldset>;
 }
 
+interface TailProps {
+  session: Session;
+  layer: Layer | undefined;
+  source: OverlayTileSource | null;
+  locked: boolean;
+  busy: Action | null;
+  onOverlay: Props["onOverlay"];
+  remove: (revisionId: string) => void;
+  redo: () => void;
+}
+
+function HistoryTail({ session, layer, source, locked, busy, onOverlay, remove, redo }: TailProps) {
+  return <>
+    <HistoricoVisual layers={session.layers} activeId={layer?.revision_id} source={source} snapshot={session}
+      locked={locked} removingBusy={busy === "remove"} onOverlay={onOverlay} onRemove={remove} />
+    <RedoSlot session={session} layer={layer} locked={locked} busy={busy === "redo"} redo={redo} />
+  </>;
+}
+
 export function UndoPanel(props: Props) {
   const history = useSession(props);
-  const { session, loading, error, refresh } = history;
-  const { busy, message, retryUndo, decide, undo, redo } = useActions(history);
+  const { session, loading, error, refresh, source } = history;
+  const { busy, message, retryUndo, decide, undo, redo, remove } = useActions(history);
   const layer = active(session);
   const locked = loading || busy !== null;
   const { status, focus } = useFocusRestore(locked);
@@ -254,12 +284,13 @@ export function UndoPanel(props: Props) {
       {error && <button type="button" onClick={() => { void refresh(); }}>Tentar novamente</button>}
       {layer && session && <LayerActions layer={layer} session={session} locked={locked} busy={busy}
         retryUndo={retryUndo} decide={decide} undo={undo} />}
-      {session && <RedoSlot session={session} layer={layer} locked={locked} busy={busy === "redo"} redo={redo} />}
+      {session && <HistoryTail session={session} layer={layer} source={source} locked={locked} busy={busy}
+        onOverlay={props.onOverlay} remove={remove} redo={redo} />}
     </section>
   );
 }
 
-const STYLE = `
+const STYLE = `${HISTORICO_STYLE}
 .geo-history,.geo-history fieldset{min-width:0;margin:0;border:0;padding:0;overflow-wrap:anywhere}
 .geo-history-undo{border-top:1px solid var(--geo-border);margin-top:var(--geo-gap);padding-block:var(--geo-gap)}
 .geo-history-redo{padding-block:var(--geo-gap)}
