@@ -25,6 +25,11 @@ from datetime import UTC, datetime
 from typing import Any, Protocol
 from uuid import uuid4
 
+from contexts.editing.application.geo_1605_output_image_validator import (
+    OUTPUT_OK,
+    validate_output_image,
+)
+
 DEFAULT_VARIATIONS = 1
 MAX_VARIATIONS_LIMIT = 3
 ALLOWED_TENANTS = ("local", "dev-local")
@@ -520,6 +525,13 @@ class QuickEditService:
                 raise EditBackendError(outcome.reason_code)
             if kind != "OK":
                 raise EditBackendError("OUTPUT_INVALID")
+            # GEO-1605: refuse empty/error-body/corrupt/wrong-size output before any use.
+            # Only the stable code reaches the error; never the refused content.
+            output_code = validate_output_image(
+                outcome.image, request.base.width, request.base.height, 3, encoded=False
+            )
+            if output_code != OUTPUT_OK:
+                raise EditBackendError(output_code)
             if not outside_mask_unchanged(request.base.data, outcome.image, mask.data):
                 raise OverlayViolationError("edit changed pixels outside the mask")
             lineage = VariationLineage(
