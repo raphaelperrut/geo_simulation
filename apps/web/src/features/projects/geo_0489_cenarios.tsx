@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { Bbox, ReadyArea } from "../editing/geo_0701_cache_aoi_painel";
 import type { MapCamera } from "./geo_0302_integrar_mapa";
 import { FLAT_LAYER_ID, SATELLITE_LAYER_ID, XYZ_LAYER_ID } from "./geo_0305_painel_de_camadas";
@@ -145,6 +145,7 @@ export function useScenarios() {
 type Library = ReturnType<typeof useScenarios>;
 interface PanelProps {
   library: Library;
+  baseName?: string | undefined;
   area: ReadyArea | undefined;
   base: string | undefined;
   view: MapCamera | undefined;
@@ -208,7 +209,7 @@ function useSave({ library, base, view, area }: PanelProps) {
     setSaved(current);
     return `Cenário salvo (versão ${String(result.version)})`;
   }
-  return { canSave, save, dirty: !!first && current !== (saved ?? first) };
+  return { canSave, ref, save, dirty: !!first && current !== (saved ?? first) };
 }
 
 function usePanelFocus(generation: number, locked: boolean) {
@@ -222,7 +223,7 @@ function usePanelFocus(generation: number, locked: boolean) {
   }, [locked]);
 
   // A troca de projeto remonta o workspace, inclusive o painel lateral.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!generation) return;
     section.current?.focus();
     if (document.activeElement !== section.current) {
@@ -235,7 +236,7 @@ function usePanelFocus(generation: number, locked: boolean) {
 
 function useActions(props: PanelProps) {
   const { library } = props;
-  const { canSave, save, dirty } = useSave(props);
+  const { canSave, ref, save, dirty } = useSave(props);
   const [intent, setIntent] = useState<Intent>();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -272,7 +273,7 @@ function useActions(props: PanelProps) {
     if (dirty) prompt({ kind: "open", row }, trigger);
     else void run(() => library.open(row.project_id));
   }
-  return { section, intent, prompt, busy, error, message, confirm, open, dirty, canSave, save: () => { void run(save); } };
+  return { section, intent, prompt, busy, error, message, confirm, open, dirty, canSave, ref, save: () => { void run(save); } };
 }
 
 function Availability({ opened }: { opened: Library["opened"] }) {
@@ -311,10 +312,97 @@ function ScenarioPrompt({ actions, opened }: { actions: ReturnType<typeof useAct
   </>;
 }
 
+export function pngFilename(name: string, date: Date) {
+  const safe = Array.from(name, (char) => char.charCodeAt(0) < 32 || /[<>:"/\\|?*]/u.test(char) ? "_" : char)
+    .join("").trim().replace(/[. ]+$/u, "");
+  return (safe || "cenario") + "_" + date.toISOString().slice(0, 10) + ".png";
+}
+
+function exportError(status: number, source?: string) {
+  switch (status) {
+    case 403: return (source?.trim() ? "A fonte " + source.trim() : "Esta fonte") + " nao permite exportar a composicao.";
+    case 409: return "Alguma camada esta indisponivel; confira o historico.";
+    case 422: return "Area grande demais para exportar; reduza a area.";
+    default: return "Não foi possível exportar o PNG. Tente novamente.";
+  }
+}
+
+function isPng(response: Response) {
+  return response.ok && response.headers.get("content-type")?.split(";")[0]?.trim().toLowerCase() === "image/png";
+}
+
+function downloadPng(blob: Blob, filename: string) {
+  const link = document.createElement("a");
+  const href = URL.createObjectURL(blob);
+  try {
+    link.href = href;
+    link.download = filename;
+    link.click();
+  } finally {
+    URL.revokeObjectURL(href);
+  }
+}
+
+function ExportPng({ project, source, input }: {
+  project: Row | undefined; source: string | undefined; input: Base | undefined;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState<"new" | "visible" | "seen">("new");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const alert = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => { if (error) alert.current?.focus(); }, [error]);
+
+  async function start() {
+    if (busy || !project || !input?.preload_id) return;
+    const { preload_id, bbox, zoom, base_layer } = input;
+    setBusy(true);
+    setNotice((state) => state === "new" ? "visible" : "seen");
+    setError("");
+    setMessage("");
+    try {
+      const response = await fetch(PROJECTS_URL + "/" + project.project_id + "/exports/png",
+        json({ preload_id, bbox, zoom, base_layer }));
+      if (!isPng(response)) {
+        setError(exportError(response.status, source));
+        return;
+      }
+      const filename = pngFilename(project.name, new Date());
+      downloadPng(await response.blob(), filename);
+      setMessage("Download iniciado: " + filename);
+    } catch {
+      setError(exportError(0));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <>
+    <button disabled={busy || !project || !input?.preload_id} aria-busy={busy}
+      onClick={() => { void start(); }}>{busy ? "Exportando..." : "Exportar PNG"}</button>
+    {!error && notice === "visible" && <span role="status" aria-live="polite">A imagem leva o aviso da fonte.</span>}
+    <span role="status" aria-live="polite">{busy ? "Exportando PNG…" : message}</span>
+    {error && <span ref={alert} tabIndex={-1} role="alert">{error}</span>}
+  </>;
+}
+
+function ScenarioOutputs({ library, baseName, actions, locked }: Pick<PanelProps, "library" | "baseName"> & {
+  actions: ReturnType<typeof useActions>; locked: boolean;
+}) {
+  const { opened, rows } = library;
+  const disabled = locked || !actions.canSave;
+  const project = rows.find((row) => row.project_id === opened?.id);
+  return <>
+    <button disabled={disabled} onClick={actions.save}>Salvar cenário</button>
+    <ExportPng project={project} source={baseName} input={disabled ? undefined : actions.ref} />
+    {opened && !actions.canSave && <small>Pré-carregue uma área da base ativa para salvar e exportar.</small>}
+  </>;
+}
+
 export function ScenarioPanel(props: PanelProps) {
   const { rows, opened, loading, initial } = props.library;
   const actions = useActions(props);
-  const { intent, prompt, busy, message, canSave, save } = actions;
+  const { intent, prompt, busy, message } = actions;
   const locked = busy || loading || !!intent;
   if (initial.status === "error") return <p role="status">{initial.message}</p>;
   const create = <button disabled={locked} onClick={(event) => { prompt({ kind: "new" }, event.currentTarget); }}>Novo cenário</button>;
@@ -324,8 +412,7 @@ export function ScenarioPanel(props: PanelProps) {
     {!loading && !rows.length
       ? <div role="group" aria-label="Lista vazia"><p>Nenhum cenário ativo.</p>{create}</div>
       : create}
-    <button disabled={locked || !canSave} onClick={save}>Salvar cenário</button>
-    {opened && !canSave && <small>Pré-carregue uma área da base ativa para salvar.</small>}
+    <ScenarioOutputs library={props.library} baseName={props.baseName} actions={actions} locked={locked} />
     <span aria-live="polite">{message}</span>
     <Availability opened={opened} />
     <ScenarioPrompt actions={actions} opened={opened} />

@@ -170,5 +170,97 @@
   "findings": [
     "Primeiro make typecheck acusou 3 erros de tipagem no teste novo (type: ignore, retorno). Corrigidos e reexecutado com exit 0.",
     "openapi.json regenerado em ASCII escapado para manter o diff mínimo."
-  ]
+  ],
+  "part_b": {
+    "reference": "tarefa vmpipe e91033f1e28d, owner decision Refs #193 parte B",
+    "writer": "Codex",
+    "baseline": "a1d9c55aa7ab281673f96df87ff68eef42f00481",
+    "implementation_status": "IMPLEMENTED_PENDING_CI",
+    "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+    "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+    "environment": "Linux vmpipe, Node 24.18.0, pnpm 11.15.0, Vitest 5.1.2 jsdom, Python 3.12.10. Horários UTC de 2026-12-18. UV_CACHE_DIR=$PWD/.venv/uv-cache na raiz.",
+    "changed_files": [
+      "08-delivery/briefs/GEO-2301@1.11.md",
+      "08-delivery/file-plans/GEO-2301.md",
+      "08-delivery/issues/GEO-2301.md",
+      "08-delivery/test-plans/GEO-2301.md",
+      "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+      "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+      "10-audit/architecture-doctor.json",
+      "10-audit/evidence/GEO-2301/1.11/review.json",
+      "10-audit/final-readiness-validation.json",
+      "10-audit/occurrence_dependencies.py",
+      "10-audit/phase-f-validation.json",
+      "apps/web/src/app/page.tsx",
+      "apps/web/src/features/projects/geo_0489_cenarios.test.tsx",
+      "apps/web/src/features/projects/geo_0489_cenarios.tsx"
+    ],
+    "commands": [
+      {
+        "command": "cd apps/web && corepack pnpm@11.15.0 test geo_0489_cenarios.test.tsx",
+        "start": "03:57:38",
+        "end": "03:57:40",
+        "exit_code": 0,
+        "summary": "33 testes do painel passaram com as asserções síncronas originais de foco."
+      },
+      {
+        "command": "cd apps/web && corepack pnpm@11.15.0 test",
+        "start": "03:57:22",
+        "end": "03:57:31",
+        "exit_code": 0,
+        "summary": "398 testes em 22 arquivos, incluindo 33 do painel. Fetch e download simulados."
+      },
+      {
+        "command": "make lint",
+        "start": "03:57:04",
+        "end": "03:57:14",
+        "exit_code": 0,
+        "summary": "ESLint e Ruff sem erros."
+      },
+      {
+        "command": "make typecheck",
+        "start": "03:57:04",
+        "end": "03:57:11",
+        "exit_code": 0,
+        "summary": "TypeScript e mypy sem erros."
+      },
+      {
+        "command": "make audit-sync && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+        "start": "03:57:04",
+        "end": "03:57:07",
+        "exit_code": 0,
+        "summary": "3685 linhas e 75 colisões. Sem erros."
+      },
+      {
+        "command": "make test",
+        "start": "03:57:25",
+        "end": "03:58:22",
+        "exit_code": 0,
+        "summary": "Testes unitários e validate_architecture_docs.py --check concluídos com sucesso."
+      },
+      {
+        "command": "make doctor",
+        "exit_code": null,
+        "status": "PENDING_CI_RUN"
+      },
+      {
+        "command": "pytest",
+        "exit_code": null,
+        "status": "PENDING_CI_RUN"
+      }
+    ],
+    "findings": [
+      "Na tentativa anterior houve falhas de complexidade, EventSource e foco. Nesta revisão o teste síncrono reproduziu a falha ao criar cenário. O foco agora ocorre em useLayoutEffect durante a remontagem.",
+      "O teste sem baseName reproduziu a exposição do ID técnico no 403. Corrigido com texto neutro. Erros ocultam o aviso da fonte.",
+      "03:56:58–03:56:59 make audit-sync saiu com código 2 por cache uv somente leitura. Reexecutado com cache local.",
+      "03:57:04–03:57:16 pnpm test saiu com código 1 em geo_1704_historico_visual.test.tsx:145. A suíte passou na repetição sem alterações."
+    ],
+    "handoff": "vmpipe publica a parte web e executa CI. Sem E2E ou mudança de contrato.",
+    "rollback": "Reverter apenas a PR da parte B em branch dedicada, preservando a parte A. Sem migration.",
+    "criteria": {
+      "AC-GEO-2301-FR-01": "PASS_WEB_MOCKED",
+      "AC-GEO-2301-GATE-04": "PENDING_CI_RUN",
+      "AC-GEO-2301-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+    }
+  }
 }
