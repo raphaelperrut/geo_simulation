@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "GEO-2301",
+  "github_issue": 193,
+  "reference": "tarefa vmpipe 1f3909fc8726, Refs #193",
+  "occurrence": "GEO-2301@1.11",
+  "occurrence_role": "IMPLEMENTATION_OWNER",
+  "closure_authority": "YES",
+  "owner": "Processing",
+  "writer": "Claude",
+  "implementation_status": "IMPLEMENTED_PENDING_CI",
+  "ci_status": "PENDING_CI_RUN",
+  "human_independent_review": "WAIVED_BY_OWNER_SOLO_DEV",
+  "waiver_expiry": "OWNER_REVOCATION_OR_SECOND_HUMAN_REVIEWER",
+  "lineage": "vmpipe:1f3909fc8726",
+  "baseline": "a04c497c25c9aaeaecd949cef84fae2d208ea657",
+  "commands": [
+    {
+      "command": "make audit-sync && .venv/bin/python 10-audit/sync_contract_registry.py --check && .venv/bin/python 10-audit/validate_final_readiness.py --update",
+      "started_at_utc": "2026-12-18T03:01:55Z",
+      "finished_at_utc": "2026-12-18T03:01:57Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "Fases A–G PASS, zero erros, 3682 linhas no plano de arquivos (+21) e 75 colisões.",
+      "criteria": [
+        "AC-GEO-2301-GATE-03"
+      ]
+    },
+    {
+      "command": "make lint",
+      "started_at_utc": "2026-12-18T03:02:52Z",
+      "finished_at_utc": "2026-12-18T03:02:58Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "ESLint e Ruff passaram.",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": "make typecheck",
+      "started_at_utc": "2026-12-18T03:02:58Z",
+      "finished_at_utc": "2026-12-18T03:03:01Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "tsc e mypy strict passaram (393 arquivos Python).",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": "make test",
+      "started_at_utc": "2026-12-18T03:01:59Z",
+      "finished_at_utc": "2026-12-18T03:02:50Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "Suítes unittest e validate_architecture_docs.py --check aprovados, errors [].",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": "pytest -q contexts/processing/tests/geo/test_geo_2301_export_png_composto.py tests/contract/api",
+      "started_at_utc": "2026-12-18T03:03:15Z",
+      "finished_at_utc": "2026-12-18T03:03:24Z",
+      "executed": true,
+      "exit_code": 0,
+      "summary": "389 passed, 5 skipped (inclui 25 casos geo e 1 contrato OpenAPI de GEO-2301).",
+      "criteria": [
+        "AC-GEO-2301-FR-01"
+      ]
+    },
+    {
+      "command": "make doctor",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": "make test-pytest",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": ".venv/bin/python -m pytest -q -rfE --continue-on-collection-errors",
+      "executed": false,
+      "exit_code": null,
+      "status": "PENDING_CI_RUN",
+      "summary": "PENDING_CI_RUN (F10l)",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    },
+    {
+      "command": "pnpm test / pnpm e2e / pytest -m geo (suíte completa)",
+      "executed": false,
+      "exit_code": null,
+      "status": "NOT_EXECUTED",
+      "summary": "N/A: parte A só backend; geo coberto pelo seletor de arquivos.",
+      "criteria": [
+        "AC-GEO-2301-GATE-02"
+      ]
+    }
+  ],
+  "criteria": {
+    "AC-GEO-2301-FR-01": "PASS",
+    "AC-GEO-2301-GATE-01": "PENDING_CI_RUN",
+    "AC-GEO-2301-GATE-02": "PENDING_CI_RUN",
+    "AC-GEO-2301-GATE-03": "PASS",
+    "AC-GEO-2301-GATE-04": "PENDING_CI_RUN",
+    "AC-GEO-2301-GATE-05": "WAIVED_BY_OWNER_SOLO_DEV"
+  },
+  "task": "1f3909fc8726",
+  "sprint": "1.11",
+  "scope": "Parte A (backend) do export PNG composto: POST /api/v1/projects/{id}/exports/png. Refs #193, Epic #65.",
+  "dependencies": [
+    "GEO-1601@1.10"
+  ],
+  "adrs": [
+    "ADR-084"
+  ],
+  "contracts": "openapi.json regenerado com a rota de export (image/png, X-Content-SHA256, 403/404/409/422/503). Sem migration.",
+  "environment": "Sandbox vmpipe Linux, Python 3.12.10, UV_CACHE_DIR local. Sem Pillow: PNG, faixa e tEXt com numpy e zlib.",
+  "changed_files": [
+    "08-delivery/briefs/GEO-2301@1.11.md",
+    "08-delivery/file-plans/GEO-2301.md",
+    "08-delivery/issues/GEO-2301.md",
+    "08-delivery/test-plans/GEO-2301.md",
+    "10-audit/PHASE_F_FILE_PLAN_MATRIX.csv",
+    "10-audit/PHASE_F_ISSUE_REVIEW_MATRIX.csv",
+    "10-audit/PHASE_F_LEGACY_VALIDATION_ATTESTATION.json",
+    "10-audit/PHASE_F_OCCURRENCE_REVIEW_MATRIX.csv",
+    "10-audit/architecture-doctor.json",
+    "10-audit/evidence/GEO-2301/1.11/review.json",
+    "10-audit/evidence/GEO-2301/criteria/AC-GEO-2301-FR-01.json",
+    "10-audit/evidence/GEO-2301/gates/AC-GEO-2301-GATE-01.json",
+    "10-audit/evidence/GEO-2301/gates/AC-GEO-2301-GATE-02.json",
+    "10-audit/evidence/GEO-2301/gates/AC-GEO-2301-GATE-03.json",
+    "10-audit/evidence/GEO-2301/gates/AC-GEO-2301-GATE-04.json",
+    "10-audit/evidence/GEO-2301/gates/AC-GEO-2301-GATE-05.json",
+    "10-audit/final-readiness-validation.json",
+    "10-audit/occurrence_dependencies.py",
+    "10-audit/phase-f-validation.json",
+    "apps/api/geo_2301_export_png_wiring.py",
+    "apps/api/main.py",
+    "apps/api/routes/geo_2301_export_png.py",
+    "contexts/processing/adapters/persistence/geo_1603_publicar_overlay_tiles.py",
+    "contexts/processing/application/geo_2301_export_png_composto.py",
+    "contexts/processing/tests/geo/test_geo_2301_export_png_composto.py",
+    "openapi.json",
+    "tests/contract/api/test_geo_2301_export_png.py",
+    "tests/fixtures/geo/geo-2301/manifest.json"
+  ],
+  "cutoff_utc": "2026-12-18T03:05:00+00:00",
+  "rollback": "Desfazer o diff isolado desta tarefa (git revert da PR). Sem dados a migrar nem escrita em disco.",
+  "handoff": "vmpipe publica commit e PR. CI executa doctor e pytest completo. Parte B (botão na web) e GEO-2304 (pacote de auditoria) ficam depois.",
+  "limitations": [
+    "Fonte da faixa em bitmap 5x7 embutido (sem Pillow).",
+    "Sem rede, MinIO ou Postgres reais nos testes novos; portas simuladas."
+  ],
+  "findings": [
+    "Primeiro make typecheck acusou 3 erros de tipagem no teste novo (type: ignore, retorno). Corrigidos e reexecutado com exit 0.",
+    "openapi.json regenerado em ASCII escapado para manter o diff mínimo."
+  ]
+}

@@ -39,6 +39,7 @@ from apps.api.routes.geo_1603_publicar_overlay_tiles import router as publish_ov
 from apps.api.routes.geo_1702_undo import router as edit_history_router
 from apps.api.routes.geo_1703_redo import router as edit_redo_router
 from apps.api.routes.geo_1704_historico_visual import router as edit_remove_router
+from apps.api.routes.geo_2301_export_png import router as export_png_router
 from apps.api.schemas.geo_0201_configurar_fastapi import ProblemDetails
 from contexts.storage.application.geo_0901_expiracao_de_artefatos import parse_retention_days
 
@@ -152,6 +153,7 @@ app.include_router(router, prefix="/v1")
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(projects_router, prefix=prefix)
     app.include_router(scenario_router, prefix=prefix)
+    app.include_router(export_png_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
     app.include_router(data_sources_router, prefix=prefix)
 for prefix in ("", "/api/v1", "/v1"):
