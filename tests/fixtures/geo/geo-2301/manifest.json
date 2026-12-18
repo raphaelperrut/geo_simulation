@@ -1,0 +1,91 @@
+{
+  "issue_id": "GEO-2301",
+  "fixture_type": "GEO_NUMERIC_FIXTURE",
+  "generation": "synthetic_in_test",
+  "files_on_disk": [],
+  "network": false,
+  "bbox": [
+    -40.0,
+    -20.0,
+    -10.0,
+    10.0
+  ],
+  "zoom": 3,
+  "grid": [
+    175,
+    172
+  ],
+  "tile_size": 256,
+  "base": {
+    "kx": 3,
+    "ky": 5,
+    "tiles": [
+      "3/3/3",
+      "3/3/4"
+    ]
+  },
+  "overlays": {
+    "red": {
+      "rect": [
+        0,
+        200,
+        256,
+        256
+      ],
+      "rgba": [
+        255,
+        0,
+        0,
+        255
+      ]
+    },
+    "blue": {
+      "rect": [
+        100,
+        220,
+        256,
+        256
+      ],
+      "rgba": [
+        0,
+        0,
+        255,
+        255
+      ]
+    }
+  },
+  "probes": {
+    "red_only": {
+      "x": 10,
+      "y": 10,
+      "expected_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    "red_and_blue": {
+      "x": 100,
+      "y": 30,
+      "expected_rgb": [
+        0,
+        0,
+        255
+      ]
+    },
+    "untouched": {
+      "x": 100,
+      "y": 100
+    }
+  },
+  "hashes": {
+    "base_tiles": {
+      "3/3/3": "134cd7e8d90b68437532e69a8cfaec456c16aba66e29c13935da1aa18de51bb3",
+      "3/3/4": "bbc58c7884d0bae8510d46d552d764171aeac22979904ae286b56f0767e752e5"
+    },
+    "overlays": {
+      "red": "c5e76985b4f60a4f60b472777499004467e9f9dde10d350fb41b9071fb1f7470",
+      "blue": "ee321b9956242f91e20e1e11242be936260273f807d696253b6e7e9f83af99ff"
+    }
+  }
+}

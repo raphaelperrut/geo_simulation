@@ -64,6 +64,20 @@ class PostgresPublications:
             ).fetchone()
         return Tile(**row[0]) if row and row[0] is not None else None
 
+    def is_published(
+        self, tenant_id: UUID, organization_id: str, project_id: UUID, asset_id: UUID
+    ) -> bool:
+        with self._connections.connect("local") as db:
+            row = db.execute(
+                """
+                SELECT 1 FROM overlay_publication
+                WHERE tenant_id=%s AND organization_id=%s AND project_id=%s AND asset_id=%s
+                    AND tileset_key=%s AND state='PUBLISHED'
+                """,
+                (tenant_id, organization_id, project_id, asset_id, TILESET_KEY),
+            ).fetchone()
+        return row is not None
+
 
 def _published(payload: dict[str, Any]) -> TileSetPublished:
     return TileSetPublished(

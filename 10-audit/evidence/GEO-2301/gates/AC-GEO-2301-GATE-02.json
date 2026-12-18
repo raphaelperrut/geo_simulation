@@ -1,0 +1,7 @@
+{
+  "criterion_id": "AC-GEO-2301-GATE-02",
+  "occurrence": "GEO-2301@1.11",
+  "status": "PENDING_CI_RUN",
+  "evidence": "../1.11/review.json",
+  "summary": "Doctor e pytest completo aguardam CI."
+}
