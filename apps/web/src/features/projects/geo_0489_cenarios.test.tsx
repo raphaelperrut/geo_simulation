@@ -5,7 +5,7 @@ import HomePage from "../../app/page";
 import type { MapViewProps } from "./geo_0302_integrar_mapa";
 import type { CacheAoiPanelProps } from "../editing/geo_0701_cache_aoi_painel";
 import { LAST_SCENARIO, PROJECTS_URL } from "./geo_0901_projeto_ativo";
-import { scenarioInput } from "./geo_0489_cenarios";
+import { pngFilename, scenarioInput, ScenarioPanel, useScenarios } from "./geo_0489_cenarios";
 
 const a = { project_id: crypto.randomUUID(), name: "Vale", archived_at: null };
 const b = { ...a, project_id: crypto.randomUUID(), name: "Serra" };
@@ -37,6 +37,8 @@ vi.mock("../editing/geo_0701_cache_aoi_painel", () => ({
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+  vi.useRealTimers();
   api.mockReset();
   localStorage.removeItem(LAST_SCENARIO);
 });
@@ -185,4 +187,106 @@ it("explica a vista inválida no painel sem enviar a foto", async () => {
   click("Salvar cenário");
   expect(await screen.findByText("Base ou vista inválida.")).toHaveAttribute("role", "alert");
   expect(api).toHaveBeenCalledTimes(4);
+});
+
+const exportLabel = "Exportar PNG";
+const notice = "A imagem leva o aviso da fonte.";
+const png = () => new Response("pixels", { headers: { "Content-Type": "image/png" } });
+
+function downloads() {
+  const create = vi.fn(() => "blob:png");
+  const revoke = vi.fn();
+  vi.stubGlobal("URL", class extends URL {
+    static override createObjectURL = create;
+    static override revokeObjectURL = revoke;
+  });
+  const download = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
+  return { create, revoke, download };
+}
+
+it("sanitiza o nome do PNG e usa a data UTC", () => {
+  const date = new Date("2026-03-01T22:00:00-03:00");
+  expect(pngFilename(' Vale<>:"/\\|?*\nSul. ', date)).toBe("Vale__________Sul_2026-03-02.png");
+  expect(pngFilename(" ", date)).toBe("cenario_2026-03-02.png");
+});
+
+it("exporta uma vez por clique com a base ativa, aviso único e nome do cenário", async () => {
+  const { create, revoke, download } = downloads();
+  await start();
+  expect(button(exportLabel)).toBeDisabled();
+  click("Preparar");
+  fireEvent.click(screen.getByRole("radio", { name: "Mapa base XYZ" }));
+  expect(button(exportLabel)).toBeDisabled();
+  click("Preparar");
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-03-02T01:00:00Z"));
+  const pending = Promise.withResolvers<Response>();
+  api.mockReturnValueOnce(pending.promise).mockResolvedValueOnce(png());
+  click(exportLabel);
+  expect(screen.getByText(notice)).toHaveAttribute("role", "status");
+  expect(button("Exportando...")).toBeDisabled();
+  click("Exportando...");
+  click("Girar mapa");
+  expect(api).toHaveBeenCalledTimes(5);
+  expect(api.mock.calls[4]?.[0]).toBe(PROJECTS_URL + "/" + a.project_id + "/exports/png");
+  expect(api.mock.calls[4]?.[1]).toMatchObject({ method: "POST", headers: { "Content-Type": "application/json" } });
+  expect(JSON.parse(api.mock.calls[4]?.[1]?.body as string)).toEqual({ ...base, base_layer: "geo-xyz" });
+  expect(create).not.toHaveBeenCalled();
+  pending.resolve(png());
+  expect(await screen.findByText(/Download iniciado: Vale_2026-03-02.png/)).toHaveAttribute("role", "status");
+  expect(download.mock.contexts[0]).toMatchObject({ download: "Vale_2026-03-02.png", href: "blob:png" });
+  expect(revoke).toHaveBeenCalledWith("blob:png");
+  click(exportLabel);
+  expect(screen.queryByText(notice)).toBeNull();
+  await waitFor(() => { expect(download).toHaveBeenCalledTimes(2); });
+  expect(revoke).toHaveBeenCalledTimes(2);
+});
+
+const generic = "Não foi possível exportar o PNG. Tente novamente.";
+it.each([
+  [403, "A fonte Fundo plano nao permite exportar a composicao."],
+  [409, "Alguma camada esta indisponivel; confira o historico."],
+  [422, "Area grande demais para exportar; reduza a area."],
+  [404, generic], [503, generic], [200, generic],
+] as const)("foca o erro %i sem iniciar download", async (status, message) => {
+  const { create, download } = downloads();
+  await start();
+  click("Preparar");
+  api.mockResolvedValueOnce(Response.json({}, { status, headers: { "Content-Type": "application/problem+json" } }));
+  click(exportLabel);
+  const error = await screen.findByText(message);
+  expect(error).toHaveAttribute("role", "alert");
+  expect(screen.queryByText(notice)).toBeNull();
+  expect(error).toHaveFocus();
+  expect(create).not.toHaveBeenCalled();
+  expect(download).not.toHaveBeenCalled();
+  expect(button(exportLabel)).toBeEnabled();
+});
+
+it("libera a URL mesmo quando o navegador falha ao iniciar o download", async () => {
+  const { revoke, download } = downloads();
+  download.mockImplementationOnce(() => { throw new Error(); });
+  await start();
+  click("Preparar");
+  api.mockResolvedValueOnce(png());
+  click(exportLabel);
+  await waitFor(() => { expect(screen.getByText(generic)).toHaveFocus(); });
+  expect(screen.queryByText(notice)).toBeNull();
+  expect(revoke).toHaveBeenCalledWith("blob:png");
+});
+
+it("usa texto neutro no 403 quando o painel não recebe o nome da fonte", async () => {
+  function Panel() {
+    return <ScenarioPanel library={useScenarios()} area={base} base={base.base_layer} view={view} />;
+  }
+  const { create } = downloads();
+  vi.stubGlobal("fetch", api);
+  api.mockResolvedValueOnce(Response.json([a])).mockResolvedValueOnce(missing())
+    .mockResolvedValueOnce(Response.json({ source_id: base.base_layer }, { status: 403 }));
+  render(<Panel />);
+  await screen.findByText("Vale · Ativo");
+  click(exportLabel);
+  expect(await screen.findByRole("alert")).toHaveTextContent("Esta fonte nao permite exportar a composicao.");
+  expect(screen.queryByText(notice)).toBeNull();
+  expect(create).not.toHaveBeenCalled();
 });

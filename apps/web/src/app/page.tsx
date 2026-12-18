@@ -110,7 +110,7 @@ function Workspace({ library }: { library: ReturnType<typeof useScenarios> }) {
   const { area, selection, setSelection, onReady } = useArea(sourceId);
   return (
     <AppShell panel={<>
-      <ScenarioPanel library={library} area={area} base={sourceId} view={view} />
+      <ScenarioPanel library={library} area={area} base={sourceId} baseName={activeBase?.nome} view={view} />
       <LayerPanel registry={registry} onRemove={removeSource} />
       {activeBase !== undefined && (
         <>
