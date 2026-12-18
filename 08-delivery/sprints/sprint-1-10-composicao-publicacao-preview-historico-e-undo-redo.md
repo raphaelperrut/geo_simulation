@@ -41,7 +41,7 @@ Implementar MaskCompositor, publicação de overlay, preview antes de aceitar, v
 
 | Issue | Cobertura | Título | Detalhamento literal do roadmap |
 |---|---|---|---|
-| [GEO-0489](../issues/GEO-0489.md) | BACKEND | Cenário | Salvar e carregar referências das camadas aceitas. |
+| [GEO-0489](../issues/GEO-0489.md) | BACKEND + FRONTEND | Cenário | Gerir cenários e salvar e carregar base, vista e referências das camadas aceitas. |
 | [GEO-1601](../issues/GEO-1601.md) | INTEGRAL | MaskCompositor | compõe output com original, respeita alpha, feather e preserva fora da máscara. |
 | [GEO-1603](../issues/GEO-1603.md) | INTEGRAL | Publicar overlay tiles | tiles criados, storage, tileset registrado e UI recarrega. |
 | [GEO-1604](../issues/GEO-1604.md) | INTEGRAL | Preview antes de aceitar | antes/depois, slider, aceitar, descartar e gerar variação. |

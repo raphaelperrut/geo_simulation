@@ -88,7 +88,7 @@ it.each(["", "http://tiles.example.com/{z}/{x}/{y}.png"])("mantém o fundo plano
   vi.stubEnv("NEXT_PUBLIC_GEO_GOOGLE_SATELLITE_URL", url);
   const fetchSpy = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(Response.json([
     { project_id: "45f58fb1-d22e-41f4-a619-421763d56cf0", name: "Projeto local", archived_at: null },
-  ])).mockResolvedValueOnce(Response.json({ session_id: crypto.randomUUID(), version: 1, active_revision_id: null, layers: [] }));
+  ])).mockResolvedValueOnce(new Response(null, { status: 404 })).mockResolvedValueOnce(Response.json({ session_id: crypto.randomUUID(), version: 1, active_revision_id: null, layers: [] }));
   const xhrSpy = vi.spyOn(XMLHttpRequest.prototype, "open");
   render(<HomePage />);
   await waitFor(() => { expect(mock.options).toHaveBeenCalledOnce(); });
@@ -105,7 +105,7 @@ it.each(["", "http://tiles.example.com/{z}/{x}/{y}.png"])("mantém o fundo plano
   expect(mock.options.mock.calls[0]?.[0].style.sources).not.toHaveProperty(SATELLITE_LAYER_ID);
   expect(mock.addProtocol).not.toHaveBeenCalled();
   expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
-    "/api/v1/projects", "/api/v1/projects/45f58fb1-d22e-41f4-a619-421763d56cf0/edit-session",
+    "/api/v1/projects", "/api/v1/projects/45f58fb1-d22e-41f4-a619-421763d56cf0/scenario", "/api/v1/projects/45f58fb1-d22e-41f4-a619-421763d56cf0/edit-session",
   ]);
   expect(xhrSpy).not.toHaveBeenCalled();
 });

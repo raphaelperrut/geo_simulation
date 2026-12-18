@@ -2,16 +2,31 @@
 
 import { useEffect, useState } from "react";
 
-const PROJECTS_URL = "/api/v1/projects";
+export const PROJECTS_URL = "/api/v1/projects";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function isProjectId(value: unknown): value is string {
   return typeof value === "string" && value.length === 36 && UUID.test(value);
 }
 
+export interface Project { project_id: string; name: string; archived_at: string | null }
+export const LAST_SCENARIO = "geo:projects:last-scenario";
+
+export function rememberProject(id: string | undefined) {
+  try {
+    if (id) localStorage.setItem(LAST_SCENARIO, id);
+    else localStorage.removeItem(LAST_SCENARIO);
+  } catch { /* O armazenamento pode estar desativado. */ }
+}
+
+function lastProject() {
+  try { return localStorage.getItem(LAST_SCENARIO); }
+  catch { return null; }
+}
+
 type ActiveProject =
   | { readonly status: "loading"; readonly projectId?: undefined }
-  | { readonly status: "ready"; readonly projectId: string }
+  | { readonly status: "ready"; readonly projectId: string; readonly projects: Project[] }
   | { readonly status: "error"; readonly projectId?: undefined; readonly message: string };
 
 const failure = (message = "Não foi possível acessar o projeto. Tente novamente."): ActiveProject =>
@@ -23,35 +38,45 @@ function httpFailure(status: number): ActiveProject {
   return failure();
 }
 
-function projectField(project: unknown, key: string): unknown {
-  return typeof project === "object" && project !== null ? (project as Record<string, unknown>)[key] : undefined;
+export function isProject(value: unknown): value is Project {
+  const project = value as Partial<Project> | null;
+  return isProjectId(project?.project_id) && typeof project.name === "string" &&
+    (project.archived_at === null || typeof project.archived_at === "string");
 }
 
-function ready(project: unknown): ActiveProject {
-  const id = projectField(project, "project_id");
-  return isProjectId(id) ? { status: "ready", projectId: id.toLowerCase() } : failure();
+function ready(projects: Project[]): ActiveProject {
+  const last = lastProject();
+  const selected = projects.find((item) => item.project_id === last) ?? projects[0];
+  return selected ? { status: "ready", projectId: selected.project_id, projects } : failure();
 }
 
 async function loadProject(): Promise<ActiveProject> {
   try {
-    const list = await fetch(PROJECTS_URL);
-    if (list.status !== 200) return httpFailure(list.status);
-    const projects: unknown = await list.json().catch(() => undefined);
-    if (!Array.isArray(projects)) return failure();
-    const active = (projects as unknown[]).find((project) => projectField(project, "archived_at") === null);
-    if (active !== undefined) return ready(active);
-    if (projects.some((project: unknown) => typeof projectField(project, "archived_at") !== "string")) return failure();
-
-    const created = await fetch(PROJECTS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: "Projeto local" }),
-    });
-    if (created.status !== 201) return httpFailure(created.status);
-    return ready(await created.json().catch(() => undefined));
+    const active: Project[] = [];
+    for (let offset = 0; ; offset += 50) {
+      const list = await fetch(offset === 0 ? PROJECTS_URL : `${PROJECTS_URL}?offset=${String(offset)}`);
+      if (list.status !== 200) return httpFailure(list.status);
+      const page: unknown = await list.json().catch(() => undefined);
+      if (!Array.isArray(page) || !page.every(isProject)) return failure();
+      active.push(...page.filter((project) => project.archived_at === null));
+      if (page.length < 50) break;
+    }
+    if (active.length) return ready(active);
+    return await createFirst();
   } catch {
     return failure("Sem conexão para acessar o projeto. Verifique sua internet.");
   }
+}
+
+async function createFirst(): Promise<ActiveProject> {
+  const created = await fetch(PROJECTS_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: "Cenário 1" }),
+  });
+  if (created.status !== 201) return httpFailure(created.status);
+  const project: unknown = await created.json().catch(() => undefined);
+  return isProject(project) && project.archived_at === null ? ready([project]) : failure();
 }
 
 // Compartilha apenas a requisição em andamento, inclusive durante o remonte do Strict Mode.

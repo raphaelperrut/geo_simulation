@@ -124,7 +124,8 @@ it("monta na página após o projeto e troca A por B e depois pela base no mapa 
   const a = { ...layer, accepted: true };
   const b = { ...a, revision_id: crypto.randomUUID(), overlay_id: crypto.randomUUID() };
   const previous = { ...draft, version: 10, active_revision_id: b.revision_id, layers: [b, { ...a, active: false }] };
-  api.mockResolvedValueOnce(Response.json([{ project_id: projectId, archived_at: null }]))
+  api.mockResolvedValueOnce(Response.json([{ project_id: projectId, name: "Teste", archived_at: null }]))
+    .mockResolvedValueOnce(new Response(null, { status: 404 }))
     .mockResolvedValueOnce(Response.json({ ...draft, layers: [b, a] })).mockResolvedValueOnce(published(a.overlay_id))
     .mockResolvedValueOnce(Response.json(previous)).mockResolvedValueOnce(Response.json(previous)).mockResolvedValueOnce(published(b.overlay_id))
     .mockResolvedValueOnce(Response.json(empty)).mockResolvedValueOnce(Response.json(empty));
@@ -137,9 +138,9 @@ it("monta na página após o projeto e troca A por B e depois pela base no mapa 
   expect(map).not.toHaveTextContent(a.overlay_id);
   fireEvent.click(button("Desfazer"));
   await waitFor(() => { expect(map).not.toHaveTextContent(b.overlay_id); });
-  expect(body(6).command_id).not.toBe(body(3).command_id);
-  expect(body(6).expected_version).toBe(10);
-  expect(api).toHaveBeenCalledTimes(8);
+  expect(body(7).command_id).not.toBe(body(4).command_id);
+  expect(body(7).expected_version).toBe(10);
+  expect(api).toHaveBeenCalledTimes(9);
 });
 
 it("publica só após o aceite confirmado pelo GET e não repete o comando se a leitura falhar", async () => {

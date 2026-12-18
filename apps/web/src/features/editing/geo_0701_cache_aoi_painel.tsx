@@ -17,7 +17,7 @@ export const TERMS_TEXT = "Uso sujeito aos termos da fonte";
 
 export type Bbox = readonly [west: number, south: number, east: number, north: number];
 
-export interface ReadyArea { readonly bbox: Bbox; readonly zoom: number }
+export interface ReadyArea { readonly preload_id?: string; readonly bbox: Bbox; readonly zoom: number }
 
 const MAX_TILES = 1024;
 const MAX_MERCATOR_LATITUDE = 85.0511287798066;
@@ -169,7 +169,7 @@ function usePreload(setState: (state: State) => void, onReady: CacheAoiPanelProp
       if (!alive.current) return;
       const next = isOk(reply) ? statusState(reply.body) : failure(errorText(reply.status));
       setState(next);
-      if (next.phase === "complete") onReady?.(area);
+      if (next.phase === "complete") onReady?.({ ...area, preload_id: id });
       if (next.phase === "running") poll(id);
     };
 

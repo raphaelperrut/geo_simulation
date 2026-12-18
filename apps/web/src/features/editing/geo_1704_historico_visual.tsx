@@ -8,6 +8,7 @@ export const REMOVE_DONE = "Edição removida";
 const HIDE_ONLY_ACTIVE = "só a edição ativa aparece no mapa";
 
 export interface HistoryLayer {
+  unavailable?: boolean;
   revision_id: string;
   layer_order?: number;
   model_id: string;
@@ -88,6 +89,7 @@ function Row(props: RowProps) {
     <span className="geo-history-engine">{layer.model_id}</span>
     <time dateTime={layer.created_at}>{formatTime(layer.created_at)}</time>
     <Badge layer={layer} />
+    {layer.unavailable && <span style={{ opacity: 0.85 }}><span aria-hidden="true">⚠</span> Indisponível</span>}
     {!layer.removed && <span className="geo-history-row-actions">
       <Toggle {...props} />
       <button type="button" aria-busy={removing} aria-describedby={rowId} disabled={locked}
